@@ -49,6 +49,9 @@ import { TodayPage } from './pages/TodayPage';
 import { TrackPage } from './pages/TrackPage';
 import { TracksPage } from './pages/TracksPage';
 import { strings } from './strings';
+import redHatLogoSvg from './assets/redhat-logo.svg?raw';
+
+const redHatLogoSrc = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(redHatLogoSvg)}`;
 
 const mainId = 'main-content';
 
@@ -101,7 +104,7 @@ function AppMasthead() {
       <MastheadMain>
         <MastheadBrand>
           <MastheadLogo component="a" href={`#${buildHref('/')}`} className="spk-masthead-brand">
-            <img src="./redhat-logo.svg" alt="Red Hat" className="spk-masthead-logo" />
+            <img src={redHatLogoSrc} alt="Red Hat" className="spk-masthead-logo" />
             <span className="spk-masthead-divider" aria-hidden="true" />
             <span className="spk-masthead-title">{strings.appName}</span>
           </MastheadLogo>
