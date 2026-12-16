@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/gap.schema.json
+name: Data classification, DLP and database-level encryption policies
+statement: Data discovery, DLP and application/database-layer encryption policies come from dedicated data security tooling.
+mitigation: Combine OpenShift disk encryption, etcd encryption, mTLS and Confidential Containers for platform-level data
+  protection.
+who_does_it: Customer data security and DLP platforms.
+owner: ralvares
+status: draft

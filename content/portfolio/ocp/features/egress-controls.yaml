@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: EgressFirewall, ANP egress and EgressIP
+summary: >-
+  Controls outbound cluster traffic destinations and assigns deterministic source IP addresses per tenant for
+  external firewalls.
+stages:
+  - deploy
+  - runtime
+maturity: ga
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/observability/network_security/index
+owner: ralvares
+status: draft
+docs_ref: ocp-5.0:networking/network_security/egress_firewall/configuring-egress-firewall-ovn

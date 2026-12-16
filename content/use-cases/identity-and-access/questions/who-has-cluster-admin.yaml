@@ -1,8 +1,16 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Who actually has cluster-admin today?
-answer: Review effective permissions for users, groups and service accounts in ACS and enforce an approved allow-list with a Compliance Operator CustomRule.
-capabilities: [privilege-review]
+answer: ACS shows every user, group and service account with effective cluster permissions, and a Compliance Operator
+  CustomRule continuously checks cluster-admin bindings against an approved allow-list.
+capabilities:
+  - privilege-review
 intent: how-to-prove
+say_it_like_this: Most teams cannot answer who holds master keys today — this gives you a live list and alerts the
+  moment someone unauthorized gets added.
+variants:
+  - audit cluster admin rolebindings
+  - cis 5.1.1 cluster admin allow list
 difficulty: basic
-owner: jdoe
+demo: rbac-default-roles
+owner: ralvares
 status: draft

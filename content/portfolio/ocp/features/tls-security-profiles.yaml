@@ -1,10 +1,12 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Cluster-wide TLS security profiles
-summary: Configures TLS protocol and cipher suites across API server, ingress and kubelet, including Modern for TLS 1.3 only.
+summary: >-
+  Enforces TLS protocol versions and cipher suites (Intermediate, Modern TLS 1.3-only, Custom) across API
+  server, ingress and kubelet.
 stages:
   - platform
-maturity: verify
+maturity: ga
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/security_and_compliance/index
-owner: jdoe
+owner: ralvares
 status: draft
-x-fixture: true
+docs_ref: ocp-5.0:security/tls-security-profiles

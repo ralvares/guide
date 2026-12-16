@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: OpenShift API for Data Protection
+short: OADP
+summary: Backs up and restores OpenShift namespaces, Kubernetes resources and persistent volumes using Velero-based workflows.
+upstream:
+  - Velero
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/backup_and_restore/index
+sku:
+  offerings:
+    - Included with Red Hat OpenShift Container Platform
+owner: ralvares
+status: draft

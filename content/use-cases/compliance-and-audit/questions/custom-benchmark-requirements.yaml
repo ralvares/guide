@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: We have internal requirements no standard benchmark covers. Can we check those?
+answer: Yes — use TailoredProfiles to tune existing benchmarks and CEL-based CustomRules to automate
+  organization-specific checks like cluster-admin allow-lists.
+capabilities:
+  - custom-controls
+intent: how-it-works
+say_it_like_this: You are never stuck with a rigid benchmark — tailor rules or write clean CEL checks for your own internal policies.
+variants:
+  - tailored profile customrule cel
+  - custom compliance checks openshift
+difficulty: intermediate
+owner: ralvares
+status: draft

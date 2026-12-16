@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do we keep PCI or regulated workloads separate from everything else?
+answer: Place regulated workloads onto dedicated OpenShift MachineSets using taints, tolerations and node selectors so
+  only those nodes sit inside your compliance audit scope.
+capabilities:
+  - dedicated-compute-pools
+intent: compliance
+say_it_like_this: Dedicated node pools shrink your audit scope — you only pay audit attention to the floor holding
+  cardholder data, not the whole building.
+variants:
+  - isolate pci workloads dedicated nodes
+  - shrink pci audit scope openshift
+difficulty: basic
+segment_notes:
+  fsi: Directly reduces PCI DSS cardholder data environment (CDE) node scope.
+owner: ralvares
+status: draft

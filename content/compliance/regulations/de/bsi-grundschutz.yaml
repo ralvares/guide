@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../schemas/regulation.schema.json
+name: BSI IT-Grundschutz Compendium
+aliases:
+  - BSI
+  - IT-Grundschutz
+countries:
+  - de
+segments:
+  - public-sector
+  - fsi
+  - energy-and-utilities
+  - healthcare
+hubs:
+  - configuration-hardening
+  - platform-compliance
+  - secrets-and-cryptography
+  - network-segmentation
+  - audit-and-logging
+resolution: via-product
+url: https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/IT-Grundschutz/it-grundschutz_node.html
+owner: ralvares
+status: draft

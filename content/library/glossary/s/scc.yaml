@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: SCC
+aliases:
+  - Security Context Constraints
+definition: OpenShift built-in guardrails that block containers from running as root or accessing host privileges unless
+  an explicit, auditable exception is granted.
+see_also:
+  - zero-trust
+owner: ralvares
+status: draft

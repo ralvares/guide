@@ -1,16 +1,19 @@
 # yaml-language-server: $schema=../../../schemas/product.schema.json
 name: Red Hat Advanced Cluster Security for Kubernetes
 short: ACS
-summary: Kubernetes-native security from build to runtime, across every cluster.
+summary: Kubernetes-native security platform covering vulnerability management, admission control, runtime threat
+  detection, network segmentation and compliance.
 upstream:
   - StackRox
+  - Claircore
 docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
 vex_match:
   - cpe:/a:redhat:advanced_cluster_security:4
+  - Advanced Cluster Security
 sku:
   offerings:
     - Red Hat Advanced Cluster Security for Kubernetes
     - Red Hat OpenShift Platform Plus
   notes: Also available as a managed cloud service.
-owner: jdoe
+owner: ralvares
 status: draft

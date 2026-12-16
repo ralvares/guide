@@ -97,21 +97,26 @@ export function CapabilityDetailPage() {
   }
 
   return (
-    <PageSection>
-      <Stack hasGutter>
-        <StackItem>
-          <Title headingLevel="h1" size="2xl">
-            {cap.name}
-          </Title>
-          <MarkdownText text={cap.concept} />
-          <NodeMetaBar
-            file={cap.file}
-            owner={cap.owner}
-            status={cap.status}
-            reviewed={cap.reviewed}
-            stale={cap.stale}
-          />
-        </StackItem>
+    <PageSection className="spk-page-canvas">
+      <div className="spk-container">
+        <Stack hasGutter>
+          <StackItem>
+            <Card>
+              <CardBody>
+                <Title headingLevel="h1" size="2xl">
+                  {cap.name}
+                </Title>
+                <MarkdownText text={cap.concept} />
+                <NodeMetaBar
+                  file={cap.file}
+                  owner={cap.owner}
+                  status={cap.status}
+                  reviewed={cap.reviewed}
+                  stale={cap.stale}
+                />
+              </CardBody>
+            </Card>
+          </StackItem>
 
         <StackItem>
           <FeaturesTable features={cap.features} />
@@ -272,7 +277,8 @@ export function CapabilityDetailPage() {
         <StackItem>
           <OptionalBlocks node={cap as unknown as Record<string, unknown>} />
         </StackItem>
-      </Stack>
+        </Stack>
+      </div>
     </PageSection>
   );
 }
@@ -323,28 +329,33 @@ export function ProductDetailPage() {
   }
 
   return (
-    <PageSection>
-      <Stack hasGutter>
-        <StackItem>
-          <Title headingLevel="h1" size="2xl">
-            {prod.name} ({prod.short})
-          </Title>
-          <MarkdownText text={prod.summary} />
-          <Content>
-            <p>
-              <a href={prod.docs} target="_blank" rel="noopener noreferrer">
-                {strings.search.officialDocs} <ExternalLinkAltIcon />
-              </a>
-            </p>
-          </Content>
-          <NodeMetaBar
-            file={prod.file}
-            owner={prod.owner}
-            status={prod.status}
-            reviewed={prod.reviewed}
-            stale={prod.stale}
-          />
-        </StackItem>
+    <PageSection className="spk-page-canvas">
+      <div className="spk-container">
+        <Stack hasGutter>
+          <StackItem>
+            <Card>
+              <CardBody>
+                <Title headingLevel="h1" size="2xl">
+                  {prod.name} ({prod.short})
+                </Title>
+                <MarkdownText text={prod.summary} />
+                <Content>
+                  <p>
+                    <a href={prod.docs} target="_blank" rel="noopener noreferrer">
+                      {strings.search.officialDocs} <ExternalLinkAltIcon />
+                    </a>
+                  </p>
+                </Content>
+                <NodeMetaBar
+                  file={prod.file}
+                  owner={prod.owner}
+                  status={prod.status}
+                  reviewed={prod.reviewed}
+                  stale={prod.stale}
+                />
+              </CardBody>
+            </Card>
+          </StackItem>
 
         <StackItem>
           <FeaturesTable features={prod.features} />
@@ -370,7 +381,8 @@ export function ProductDetailPage() {
         <StackItem>
           <OptionalBlocks node={prod as unknown as Record<string, unknown>} />
         </StackItem>
-      </Stack>
+        </Stack>
+      </div>
     </PageSection>
   );
 }
@@ -426,45 +438,50 @@ export function FeatureDetailPage() {
   const usingCaps = prod.capabilities.filter((c) => c.features.includes(feat.id));
 
   return (
-    <PageSection>
-      <Stack hasGutter>
-        <StackItem>
-          <Breadcrumb>
-            <BreadcrumbItem>
-              <Link to={buildHref(`/product/${prod.id}`)}>{prod.name}</Link>
-            </BreadcrumbItem>
-            <BreadcrumbItem isActive>{feat.name}</BreadcrumbItem>
-          </Breadcrumb>
-        </StackItem>
-        <StackItem>
-          <Title headingLevel="h1" size="2xl">
-            {feat.name}
-          </Title>
-          <LabelGroup>
-            <MaturityLabel maturityKey={feat.maturity} support={feat.support} />
-            {feat.since && <Label variant="outline">{feat.since}</Label>}
-            {feat.stages.map((s) => (
-              <Label key={s} color="blue" isCompact>
-                {stageLabels.get(s) ?? s}
-              </Label>
-            ))}
-          </LabelGroup>
-          <MarkdownText text={feat.summary} />
-          <Content>
-            <p>
-              <a href={feat.docs_url} target="_blank" rel="noopener noreferrer">
-                {strings.search.officialDocs} <ExternalLinkAltIcon />
-              </a>
-            </p>
-          </Content>
-          <NodeMetaBar
-            file={feat.file}
-            owner={feat.owner}
-            status={feat.status}
-            reviewed={feat.reviewed}
-            stale={feat.stale}
-          />
-        </StackItem>
+    <PageSection className="spk-page-canvas">
+      <div className="spk-container">
+        <Stack hasGutter>
+          <StackItem>
+            <Breadcrumb>
+              <BreadcrumbItem>
+                <Link to={buildHref(`/product/${prod.id}`)}>{prod.name}</Link>
+              </BreadcrumbItem>
+              <BreadcrumbItem isActive>{feat.name}</BreadcrumbItem>
+            </Breadcrumb>
+          </StackItem>
+          <StackItem>
+            <Card>
+              <CardBody>
+                <Title headingLevel="h1" size="2xl">
+                  {feat.name}
+                </Title>
+                <LabelGroup>
+                  <MaturityLabel maturityKey={feat.maturity} support={feat.support} />
+                  {feat.since && <Label variant="outline">{feat.since}</Label>}
+                  {feat.stages.map((s) => (
+                    <Label key={s} color="blue" isCompact>
+                      {stageLabels.get(s) ?? s}
+                    </Label>
+                  ))}
+                </LabelGroup>
+                <MarkdownText text={feat.summary} />
+                <Content>
+                  <p>
+                    <a href={feat.docs_url} target="_blank" rel="noopener noreferrer">
+                      {strings.search.officialDocs} <ExternalLinkAltIcon />
+                    </a>
+                  </p>
+                </Content>
+                <NodeMetaBar
+                  file={feat.file}
+                  owner={feat.owner}
+                  status={feat.status}
+                  reviewed={feat.reviewed}
+                  stale={feat.stale}
+                />
+              </CardBody>
+            </Card>
+          </StackItem>
 
         {usingCaps.length > 0 && (
           <StackItem>
@@ -486,7 +503,8 @@ export function FeatureDetailPage() {
         <StackItem>
           <OptionalBlocks node={feat as unknown as Record<string, unknown>} />
         </StackItem>
-      </Stack>
+        </Stack>
+      </div>
     </PageSection>
   );
 }
@@ -536,20 +554,22 @@ export function DemoDetailPage() {
   }
 
   return (
-    <PageSection>
-      <Stack hasGutter>
-        <StackItem>
-          <Title headingLevel="h1" size="2xl">
-            {demo.title}
-          </Title>
-        </StackItem>
-        <StackItem>
-          <DemoViewer demo={demo} defaultRehearse showFullScreenLink={false} />
-        </StackItem>
-        <StackItem>
-          <OptionalBlocks node={demo as unknown as Record<string, unknown>} />
-        </StackItem>
-      </Stack>
+    <PageSection className="spk-page-canvas">
+      <div className="spk-container">
+        <Stack hasGutter>
+          <StackItem>
+            <Title headingLevel="h1" size="2xl">
+              {demo.title}
+            </Title>
+          </StackItem>
+          <StackItem>
+            <DemoViewer demo={demo} defaultRehearse showFullScreenLink={false} />
+          </StackItem>
+          <StackItem>
+            <OptionalBlocks node={demo as unknown as Record<string, unknown>} />
+          </StackItem>
+        </Stack>
+      </div>
     </PageSection>
   );
 }
@@ -561,14 +581,18 @@ export function GlossaryPage() {
   if (!glossary) return null;
 
   return (
-    <PageSection>
-      <Stack hasGutter>
-        <StackItem>
+    <>
+      <PageSection className="spk-page-header">
+        <div className="spk-container">
           <Title headingLevel="h1" size="2xl">
             {strings.glossaryPage.heading}
           </Title>
-        </StackItem>
-        {glossary.terms.map((t) => (
+        </div>
+      </PageSection>
+      <PageSection className="spk-page-canvas">
+        <div className="spk-container">
+          <Stack hasGutter>
+            {glossary.terms.map((t) => (
           <StackItem key={t.id}>
             <Card isCompact isSelected={activeTermId === t.id}>
               <CardTitle>
@@ -607,8 +631,10 @@ export function GlossaryPage() {
             </Card>
           </StackItem>
         ))}
-      </Stack>
-    </PageSection>
+          </Stack>
+        </div>
+      </PageSection>
+    </>
   );
 }
 
@@ -663,14 +689,18 @@ export function ResourcesPage() {
   }
 
   return (
-    <PageSection>
-      <Stack hasGutter>
-        <StackItem>
+    <>
+      <PageSection className="spk-page-header">
+        <div className="spk-container">
           <Title headingLevel="h1" size="2xl">
             {strings.resourcesPage.heading}
           </Title>
-        </StackItem>
-        {[...grouped.entries()].map(([kind, items]) => (
+        </div>
+      </PageSection>
+      <PageSection className="spk-page-canvas">
+        <div className="spk-container">
+          <Stack hasGutter>
+            {[...grouped.entries()].map(([kind, items]) => (
           <StackItem key={kind}>
             <Card>
               <CardTitle>{kindLabels.get(kind) ?? kind}</CardTitle>
@@ -691,8 +721,10 @@ export function ResourcesPage() {
             </Card>
           </StackItem>
         ))}
-      </Stack>
-    </PageSection>
+          </Stack>
+        </div>
+      </PageSection>
+    </>
   );
 }
 
@@ -744,14 +776,18 @@ export function MarkdownPage({ page }: { page: 'contribute' | 'journey' }) {
   const suggestN = buildSuggestIssueUrl(meta, 'suggest-news.yml');
 
   return (
-    <PageSection>
-      <Stack hasGutter>
-        <StackItem>
+    <>
+      <PageSection className="spk-page-header">
+        <div className="spk-container">
           <Title headingLevel="h1" size="2xl">
             {doc.title}
           </Title>
-        </StackItem>
-        {page === 'contribute' && (
+        </div>
+      </PageSection>
+      <PageSection className="spk-page-canvas">
+        <div className="spk-container">
+          <Stack hasGutter>
+            {page === 'contribute' && (
           <StackItem>
             <Flex spaceItems={{ default: 'spaceItemsMd' }} flexWrap={{ default: 'wrap' }}>
               {suggestQ && (
@@ -787,9 +823,15 @@ export function MarkdownPage({ page }: { page: 'contribute' | 'journey' }) {
           </StackItem>
         )}
         <StackItem>
-          <MarkdownText text={doc.markdown} highlightGlossary={false} />
+          <Card>
+            <CardBody>
+              <MarkdownText text={doc.markdown} highlightGlossary={false} />
+            </CardBody>
+          </Card>
         </StackItem>
-      </Stack>
-    </PageSection>
+          </Stack>
+        </div>
+      </PageSection>
+    </>
   );
 }

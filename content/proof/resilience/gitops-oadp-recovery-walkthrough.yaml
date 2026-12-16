@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+title: Prove declarative cluster recovery with GitOps and OADP backup
+capabilities:
+  - declarative-rebuild
+  - application-backup
+  - control-plane-backup
+  - trusted-rebuild-artifacts
+audiences:
+  - it-director
+  - ciso
+  - platform-engineer
+  - risk-compliance
+minutes: 5
+environment:
+  needs: OpenShift cluster with OpenShift GitOps (Argo CD) and OADP configured against object storage.
+steps:
+  - say: After a compromise, you replace the cluster from Git rather than trying to clean an infected host.
+    do: OpenShift GitOps Console → Applications → show Synced platform and app state
+    show: Declarative Git commits defining cluster policies, operators and workloads.
+    expect: All applications Healthy and Synced to Git commit SHA.
+  - say: Show scheduled OADP backups protecting stateful persistent volumes outside the cluster.
+    do: oc get schedules,backups -n openshift-adp
+    show: Recent completed backups stored on immutable external object storage.
+    expect: Backup phase Completed with recent timestamp.
+  - say: Confirm restored images pass signature verification before starting.
+    do: ACS console → Policy Management → filter Image Signature Verification
+    show: Admission blocks any tampered image during rebuild.
+    expect: Enforced signature policy active across recovery clusters.
+proof: Platform config rebuilds declaratively from Git, stateful data restores from OADP backups, and only signed images
+  run during recovery.
+evidence: GitOps commit history, OADP restore drill report and etcd backup verification log.
+owner: ralvares
+status: draft

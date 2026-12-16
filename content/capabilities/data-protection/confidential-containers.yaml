@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Confidential containers and remote attestation
+concept: Run sensitive workloads inside hardware Trusted Execution Environments (Intel TDX, AMD SEV-SNP) and verify
+  attestation with Red Hat build of Trustee before releasing secrets or keys.
+features:
+  - sandboxed-containers/confidential-containers-trustee
+  - ztwim/spiffe-workload-identity
+hubs:
+  - hub: secrets-and-cryptography
+    coverage: partial
+outcomes:
+  risk: Protects data in use in memory even from cloud providers or infrastructure administrators.
+  metric: Sensitive workloads verified by remote TEE attestation before key release.
+  effort: RuntimeClass selection paired with Trustee attestation policy.
+  money: Unlocks public cloud deployment for sovereign and regulated workloads.
+gaps:
+  - data-classification-dlp
+owner: ralvares
+status: draft

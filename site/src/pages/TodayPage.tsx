@@ -93,9 +93,9 @@ export function TodayPage() {
   const suggestNewsUrl = buildSuggestIssueUrl(meta, 'suggest-news.yml');
 
   return (
-    <PageSection>
-      <Stack hasGutter>
-        <StackItem>
+    <>
+      <PageSection className="spk-page-header">
+        <div className="spk-container">
           <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsCenter' }} flexWrap={{ default: 'wrap' }}>
             <FlexItem>
               <Title headingLevel="h1" size="2xl">
@@ -108,9 +108,11 @@ export function TodayPage() {
               </Label>
             </FlexItem>
           </Flex>
-        </StackItem>
+        </div>
+      </PageSection>
 
-        <StackItem>
+      <PageSection className="spk-page-canvas">
+        <div className="spk-container">
           <Sidebar hasGutter>
             <SidebarContent>
               <Stack hasGutter>
@@ -175,11 +177,13 @@ export function TodayPage() {
                                 </List>
                               </StackItem>
                               <StackItem>
-                                <Content>
-                                  <p>
-                                    <strong>{strings.today.sayPrefix}</strong> {talkTrack}
-                                  </p>
-                                </Content>
+                                <div className="spk-callout">
+                                  <Content>
+                                    <p>
+                                      <strong>{strings.today.sayPrefix}</strong> {talkTrack}
+                                    </p>
+                                  </Content>
+                                </div>
                               </StackItem>
                               <StackItem>
                                 <NodeMetaBar
@@ -242,7 +246,7 @@ export function TodayPage() {
               </Stack>
             </SidebarContent>
 
-            <SidebarPanel>
+            <SidebarPanel className="spk-sidebar-panel">
               <Stack hasGutter>
                 <StackItem>
                   <Card isCompact>
@@ -356,8 +360,8 @@ export function TodayPage() {
               </Stack>
             </SidebarPanel>
           </Sidebar>
-        </StackItem>
-      </Stack>
-    </PageSection>
+        </div>
+      </PageSection>
+    </>
   );
 }

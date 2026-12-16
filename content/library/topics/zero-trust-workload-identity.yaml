@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../schemas/topic.schema.json
+name: Zero Trust & AI agent identity
+summary: Eliminating static credentials and flat networks across microservices and AI agents with SPIFFE/SPIRE workload
+  identity, mTLS and default-deny segmentation.
+questions:
+  - identity-and-access/authenticate-without-static-secrets
+  - segmentation-and-isolation/enforce-default-deny
+capabilities:
+  - workload-identity
+  - encryption-in-transit
+  - cluster-wide-network-guardrails
+owner: ralvares
+status: draft

@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/gap.schema.json
 name: Blocking an exploit against an unpatched running app
 statement: Exploit blocking for an unpatched running app (virtual patching) is not a portfolio feature today.
-mitigation: Combine network policy segmentation with runtime detection policies.
+mitigation: Combine strict NetworkPolicies with ACS runtime detection policies and pod enforcement.
 who_does_it: WAF or runtime virtual-patching partner tools.
-owner: jdoe
+owner: ralvares
 status: draft

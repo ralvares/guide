@@ -1,11 +1,10 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: SBOM package impact search
-summary: Searches across the stored SBOM inventory by package name to find every image or app affected by a newly disclosed CVE.
+name: SBOM dependency and package impact search
+summary: Searches across the organization SBOM inventory by package name or PURL to locate every affected artifact rapidly.
 stages:
   - source
   - at-rest
-maturity: verify
+maturity: ga
 docs: https://access.redhat.com/products/red-hat-trusted-profile-analyzer
-owner: jdoe
+owner: ralvares
 status: draft
-x-fixture: true

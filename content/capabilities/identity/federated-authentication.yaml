@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Federated authentication
+concept: Connect cluster login to corporate OIDC or LDAP identity providers so centralized lifecycle management and MFA
+  policies govern every human login.
+features:
+  - ocp/federated-oauth
+hubs:
+  - hub: identity-and-access-control
+    coverage: full
+outcomes:
+  risk: Eliminates local cluster passwords and enforces enterprise MFA and offboarding immediately.
+  metric: 100% of human cluster logins federated through corporate IdP with MFA.
+  effort: Configured once per cluster via OpenShift OAuth CR.
+  money: Reuses existing enterprise IdP and MFA investments.
+gaps:
+  - human-pam
+mitigates:
+  - T1078
+owner: ralvares
+status: draft

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+title: Run an automated CIS / PCI compliance scan and inspect remediations
+capabilities:
+  - benchmark-scanning
+  - automated-compliance-remediation
+  - custom-controls
+  - workload-and-fleet-compliance
+lab: compliance-operator-tailoring-profile
+audiences:
+  - risk-compliance
+  - platform-engineer
+  - ciso
+  - security-architect
+minutes: 5
+environment:
+  needs: OpenShift cluster with Compliance Operator installed.
+steps:
+  - say: List the official compliance benchmarks available out of the box.
+    do: oc get profiles.compliance -n openshift-compliance
+    show: CIS OpenShift, NIST 800-53, PCI DSS, DISA STIG, NERC CIP and BSI profiles.
+    expect: List of platform and node compliance profiles.
+  - say: Show continuous scheduled scan results and mapped framework controls.
+    do: oc get compliancesuites,compliancecheckresults -n openshift-compliance | head -n 20
+    show: Automated PASS/FAIL/MANUAL status per control rule.
+    expect: Structured check results linked to framework control annotations.
+  - say: Show available automated remediations ready for controlled rollout.
+    do: oc get complianceremediations -n openshift-compliance | head -n 15
+    show: Declarative MachineConfig and API remediations.
+    expect: List of remediations that can be reviewed and applied declaratively.
+proof: Platform and node benchmark compliance runs continuously inside the cluster with automated evidence and
+  declarative remediations.
+evidence: ComplianceSuite results and raw ARF/OpenSCAP scan reports.
+owner: ralvares
+status: draft

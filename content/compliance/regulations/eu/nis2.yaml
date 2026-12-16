@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../schemas/regulation.schema.json
+name: NIS2 Directive (EU 2022/2555)
+aliases:
+  - NIS2
+segments:
+  - fsi
+  - telco
+  - energy-and-utilities
+  - healthcare
+  - public-sector
+hubs:
+  - vulnerability-management
+  - supply-chain-integrity
+  - network-segmentation
+  - runtime-threat-detection
+  - resilience-and-recovery
+  - secrets-and-cryptography
+resolution: process
+in_force: 2024-10-17
+url: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32022L2555
+owner: ralvares
+status: draft

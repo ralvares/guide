@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../schemas/framework.schema.json
+name: CIS Red Hat OpenShift Container Platform Benchmark
+version: "1.8"
+publisher: Center for Internet Security
+url: https://www.cisecurity.org/benchmark/red_hat_openshift_container_platform
+aliases:
+  - CIS OCP
+  - CIS OpenShift
+  - CIS Benchmark
+scannable_by:
+  - ocp4-cis
+  - ocp4-cis-node
+  - ocp4-cis-1-8
+  - ocp4-cis-virt
+co_annotation:
+  name: CIS-OCP
+license_note: Control keys and short titles only; sourced from CIS Red Hat OpenShift Benchmark v1.8.
+owner: ralvares
+status: draft

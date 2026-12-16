@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: SPIFFE
+aliases:
+  - SPIRE
+  - SVID
+definition: An open standard giving every running workload a short-lived, cryptographically verified digital ID badge so
+  apps can authenticate without static passwords.
+see_also:
+  - zero-trust
+owner: ralvares
+status: draft

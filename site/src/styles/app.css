@@ -1,4 +1,98 @@
-/* Uses PatternFly 6 design tokens exclusively — no custom color values. */
+/* Uses PatternFly 6 design tokens exclusively — zero custom color values. */
+
+.spk-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.spk-page-header {
+  background-color: var(--pf-t--global--background--color--primary--default);
+  border-bottom: 1px solid var(--pf-t--global--border--color--default);
+}
+
+.spk-page-canvas {
+  background-color: var(--pf-t--global--background--color--secondary--default);
+  min-height: calc(100vh - 76px);
+}
+
+.pf-v6-c-masthead.spk-masthead {
+  --pf-v6-c-masthead--BackgroundColor: var(--pf-t--color--gray--95);
+  --pf-v6-c-masthead__logo--Width: auto;
+  --pf-v6-c-masthead--m-display-inline--GridTemplateColumns: max-content 1fr;
+  --pf-v6-c-masthead--m-display-inline--breakpoint--xl--GridTemplateColumns: max-content 1fr;
+  background-color: var(--pf-t--color--gray--95);
+}
+
+.pf-v6-c-masthead.spk-masthead .pf-v6-c-toolbar {
+  --pf-v6-c-toolbar--BackgroundColor: transparent;
+  background-color: transparent;
+}
+
+.pf-v6-c-masthead.spk-masthead .pf-v6-c-masthead__main {
+  flex: 0 0 auto;
+  margin-inline-end: var(--pf-t--global--spacer--lg);
+}
+
+.pf-v6-c-masthead.spk-masthead .pf-v6-c-nav {
+  --pf-v6-c-nav__link--Color: var(--pf-t--global--text--color--inverse);
+  --pf-v6-c-nav__link--hover--Color: var(--pf-t--global--text--color--inverse);
+  --pf-v6-c-nav__link--focus--Color: var(--pf-t--global--text--color--inverse);
+  --pf-v6-c-nav__link--m-current--Color: var(--pf-t--global--text--color--inverse);
+  --pf-v6-c-nav__link--hover--BackgroundColor: transparent;
+  --pf-v6-c-nav__link--m-current--BackgroundColor: transparent;
+}
+
+.spk-masthead-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pf-t--global--spacer--md);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.spk-masthead-logo {
+  height: 28px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.spk-masthead-divider {
+  width: 1px;
+  height: 22px;
+  background-color: var(--pf-t--global--border--color--nonstatus--gray--default);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.spk-masthead-title {
+  font-family: var(--pf-t--global--font--family--heading);
+  font-weight: var(--pf-t--global--font--weight--heading--default);
+  font-size: var(--pf-t--global--font--size--lg);
+  color: var(--pf-t--global--text--color--inverse);
+  white-space: nowrap;
+}
+
+.spk-masthead-search {
+  min-width: 240px;
+  max-width: 320px;
+}
+
+.spk-hero-section {
+  padding-block: var(--pf-t--global--spacer--2xl);
+}
+
+.spk-hero-search {
+  max-width: 680px;
+}
+
+.spk-callout {
+  border-left: 4px solid var(--pf-t--global--color--brand--default);
+  background-color: var(--pf-t--global--background--color--secondary--default);
+  padding: var(--pf-t--global--spacer--md);
+  border-radius: var(--pf-t--global--border--radius--small);
+}
 
 .spk-glossary-trigger {
   background: none;
@@ -11,13 +105,42 @@
   cursor: pointer;
 }
 
+.spk-stage-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--pf-t--global--spacer--sm);
+}
+
+@media (max-width: 1024px) {
+  .spk-stage-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .spk-stage-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .spk-stage-lit {
-  border-top: 3px solid var(--pf-t--global--color--brand--default);
+  border-top: 4px solid var(--pf-t--global--color--brand--default);
+  background-color: var(--pf-t--global--background--color--primary--default);
 }
 
 .spk-stage-unlit {
   background-color: var(--pf-t--global--background--color--secondary--default);
   color: var(--pf-t--global--text--color--subtle);
+}
+
+.spk-segment-selected {
+  border-top: 3px solid var(--pf-t--global--color--brand--default);
+}
+
+.spk-track-quote {
+  font-family: var(--pf-t--global--font--family--heading);
+  font-size: var(--pf-t--global--font--size--md);
+  line-height: 1.4;
 }
 
 .spk-rehearse-say {
@@ -31,10 +154,18 @@
   height: 100%;
 }
 
+.spk-sidebar-panel {
+  flex-basis: 320px;
+}
+
 @media print {
   .pf-v6-c-masthead,
   .spk-no-print {
     display: none !important;
+  }
+
+  .spk-page-canvas {
+    background-color: transparent !important;
   }
 
   .pf-v6-c-page__main-section {

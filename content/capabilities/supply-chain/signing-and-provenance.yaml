@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Signing and provenance
+concept: Cryptographically sign container images and build attestations using pipeline identity (keyless Sigstore) so
+  tampering or rogue builds are provably detected.
+features:
+  - tas/keyless-sigstore-signing
+hubs:
+  - hub: supply-chain-integrity
+    coverage: full
+outcomes:
+  risk: Proves every artifact came from an authorized CI pipeline without managing long-lived signing keys on laptops.
+  metric: Share of production images signed with verified build provenance.
+  effort: Keyless OIDC signing integrated into CI pipelines.
+  money: Eliminates manual signing key rotation and HSM key-management overhead.
+mitigates:
+  - T1525
+  - T1612
+labs:
+  - shift-left-cicd-scanning-signing
+tags:
+  - supply-chain
+owner: ralvares
+status: draft

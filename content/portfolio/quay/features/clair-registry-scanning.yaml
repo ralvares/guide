@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Quay with Clair at-rest image scanning
+summary: Automatically scans every image pushed to the registry and reports stored repositories, tags and package
+  vulnerabilities.
+stages:
+  - at-rest
+maturity: ga
+docs: https://docs.redhat.com/en/documentation/red_hat_quay/
+owner: ralvares
+status: draft

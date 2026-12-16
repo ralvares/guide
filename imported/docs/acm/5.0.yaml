@@ -1,0 +1,665 @@
+# source: https://github.com/stolostron/rhacm-docs.git (5.0_prod)
+# source_version: 5.0
+# imported: 2026-12-16
+# license: Apache-2.0 (Red Hat Documentation)
+# checksum: sha256:78980df2df976a43fef6adc8a75796d65a5cde822f409a196398f122a025a40b
+- id: governance/add_policy_policy_set
+  title: Add a policy to a policy set
+  headings: []
+  summary: .Procedure
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/add_policy_policy_set
+- id: governance/adv_template_process
+  title: Advanced template processing
+  headings: []
+  summary: "Important: Using hub cluster templates to propagate secrets or other sensitive data exposes the data in the
+    managed cluster namespace on the hub cluster, and on the managed clusters where that policy is distributed. Template
+    content expands within the policy, and policies are not"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/adv_template_process
+- id: governance/ansible_grc
+  title: Integrate with governance
+  headings: []
+  summary: .Prerequisites
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/ansible_grc
+- id: governance/cert_policy_ctrl
+  title: Certificate policy controller
+  headings: []
+  summary: When you create the certificate policy controller on your hub cluster, a replicated policy is created on your
+    managed cluster.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/cert_policy_ctrl
+- id: governance/cert_policy_parameters
+  title: Certificate policy controller schema and parameters
+  headings: []
+  summary: Certificate policy YAML file structure
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/cert_policy_parameters
+- id: governance/cleanup_resource_policy
+  title: Resource clean up for policies
+  headings: []
+  summary: "View the following descriptions of the values that can be used for the parameter:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/cleanup_resource_policy
+- id: governance/compliance_operator_policy
+  title: Compliance Operator policy
+  headings: []
+  summary: The Compliance Operator automates the inspection of numerous technical implementations and compare those
+    against certain aspects of industry standards, benchmarks, and baselines. The Compliance Operator is not an auditing
+    tool. To be compliant or certified with these various stan
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/compliance_operator_policy
+- id: governance/config_policy_ctrl
+  title: Configuration policy controller
+  headings: []
+  summary: During installation, the configuration policy controller is created on the managed cluster. The configuration
+    policy is provided in the policy-templates field of the policy on the hub cluster, and is propagated to the selected
+    managed clusters by the governance framework.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/config_policy_ctrl
+- id: governance/config_policy_parameters
+  title: Configuration policy YAML structure
+  headings: []
+  summary: Find the description of a field on your managed cluster.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/config_policy_parameters
+- id: governance/create_config_pol
+  title: Create configuration policies
+  headings: []
+  summary: "Required access: Cluster administrator"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/create_config_pol
+- id: governance/create_policy_automation_cli
+  title: Create a policy violation automation from the command line interface
+  headings: []
+  summary: .Prerequisites
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/create_policy_automation_cli
+- id: governance/create_policy_automation_console
+  title: Create a policy violation automation from the console
+  headings: []
+  summary: "Required access: Cluster administrator"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/create_policy_automation_console
+- id: governance/create_policy_console
+  title: Create a cluster security policy from the console
+  headings: []
+  summary: .Procedure . Log in to your Red Hat Advanced Cluster Management. . Go to the Governance page and click Create
+    policy. As you create your new policy from the console, a YAML file is also created in the YAML editor. . To view
+    the YAML editor, select the toggle at the beginning of t
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/create_policy_console
+- id: governance/create_policy_set
+  title: Create policy sets from the command line
+  headings: []
+  summary: "Important: You must create a placement for the policy set and have at least one policy that exists on your
+    cluster. When you create a policy set, you can add numerous policies."
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/create_policy_set
+- id: governance/delete_config_policy
+  title: Delete configuration policies
+  headings: []
+  summary: "Required access: Cluster administrator"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/delete_config_policy
+- id: governance/delete_policy
+  title: Delete a security policy
+  headings: []
+  summary: .Procedure
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/delete_policy
+- id: governance/delete_policy_set
+  title: Delete policy sets
+  headings: []
+  summary: .Procedure
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/delete_policy_set
+- id: governance/disable_policy
+  title: Disable security policies
+  headings: []
+  summary: .Procedure
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/disable_policy
+- id: governance/e8_scan_policy
+  title: E8 scan policy
+  headings: []
+  summary: The E8 scan policy is a Kubernetes configuration policy in Red Hat Advanced Cluster Management. OpenShift
+    supports the E8 scan policy.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/e8_scan_policy
+- id: governance/enable_standalone_hub_templating
+  title: Enable standalone hub cluster templating
+  headings: []
+  summary: "Required access: Cluster administrator"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/enable_standalone_hub_templating
+- id: governance/etcd_encryption_policy
+  title: etcd encryption policy
+  headings: []
+  summary: "Note: The etcd encryption policy only supports OpenShift 4 and later."
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/etcd_encryption_policy
+- id: governance/gatekeeper_operator/channels
+  title: Operator channels
+  headings: []
+  summary: With the stable channel, you can access the latest available version, whether it is an x-stream, y-stream, or
+    z-stream. The stable channel includes the latest version of the latest y-stream channel.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/gatekeeper_operator/channels
+- id: governance/gatekeeper_operator/config_gk_operator
+  title: Configure the
+  headings: []
+  summary: "Required access: Cluster administrator"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/gatekeeper_operator/config_gk_operator
+- id: governance/gatekeeper_operator/create_gk_policy_console
+  title: Create a Gatekeeper policy from the console
+  headings: []
+  summary: "Required access: Cluster administrator"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/gatekeeper_operator/create_gk_policy_console
+- id: governance/gatekeeper_operator/delete_gk_policy
+  title: Delete policy
+  headings: []
+  summary: "Required access: Cluster administrator"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/gatekeeper_operator/delete_gk_policy
+- id: governance/gatekeeper_operator/disable_gk_policy
+  title: Disable policy
+  headings: []
+  summary: "Required access: Cluster administrator"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/gatekeeper_operator/disable_gk_policy
+- id: governance/gatekeeper_operator/general_support
+  title: General support
+  headings: []
+  summary: "To understand the support you receive from the , see the following list:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/gatekeeper_operator/general_support
+- id: governance/gatekeeper_operator/gk_operator_overview
+  title: overview
+  headings: []
+  summary: Deploy and check Gatekeeper ConstraintTemplates and constraints on managed clusters by using the Red Hat
+    Advanced Cluster Management policy integration. Enforce Kubernetes custom resource definition-based policies that
+    run with your Open Policy Agent (OPA). Evaluate Kubernetes re
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/gatekeeper_operator/gk_operator_overview
+- id: governance/gatekeeper_operator/gk_policy_constraints
+  title: Integrate Gatekeeper constraints and constraint templates
+  headings: []
+  summary: .Procedure
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/gatekeeper_operator/gk_policy_constraints
+- id: governance/gatekeeper_operator/manage_gk
+  title: Manage the installation policies
+  headings: []
+  summary: "Required access: Cluster administrator"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/gatekeeper_operator/manage_gk
+- id: governance/gatekeeper_operator/remove_gk_constraints
+  title: Remove Gatekeeper constraints
+  headings: []
+  summary: "Required access: Cluster administrator"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/gatekeeper_operator/remove_gk_constraints
+- id: governance/gatekeeper_operator/remove_gk_instance
+  title: Remove Gatekeeper instance
+  headings: []
+  summary: "Required access: Cluster administrator"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/gatekeeper_operator/remove_gk_instance
+- id: governance/gatekeeper_operator/remove_gk_operator
+  title: Remove the
+  headings: []
+  summary: "Required access: Cluster administrator"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/gatekeeper_operator/remove_gk_operator
+- id: governance/gatekeeper_operator/update_gk
+  title: Update Gatekeeper and the
+  headings: []
+  summary: "Required access: Cluster administrator"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/gatekeeper_operator/update_gk
+- id: governance/gatekeeper_operator/view_gk_policy
+  title: View the policy
+  headings: []
+  summary: "Required access: Cluster administrator"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/gatekeeper_operator/view_gk_policy
+- id: governance/generate_pol_operator_install
+  title: Generate a policy that installs the Compliance Operator
+  headings: []
+  summary: .Procedure
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/generate_pol_operator_install
+- id: governance/granting_addon_permissions
+  title: Grant permissions for standalone hub cluster templating
+  headings: []
+  summary: The add-on group uses the naming format
+    system:open-cluster-management:cluster:<clustername>:addon:governance-standalone-hub-templating, where <clustername>
+    represents your managed cluster name.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/granting_addon_permissions
+- id: governance/grc_arch
+  title: Architecture and components
+  headings: []
+  summary: "The following diagram shows the governance architecture:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/grc_arch
+- id: governance/grc_arch_components
+  title: Governance architecture components
+  headings: []
+  summary: "Governance policy framework::"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/grc_arch_components
+- id: governance/grc_automation_config
+  title: Governance automation configuration
+  headings: []
+  summary: "Manual run:: Manually set this automation to run once. After the automation runs, it is set to disabled. Note:
+    You can only select Manual run mode when the schedule frequency is disabled."
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/grc_automation_config
+- id: governance/grc_dashboard
+  title: Governance dashboard
+  headings: []
+  summary: Governance page
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/grc_dashboard
+- id: governance/grc_intro
+  title: Governance framework overview
+  headings: []
+  summary: Policy deployment strategy Policy controllers overview Template processing in policies Policy controller
+    advanced configuration Supported policies Policy dependencies Governance dashboard overview Policy Generator
+    integration
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/grc_intro
+- id: governance/hub_policy_framework
+  title: Hub cluster policy framework
+  headings: []
+  summary: You can create a Policy resource in any namespace on the hub cluster except the managed cluster namespaces. If
+    you create a policy in a managed cluster namespace, it is deleted by Red Hat Advanced Cluster Management. Each Red
+    Hat Advanced Cluster Management policy can be organize
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/hub_policy_framework
+- id: governance/image_vuln_policy
+  title: Image vulnerability policy
+  headings: []
+  summary: The image vulnerability policy is checked by the Kubernetes configuration policy controller.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/image_vuln_policy
+- id: governance/install_operator
+  title: Create an operator policy to install an operator
+  headings: []
+  summary: .Procedure
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/install_operator
+- id: governance/integrate_policy_generator
+  title: Policy Generator integration
+  headings: []
+  summary: .Additional resources
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/integrate_policy_generator
+- id: governance/main
+  title: Governance
+  headings: []
+  summary: Governance
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/main
+- id: governance/manage_operator
+  title: Deploy operators using policies
+  headings: []
+  summary: .Prerequisites
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/manage_operator
+- id: governance/manage_policies
+  title: Create security policies
+  headings: []
+  summary: "Required access: Cluster administrator"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/manage_policies
+- id: governance/master
+  title: Governance
+  headings: []
+  summary: Governance
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/master
+- id: governance/memory_policy
+  title: Memory usage policy
+  headings: []
+  summary: "Memory usage policy YAML sample:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/memory_policy
+- id: governance/namespace_policy
+  title: Namespace policy
+  headings: []
+  summary: "Namespace policy YAML sample:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/namespace_policy
+- id: governance/object_selector_raw_templates
+  title: Object selectors and raw templates
+  headings: []
+  summary: "Configuration policy objectSelector:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/object_selector_raw_templates
+- id: governance/ocp_cis_policy
+  title: OpenShift CIS scan policy
+  headings: []
+  summary: An OpenShift CIS scan policy is a Kubernetes configuration policy in Red Hat Advanced Cluster Management.
+    OpenShift supports OpenShift CIS scan policies.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/ocp_cis_policy
+- id: governance/operator_pol_ctrl
+  title: Operator policy controller
+  headings: []
+  summary: You can also distribute an operator policy to managed clusters by using the governance framework and adding the
+    policy to the policy-templates field of a policy on the hub cluster.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/operator_pol_ctrl
+- id: governance/opp_policyset
+  title: Red Hat OpenShift Platform Plus policy set
+  headings: []
+  summary: The OpenShift Platform Plus policy set contains two PolicySets that are deployed. The OpenShift Plus policy set
+    applies multiple policies that are set to install OpenShift Platform Plus products. The Red Hat Advanced Cluster
+    Security secured cluster services and the Compliance Op
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/opp_policyset
+- id: governance/opp_policyset_install
+  title: Red Hat OpenShift Platform Plus installation
+  headings: []
+  summary: .Procedure
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/opp_policyset_install
+- id: governance/pod_policy
+  title: Pod policy
+  headings: []
+  summary: "Pod policy YAML sample:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/pod_policy
+- id: governance/pol_deploy_ext_tools
+  title: Policy deployment with external tools
+  headings: []
+  summary: Deployment workflow
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/pol_deploy_ext_tools
+- id: governance/policy_adv_config_api_server_rate
+  title: Configure API server request rate
+  headings: []
+  summary: The client-qps and client-burst annotations control the rate of requests the configuration policy controller
+    makes to the Kubernetes API server on each managed cluster. Apply these annotations to the ManagedClusterAddOn named
+    config-policy-controller in the managed cluster namesp
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/policy_adv_config_api_server_rate
+- id: governance/policy_adv_config_config_policy_concurrency
+  title: Configure configuration policy controller concurrency
+  headings: []
+  summary: The policy-evaluation-concurrency annotation controls how many configuration policies the controller evaluates
+    concurrently on each managed cluster. Apply this annotation to the ManagedClusterAddOn named
+    config-policy-controller in the managed cluster namespace on the hub cluster
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/policy_adv_config_config_policy_concurrency
+- id: governance/policy_adv_config_debug_log
+  title: Configure debug log
+  headings: []
+  summary: When you configure and collect debug logs for each policy controller, you can adjust the log level.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/policy_adv_config_debug_log
+- id: governance/policy_adv_config_framework_concurrency
+  title: Configure governance framework concurrency
+  headings: []
+  summary: The policy-evaluation-concurrency annotation controls how many policies the governance framework evaluates
+    concurrently on each managed cluster. Apply this annotation to the ManagedClusterAddOn named
+    governance-policy-framework in the managed cluster namespace on the hub cluster.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/policy_adv_config_framework_concurrency
+- id: governance/policy_adv_config_governance_metrics
+  title: Governance metrics
+  headings: []
+  summary: Use these metrics to monitor policy compliance across the fleet and to assess configuration policy evaluation
+    performance on managed clusters. Hub metrics (policygovernanceinfo) track root and propagated policies. Managed
+    cluster metrics (clusterpolicygovernanceinfo) track policy
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/policy_adv_config_governance_metrics
+- id: governance/policy_adv_config_verify_changes
+  title: Verify configuration changes
+  headings: []
+  summary: .Procedure
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/policy_adv_config_verify_changes
+- id: governance/policy_cli_tool
+  title: Command line policytools overview
+  headings: []
+  summary: "template-resolver:: The template-resolver is a subcommand for policytools that resolves managed cluster and
+    hub cluster templates that are embedded in policies. The template-resolver reads from either a file, or from
+    standard input."
+  tech_preview: true
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/policy_cli_tool
+- id: governance/policy_controllers_intro
+  title: Policy controllers overview
+  headings: []
+  summary: "Policy controllers check for policy violations, and can make the cluster status compliant if the controller
+    supports the enforcement feature. View the following topics to learn more about the following policy controllers:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/policy_controllers_intro
+- id: governance/policy_ctrl_adv_config
+  title: Policy controller advanced configuration
+  headings: []
+  summary: .Additional resources
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/policy_ctrl_adv_config
+- id: governance/policy_dependencies
+  title: Policy dependencies
+  headings: []
+  summary: You can use policy dependencies to control the ordering of how objects are applied. For example, if you have a
+    policy for an operator and another policy for a resource that the operator manages, you can set a dependency on the
+    second policy so that it does not attempt to create t
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/policy_dependencies
+- id: governance/policy_deployment
+  title: Policy deployment strategy
+  headings: []
+  summary: Deployment options
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/policy_deployment
+- id: governance/policy_generator
+  title: Policy Generator configuration
+  headings: []
+  summary: Policy Generator capabilities
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/policy_generator
+- id: governance/policy_set_ctrl
+  title: Policy set controller
+  headings: []
+  summary: "Additionally, when a policy is a part of multiple policy sets, existing and new Placement resources remain in
+    the policy. When a user removes a policy from the policy set, the policy is not applied to the cluster that is
+    selected in the policy set, but the placements remain. The "
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/policy_set_ctrl
+- id: governance/psp_policy
+  title: Pod security policy (Deprecated)
+  headings: []
+  summary: "Pod security policy YAML sample:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/psp_policy
+- id: governance/role_policy
+  title: Role policy
+  headings: []
+  summary: "Role policy YAML sample:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/role_policy
+- id: governance/rolebinding_policy
+  title: Role binding policy
+  headings: []
+  summary: "Role binding policy YAML sample:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/rolebinding_policy
+- id: governance/scc_policy
+  title: Security Context Constraints policy
+  headings: []
+  summary: "SCC policy YAML sample:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/scc_policy
+- id: governance/supported_policies
+  title: Supported policies catalog
+  headings: []
+  summary: Table of sample configuration policies
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/supported_policies
+- id: governance/template_function_autoindent
+  title: autoindent
+  headings: []
+  summary: "View the following example of the configuration policy that uses the autoindent function:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_autoindent
+- id: governance/template_function_base64dec
+  title: base64dec
+  headings: []
+  summary: "View the following syntax for the function:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_base64dec
+- id: governance/template_function_base64enc
+  title: base64enc
+  headings: []
+  summary: "View the following syntax for the function:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_base64enc
+- id: governance/template_function_copy_configmap_data
+  title: copyConfigMapData
+  headings: []
+  summary: "View the following sample of the function:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_copy_configmap_data
+- id: governance/template_function_copy_secret_data
+  title: copySecretData
+  headings: []
+  summary: "View the following sample of the function:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_copy_secret_data
+- id: governance/template_function_from_cluster_claim
+  title: fromClusterClaim
+  headings: []
+  summary: "View the following syntax for the function:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_from_cluster_claim
+- id: governance/template_function_from_configmap
+  title: fromConfigMap
+  headings: []
+  summary: "View the following syntax for the function:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_from_configmap
+- id: governance/template_function_from_secret
+  title: fromSecret
+  headings: []
+  summary: "View the following syntax for the function:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_from_secret
+- id: governance/template_function_from_yaml
+  title: fromYaml
+  headings: []
+  summary: "View the following example of the configuration policy that uses the fromYaml function:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_from_yaml
+- id: governance/template_function_get_nodes_exact_roles
+  title: getNodesWithExactRoles
+  headings: []
+  summary: 'View the following sample function where you are selecting "infra" nodes and ignoring the storage nodes:'
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_get_nodes_exact_roles
+- id: governance/template_function_has_nodes_exact_roles
+  title: hasNodesWithExactRoles
+  headings: []
+  summary: "View the following sample of the function:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_has_nodes_exact_roles
+- id: governance/template_function_indent
+  title: indent
+  headings: []
+  summary: "View the following syntax for the function:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_indent
+- id: governance/template_function_lookup
+  title: lookup
+  headings: []
+  summary: "If the requested resource does not exist, an empty map is returned. If the resource does not exist and the
+    value is provided to another template function, you might get the following error: invalid value; expected string."
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_lookup
+- id: governance/template_function_lookup_cluster_claim
+  title: lookupClusterClaim
+  headings: []
+  summary: "View the following example of the configuration policy that enforces a Kubernetes resource on the target
+    managed cluster:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_lookup_cluster_claim
+- id: governance/template_function_protect
+  title: protect
+  headings: []
+  summary: "View the following example of the configuration policy that uses the protect function:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_protect
+- id: governance/template_function_skip_object
+  title: skipObject
+  headings: []
+  summary: "View the following example that selects objects that have the label foo: bar, but skips objects that have a
+    name with the suffix -prod:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_skip_object
+- id: governance/template_function_sprig
+  title: Sprig open source
+  headings: []
+  summary: "View the following table:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_sprig
+- id: governance/template_function_to_bool
+  title: toBool
+  headings: []
+  summary: "View the following syntax for the function:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_to_bool
+- id: governance/template_function_to_int
+  title: toInt
+  headings: []
+  summary: "View the following syntax for the function:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_to_int
+- id: governance/template_function_to_literal
+  title: toLiteral
+  headings: []
+  summary: "Run the following function to remove quotation marks from the key parameter value:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_to_literal
+- id: governance/template_function_to_yaml
+  title: toYaml
+  headings: []
+  summary: "View the following example of the configuration policy that uses the toYaml function:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_function_to_yaml
+- id: governance/template_functions
+  title: Template functions
+  headings: []
+  summary: If you use the generic function, lookup, which is more advanced, familiarize yourself with the YAML structure
+    of the resource that is being looked up. In addition to these functions, utility functions such as base64enc,
+    base64dec, indent, autoindent, toInt, toBool, and more are a
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_functions
+- id: governance/template_support_intro
+  title: Template processing in policies
+  headings: []
+  summary: A policy definition can contain both hub cluster and managed cluster templates. Hub cluster templates are
+    processed first on the hub cluster, then the policy definition with resolved hub cluster templates is propagated to
+    the target clusters. A controller on the managed cluster p
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/template_support_intro
+- id: governance/view_policy_cli
+  title: View your security policy from the command line
+  headings: []
+  summary: ".Procedure . View details for a specific security policy by running the following command:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/view_policy_cli
+- id: governance/view_policy_console
+  title: View your security policy from the console
+  headings: []
+  summary: ".Procedure . Navigate to the Governance page to view a table list of your policies. Note: You can filter the
+    table list of your policies by selecting the Policies tab or Cluster violations tab."
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/view_policy_console

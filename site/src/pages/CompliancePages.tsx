@@ -7,6 +7,8 @@ import {
   CardFooter,
   CardTitle,
   Content,
+  Flex,
+  FlexItem,
   Gallery,
   GalleryItem,
   Label,
@@ -14,13 +16,18 @@ import {
   List,
   ListItem,
   PageSection,
+  SearchInput,
   Spinner,
   Stack,
   StackItem,
+  Tab,
+  Tabs,
+  TabTitleText,
   Title,
 } from '@patternfly/react-core';
 import { ExternalLinkAltIcon } from '@patternfly/react-icons';
-import { useEffect, useState } from 'react';
+import { Table, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { OptionalBlocks } from '../blocks';
 import { NodeMetaBar } from '../components/NodeMetaBar';
@@ -31,91 +38,429 @@ import type { BuiltFrameworkPage, BuiltRegulationRegionPage } from '../types/gen
 
 export function FrameworksPage() {
   const { catalog, buildHref } = useApp();
+  const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState(0);
+  const [fwPages, setFwPages] = useState<BuiltFrameworkPage[]>([]);
+  const [loadingAll, setLoadingAll] = useState(true);
+  const [filterText, setFilterText] = useState('');
+
+  useEffect(() => {
+    if (!catalog) return;
+    let active = true;
+    setLoadingAll(true);
+    Promise.all(catalog.frameworks.map((f) => loadFrameworkPage(f.id)))
+      .then((pages) => {
+        if (active) {
+          setFwPages(pages);
+          setLoadingAll(false);
+        }
+      })
+      .catch(() => {
+        if (active) setLoadingAll(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [catalog]);
+
+  const resLabels = useMemo(
+    () => new Map((catalog?.vocab.resolution ?? []).map((r) => [r.key, r.label])),
+    [catalog],
+  );
+
+  // Build Cross-Framework Hub Overlap Matrix & flat list of all controls
+  const { allControls, hubRows } = useMemo(() => {
+    const flat: {
+      id: string;
+      framework: string;
+      frameworkName: string;
+      key: string;
+      title: string;
+      hub: string;
+      hubName: string;
+      resolution: string;
+      relation: string;
+    }[] = [];
+    const hubsMap = new Map<
+      string,
+      {
+        hubId: string;
+        hubName: string;
+        byFw: Map<string, { key: string; title: string }[]>;
+        regulations: Map<string, { id: string; region: string; name: string }>;
+        capabilities: Map<string, string>;
+      }
+    >();
+
+    for (const page of fwPages) {
+      for (const c of page.controls) {
+        flat.push({
+          id: c.id,
+          framework: page.id,
+          frameworkName: page.name,
+          key: c.key,
+          title: c.title,
+          hub: c.hub,
+          hubName: c.hub_name,
+          resolution: c.resolution,
+          relation: c.relation,
+        });
+        if (!hubsMap.has(c.hub)) {
+          hubsMap.set(c.hub, {
+            hubId: c.hub,
+            hubName: c.hub_name,
+            byFw: new Map(),
+            regulations: new Map(),
+            capabilities: new Map(),
+          });
+        }
+        const row = hubsMap.get(c.hub)!;
+        if (!row.byFw.has(page.id)) row.byFw.set(page.id, []);
+        row.byFw.get(page.id)!.push({ key: c.key, title: c.title });
+        for (const r of c.regulations) {
+          row.regulations.set(r.id, { id: r.id, region: r.region, name: r.aliases?.[0] ?? r.name });
+        }
+        for (const cap of c.capabilities) {
+          row.capabilities.set(cap.id, cap.name);
+        }
+      }
+    }
+    return {
+      allControls: flat,
+      hubRows: [...hubsMap.values()].sort((a, b) => a.hubName.localeCompare(b.hubName)),
+    };
+  }, [fwPages]);
+
+  const filteredControls = useMemo(() => {
+    const q = filterText.trim().toLowerCase();
+    if (!q) return allControls.slice(0, 120);
+    return allControls
+      .filter(
+        (c) =>
+          c.key.toLowerCase().includes(q) ||
+          c.title.toLowerCase().includes(q) ||
+          c.frameworkName.toLowerCase().includes(q) ||
+          c.hubName.toLowerCase().includes(q) ||
+          c.resolution.toLowerCase().includes(q),
+      )
+      .slice(0, 200);
+  }, [allControls, filterText]);
+
   if (!catalog) return null;
 
   return (
-    <PageSection>
-      <Stack hasGutter>
-        <StackItem>
-          <Title headingLevel="h1" size="2xl">
-            {strings.frameworksPage.heading}
-          </Title>
-        </StackItem>
+    <>
+      <PageSection className="spk-page-header">
+        <div className="spk-container">
+          <Stack hasGutter>
+            <StackItem>
+              <Title headingLevel="h1" size="2xl">
+                {strings.frameworksPage.heading}
+              </Title>
+              <Content>
+                <p>{strings.frameworksPage.subtitle}</p>
+              </Content>
+            </StackItem>
+            <StackItem>
+              <Tabs activeKey={activeTab} onSelect={(_e, k) => setActiveTab(Number(k))} aria-label={strings.frameworksPage.heading}>
+                <Tab
+                  eventKey={0}
+                  tabContentId="fw-tab-panel-0"
+                  title={
+                    <TabTitleText>
+                      {strings.frameworksPage.frameworksTab} ({catalog.frameworks.length})
+                    </TabTitleText>
+                  }
+                />
+                <Tab
+                  eventKey={1}
+                  tabContentId="fw-tab-panel-1"
+                  title={
+                    <TabTitleText>
+                      {strings.frameworksPage.overlapTab} ({hubRows.length})
+                    </TabTitleText>
+                  }
+                />
+                <Tab
+                  eventKey={2}
+                  tabContentId="fw-tab-panel-2"
+                  title={
+                    <TabTitleText>
+                      {strings.frameworksPage.allControlsTab} ({allControls.length})
+                    </TabTitleText>
+                  }
+                />
+                <Tab
+                  eventKey={3}
+                  tabContentId="fw-tab-panel-3"
+                  title={
+                    <TabTitleText>
+                      {strings.frameworksPage.regulationsTab} ({catalog.regulations.length})
+                    </TabTitleText>
+                  }
+                />
+              </Tabs>
+            </StackItem>
+          </Stack>
+        </div>
+      </PageSection>
 
-        <StackItem>
-          <Title headingLevel="h2" size="xl">
-            {strings.frameworksPage.frameworksTab}
-          </Title>
-          <Gallery hasGutter minWidths={{ default: '280px' }}>
-            {catalog.frameworks.map((fw) => (
-              <GalleryItem key={fw.id}>
-                <Card isFullHeight>
-                  <CardTitle>
-                    <Link to={buildHref(`/framework/${fw.id}`)}>{fw.name}</Link>
-                  </CardTitle>
+      <PageSection className="spk-page-canvas">
+        <div className="spk-container">
+          <div id="fw-tab-panel-0" role="tabpanel" hidden={activeTab !== 0}>
+          {activeTab === 0 && (
+            <Gallery hasGutter minWidths={{ default: '320px' }}>
+              {catalog.frameworks.map((fw) => (
+                <GalleryItem key={fw.id}>
+                  <Card isFullHeight>
+                    <CardTitle>
+                      <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsCenter' }}>
+                        <FlexItem>
+                          <Link to={buildHref(`/framework/${fw.id}`)}>{fw.name}</Link>
+                        </FlexItem>
+                        <FlexItem>
+                          <Label isCompact color="blue">
+                            {fw.control_count} {strings.frameworksPage.controlsCount}
+                          </Label>
+                        </FlexItem>
+                      </Flex>
+                    </CardTitle>
+                    <CardBody>
+                      <Stack hasGutter>
+                        <StackItem>
+                          <Content>
+                            <p>{fw.publisher} · v{fw.version}</p>
+                          </Content>
+                        </StackItem>
+                        {fw.scannable_by && fw.scannable_by.length > 0 && (
+                          <StackItem>
+                            <LabelGroup categoryName={strings.frameworksPage.scannableBy}>
+                              {fw.scannable_by.map((p) => (
+                                <Label key={p} isCompact color="green">
+                                  {p}
+                                </Label>
+                              ))}
+                            </LabelGroup>
+                          </StackItem>
+                        )}
+                        <StackItem>
+                          <LabelGroup>
+                            {fw.aliases.map((a) => (
+                              <Label key={a} isCompact variant="outline">
+                                {a}
+                              </Label>
+                            ))}
+                          </LabelGroup>
+                        </StackItem>
+                      </Stack>
+                    </CardBody>
+                    <CardFooter>
+                      <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }}>
+                        <FlexItem>
+                          <Link to={buildHref(`/framework/${fw.id}`)}>
+                            {strings.frameworksPage.allControlsTab} →
+                          </Link>
+                        </FlexItem>
+                        <FlexItem>
+                          <a href={fw.url} target="_blank" rel="noopener noreferrer">
+                            {strings.search.officialDocs} <ExternalLinkAltIcon />
+                          </a>
+                        </FlexItem>
+                      </Flex>
+                    </CardFooter>
+                  </Card>
+                </GalleryItem>
+              ))}
+            </Gallery>
+          )}
+          </div>
+
+          <div id="fw-tab-panel-1" role="tabpanel" hidden={activeTab !== 1}>
+          {activeTab === 1 && (
+            <Card>
+              <CardBody>
+                {loadingAll ? (
+                  <Spinner aria-label={strings.loading} />
+                ) : (
+                  <div style={{ overflowX: 'auto' }}>
+                    <Table variant="compact" aria-label={strings.frameworksPage.overlapTab}>
+                      <Thead>
+                        <Tr>
+                          <Th>{strings.frameworksPage.hubLabel}</Th>
+                          {fwPages.map((fw) => (
+                            <Th key={fw.id}>
+                              <Link to={buildHref(`/framework/${fw.id}`)}>{fw.aliases[0] ?? fw.name}</Link>
+                            </Th>
+                          ))}
+                          <Th>{strings.frameworksPage.regulationsTab}</Th>
+                        </Tr>
+                      </Thead>
+                      <Tbody>
+                        {hubRows.map((row) => (
+                          <Tr key={row.hubId}>
+                            <Td dataLabel={strings.frameworksPage.hubLabel}>
+                              <strong>{row.hubName}</strong>
+                              <div>
+                                <small>{row.capabilities.size} capabilities</small>
+                              </div>
+                            </Td>
+                            {fwPages.map((fw) => {
+                              const items = row.byFw.get(fw.id) ?? [];
+                              return (
+                                <Td key={fw.id} dataLabel={fw.aliases[0] ?? fw.name}>
+                                  {items.length === 0 ? (
+                                    <span>—</span>
+                                  ) : (
+                                    <LabelGroup numLabels={3}>
+                                      {items.map((c) => (
+                                        <Label
+                                          key={c.key}
+                                          isCompact
+                                          variant="outline"
+                                          onClick={() =>
+                                            navigate(buildHref(`/control/${fw.id}/${encodeURIComponent(c.key)}`))
+                                          }
+                                        >
+                                          {c.key}
+                                        </Label>
+                                      ))}
+                                    </LabelGroup>
+                                  )}
+                                </Td>
+                              );
+                            })}
+                            <Td dataLabel={strings.frameworksPage.regulationsTab}>
+                              <LabelGroup numLabels={3}>
+                                {[...row.regulations.values()].map((r) => (
+                                  <Label
+                                    key={r.id}
+                                    isCompact
+                                    color="blue"
+                                    onClick={() =>
+                                      navigate(buildHref(`/regulation/${r.region}/${r.id.split('/')[1]}`))
+                                    }
+                                  >
+                                    {r.name}
+                                  </Label>
+                                ))}
+                              </LabelGroup>
+                            </Td>
+                          </Tr>
+                        ))}
+                      </Tbody>
+                    </Table>
+                  </div>
+                )}
+              </CardBody>
+            </Card>
+          )}
+          </div>
+
+          <div id="fw-tab-panel-2" role="tabpanel" hidden={activeTab !== 2}>
+          {activeTab === 2 && (
+            <Stack hasGutter>
+              <StackItem>
+                <SearchInput
+                  aria-label={strings.frameworksPage.filterControlsPlaceholder}
+                  placeholder={strings.frameworksPage.filterControlsPlaceholder}
+                  value={filterText}
+                  onChange={(_e, v) => setFilterText(v)}
+                  onClear={() => setFilterText('')}
+                />
+              </StackItem>
+              <StackItem>
+                <Card>
                   <CardBody>
-                    <Content>
-                      <p>{fw.publisher}</p>
+                    {loadingAll ? (
+                      <Spinner aria-label={strings.loading} />
+                    ) : (
+                      <Table variant="compact" aria-label={strings.frameworksPage.allControlsTab}>
+                        <Thead>
+                          <Tr>
+                            <Th>{strings.frameworksPage.frameworksTab}</Th>
+                            <Th>Control</Th>
+                            <Th>{strings.frameworksPage.hubLabel}</Th>
+                            <Th>{strings.frameworksPage.resolutionLabel}</Th>
+                          </Tr>
+                        </Thead>
+                        <Tbody>
+                          {filteredControls.map((c) => (
+                            <Tr key={c.id}>
+                              <Td dataLabel={strings.frameworksPage.frameworksTab}>{c.frameworkName}</Td>
+                              <Td dataLabel="Control">
+                                <Link to={buildHref(`/control/${c.framework}/${encodeURIComponent(c.key)}`)}>
+                                  <strong>{c.key}</strong> — {c.title}
+                                </Link>
+                              </Td>
+                              <Td dataLabel={strings.frameworksPage.hubLabel}>{c.hubName}</Td>
+                              <Td dataLabel={strings.frameworksPage.resolutionLabel}>
+                                <Label
+                                  isCompact
+                                  color={
+                                    c.resolution === 'automatic'
+                                      ? 'green'
+                                      : c.resolution === 'via-product'
+                                        ? 'blue'
+                                        : 'grey'
+                                  }
+                                >
+                                  {resLabels.get(c.resolution) ?? c.resolution}
+                                </Label>
+                              </Td>
+                            </Tr>
+                          ))}
+                        </Tbody>
+                      </Table>
+                    )}
+                  </CardBody>
+                </Card>
+              </StackItem>
+            </Stack>
+          )}
+          </div>
+
+          <div id="fw-tab-panel-3" role="tabpanel" hidden={activeTab !== 3}>
+          {activeTab === 3 && (
+            <Gallery hasGutter minWidths={{ default: '300px' }}>
+              {catalog.regulations.map((reg) => (
+                <GalleryItem key={reg.id}>
+                  <Card isFullHeight>
+                    <CardTitle>
+                      <Link to={buildHref(`/regulation/${reg.region}/${reg.id.split('/')[1]}`)}>
+                        {reg.name}
+                      </Link>
+                    </CardTitle>
+                    <CardBody>
                       <LabelGroup>
-                        <Label isCompact color="blue">
-                          {fw.control_count} {strings.frameworksPage.controlsCount}
+                        <Label isCompact color="teal">
+                          {reg.region.toUpperCase()}
                         </Label>
-                        {fw.aliases.map((a) => (
-                          <Label key={a} isCompact variant="outline">
-                            {a}
+                        {reg.in_force && (
+                          <Label isCompact variant="outline">
+                            {reg.in_force}
+                          </Label>
+                        )}
+                        {reg.segments.map((s) => (
+                          <Label key={s} isCompact variant="outline">
+                            {s}
                           </Label>
                         ))}
                       </LabelGroup>
-                    </Content>
-                  </CardBody>
-                  <CardFooter>
-                    <a href={fw.url} target="_blank" rel="noopener noreferrer">
-                      {strings.search.officialDocs} <ExternalLinkAltIcon />
-                    </a>
-                  </CardFooter>
-                </Card>
-              </GalleryItem>
-            ))}
-          </Gallery>
-        </StackItem>
-
-        <StackItem>
-          <Title headingLevel="h2" size="xl">
-            {strings.frameworksPage.regulationsTab}
-          </Title>
-          <Gallery hasGutter minWidths={{ default: '280px' }}>
-            {catalog.regulations.map((reg) => (
-              <GalleryItem key={reg.id}>
-                <Card isFullHeight>
-                  <CardTitle>
-                    <Link to={buildHref(`/regulation/${reg.region}/${reg.id.split('/')[1]}`)}>
-                      {reg.name}
-                    </Link>
-                  </CardTitle>
-                  <CardBody>
-                    <LabelGroup>
-                      <Label isCompact color="teal">
-                        {reg.region.toUpperCase()}
-                      </Label>
-                      {reg.segments.map((s) => (
-                        <Label key={s} isCompact variant="outline">
-                          {s}
-                        </Label>
-                      ))}
-                    </LabelGroup>
-                  </CardBody>
-                  <CardFooter>
-                    <a href={reg.url} target="_blank" rel="noopener noreferrer">
-                      {strings.search.officialDocs} <ExternalLinkAltIcon />
-                    </a>
-                  </CardFooter>
-                </Card>
-              </GalleryItem>
-            ))}
-          </Gallery>
-        </StackItem>
-      </Stack>
-    </PageSection>
+                    </CardBody>
+                    <CardFooter>
+                      <a href={reg.url} target="_blank" rel="noopener noreferrer">
+                        {strings.search.officialDocs} <ExternalLinkAltIcon />
+                      </a>
+                    </CardFooter>
+                  </Card>
+                </GalleryItem>
+              ))}
+            </Gallery>
+          )}
+          </div>
+        </div>
+      </PageSection>
+    </>
   );
 }
 
@@ -172,46 +517,54 @@ export function FrameworkDetailPage() {
   }
 
   return (
-    <PageSection>
-      <Stack hasGutter>
-        <StackItem>
-          <Breadcrumb>
-            <BreadcrumbItem>
-              <Link to={buildHref('/frameworks')}>{strings.nav.frameworks}</Link>
-            </BreadcrumbItem>
-            <BreadcrumbItem isActive>{fw.name}</BreadcrumbItem>
-          </Breadcrumb>
-        </StackItem>
-        <StackItem>
-          <Title headingLevel="h1" size="2xl">
-            {fw.name} ({fw.version})
-          </Title>
-          <Content>
-            <p>
-              {fw.publisher} ·{' '}
-              <a href={fw.url} target="_blank" rel="noopener noreferrer">
-                {strings.search.officialDocs} <ExternalLinkAltIcon />
-              </a>
-            </p>
-            {fw.license_note && <p>{fw.license_note}</p>}
-          </Content>
-          {fw.scannable_by && fw.scannable_by.length > 0 && (
-            <LabelGroup categoryName={strings.frameworksPage.scannableBy}>
-              {fw.scannable_by.map((p) => (
-                <Label key={p} isCompact color="blue">
-                  {p}
-                </Label>
-              ))}
-            </LabelGroup>
-          )}
-          <NodeMetaBar
-            file={fw.file}
-            owner={fw.owner}
-            status={fw.status}
-            reviewed={fw.reviewed}
-            stale={fw.stale}
-          />
-        </StackItem>
+    <>
+      <PageSection className="spk-page-header">
+        <div className="spk-container">
+          <Stack hasGutter>
+            <StackItem>
+              <Breadcrumb>
+                <BreadcrumbItem>
+                  <Link to={buildHref('/frameworks')}>{strings.nav.frameworks}</Link>
+                </BreadcrumbItem>
+                <BreadcrumbItem isActive>{fw.name}</BreadcrumbItem>
+              </Breadcrumb>
+            </StackItem>
+            <StackItem>
+              <Title headingLevel="h1" size="2xl">
+                {fw.name} ({fw.version})
+              </Title>
+              <Content>
+                <p>
+                  {fw.publisher} · {fw.controls.length} controls ·{' '}
+                  <a href={fw.url} target="_blank" rel="noopener noreferrer">
+                    {strings.search.officialDocs} <ExternalLinkAltIcon />
+                  </a>
+                </p>
+                {fw.license_note && <p>{fw.license_note}</p>}
+              </Content>
+              {fw.scannable_by && fw.scannable_by.length > 0 && (
+                <LabelGroup categoryName={strings.frameworksPage.scannableBy}>
+                  {fw.scannable_by.map((p) => (
+                    <Label key={p} isCompact color="blue">
+                      {p}
+                    </Label>
+                  ))}
+                </LabelGroup>
+              )}
+              <NodeMetaBar
+                file={fw.file}
+                owner={fw.owner}
+                status={fw.status}
+                reviewed={fw.reviewed}
+                stale={fw.stale}
+              />
+            </StackItem>
+          </Stack>
+        </div>
+      </PageSection>
+      <PageSection className="spk-page-canvas">
+        <div className="spk-container">
+          <Stack hasGutter>
 
         {[...byHub.entries()].map(([hubId, group]) => (
           <StackItem key={hubId}>
@@ -239,7 +592,9 @@ export function FrameworkDetailPage() {
           <OptionalBlocks node={fw as unknown as Record<string, unknown>} />
         </StackItem>
       </Stack>
-    </PageSection>
+        </div>
+      </PageSection>
+    </>
   );
 }
 
@@ -294,42 +649,50 @@ export function ControlDetailPage() {
   const resEntry = catalog?.vocab.resolution.find((r) => r.key === control.resolution);
 
   return (
-    <PageSection>
-      <Stack hasGutter>
-        <StackItem>
-          <Breadcrumb>
-            <BreadcrumbItem>
-              <Link to={buildHref('/frameworks')}>{strings.nav.frameworks}</Link>
-            </BreadcrumbItem>
-            <BreadcrumbItem>
-              <Link to={buildHref(`/framework/${fw.id}`)}>{fw.name}</Link>
-            </BreadcrumbItem>
-            <BreadcrumbItem isActive>{control.key}</BreadcrumbItem>
-          </Breadcrumb>
-        </StackItem>
+    <>
+      <PageSection className="spk-page-header">
+        <div className="spk-container">
+          <Stack hasGutter>
+            <StackItem>
+              <Breadcrumb>
+                <BreadcrumbItem>
+                  <Link to={buildHref('/frameworks')}>{strings.nav.frameworks}</Link>
+                </BreadcrumbItem>
+                <BreadcrumbItem>
+                  <Link to={buildHref(`/framework/${fw.id}`)}>{fw.name}</Link>
+                </BreadcrumbItem>
+                <BreadcrumbItem isActive>{control.key}</BreadcrumbItem>
+              </Breadcrumb>
+            </StackItem>
 
-        <StackItem>
-          <Title headingLevel="h1" size="2xl">
-            {fw.name} ({fw.version}) · {control.key}
-          </Title>
-          <Content>
-            <p>{control.title}</p>
-          </Content>
-          <LabelGroup>
-            <Label color={control.resolution === 'automatic' ? 'green' : control.resolution === 'via-product' ? 'blue' : 'grey'}>
-              {strings.frameworksPage.resolutionLabel}: {resEntry?.label ?? control.resolution}
-            </Label>
-            <Label variant="outline">
-              {strings.frameworksPage.hubLabel}: {control.hub_name}
-            </Label>
-            <Label variant="outline">
-              {strings.frameworksPage.relationLabel}: {strings.enums.relation[control.relation]}
-            </Label>
-          </LabelGroup>
-          {control.stub && (
-            <Alert isInline variant="warning" title={strings.frameworksPage.stubNotice} />
-          )}
-        </StackItem>
+            <StackItem>
+              <Title headingLevel="h1" size="2xl">
+                {fw.name} ({fw.version}) · {control.key}
+              </Title>
+              <Content>
+                <p>{control.title}</p>
+              </Content>
+              <LabelGroup>
+                <Label color={control.resolution === 'automatic' ? 'green' : control.resolution === 'via-product' ? 'blue' : 'grey'}>
+                  {strings.frameworksPage.resolutionLabel}: {resEntry?.label ?? control.resolution}
+                </Label>
+                <Label variant="outline">
+                  {strings.frameworksPage.hubLabel}: {control.hub_name}
+                </Label>
+                <Label variant="outline">
+                  {strings.frameworksPage.relationLabel}: {strings.enums.relation[control.relation]}
+                </Label>
+              </LabelGroup>
+              {control.stub && (
+                <Alert isInline variant="warning" title={strings.frameworksPage.stubNotice} />
+              )}
+            </StackItem>
+          </Stack>
+        </div>
+      </PageSection>
+      <PageSection className="spk-page-canvas">
+        <div className="spk-container">
+          <Stack hasGutter>
 
         {(control.other_controls.length > 0 || control.regulations.length > 0) && (
           <StackItem>
@@ -420,7 +783,9 @@ export function ControlDetailPage() {
           </StackItem>
         )}
       </Stack>
-    </PageSection>
+        </div>
+      </PageSection>
+    </>
   );
 }
 
@@ -473,44 +838,52 @@ export function RegulationDetailPage() {
   }
 
   return (
-    <PageSection>
-      <Stack hasGutter>
-        <StackItem>
-          <Breadcrumb>
-            <BreadcrumbItem>
-              <Link to={buildHref('/frameworks')}>{strings.nav.frameworks}</Link>
-            </BreadcrumbItem>
-            <BreadcrumbItem isActive>{reg.name}</BreadcrumbItem>
-          </Breadcrumb>
-        </StackItem>
-        <StackItem>
-          <Title headingLevel="h1" size="2xl">
-            {reg.name}
-          </Title>
-          <LabelGroup>
-            <Label color="teal">{reg.region.toUpperCase()}</Label>
-            {reg.segments.map((s) => (
-              <Label key={s} variant="outline">
-                {s}
-              </Label>
-            ))}
-            {reg.in_force && <Label variant="outline">{reg.in_force}</Label>}
-          </LabelGroup>
-          <Content>
-            <p>
-              <a href={reg.url} target="_blank" rel="noopener noreferrer">
-                {strings.search.officialDocs} <ExternalLinkAltIcon />
-              </a>
-            </p>
-          </Content>
-          <NodeMetaBar
-            file={reg.file}
-            owner={reg.owner}
-            status={reg.status}
-            reviewed={reg.reviewed}
-            stale={reg.stale}
-          />
-        </StackItem>
+    <>
+      <PageSection className="spk-page-header">
+        <div className="spk-container">
+          <Stack hasGutter>
+            <StackItem>
+              <Breadcrumb>
+                <BreadcrumbItem>
+                  <Link to={buildHref('/frameworks')}>{strings.nav.frameworks}</Link>
+                </BreadcrumbItem>
+                <BreadcrumbItem isActive>{reg.name}</BreadcrumbItem>
+              </Breadcrumb>
+            </StackItem>
+            <StackItem>
+              <Title headingLevel="h1" size="2xl">
+                {reg.name}
+              </Title>
+              <LabelGroup>
+                <Label color="teal">{reg.region.toUpperCase()}</Label>
+                {reg.segments.map((s) => (
+                  <Label key={s} variant="outline">
+                    {s}
+                  </Label>
+                ))}
+                {reg.in_force && <Label variant="outline">{reg.in_force}</Label>}
+              </LabelGroup>
+              <Content>
+                <p>
+                  <a href={reg.url} target="_blank" rel="noopener noreferrer">
+                    {strings.search.officialDocs} <ExternalLinkAltIcon />
+                  </a>
+                </p>
+              </Content>
+              <NodeMetaBar
+                file={reg.file}
+                owner={reg.owner}
+                status={reg.status}
+                reviewed={reg.reviewed}
+                stale={reg.stale}
+              />
+            </StackItem>
+          </Stack>
+        </div>
+      </PageSection>
+      <PageSection className="spk-page-canvas">
+        <div className="spk-container">
+          <Stack hasGutter>
 
         {reg.hub_details.map((h) => (
           <StackItem key={h.id}>
@@ -551,6 +924,8 @@ export function RegulationDetailPage() {
           <OptionalBlocks node={reg as unknown as Record<string, unknown>} />
         </StackItem>
       </Stack>
-    </PageSection>
+        </div>
+      </PageSection>
+    </>
   );
 }

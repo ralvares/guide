@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../schemas/resource.schema.json
+title: Red Hat Interactive Security Demos
+url: https://www.redhat.com/en/interactive-experiences/kiosk/security
+read_this_if: Use these clickable browser demos when you want to show Red Hat security capabilities live without
+  spinning up a cluster.
+tracks:
+  - vulnerability-management
+  - software-supply-chain
+  - threat-detection-and-forensics
+  - compliance-and-audit
+audiences:
+  - ciso
+  - it-director
+  - security-architect
+owner: ralvares
+status: draft

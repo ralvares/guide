@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: OpenShift Lightspeed querying ACS security data
+summary: Allows teams to query cluster security posture and vulnerability data in plain language.
+stages:
+  - runtime
+maturity: verify
+support: Verify current Lightspeed + ACS integration maturity before committing to production timelines.
+docs: https://docs.redhat.com/en/documentation/openshift_lightspeed/
+owner: ralvares
+status: draft

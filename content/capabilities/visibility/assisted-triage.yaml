@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Assisted security triage and exploration
+concept: Query cluster vulnerability and security posture data in plain language to speed up triage and exploration.
+features:
+  - lightspeed/acs-natural-language-query
+hubs:
+  - hub: asset-inventory
+    coverage: partial
+outcomes:
+  risk: Shortens investigation time for operators who do not memorize complex query syntax.
+  metric: Time from question to actionable cluster security summary.
+  effort: Optional AI assistant layered on existing ACS security telemetry.
+  money: Improves analyst productivity without replacing core security engines.
+owner: ralvares
+status: draft

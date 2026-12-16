@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Writing network policies is hard. Can you help?
+answer: ACS Network Graph watches live pod-to-pod traffic and automatically generates and simulates least-privilege
+  Kubernetes NetworkPolicies for you to review before enforcing.
+capabilities:
+  - policy-generation-from-traffic
+intent: how-to-roll-out
+say_it_like_this: Instead of guessing port numbers and breaking apps, let ACS observe real traffic and draft the policies for you.
+variants:
+  - generate kubernetes network policies automatically
+  - acs network policy simulator
+difficulty: basic
+owner: ralvares
+status: draft

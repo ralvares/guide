@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Would we notice if someone changed files on a node?
+answer: The File Integrity Operator runs continuous AIDE checks across every node and alerts immediately if protected
+  host OS files change unexpectedly.
+capabilities:
+  - host-file-integrity
+intent: compliance
+say_it_like_this: A tamper-evident seal on your node files — satisfying a classic PCI DSS and DISA STIG requirement natively.
+variants:
+  - file integrity monitoring aide openshift
+  - pci fim requirement nodes
+difficulty: basic
+owner: ralvares
+status: draft

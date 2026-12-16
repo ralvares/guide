@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../../schemas/segment.schema.json
-name: "Cross-industry"
-hint: "All industries; no segment filter applied"
-owner: jdoe
+name: Cross-industry
+hint: All industries; no segment filter applied
+owner: ralvares
 status: draft

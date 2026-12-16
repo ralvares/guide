@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schemas/resource.schema.json
+title: CNCF Cloud Native Security Whitepaper v2
+url: https://contribute.cncf.io/community/tags/security-and-compliance/publications/security-whitepaper/
+read_this_if: Read this for the vendor-neutral lifecycle model (Develop, Distribute, Deploy, Runtime) behind this kit.
+tracks:
+  - vulnerability-management
+  - software-supply-chain
+audiences:
+  - security-architect
+  - ciso
+owner: ralvares
+status: draft

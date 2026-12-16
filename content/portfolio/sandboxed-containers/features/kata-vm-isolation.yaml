@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Kata VM-level per-pod isolation
+summary: Isolates untrusted or sensitive pods inside dedicated lightweight virtual machines with separate kernels.
+stages:
+  - runtime
+maturity: ga
+docs: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/
+owner: ralvares
+status: draft
+docs_ref: ocp-5.0:sandboxed_containers/about-openshift-sandboxed-containers

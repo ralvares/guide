@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: GitOps declarative cluster and policy reconstruction
+summary: Rebuilds cluster configurations, ACM PolicySets and workloads declaratively from version-controlled Git repositories.
+stages:
+  - platform
+  - evidence
+maturity: ga
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/
+owner: ralvares
+status: draft

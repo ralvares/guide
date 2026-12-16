@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: CSAF
+aliases:
+  - Common Security Advisory Framework
+definition: The open machine-readable JSON format Red Hat uses to publish authoritative security advisories and VEX
+  product verdicts.
+see_also:
+  - vex
+  - cve
+owner: ralvares
+status: draft

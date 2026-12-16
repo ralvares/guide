@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Workload compliance and cross-cloud fleet view
+summary: >-
+  Evaluates workload compliance policies (root, privileged, host mounts) across OpenShift, EKS, AKS and GKE
+  from one Central console.
+stages:
+  - deploy
+  - runtime
+maturity: ga
+docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
+owner: ralvares
+status: draft
+docs_ref: rhacs-5.0:operating/manage-compliance/compliance-feature-overview

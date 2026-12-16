@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Can we restrict system calls and SELinux further for high-risk apps?
+answer: Yes — the Security Profiles Operator records, distributes and enforces custom seccomp and SELinux profiles to
+  narrow the exact Linux kernel calls an app can make.
+capabilities:
+  - workload-restriction-profiles
+intent: how-it-works
+say_it_like_this: Think of seccomp as removing every button on the dashboard that an application never needs to press.
+variants:
+  - seccomp selinux security profiles operator
+  - restrict container syscalls
+difficulty: advanced
+owner: ralvares
+status: draft

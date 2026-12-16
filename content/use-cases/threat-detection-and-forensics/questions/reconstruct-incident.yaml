@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: We had an incident. Can we reconstruct what happened?
+answer: ACS captures exact process arguments and parent process trees per violation, OpenShift API audit logs show who
+  changed what and when, and NetObserv preserves network flow history.
+capabilities:
+  - investigation-trail
+intent: how-to-prove
+say_it_like_this: Even if the attacker deletes the pod, the process tree, user audit trail and network flows are already
+  preserved for your SOC.
+variants:
+  - container forensics incident reconstruction
+  - investigate compromised pod
+difficulty: intermediate
+owner: ralvares
+status: draft

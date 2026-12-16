@@ -2,11 +2,10 @@
 name: Security architect
 group: practitioner
 cares_about:
-  - Reference architecture and zero trust
-  - Segmentation model
-  - Integration with existing tools
-speak_in: "[FIXTURE] speak_in"
-avoid: "[FIXTURE] avoid"
-owner: jdoe
+  - Reference architecture and Zero Trust model
+  - Segmentation and isolation boundaries
+  - Integration with existing IdP, SIEM, vault and AppSec tools
+speak_in: Trust boundaries, control planes vs data planes, open standards (SPIFFE, Sigstore, OVN, OPA) and honest gaps.
+avoid: Hand-waving architecture limits or pretending Red Hat replaces every existing security tool.
+owner: ralvares
 status: draft
-x-fixture: true

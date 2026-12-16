@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schemas/framework.schema.json
+name: ISO/IEC 27001:2022 Annex A
+version: "2022"
+publisher: ISO/IEC
+url: https://www.iso.org/standard/27001
+aliases:
+  - ISO
+  - ISO 27001
+  - ISO27001
+license_note: Short control titles only; consult the official ISO/IEC 27001:2022 standard for full clause text.
+owner: ralvares
+status: draft

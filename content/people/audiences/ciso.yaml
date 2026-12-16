@@ -4,9 +4,9 @@ group: executive
 cares_about:
   - Lower and measurable risk
   - Regulatory exposure and board reporting
-  - Budget, consolidation, total cost
-speak_in: Risk, outcomes, timelines and money. One number beats ten features.
-avoid: CLI commands, YAML, product internals, feature lists.
+  - Budget, consolidation and time to detect
+speak_in: Risk, outcomes, timelines and money. One defensible number beats ten feature names.
+avoid: CLI commands, YAML snippets, low-level product internals and feature lists.
 first_demo_minutes: 5
-owner: jdoe
+owner: ralvares
 status: draft

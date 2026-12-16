@@ -1,12 +1,447 @@
-# source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/
+# source: https://github.com/openshift/openshift-docs.git (rhacs-docs-4.11)
 # source_version: 4.11
-# imported: 2026-01-01
-# license: Apache-2.0
-# checksum: sha256:850854985db6a9e450d747ce8c2352d08f737f981024879b147bc70cbf8ea3d5
-- id: operating/risk-ranking
-  title: Examine risk ranking across deployments
-  headings:
-    - Risk ranking
-  summary: Explains how ACS scores deployment risk from CVEs, exposure and privileges.
+# imported: 2026-12-16
+# license: Apache-2.0 (Red Hat Documentation)
+# checksum: sha256:5f2dc7ae93bbd9e4b0a608d3939845393370ba1d1e6a59fb8efa65caefd6fb7b
+- id: operating/audit-listening-endpoints
+  title: Auditing listening endpoints
+  headings: []
+  summary: Auditing listening endpoints
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/audit-listening-endpoints
+- id: operating/build-time-network-policy-tools
+  title: Build-time network policy tools
+  headings: []
+  summary: Build-time network policy tools
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/build-time-network-policy-tools
+- id: operating/compliance-operator-rhacs
+  title: Using the Compliance Operator with RHACS
+  headings: []
+  summary: Using the Compliance Operator with RHACS
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/compliance-operator-rhacs
+- id: operating/create-use-collections
+  title: Creating and using deployment collections
+  headings: []
+  summary: Managing RBAC in OpenShift Vulnerability reporting RE2 regular expression syntax
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/create-use-collections
+- id: operating/evaluate-security-risks
+  title: Evaluating security risks
+  headings: []
+  summary: Creating a security policy from the system policies view
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/evaluate-security-risks
+- id: operating/examine-images-for-vulnerabilities
+  title: Examining images for vulnerabilities
+  headings: []
+  summary: Use the OpenShift Scanner V4 to scan images, or configure an integration to use another supported scanner.
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/examine-images-for-vulnerabilities
+- id: operating/manage-compliance/compliance-feature-overview
+  title: Compliance feature overview
+  headings: []
+  summary: Compliance feature overview
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-compliance/compliance-feature-overview
+- id: operating/manage-compliance/using-openshift-compliance
+  title: Using OpenShift compliance
+  headings:
+    - To access the Compliance menu and API, a user must have at least read permissions for the Compliance resource and
+      read permissions for the Cluster resource. Additionally, to use email notifiers in the scan schedule
+      configuration, the user requires read permissions for the Integration resource.
+    - You can create and manage compliance scan schedules on the schedules page that meet your operational needs. You
+      can only have one schedule that scans the same profile on the same cluster.
+  summary: You can create and manage compliance scan schedules on the schedules page that meet your operational needs. You
+    can only have one schedule that scans the same profile on the same cluster.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-compliance/using-openshift-compliance
+- id: operating/manage-compliance/using-the-compliance-dashboard
+  title: Compliance Dashboard
+  headings: []
+  summary: Using the Compliance Operator with RHACS About security policies
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-compliance/using-the-compliance-dashboard
+- id: operating/manage-network-policies
+  title: Managing network policies
+  headings: []
+  summary: gathers all defined network policies from your orchestrator and provides tools to make these policies easier to use.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-network-policies
+- id: operating/manage-user-access/configure-short-lived-access
+  title: Configuring short-lived access
+  headings: []
+  summary: Configuring short-lived access
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-user-access/configure-short-lived-access
+- id: operating/manage-user-access/configuring-identity-providers/configure-google-workspace-identity
+  title: Configuring Google Workspace as an OIDC identity provider
+  headings: []
+  summary: Configuring Google Workspace as an OIDC identity provider
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-user-access/configuring-identity-providers/configure-google-workspace-identity
+- id: operating/manage-user-access/configuring-identity-providers/configure-ocp-oauth
+  title: Configuring OAuth server as an identity provider
+  headings: []
+  summary: Configuring OAuth server as an identity provider
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-user-access/configuring-identity-providers/configure-ocp-oauth
+- id: operating/manage-user-access/configuring-identity-providers/configure-okta-identity-cloud
+  title: Configuring Okta Identity Cloud as a SAML 2.0 identity provider
+  headings: []
+  summary: Configuring Okta Identity Cloud as a SAML 2.0 identity provider
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-user-access/configuring-identity-providers/configure-okta-identity-cloud
+- id: operating/manage-user-access/configuring-identity-providers/connecting-azure-ad-to-rhacs-using-sso-configuration
+  title: Connecting Azure AD to RHACS by using SSO configuration
+  headings: []
+  summary: Connecting Azure AD to RHACS by using SSO configuration
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-user-access/configuring-identity-providers/connecting-azure-ad-to-rhacs-using-sso-configuration
+- id: operating/manage-user-access/enable-pki-authentication
+  title: Enabling PKI authentication
+  headings: []
+  summary: Enabling PKI authentication
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-user-access/enable-pki-authentication
+- id: operating/manage-user-access/manage-role-based-access-control-3630
+  title: Managing RBAC in Red Hat Advanced Cluster Security for Kubernetes
+  headings: []
+  summary: "Beginning with version 3.63, OpenShift includes a scoped access control feature. You can configure
+    fine-grained and specific sets of permissions that define how a given OpenShift user or a group of users can
+    interact with OpenShift, the resources they can access, and the actions "
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-user-access/manage-role-based-access-control-3630
+- id: operating/manage-user-access/remove-admin-user
+  title: Removing the admin user
+  headings: []
+  summary: In production environments, create an authentication provider and remove the admin user.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-user-access/remove-admin-user
+- id: operating/manage-user-access/understanding-authentication-providers
+  title: Understanding authentication providers
+  headings: []
+  summary: Understanding authentication providers
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-user-access/understanding-authentication-providers
+- id: operating/manage-user-access/understanding-multi-tenancy
+  title: Understanding multi-tenancy
+  headings: []
+  summary: Understanding multi-tenancy
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-user-access/understanding-multi-tenancy
+- id: operating/manage-vulnerabilities/common-vuln-management-tasks
+  title: Viewing and addressing vulnerabilities
+  headings: []
+  summary: Scanning virtual machines
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-vulnerabilities/common-vuln-management-tasks
+- id: operating/manage-vulnerabilities/field-trial
+  title: field-trial
+  headings:
+    - '[subs="attributes+"]'
+    - // Undefine attribute, so that any mistakes are easily spotted
+  summary: field-trial
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-vulnerabilities/field-trial
+- id: operating/manage-vulnerabilities/scan-rhcos-node-host
+  title: Scanning node hosts
+  headings: []
+  summary: Enabling Scanner V4 Scanner V4 settings for installing OpenShift for by using the Operator Scanner V4 settings
+    for installing OpenShift for by using Helm Scanner V4 settings for installing OpenShift for Kubernetes by using Helm
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-vulnerabilities/scan-rhcos-node-host
+- id: operating/manage-vulnerabilities/scanner-generate-sbom
+  title: Generating SBOMs from scanned images
+  headings: []
+  summary: Generating SBOMs from scanned images
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-vulnerabilities/scanner-generate-sbom
+- id: operating/manage-vulnerabilities/technology-preview
+  title: technology-preview
+  headings:
+    - '[subs="attributes+"]'
+    - // Undefine attribute, so that any mistakes are easily spotted
+  summary: "For more information about the support scope of RedHat Technology Preview features, see Technology Preview
+    Features Support Scope. ==== // Undefine attribute, so that any mistakes are easily spotted :!FeatureName:"
+  tech_preview: true
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-vulnerabilities/technology-preview
+- id: operating/manage-vulnerabilities/vulnerability-management-dashboard
+  title: Using the vulnerability management dashboard (deprecated)
+  headings:
+    - To perform actions on vulnerabilities, such as view additional information about a vulnerability, defer a
+      vulnerability, or mark a vulnerability as a false positive, go to Vulnerability Management -> Results and click
+      the User Workloads tab. To review requests for deferring and marking CVEs as false positives, click Vulnerability
+      Management -> Exception Management.
+    - //Viewing application vulnerabilities by using the dashboard
+  summary: Using the vulnerability management dashboard (deprecated)
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-vulnerabilities/vulnerability-management-dashboard
+- id: operating/manage-vulnerabilities/vulnerability-management
+  title: Vulnerability management overview
+  headings: []
+  summary: Vulnerability management overview
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-vulnerabilities/vulnerability-management
+- id: operating/manage-vulnerabilities/vulnerability-reporting
+  title: Vulnerability reporting
+  headings: []
+  summary: Creating and using deployment collections Migration of access scopes to collections Central configuration
+    options using the Operator
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-vulnerabilities/vulnerability-reporting
+- id: operating/manage_security_policies/about-security-policies
+  title: About policies in OpenShift
+  headings: []
+  summary: Understanding admission controller enforcement
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage_security_policies/about-security-policies
+- id: operating/manage_security_policies/configuring-file-activity-monitoring
+  title: Configuring file activity monitoring
+  headings: []
+  summary: Using the Red Hat Advanced Cluster Security for Kubernetes add-on Migrate file activity monitoring policies
+    from 4.10 to 4.11
+  tech_preview: true
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage_security_policies/configuring-file-activity-monitoring
+- id: operating/manage_security_policies/custom-security-policies
+  title: Creating and modifying security policies
+  headings: []
+  summary: Creating and modifying security policies
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage_security_policies/custom-security-policies
+- id: operating/manage_security_policies/managing-policies-as-code
+  title: Managing policies as code
+  headings: []
+  summary: Managing policies as code
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage_security_policies/managing-policies-as-code
+- id: operating/manage_security_policies/security-policy-reference
+  title: Security policy reference
+  headings: []
+  summary: Security policy reference
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage_security_policies/security-policy-reference
+- id: operating/manage_security_policies/use-admission-controller-enforcement
+  title: Using admission controller enforcement
+  headings: []
+  summary: Installing Secured Cluster services for RHACS on Red Hat OpenShift Installing Secured Cluster services for
+    RHACS on other platforms Admission controller settings for the Operator Configuration parameters for Helm
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage_security_policies/use-admission-controller-enforcement
+- id: operating/respond-to-violations
+  title: Responding to violations
+  headings: []
+  summary: Responding to violations
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/respond-to-violations
+- id: operating/review-cluster-configuration
+  title: Reviewing cluster configuration
+  headings: []
+  summary: Reviewing cluster configuration
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/review-cluster-configuration
+- id: operating/search-filter
+  title: Searching and filtering
+  headings: []
+  summary: Searching and filtering
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/search-filter
+- id: operating/use-system-health-dashboard
+  title: Using the system health dashboard
+  headings: []
+  summary: Using the system health dashboard
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/use-system-health-dashboard
+- id: operating/using-collector-runtime-configuration
+  title: Using Collector runtime configuration
+  headings: []
+  summary: Using Collector runtime configuration
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/using-collector-runtime-configuration
+- id: operating/using-the-administration-events-page
+  title: Using the administration events page
+  headings: []
+  summary: Using the administration events page
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/using-the-administration-events-page
+- id: operating/verify-image-signatures
+  title: Verifying image signatures
+  headings: []
+  summary: Verifying image signatures
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/verify-image-signatures
+- id: operating/view-dashboard
+  title: Viewing the dashboard
+  headings:
+    - When you open the OpenShift portal for the first time, the Dashboard might be empty. After you deploy Sensor in at
+      least one cluster, the Dashboard reflects the status of your environment.
+    - //Status bar
+  summary: Viewing the dashboard
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/view-dashboard
+- id: operating/visualizing-external-entities
+  title: Visualizing external entities
+  headings: []
+  summary: Using Collector runtime configuration
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/visualizing-external-entities
+- id: configuration/accessing-vulnerability-information-in-web-console
+  title: Accessing vulnerability information in the OpenShift Container Platform web console
+  headings: []
+  summary: Accessing vulnerability information in the OpenShift Container Platform web console
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/accessing-vulnerability-information-in-web-console
+- id: configuration/add-custom-certificates
+  title: Adding custom certificates
+  headings: []
+  summary: Adding custom certificates
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/add-custom-certificates
+- id: configuration/add-security-notices
+  title: Adding security notices
+  headings: []
+  summary: Adding security notices
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/add-security-notices
+- id: configuration/add-trusted-ca
+  title: Adding trusted certificate authorities
+  headings: []
+  summary: Adding trusted certificate authorities
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/add-trusted-ca
+- id: configuration/configure-api-token
+  title: Configuring API tokens
+  headings: []
+  summary: Configuring API tokens
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/configure-api-token
+- id: configuration/configure-audit-logging
+  title: Configuring audit logging
+  headings:
+    - Audit logging is not enabled by default.
+    - "[WARNING]"
+    - Currently there is no message delivery guarantee for audit log messages.
+    - //Enabling audit logging
+  summary: Configuring audit logging
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/configure-audit-logging
+- id: configuration/configure-automatic-upgrades
+  title: Configuring automatic upgrades for manifest-installed secured clusters
+  headings:
+    - Automatic upgrades are only available for OpenShift systems that you installed by using the manifest installation
+      method. If you installed OpenShift by using the Operator, controls upgrades. If you installed OpenShift by using
+      Helm charts, you must use Helm to upgrade.
+    - //Automatic upgrades overview
+  summary: Troubleshooting the cluster upgrader
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/configure-automatic-upgrades
+- id: configuration/configure-endpoints
+  title: Configuring endpoints
+  headings: []
+  summary: Configuring endpoints
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/configure-endpoints
+- id: configuration/configure-inactive-cluster-deletion
+  title: Configuring automatic removal of nonactive clusters from RHACS
+  headings: []
+  summary: Configuring automatic removal of nonactive clusters from RHACS
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/configure-inactive-cluster-deletion
+- id: configuration/configure-proxy
+  title: Configuring a proxy for external network access
+  headings: []
+  summary: Configuring a proxy for external network access
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/configure-proxy
+- id: configuration/configuring-and-integrating-the-rhacs-plugin-with-red-hat-developer-hub
+  title: Configuring and integrating the RHACS plugin with Red Hat Developer Hub
+  headings: []
+  summary: Configuring and integrating the RHACS plugin with Red Hat Developer Hub
+  tech_preview: true
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/configuring-and-integrating-the-rhacs-plugin-with-red-hat-developer-hub
+- id: configuration/customizing-platform-components
+  title: Customizing platform components
+  headings: []
+  summary: Customizing platform components
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/customizing-platform-components
+- id: configuration/declarative-configuration-using
+  title: Using declarative configuration
+  headings: []
+  summary: Install Central using Helm charts with customizations (RedHat OpenShift) Install Central using Helm charts with
+    customizations (other Kubernetes platforms) Configuring short-lived access Integrating OpenShift using short-lived
+    tokens
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/declarative-configuration-using
+- id: configuration/enable-alert-data-retention
+  title: Enabling alert data retention
+  headings: []
+  summary: Enabling alert data retention
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/enable-alert-data-retention
+- id: configuration/enable-offline-mode
+  title: Enabling offline mode
+  headings:
+    - OpenShift Container Platform does not find if the user-supplied hostnames, IP addresses, or other resources are on
+      the internet. For example, if you try to integrate with a Docker registry hosted on the internet, OpenShift
+      Container Platform will not block this request.
+    - //Deployment steps for offline mode
+  summary: Operator Lifecycle Manager (OLM) Downloading images for offline use
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/enable-offline-mode
+- id: configuration/expose-portal-over-http
+  title: Exposing the RHACS portal over HTTP
+  headings: []
+  summary: Exposing the RHACS portal over HTTP
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/expose-portal-over-http
+- id: configuration/generate-diagnostic-bundle
+  title: Generating a diagnostic bundle
+  headings: []
+  summary: Generating a diagnostic bundle
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/generate-diagnostic-bundle
+- id: configuration/internal-certificate-authority-rotation-for-rhacs
+  title: Internal certificate authority rotation for RHACS
+  headings: []
+  summary: Previously, if the internal CA expired, you had to delete the central-tls secret and manually reregister all
+    the secured clusters. Starting with OpenShift 4.9, the Operator manages CA rotation. Central simultaneously trusts
+    two CAs, enabling overlap and providing a smoother migra
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/internal-certificate-authority-rotation-for-rhacs
+- id: configuration/inviting-users-to-your-rhacs-instance
+  title: Inviting users to your OpenShift instance
+  headings: []
+  summary: Inviting users to your OpenShift instance
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/inviting-users-to-your-rhacs-instance
+- id: configuration/managing-preview-features
+  title: Managing Technology Preview features
+  headings:
+    - '[subs="attributes+"]'
+    - //Managing feature flags
+  summary: For more information about the support scope of RedHat Technology Preview features, see the "Technology Preview
+    Features Support Scope". ====
+  tech_preview: true
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/managing-preview-features
+- id: configuration/monitor-acs
+  title: Monitoring RHACS
+  headings: []
+  summary: Central configuration options using the Operator Changing configuration options after deploying the
+    central-services Helm chart Helm documentation
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/monitor-acs
+- id: configuration/reissue-internal-certificates
+  title: Reissuing internal certificates
+  headings: []
+  summary: Generating and applying a cluster registration secret or an init bundle for RHACS on Red Hat OpenShift
+    Generating and applying a cluster registration secret or an init bundle for RHACS on other platforms
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/reissue-internal-certificates
+- id: configuration/using-rhacs-with-gitops
+  title: Using RHACS with GitOps
+  headings: []
+  summary: Using declarative configuration Managing policies as code
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/using-rhacs-with-gitops

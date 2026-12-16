@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Network flow map
+concept: Visualize observed service-to-service communication against allowed policies and inspect eBPF packet flows and
+  policy drops in real time.
+features:
+  - rhacs/network-graph
+  - netobserv/ebpf-flow-and-drops
+hubs:
+  - hub: network-segmentation
+    coverage: partial
+  - hub: asset-inventory
+    coverage: partial
+outcomes:
+  risk: Exposes unexpected east-west connections and misconfigured policies before attackers exploit them.
+  metric: Percentage of anomalous network flows identified and classified.
+  effort: Collected automatically via eBPF without instrumenting application code.
+  money: Unifies security segmentation visibility and network troubleshooting.
+mitigates:
+  - T1046
+labs:
+  - openshift-networking-demo-flow
+owner: ralvares
+status: draft

@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Control-plane etcd backup and restore
+concept: Snapshot and restore cluster control-plane etcd state using documented disaster recovery procedures.
+features:
+  - ocp/etcd-backup-restore
+hubs:
+  - hub: resilience-and-recovery
+    coverage: full
+outcomes:
+  risk: Enables full cluster state recovery after control-plane corruption or catastrophic outage.
+  metric: Scheduled etcd snapshot cadence and verified restore test results.
+  effort: Standard OpenShift cluster backup scripts and DR runbooks.
+  money: Native platform resilience capability.
+mitigates:
+  - T1490
+owner: ralvares
+status: draft

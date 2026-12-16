@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Kubernetes API and secret access detection
+concept: Detect interactive pod exec, attach, port-forward, oc debug node, secret reads and RBAC modifications via
+  runtime policies and Kubernetes API audit logs.
+features:
+  - rhacs/runtime-policies
+  - ocp/api-audit-logs
+hubs:
+  - hub: runtime-threat-detection
+    coverage: full
+  - hub: audit-and-logging
+    coverage: full
+outcomes:
+  risk: Catches insider misuse and post-compromise credential theft or privilege escalation immediately.
+  metric: 100% visibility into production exec, debug-node and RBAC mutation events.
+  effort: Built-in ACS audit-log policies plus OpenShift API audit policy.
+  money: Reuses native Kubernetes audit telemetry.
+mitigates:
+  - T1609
+  - T1552
+labs:
+  - audit-forensics-who-did-what
+  - advanced-audit-logs-threat-detection
+owner: ralvares
+status: draft

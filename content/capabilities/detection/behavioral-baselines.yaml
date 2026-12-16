@@ -1,14 +1,24 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Behavioral baselines
-concept: Learn the normal process activity inside each container and lock the baseline so unexpected shells, tools or
-  privilege escalations raise violations.
+concept: Learn each container normal process set automatically and lock the baseline so any unexpected binary, shell or
+  privilege transition triggers an alert.
 features:
   - rhacs/process-baselines
+hubs:
+  - hub: runtime-threat-detection
+    coverage: full
 outcomes:
-  risk: "[FIXTURE] risk"
-  metric: "[FIXTURE] metric"
-  effort: "[FIXTURE] effort"
-  money: "[FIXTURE] money"
-owner: jdoe
+  risk: Detects novel attacks and zero-day exploits without waiting for threat signatures.
+  metric: Alert signal-to-noise ratio on locked production workloads.
+  effort: Automatic learning period followed by one-click baseline lock.
+  money: Cuts SOC alert fatigue dramatically.
+mitigates:
+  - T1059
+  - T1611
+labs:
+  - anomaly-and-alerting-rules
+tags:
+  - runtime
+  - kernel
+owner: ralvares
 status: draft
-x-fixture: true

@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: cert-manager Operator for Red Hat OpenShift
+short: cert-manager
+summary: Automates X.509 certificate issuance and renewal from ACME, HashiCorp Vault, or internal enterprise CAs.
+upstream:
+  - cert-manager
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/security_and_compliance/index
+sku:
+  offerings:
+    - Included with Red Hat OpenShift Container Platform
+owner: ralvares
+status: draft

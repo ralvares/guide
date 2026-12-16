@@ -230,10 +230,15 @@ export function PrepSheetPage() {
   };
 
   return (
-    <PageSection>
-      <Stack hasGutter>
-        <StackItem>
-          <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsCenter' }} flexWrap={{ default: 'wrap' }}>
+    <>
+      <PageSection className="spk-page-header">
+        <div className="spk-container">
+          <Flex
+            justifyContent={{ default: 'justifyContentSpaceBetween' }}
+            alignItems={{ default: 'alignItemsCenter' }}
+            flexWrap={{ default: 'wrap' }}
+            spaceItems={{ default: 'spaceItemsMd' }}
+          >
             <FlexItem>
               <Title headingLevel="h1" size="2xl">
                 {strings.prepSheet.heading}: {segObj ? `${segObj.name} · ` : ''}
@@ -273,7 +278,12 @@ export function PrepSheetPage() {
               </Flex>
             </FlexItem>
           </Flex>
-        </StackItem>
+        </div>
+      </PageSection>
+
+      <PageSection className="spk-page-canvas">
+        <div className="spk-container">
+          <Stack hasGutter>
 
         {track.story && (
           <StackItem>
@@ -435,7 +445,9 @@ export function PrepSheetPage() {
             </List>
           </StackItem>
         )}
-      </Stack>
-    </PageSection>
+          </Stack>
+        </div>
+      </PageSection>
+    </>
   );
 }

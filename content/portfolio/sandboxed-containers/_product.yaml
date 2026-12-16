@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: OpenShift Sandboxed Containers
+short: Sandboxed Containers
+summary: Runs workloads inside lightweight VM-isolated Kata environments and confidential containers (CoCo) with Trustee
+  remote attestation.
+upstream:
+  - Kata Containers
+  - Confidential Containers
+  - Trustee
+docs: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/
+sku:
+  offerings:
+    - OpenShift Sandboxed Containers
+owner: ralvares
+status: draft

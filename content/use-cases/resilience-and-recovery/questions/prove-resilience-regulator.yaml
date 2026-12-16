@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do we prove resilience and multi-site readiness to a regulator?
+answer: Combine ACM multi-site placement, GitOps commit history, OADP backup logs and documented restore drill results
+  to satisfy DORA and operational resilience testing mandates.
+capabilities:
+  - declarative-rebuild
+  - application-backup
+intent: compliance
+say_it_like_this: Regulators like DORA ask for proof you actually tested recovery — GitOps history and OADP restore
+  reports give you that proof cleanly.
+variants:
+  - dora resilience testing evidence
+  - multi site disaster recovery acm
+difficulty: basic
+owner: ralvares
+status: draft

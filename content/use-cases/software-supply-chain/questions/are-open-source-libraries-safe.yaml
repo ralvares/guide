@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Are the open source libraries we pull in safe?
+answer: TPA analyzes declared dependencies with SBOM and VEX context, while Red Hat Lightwell supplies signed,
+  backported fixes for eligible open source libraries when upgrading is risky.
+capabilities:
+  - trusted-dependencies
+intent: why-it-matters
+say_it_like_this: TPA shows you which libraries are actually risky, and Lightwell fixes eligible ones safely when you
+  cannot rewrite the app.
+variants:
+  - open source dependency security
+  - trusted content libraries
+difficulty: basic
+owner: ralvares
+status: draft

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schemas/segment.schema.json
-name: "Telco"
-hint: "[FIXTURE] hint"
-owner: jdoe
+name: Telco
+hint: Mobile operators, fixed-line carriers, 5G core and RAN networks
+classification: Telecommunications providers operating critical network infrastructure under NIS2 or national telecom mandates.
+owner: ralvares
 status: draft
-x-fixture: true

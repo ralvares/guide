@@ -1,9 +1,48 @@
 # yaml-language-server: $schema=../../../schemas/track.schema.json
-order: 9
+order: 10
 name: Platform Hardening
 quote: Is the platform itself secure?
-primer: "The platform is the foundation every workload trusts. OpenShift ships hardened by default: an immutable host OS
-  (RHCOS), workloads denied root and host access unless explicitly allowed, and a managed update path. The SA's job is
-  to explain what is already secure by default, and which knobs a regulated customer will want to tighten."
-owner: jdoe
+primer: >-
+  Think of OpenShift like a modern house built to hurricane code before you even move furniture in. Instead of handing
+  you a bare Linux server and a 200-page hardening manual, OpenShift ships **secure by default**: a read-only, immutable
+  host OS (RHCOS), containers blocked from running as root out of the box (SCCs), strict SELinux separation, and managed
+  updates.
+
+
+  When customers ask "why did my laptop container fail on OpenShift?", that is actually a **feature, not a bug** — the
+  platform refused to let an app demand root master privileges silently.
+featured_for:
+  - public-sector
+  - fsi
+  - healthcare
+  - energy-and-utilities
+gaps:
+  - physical-hypervisor-security
+labs:
+  - scc-non-root
+  - least-privilege-in-action
+  - workload-hardening-scc-seccomp-selinux
+  - seccomp-selinux-security-profiles-operator
+segment_notes:
+  public-sector: Lead with immutable RHCOS, SELinux enforcing by default, FIPS mode, File Integrity Operator and DISA STIG profiles.
+story:
+  headline: Start from a hardened-by-default platform instead of bolting security on afterwards.
+  today: Teams spend months manually hardening OS nodes and still discover privileged root containers running in production.
+  if_nothing_changes: Every misconfigured container becomes a potential host-takeover path.
+  after: Immutable RHCOS, restricted SCCs, Security Profiles Operator, File Integrity Operator and TLS profiles lock down
+    the foundation automatically.
+discovery:
+  - ask: Right now, if a developer deploys a third-party container image that asks to run as root, does your cluster allow
+      it?
+    listen_for: Vanilla Kubernetes allows root by default; relying on manual PR reviews
+    leads_to:
+      - platform-hardening/stop-containers-running-as-root
+objections:
+  - they_say: OpenShift breaks third-party vendor images that work on vanilla Kubernetes.
+    audiences:
+      - developer
+      - it-director
+    reply: OpenShift blocks root containers by default to protect the host. When a vendor truly requires an exception, you
+      grant a scoped, documented, auditable exception — never silent cluster-wide root.
+owner: ralvares
 status: draft

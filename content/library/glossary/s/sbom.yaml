@@ -1,7 +1,11 @@
 # yaml-language-server: $schema=../../../../schemas/term.schema.json
 term: SBOM
-aliases: [Software Bill of Materials]
-definition: A structured inventory of every software component and dependency bundled inside an application or container image.
-see_also: [vex, cve]
-owner: jdoe
+aliases:
+  - Software Bill of Materials
+definition: "The nutrition or ingredients label for software: a machine-readable list (SPDX or CycloneDX) of every open
+  source library and package inside an app or container."
+see_also:
+  - vex
+  - cve
+owner: ralvares
 status: draft

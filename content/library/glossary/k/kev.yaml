@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: KEV
+aliases:
+  - CISA KEV
+  - Known Exploited Vulnerabilities
+definition: The US CISA catalog of vulnerabilities actively exploited by real attackers in the wild — the
+  highest-urgency fixes to prioritize first.
+see_also:
+  - cve
+  - vex
+owner: ralvares
+status: draft

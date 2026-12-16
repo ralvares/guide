@@ -1,10 +1,12 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Container process baselines
-summary: Learns each container normal process set and locks the baseline so unexpected executions trigger violations.
+name: Container behavioral process baselines
+summary: >-
+  Learns each container normal process set and locks the baseline so unexpected shells, tools or miners raise
+  runtime violations.
 stages:
   - runtime
-maturity: verify
+maturity: ga
 docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
-owner: jdoe
+owner: ralvares
 status: draft
-x-fixture: true
+docs_ref: rhacs-5.0:operating/using-collector-runtime-configuration

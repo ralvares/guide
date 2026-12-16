@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Red Hat OpenShift GitOps
+short: OpenShift GitOps
+summary: Declarative Argo CD-based platform and application delivery enabling rapid cluster reconstruction and
+  policy-as-code management from Git.
+upstream:
+  - Argo CD
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/
+sku:
+  offerings:
+    - Included with Red Hat OpenShift Container Platform
+owner: ralvares
+status: draft

@@ -1,8 +1,16 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: What stops a container from becoming root on the node?
-answer: OpenShift enforces Security Context Constraints and restricted Pod Security Admission by default so containers cannot run as root unless an explicit exception is granted.
-capabilities: [workload-privilege-guardrails]
+answer: OpenShift enforces Security Context Constraints (SCCs) and restricted Pod Security Admission by default,
+  refusing root containers unless an explicit, auditable exception is granted.
+capabilities:
+  - workload-privilege-guardrails
 intent: how-it-works
+say_it_like_this: When a vendor image fails because it wants root, OpenShift is protecting your host — any business
+  exception becomes explicit and auditable.
+variants:
+  - non root containers scc openshift
+  - why vendor image fails on openshift
 difficulty: basic
-owner: jdoe
+demo: scc-non-root
+owner: ralvares
 status: draft

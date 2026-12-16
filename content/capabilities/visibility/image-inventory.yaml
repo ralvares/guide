@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Image inventory
+concept: Track every container image in production and every repository tag stored in enterprise registries so shadow
+  registries and stale images are immediately visible.
+features:
+  - rhacs/deployment-image-inventory
+  - quay/clair-registry-scanning
+hubs:
+  - hub: asset-inventory
+    coverage: full
+outcomes:
+  risk: Reveals untrusted or outdated container images running in production.
+  metric: Share of running images traceable to approved enterprise registries.
+  effort: Populated automatically from Quay and cluster runtime telemetry.
+  money: Consolidates registry visibility and production image tracking.
+mitigates:
+  - T1525
+labs:
+  - trusted-sources-allowed-registries
+owner: ralvares
+status: draft

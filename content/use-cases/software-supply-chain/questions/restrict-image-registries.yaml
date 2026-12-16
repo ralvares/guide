@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Can we restrict which registries images come from?
+answer: OpenShift allowed-registries configuration restricts pulls at the node level, backed by ACS deploy-time policies
+  that block unapproved registries.
+capabilities:
+  - trusted-sources
+intent: how-it-works
+say_it_like_this: Only approved company warehouses are allowed to deliver images into production clusters.
+variants:
+  - block docker hub pulls
+  - allowed container registries openshift
+difficulty: basic
+owner: ralvares
+status: draft

@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: What exactly do I hand the auditor?
+answer: Hand over Compliance Operator scan results, scheduled ACS compliance and vulnerability reports, and API audit
+  logs — each mapped to the exact framework control and resolution type (automatic, via-product, or process).
+capabilities:
+  - workload-and-fleet-compliance
+  - vulnerability-evidence
+intent: how-to-prove
+say_it_like_this: Map every report to the exact control clause upfront so the audit becomes a calm review instead of a scramble.
+variants:
+  - audit evidence package openshift
+  - compliance reports for auditor
+difficulty: basic
+owner: ralvares
+status: draft

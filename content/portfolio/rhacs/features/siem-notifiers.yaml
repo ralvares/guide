@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Alert notifiers and violation forensic details
+summary: >-
+  Captures process arguments and ancestor trees per violation and forwards alerts to Splunk, syslog, webhooks
+  and SOAR tools.
+stages:
+  - evidence
+maturity: ga
+docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
+owner: ralvares
+status: draft
+docs_ref: rhacs-5.0:configuration/configure-audit-logging

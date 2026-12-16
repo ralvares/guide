@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Risk ranking across deployments
-summary: Ranks deployments by combined risk from fixable CVEs, severity, exposure and privileges.
+summary: Ranks deployments by combined risk from fixable CVEs, severity, KEV context, exposure and privileges.
 stages:
   - runtime
   - deploy
 maturity: ga
-since: "4.0"
-docs_ref: rhacs-4.11:operating/risk-ranking
-owner: jdoe
+since: '4.0'
+docs_ref: rhacs-5.0:operating/evaluate-security-risks
+owner: ralvares
 status: draft

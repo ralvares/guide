@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../schemas/regulation.schema.json
+name: EU Cyber Resilience Act (CRA)
+aliases:
+  - CRA
+  - Regulation (EU) 2024/2847
+segments:
+  - fsi
+  - telco
+  - energy-and-utilities
+  - healthcare
+  - public-sector
+hubs:
+  - vulnerability-management
+  - supply-chain-integrity
+  - asset-inventory
+  - configuration-hardening
+resolution: process
+in_force: 2026-09-11
+url: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32024R2847
+owner: ralvares
+status: draft

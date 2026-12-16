@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Automated benchmark scanning
+concept: Scan OpenShift platform and node configurations continuously against CIS, NIST 800-53, PCI DSS, DISA STIG, NERC
+  CIP, Essential Eight and BSI profiles.
+features:
+  - compliance-operator/benchmark-profiles
+hubs:
+  - hub: platform-compliance
+    coverage: full
+outcomes:
+  risk: Replaces error-prone manual hardening checklists with repeatable automated benchmark scans.
+  metric: Percentage of cluster platform and node controls verified automatically.
+  effort: Declarative ScanSettingBinding scheduled across clusters.
+  money: Cuts audit readiness preparation time across multiple frameworks.
+gaps:
+  - grc-audit-certification
+labs:
+  - security-compliance-addons-layered-defense
+tags:
+  - compliance
+owner: ralvares
+status: draft

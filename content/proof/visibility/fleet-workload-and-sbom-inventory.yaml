@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+title: Answer "what is running and what is inside it?" across the fleet
+capabilities:
+  - workload-inventory
+  - image-inventory
+  - sbom-inventory
+  - network-flow-map
+  - assisted-triage
+lab: threat-modeling-control-mapping
+audiences:
+  - security-architect
+  - platform-engineer
+  - risk-compliance
+  - ciso
+minutes: 4
+environment:
+  needs: ACS Central, ACM hub and Trusted Profile Analyzer populated with sample SBOMs.
+steps:
+  - say: Start with a live view of every deployment and image running across secured clusters.
+    do: ACS console → Dashboard / Risk → filter by Cluster or Namespace
+    show: Live workload inventory enriched with privileges, exposure and image digest.
+    expect: Complete list of active deployments and backing images.
+  - say: Inspect what open source packages live inside each application via TPA SBOM inventory.
+    do: TPA Console → SBOMs → open application SBOM → inspect packages and linked advisories
+    show: SPDX/CycloneDX component tree mapped to CVEs and VEX status.
+    expect: Searchable bill of materials ready for CRA and zero-day queries.
+proof: You get one live source of truth for every running workload, image, software component and network flow.
+evidence: ACS inventory export and TPA SBOM package report.
+owner: ralvares
+status: draft

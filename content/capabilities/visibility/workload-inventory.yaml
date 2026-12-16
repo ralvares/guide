@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Workload inventory
+concept: Maintain a live inventory of every running deployment, pod and resource across clusters with security context
+  such as privileges and network exposure.
+features:
+  - rhacs/deployment-image-inventory
+  - acm/fleet-search
+hubs:
+  - hub: asset-inventory
+    coverage: full
+outcomes:
+  risk: Eliminates blind spots where unmanaged or shadow workloads run without security controls.
+  metric: Percentage of clusters and deployments inventoried continuously.
+  effort: Automated by ACS Secured Cluster services and ACM hub search.
+  money: Replaces manual spreadsheet inventories and redundant cluster discovery scripts.
+gaps:
+  - external-cmdb-cspm
+mitigates:
+  - T1613
+labs:
+  - threat-modeling-control-mapping
+owner: ralvares
+status: draft

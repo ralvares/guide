@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Signature verification at admission
+concept: Block unsigned or tampered container images automatically at Kubernetes admission before pods can schedule.
+features:
+  - rhacs/admission-controller
+  - rhacs/roxctl-ci-scan
+hubs:
+  - hub: supply-chain-integrity
+    coverage: full
+outcomes:
+  risk: Prevents unauthorized or tampered images from ever running in production clusters.
+  metric: Zero unsigned images admitted to production namespaces.
+  effort: Policy-driven verification in ACS admission controller and roxctl.
+  money: Replaces manual image approval gates.
+mitigates:
+  - T1610
+  - T1525
+labs:
+  - shift-left-cicd-scanning-signing
+owner: ralvares
+status: draft

@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Can we block images that are not signed?
+answer: Yes — ACS verifies image signatures at Kubernetes admission (and in CI via roxctl) and blocks any unsigned or
+  tampered image before a pod can start.
+capabilities:
+  - signature-verification-at-admission
+intent: how-it-works
+say_it_like_this: Signing without verification is like putting a lock on a door and never checking the key — ACS checks
+  the signature at the door every time.
+variants:
+  - enforce signed containers admission
+  - block unsigned deployments
+difficulty: basic
+owner: ralvares
+status: draft

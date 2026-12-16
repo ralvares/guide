@@ -1,10 +1,48 @@
 # yaml-language-server: $schema=../../../schemas/track.schema.json
-order: 7
+order: 8
 name: Compliance & Audit
 quote: We're being audited.
-primer: "Compliance means proving, to someone outside the team, that required controls are in place and stay in place.
-  Auditors care about three things: the **requirement** (which framework, which clause), the **evidence** (a report, a
-  log, a configuration), and **continuity** (that it was true last month too, not only on audit day). Tools can check
-  configuration; they cannot make the organisation compliant on their own."
-owner: jdoe
+primer: >-
+  Audits feel painful because teams scramble once a year to gather screenshots proving controls were in place. Auditors
+  really only ask three simple questions: **what rule applies**, **show me objective proof**, and **was it true last
+  month too (not just today)?**
+
+
+  Think of the Compliance Operator plus ACS and ACM like an **automated daily building inspector**: it checks hundreds
+  of CIS, PCI, NIST and STIG rules on schedule, highlights exactly what is checked automatically versus handled by a
+  product or human process, and stores ready-to-hand-over evidence year-round.
+featured_for:
+  - fsi
+  - public-sector
+  - healthcare
+  - energy-and-utilities
+gaps:
+  - grc-audit-certification
+labs:
+  - security-compliance-addons-layered-defense
+  - compliance-operator-tailoring-profile
+segment_notes:
+  fsi: PCI DSS 4.0.1 and DORA demand continuous evidence, not point-in-time audit prep. Show Compliance Operator profiles
+    + ACS workload compliance together.
+  public-sector: Highlight built-in DISA STIG V2R6, NIST 800-53 Moderate/High and BSI IT-Grundschutz profiles.
+story:
+  headline: Move from annual screenshot scrambles to continuous, multi-framework audit readiness.
+  today: Engineers spend weeks before every audit taking manual screenshots across clusters and mapping controls by hand.
+  if_nothing_changes: Audit findings repeat every year because clusters drift between assessments.
+  after: Compliance Operator, ACS and ACM check platform and workload controls continuously, map overlapping frameworks
+    once and export audit-ready evidence on demand.
+discovery:
+  - ask: How many engineering weeks does your team spend preparing evidence before a PCI, ISO or regulator audit?
+    listen_for: Weeks of manual screenshots, separate effort per framework even for the same control
+    leads_to:
+      - compliance-and-audit/which-frameworks-automatic
+      - compliance-and-audit/what-to-hand-auditor
+objections:
+  - they_say: Does running Compliance Operator make us certified compliant?
+    audiences:
+      - risk-compliance
+      - ciso
+    reply: No tool certifies an organization on its own — Compliance Operator automates technical platform checks and
+      evidence while your GRC team and auditor govern organizational policies.
+owner: ralvares
 status: draft

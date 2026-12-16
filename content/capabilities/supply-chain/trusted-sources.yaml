@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Trusted image sources
+concept: Restrict cluster nodes and admission policies so workloads may pull images only from approved enterprise registries.
+features:
+  - ocp/allowed-registries
+  - rhacs/admission-controller
+hubs:
+  - hub: supply-chain-integrity
+    coverage: full
+outcomes:
+  risk: Stops developers or attackers from pulling arbitrary public images from untrusted internet registries.
+  metric: Zero deployments pulling from unapproved registries.
+  effort: Cluster-wide Image configuration plus ACS registry policy.
+  money: Enforced natively without third-party proxy appliances.
+mitigates:
+  - T1525
+labs:
+  - trusted-sources-allowed-registries
+owner: ralvares
+status: draft

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../../../../schemas/news.schema.json
+title: "Container escape & host runtime flaws (runc Leaky Vessels & OpenSSH regreSSHion): live Red Hat VEX briefing"
+date: 2026-11-28
+shelf_life_days: 60
+topics:
+  - container-escape-mitigation
+  - ai-found-vulnerabilities
+cves:
+  - CVE-2024-21626
+  - CVE-2024-6387
+heat: medium
+what_happened: Security reviews and customer RFPs routinely ask how OpenShift defends against container runtime escapes
+  like runc Leaky Vessels (CVE-2024-21626) and host daemon bugs like OpenSSH regreSSHion (CVE-2024-6387). Both carry
+  authoritative Red Hat CSAF VEX records showing exact fixed versions and not-affected products.
+why_customers_care: CISOs and architects use real past container escapes as a litmus test for whether a platform relies
+  on a single control or genuine defense-in-depth.
+they_will_ask:
+  - Were OpenShift and RHEL fixed for Leaky Vessels and regreSSHion?
+  - Why does OpenShift default SELinux + non-root SCC matter during a container escape?
+  - How do we detect an escape attempt in real time?
+answer_with:
+  questions:
+    - platform-hardening/stop-containers-running-as-root
+    - segmentation-and-isolation/untrusted-or-sensitive-workloads
+    - threat-detection-and-forensics/spot-unusual-without-rules
+  capabilities:
+    - workload-privilege-guardrails
+    - stronger-runtime-isolation
+    - behavioral-baselines
+    - platform-vulnerability-management
+talk_track_30s: First, Red Hat VEX gives transparent per-product fixed advisories — no guessing. Second, OpenShift
+  layers SELinux, non-root SCCs, immutable RHCOS and optional Kata VM sandboxing so a single runtime bug does not hand
+  over the host.
+sources:
+  - https://access.redhat.com/security/cve/CVE-2024-21626
+  - https://access.redhat.com/security/cve/CVE-2024-6387
+owner: ralvares
+status: draft

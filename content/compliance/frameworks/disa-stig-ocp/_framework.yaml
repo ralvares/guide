@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schemas/framework.schema.json
+name: DISA STIG for Red Hat OpenShift
+version: V2R6
+publisher: DISA
+url: https://public.cyber.mil/stigs/
+aliases:
+  - STIG
+  - DISA STIG
+  - OCP STIG
+scannable_by:
+  - ocp4-stig
+  - ocp4-stig-node
+  - ocp4-stig-v2r6
+co_annotation:
+  name: DISA-STIG
+owner: ralvares
+status: draft

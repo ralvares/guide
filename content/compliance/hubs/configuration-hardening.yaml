@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../schemas/hub.schema.json
+name: Platform and workload configuration hardening
+summary: Enforce immutable host OS, non-root restricted pod security, seccomp/SELinux profiles and host file integrity.
+nist_pivot:
+  - CM-2
+  - CM-6
+  - CM-7
+  - SI-7
+owner: ralvares
+status: draft

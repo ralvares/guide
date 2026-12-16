@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Keyless image, attestation and AI model signing
+summary: Signs container images, attestations and OCI-packaged AI models using pipeline OIDC identity via Fulcio, Rekor
+  and cosign.
+stages:
+  - build
+maturity: ga
+docs: https://www.redhat.com/en/products/advanced-developer-suite
+owner: ralvares
+status: draft

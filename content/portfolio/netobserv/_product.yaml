@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Network Observability Operator
+short: NetObserv
+summary: Provides eBPF-based network flow visibility, packet drop diagnostics, IPsec encryption status and
+  network-policy allow/deny evidence.
+upstream:
+  - NetObserv
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/observability/network_observability/index
+sku:
+  offerings:
+    - Included with Red Hat OpenShift Container Platform
+owner: ralvares
+status: draft

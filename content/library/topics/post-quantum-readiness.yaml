@@ -1,7 +1,12 @@
 # yaml-language-server: $schema=../../../schemas/topic.schema.json
 name: Post-quantum readiness
-summary: Preparing cluster traffic, operating system crypto policies and long-lived secrets for post-quantum cryptography standards such as ML-KEM and ML-DSA.
-questions: [data-protection-and-confidential-computing/are-we-ready-for-post-quantum]
-capabilities: [post-quantum-key-exchange, crypto-agility, crypto-inventory]
-owner: jdoe
+summary: Preparing network traffic, OS crypto policies and long-lived secrets for NIST post-quantum standards (ML-KEM,
+  ML-DSA) against harvest-now, decrypt-later threats.
+questions:
+  - data-protection-and-confidential-computing/are-we-ready-for-post-quantum
+capabilities:
+  - post-quantum-key-exchange
+  - crypto-agility
+  - crypto-inventory
+owner: ralvares
 status: draft

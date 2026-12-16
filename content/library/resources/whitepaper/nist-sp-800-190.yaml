@@ -1,8 +1,13 @@
 # yaml-language-server: $schema=../../../../schemas/resource.schema.json
 title: Red Hat guide to NIST SP 800-190 in container environments
 url: https://www.redhat.com/en/resources/guide-nist-compliance-container-environments-detail
-read_this_if: Read this if you need a vendor-backed walkthrough of container security risks mapped to NIST guidance.
-tracks: [vulnerability-management, platform-hardening]
-audiences: [security-architect, risk-compliance]
-owner: jdoe
+read_this_if: Read this if you need a practical walkthrough mapping container security risks to NIST SP 800-190 guidance.
+tracks:
+  - vulnerability-management
+  - platform-hardening
+  - compliance-and-audit
+audiences:
+  - security-architect
+  - risk-compliance
+owner: ralvares
 status: draft

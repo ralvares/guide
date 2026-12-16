@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: User-Defined Networks (UDN) and Virtualization isolation
+summary: Provides hard multi-tenant network isolation for both pods and OpenShift Virtualization VMs, including
+  VLAN/localnet attachments.
+stages:
+  - platform
+  - runtime
+maturity: ga
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/observability/network_security/index
+owner: ralvares
+status: draft

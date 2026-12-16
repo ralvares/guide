@@ -1,10 +1,47 @@
 # yaml-language-server: $schema=../../../schemas/track.schema.json
-order: 11
+order: 6
 name: Secrets & Certificates
 quote: Our secrets are in config files and certificates keep expiring.
-primer: "A Kubernetes Secret is only base64-encoded, not encrypted, and anyone with read access to it sees the value.
-  Most organisations already have a vault (HashiCorp Vault, AWS Secrets Manager, Azure Key Vault) and want it to stay
-  the source of truth. Certificates are the other half: expired certificates cause outages, and manual renewal does not
-  scale."
-owner: jdoe
+primer: >-
+  Here is a surprise many teams learn the hard way: a standard Kubernetes "Secret" is only scrambled in plain base64 —
+  like writing a password backwards on a sticky note. Meanwhile, TLS certificates quietly tick toward expiration until a
+  production outage hits at 2 a.m.
+
+
+  OpenShift solves both cleanly: **lock the filing cabinet** (etcd encryption at rest), **keep your existing enterprise
+  vault as the single source of truth** (External Secrets or CSI ephemeral mounts so secrets never sit in Git), and
+  **put certificate renewal on autopilot** (cert-manager).
+featured_for:
+  - fsi
+  - telco
+  - healthcare
+gaps:
+  - external-vault-hsm
+labs:
+  - managing-secrets-right-way
+  - external-secrets-operator-declarative
+  - vault-csi-ephemeral-secrets
+  - enforcing-tls-end-to-end
+segment_notes:
+  fsi: When internal policy forbids secrets from being stored in etcd at all, lead with Secrets Store CSI Driver mounting
+    ephemeral volumes directly from the bank vault.
+story:
+  headline: Keep your existing vault as the source of truth and put certificate renewal on autopilot.
+  today: Secrets leak into Git or sit unencrypted in etcd, and expired TLS certificates cause avoidable production outages.
+  if_nothing_changes: Teams waste hours rotating credentials manually and risk credential exposure during audits or incidents.
+  after: etcd encryption, External Secrets, Secrets Store CSI, cert-manager and SPIFFE workload identity eliminate static
+    secret sprawl and expiry outages.
+discovery:
+  - ask: How many outages in the last year came from an expired TLS certificate or a forgotten password rotation?
+    listen_for: Manual calendar reminders, spreadsheet tracking, weekend emergency renewals
+    leads_to:
+      - secrets-and-certificates/certificates-keep-expiring
+objections:
+  - they_say: We already invested heavily in HashiCorp Vault / AWS Secrets Manager — we do not want another vault.
+    audiences:
+      - ciso
+      - security-architect
+    reply: You keep your vault as the single source of truth. External Secrets Operator and Secrets Store CSI simply plug
+      OpenShift cleanly into it with automatic rotation.
+owner: ralvares
 status: draft

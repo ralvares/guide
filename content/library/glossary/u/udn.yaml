@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: User-Defined Network
+aliases:
+  - UDN
+definition: An isolated, tenant-dedicated virtual network inside OpenShift that cleanly separates workloads and VMs from
+  neighboring tenants.
+see_also:
+  - anp
+owner: ralvares
+status: draft

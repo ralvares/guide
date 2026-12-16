@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Workload identity (SPIFFE/SPIRE)
+concept: Issue short-lived, cryptographically attested SPIFFE identities to workloads and AI agents at runtime so
+  services authenticate without static secrets.
+features:
+  - ztwim/spiffe-workload-identity
+hubs:
+  - hub: identity-and-access-control
+    coverage: full
+  - hub: secrets-and-cryptography
+    coverage: partial
+outcomes:
+  risk: Eliminates static API keys and long-lived service tokens across microservices and AI agents.
+  metric: Share of workloads using short-lived attested SPIFFE identities.
+  effort: Managed operator integrating with Service Mesh, cert-manager and Vault.
+  money: Eliminates secret sprawl and credential-rotation outages.
+mitigates:
+  - T1552
+  - T1078
+tags:
+  - zero-trust
+  - ai-workloads
+  - secrets
+owner: ralvares
+status: draft

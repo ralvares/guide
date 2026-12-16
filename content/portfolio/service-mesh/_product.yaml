@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Red Hat OpenShift Service Mesh
+short: Service Mesh
+summary: Provides transparent mutual TLS (mTLS) encryption, workload-level authorization and service-to-service traffic
+  telemetry.
+upstream:
+  - Istio
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_service_mesh/
+sku:
+  offerings:
+    - Included with Red Hat OpenShift Container Platform
+owner: ralvares
+status: draft

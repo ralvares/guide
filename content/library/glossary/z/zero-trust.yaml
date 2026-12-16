@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Zero Trust
+aliases:
+  - Zero Trust Architecture
+definition: A security principle meaning "never trust automatically just because traffic is inside the network" — verify
+  every user, workload and connection continuously.
+see_also:
+  - spiffe
+  - anp
+owner: ralvares
+status: draft

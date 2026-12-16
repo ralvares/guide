@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Can I explore our security posture in plain language?
+answer: OpenShift Lightspeed with ACS data lets teams ask plain-language security questions as a helpful triage aid
+  alongside standard dashboards (confirm current integration maturity before committing).
+capabilities:
+  - assisted-triage
+intent: whats-new
+say_it_like_this: It is a great assistant for fast plain-English questions, backed by the same trusted ACS data underneath.
+variants:
+  - ai security assistant openshift lightspeed
+  - natural language query acs
+difficulty: basic
+owner: ralvares
+status: draft

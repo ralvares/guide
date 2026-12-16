@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How is the host operating system protected?
+answer: OpenShift runs on immutable Red Hat Enterprise Linux CoreOS (RHCOS) — read-only by design and updated atomically
+  through cluster update channels so host drift cannot accumulate.
+capabilities:
+  - immutable-managed-os
+intent: what-is-it
+say_it_like_this: Nobody SSHs into nodes to tweak packages by hand — the host OS is sealed and updated as one tested unit.
+variants:
+  - immutable os rhcos security
+  - openshift host os hardening
+difficulty: basic
+owner: ralvares
+status: draft

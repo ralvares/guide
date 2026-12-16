@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Red Hat OpenShift Lightspeed
+short: Lightspeed
+summary: AI-assisted operational interface for querying OpenShift cluster and security data in plain language.
+docs: https://docs.redhat.com/en/documentation/openshift_lightspeed/
+sku:
+  offerings:
+    - Red Hat OpenShift Lightspeed
+owner: ralvares
+status: draft

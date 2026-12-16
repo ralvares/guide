@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../../../../../schemas/news.schema.json
+title: 'The "Log4Shell test": answering zero-day library exposure in minutes with SBOMs and VEX'
+date: 2026-11-20
+shelf_life_days: 60
+topics:
+  - software-supply-chain-attacks
+  - regulation-deadlines
+cves:
+  - CVE-2021-44228
+heat: medium
+what_happened: With EU CRA vulnerability reporting obligations taking effect in September 2026, customers are testing
+  whether they could answer a Log4Shell-scale library zero-day (CVE-2021-44228) in minutes instead of weeks.
+why_customers_care: Boards remember the weeks of spreadsheet fire drills during Log4Shell — and regulators now mandate
+  rapid vulnerability reporting backed by accurate SBOMs.
+they_will_ask:
+  - How quickly can we find every workload using a vulnerable open source library?
+  - How do we avoid chasing false positives when a library is present but not exploitable?
+answer_with:
+  questions:
+    - vulnerability-management/new-critical-cve
+    - vulnerability-management/is-cve-actually-exploitable
+    - vulnerability-management/produce-and-manage-sboms
+  capabilities:
+    - impact-search
+    - sbom-inventory
+    - exploitability-analysis
+talk_track_30s: Log4Shell took weeks because nobody had an ingredients label for their apps. With ACS CVE search and TPA
+  SBOM + VEX analysis, you answer "where are we exposed?" in under two minutes.
+sources:
+  - https://access.redhat.com/security/cve/CVE-2021-44228
+  - https://digital-strategy.ec.europa.eu/en/policies/cra-reporting
+owner: ralvares
+status: draft

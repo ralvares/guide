@@ -2,11 +2,10 @@
 name: Platform engineer / operator
 group: practitioner
 cares_about:
-  - Hardening and upgrades
-  - Multi-cluster consistency
-  - Day-2 operational effort
-speak_in: "[FIXTURE] speak_in"
-avoid: "[FIXTURE] avoid"
-owner: jdoe
+  - Secure-by-default hardening and smooth upgrades
+  - Multi-cluster consistency without drift
+  - Low day-2 operational toil
+speak_in: Operators, declarative GitOps, MachineConfig, default SCCs, upgrade safety and maintenance windows.
+avoid: Manual snowflakes or policies that break workloads during upgrades without inform mode.
+owner: ralvares
 status: draft
-x-fixture: true

@@ -1,10 +1,12 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Multi-cluster governance policy distribution
-summary: Places configuration and security policies across cluster sets grouped in PolicySets.
+name: ACM PolicySets and configuration governance
+summary: >-
+  Defines security and configuration policies once on the hub and distributes them across cluster sets with
+  drift detection and enforce mode.
 stages:
   - platform
-maturity: verify
+maturity: ga
 docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.15/html-single/governance/index
-owner: jdoe
+owner: ralvares
 status: draft
-x-fixture: true
+docs_ref: acm-5.0:governance/config_policy_ctrl

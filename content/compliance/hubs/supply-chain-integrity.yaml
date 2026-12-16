@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../schemas/hub.schema.json
+name: Software supply chain integrity
+summary: Verify artifact provenance, cryptographic signatures, trusted registries and SBOM/VEX integrity before
+  promotion and deployment.
+nist_pivot:
+  - SR-3
+  - SR-4
+  - SA-11
+  - SI-7
+owner: ralvares
+status: draft

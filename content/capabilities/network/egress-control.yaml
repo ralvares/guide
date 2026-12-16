@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Egress control and stable outbound identity
+concept: Restrict which external destinations workloads can reach and assign deterministic EgressIP addresses per tenant
+  so perimeter firewalls can enforce policy cleanly.
+features:
+  - ocp/egress-controls
+hubs:
+  - hub: network-segmentation
+    coverage: full
+outcomes:
+  risk: Blocks data exfiltration and command-and-control callbacks to unauthorized external hosts.
+  metric: Percentage of namespaces with enforced egress policies and mapped EgressIPs.
+  effort: Declarative EgressFirewall, ANP egress and EgressIP objects.
+  money: Integrates cleanly with existing enterprise perimeter firewalls.
+labs:
+  - outbound-identity-egress-ip
+  - network-policy-egress-verification
+owner: ralvares
+status: draft

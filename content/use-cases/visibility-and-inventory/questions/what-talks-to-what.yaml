@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: What talks to what inside our clusters?
+answer: ACS Network Graph maps observed traffic against allowed security policies, while Network Observability uses eBPF
+  to show live flows and exactly which rule allowed or dropped a packet.
+capabilities:
+  - network-flow-map
+intent: how-it-works
+say_it_like_this: ACS gives the security team the map of allowed vs unexpected traffic; NetObserv gives the network
+  engineer packet-level proof.
+variants:
+  - cluster network flow map
+  - visualize pod to pod traffic
+difficulty: basic
+owner: ralvares
+status: draft

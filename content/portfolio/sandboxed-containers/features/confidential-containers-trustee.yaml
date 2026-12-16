@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Confidential containers (CoCo) with Trustee attestation
+summary: Runs workloads inside hardware TEEs (Intel TDX, AMD SEV-SNP) and verifies attestation via Red Hat build of
+  Trustee before releasing keys.
+stages:
+  - runtime
+maturity: verify
+since: "1.12"
+support: Platform and cloud TEE support varies by release; confirm target cloud or bare-metal matrix.
+docs: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/
+owner: ralvares
+status: draft

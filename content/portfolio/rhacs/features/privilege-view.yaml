@@ -1,10 +1,13 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Effective RBAC privilege view
-summary: Shows users, groups and service accounts with their effective cluster and namespace permissions.
+name: Effective RBAC privilege analysis
+summary: >-
+  Inspects users, groups and service accounts with their effective permissions and flags privileged service
+  accounts or automounted tokens.
 stages:
   - runtime
-maturity: verify
+  - deploy
+maturity: ga
 docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
-owner: jdoe
+owner: ralvares
 status: draft
-x-fixture: true
+docs_ref: rhacs-5.0:operating/review-cluster-configuration

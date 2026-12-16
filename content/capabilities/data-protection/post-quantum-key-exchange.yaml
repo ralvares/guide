@@ -1,9 +1,19 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Post-quantum key exchange
-concept: Protect network traffic against harvest-now, decrypt-later threats by negotiating hybrid classical and
-  post-quantum key exchange over TLS 1.3.
+concept: Protect cluster and OS traffic against harvest-now, decrypt-later threats by negotiating hybrid classical and
+  post-quantum key exchange (X25519MLKEM768) over TLS 1.3.
 features:
   - ocp/pqc-hybrid-tls
   - rhel/pqc-default-crypto-policy
-owner: jdoe
+hubs:
+  - hub: secrets-and-cryptography
+    coverage: partial
+outcomes:
+  risk: Defends long-lived sensitive data in transit against future quantum decryption immediately.
+  metric: Cluster API and TLS 1.3 ingress endpoints negotiating hybrid X25519MLKEM768.
+  effort: Enabled by default on OpenShift 4.22 and RHEL 10.1+ crypto policy.
+  money: Built into standard platform upgrades with no third-party TLS appliances.
+tags:
+  - pqc
+owner: ralvares
 status: draft

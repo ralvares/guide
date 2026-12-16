@@ -1,0 +1,613 @@
+# yaml-language-server: $schema=../../../../schemas/controls.schema.json
+- key: "1.1"
+  title: Establish and Maintain Detailed Enterprise Asset Inventory
+  hub: asset-inventory
+  relation: subset
+- key: "1.2"
+  title: Address Unauthorized Assets
+  hub: asset-inventory
+  relation: subset
+- key: "1.3"
+  title: Utilize an Active Discovery Tool
+  hub: asset-inventory
+  relation: subset
+- key: "1.4"
+  title: Use Dynamic Host Configuration Protocol (DHCP) Logging to Update Enterprise Asset Inventory
+  hub: asset-inventory
+  relation: subset
+- key: "1.5"
+  title: Use a Passive Asset Discovery Tool
+  hub: asset-inventory
+  relation: subset
+- key: "2.1"
+  title: Establish and Maintain a Software Inventory
+  hub: asset-inventory
+  relation: subset
+- key: "2.2"
+  title: Ensure Authorized Software is Currently Supported
+  hub: asset-inventory
+  relation: intersects
+- key: "2.3"
+  title: Address Unauthorized Software
+  hub: asset-inventory
+  relation: subset
+- key: "2.4"
+  title: Utilize Automated Software Inventory Tools
+  hub: asset-inventory
+  relation: subset
+- key: "2.5"
+  title: Allowlist Authorized Software
+  hub: asset-inventory
+  relation: intersects
+- key: "2.6"
+  title: Allowlist Authorized Libraries
+  hub: asset-inventory
+  relation: subset
+- key: "2.7"
+  title: Allowlist Authorized Scripts
+  hub: asset-inventory
+  relation: subset
+- key: "3.1"
+  title: Establish and Maintain a Data Management Process
+  hub: secrets-and-cryptography
+  relation: superset
+- key: "3.2"
+  title: Establish and Maintain a Data Inventory
+  hub: secrets-and-cryptography
+  relation: superset
+- key: "3.3"
+  title: Configure Data Access Control Lists
+  hub: secrets-and-cryptography
+  relation: subset
+- key: "3.4"
+  title: Enforce Data Retention
+  hub: secrets-and-cryptography
+  relation: subset
+- key: "3.5"
+  title: Securely Dispose of Data
+  hub: secrets-and-cryptography
+  relation: subset
+- key: "3.6"
+  title: Encrypt Data on End-User Devices
+  hub: secrets-and-cryptography
+  relation: subset
+- key: "3.7"
+  title: Establish and Maintain a Data Classification Scheme
+  hub: secrets-and-cryptography
+  relation: subset
+- key: "3.8"
+  title: Document Data Flows
+  hub: secrets-and-cryptography
+  relation: subset
+- key: "3.9"
+  title: Encrypt Data on Removable Media
+  hub: secrets-and-cryptography
+  relation: subset
+- key: "3.10"
+  title: Encrypt Sensitive Data in Transit
+  hub: secrets-and-cryptography
+  relation: subset
+- key: "3.11"
+  title: Encrypt Sensitive Data at Rest
+  hub: secrets-and-cryptography
+  relation: superset
+- key: "3.12"
+  title: Segment Data Processing and Storage Based on Sensitivity
+  hub: secrets-and-cryptography
+  relation: intersects
+- key: "3.13"
+  title: Deploy a Data Loss Prevention Solution
+  hub: secrets-and-cryptography
+  relation: subset
+- key: "3.14"
+  title: Log Sensitive Data Access
+  hub: secrets-and-cryptography
+  relation: subset
+- key: "4.1"
+  title: Establish and Maintain a Secure Configuration Process
+  hub: configuration-hardening
+  relation: intersects
+- key: "4.2"
+  title: Establish and Maintain a Secure Configuration Process for Network Infrastructure
+  hub: configuration-hardening
+  relation: superset
+- key: "4.3"
+  title: Configure Automatic Session Locking on Enterprise Assets
+  hub: configuration-hardening
+  relation: subset
+- key: "4.4"
+  title: Implement and Manage a Firewall on Servers
+  hub: configuration-hardening
+  relation: subset
+- key: "4.5"
+  title: Implement and Manage a Firewall on End-User Devices
+  hub: configuration-hardening
+  relation: subset
+- key: "4.6"
+  title: Securely Manage Enterprise Assets and Software
+  hub: configuration-hardening
+  relation: superset
+- key: "4.7"
+  title: Manage Default Accounts on Enterprise Assets and Software
+  hub: configuration-hardening
+  relation: subset
+- key: "4.8"
+  title: Uninstall or Disable Unnecessary Services on Enterprise Assets and Software
+  hub: configuration-hardening
+  relation: subset
+- key: "4.9"
+  title: Configure Trusted DNS Servers on Enterprise Assets
+  hub: configuration-hardening
+  relation: subset
+- key: "4.10"
+  title: Enforce Automatic Device Lockout on Portable End-User Devices
+  hub: configuration-hardening
+  relation: subset
+- key: "4.11"
+  title: Enforce Remote Wipe Capability on Portable End-User Devices
+  hub: configuration-hardening
+  relation: subset
+- key: "4.12"
+  title: Separate Enterprise Workspaces on Mobile End-User Devices
+  hub: configuration-hardening
+  relation: intersects
+- key: "5.1"
+  title: Establish and Maintain an Inventory of Accounts
+  hub: identity-and-access-control
+  relation: subset
+- key: "5.2"
+  title: Use Unique Passwords
+  hub: identity-and-access-control
+  relation: subset
+- key: "5.3"
+  title: Disable Dormant Accounts
+  hub: identity-and-access-control
+  relation: subset
+- key: "5.4"
+  title: Restrict Administrator Privileges to Dedicated Administrator Accounts
+  hub: identity-and-access-control
+  relation: superset
+- key: "5.5"
+  title: Establish and Maintain an Inventory of Service Accounts
+  hub: identity-and-access-control
+  relation: subset
+- key: "5.6"
+  title: Centralize Account Management
+  hub: identity-and-access-control
+  relation: subset
+- key: "6.1"
+  title: Establish an Access Granting Process
+  hub: identity-and-access-control
+  relation: subset
+- key: "6.2"
+  title: Establish an Access Revoking Process
+  hub: identity-and-access-control
+  relation: subset
+- key: "6.3"
+  title: Require MFA for Externally-Exposed Applications
+  hub: identity-and-access-control
+  relation: subset
+- key: "6.4"
+  title: Require MFA for Remote Network Access
+  hub: identity-and-access-control
+  relation: subset
+- key: "6.5"
+  title: Require MFA for Administrative Access
+  hub: identity-and-access-control
+  relation: intersects
+- key: "6.6"
+  title: Establish and Maintain an Inventory of Authentication and Authorization Systems
+  hub: identity-and-access-control
+  relation: subset
+- key: "6.7"
+  title: Centralize Access Control
+  hub: identity-and-access-control
+  relation: subset
+- key: "6.8"
+  title: Define and Maintain Role-Based Access Control
+  hub: identity-and-access-control
+  relation: subset
+- key: "7.1"
+  title: Establish and Maintain a Vulnerability Management Process
+  hub: vulnerability-management
+  relation: superset
+- key: "7.2"
+  title: Establish and Maintain a Remediation Process
+  hub: vulnerability-management
+  relation: superset
+- key: "7.3"
+  title: Perform Automated Operating System Patch Management
+  hub: vulnerability-management
+  relation: subset
+- key: "7.4"
+  title: Perform Automated Application Patch Management
+  hub: vulnerability-management
+  relation: subset
+- key: "7.5"
+  title: Perform Automated Vulnerability Scans of Internal Enterprise Assets
+  hub: vulnerability-management
+  relation: subset
+- key: "7.6"
+  title: Perform Automated Vulnerability Scans of Externally-Exposed Enterprise Assets
+  hub: vulnerability-management
+  relation: subset
+- key: "7.7"
+  title: Remediate Detected Vulnerabilities
+  hub: vulnerability-management
+  relation: subset
+- key: "8.1"
+  title: Establish and Maintain an Audit Log Management Process
+  hub: audit-and-logging
+  relation: intersects
+- key: "8.2"
+  title: Collect Audit Logs
+  hub: audit-and-logging
+  relation: intersects
+- key: "8.3"
+  title: Ensure Adequate Audit Log Storage
+  hub: audit-and-logging
+  relation: intersects
+- key: "8.4"
+  title: Standardize Time Synchronization
+  hub: audit-and-logging
+  relation: subset
+- key: "8.5"
+  title: Collect Detailed Audit Logs
+  hub: audit-and-logging
+  relation: intersects
+- key: "8.6"
+  title: Collect DNS Query Audit Logs
+  hub: audit-and-logging
+  relation: subset
+- key: "8.7"
+  title: Collect URL Request Audit Logs
+  hub: audit-and-logging
+  relation: subset
+- key: "8.8"
+  title: Collect Command-Line Audit Logs
+  hub: audit-and-logging
+  relation: subset
+- key: "8.9"
+  title: Centralize Audit Logs
+  hub: audit-and-logging
+  relation: subset
+- key: "8.10"
+  title: Retain Audit Logs
+  hub: audit-and-logging
+  relation: intersects
+- key: "8.11"
+  title: Conduct Audit Log Reviews
+  hub: audit-and-logging
+  relation: intersects
+- key: "8.12"
+  title: Collect Service Provider Logs
+  hub: audit-and-logging
+  relation: subset
+- key: "9.1"
+  title: Ensure Use of Only Fully Supported Browsers and Email Clients
+  hub: network-segmentation
+  relation: subset
+- key: "9.2"
+  title: Use DNS Filtering Services
+  hub: network-segmentation
+  relation: superset
+- key: "9.3"
+  title: Maintain and Enforce Network-Based URL Filters
+  hub: network-segmentation
+  relation: subset
+- key: "9.4"
+  title: Restrict Unnecessary or Unauthorized Browser and Email Client Extensions
+  hub: network-segmentation
+  relation: subset
+- key: "9.5"
+  title: Implement DMARC
+  hub: network-segmentation
+  relation: subset
+- key: "9.6"
+  title: Block Unnecessary File Types
+  hub: network-segmentation
+  relation: subset
+- key: "9.7"
+  title: Deploy and Maintain Email Server Anti-Malware Protections
+  hub: network-segmentation
+  relation: subset
+- key: "10.1"
+  title: Deploy and Maintain Anti-Malware Software
+  hub: runtime-threat-detection
+  relation: subset
+- key: "10.2"
+  title: Configure Automatic Anti-Malware Signature Updates
+  hub: runtime-threat-detection
+  relation: subset
+- key: "10.3"
+  title: Disable Autorun and Autoplay for Removable Media
+  hub: runtime-threat-detection
+  relation: subset
+- key: "10.4"
+  title: Configure Automatic Anti-Malware Scanning of Removable Media
+  hub: runtime-threat-detection
+  relation: subset
+- key: "10.5"
+  title: Enable Anti-Exploitation Features
+  hub: runtime-threat-detection
+  relation: superset
+- key: "10.6"
+  title: Centrally Manage Anti-Malware Software
+  hub: runtime-threat-detection
+  relation: subset
+- key: "10.7"
+  title: Use Behavior-Based Anti-Malware Software
+  hub: runtime-threat-detection
+  relation: subset
+- key: "11.1"
+  title: Establish and Maintain a Data Recovery Process
+  hub: resilience-and-recovery
+  relation: subset
+- key: "11.2"
+  title: Perform Automated Backups
+  hub: resilience-and-recovery
+  relation: subset
+- key: "11.3"
+  title: Protect Recovery Data
+  hub: resilience-and-recovery
+  relation: subset
+- key: "11.4"
+  title: Establish and Maintain an Isolated Instance of Recovery Data
+  hub: resilience-and-recovery
+  relation: superset
+- key: "11.5"
+  title: Test Data Recovery
+  hub: resilience-and-recovery
+  relation: subset
+- key: "12.1"
+  title: Ensure Network Infrastructure is Up-to-Date
+  hub: network-segmentation
+  relation: subset
+- key: "12.2"
+  title: Establish and Maintain a Secure Network Architecture
+  hub: network-segmentation
+  relation: subset
+- key: "12.3"
+  title: Securely Manage Network Infrastructure
+  hub: network-segmentation
+  relation: subset
+- key: "12.4"
+  title: Establish and Maintain Architecture Diagram(s)
+  hub: network-segmentation
+  relation: subset
+- key: "12.5"
+  title: Centralize Network Authentication, Authorization, and Auditing (AAA)
+  hub: network-segmentation
+  relation: subset
+- key: "12.6"
+  title: Use of Secure Network Management and Communication Protocols
+  hub: network-segmentation
+  relation: subset
+- key: "12.7"
+  title: Ensure Remote Devices Utilize a VPN and are Connecting to an Enterprise’s AAA Infrastructure
+  hub: network-segmentation
+  relation: subset
+- key: "12.8"
+  title: Establish and Maintain Dedicated Computing Resources for All Administrative Work
+  hub: network-segmentation
+  relation: intersects
+- key: "13.1"
+  title: Centralize Security Event Alerting
+  hub: runtime-threat-detection
+  relation: subset
+- key: "13.2"
+  title: Deploy a Host-Based Intrusion Detection Solution
+  hub: runtime-threat-detection
+  relation: intersects
+- key: "13.3"
+  title: Deploy a Network Intrusion Detection Solution
+  hub: runtime-threat-detection
+  relation: subset
+- key: "13.4"
+  title: Perform Traffic Filtering Between Network Segments
+  hub: runtime-threat-detection
+  relation: subset
+- key: "13.5"
+  title: Manage Access Control for Remote Assets
+  hub: runtime-threat-detection
+  relation: subset
+- key: "13.6"
+  title: Collect Network Traffic Flow Logs
+  hub: runtime-threat-detection
+  relation: subset
+- key: "13.7"
+  title: Deploy a Host-Based Intrusion Prevention Solution
+  hub: runtime-threat-detection
+  relation: intersects
+- key: "13.8"
+  title: Deploy a Network Intrusion Prevention Solution
+  hub: runtime-threat-detection
+  relation: subset
+- key: "13.9"
+  title: Deploy Port-Level Access Control
+  hub: runtime-threat-detection
+  relation: subset
+- key: "13.10"
+  title: Perform Application Layer Filtering
+  hub: runtime-threat-detection
+  relation: superset
+- key: "13.11"
+  title: Tune Security Event Alerting Thresholds
+  hub: runtime-threat-detection
+  relation: subset
+- key: "14.1"
+  title: Establish and Maintain a Security Awareness Program
+  hub: platform-compliance
+  relation: subset
+- key: "14.2"
+  title: Train Workforce Members to Recognize Social Engineering Attacks
+  hub: platform-compliance
+  relation: intersects
+- key: "14.3"
+  title: Train Workforce Members on Authentication Best Practices
+  hub: platform-compliance
+  relation: subset
+- key: "14.4"
+  title: Train Workforce on Data Handling Best Practices
+  hub: platform-compliance
+  relation: subset
+- key: "14.5"
+  title: Train Workforce Members on Causes of Unintentional Data Exposure
+  hub: platform-compliance
+  relation: subset
+- key: "14.6"
+  title: Train Workforce Members on Recognizing and Reporting Security Incidents
+  hub: platform-compliance
+  relation: subset
+- key: "14.7"
+  title: Train Workforce on How to Identify and Report if Their Enterprise Assets are Missing Security Updates
+  hub: platform-compliance
+  relation: subset
+- key: "14.8"
+  title: Train Workforce on the Dangers of Connecting to and Transmitting Enterprise Data Over Insecure Networks
+  hub: platform-compliance
+  relation: subset
+- key: "14.9"
+  title: Conduct Role-Specific Security Awareness and Skills Training
+  hub: platform-compliance
+  relation: intersects
+- key: "15.1"
+  title: Establish and Maintain an Inventory of Service Providers
+  hub: supply-chain-integrity
+  relation: superset
+- key: "15.2"
+  title: Establish and Maintain a Service Provider Management Policy
+  hub: supply-chain-integrity
+  relation: superset
+- key: "15.3"
+  title: Classify Service Providers
+  hub: supply-chain-integrity
+  relation: subset
+- key: "15.4"
+  title: Ensure Service Provider Contracts Include Security Requirements
+  hub: supply-chain-integrity
+  relation: subset
+- key: "15.5"
+  title: Assess Service Providers
+  hub: supply-chain-integrity
+  relation: subset
+- key: "15.6"
+  title: Monitor Service Providers
+  hub: supply-chain-integrity
+  relation: subset
+- key: "15.7"
+  title: Securely Decommission Service Providers
+  hub: supply-chain-integrity
+  relation: intersects
+- key: "16.1"
+  title: Establish and Maintain a Secure Application Development Process
+  hub: supply-chain-integrity
+  relation: subset
+- key: "16.2"
+  title: Establish and Maintain a Process to Accept and Address Software Vulnerabilities
+  hub: supply-chain-integrity
+  relation: superset
+- key: "16.3"
+  title: Perform Root Cause Analysis on Security Vulnerabilities
+  hub: supply-chain-integrity
+  relation: subset
+- key: "16.4"
+  title: Establish and Manage an Inventory of Third-Party Software Components
+  hub: supply-chain-integrity
+  relation: subset
+- key: "16.5"
+  title: Use Up-to-Date and Trusted Third-Party Software Components
+  hub: supply-chain-integrity
+  relation: subset
+- key: "16.6"
+  title: Establish and Maintain a Severity Rating System and Process for Application Vulnerabilities
+  hub: supply-chain-integrity
+  relation: subset
+- key: "16.7"
+  title: Use Standard Hardening Configuration Templates for Application Infrastructure
+  hub: supply-chain-integrity
+  relation: subset
+- key: "16.8"
+  title: Separate Production and Non-Production Systems
+  hub: supply-chain-integrity
+  relation: intersects
+- key: "16.9"
+  title: Train Developers in Application Security Concepts and Secure Coding
+  hub: supply-chain-integrity
+  relation: subset
+- key: "16.10"
+  title: Apply Secure Design Principles in Application Architectures
+  hub: supply-chain-integrity
+  relation: subset
+- key: "16.11"
+  title: Leverage Vetted Modules or Services for Application Security Components
+  hub: supply-chain-integrity
+  relation: subset
+- key: "16.12"
+  title: Implement Code-Level Security Checks
+  hub: supply-chain-integrity
+  relation: subset
+- key: "16.13"
+  title: Conduct Application Penetration Testing
+  hub: supply-chain-integrity
+  relation: intersects
+- key: "16.14"
+  title: Conduct Threat Modeling
+  hub: supply-chain-integrity
+  relation: intersects
+- key: "17.1"
+  title: Designate Personnel to Manage Incident Handling
+  hub: runtime-threat-detection
+  relation: subset
+- key: "17.2"
+  title: Establish and Maintain Contact Information for Reporting Security Incidents
+  hub: runtime-threat-detection
+  relation: subset
+- key: "17.3"
+  title: Establish and Maintain an Enterprise Process for Reporting Incidents
+  hub: runtime-threat-detection
+  relation: subset
+- key: "17.4"
+  title: Establish and Maintain an Incident Response Process
+  hub: runtime-threat-detection
+  relation: subset
+- key: "17.5"
+  title: Assign Key Roles and Responsibilities
+  hub: runtime-threat-detection
+  relation: subset
+- key: "17.6"
+  title: Define Mechanisms for Communicating During Incident Response
+  hub: runtime-threat-detection
+  relation: superset
+- key: "17.7"
+  title: Conduct Routine Incident Response Exercises
+  hub: runtime-threat-detection
+  relation: intersects
+- key: "17.8"
+  title: Conduct Post-Incident Reviews
+  hub: runtime-threat-detection
+  relation: subset
+- key: "17.9"
+  title: Establish and Maintain Security Incident Thresholds
+  hub: runtime-threat-detection
+  relation: subset
+- key: "18.1"
+  title: Establish and Maintain a Penetration Testing Program
+  hub: platform-compliance
+  relation: intersects
+- key: "18.2"
+  title: Perform Periodic External Penetration Tests
+  hub: platform-compliance
+  relation: intersects
+- key: "18.3"
+  title: Remediate Penetration Test Findings
+  hub: platform-compliance
+  relation: intersects
+- key: "18.4"
+  title: Validate Security Measures
+  hub: platform-compliance
+  relation: intersects
+- key: "18.5"
+  title: Perform Periodic Internal Penetration Tests
+  hub: platform-compliance
+  relation: intersects

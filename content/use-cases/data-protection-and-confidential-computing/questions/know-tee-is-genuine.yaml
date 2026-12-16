@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do we know the confidential environment is genuine before sending secrets?
+answer: Red Hat build of Trustee remotely verifies cryptographic hardware attestation from the TEE — and Zero Trust
+  Workload Identity Manager can issue workload identities only after attestation succeeds.
+capabilities:
+  - confidential-containers
+  - workload-identity
+intent: how-to-prove
+say_it_like_this: Attestation is like checking the tamper-evident seal on an armored truck before handing over the keys.
+variants:
+  - remote attestation trustee coco
+  - attested workload identity
+difficulty: advanced
+owner: ralvares
+status: draft

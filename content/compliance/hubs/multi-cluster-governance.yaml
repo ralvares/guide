@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schemas/hub.schema.json
+name: Fleet policy governance and drift control
+summary: Distribute consistent security policies across clusters, detect configuration drift and automate remediation at scale.
+nist_pivot:
+  - CM-3
+  - PM-9
+owner: ralvares
+status: draft

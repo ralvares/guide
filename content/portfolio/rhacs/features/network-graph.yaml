@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: ACS Network Graph and policy generator
+summary: >-
+  Visualizes observed vs allowed pod traffic, flags anomalous flows outside baseline and generates simulated
+  Kubernetes NetworkPolicies.
+stages:
+  - runtime
+maturity: ga
+docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
+owner: ralvares
+status: draft
+docs_ref: rhacs-5.0:operating/manage-network-policies

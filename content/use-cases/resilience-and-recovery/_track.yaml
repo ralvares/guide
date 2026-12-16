@@ -1,10 +1,47 @@
 # yaml-language-server: $schema=../../../schemas/track.schema.json
-order: 10
+order: 11
 name: Resilience & Recovery
 quote: Can we rebuild after a ransomware hit?
-primer: "Resilience is the ability to keep operating, or recover fast, after something breaks, whether that is
-  ransomware, a bad change or a lost data centre. Regulations such as DORA make this an explicit obligation for
-  financial entities. On OpenShift, recovery rests on two ideas: everything that defines the platform and applications
-  lives in Git, and the data that cannot be rebuilt is backed up somewhere the attacker cannot reach."
-owner: jdoe
+primer: >-
+  If ransomware hits a cluster, trying to "clean" compromised servers is slow and risky. Modern resilience follows a
+  simpler rule: **treat compromised clusters like disposable coffee cups, not priceless antiques**.
+
+
+  Everything that defines the platform, policies and apps lives cleanly in **Git (OpenShift GitOps + ACM)** so you can
+  stamp out a fresh, clean cluster rapidly; the stateful data that cannot be rebuilt lives safely in **backups (OADP +
+  etcd snapshots)** outside the attacker's reach; and **image signature checks** guarantee only clean software starts
+  during recovery.
+featured_for:
+  - fsi
+  - healthcare
+  - energy-and-utilities
+gaps:
+  - air-gapped-backup-storage
+labs:
+  - security-compliance-addons-layered-defense
+segment_notes:
+  fsi: EU DORA and SAMA mandate documented, periodically tested operational resilience and recovery drills — show GitOps
+    history + OADP restore tests.
+  healthcare: Ransomware recovery speed directly protects patient care continuity.
+story:
+  headline: Replace a compromised cluster cleanly from Git and verified backups instead of trying to scrub it.
+  today: Cluster state lives in manual changes; teams are unsure how long a full ransomware rebuild would take.
+  if_nothing_changes: A ransomware event or datacenter outage causes prolonged downtime and regulatory penalties.
+  after: OpenShift GitOps, ACM, OADP, etcd backups and signature-verified rebuild artifacts deliver repeatable,
+    auditor-tested recovery.
+discovery:
+  - ask: If ransomware wiped a production cluster tonight, could you rebuild the entire cluster and its security policies
+      from Git — and when did you last test a restore?
+    listen_for: Manual docs, untested backups, backups accessible with the same cluster admin credentials
+    leads_to:
+      - resilience-and-recovery/how-fast-rebuild
+      - resilience-and-recovery/prove-resilience-regulator
+objections:
+  - they_say: We already back up VMs at the storage layer.
+    audiences:
+      - it-director
+      - platform-engineer
+    reply: Storage snapshots miss Kubernetes API objects, RBAC and operator state. Pairing GitOps with OADP gives
+      application-consistent Kubernetes backup and clean declarative rebuild.
+owner: ralvares
 status: draft

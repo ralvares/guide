@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Can we protect the control plane state too?
+answer: OpenShift provides documented etcd snapshot backup and restore procedures as a standard part of disaster
+  recovery runbooks.
+capabilities:
+  - control-plane-backup
+intent: how-it-works
+say_it_like_this: Control-plane etcd snapshots protect cluster brain state alongside OADP workload backups.
+variants:
+  - etcd backup and restore openshift
+difficulty: basic
+owner: ralvares
+status: draft

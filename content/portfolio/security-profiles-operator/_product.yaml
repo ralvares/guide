@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Security Profiles Operator
+short: SPO
+summary: Records, distributes and manages seccomp and SELinux workload restriction profiles across OpenShift clusters.
+upstream:
+  - Security Profiles Operator (Kubernetes SIGs)
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/security_and_compliance/index
+sku:
+  offerings:
+    - Included with Red Hat OpenShift Container Platform
+owner: ralvares
+status: draft

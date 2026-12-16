@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Host file integrity monitoring
+concept: Continuously verify critical OS files and binaries across cluster nodes using AIDE-based file integrity scanning.
+features:
+  - file-integrity-operator/aide-host-integrity
+hubs:
+  - hub: configuration-hardening
+    coverage: full
+outcomes:
+  risk: Detects unauthorized modifications to host files required by PCI DSS and DISA STIG.
+  metric: Continuous AIDE integrity pass rate across all cluster nodes.
+  effort: Automated by the File Integrity Operator.
+  money: Replaces third-party host FIM agents.
+tags:
+  - compliance
+owner: ralvares
+status: draft

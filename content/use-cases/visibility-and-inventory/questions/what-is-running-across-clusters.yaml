@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: What is running across all our clusters right now?
+answer: ACS gives a live inventory of every running deployment with its privileges and network exposure, while ACM
+  searches any Kubernetes resource across your whole cluster fleet from one screen.
+capabilities:
+  - workload-inventory
+intent: what-is-it
+say_it_like_this: Think of ACS as a security radar screen and ACM as your fleet search bar — together you never guess what is running.
+variants:
+  - live workload inventory across clusters
+  - how do we see all running pods and apps
+difficulty: basic
+owner: ralvares
+status: draft

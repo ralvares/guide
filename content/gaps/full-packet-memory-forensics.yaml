@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../schemas/gap.schema.json
+name: Full packet capture, node memory forensics and disk imaging
+statement: Continuous full packet capture, live memory dumps and forensic disk imaging of nodes belong to specialized SOC tooling.
+mitigation: Use ACS process trees, OpenShift API audit logs and NetObserv flow records for rapid container forensics.
+who_does_it: Customer SOC forensic and NDR partner tools.
+owner: ralvares
+status: draft

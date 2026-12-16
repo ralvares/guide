@@ -9,6 +9,9 @@
 - key: openssl
   label: OpenSSL
   kind: library
+- key: openssh
+  label: OpenSSH
+  kind: platform
 - key: runc
-  label: runc
+  label: runc container runtime
   kind: platform

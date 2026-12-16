@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: BaselineAdminNetworkPolicy
+aliases:
+  - BANP
+definition: A cluster-wide fallback network rule (typically default-deny) that protects any namespace when no app-team
+  NetworkPolicy matches.
+see_also:
+  - anp
+owner: ralvares
+status: draft

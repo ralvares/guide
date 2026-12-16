@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Security golden paths for developers
+concept: Give developers self-service software templates with scanning, signing, SBOM generation and policy checks
+  pre-wired so secure delivery is the fastest path.
+features:
+  - rhdh/security-golden-paths
+hubs:
+  - hub: supply-chain-integrity
+    coverage: partial
+outcomes:
+  risk: Embeds security controls from day one instead of relying on manual review tickets.
+  metric: Share of new services onboarded through approved security templates.
+  effort: Maintained centrally in Developer Hub templates.
+  money: Accelerates developer onboarding while standardizing compliance.
+gaps:
+  - app-code-sast-dast
+owner: ralvares
+status: draft

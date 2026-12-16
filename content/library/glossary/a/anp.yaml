@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: AdminNetworkPolicy
+aliases:
+  - ANP
+definition: A cluster-wide network firewall rule set by security admins that application teams cannot override.
+see_also:
+  - banp
+  - udn
+owner: ralvares
+status: draft

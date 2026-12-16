@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../schemas/gap.schema.json
+name: Enterprise HSM-backed secret vault and secret governance
+statement: OpenShift integrates with external secret vaults rather than replacing an enterprise HSM-backed vault.
+mitigation: Use External Secrets Operator or Secrets Store CSI Driver to consume secrets from your existing vault.
+who_does_it: HashiCorp Vault, cloud KMS/Secrets Managers, or partner HSM vaults.
+owner: ralvares
+status: draft

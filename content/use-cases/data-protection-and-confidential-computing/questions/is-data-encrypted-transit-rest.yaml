@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How is data protected in transit and on node disks?
+answer: Service Mesh mTLS and OVN-Kubernetes IPsec protect data moving across the network, while etcd encryption and
+  RHCOS LUKS disk encryption (with TPM or NBDE Tang) lock data on disk.
+capabilities:
+  - encryption-in-transit
+  - disk-encryption
+  - encryption-at-rest-for-secrets
+intent: how-it-works
+say_it_like_this: With NBDE Tang, a node disk unlocks automatically on your trusted network — if someone steals the
+  physical drive, it stays locked.
+variants:
+  - nbde tang disk encryption openshift
+  - mtls ipsec etcd encryption
+difficulty: basic
+owner: ralvares
+status: draft

@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do we know when a cluster drifts — and fix it?
+answer: ACM policies run in inform mode to report exact non-compliant drift history, and switching to enforce mode (or
+  triggering Ansible Automation Platform) automatically brings drifted clusters back into line.
+capabilities:
+  - policy-distribution
+intent: how-to-roll-out
+say_it_like_this: Watch drift safely in inform mode first, then let enforce mode heal any unauthorized change automatically.
+variants:
+  - detect cluster config drift acm
+  - inform vs enforce mode acm
+difficulty: basic
+owner: ralvares
+status: draft

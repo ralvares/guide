@@ -2,12 +2,11 @@
 name: Director or head of platform / IT
 group: executive
 cares_about:
-  - Delivery speed
+  - Delivery speed and developer productivity
   - Operational cost and team effort
   - Vendor consolidation and outages avoided
-speak_in: "[FIXTURE] speak_in"
-avoid: "[FIXTURE] avoid"
+speak_in: Total cost of ownership, operational simplicity, standardization across clouds and faster release cycles.
+avoid: Deep exploit mechanics, obscure compliance clauses without operational context.
 first_demo_minutes: 5
-owner: jdoe
+owner: ralvares
 status: draft
-x-fixture: true

@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Immutable, managed host OS
+concept: Run cluster nodes on read-only, container-optimized Red Hat Enterprise Linux CoreOS updated atomically through
+  cluster update channels.
+features:
+  - ocp/rhcos-immutable-os
+  - ocp/update-channels
+hubs:
+  - hub: configuration-hardening
+    coverage: full
+outcomes:
+  risk: Prevents host configuration drift and persistent unauthorized tampering on cluster nodes.
+  metric: Zero manual SSH host configuration drift across cluster nodes.
+  effort: Managed declaratively by the Machine Config Operator.
+  money: Eliminates manual OS patching and host hardening scripts.
+gaps:
+  - physical-hypervisor-security
+mitigates:
+  - T1611
+owner: ralvares
+status: draft

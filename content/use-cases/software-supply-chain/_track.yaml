@@ -2,8 +2,50 @@
 order: 3
 name: Software Supply Chain
 quote: I'm afraid of malicious images or libraries.
-primer: "Attackers increasingly go after the factory instead of the product: a poisoned library, a hijacked build, a
-  swapped image in the registry. Supply chain security answers three questions about every artifact: *what is in it*
-  (SBOM), *who built it and how* (provenance, signatures), and *is it allowed to run here* (policy at deploy time)."
-owner: jdoe
+primer: >-
+  Instead of breaking into a bank vault, modern attackers often try to tamper with the factory that builds the vault —
+  slipping a poisoned open source library into code or swapping a container image on its way to production.
+
+
+  Software supply chain security works like food safety and tamper-evident packaging: every artifact carries an
+  **ingredients label (SBOM)**, a **tamper-evident cryptographic seal tied to your build factory (signing and
+  provenance)**, and a **bouncer at the cluster door (policy gate)** that refuses to let anything unsealed or unapproved
+  run.
+featured_for:
+  - fsi
+  - public-sector
+  - energy-and-utilities
+gaps:
+  - git-secret-scanning
+  - app-code-sast-dast
+labs:
+  - trusted-sources-allowed-registries
+  - shift-left-cicd-scanning-signing
+  - rebuilding-images-for-openshift
+segment_notes:
+  fsi: EU DORA, CRA and NIS2 explicitly require software supply-chain integrity, SBOM availability and third-party
+    dependency controls.
+  public-sector: Emphasize SLSA provenance, keyless Sigstore signing (Trusted Artifact Signer) and Conforma OPA/Rego release gates.
+story:
+  headline: Prove every image and AI model came untouched from your trusted pipeline.
+  today: Anyone can pull public images or push builds without cryptographic proof of origin, and manual release sign-offs
+    slow delivery.
+  if_nothing_changes: A poisoned dependency or swapped image can reach production undetected and fail EU CRA or supply-chain audits.
+  after: Trusted Artifact Signer, Conforma, TPA, Hardened Images, Lightwell and Developer Hub make signed, verified,
+    minimal builds the effortless default.
+discovery:
+  - ask: Today, what stops someone from deploying an image built on a laptop instead of your official CI pipeline?
+    listen_for: Nothing technical, manual review tickets, registry naming conventions only
+    leads_to:
+      - software-supply-chain/block-unsigned-images
+      - software-supply-chain/prove-image-not-tampered
+objections:
+  - they_say: Image signing adds too much key-management overhead for developers.
+    audiences:
+      - it-director
+      - devsecops-engineer
+      - developer
+    reply: Trusted Artifact Signer uses keyless Sigstore tied to your existing pipeline identity — developers never touch or
+      rotate a signing key.
+owner: ralvares
 status: draft

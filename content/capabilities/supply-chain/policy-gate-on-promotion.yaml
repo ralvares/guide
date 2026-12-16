@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Policy gate on promotion
+concept: Evaluate signed artifacts, attestations and SLSA-aligned OPA/Rego release policies before promoting builds
+  across environments.
+features:
+  - conforma/supply-chain-policy-gate
+hubs:
+  - hub: supply-chain-integrity
+    coverage: full
+outcomes:
+  risk: Enforces consistent, auditable release gates for regulated software delivery.
+  metric: Percentage of releases verified against OPA/Rego supply-chain policies.
+  effort: Declarative Rego policies evaluated automatically in CI/CD.
+  money: Automates release compliance sign-off.
+mitigates:
+  - T1612
+tags:
+  - supply-chain
+  - compliance
+owner: ralvares
+status: draft

@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: ML-KEM
+aliases:
+  - Kyber
+  - X25519MLKEM768
+definition: The NIST-standardized post-quantum algorithm used to establish encrypted session keys safely even against
+  future quantum computers.
+see_also:
+  - ml-dsa
+  - harvest-now-decrypt-later
+owner: ralvares
+status: draft

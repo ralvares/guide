@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Syscall and SELinux workload profiles
+concept: Restrict container system calls and mandatory access controls further using recorded and managed seccomp and
+  SELinux profiles.
+features:
+  - security-profiles-operator/seccomp-selinux-profiles
+hubs:
+  - hub: configuration-hardening
+    coverage: full
+outcomes:
+  risk: Shrinks kernel attack surface for high-assurance or exposed workloads.
+  metric: High-risk workloads running custom minimal seccomp and SELinux profiles.
+  effort: Recorded and distributed declaratively by Security Profiles Operator.
+  money: Hardens kernel boundary without custom host agents.
+mitigates:
+  - T1611
+labs:
+  - workload-hardening-scc-seccomp-selinux
+  - seccomp-selinux-security-profiles-operator
+tags:
+  - kernel
+owner: ralvares
+status: draft

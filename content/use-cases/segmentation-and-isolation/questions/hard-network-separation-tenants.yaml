@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: We need hard network separation between tenants — including VMs and containers.
+answer: User-Defined Networks (UDN) give tenants isolated L2/L3 networks and VLAN attachments that work identically for
+  both pods and OpenShift Virtualization VMs, backed by the CIS VM compliance profile.
+capabilities:
+  - network-multi-tenancy
+intent: comparison
+say_it_like_this: Whether it is a container or a migrated VM, the same network isolation model and compliance rules apply.
+variants:
+  - user defined networks multi tenancy
+  - vm and container network isolation
+difficulty: intermediate
+owner: ralvares
+status: draft

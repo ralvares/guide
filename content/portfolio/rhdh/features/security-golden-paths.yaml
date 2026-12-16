@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Developer Hub security golden-path templates
+summary: Provides self-service software templates with scanning, signing and policy gates wired into developer pipelines
+  by default.
+stages:
+  - source
+maturity: ga
+docs: https://docs.redhat.com/en/documentation/red_hat_developer_hub/
+owner: ralvares
+status: draft

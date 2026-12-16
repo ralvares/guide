@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../schemas/framework.schema.json
+name: CIS Critical Security Controls v8.1
+version: "8.1"
+publisher: Center for Internet Security
+url: https://www.cisecurity.org/controls/v8
+aliases:
+  - CIS v8
+  - CIS Controls
+  - CIS 8.1
+owner: ralvares
+status: draft

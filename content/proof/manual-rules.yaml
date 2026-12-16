@@ -1,2 +1,10 @@
 # yaml-language-server: $schema=../../schemas/manual-rules.schema.json
-[]
+- rule: ocp4-rbac-cluster-admin-usage
+  resolution: via-product
+  capability: privilege-review
+  note: Covered continuously via ACS effective RBAC analysis and a Compliance Operator CEL CustomRule allow-list for
+    cluster-admin.
+- rule: ocp4-vulnerability-scan-review
+  resolution: via-product
+  capability: risk-based-prioritization
+  note: Covered via ACS Scanner V4, Quay Clair scanning, and scheduled vulnerability remediation reports.

@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../schemas/regulation.schema.json
+name: Qatar National Information Assurance (NIA) Policy
+aliases:
+  - Qatar NIA
+countries:
+  - qa
+segments:
+  - public-sector
+  - fsi
+  - energy-and-utilities
+  - telco
+hubs:
+  - identity-and-access-control
+  - network-segmentation
+  - configuration-hardening
+  - audit-and-logging
+  - resilience-and-recovery
+resolution: process
+url: https://ncsa.gov.qa/
+owner: ralvares
+status: draft

@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Application and persistent volume backup
+concept: Back up and restore namespaces, Kubernetes resources and persistent volumes on a schedule using OADP (Velero).
+features:
+  - oadp/velero-app-backup
+hubs:
+  - hub: resilience-and-recovery
+    coverage: full
+outcomes:
+  risk: Protects stateful application data that cannot be reconstructed from Git alone.
+  metric: Verified backup success rate and tested restore point objective (RPO).
+  effort: Declarative OADP Schedule and Backup CRs.
+  money: Included with OpenShift.
+gaps:
+  - air-gapped-backup-storage
+mitigates:
+  - T1485
+  - T1490
+owner: ralvares
+status: draft

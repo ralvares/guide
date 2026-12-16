@@ -1,0 +1,2209 @@
+# source: https://github.com/openshift/openshift-docs.git (enterprise-5.0)
+# source_version: 5.0
+# imported: 2026-12-16
+# license: Apache-2.0 (Red Hat Documentation)
+# checksum: sha256:4c33f7d2f380205ae7717d48fd4bf9b1a78e1912edcc0ba04498c2c6eca15b60
+- id: security/allowing-javascript-access-api-server
+  title: Allowing JavaScript-based access to the API server from additional hosts
+  headings: []
+  summary: Allowing JavaScript-based access to the API server from additional hosts
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/allowing-javascript-access-api-server
+- id: security/audit-log-policy-config
+  title: Configuring the audit log policy
+  headings: []
+  summary: Configuring the audit log policy
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/audit-log-policy-config
+- id: security/audit-log-view
+  title: Viewing audit logs
+  headings: []
+  summary: Must-gather tool ifndef::openshift-rosa,openshift-dedicated[] API audit log event structure Configuring the
+    audit log policy endif::openshift-rosa,openshift-dedicated[]
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/audit-log-view
+- id: security/cert_manager_operator/cert-manager-authenticate
+  title: Authenticating the cert-manager Operator for Red Hat OpenShift
+  headings: []
+  summary: Configuring the Cloud Credential Operator utility
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/cert_manager_operator/cert-manager-authenticate
+- id: security/cert_manager_operator/cert-manager-creating-certificate
+  title: Configuring certificates with an issuer
+  headings: []
+  summary: RedHat Knowledgebase solution
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/cert_manager_operator/cert-manager-creating-certificate
+- id: security/cert_manager_operator/cert-manager-customizing-api-fields
+  title: Customizing the cert-manager Operator by using the CertManager custom resource
+  headings:
+    - To override unsupported arguments, you can add spec.unsupportedConfigOverrides section in the CertManager
+      resource, but using spec.unsupportedConfigOverrides is unsupported.
+    - include::modules/cert-manager-explanation-of-certmanager-cr-fields.adoc[leveloffset=+1]
+  summary: Configure the CertManager custom resource (CR) to modify the behavior of cert-manager components, such as the
+    cert-manager controller, CA injector, and webhook. Set environment variables for the controller pod. Define resource
+    requests and limits to manage CPU and memory usage. C
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/cert_manager_operator/cert-manager-customizing-api-fields
+- id: security/cert_manager_operator/cert-manager-log-levels
+  title: Configuring log levels for cert-manager and the cert-manager Operator for Red Hat OpenShift
+  headings:
+    - To use different log levels for different cert-manager components, see Customizing cert-manager Operator API
+      fields.
+    - include::modules/cert-manager-enable-operand-log-level.adoc[leveloffset=+1]
+  summary: Customizing cert-manager Operator API fields
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/cert_manager_operator/cert-manager-log-levels
+- id: security/cert_manager_operator/cert-manager-monitoring
+  title: Monitoring cert-manager Operator for Red Hat OpenShift
+  headings: []
+  summary: Setting up metrics collection for user-defined projects
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/cert_manager_operator/cert-manager-monitoring
+- id: security/cert_manager_operator/cert-manager-nw-policy
+  title: Network policy configuration for cert-manager Operator
+  headings:
+    - Network policies are expected to be enabled by default in a future release, which could cause connectivity
+      failures during an upgrade. To prepare for this change, configure the required egress policies.
+    - // Egress and ingress rules
+  summary: After enabling the default policies, you must manually configure additional egress rules to allow outbound
+    traffic. These rules are required for cert-manager Operator for Red Hat OpenShift to communicate with external
+    services beyond the API server and internal DNS.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/cert_manager_operator/cert-manager-nw-policy
+- id: security/cert_manager_operator/cert-manager-operator-install
+  title: Installing the cert-manager Operator for Red Hat OpenShift
+  headings:
+    - The cert-manager Operator for Red Hat OpenShift version 1.15 or later supports the AllNamespaces, SingleNamespace,
+      and OwnNamespace installation modes. Earlier versions, such as 1.14, support only the SingleNamespace and
+      OwnNamespace installation modes.
+    - // Installing the cert-manager Operator for Red Hat OpenShift using the web console
+  summary: "The cert-manager Operator for Red Hat OpenShift sets the features.operators.openshift.io/token-auth-aws,
+    features.operators.openshift.io/token-auth-azure, and features.operators.openshift.io/token-auth-gcp annotations in
+    the ClusterServiceVersion custom resource of the Operator. "
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/cert_manager_operator/cert-manager-operator-install
+- id: security/cert_manager_operator/cert-manager-operator-integrating-istio
+  title: Integrating the cert-manager Operator for Red Hat OpenShift with Istio-CSR
+  headings: []
+  summary: With this Istio-CSR integration, Istio can now obtain certificates from the cert-manager Operator for Red Hat
+    OpenShift, simplifying security and certificate management.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/cert_manager_operator/cert-manager-operator-integrating-istio
+- id: security/cert_manager_operator/cert-manager-operator-issuer-acme
+  title: Configuring an ACME issuer
+  headings:
+    - By default, you can use the ClusterIssuer object with ambient credentials. To use the Issuer object with ambient
+      credentials, you must enable the --issuer-ambient-credentials setting for the cert-manager controller.
+    - // About ACME issuers
+  summary: The Issuer object is namespace scoped. It can only issue certificates from the same namespace. You can also use
+    the ClusterIssuer object to issue certificates across all namespaces in the cluster.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/cert_manager_operator/cert-manager-operator-issuer-acme
+- id: security/cert_manager_operator/cert-manager-operator-proxy
+  title: Configuring the egress proxy for the cert-manager Operator for Red Hat OpenShift
+  headings: []
+  summary: You can inject any CA certificates that are required for proxying HTTPS connections into the cert-manager
+    Operator for Red Hat OpenShift.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/cert_manager_operator/cert-manager-operator-proxy
+- id: security/cert_manager_operator/cert-manager-operator-release-notes
+  title: cert-manager Operator for Red Hat OpenShift release notes
+  headings: []
+  summary: These release notes track the development of cert-manager Operator for Red Hat OpenShift.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/cert_manager_operator/cert-manager-operator-release-notes
+- id: security/cert_manager_operator/cert-manager-operator-uninstall
+  title: Uninstalling the cert-manager Operator for Red Hat OpenShift
+  headings: []
+  summary: Uninstalling the cert-manager Operator for Red Hat OpenShift
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/cert_manager_operator/cert-manager-operator-uninstall
+- id: security/cert_manager_operator/cert-manager-securing-routes
+  title: Securing routes with the cert-manager Operator for Red Hat OpenShift
+  headings: []
+  summary: Creating a route with externally managed certificate
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/cert_manager_operator/cert-manager-securing-routes
+- id: security/cert_manager_operator/cert-manager-trust-manager
+  title: Distributing certificates by using trust-manager operand
+  headings: []
+  summary: "The trust-manager operand provides the following benefits:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/cert_manager_operator/cert-manager-trust-manager
+- id: security/cert_manager_operator/index
+  title: cert-manager Operator for Red Hat OpenShift overview
+  headings: []
+  summary: Cryptographic module validation program cert-manager project documentation OpenShift Container Platform update
+    and support policy Understanding compliance Installing a cluster in FIPS mode Do you need extra security for your
+    cluster? Vault Venafi Nokia NetGuard Certificate Manage
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/cert_manager_operator/index
+- id: security/certificate_types_descriptions/aggregated-api-client-certificates
+  title: Aggregated API client certificates
+  headings:
+    - Purpose
+    - Management
+    - Expiration
+    - Customization
+  summary: Aggregated API client certificates are used to authenticate the KubeAPIServer when connecting to the aggregated
+    API servers.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/certificate_types_descriptions/aggregated-api-client-certificates
+- id: security/certificate_types_descriptions/bootstrap-certificates
+  title: Bootstrap certificates
+  headings:
+    - Purpose
+    - Management
+    - Expiration
+    - OpenShift Lifecycle Manager (OLM) does not update the bootstrap certificate.
+    - '[id="bootstrap-certificates-customization"]'
+    - Customization
+  summary: The kubelet, in OpenShift Container Platform 4 and later, uses the bootstrap certificate located in
+    /etc/kubernetes/kubeconfig to initially bootstrap. This is followed by the bootstrap initialization process and the
+    authorization of the kubelet to create a certificate signing req
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/certificate_types_descriptions/bootstrap-certificates
+- id: security/certificate_types_descriptions/control-plane-certificates
+  title: Control plane certificates
+  headings:
+    - Location
+    - Management
+  summary: "Control plane certificates are included in these namespaces:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/certificate_types_descriptions/control-plane-certificates
+- id: security/certificate_types_descriptions/etcd-certificates
+  title: etcd certificates
+  headings: []
+  summary: etcd certificates are signed by the etcd-signer. The certificates come from a certificate authority (CA) that
+    is generated by the bootstrap process.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/certificate_types_descriptions/etcd-certificates
+- id: security/certificate_types_descriptions/ingress-certificates
+  title: Ingress certificates
+  headings:
+    - Purpose
+  summary: "The Ingress Operator uses certificates for:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/certificate_types_descriptions/ingress-certificates
+- id: security/certificate_types_descriptions/machine-config-operator-certificates
+  title: Machine Config Operator certificates
+  headings: []
+  summary: About the Machine Config Operator About the OVN-Kubernetes network plugin Regenerating CA certificates for the
+    Machine Config Server
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/certificate_types_descriptions/machine-config-operator-certificates
+- id: security/certificate_types_descriptions/monitoring-and-cluster-logging-operator-component-certificates
+  title: Monitoring and OpenShift Logging Operator component certificates
+  headings:
+    - Expiration
+    - Management
+  summary: Monitoring components secure their traffic with service CA certificates. These certificates are valid for 2
+    years and are replaced automatically on rotation of the service CA, which is every 13 months.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/certificate_types_descriptions/monitoring-and-cluster-logging-operator-component-certificates
+- id: security/certificate_types_descriptions/node-certificates
+  title: Node certificates
+  headings: []
+  summary: Node certificates are signed by the cluster and allow the kubelet to communicate with the Kubernetes API
+    server. They come from the kubelet CA certificate, which is generated by the bootstrap process.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/certificate_types_descriptions/node-certificates
+- id: security/certificate_types_descriptions/olm-certificates
+  title: OLM certificates
+  headings:
+    - Management
+  summary: All certificates for Operator Lifecycle Manager (OLM) components, such as olm-operator, catalog-operator,
+    packageserver, and marketplace-operator, are managed by the system.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/certificate_types_descriptions/olm-certificates
+- id: security/certificate_types_descriptions/proxy-certificates
+  title: Proxy certificates
+  headings: []
+  summary: Configuring the cluster-wide proxy
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/certificate_types_descriptions/proxy-certificates
+- id: security/certificate_types_descriptions/service-ca-certificates
+  title: Service CA certificates
+  headings:
+    - Purpose
+    - Expiration
+    - A manually-rotated service CA does not maintain trust with the previous service CA. You might experience a
+      temporary service disruption until the pods in the cluster are restarted, which ensures that pods are using
+      service serving certificates issued by the new service CA.
+    - "[IMPORTANT]"
+    - Applications using the service-ca certificate must be capable of dynamically reloading CA certificates. When
+      automated rotation occurs, pods that cannot reload CA certificates dynamically might require a restart to rebuild
+      certificate trust.
+    - '[id="cert-types-service-ca-certificates-management"]'
+    - Management
+    - Services
+  summary: service-ca is an Operator that creates a self-signed CA when an OpenShift Container Platform cluster is deployed.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/certificate_types_descriptions/service-ca-certificates
+- id: security/certificate_types_descriptions/user-provided-certificates-for-api-server
+  title: User-provided certificates for the API server
+  headings:
+    - Purpose
+    - Location
+    - Management
+    - Expiration
+    - Customization
+  summary: The API server is accessible by clients external to the cluster at api.<clustername>.<basedomain>. You might
+    want clients to access the API server at a different hostname or without the need to distribute the cluster-managed
+    certificate authority (CA) certificates to the clients.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/certificate_types_descriptions/user-provided-certificates-for-api-server
+- id: security/certificate_types_descriptions/user-provided-certificates-for-default-ingress
+  title: User-provided certificates for default ingress
+  headings: []
+  summary: "Use user-provided certificates for the default IngressController CR to complete the following tasks:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/certificate_types_descriptions/user-provided-certificates-for-default-ingress
+- id: security/certificates/api-server
+  title: Adding API server certificates
+  headings:
+    - In hosted control plane clusters, you can add as many custom certificates to your Kubernetes API Server as you
+      need. However, do not add a certificate for the endpoint that worker nodes use to communicate with the control
+      plane.
+    - include::modules/customize-certificates-api-add-named.adoc[leveloffset=+1]
+  summary: By default, the API server certificate is issued by an internal OpenShift Container Platform cluster CA. As a
+    result, clients outside of the cluster cannot verify the API server's certificate.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/certificates/api-server
+- id: security/certificates/replacing-default-ingress-certificate
+  title: Replacing the default ingress certificate
+  headings: []
+  summary: Ingress certificate renewal and rotation Customizing the console route Replacing the CA Bundle certificate
+    Proxy certificate customization
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/certificates/replacing-default-ingress-certificate
+- id: security/certificates/service-serving-certificate
+  title: Securing service traffic using service serving certificate secrets
+  headings: []
+  summary: Securing service traffic using service serving certificate secrets
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/certificates/service-serving-certificate
+- id: security/certificates/updating-ca-bundle
+  title: Updating the CA bundle
+  headings: []
+  summary: Replacing the default ingress certificate Enabling the cluster-wide proxy Proxy certificate customization
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/certificates/updating-ca-bundle
+- id: security/compliance_operator/co-concepts/compliance-operator-crd
+  title: About the Compliance Operator custom resource definitions
+  headings: []
+  summary: The Compliance Operator in the OpenShift Container Platform provides you with several Custom Resource
+    Definitions (CRDs) to run the compliance scans. The Compliance Operator converts security policies into CRDs, which
+    you can use.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/compliance_operator/co-concepts/compliance-operator-crd
+- id: security/compliance_operator/co-concepts/compliance-operator-understanding
+  title: About the Compliance Operator
+  headings:
+    - The Compliance Operator is available for RedHat Enterprise Linux CoreOS (RHCOS) deployments only.
+    - include::modules/compliance-profiles.adoc[leveloffset=+1]
+  summary: "The Compliance Operator lets OpenShift Container Platform administrators describe the required compliance
+    state of a cluster and provides them with an overview of gaps and ways to remediate them. The Compliance Operator
+    assesses compliance of both the Kubernetes API resources of "
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/compliance_operator/co-concepts/compliance-operator-understanding
+- id: security/compliance_operator/co-management/compliance-operator-installation
+  title: Installing the Compliance Operator
+  headings:
+    - All cluster nodes must have the same release version in order for this Operator to function properly.
+    - "[IMPORTANT]"
+    - The Compliance Operator might report incorrect results on managed platforms, such as OpenShift Dedicated, RedHat
+      OpenShift Service on AWS Classic, and Microsoft Azure RedHat OpenShift. For more information, see the
+      Knowledgebase article on Compliance Operator reports on Managed Services.
+    - "[IMPORTANT]"
+    - Before deploying the Compliance Operator, you are required to define persistent storage in your cluster to store
+      the raw results output. For more information, see "Persistent storage overview" and "Managing the default storage
+      class".
+    - "[IMPORTANT]"
+    - If the restricted Security Context Constraints (SCC) have been modified to contain the system:authenticated group
+      or has added requiredDropCapabilities, the Compliance Operator might not function properly due to permissions
+      issues. You can create a custom SCC for the Compliance Operator scanner pod service account. For more information,
+      see Additional resources.
+    - include::modules/compliance-operator-console-installation.adoc[leveloffset=+1]
+  summary: Installing the Compliance Operator
+  tech_preview: true
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/compliance_operator/co-management/compliance-operator-installation
+- id: security/compliance_operator/co-management/compliance-operator-manage
+  title: Managing the Compliance Operator
+  headings: []
+  summary: Using Operator Lifecycle Manager in disconnected environments
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/compliance_operator/co-management/compliance-operator-manage
+- id: security/compliance_operator/co-management/compliance-operator-uninstallation
+  title: Uninstalling the Compliance Operator
+  headings: []
+  summary: Installing the Compliance Operator Managing the Compliance Operator
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/compliance_operator/co-management/compliance-operator-uninstallation
+- id: security/compliance_operator/co-management/compliance-operator-updating
+  title: Updating the Compliance Operator
+  headings:
+    - Updating your OpenShift Container Platform cluster to version 4.14 might cause the Compliance Operator to not work
+      as expected. This is due to an ongoing known issue. For more information, see OCPBUGS-18025.
+    - //
+  summary: Updating the Compliance Operator
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/compliance_operator/co-management/compliance-operator-updating
+- id: security/compliance_operator/co-overview
+  title: Compliance Operator overview
+  headings: []
+  summary: The Compliance Operator is not an auditor. To be compliant or certified under these various standards, you need
+    to engage an authorized auditor such as a Qualified Security Assessor (QSA), Joint Authorization Board (JAB), or
+    other industry recognized regulatory authority to asses
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/compliance_operator/co-overview
+- id: security/compliance_operator/co-scans/compliance-operator-advanced
+  title: Performing advanced Compliance Operator tasks
+  headings: []
+  summary: Configuring priority and preemption Managing security context constraints
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/compliance_operator/co-scans/compliance-operator-advanced
+- id: security/compliance_operator/co-scans/compliance-operator-checkresult-custom-metadata
+  title: Propagating custom metadata to ComplianceCheckResult objects
+  headings: []
+  summary: Propagating custom metadata to ComplianceCheckResult objects
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/compliance_operator/co-scans/compliance-operator-checkresult-custom-metadata
+- id: security/compliance_operator/co-scans/compliance-operator-raw-results
+  title: Retrieving Compliance Operator raw results
+  headings: []
+  summary: Retrieving Compliance Operator raw results
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/compliance_operator/co-scans/compliance-operator-raw-results
+- id: security/compliance_operator/co-scans/compliance-operator-remediation
+  title: Managing Compliance Operator result and remediation
+  headings:
+    - Full remediation for Federal Information Processing Standards (FIPS) compliance requires enabling FIPS mode for
+      the cluster. To enable FIPS mode, you must run the installation program from a RedHat Enterprise Linux (RHEL)
+      computer configured to operate in FIPS mode. For more information about configuring FIPS mode on RHEL, see
+      Installing the system in FIPS mode.
+    - include::modules/compliance-filtering-results.adoc[leveloffset=+1]
+  summary: "FIPS mode is supported on the following architectures:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/compliance_operator/co-scans/compliance-operator-remediation
+- id: security/compliance_operator/co-scans/compliance-operator-supported-profiles
+  title: Supported compliance profiles
+  headings:
+    - "The Compliance Operator might report incorrect results on some managed platforms, such as OpenShift Dedicated and
+      Azure Red Hat OpenShift. For more information, see Red Hat Knowledgebase Solution #6983418."
+    - include::modules/compliance-supported-profiles.adoc[leveloffset=+1]
+  summary: To be compliant or certified under these various standards, you need to engage an authorized auditor such as a
+    Qualified Security Assessor (QSA), Joint Authorization Board (JAB), or other industry recognized regulatory
+    authority to assess your environment. You are required to wor
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/compliance_operator/co-scans/compliance-operator-supported-profiles
+- id: security/compliance_operator/co-scans/compliance-operator-tailor
+  title: Tailoring the Compliance Operator
+  headings: []
+  summary: The Compliance Operator provides the TailoredProfile object to help tailor profiles.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/compliance_operator/co-scans/compliance-operator-tailor
+- id: security/compliance_operator/co-scans/compliance-operator-troubleshooting
+  title: Troubleshooting Compliance Operator scans
+  headings: []
+  summary: "When troubleshooting, review the following general tips:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/compliance_operator/co-scans/compliance-operator-troubleshooting
+- id: security/compliance_operator/co-scans/compliance-scans
+  title: Compliance Operator scans
+  headings: []
+  summary: "For more information on these API objects, run the following command:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/compliance_operator/co-scans/compliance-scans
+- id: security/compliance_operator/co-scans/oc-compliance-plug-in-using
+  title: Using the oc-compliance plugin
+  headings: []
+  summary: About the Compliance Operator
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/compliance_operator/co-scans/oc-compliance-plug-in-using
+- id: security/compliance_operator/co-support
+  title: Compliance Operator support
+  headings:
+    - Compliance Operator lifecycle
+  summary: The Compliance Operator is a "Rolling Stream" Operator, meaning updates are available asynchronously of
+    OpenShift Container Platform releases. For more information, see "OpenShift Operator Life Cycles" on the Red Hat
+    Customer Portal.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/compliance_operator/co-support
+- id: security/compliance_operator/compliance-operator-release-notes
+  title: Release notes for the Compliance Operator
+  headings: []
+  summary: These release notes track the development of the Compliance Operator in the OpenShift Container Platform.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/compliance_operator/compliance-operator-release-notes
+- id: security/container_security/security-build
+  title: Securing the build process
+  headings: []
+  summary: Understanding image builds Triggering and modifying builds Creating build inputs Input secrets and config maps
+    ifndef::openshift-origin[] // This section is being moved, update the link once content is in. add link here[The
+    CI/CD methodology and practice] OpenShift Serverless ove
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/container_security/security-build
+- id: security/container_security/security-compliance
+  title: Understanding compliance
+  headings: []
+  summary: Understanding compliance
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/container_security/security-compliance
+- id: security/container_security/security-container-content
+  title: Securing container content
+  headings: []
+  summary: Securing container content
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/container_security/security-container-content
+- id: security/container_security/security-container-signature
+  title: Container image signatures
+  headings: []
+  summary: Container image signatures
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/container_security/security-container-signature
+- id: security/container_security/security-deploy
+  title: Deploying containers
+  headings: []
+  summary: Deploying containers
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/container_security/security-deploy
+- id: security/container_security/security-hardening
+  title: Hardening RHCOS
+  headings: []
+  summary: RHCOS was created and tuned to be deployed in OpenShift Container Platform with few if any changes needed to
+    RHCOS nodes. Every organization adopting OpenShift Container Platform has its own requirements for system hardening.
+    As a RHEL system with OpenShift-specific modifications
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/container_security/security-hardening
+- id: security/container_security/security-hosts-vms
+  title: Understanding host and VM security
+  headings: []
+  summary: Understanding host and VM security
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/container_security/security-hosts-vms
+- id: security/container_security/security-monitoring
+  title: Monitoring cluster events and logs
+  headings: []
+  summary: Monitoring cluster events and logs
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/container_security/security-monitoring
+- id: security/container_security/security-network
+  title: Securing networks
+  headings: []
+  summary: At the pod level, network namespaces can prevent containers from seeing other pods or the host system by
+    restricting network access. Network policies give you control over allowing and rejecting connections. You can
+    manage ingress and egress traffic to and from your containerized
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/container_security/security-network
+- id: security/container_security/security-platform
+  title: Securing the container platform
+  headings: []
+  summary: Validate and configure the data for pods, services, and replication controllers. Perform project validation on
+    incoming requests and start triggers on other major system components.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/container_security/security-platform
+- id: security/container_security/security-registries
+  title: Using container registries securely
+  headings: []
+  summary: By using a registry, you can include multiple versions of an image, optionally limit access to images based on
+    different authentication methods, or make them publicly available.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/container_security/security-registries
+- id: security/container_security/security-storage
+  title: Securing attached storage
+  headings: []
+  summary: Securing attached storage
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/container_security/security-storage
+- id: security/container_security/security-understanding
+  title: Understanding container security
+  headings:
+    - Image streams by default do not automatically update. This default behavior might create a security issue because
+      security updates to images referenced by an image stream do not automatically occur. You can configure periodic
+      importing to ensure your image streams receive security updates.
+    - When a container is deployed, its security depends on it running on secure operating systems and networks, and
+      establishing firm boundaries between the container itself and the users and hosts that interact with it.
+  summary: "Securing a containerized application relies on multiple levels of security:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/container_security/security-understanding
+- id: security/external_secrets_management_console_plugin/external-secrets-console-plugin-delete
+  title: Deleting certificates and secrets with External Secrets Management Console Plug-in
+  headings: []
+  summary: Deleting certificates and secrets with External Secrets Management Console Plug-in
+  tech_preview: true
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/external_secrets_management_console_plugin/external-secrets-console-plugin-delete
+- id: security/external_secrets_management_console_plugin/external-secrets-console-plugin-install
+  title: Installing External Secrets Management Console Plug-in
+  headings: []
+  summary: Installing External Secrets Management Console Plug-in
+  tech_preview: true
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/external_secrets_management_console_plugin/external-secrets-console-plugin-install
+- id: security/external_secrets_management_console_plugin/external-secrets-console-plugin-monitor
+  title: Monitoring the External Secrets Management Console Plug-in
+  headings: []
+  summary: Monitoring the External Secrets Management Console Plug-in
+  tech_preview: true
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/external_secrets_management_console_plugin/external-secrets-console-plugin-monitor
+- id: security/external_secrets_management_console_plugin/external-secrets-console-plugin-release-notes
+  title: External Secrets Management Console Plug-in release notes
+  headings: []
+  summary: These release notes track the development of External Secrets Management Console Plug-in.
+  tech_preview: true
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/external_secrets_management_console_plugin/external-secrets-console-plugin-release-notes
+- id: security/external_secrets_management_console_plugin/external-secrets-console-plugin-uninstall
+  title: Uninstalling the External Secrets Management Console Plug-in
+  headings: []
+  summary: Uninstalling the External Secrets Management Console Plug-in
+  tech_preview: true
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/external_secrets_management_console_plugin/external-secrets-console-plugin-uninstall
+- id: security/external_secrets_management_console_plugin/index
+  title: External Secrets Management Console Plug-in
+  headings: []
+  summary: "The following secrets management Operators can be managed with External Secrets Management Console Plug-in:"
+  tech_preview: true
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/external_secrets_management_console_plugin/index
+- id: security/external_secrets_operator/external-secrets-log-levels
+  title: Customizing the External Secrets Operator for Red Hat OpenShift
+  headings: []
+  summary: These configurations provide administrators with fine-grained control over the external-secrets deployment.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/external_secrets_operator/external-secrets-log-levels
+- id: security/external_secrets_operator/external-secrets-monitoring
+  title: Monitoring the External Secrets Operator for Red Hat OpenShift
+  headings: []
+  summary: Configurable monitoring components
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/external_secrets_operator/external-secrets-monitoring
+- id: security/external_secrets_operator/external-secrets-operator-api
+  title: External Secrets Operator for Red Hat OpenShift APIs
+  headings: []
+  summary: "| operator.openshift.io | v1alpha1 | externalsecretsConfig"
+  tech_preview: true
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/external_secrets_operator/external-secrets-operator-api
+- id: security/external_secrets_operator/external-secrets-operator-config-net-policy
+  title: Configuring network policy for the operand
+  headings: []
+  summary: Configuring network policy for the operand
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/external_secrets_operator/external-secrets-operator-config-net-policy
+- id: security/external_secrets_operator/external-secrets-operator-install
+  title: Installing the External Secrets Operator for Red Hat OpenShift
+  headings: []
+  summary: Adding Operators to a cluster
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/external_secrets_operator/external-secrets-operator-install
+- id: security/external_secrets_operator/external-secrets-operator-migrate-downstream-upstream
+  title: Migrating from the community External Secrets Operator to the External Secrets Operator for Red Hat OpenShift
+  headings:
+    - The migration does not support rollbacks.
+    - "[NOTE]"
+    - External Secrets Operator for Red Hat OpenShift is based on the upstream version 0.19.0. Do not try to migrate
+      from a higher version of the External Secrets Operator.
+    - // Deleting the operatorconfig
+  summary: The following migration versions have been fully tested.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/external_secrets_operator/external-secrets-operator-migrate-downstream-upstream
+- id: security/external_secrets_operator/external-secrets-operator-proxy
+  title: About the egress proxy for the External Secrets Operator for Red Hat OpenShift
+  headings: []
+  summary: Configuring proxy support in Operator Lifecycle Manager
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/external_secrets_operator/external-secrets-operator-proxy
+- id: security/external_secrets_operator/external-secrets-operator-release-notes
+  title: External Secrets Operator for Red Hat OpenShift release notes
+  headings: []
+  summary: These release notes track the development of External Secrets Operator.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/external_secrets_operator/external-secrets-operator-release-notes
+- id: security/external_secrets_operator/external-secrets-operator-uninstall
+  title: Uninstalling the External Secrets Operator for Red Hat OpenShift
+  headings: []
+  summary: Uninstalling the External Secrets Operator for Red Hat OpenShift
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/external_secrets_operator/external-secrets-operator-uninstall
+- id: security/external_secrets_operator/index
+  title: External Secrets Operator for Red Hat OpenShift overview
+  headings: []
+  summary: external-secrets application Understanding compliance Installing a cluster in FIPS mode Do you need extra
+    security for your cluster? Security considerations Security Best Practices AWS Secrets Manager HashiCorp Vault
+    Google Secret Manager Azure Key Vault IBM Cloud Secrets Manager
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/external_secrets_operator/index
+- id: security/file_integrity_operator/file-integrity-operator-advanced-usage
+  title: Performing advanced Custom File Integrity Operator tasks
+  headings: []
+  summary: Performing advanced Custom File Integrity Operator tasks
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/file_integrity_operator/file-integrity-operator-advanced-usage
+- id: security/file_integrity_operator/file-integrity-operator-configuring
+  title: Configuring the Custom File Integrity Operator
+  headings: []
+  summary: Configuring the Custom File Integrity Operator
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/file_integrity_operator/file-integrity-operator-configuring
+- id: security/file_integrity_operator/file-integrity-operator-installation
+  title: Installing the File Integrity Operator
+  headings:
+    - All cluster nodes must have the same release version in order for this Operator to function properly.
+    - include::modules/file-integrity-operator-installing-web-console.adoc[leveloffset=+1]
+  summary: Using Operator Lifecycle Manager in disconnected environments
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/file_integrity_operator/file-integrity-operator-installation
+- id: security/file_integrity_operator/file-integrity-operator-release-notes
+  title: Release notes for the File Integrity Operator
+  headings: []
+  summary: These release notes track the development of the File Integrity Operator in the OpenShift Container Platform.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/file_integrity_operator/file-integrity-operator-release-notes
+- id: security/file_integrity_operator/file-integrity-operator-troubleshooting
+  title: Troubleshooting the File Integrity Operator
+  headings:
+    - General troubleshooting
+    - Checking the AIDE configuration
+    - Determining the FileIntegrity object phase
+    - Determining that the daemon set pods are running on the expected nodes
+    - Adding -owide includes the IP address of the node that the pod is running on.
+    - +
+  summary: "Issue:: You want to generally troubleshoot issues with the File Integrity Operator."
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/file_integrity_operator/file-integrity-operator-troubleshooting
+- id: security/file_integrity_operator/file-integrity-operator-understanding
+  title: Understanding the File Integrity Operator
+  headings:
+    - Currently, only RedHat Enterprise Linux CoreOS (RHCOS) nodes are supported.
+    - include::modules/file-integrity-understanding-file-integrity-cr.adoc[leveloffset=+1]
+  summary: Understanding the File Integrity Operator
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/file_integrity_operator/file-integrity-operator-understanding
+- id: security/file_integrity_operator/file-integrity-operator-updating
+  title: Updating the File Integrity Operator
+  headings: []
+  summary: Updating the File Integrity Operator
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/file_integrity_operator/file-integrity-operator-updating
+- id: security/file_integrity_operator/fio-overview
+  title: File Integrity Operator overview
+  headings:
+    - File Integrity Operator is not supported on HCP clusters.
+    - File Integrity Operator release notes
+  summary: File Integrity Operator release notes File Integrity Operator support Installing the File Integrity Operator
+    Updating the File Integrity Operator Understanding the File Integrity Operator Configuring the Custom File Integrity
+    Operator Performing advanced Custom File Integrity Ope
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/file_integrity_operator/fio-overview
+- id: security/file_integrity_operator/fio-support
+  title: File Integrity Operator support
+  headings:
+    - File Integrity Operator lifecycle
+  summary: For more information about Operator lifecycle policies, see Additional resources.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/file_integrity_operator/fio-support
+- id: security/file_integrity_operator/fio-uninstalling
+  title: Uninstalling the File Integrity Operator
+  headings: []
+  summary: Uninstalling the File Integrity Operator
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/file_integrity_operator/fio-uninstalling
+- id: security/index
+  title: OpenShift Container Platform security and compliance
+  headings: []
+  summary: Understanding authentication Configuring the internal OAuth server Understanding identity provider
+    configuration Using RBAC to define and apply permissions Managing security context constraints
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/index
+- id: security/nbde_tang_server_operator/nbde-tang-server-operator-configuring-managing
+  title: Configuring and managing Tang servers using the NBDE Tang Server Operator
+  headings: []
+  summary: With the NBDE Tang Server Operator, you can deploy and quickly configure Tang servers. On the deployed Tang
+    servers, you can list existing keys and rotate them.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/nbde_tang_server_operator/nbde-tang-server-operator-configuring-managing
+- id: security/nbde_tang_server_operator/nbde-tang-server-operator-identifying-url
+  title: Identifying URL of a Tang server deployed with the NBDE Tang Server Operator
+  headings: []
+  summary: Before you can configure your Clevis clients to use encryption keys advertised by your Tang servers, you must
+    identify the URLs of the servers.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/nbde_tang_server_operator/nbde-tang-server-operator-identifying-url
+- id: security/nbde_tang_server_operator/nbde-tang-server-operator-installing
+  title: Installing the NBDE Tang Server Operator
+  headings: []
+  summary: You can install the NBDE Tang Operator either by using the web console or through the oc command from CLI.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/nbde_tang_server_operator/nbde-tang-server-operator-installing
+- id: security/nbde_tang_server_operator/nbde-tang-server-operator-overview
+  title: NBDE Tang Server Operator overview
+  headings: []
+  summary: Network-bound Disk Encryption (NBDE) provides an automated unlocking of LUKS-encrypted volumes using one or
+    more dedicated network-binding servers. The client side of NBDE is called the Clevis decryption policy framework and
+    the server side is represented by Tang.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/nbde_tang_server_operator/nbde-tang-server-operator-overview
+- id: security/nbde_tang_server_operator/nbde-tang-server-operator-release-notes
+  title: NBDE Tang Server Operator release notes
+  headings: []
+  summary: The following release notes track the development of the NBDE Tang Server Operator in OpenShift Container Platform.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/nbde_tang_server_operator/nbde-tang-server-operator-release-notes
+- id: security/nbde_tang_server_operator/nbde-tang-server-operator-understanding
+  title: Understanding the NBDE Tang Server Operator
+  headings: []
+  summary: You can use the NBDE Tang Server Operator to automate the deployment of a Tang server in an OpenShift Container
+    Platform cluster that requires Network Bound Disk Encryption (NBDE) internally, leveraging the tools that OpenShift
+    Container Platform provides to achieve this automati
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/nbde_tang_server_operator/nbde-tang-server-operator-understanding
+- id: security/network_bound_disk_encryption/nbde-about-disk-encryption-technology
+  title: About disk encryption technology
+  headings: []
+  summary: Network-Bound Disk Encryption (NBDE) allows you to encrypt root volumes of hard drives on physical and virtual
+    machines without having to manually enter a password when restarting machines.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/network_bound_disk_encryption/nbde-about-disk-encryption-technology
+- id: security/network_bound_disk_encryption/nbde-disaster-recovery-considerations
+  title: Disaster recovery considerations
+  headings: []
+  summary: This section describes several potential disaster situations and the procedures to respond to each of them.
+    Additional situations will be added here as they are discovered or presumed likely to be possible.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/network_bound_disk_encryption/nbde-disaster-recovery-considerations
+- id: security/network_bound_disk_encryption/nbde-managing-encryption-keys
+  title: Tang server encryption key management
+  headings:
+    - To protect against the possibility of an attacker who has obtained both the Tang server private key and the node's
+      encrypted disk, periodic rekeying is advisable.
+    - The following sections provide procedures for rekeying and deleting old keys.
+  summary: The cryptographic mechanism to recreate the encryption key is based on the blinded key stored on the node and
+    the private key of the involved Tang servers.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/network_bound_disk_encryption/nbde-managing-encryption-keys
+- id: security/network_bound_disk_encryption/nbde-tang-server-installation-considerations
+  title: Tang server installation considerations
+  headings:
+    - Installing a Tang server
+  summary: Network-Bound Disk Encryption (NBDE) must be enabled when a cluster node is installed. However, you can change
+    the disk encryption policy at any time after it was initialized at installation.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/network_bound_disk_encryption/nbde-tang-server-installation-considerations
+- id: security/pod-vulnerability-scan
+  title: Scanning pods for vulnerabilities
+  headings:
+    - The RedHat Quay Container Security Operator has been deprecated and is planned for removal in a future release of
+      OpenShift Container Platform. The official replacement product of the RedHat Quay Container Security Operator is
+      RedHat Advanced Cluster Security for Kubernetes.
+    - '[role="abstract"]'
+  summary: "The RedHat Quay Container Security Operator:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/pod-vulnerability-scan
+- id: security/rosa-adding-additional-constraints-for-ip-based-aws-role-assumption
+  title: Adding additional constraints for IP-based AWS role assumption
+  headings: []
+  summary: "AWS: Denies access to AWS based on the source IP"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/rosa-adding-additional-constraints-for-ip-based-aws-role-assumption
+- id: security/rosa-specifying-tls-for-cluster
+  title: Specifying the TLS for your cluster
+  headings: []
+  summary: Specifying the TLS for your cluster
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/rosa-specifying-tls-for-cluster
+- id: security/seccomp-profiles
+  title: Configuring seccomp profiles
+  headings:
+    - Seccomp profiles cannot be applied to privileged containers.
+    - include::modules/configuring-default-seccomp-profile.adoc[leveloffset=+1]
+    - Configuring a custom seccomp profile
+    - Ensure that the seccomp profile is deployed to all worker nodes.
+    - "[NOTE]"
+    - The custom SCC must have the appropriate priority to be automatically assigned to the pod or meet other conditions
+      required by the pod, such as allowing CAPNETADMIN.
+    - '[id="additional-resourcesconfiguring-seccomp-profiles"]'
+  summary: An OpenShift Container Platform container or a pod runs a single application that performs one or more
+    well-defined tasks. The application usually requires only a small subset of the underlying operating system kernel
+    APIs. Secure computing mode, seccomp, is a Linux kernel featur
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/seccomp-profiles
+- id: security/security_profiles_operator/spo-advanced
+  title: Advanced Security Profiles Operator tasks
+  headings: []
+  summary: Advanced Security Profiles Operator tasks
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/security_profiles_operator/spo-advanced
+- id: security/security_profiles_operator/spo-enabling
+  title: Enabling the Security Profiles Operator
+  headings:
+    - All cluster nodes must have the same release version in order for this Operator to function properly.
+    - "[IMPORTANT]"
+    - The Security Profiles Operator supports only Red Hat Enterprise Linux CoreOS (RHCOS) worker nodes. Red Hat
+      Enterprise Linux (RHEL) nodes are not supported.
+    - "[IMPORTANT]"
+    - The Security Profiles Operator supports x8664 and ppc64le architecture.
+    - include::modules/spo-installing.adoc[leveloffset=+1]
+  summary: Enabling the Security Profiles Operator
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/security_profiles_operator/spo-enabling
+- id: security/security_profiles_operator/spo-logging
+  title: Advanced Audit Logging Framework
+  headings:
+    - Benefits of the Advanced Audit Logging Framework
+    - The Security Profiles Operator supports only RedHat Enterprise Linux CoreOS (RHCOS) worker nodes appropriate to
+      the version of OpenShift Container Platform in use.
+    - '[id="performance-considerations"]'
+    - Performance considerations
+    - Prerequisites for the Advanced Audit Logging Framework
+    - Do not attempt to upgrade directly from SPO versions before 0.9.0 to either 0.9.0 or 0.10.0 if you are currently
+      running SPO. You must perform the migration procedure to convert SPO for operation at the cluster level.
+    - include::modules/spo-log-enrich.adoc[leveloffset=+1]
+  summary: The Advanced Audit Logging Framework in SPO 0.10.0 logs activity from an RedHat Enterprise Linux CoreOS (RHCOS)
+    container back to the hosting cluster and produces detailed logs in a JSON Lines format.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/security_profiles_operator/spo-logging
+- id: security/security_profiles_operator/spo-overview
+  title: Security Profiles Operator overview
+  headings: []
+  summary: The SPO distributes seccomp and SELinux profile custom resources to each node and keeps them up to date when
+    profiles change. You can also bind policies to pods and record workloads. See Additional resources for advanced
+    tasks such as enabling the log enricher, configuring webhoo
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/security_profiles_operator/spo-overview
+- id: security/security_profiles_operator/spo-release-notes
+  title: Release notes for the Security Profiles Operator
+  headings: []
+  summary: These release notes track the development of the Security Profiles Operator in OpenShift Container Platform.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/security_profiles_operator/spo-release-notes
+- id: security/security_profiles_operator/spo-seccomp
+  title: Managing seccomp profiles
+  headings:
+    - The Security Profiles Operator supports only Red Hat Enterprise Linux CoreOS (RHCOS) worker nodes. Red Hat
+      Enterprise Linux (RHEL) nodes are not supported.
+    - include::modules/spo-create-seccomp-profile.adoc[leveloffset=+1]
+  summary: Managing security context constraints Managing SCCs in OpenShift Using the log enricher About security profiles
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/security_profiles_operator/spo-seccomp
+- id: security/security_profiles_operator/spo-selinux
+  title: Managing SELinux profiles
+  headings:
+    - The Security Profiles Operator supports only Red Hat Enterprise Linux CoreOS (RHCOS) worker nodes. Red Hat
+      Enterprise Linux (RHEL) nodes are not supported.
+    - include::modules/spo-create-selinux-profile.adoc[leveloffset=+1]
+  summary: Managing security context constraints Managing SCCs in OpenShift About security profiles Use the log enricher
+    Pod Security Admission Pod Security Standard
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/security_profiles_operator/spo-selinux
+- id: security/security_profiles_operator/spo-support
+  title: Security Profiles Operator support
+  headings: []
+  summary: OpenShift Operator Life Cycles on the Red Hat Customer Portal
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/security_profiles_operator/spo-support
+- id: security/security_profiles_operator/spo-troubleshooting
+  title: Troubleshooting the Security Profiles Operator
+  headings: []
+  summary: Troubleshooting the Security Profiles Operator
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/security_profiles_operator/spo-troubleshooting
+- id: security/security_profiles_operator/spo-understanding
+  title: Understanding the Security Profiles Operator
+  headings:
+    - The Security Profiles Operator supports only Red Hat Enterprise Linux CoreOS (RHCOS) worker nodes. Red Hat
+      Enterprise Linux (RHEL) nodes are not supported.
+    - include::modules/spo-about.adoc[leveloffset=+1]
+  summary: Understanding the Security Profiles Operator
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/security_profiles_operator/spo-understanding
+- id: security/security_profiles_operator/spo-uninstalling
+  title: Uninstalling the Security Profiles Operator
+  headings: []
+  summary: Uninstalling the Security Profiles Operator
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/security_profiles_operator/spo-uninstalling
+- id: security/tls-security-profiles
+  title: Configuring TLS security profiles
+  headings: []
+  summary: To enforce secure cryptographic libraries for the OpenShift Container Platform components, cluster
+    administrators can configure TLS security profiles to control cipher usage when the client connects to the Ingress
+    Controller, the control plane, or the kubelet.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/tls-security-profiles
+- id: security/understanding-secrets-management
+  title: Understanding secrets management in OpenShift Container Platform
+  headings: []
+  summary: OpenShift Container Platform uses a flexible Operator and plugin design to decouple your workloads from
+    external secret managers, ensuring you are not locked into a single vendor. In this model, the Operator acts as an
+    intermediary, while a vendor-specific plugin manages communic
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/understanding-secrets-management
+- id: security/zero_trust_workload_identity_manager/zero-trust-manager-components
+  title: Zero Trust Workload Identity Manager components
+  headings: []
+  summary: Zero Trust Workload Identity Manager components
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/zero_trust_workload_identity_manager/zero-trust-manager-components
+- id: security/zero_trust_workload_identity_manager/zero-trust-manager-configuration
+  title: Deploying Zero Trust Workload Identity Manager operands
+  headings: []
+  summary: "You must deploy the operands in the following sequence to ensure successful installation:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/zero_trust_workload_identity_manager/zero-trust-manager-configuration
+- id: security/zero_trust_workload_identity_manager/zero-trust-manager-install
+  title: Installing the Zero Trust Workload Identity Manager
+  headings:
+    - The Operator installation is not supported in the openshift- namespaces and the default namespace.
+    - // Installing the Zero Trust Workload Identity Manager using the web console
+  summary: If you install the Operator into a custom namespace (for example, my-custom-namespace), all managed operand
+    resources are deployed within that same namespace. All secrets and ConfigMaps referenced by the Custom Resources
+    (CRs) must also exist in that custom namespace.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/zero_trust_workload_identity_manager/zero-trust-manager-install
+- id: security/zero_trust_workload_identity_manager/zero-trust-manager-mesh-integration-multi-cluster
+  title: Integrating SPIRE federation with multi-cluster RedHat OpenShift Service Mesh
+  headings: []
+  summary: Installing the Zero Trust Workload Identity Manager Zero Trust Workload Identity Manager SPIRE federation
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/zero_trust_workload_identity_manager/zero-trust-manager-mesh-integration-multi-cluster
+- id: security/zero_trust_workload_identity_manager/zero-trust-manager-mesh-integration
+  title: Integrating Red Hat OpenShift Service Mesh with Zero Trust Workload Identity Manager in a single-cluster
+  headings: []
+  summary: About OpenShift Service Mesh Installing OpenShift Service Mesh
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/zero_trust_workload_identity_manager/zero-trust-manager-mesh-integration
+- id: security/zero_trust_workload_identity_manager/zero-trust-manager-monitoring
+  title: Monitoring Zero Trust Workload Identity Managergit
+  headings: []
+  summary: Setting up metrics collection for user-defined projects
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/zero_trust_workload_identity_manager/zero-trust-manager-monitoring
+- id: security/zero_trust_workload_identity_manager/zero-trust-manager-oidc-federation
+  title: Zero Trust Workload Identity Manager OIDC federation
+  headings: []
+  summary: "The following providers are verified to work with SPIRE OIDC federation:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/zero_trust_workload_identity_manager/zero-trust-manager-oidc-federation
+- id: security/zero_trust_workload_identity_manager/zero-trust-manager-overview
+  title: Zero Trust Workload Identity Manager overview
+  headings: []
+  summary: "The following are components of the Zero Trust Workload Identity Manager architecture:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/zero_trust_workload_identity_manager/zero-trust-manager-overview
+- id: security/zero_trust_workload_identity_manager/zero-trust-manager-plugins
+  title: SPIRE UpstreamAuthority plugins for Zero Trust Workload Identity Manager
+  headings: []
+  summary: "You can configure SPIRE Server to use one of the following UpstreamAuthority plugins:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/zero_trust_workload_identity_manager/zero-trust-manager-plugins
+- id: security/zero_trust_workload_identity_manager/zero-trust-manager-proxy
+  title: Configuring the egress proxy for the Zero Trust Workload Identity Manager
+  headings: []
+  summary: Configuring proxy support in Operator Lifecycle Manager
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/zero_trust_workload_identity_manager/zero-trust-manager-proxy
+- id: security/zero_trust_workload_identity_manager/zero-trust-manager-reconciliation
+  title: Enabling create-only mode for the Zero Trust Workload Identity Manager
+  headings: []
+  summary: "The following scenarios are examples of when the create-only mode might be of use:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/zero_trust_workload_identity_manager/zero-trust-manager-reconciliation
+- id: security/zero_trust_workload_identity_manager/zero-trust-manager-release-notes
+  title: Zero Trust Workload Identity Manager release notes
+  headings: []
+  summary: These release notes track the development of Zero Trust Workload Identity Manager.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/zero_trust_workload_identity_manager/zero-trust-manager-release-notes
+- id: security/zero_trust_workload_identity_manager/zero-trust-manager-spiffe-helper
+  title: Using the SPIFFE Helper container image
+  headings: []
+  summary: Using the SPIFFE Helper container image
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/zero_trust_workload_identity_manager/zero-trust-manager-spiffe-helper
+- id: security/zero_trust_workload_identity_manager/zero-trust-manager-spire-federation
+  title: Zero Trust Workload Identity Manager SPIRE federation
+  headings: []
+  summary: Federation works by securely sharing trust bundles between SPIRE servers through dedicated federation
+    endpoints. Each SPIRE deployment maintains its own trust domain and cryptographic identity, while being able to
+    verify identities from federated trust domains. This approach enab
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/zero_trust_workload_identity_manager/zero-trust-manager-spire-federation
+- id: security/zero_trust_workload_identity_manager/zero-trust-manager-uninstall
+  title: Uninstalling the Zero Trust Workload Identity Manager
+  headings: []
+  summary: Uninstalling the Zero Trust Workload Identity Manager
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/zero_trust_workload_identity_manager/zero-trust-manager-uninstall
+- id: authentication/assuming-an-aws-iam-role-for-a-service-account
+  title: Assume an AWS IAM role for a service account
+  headings: []
+  summary: You can use the pod identity webhook to project service account tokens to assume an AWS Identity and Access
+    Management (IAM) role for your own workloads. If the assumed IAM role has the required AWS permissions, the pods can
+    run AWS SDK operations by using temporary STS credentia
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/assuming-an-aws-iam-role-for-a-service-account
+- id: authentication/bound-service-account-tokens
+  title: Using bound service account tokens
+  headings: []
+  summary: Creating service accounts
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/bound-service-account-tokens
+- id: authentication/configuring-authentication-proxy
+  title: Configuring proxy settings for the authentication stack
+  headings: []
+  summary: Enabling features using feature gates
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/configuring-authentication-proxy
+- id: authentication/configuring-internal-oauth
+  title: Configuring the internal OAuth server
+  headings: []
+  summary: Configuring proxy settings for the authentication stack
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/configuring-internal-oauth
+- id: authentication/configuring-oauth-clients
+  title: Configuring OAuth clients
+  headings: []
+  summary: OAuthClient [oauth.openshift.io/v1]
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/configuring-oauth-clients
+- id: authentication/external-auth
+  title: Enabling direct authentication with an external OIDC identity provider
+  headings: []
+  summary: Example OIDC provider configuration for CLI clients only Configuring advanced direct authentication fields
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/external-auth
+- id: authentication/identity_providers/configuring-basic-authentication-identity-provider
+  title: Configuring a basic authentication identity provider
+  headings: []
+  summary: Identity provider parameters
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/identity_providers/configuring-basic-authentication-identity-provider
+- id: authentication/identity_providers/configuring-github-identity-provider
+  title: Configuring a GitHub or GitHub Enterprise identity provider
+  headings:
+    - The following steps apply to both GitHub and GitHub Enterprise unless noted.
+    - ifdef::openshift-origin,openshift-enterprise[]
+  summary: You can use the GitHub integration to connect to either GitHub or GitHub Enterprise. For GitHub Enterprise
+    integrations, you must provide the hostname of your instance and can optionally provide a ca certificate bundle to
+    use in requests to the server.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/identity_providers/configuring-github-identity-provider
+- id: authentication/identity_providers/configuring-gitlab-identity-provider
+  title: Configuring a GitLab identity provider
+  headings: []
+  summary: OAuth integration OpenID Connect
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/identity_providers/configuring-gitlab-identity-provider
+- id: authentication/identity_providers/configuring-google-identity-provider
+  title: Configuring a Google identity provider
+  headings: []
+  summary: Identity provider parameters
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/identity_providers/configuring-google-identity-provider
+- id: authentication/identity_providers/configuring-htpasswd-identity-provider
+  title: Configuring an htpasswd identity provider
+  headings: []
+  summary: "To define an htpasswd identity provider, complete these tasks:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/identity_providers/configuring-htpasswd-identity-provider
+- id: authentication/identity_providers/configuring-keystone-identity-provider
+  title: Configuring a Keystone identity provider
+  headings: []
+  summary: Identity provider parameters
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/identity_providers/configuring-keystone-identity-provider
+- id: authentication/identity_providers/configuring-ldap-identity-provider
+  title: Configuring an LDAP identity provider
+  headings: []
+  summary: Identity provider parameters
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/identity_providers/configuring-ldap-identity-provider
+- id: authentication/identity_providers/configuring-oidc-identity-provider
+  title: Configuring an OpenID Connect identity provider
+  headings: []
+  summary: OpenID Connect Discovery (OpenID documentation) OpenID claims documentation
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/identity_providers/configuring-oidc-identity-provider
+- id: authentication/identity_providers/configuring-request-header-identity-provider
+  title: Configuring a request header identity provider
+  headings: []
+  summary: Identity provider parameters
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/identity_providers/configuring-request-header-identity-provider
+- id: authentication/impersonating-system-admin
+  title: Impersonating the system:admin user
+  headings: []
+  summary: User impersonation (Kubernetes documentation)
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/impersonating-system-admin
+- id: authentication/index
+  title: Overview of authentication and authorization
+  headings: []
+  summary: Overview of authentication and authorization
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/index
+- id: authentication/ldap-syncing
+  title: Syncing LDAP groups
+  headings:
+    - You must have cluster-admin privileges to sync groups.
+    - endif::[]
+    - You must have dedicated-admin privileges to sync groups.
+    - endif::openshift-dedicated,openshift-rosa,openshift-rosa-hcp[]
+  summary: Configuring an LDAP identity provider Creating cron jobs
+    endif::openshift-dedicated,openshift-rosa,openshift-rosa-hcp[]
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/ldap-syncing
+- id: authentication/managing-oauth-access-tokens
+  title: Managing user-owned OAuth access tokens
+  headings: []
+  summary: Managing user-owned OAuth access tokens
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/managing-oauth-access-tokens
+- id: authentication/managing-security-context-constraints
+  title: Managing security context constraints
+  headings:
+    - Do not modify the default SCCs. Customizing the default SCCs can lead to issues when some of the platform pods
+      deploy or
+    - ifdef::openshift-dedicated[]
+    - In OpenShift Container Platform deployments, you can create your own SCCs only for clusters that use the Customer
+      Cloud Subscription (CCS) model. You cannot create SCCs for OpenShift Container Platform clusters that use a Red
+      Hat cloud account, because SCC resource creation requires cluster-admin privileges.
+    - endif::openshift-dedicated[]
+  summary: Default SCCs are created during installation and when you install some Operators or other components. As a
+    cluster administrator, you can also create your own SCCs by using the OpenShift CLI (oc).
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/managing-security-context-constraints
+- id: authentication/managing_cloud_provider_credentials/about-cloud-credential-operator
+  title: About the Cloud Credential Operator
+  headings: []
+  summary: You can configure the Cloud Credential Operator (CCO) to operate in several different modes. These options
+    provide transparency and flexibility in how the CCO uses cloud credentials.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/managing_cloud_provider_credentials/about-cloud-credential-operator
+- id: authentication/managing_cloud_provider_credentials/cco-mode-manual
+  title: About the Cloud Credential Operator in manual mode with long-term credentials for components
+  headings:
+    - An AWS, global Azure, or Google Cloud cluster that uses manual mode can be configured to use short-term
+      credentials for different components. For more information, see "Manual mode with short-term credentials for
+      components".
+    - '[role="additional-resources"]'
+  summary: You can use manual mode with your Amazon Web Services (AWS), global Microsoft Azure, Microsoft Azure Stack Hub,
+    Google Cloud, IBM Cloud(R), or Nutanix cluster.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/managing_cloud_provider_credentials/cco-mode-manual
+- id: authentication/managing_cloud_provider_credentials/cco-mode-mint
+  title: About the Cloud Credential Operator in mint mode
+  headings: []
+  summary: Mint mode is the default CCO credentials mode for OpenShift Container Platform on platforms that support it.
+    Mint mode supports Amazon Web Services (AWS) and Google Cloud clusters.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/managing_cloud_provider_credentials/cco-mode-mint
+- id: authentication/managing_cloud_provider_credentials/cco-mode-passthrough
+  title: About the Cloud Credential Operator in passthrough mode
+  headings:
+    - Manual mode is the only supported CCO configuration for Microsoft Azure Stack Hub.
+    - //Passthrough mode permissions requirements
+  summary: The credential must have permissions to perform the installation and complete the operations that are required
+    by components in the cluster, but does not need to be able to create new credentials. The CCO does not attempt to
+    create additional limited-scoped credentials in passthr
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/managing_cloud_provider_credentials/cco-mode-passthrough
+- id: authentication/managing_cloud_provider_credentials/cco-short-term-creds
+  title: About the Cloud Credential Operator in manual mode with short-term credentials for components
+  headings:
+    - This credentials strategy is supported for Amazon Web Services (AWS), Google Cloud, and global Microsoft Azure
+      only.
+    - "//todo: Should provide some more info about the benefits of this here as well. Note: Azure is not yet
+      limited-priv, but still gets the benefit of not storing root creds on the cluster and some sort of time-based
+      rotation"
+  summary: For AWS and Google Cloud clusters, you must configure your cluster to use this strategy during installation of
+    a new OpenShift Container Platform cluster. You cannot configure an existing AWS or Google Cloud cluster that uses a
+    different credentials strategy to use this feature.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/managing_cloud_provider_credentials/cco-short-term-creds
+- id: authentication/osd-admin-roles
+  title: Manage administration roles and users
+  headings: []
+  summary: Manage administration roles and users
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/osd-admin-roles
+- id: authentication/osd-revoking-cluster-privileges
+  title: Revoke privileges and access to an OpenShift Container Platform cluster
+  headings: []
+  summary: Revoke privileges and access to an OpenShift Container Platform cluster
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/osd-revoking-cluster-privileges
+- id: authentication/remove-kubeadmin
+  title: Removing the kubeadmin user
+  headings: []
+  summary: Removing the kubeadmin user
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/remove-kubeadmin
+- id: authentication/sd-configuring-identity-providers
+  title: Identity providers overview
+  headings: []
+  summary: Identity providers overview
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/sd-configuring-identity-providers
+- id: authentication/structured-auth-config-fields
+  title: Configuring advanced direct authentication fields
+  headings: []
+  summary: Enabling direct authentication with an external OIDC identity provider Common Expression Language (CEL)
+    specification Common Expression Language in Kubernetes
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/structured-auth-config-fields
+- id: authentication/tokens-scoping
+  title: Scoping tokens
+  headings: []
+  summary: Scoping tokens
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/tokens-scoping
+- id: authentication/understanding-and-creating-service-accounts
+  title: Understanding and creating service accounts
+  headings: []
+  summary: Understanding and creating service accounts
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/understanding-and-creating-service-accounts
+- id: authentication/understanding-and-managing-pod-security-admission
+  title: Understanding and managing pod security admission
+  headings: []
+  summary: Pod security admission synchronization namespace exclusions
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/understanding-and-managing-pod-security-admission
+- id: authentication/understanding-authentication
+  title: Understanding authentication
+  headings: []
+  summary: Configuring proxy settings for the authentication stack endif::[]
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/understanding-authentication
+- id: authentication/understanding-identity-provider
+  title: Understanding identity provider configuration
+  headings: []
+  summary: The OpenShift Container Platform master includes a built-in OAuth server.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/understanding-identity-provider
+- id: authentication/using-rbac
+  title: Using RBAC to define and apply permissions
+  headings: []
+  summary: RBAC rules allow execution privileges Aggregated ClusterRoles (Kubernetes documentation)
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/using-rbac
+- id: authentication/using-service-accounts-as-oauth-client
+  title: Using a service account as an OAuth client
+  headings: []
+  summary: Using a service account as an OAuth client
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/using-service-accounts-as-oauth-client
+- id: authentication/using-service-accounts-in-applications
+  title: Using service accounts in applications
+  headings: []
+  summary: Using service accounts in applications
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/using-service-accounts-in-applications
+- id: networking/network_security/AdminNetworkPolicy/ovn-k-anp-banp-metrics
+  title: Monitoring ANP and BANP
+  headings: []
+  summary: Monitoring ANP and BANP
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/AdminNetworkPolicy/ovn-k-anp-banp-metrics
+- id: networking/network_security/AdminNetworkPolicy/ovn-k-anp-recommended-practices
+  title: Best practices for AdminNetworkPolicy
+  headings: []
+  summary: Best practices for AdminNetworkPolicy
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/AdminNetworkPolicy/ovn-k-anp-recommended-practices
+- id: networking/network_security/AdminNetworkPolicy/ovn-k-anp-troubleshooting
+  title: Troubleshooting AdminNetworkPolicy
+  headings: []
+  summary: Troubleshooting OVN-Kubernetes
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/AdminNetworkPolicy/ovn-k-anp-troubleshooting
+- id: networking/network_security/AdminNetworkPolicy/ovn-k-anp
+  title: OVN-Kubernetes AdminNetworkPolicy
+  headings: []
+  summary: .Additional resources Network Policy API Working Group
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/AdminNetworkPolicy/ovn-k-anp
+- id: networking/network_security/AdminNetworkPolicy/ovn-k-banp
+  title: OVN-Kubernetes BaselineAdminNetworkPolicy
+  headings: []
+  summary: OVN-Kubernetes BaselineAdminNetworkPolicy
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/AdminNetworkPolicy/ovn-k-banp
+- id: networking/network_security/AdminNetworkPolicy/ovn-k-egress-nodes-networks-peer
+  title: Egress nodes and networks peer for AdminNetworkPolicy
+  headings: []
+  summary: Egress nodes and networks peer for AdminNetworkPolicy
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/AdminNetworkPolicy/ovn-k-egress-nodes-networks-peer
+- id: networking/network_security/configuring-ipsec-ovn
+  title: Configuring IPsec encryption
+  headings:
+    - Upgrading your cluster to OpenShift Container Platform when the libreswan and NetworkManager-libreswan packages
+      have different OpenShift Container Platform versions causes two consecutive compute node reboot operations. For
+      the first reboot, the Cluster Network Operator (CNO) applies the IPsec configuration to compute nodes. For the
+      second reboot, the Machine Config Operator (MCO) applies the latest machine configs to the cluster.
+    - "The following support limitations exist for IPsec on a OpenShift Container Platform cluster:"
+  summary: IPsec is disabled by default. You can enable IPsec either during or after installing the cluster. For
+    information about cluster installation, see OpenShift Container Platform installation overview.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/configuring-ipsec-ovn
+- id: networking/network_security/egress_firewall/configuring-egress-firewall-ovn
+  title: Configuring an egress firewall for a project
+  headings: []
+  summary: Configuring an egress firewall for a project
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/egress_firewall/configuring-egress-firewall-ovn
+- id: networking/network_security/egress_firewall/editing-egress-firewall-ovn
+  title: Editing an egress firewall for a project
+  headings: []
+  summary: Editing an egress firewall for a project
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/egress_firewall/editing-egress-firewall-ovn
+- id: networking/network_security/egress_firewall/removing-egress-firewall-ovn
+  title: Removing an egress firewall from a project
+  headings: []
+  summary: Removing an egress firewall from a project
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/egress_firewall/removing-egress-firewall-ovn
+- id: networking/network_security/egress_firewall/viewing-egress-firewall-ovn
+  title: Viewing an egress firewall for a project
+  headings: []
+  summary: Viewing an egress firewall for a project
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/egress_firewall/viewing-egress-firewall-ovn
+- id: networking/network_security/logging-network-security
+  title: Audit logging for network security
+  headings:
+    - Audit logging is available for only the OVN-Kubernetes network plugin.
+    - include::modules/nw-audit-configuration.adoc[leveloffset=+1]
+  summary: Understanding network policy APIs
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/logging-network-security
+- id: networking/network_security/network-policy-apis
+  title: Understand network policy APIs
+  headings:
+    - Network policies and their scope
+    - How network policy is evaluated and applied
+  summary: "Cluster-scoped network policy:: Cluster and network administrators can use the AdminNetworkPolicy to define
+    network policy at the cluster level. The AdminNetworkPolicy feature consists of two APIs: the AdminNetworkPolicy API
+    and BaselineAdminNetworkPolicy API. These APIs are used"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/network-policy-apis
+- id: networking/network_security/network-verification
+  title: Network verification for OpenShift Container Platform clusters
+  headings: []
+  summary: Network verification for OpenShift Container Platform clusters
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/network-verification
+- id: networking/network_security/network_policy/about-network-policy
+  title: Creating a network policy
+  headings: []
+  summary: As a developer, you can define network policies that restrict traffic to pods in your cluster.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/network_policy/about-network-policy
+- id: networking/network_security/network_policy/creating-network-policy
+  title: Creating a network policy
+  headings: []
+  summary: Accessing the web console Logging for egress firewall and network policy rules endif::[]
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/network_policy/creating-network-policy
+- id: networking/network_security/network_policy/default-network-policy
+  title: Defining a default network policy for projects
+  headings: []
+  summary: Defining a default network policy for projects
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/network_policy/default-network-policy
+- id: networking/network_security/network_policy/deleting-network-policy
+  title: Deleting a network policy
+  headings: []
+  summary: Deleting a network policy
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/network_policy/deleting-network-policy
+- id: networking/network_security/network_policy/editing-network-policy
+  title: Editing a network policy
+  headings: []
+  summary: Editing a network policy
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/network_policy/editing-network-policy
+- id: networking/network_security/network_policy/multitenant-network-policy
+  title: Configuring multitenant isolation with network policy
+  headings:
+    - Configuring network policies as described in this section provides network isolation similar to the multitenant
+      mode of OpenShift SDN in previous versions of OpenShift Container Platform.
+    - include::modules/nw-networkpolicy-multitenant-isolation.adoc[leveloffset=+1]
+  summary: Defining a default network policy for a project endif::openshift-rosa,openshift-rosa-hcp,openshift-dedicated[]
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/network_policy/multitenant-network-policy
+- id: networking/network_security/network_policy/viewing-network-policy
+  title: Viewing a network policy
+  headings: []
+  summary: Viewing a network policy
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/network_policy/viewing-network-policy
+- id: networking/network_security/zero-trust-networking
+  title: Zero trust networking
+  headings:
+    - Root of trust
+    - Traffic authentication and encryption
+    - Identification and authentication
+    - Inter-service authorization
+    - Transaction-level verification
+    - Risk assessment
+    - Site-wide policy enforcement and distribution
+    - Observability for constant, and retrospective, evaluation
+    - Endpoint security
+    - Extending trust outside of the cluster
+  summary: Zero trust is an approach to designing security architectures based on the premise that every interaction
+    begins in an untrusted state. This contrasts with traditional architectures, which might determine trustworthiness
+    based on whether communication starts inside a firewall. Mo
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/zero-trust-networking
+- id: observability/network_observability/configuring-operator
+  title: Configuring the Network Observability Operator
+  headings: []
+  summary: The FlowCollector is explicitly created during installation. Since this resource operates cluster-wide, only a
+    single FlowCollector is allowed, and it must be named cluster. For more information, see the "FlowCollector API
+    reference".
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/configuring-operator
+- id: observability/network_observability/installing-operators
+  title: Installing the Network Observability Operator
+  headings: []
+  summary: Installing Loki is a recommended prerequisite for using the Network Observability Operator. You can choose to
+    use Network observability without Loki, but there are some considerations for doing this, described in the
+    previously linked section. ////
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/installing-operators
+- id: observability/network_observability/metrics-alerts-dashboards
+  title: Using metrics with dashboards and alerts
+  headings: []
+  summary: Using metrics with dashboards and alerts
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/metrics-alerts-dashboards
+- id: observability/network_observability/netobserv_cli/netobserv-cli-install
+  title: Installing the Network Observability CLI
+  headings: []
+  summary: Installing the Network Observability CLI
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/netobserv_cli/netobserv-cli-install
+- id: observability/network_observability/netobserv_cli/netobserv-cli-plaintext-capture
+  title: Capture plain text from OpenSSL encrypted network traffic
+  headings: []
+  summary: Capture plain text from OpenSSL encrypted network traffic
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/netobserv_cli/netobserv-cli-plaintext-capture
+- id: observability/network_observability/netobserv_cli/netobserv-cli-reference
+  title: Network Observability CLI (oc netobserv) reference
+  headings: []
+  summary: Network Observability CLI (oc netobserv) reference
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/netobserv_cli/netobserv-cli-reference
+- id: observability/network_observability/netobserv_cli/netobserv-cli-using
+  title: Using the Network Observability CLI
+  headings: []
+  summary: Using the Network Observability CLI
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/netobserv_cli/netobserv-cli-using
+- id: observability/network_observability/network-observability-api-reference
+  title: Network Observability API reference
+  headings: []
+  summary: Network Observability API reference
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/network-observability-api-reference
+- id: observability/network_observability/network-observability-automatic-installation
+  title: Install network observability during cluster creation
+  headings: []
+  summary: Installing the Network Observability Operator Configuring the FlowCollector custom resource Cluster Network
+    Operator Uninstalling Network Observability Operator
+  tech_preview: true
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/network-observability-automatic-installation
+- id: observability/network_observability/network-observability-dns-resolution-analysis
+  title: Network observability DNS resolution analysis
+  headings: []
+  summary: Network observability DNS resolution analysis
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/network-observability-dns-resolution-analysis
+- id: observability/network_observability/network-observability-health-rules
+  title: Network observability health rules
+  headings:
+    - Network observability health alerts require OpenShift Container Platform 4.16 or later.
+    - include::modules/network-observability-health-rules-and-performance.adoc[leveloffset=+1]
+  summary: Network observability health rules
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/network-observability-health-rules
+- id: observability/network_observability/network-observability-kafka-operator-scaling-network-flow-collection
+  title: Scale network flow collection with Kafka
+  headings: []
+  summary: Red Hat AMQ Streams documentation Configuring the FlowCollector resource with Kafka
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/network-observability-kafka-operator-scaling-network-flow-collection
+- id: observability/network_observability/network-observability-monitoring-tls-traffic
+  title: Monitor Transport Layer Security traffic
+  headings: []
+  summary: Monitor Transport Layer Security traffic
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/network-observability-monitoring-tls-traffic
+- id: observability/network_observability/network-observability-network-policy
+  title: Network policy and security
+  headings: []
+  summary: Network policy and security
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/network-observability-network-policy
+- id: observability/network_observability/network-observability-operator-monitoring
+  title: Monitor the Network Observability Operator
+  headings: []
+  summary: Monitor the Network Observability Operator
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/network-observability-operator-monitoring
+- id: observability/network_observability/network-observability-operator-release-notes
+  title: Network Observability Operator release notes
+  headings: []
+  summary: The Network Observability Operator enables administrators to observe and analyze network traffic flows for
+    OpenShift Container Platform clusters.
+  tech_preview: true
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/network-observability-operator-release-notes
+- id: observability/network_observability/network-observability-optimizing-flowlogs-pipeline
+  title: Optimizing flowlogs-pipeline resource consumption in large clusters
+  headings: []
+  summary: Optimizing flowlogs-pipeline resource consumption in large clusters
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/network-observability-optimizing-flowlogs-pipeline
+- id: observability/network_observability/network-observability-overview
+  title: Network observability overview
+  headings: []
+  summary: You can view and analyze this stored information in the OpenShift Container Platform console for further
+    insight and troubleshooting.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/network-observability-overview
+- id: observability/network_observability/network-observability-per-tenant-model
+  title: Network observability per-tenant model
+  headings: []
+  summary: FlowCollector API reference
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/network-observability-per-tenant-model
+- id: observability/network_observability/network-observability-scheduling-resources
+  title: Scheduling resources
+  headings: []
+  summary: A node selector specifies a map of key/value pairs that are defined using custom labels on nodes and selectors
+    specified in pods.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/network-observability-scheduling-resources
+- id: observability/network_observability/network-observability-secondary-networks
+  title: Secondary networks
+  headings:
+    - Prerequisites
+  summary: Secondary networks
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/network-observability-secondary-networks
+- id: observability/network_observability/observing-network-traffic
+  title: Observing the network traffic
+  headings: []
+  summary: Observing the network traffic
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/observing-network-traffic
+- id: observability/network_observability/troubleshooting-network-observability
+  title: Troubleshooting network observability
+  headings: []
+  summary: Troubleshooting network observability
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/troubleshooting-network-observability
+- id: observability/network_observability/understanding-network-observability-operator
+  title: Network Observability Operator in OpenShift Container Platform
+  headings: []
+  summary: Network Observability Operator in OpenShift Container Platform
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/observability/network_observability/understanding-network-observability-operator
+- id: sandboxed_containers/about-openshift-sandboxed-containers
+  title: About OpenShift sandboxed containers
+  headings:
+    - Because OpenShift sandboxed containers releases on a different cadence from OpenShift Container Platform, its
+      documentation is now available as a separate documentation set at Red Hat OpenShift sandboxed containers.
+  summary: OpenShift sandboxed containers provide security by running containerized applications in lightweight virtual
+    machines. This architecture isolates your workloads from other workloads on the cluster and does not require
+    significant changes to your existing workflows.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/sandboxed_containers/about-openshift-sandboxed-containers
+- id: sandboxed_containers/deploying-sandboxed-container-workloads
+  title: Deploying workloads
+  headings:
+    - Deploying workloads using the web console
+    - Deploying workloads using the CLI
+  summary: You can install the using either the web console or OpenShift CLI (oc). Before installing the , you must
+    prepare your OpenShift Container Platform cluster.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/sandboxed_containers/deploying-sandboxed-container-workloads
+- id: sandboxed_containers/monitoring-sandboxed-containers
+  title: Monitoring
+  headings: []
+  summary: You can use the OpenShift Container Platform web console to monitor metrics related to the health status of
+    your sandboxed workloads and nodes.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/sandboxed_containers/monitoring-sandboxed-containers
+- id: sandboxed_containers/sandboxed-containers-1.3-release-notes
+  title: release notes
+  headings:
+    - About this release
+    - New features and enhancements
+    - Container ID in metrics list
+    - availability on AWS bare metal
+    - Support for on single-node OpenShift
+    - Bug fixes
+    - Known issues
+    - Asynchronous errata updates
+    - Red Hat Customer Portal user accounts must have systems registered and consuming OpenShift Container Platform
+      entitlements for OpenShift Container Platform errata notification emails to generate.
+    - This section will continue to be updated over time to provide notes on enhancements and bug fixes for future
+      asynchronous errata releases of .
+    - RHSA-2022:6072 - .0 image release, bug fix, and enhancement advisory.
+    - RHSA-2022:7058 - .1 security fix and bug fix advisory.
+  summary: These release notes track the development of alongside Red Hat OpenShift Container Platform .
+  tech_preview: true
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/sandboxed_containers/sandboxed-containers-1.3-release-notes
+- id: sandboxed_containers/sandboxed-containers-moved
+  title: Documentation moved
+  headings: []
+  summary: The OpenShift sandboxed containers user guide and release notes have moved to a new location.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/sandboxed_containers/sandboxed-containers-moved
+- id: backup_and_restore/application_backup_and_restore/aws-sts/oadp-aws-sts
+  title: Backing up applications on AWS STS using OADP
+  headings: []
+  summary: You configure AWS for Velero, create a default Secret, and then install the Data Protection Application. For
+    more details, see Installing the OADP Operator.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/aws-sts/oadp-aws-sts
+- id: backup_and_restore/application_backup_and_restore/backing_up_and_restoring/backing-up-applications
+  title: Backing up applications
+  headings:
+    - The OpenShift API for Data Protection (OADP) does not support backing up volume snapshots that were created by
+      other software.
+    - endif::openshift-rosa,openshift-rosa-hcp[]
+  summary: Frequent backups might consume storage on the backup storage location. Check the frequency of backups,
+    retention time, and the amount of data of the persistent volumes (PVs) if using non-local backups, for example, S3
+    buckets. Because all backups are retained until they expire, c
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/backing_up_and_restoring/backing-up-applications
+- id: backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-about-kopia
+  title: About Kopia
+  headings:
+    - OADP integration with Kopia
+    - Using the Kopia client to modify the Kopia backup repositories is not supported and can affect the integrity of
+      Kopia backups. OADP does not support directly connecting to the Kopia repository and can offer support only on a
+      best-effort basis.
+    - "The following example shows a DataProtectionApplication CR configured for using Kopia:"
+  summary: "Kopia supports network and local storage locations, and many cloud or remote storage locations, including:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-about-kopia
+- id: backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-backing-up-applications-restic-doc
+  title: "Backing up applications with File System Backup: Kopia or Restic"
+  headings:
+    - In OADP version 1.3 and later, you can use either Kopia or Restic for backing up applications.
+    - "[IMPORTANT]"
+    - FSB does not support backing up hostPath volumes. For more information, see FSB limitations.
+    - include::snippets/pod-volume-restore-snapshot-read-only.adoc[]
+  summary: If your cloud provider does not support snapshots or if your applications are on NFS data volumes, you can
+    create backups by using FSB.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-backing-up-applications-restic-doc
+- id: backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-backing-up-pvs-csi-doc
+  title: Backing up persistent volumes with CSI snapshots
+  headings: []
+  summary: For more information, see CSI volume snapshots and Creating a Backup CR.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-backing-up-pvs-csi-doc
+- id: backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-creating-backup-cr
+  title: Creating a Backup CR
+  headings: []
+  summary: .Prerequisites
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-creating-backup-cr
+- id: backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-creating-backup-hooks-doc
+  title: Creating backup hooks
+  headings: []
+  summary: The commands can be configured to performed before any custom action processing (Pre hooks), or after all
+    custom actions have been completed and any additional items specified by the custom action have been backed up (Post
+    hooks).
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-creating-backup-hooks-doc
+- id: backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-deleting-backups
+  title: Deleting backups
+  headings: []
+  summary: "The volume backup artifacts are deleted at different times depending on the backup method:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-deleting-backups
+- id: backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-enabling-parallel-backup-processing
+  title: Enabling parallel backup processing
+  headings: []
+  summary: .Prerequisites You must be logged in as a user with cluster-admin privileges. You must have a DPA CR configured
+    and deployed in your cluster.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-enabling-parallel-backup-processing
+- id: backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-parallel-backup-processing-in-oadp
+  title: Parallel backup processing in OADP
+  headings: []
+  summary: By default, Velero processes backup resources sequentially - one resource in the InProgress phase at a time.
+    Parallel backup changes this behavior to handle backups concurrently.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-parallel-backup-processing-in-oadp
+- id: backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-scheduling-backups-doc
+  title: Scheduling backups using Schedule CR
+  headings:
+    - Leave enough time in your backup schedule for a backup to finish before another backup is created.
+    - .Prerequisites
+    - "To schedule a backup at specific intervals, enter the <durationinminutes> in the following format:"
+    - "<namespace>:: Specifies an array of namespaces to back up."
+  summary: You schedule backups by creating a Schedule custom resource (CR) instead of a Backup CR.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-scheduling-backups-doc
+- id: backup_and_restore/application_backup_and_restore/backing_up_and_restoring/restoring-applications
+  title: Restoring applications
+  headings: []
+  summary: Triggering updates on image stream changes
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/backing_up_and_restoring/restoring-applications
+- id: backup_and_restore/application_backup_and_restore/cli-tools/oadp-cli-plugin
+  title: OADP CLI plugin
+  headings: []
+  summary: The plugin is available as oc oadp and supports both cluster administrator and non-administrator workflows. The
+    administrator perspective provides cluster-wide backup and restore operations by using Velero resources. These
+    commands are available when the OADP CLI is configured in
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/cli-tools/oadp-cli-plugin
+- id: backup_and_restore/application_backup_and_restore/installing/about-installing-oadp
+  title: About installing OADP
+  headings: []
+  summary: "To back up Kubernetes resources and internal images, you must have object storage as a backup location, such
+    as one of the following storage types:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/installing/about-installing-oadp
+- id: backup_and_restore/application_backup_and_restore/installing/about-oadp-data-mover
+  title: About the OADP Data Mover
+  headings: []
+  summary: The Data Mover uses Kopia as the uploader mechanism to read the snapshot data and write to the unified repository.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/installing/about-oadp-data-mover
+- id: backup_and_restore/application_backup_and_restore/installing/configuring-backup-restore-pvc-datamover
+  title: Configuring backup and restore PVCs for Data Mover
+  headings: []
+  summary: You create a readonly backup PVC by using the nodeAgent.backupPVC section of the DataProtectionApplication
+    (DPA) and setting the readOnly access mode to true.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/installing/configuring-backup-restore-pvc-datamover
+- id: backup_and_restore/application_backup_and_restore/installing/configuring-oadp-multiple-bsl
+  title: Configuring the OpenShift API for Data Protection (OADP) with more than one Backup Storage Location
+  headings: []
+  summary: OADP supports multiple credentials for configuring more than one BSL, so that you can specify the credentials
+    to use with any BSL.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/installing/configuring-oadp-multiple-bsl
+- id: backup_and_restore/application_backup_and_restore/installing/configuring-oadp-multiple-vsl
+  title: Configuring the OpenShift API for Data Protection (OADP) with more than one Volume Snapshot Location
+  headings: []
+  summary: Configuring the OpenShift API for Data Protection (OADP) with more than one Volume Snapshot Location
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/installing/configuring-oadp-multiple-vsl
+- id: backup_and_restore/application_backup_and_restore/installing/installing-oadp-aws
+  title: Configuring the OpenShift API for Data Protection with AWS S3 compatible storage
+  headings: []
+  summary: You configure AWS for Velero, create a default Secret, and then install the Data Protection Application. For
+    more details, see Installing the OADP Operator.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/installing/installing-oadp-aws
+- id: backup_and_restore/application_backup_and_restore/installing/installing-oadp-azure
+  title: Configuring the OpenShift API for Data Protection with Microsoft Azure
+  headings: []
+  summary: The OADP Operator installs Velero 1.18.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/installing/installing-oadp-azure
+- id: backup_and_restore/application_backup_and_restore/installing/installing-oadp-gcp
+  title: Configuring the OpenShift API for Data Protection with Google Cloud
+  headings: []
+  summary: You configure Google Cloud for Velero, create a default Secret, and then install the Data Protection Application.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/installing/installing-oadp-gcp
+- id: backup_and_restore/application_backup_and_restore/installing/installing-oadp-ibm-cloud
+  title: Configuring the OpenShift API for Data Protection with IBM Cloud
+  headings: []
+  summary: Configuring the OpenShift API for Data Protection with IBM Cloud
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/installing/installing-oadp-ibm-cloud
+- id: backup_and_restore/application_backup_and_restore/installing/installing-oadp-kubevirt
+  title: Configuring the OpenShift API for Data Protection with OpenShift Virtualization
+  headings:
+    - Red Hat only supports the combination of OADP versions 1.3.0 and later, and OpenShift Virtualization versions 4.14
+      and later.
+    - include::modules/install-and-configure-oadp-kubevirt.adoc[leveloffset=+1]
+  summary: Back up and restore virtual machines by using the OpenShift API for Data Protection.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/installing/installing-oadp-kubevirt
+- id: backup_and_restore/application_backup_and_restore/installing/installing-oadp-mcg
+  title: Configuring the OpenShift API for Data Protection with Multicloud Object Gateway
+  headings: []
+  summary: You can install the OpenShift API for Data Protection (OADP) with MCG by installing the OADP Operator. The
+    Operator installs Velero 1.18.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/installing/installing-oadp-mcg
+- id: backup_and_restore/application_backup_and_restore/installing/installing-oadp-ocs
+  title: Configuring the OpenShift API for Data Protection with OpenShift Data Foundation
+  headings: []
+  summary: You can configure Multicloud Object Gateway or any AWS S3-compatible object storage as a backup location.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/installing/installing-oadp-ocs
+- id: backup_and_restore/application_backup_and_restore/installing/oadp-backup-restore-csi-snapshots
+  title: Backing up and restoring CSI snapshots data movement
+  headings: []
+  summary: Backing up and restoring CSI snapshots data movement
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/installing/oadp-backup-restore-csi-snapshots
+- id: backup_and_restore/application_backup_and_restore/installing/oadp-installing-operator
+  title: Installing the OADP Operator
+  headings: []
+  summary: The OADP Operator installs Velero 1.18.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/installing/oadp-installing-operator
+- id: backup_and_restore/application_backup_and_restore/installing/overriding-kopia-algorithms
+  title: Overriding Kopia hashing, encryption, and splitter algorithms
+  headings: []
+  summary: Overriding Kopia hashing, encryption, and splitter algorithms
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/installing/overriding-kopia-algorithms
+- id: backup_and_restore/application_backup_and_restore/installing/uninstalling-oadp
+  title: Uninstalling the OpenShift API for Data Protection
+  headings: []
+  summary: Deleting Operators from a cluster
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/installing/uninstalling-oadp
+- id: backup_and_restore/application_backup_and_restore/oadp-3scale/backing-up-3scale-api-management-by-using-oadp
+  title: Backing up 3scale API Management by using OADP
+  headings: []
+  summary: For more information about installing and configuring RedHat 3scale API Management, see Installing 3scale API
+    Management on OpenShift and Red Hat 3scale API Management.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-3scale/backing-up-3scale-api-management-by-using-oadp
+- id: backup_and_restore/application_backup_and_restore/oadp-3scale/backing-up-and-restoring-3scale-api-management-by-using-oadp
+  title: Backing up and restoring 3scale API Management by using OADP
+  headings:
+    - You can use the OpenShift API for Data Protection (OADP) Operator to back up and restore your 3scale API
+      Management on-cluster storage databases without affecting your running services
+    - "You can configure OADP to perform the following operations with 3scale API Management:"
+  summary: You can deploy 3scale components on-premise, in the cloud, as a managed service, or in any combination based on
+    your requirements.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-3scale/backing-up-and-restoring-3scale-api-management-by-using-oadp
+- id: backup_and_restore/application_backup_and_restore/oadp-3scale/restoring-3scale-api-management-by-using-oadp
+  title: Restoring 3scale API Management by using OADP
+  headings: []
+  summary: After the data has been restored, you can scale up the 3scale operator and deployment.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-3scale/restoring-3scale-api-management-by-using-oadp
+- id: backup_and_restore/application_backup_and_restore/oadp-advanced-topics/oadp-advanced-topics
+  title: Advanced OADP features and functionalities
+  headings: []
+  summary: Working with different Kubernetes API versions on the same cluster
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-advanced-topics/oadp-advanced-topics
+- id: backup_and_restore/application_backup_and_restore/oadp-advanced-topics/oadp-backing-up-data-one-cluster-restoring-another-cluster
+  title: Backing up data from one cluster and restoring it to another cluster
+  headings: []
+  summary: Backing up data from one cluster and restoring it to another cluster
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-advanced-topics/oadp-backing-up-data-one-cluster-restoring-another-cluster
+- id: backup_and_restore/application_backup_and_restore/oadp-advanced-topics/oadp-different-kubernetes-api-versions
+  title: Working with different Kubernetes API versions on the same cluster
+  headings: []
+  summary: Working with different Kubernetes API versions on the same cluster
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-advanced-topics/oadp-different-kubernetes-api-versions
+- id: backup_and_restore/application_backup_and_restore/oadp-advanced-topics/oadp-storage-class-mapping-main
+  title: OADP storage class mapping
+  headings: []
+  summary: OADP storage class mapping
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-advanced-topics/oadp-storage-class-mapping-main
+- id: backup_and_restore/application_backup_and_restore/oadp-api
+  title: APIs used with OADP
+  headings: []
+  summary: "Velero API:: Velero API documentation is maintained by Velero and is not maintained by RedHat."
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-api
+- id: backup_and_restore/application_backup_and_restore/oadp-features-plugins
+  title: OADP features and plugins
+  headings: []
+  summary: OADP features and plugins
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-features-plugins
+- id: backup_and_restore/application_backup_and_restore/oadp-intro
+  title: Introduction to OpenShift API for Data Protection
+  headings:
+    - OADP support is applicable to customer workload namespaces and cluster scope resources.
+    - '[id="oadp-apis"]'
+    - OpenShift API for Data Protection APIs
+  summary: Full cluster backup and restore are not supported. ====
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-intro
+- id: backup_and_restore/application_backup_and_restore/oadp-performance/oadp-recommended-network-settings
+  title: OADP recommended network settings
+  headings: []
+  summary: Configuring network settings
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-performance/oadp-recommended-network-settings
+- id: backup_and_restore/application_backup_and_restore/oadp-rosa/oadp-rosa-backing-up-applications
+  title: Backing up applications on ROSA clusters using OADP
+  headings: []
+  summary: ROSA is a fully-managed, turnkey application platform that allows you to deliver value to your customers by
+    building and deploying applications.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-rosa/oadp-rosa-backing-up-applications
+- id: backup_and_restore/application_backup_and_restore/oadp-self-service/oadp-self-service-cluster-admin-use-cases
+  title: OADP Self-Service cluster admin use cases
+  headings: []
+  summary: OADP Self-Service cluster admin use cases
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-self-service/oadp-self-service-cluster-admin-use-cases
+- id: backup_and_restore/application_backup_and_restore/oadp-self-service/oadp-self-service-namespace-admin-use-cases
+  title: OADP Self-Service namespace admin use cases
+  headings: []
+  summary: OADP Self-Service namespace admin use cases
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-self-service/oadp-self-service-namespace-admin-use-cases
+- id: backup_and_restore/application_backup_and_restore/oadp-self-service/oadp-self-service-troubleshooting
+  title: OADP Self-Service troubleshooting
+  headings: []
+  summary: OADP Self-Service troubleshooting
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-self-service/oadp-self-service-troubleshooting
+- id: backup_and_restore/application_backup_and_restore/oadp-self-service/oadp-self-service
+  title: OADP Self-Service
+  headings: []
+  summary: Configuring an htpasswd identity provider
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-self-service/oadp-self-service
+- id: backup_and_restore/application_backup_and_restore/oadp-use-cases/oadp-rosa-backup-restore
+  title: Backing up workloads on OADP with OpenShift Container Platform
+  headings: []
+  summary: Backing up workloads on OADP with OpenShift Container Platform
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-use-cases/oadp-rosa-backup-restore
+- id: backup_and_restore/application_backup_and_restore/oadp-use-cases/oadp-usecase-backup-using-odf
+  title: Backup using OpenShift API for Data Protection and RedHat OpenShift Data Foundation (ODF)
+  headings: []
+  summary: Backup using OpenShift API for Data Protection and RedHat OpenShift Data Foundation (ODF)
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-use-cases/oadp-usecase-backup-using-odf
+- id: backup_and_restore/application_backup_and_restore/oadp-use-cases/oadp-usecase-enable-ca-cert
+  title: Including a self-signed CA certificate during backup
+  headings: []
+  summary: Including a self-signed CA certificate during backup
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-use-cases/oadp-usecase-enable-ca-cert
+- id: backup_and_restore/application_backup_and_restore/oadp-use-cases/oadp-usecase-legacy-aws-plugin
+  title: Using the legacy-aws Velero plugin
+  headings: []
+  summary: Using the legacy-aws Velero plugin
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-use-cases/oadp-usecase-legacy-aws-plugin
+- id: backup_and_restore/application_backup_and_restore/oadp-use-cases/oadp-usecase-restore-different-namespace
+  title: OpenShift API for Data Protection (OADP) restore use case
+  headings: []
+  summary: OpenShift API for Data Protection (OADP) restore use case
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-use-cases/oadp-usecase-restore-different-namespace
+- id: backup_and_restore/application_backup_and_restore/oadp-vmdp/oadp-using-vmdp
+  title: Using OADP virtual machine data protection
+  headings: []
+  summary: Using OADP virtual machine data protection
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-vmdp/oadp-using-vmdp
+- id: backup_and_restore/application_backup_and_restore/oadp-vmdp/oadp-vmdp
+  title: OADP virtual machine data protection
+  headings: []
+  summary: OADP virtual machine data protection
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-vmdp/oadp-vmdp
+- id: backup_and_restore/application_backup_and_restore/oadp-vmfr/oadp-using-vmfr
+  title: Configure and use OADP VMFR
+  headings: []
+  summary: Configure and use OADP VMFR
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-vmfr/oadp-using-vmfr
+- id: backup_and_restore/application_backup_and_restore/oadp-vmfr/oadp-vmfr
+  title: OADP virtual machine file restore
+  headings: []
+  summary: OADP virtual machine file restore
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-vmfr/oadp-vmfr
+- id: backup_and_restore/application_backup_and_restore/release-notes/oadp-1-6-release-notes
+  title: OADP 1.6 release notes
+  headings:
+    - For additional information about OADP, see OpenShift API for Data Protection (OADP) FAQ.
+    - include::modules/oadp-1-6-2-release-notes.adoc[leveloffset=+1]
+  summary: OpenShift API for Data Protection (OADP) FAQ
+  tech_preview: true
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/release-notes/oadp-1-6-release-notes
+- id: backup_and_restore/application_backup_and_restore/release-notes/oadp-upgrade-notes-1-6
+  title: Upgrading OADP 1.5 to 1.6
+  headings:
+    - Always upgrade to the next minor version. Do not skip versions. To update to a later version, upgrade only one
+      channel at a time. For example, to upgrade from OADP 1.1 to 1.3, upgrade first to 1.2, and then to 1.3.
+    - include::modules/changes-from-oadp-1-5-to-1-6.adoc[leveloffset=+1]
+  summary: Upgrading OADP 1.5 to 1.6
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/release-notes/oadp-upgrade-notes-1-6
+- id: backup_and_restore/application_backup_and_restore/troubleshooting/backup-and-restore-cr-issues
+  title: Backup and Restore CR issues
+  headings: []
+  summary: Backup and Restore CR issues
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/troubleshooting/backup-and-restore-cr-issues
+- id: backup_and_restore/application_backup_and_restore/troubleshooting/oadp-cli-tool
+  title: Troubleshoot backup and restore with the OADP CLI
+  headings: []
+  summary: Troubleshoot backup and restore with the OADP CLI
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/troubleshooting/oadp-cli-tool
+- id: backup_and_restore/application_backup_and_restore/troubleshooting/oadp-data-protection-test
+  title: OADP Data protection test
+  headings: []
+  summary: The DPT checks the upload performance of backups to object storage, CSI snapshot readiness for persistent
+    volume claims, and storage bucket configuration such as encryption and versioning.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/troubleshooting/oadp-data-protection-test
+- id: backup_and_restore/application_backup_and_restore/troubleshooting/oadp-installation-issues
+  title: OADP installation issues
+  headings: []
+  summary: OADP installation issues
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/troubleshooting/oadp-installation-issues
+- id: backup_and_restore/application_backup_and_restore/troubleshooting/oadp-monitoring
+  title: OADP monitoring
+  headings: []
+  summary: About OpenShift Container Platform monitoring
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/troubleshooting/oadp-monitoring
+- id: backup_and_restore/application_backup_and_restore/troubleshooting/oadp-operator-issues
+  title: OADP Operator issues
+  headings: []
+  summary: OADP Operator issues
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/troubleshooting/oadp-operator-issues
+- id: backup_and_restore/application_backup_and_restore/troubleshooting/oadp-timeouts
+  title: OADP timeouts
+  headings: []
+  summary: Ensure that you balance timeout extensions in a logical manner so that you do not configure excessively long
+    timeouts that might hide underlying issues in the process. Consider and monitor an appropriate timeout value that
+    meets the needs of the process and the overall system per
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/troubleshooting/oadp-timeouts
+- id: backup_and_restore/application_backup_and_restore/troubleshooting/pods-crash-or-restart-due-to-lack-of-memory-or-cpu
+  title: Pods crash or restart due to lack of memory or CPU
+  headings: []
+  summary: Ensure that the values for the resource request fields follow the same format as Kubernetes resource requirements.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/troubleshooting/pods-crash-or-restart-due-to-lack-of-memory-or-cpu
+- id: backup_and_restore/application_backup_and_restore/troubleshooting/restic-issues
+  title: Restic issues
+  headings: []
+  summary: Restic issues
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/troubleshooting/restic-issues
+- id: backup_and_restore/application_backup_and_restore/troubleshooting/restoring-workarounds-for-velero-backups-that-use-admission-webhooks
+  title: Restoring workarounds for Velero backups that use admission webhooks
+  headings:
+    - Velero plugins are started as separate processes. After a Velero operation has completed, either successfully or
+      not, it exits.
+    - include::modules/migration-debugging-velero-admission-webhooks-knative.adoc[leveloffset=+1]
+  summary: Velero has limited abilities to resolve admission webhook issues during a restore. If you have workloads with
+    admission webhooks, you might need to use an additional Velero plugin or make changes to how you restore the
+    workload. Typically, workloads with admission webhooks requir
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/troubleshooting/restoring-workarounds-for-velero-backups-that-use-admission-webhooks
+- id: backup_and_restore/application_backup_and_restore/troubleshooting/troubleshooting
+  title: Troubleshooting
+  headings: []
+  summary: "You can troubleshoot OADP issues by using the following methods:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/troubleshooting/troubleshooting
+- id: backup_and_restore/application_backup_and_restore/troubleshooting/using-the-must-gather-tool
+  title: Using the must-gather tool
+  headings: []
+  summary: The must-gather tool is a container and does not run all the time. The tool runs for a few minutes only after
+    you start the tool by running the must-gather command.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/troubleshooting/using-the-must-gather-tool
+- id: backup_and_restore/control_plane_backup_and_restore/backing-up-etcd
+  title: Backing up and restoring etcd data
+  headings:
+    - Back up etcd data for your cluster by performing a single invocation of the backup script on a control plane host.
+      Do not take a backup for each control plane host.
+    - // Backing up etcd data
+  summary: etcd is the key-value store for OpenShift Container Platform, which persists the state of all resource objects.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/control_plane_backup_and_restore/backing-up-etcd
+- id: backup_and_restore/control_plane_backup_and_restore/disaster_recovery/about-disaster-recovery
+  title: About disaster recovery
+  headings:
+    - Disaster recovery requires you to have at least one healthy control plane host.
+    - // Restoring etcd quorum for high availability clusters
+  summary: About disaster recovery
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/control_plane_backup_and_restore/disaster_recovery/about-disaster-recovery
+- id: backup_and_restore/control_plane_backup_and_restore/disaster_recovery/quorum-restoration
+  title: Quorum restoration
+  headings: []
+  summary: Installing a user-provisioned cluster on bare metal Replacing a bare-metal control plane node
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/control_plane_backup_and_restore/disaster_recovery/quorum-restoration
+- id: backup_and_restore/control_plane_backup_and_restore/disaster_recovery/scenario-2-restoring-cluster-state
+  title: Restoring to an earlier cluster state
+  headings: []
+  summary: Restoring to an earlier cluster state
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/control_plane_backup_and_restore/disaster_recovery/scenario-2-restoring-cluster-state
+- id: backup_and_restore/control_plane_backup_and_restore/disaster_recovery/scenario-3-expired-certs
+  title: Recovering from expired control plane certificates
+  headings: []
+  summary: Recovering from expired control plane certificates
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/control_plane_backup_and_restore/disaster_recovery/scenario-3-expired-certs
+- id: backup_and_restore/control_plane_backup_and_restore/replacing-healthy-etcd-member
+  title: Replacing a healthy etcd member
+  headings: []
+  summary: Backing up etcd data Replacing an unhealthy etcd member Restoring to an earlier cluster state Replacing a
+    control plane node in a healthy cluster Quorum protection with machine lifecycle hooks Replacing a control plane
+    machine Adding a control plane node to your cluster How to re
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/control_plane_backup_and_restore/replacing-healthy-etcd-member
+- id: backup_and_restore/control_plane_backup_and_restore/replacing-unhealthy-etcd-member
+  title: Replacing an unhealthy etcd member
+  headings:
+    - If you have lost the majority of your control plane hosts, follow the steps in "Restoring to an earlier cluster
+      state" instead of this procedure.
+    - Take an etcd backup before replacing an unhealthy etcd member. For more information see, "Backing up etcd data".
+  summary: If the control plane certificates are not valid on the member being replaced, then you must follow the steps in
+    "Recovering from expired control plane certificates" instead of this procedure.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/control_plane_backup_and_restore/replacing-unhealthy-etcd-member
+- id: backup_and_restore/graceful-cluster-restart
+  title: Restarting the cluster gracefully
+  headings: []
+  summary: "Even though the cluster is expected to be functional after the restart, the cluster might not recover due to
+    unexpected conditions:"
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/graceful-cluster-restart
+- id: backup_and_restore/graceful-cluster-shutdown
+  title: Shutting down the cluster gracefully
+  headings: []
+  summary: Backing up etcd Restoring to an earlier cluster state Restarting the cluster gracefully
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/graceful-cluster-shutdown
+- id: backup_and_restore/hibernating-cluster
+  title: Hibernating an OpenShift Container Platform cluster
+  headings: []
+  summary: Enabling OpenShift 4 Clusters to Stop and Resume Cluster VMs (Red Hat Blog)
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/hibernating-cluster
+- id: backup_and_restore/index
+  title: Backup and restore
+  headings: []
+  summary: Backup and restore
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/index

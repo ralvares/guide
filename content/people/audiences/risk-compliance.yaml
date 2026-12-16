@@ -2,11 +2,10 @@
 name: Risk, compliance and audit
 group: manager
 cares_about:
-  - Evidence and control coverage
-  - Audit findings
-  - Continuous compliance
-speak_in: "[FIXTURE] speak_in"
-avoid: "[FIXTURE] avoid"
-owner: jdoe
+  - Audit-ready evidence and control coverage
+  - Closing repeat audit findings
+  - Continuous compliance across frameworks
+speak_in: Control mappings, automated vs process resolution, audit trails, SLAs and exception governance.
+avoid: Claiming a tool alone makes an organization compliant or certified.
+owner: ralvares
 status: draft
-x-fixture: true

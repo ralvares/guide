@@ -1,14 +1,266 @@
 # yaml-language-server: $schema=../../schemas/labs.schema.json
+- key: least-privilege-in-action
+  title: Least Privilege in Action (Why "It Works on My Laptop" Fails Here)
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b1.adoc
+  level: basic
+  audiences:
+    - platform-engineer
+    - developer
+  minutes: 15
+  lab_status: ready
 - key: rbac-built-in-roles
-  title: RBAC with built-in roles
+  title: Who Really Has Access? (Default RBAC in Action)
   url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b2.adoc
   level: basic
-  audiences: [platform-engineer, security-engineer]
+  audiences:
+    - platform-engineer
+    - security-engineer
+    - risk-compliance
   minutes: 20
   lab_status: ready
 - key: scc-non-root
-  title: Why this third-party app fails (SCC and non-root)
+  title: Why This Third-Party App Fails (SCC & Non-Root Realities)
   url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b3.adoc
   level: basic
-  audiences: [platform-engineer, developer]
+  audiences:
+    - platform-engineer
+    - developer
+    - security-architect
+  minutes: 20
+  lab_status: ready
+- key: quotas-and-limits
+  title: No Free Lunch – Controlling Resource Usage (Quotas & Limits)
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b3a.adoc
+  level: basic
+  audiences:
+    - platform-engineer
+    - developer
+  minutes: 15
+  lab_status: ready
+- key: network-policies-pod-segmentation
+  title: You Shall Not Pass – Segmenting Pod Traffic with NetworkPolicies
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b4.adoc
+  level: basic
+  audiences:
+    - network-engineer
+    - platform-engineer
+    - security-architect
+  minutes: 25
+  lab_status: ready
+- key: managing-secrets-right-way
+  title: Don’t Hardcode – Managing Secrets the Right Way
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b5.adoc
+  level: basic
+  audiences:
+    - developer
+    - platform-engineer
+  minutes: 20
+  lab_status: ready
+- key: trusted-sources-allowed-registries
+  title: Trusted Sources Only – Guardrails Against Unapproved Images
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b6.adoc
+  level: basic
+  audiences:
+    - devsecops-engineer
+    - platform-engineer
+  minutes: 20
+  lab_status: ready
+- key: audit-forensics-who-did-what
+  title: Logs Don’t Lie – Tracing Who Did What (Audit Forensics)
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b7.adoc
+  level: basic
+  audiences:
+    - security-engineer
+    - risk-compliance
+  minutes: 20
+  lab_status: ready
+- key: security-compliance-addons-layered-defense
+  title: Security & Compliance Add‑Ons – Building the Layered Defense
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b8.adoc
+  level: basic
+  audiences:
+    - security-architect
+    - platform-engineer
+  minutes: 25
+  lab_status: ready
+- key: rebuilding-images-for-openshift
+  title: Secure by Design – Rebuilding Images for OpenShift
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b9.adoc
+  level: basic
+  audiences:
+    - developer
+    - devsecops-engineer
+  minutes: 25
+  lab_status: ready
+- key: enforcing-tls-end-to-end
+  title: Friends Don’t Let Friends Use HTTP – Enforcing TLS End-to-End
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b10.adoc
+  level: basic
+  audiences:
+    - network-engineer
+    - platform-engineer
+    - security-architect
+  minutes: 20
+  lab_status: ready
+- key: threat-modeling-control-mapping
+  title: See the Attack Surface – Threat Modeling & Control Mapping
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i1.adoc
+  level: intermediate
+  audiences:
+    - security-architect
+    - risk-compliance
+  minutes: 30
+  lab_status: ready
+- key: custom-rbac-in-action
+  title: Write Your Own Keycard – Custom RBAC in Action
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i2.adoc
+  level: intermediate
+  audiences:
+    - platform-engineer
+    - security-architect
+  minutes: 25
+  lab_status: ready
+- key: workload-hardening-scc-seccomp-selinux
+  title: Putting Guardrails to Work – Workload Hardening (Custom SCC, Seccomp, SELinux)
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i3.adoc
+  level: intermediate
+  audiences:
+    - platform-engineer
+    - security-engineer
+  minutes: 30
+  lab_status: ready
+- key: outbound-identity-egress-ip
+  title: Who Am I on the Outside? – Controlling Outbound Identity with EgressIP
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i4a.adoc
+  level: intermediate
+  audiences:
+    - network-engineer
+    - platform-engineer
+  minutes: 25
+  lab_status: ready
+- key: three-tier-admin-baseline-network-policy
+  title: The Three Tiers – Admin vs Developer vs Baseline NetworkPolicy
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i4b.adoc
+  level: intermediate
+  audiences:
+    - network-engineer
+    - security-architect
+  minutes: 35
+  lab_status: ready
+- key: network-policy-egress-verification
+  title: Likely no listener, but network path check
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i4c.adoc
+  level: intermediate
+  audiences:
+    - network-engineer
+    - platform-engineer
+  minutes: 25
+  lab_status: ready
+- key: vlan-dedicated-nodes-multus
+  title: Wired for Trust – Binding VLAN Networks to Dedicated Nodes (Multus)
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i4d.adoc
+  level: intermediate
+  audiences:
+    - network-engineer
+    - platform-engineer
+  minutes: 30
+  lab_status: ready
+- key: shift-left-cicd-scanning-signing
+  title: Shift Left – CI/CD Scanning & Signing Pipeline
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i5.adoc
+  level: intermediate
+  audiences:
+    - devsecops-engineer
+    - developer
+  minutes: 35
+  lab_status: ready
+- key: vault-csi-ephemeral-secrets
+  title: Secrets Without Static Copies – Vault CSI Integration
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i6.adoc
+  level: intermediate
+  audiences:
+    - platform-engineer
+    - security-architect
+  minutes: 30
+  lab_status: ready
+- key: external-secrets-operator-declarative
+  title: Declarative Distribution – External Secrets Operator (ESO)
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i6a.adoc
+  level: intermediate
+  audiences:
+    - platform-engineer
+    - devsecops-engineer
+  minutes: 25
+  lab_status: ready
+- key: audit-log-monitoring-correlation
+  title: See the Story – Audit Log & Monitoring Correlation
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i7.adoc
+  level: intermediate
+  audiences:
+    - security-engineer
+    - platform-engineer
+  minutes: 30
+  lab_status: ready
+- key: anomaly-and-alerting-rules
+  title: Catch the Oddities – Anomaly & Alerting Rules
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i7b.adoc
+  level: intermediate
+  audiences:
+    - security-engineer
+  minutes: 30
+  lab_status: ready
+- key: compliance-operator-tailoring-profile
+  title: Meaningful Compliance – Tailoring a Profile
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i8.adoc
+  level: intermediate
+  audiences:
+    - platform-engineer
+    - risk-compliance
+  minutes: 30
+  lab_status: ready
+- key: sandboxed-workloads-kata
+  title: Not All Pods Are Equal – Running Sandboxed Workloads (Kata)
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i9.adoc
+  level: intermediate
+  audiences:
+    - platform-engineer
+    - security-architect
+  minutes: 30
+  lab_status: ready
+- key: seccomp-selinux-security-profiles-operator
+  title: Safer by Default – Seccomp & SELinux With Security Profiles Operator (SPO)
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i9a.adoc
+  level: intermediate
+  audiences:
+    - platform-engineer
+    - security-engineer
+  minutes: 30
+  lab_status: ready
+- key: admission-governance-gatekeeper
+  title: Policy at the Front Door – Admission Governance (Gatekeeper)
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i10.adoc
+  level: intermediate
+  audiences:
+    - platform-engineer
+    - security-architect
+    - devsecops-engineer
+  minutes: 30
+  lab_status: ready
+- key: advanced-audit-logs-threat-detection
+  title: Using OpenShift Audit Logs for Threat Detection and Incident Response
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/advanced/audit-logs.md
+  level: advanced
+  audiences:
+    - security-engineer
+    - security-architect
+  minutes: 45
+  lab_status: ready
+- key: openshift-networking-demo-flow
+  title: OpenShift Networking Demo Flow (From Default OVN to Advanced Controls)
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/demo/network-flow.adoc
+  level: intermediate
+  audiences:
+    - network-engineer
+    - security-architect
+  minutes: 30
   lab_status: ready

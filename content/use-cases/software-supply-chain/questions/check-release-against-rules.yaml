@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Can we check a release against our own supply-chain rules before promoting it?
+answer: Conforma verifies image signatures, trusted build provenance and customizable OPA/Rego release rules (including
+  SLSA checks) as an automated promotion gate.
+capabilities:
+  - policy-gate-on-promotion
+intent: compliance
+say_it_like_this: Conforma is your automated quality inspector before production — no signed provenance and clean checks, no promotion.
+variants:
+  - conforma enterprise contract slsa gate
+  - supply chain release policy
+difficulty: intermediate
+owner: ralvares
+status: draft

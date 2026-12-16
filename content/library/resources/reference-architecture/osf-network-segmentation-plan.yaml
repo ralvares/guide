@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/resource.schema.json
+title: Three-Tier Network Segmentation Plan (ANP, NetworkPolicy, BANP)
+url: https://github.com/ralvares/openshift-security-framework/blob/main/docs/plan.adoc
+read_this_if: Reference design for combining AdminNetworkPolicy perimeter locks, team NetworkPolicies and default-deny baselines.
+tracks:
+  - segmentation-and-isolation
+topics:
+  - zero-trust-workload-identity
+audiences:
+  - network-engineer
+  - security-architect
+owner: ralvares
+status: draft

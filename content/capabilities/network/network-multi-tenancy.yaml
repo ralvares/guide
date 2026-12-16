@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Network multi-tenancy and converged VM isolation
+concept: Provide hard L2/L3 network separation for tenants with User-Defined Networks (UDN) and VLAN/localnet
+  attachments applying consistently to both containers and OpenShift Virtualization VMs.
+features:
+  - ocp/user-defined-networks
+  - compliance-operator/benchmark-profiles
+hubs:
+  - hub: network-segmentation
+    coverage: full
+outcomes:
+  risk: Isolates sensitive tenants and migrated VMs cleanly on shared infrastructure.
+  metric: Unified network policy and CIS compliance posture across VMs and containers.
+  effort: Native OVN-Kubernetes UDN and CIS VM extension profile.
+  money: Avoids running parallel networking stacks for VMs and containers.
+labs:
+  - vlan-dedicated-nodes-multus
+tags:
+  - networking
+  - virtualization
+owner: ralvares
+status: draft

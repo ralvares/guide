@@ -2,10 +2,52 @@
 order: 4
 name: Segmentation & Isolation
 quote: Workloads that should be separate are mixed.
-primer: "By default, every pod in a Kubernetes cluster can talk to every other pod, and workloads of different trust
-  levels can land on the same node. Segmentation limits the blast radius: if one workload is compromised, the attacker
-  should not be able to reach the payment system, the database or the cluster API. It works in layers: **where** a
-  workload runs (nodes), **who** it can talk to (network), and **how strongly** it is isolated from its neighbours
-  (runtime)."
-owner: jdoe
+primer: >-
+  Out of the box, standard Kubernetes behaves like a giant open-plan office: every app can walk over and talk to every
+  other app, and sensitive payment systems can sit on the same server as a test blog.
+
+
+  Segmentation builds **fire doors and separate rooms** in three clean layers: **separate floors/servers** for regulated
+  workloads (dedicated node pools), **locked doors between rooms** that app teams cannot accidentally prop open
+  (AdminNetworkPolicy + NetworkPolicies + EgressIP), and **reinforced steel walls** when running untrusted code (Kata
+  sandboxed or confidential containers).
+featured_for:
+  - fsi
+  - telco
+  - energy-and-utilities
+gaps:
+  - perimeter-waf-ids
+labs:
+  - network-policies-pod-segmentation
+  - three-tier-admin-baseline-network-policy
+  - outbound-identity-egress-ip
+  - vlan-dedicated-nodes-multus
+  - sandboxed-workloads-kata
+  - openshift-networking-demo-flow
+segment_notes:
+  fsi: PCI DSS 4.0.1 Requirement 1.3 requires verifiable network isolation of the cardholder data environment (CDE) —
+    combine dedicated MachineSets, AdminNetworkPolicy and NetObserv proof.
+  energy-and-utilities: NERC CIP Electronic Security Perimeter (ESP) maps cleanly to strict ingress/egress controls,
+    EgressIP and UDN isolation.
+story:
+  headline: Put fire doors between workloads and prove isolation to auditors without breaking apps.
+  today: Flat cluster networks let any compromised pod probe databases, payment services and external hosts.
+  if_nothing_changes: A single vulnerable web container can turn into a full-cluster breach and expand PCI audit scope to every server.
+  after: AdminNetworkPolicy, ACS Network Graph, NetObserv, EgressIP, UDN and Sandboxed Containers isolate workloads
+    cleanly and generate auditor-ready proof.
+discovery:
+  - ask: If one internet-facing app container were compromised today, could it open a network connection to your payment or
+      database namespace?
+    listen_for: No network policies, "firewall is only at the perimeter", fear of breaking traffic
+    leads_to:
+      - segmentation-and-isolation/enforce-default-deny
+      - segmentation-and-isolation/help-writing-network-policies
+objections:
+  - they_say: Writing Kubernetes NetworkPolicies is too complex and always breaks apps.
+    audiences:
+      - network-engineer
+      - platform-engineer
+    reply: ACS Network Graph watches real traffic and generates simulated policies for you to review before enforcing, while
+      NetObserv shows the exact rule behind any dropped packet.
+owner: ralvares
 status: draft

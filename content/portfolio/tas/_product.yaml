@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Red Hat Trusted Artifact Signer
+short: TAS
+summary: Production enterprise Sigstore deployment providing keyless cryptographic signing, transparency logs and
+  timestamping for images and AI models.
+upstream:
+  - Sigstore
+  - cosign
+  - Fulcio
+  - Rekor
+docs: https://www.redhat.com/en/products/advanced-developer-suite
+sku:
+  offerings:
+    - Red Hat Advanced Developer Suite
+owner: ralvares
+status: draft

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+title: Distribute a security PolicySet across clusters and catch drift automatically
+capabilities:
+  - policy-distribution
+  - fleet-admission-control
+  - security-tooling-as-policy
+  - cross-platform-security-view
+lab: admission-governance-gatekeeper
+audiences:
+  - platform-engineer
+  - it-director
+  - ciso
+  - security-architect
+minutes: 5
+environment:
+  needs: ACM hub cluster managing one or more OpenShift clusters.
+steps:
+  - say: Define security policies once on the ACM hub grouped into PolicySets annotated by standard and control.
+    do: ACM Console → Governance → Policy sets → open OpenShift Platform Plus PolicySet
+    show: Fleet-wide compliance status across managed cluster sets.
+    expect: Compliant / Non-compliant breakdown per cluster.
+  - say: Start in inform mode to prove drift detection without disrupting workloads.
+    do: oc get policy -A
+    show: Violation history pinpointing exactly which cluster drifted and why.
+    expect: Policy status showing Inform and exact non-compliant cluster details.
+  - say: Switch a vetted policy to enforce mode so ACM reconciles drift automatically.
+    do: oc patch policy <policy-name> -n <ns> --type=merge -p '{"spec":{"remediationAction":"enforce"}}'
+    show: The drifted cluster returns to Compliant automatically.
+    expect: Cluster status transitions to Compliant.
+proof: One policy definition governs every cluster in the fleet with continuous drift visibility and optional automated
+  enforcement.
+evidence: ACM Governance compliance history export annotated by standard and control.
+owner: ralvares
+status: draft

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Forensic investigation trail and SIEM integration
+concept: Reconstruct incidents with ACS process argument and ancestor trees, OpenShift API audit logs and NetObserv flow
+  history, forwarded directly to enterprise SIEM and SOAR platforms.
+features:
+  - rhacs/siem-notifiers
+  - ocp/api-audit-logs
+  - netobserv/ebpf-flow-and-drops
+hubs:
+  - hub: audit-and-logging
+    coverage: full
+  - hub: runtime-threat-detection
+    coverage: partial
+outcomes:
+  risk: Gives SOC analysts full who/what/when/where context to investigate container incidents rapidly.
+  metric: Time to reconstruct root cause and lateral movement after an alert.
+  effort: Standard notifiers (Splunk, syslog, webhook) and OpenShift log forwarding.
+  money: Feeds existing SOC/SIEM investments with container-aware context.
+gaps:
+  - full-packet-memory-forensics
+mitigates:
+  - T1070
+labs:
+  - audit-log-monitoring-correlation
+  - advanced-audit-logs-threat-detection
+owner: ralvares
+status: draft

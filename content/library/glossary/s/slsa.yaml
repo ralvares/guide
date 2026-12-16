@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: SLSA
+aliases:
+  - Supply-chain Levels for Software Artifacts
+definition: A step-by-step security checklist for proving software was built cleanly by a trusted pipeline and not
+  tampered with along the way.
+see_also:
+  - sbom
+owner: ralvares
+status: draft

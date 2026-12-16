@@ -1,10 +1,24 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Workload privilege guardrails
-concept: Prevent containers from running as root or escalating privileges by default, requiring explicit, auditable
-  exceptions when justified.
+concept: Deny root execution and host privilege escalation by default via Security Context Constraints and restricted
+  Pod Security Admission, recording any exception explicitly.
 features:
   - ocp/scc-restricted
+hubs:
+  - hub: configuration-hardening
+    coverage: full
+outcomes:
+  risk: Blocks container breakout paths that rely on UID 0 or host capabilities.
+  metric: Percentage of workloads running under restricted non-root SCC.
+  effort: Enforced out of the box on every OpenShift cluster.
+  money: Ships secure by default with zero add-on licensing.
+mitigates:
+  - T1611
+  - T1610
 labs:
   - scc-non-root
-owner: jdoe
+  - least-privilege-in-action
+tags:
+  - containers
+owner: ralvares
 status: draft

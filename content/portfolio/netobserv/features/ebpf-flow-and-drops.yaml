@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: eBPF flow visibility, drops and policy events
+summary: >-
+  Captures live pod flows, packet drops, IPsec status and exact NetworkPolicy allow/deny decisions for network
+  and audit evidence.
+stages:
+  - runtime
+  - evidence
+maturity: ga
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/observability/network_observability/index
+owner: ralvares
+status: draft
+docs_ref: ocp-5.0:observability/network_observability/configuring-operator

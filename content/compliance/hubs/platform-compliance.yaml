@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schemas/hub.schema.json
+name: Continuous benchmark compliance assessment
+summary: Automate security benchmark scanning, custom control verification and continuous audit evidence collection.
+nist_pivot:
+  - CA-2
+  - CA-7
+owner: ralvares
+status: draft

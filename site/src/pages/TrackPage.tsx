@@ -23,8 +23,6 @@ import {
   FlexItem,
   FormSelect,
   FormSelectOption,
-  Grid,
-  GridItem,
   Label,
   LabelGroup,
   List,
@@ -172,108 +170,114 @@ export function TrackPage() {
   const allGaps = [...allGapsMap.values()];
 
   return (
-    <PageSection>
-      <Stack hasGutter>
-        <StackItem>
-          <Breadcrumb>
-            <BreadcrumbItem>
-              <Link to={buildHref('/tracks')}>{strings.nav.tracks}</Link>
-            </BreadcrumbItem>
-            {segObj && (
-              <BreadcrumbItem>
-                <Link to={buildHref('/tracks')}>{segObj.name}</Link>
-              </BreadcrumbItem>
-            )}
-            <BreadcrumbItem isActive>{track.name}</BreadcrumbItem>
-          </Breadcrumb>
-        </StackItem>
-
-        <StackItem>
-          <Title headingLevel="h1" size="2xl">
-            {track.name}
-          </Title>
-          <Content>
-            <p>&ldquo;{track.quote}&rdquo;</p>
-          </Content>
-          <NodeMetaBar
-            file={track.file}
-            owner={track.owner}
-            status={track.status}
-            reviewed={track.reviewed}
-            stale={track.stale}
-          />
-        </StackItem>
-
-        {(trackSegmentNote || applicableRegulations.length > 0) && (
-          <StackItem>
-            <Alert isInline variant="info" title={segObj?.name ?? ''}>
-              <Stack hasGutter>
-                {trackSegmentNote && (
-                  <StackItem>
-                    <MarkdownText text={trackSegmentNote} />
-                  </StackItem>
+    <>
+      <PageSection className="spk-page-header">
+        <div className="spk-container">
+          <Stack hasGutter>
+            <StackItem>
+              <Breadcrumb>
+                <BreadcrumbItem>
+                  <Link to={buildHref('/tracks')}>{strings.nav.tracks}</Link>
+                </BreadcrumbItem>
+                {segObj && (
+                  <BreadcrumbItem>
+                    <Link to={buildHref('/tracks')}>{segObj.name}</Link>
+                  </BreadcrumbItem>
                 )}
-                {availableRegions.length > 0 && (
-                  <StackItem>
-                    <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsMd' }} flexWrap={{ default: 'wrap' }}>
-                      <FlexItem>
-                        <strong>{strings.trackPage.segmentRegulations}:</strong>
-                      </FlexItem>
-                      <FlexItem>
-                        <FormSelect
-                          aria-label={strings.trackPage.regionFilterLabel}
-                          value={filters.region}
-                          onChange={(_e, val) => setRegion(val)}
-                        >
-                          <FormSelectOption value="" label={strings.common.allRegions} />
-                          {availableRegions.map((reg) => (
-                            <FormSelectOption key={reg} value={reg} label={reg.toUpperCase()} />
-                          ))}
-                        </FormSelect>
-                      </FlexItem>
-                      <FlexItem>
-                        <LabelGroup>
-                          {applicableRegulations.map((r) => (
-                            <Label
-                              key={r.id}
-                              color="blue"
-                              onClick={() => navigate(buildHref(`/regulation/${r.region}/${r.id.split('/')[1]}`))}
+                <BreadcrumbItem isActive>{track.name}</BreadcrumbItem>
+              </Breadcrumb>
+            </StackItem>
+
+            <StackItem>
+              <Title headingLevel="h1" size="2xl">
+                {track.name}
+              </Title>
+              <Content>
+                <p className="spk-track-quote">&ldquo;{track.quote}&rdquo;</p>
+              </Content>
+              <NodeMetaBar
+                file={track.file}
+                owner={track.owner}
+                status={track.status}
+                reviewed={track.reviewed}
+                stale={track.stale}
+              />
+            </StackItem>
+
+            {(trackSegmentNote || applicableRegulations.length > 0) && (
+              <StackItem>
+                <Alert isInline variant="info" title={segObj?.name ?? ''}>
+                  <Stack hasGutter>
+                    {trackSegmentNote && (
+                      <StackItem>
+                        <MarkdownText text={trackSegmentNote} />
+                      </StackItem>
+                    )}
+                    {availableRegions.length > 0 && (
+                      <StackItem>
+                        <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsMd' }} flexWrap={{ default: 'wrap' }}>
+                          <FlexItem>
+                            <strong>{strings.trackPage.segmentRegulations}:</strong>
+                          </FlexItem>
+                          <FlexItem>
+                            <FormSelect
+                              aria-label={strings.trackPage.regionFilterLabel}
+                              value={filters.region}
+                              onChange={(_e, val) => setRegion(val)}
                             >
-                              {r.aliases?.[0] ?? r.name}
-                            </Label>
-                          ))}
-                        </LabelGroup>
-                      </FlexItem>
-                    </Flex>
-                  </StackItem>
-                )}
-              </Stack>
-            </Alert>
-          </StackItem>
-        )}
+                              <FormSelectOption value="" label={strings.common.allRegions} />
+                              {availableRegions.map((reg) => (
+                                <FormSelectOption key={reg} value={reg} label={reg.toUpperCase()} />
+                              ))}
+                            </FormSelect>
+                          </FlexItem>
+                          <FlexItem>
+                            <LabelGroup>
+                              {applicableRegulations.map((r) => (
+                                <Label
+                                  key={r.id}
+                                  color="blue"
+                                  onClick={() => navigate(buildHref(`/regulation/${r.region}/${r.id.split('/')[1]}`))}
+                                >
+                                  {r.aliases?.[0] ?? r.name}
+                                </Label>
+                              ))}
+                            </LabelGroup>
+                          </FlexItem>
+                        </Flex>
+                      </StackItem>
+                    )}
+                  </Stack>
+                </Alert>
+              </StackItem>
+            )}
 
-        <StackItem>
-          <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
-            <FlexItem>
-              <strong>{strings.trackPage.talkingTo}:</strong>
-            </FlexItem>
-            <FlexItem>
-              <ToggleGroup aria-label={strings.trackPage.talkingTo}>
-                {catalog.audiences.map((aud) => (
-                  <ToggleGroupItem
-                    key={aud.id}
-                    text={aud.name}
-                    buttonId={`aud-${aud.id}`}
-                    isSelected={filters.audiences.includes(aud.id)}
-                    onChange={() => toggleAudience(aud.id)}
-                  />
-                ))}
-              </ToggleGroup>
-            </FlexItem>
-          </Flex>
-        </StackItem>
+            <StackItem>
+              <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
+                <FlexItem>
+                  <strong>{strings.trackPage.talkingTo}:</strong>
+                </FlexItem>
+                <FlexItem>
+                  <ToggleGroup aria-label={strings.trackPage.talkingTo}>
+                    {catalog.audiences.map((aud) => (
+                      <ToggleGroupItem
+                        key={aud.id}
+                        text={aud.name}
+                        buttonId={`aud-${aud.id}`}
+                        isSelected={filters.audiences.includes(aud.id)}
+                        onChange={() => toggleAudience(aud.id)}
+                      />
+                    ))}
+                  </ToggleGroup>
+                </FlexItem>
+              </Flex>
+            </StackItem>
+          </Stack>
+        </div>
+      </PageSection>
 
-        <StackItem>
+      <PageSection className="spk-page-canvas">
+        <div className="spk-container">
           <Sidebar hasGutter>
             <SidebarContent>
               <Stack hasGutter>
@@ -295,26 +299,35 @@ export function TrackPage() {
                   <Title headingLevel="h2" size="lg">
                     {strings.trackPage.stagesHeading}
                   </Title>
-                  <Grid hasGutter sm={6} md={4} lg={3}>
+                  <div className="spk-stage-strip">
                     {catalog.vocab.stages.map((st) => {
                       const prods = stageProducts.get(st.key) ?? [];
                       const isLit = prods.length > 0;
                       return (
-                        <GridItem key={st.key}>
-                          <Card
-                            isCompact
-                            isFullHeight
-                            className={isLit ? 'spk-stage-lit' : 'spk-stage-unlit'}
-                          >
-                            <CardTitle>{st.label}</CardTitle>
-                            <CardBody>
-                              {isLit ? prods.join(', ') : st.description}
-                            </CardBody>
-                          </Card>
-                        </GridItem>
+                        <Card
+                          key={st.key}
+                          isCompact
+                          isFullHeight
+                          className={isLit ? 'spk-stage-lit' : 'spk-stage-unlit'}
+                        >
+                          <CardTitle>{st.label}</CardTitle>
+                          <CardBody>
+                            {isLit ? (
+                              <LabelGroup>
+                                {prods.map((p) => (
+                                  <Label key={p} isCompact color="blue">
+                                    {p}
+                                  </Label>
+                                ))}
+                              </LabelGroup>
+                            ) : (
+                              <small>{st.description}</small>
+                            )}
+                          </CardBody>
+                        </Card>
                       );
                     })}
-                  </Grid>
+                  </div>
                 </StackItem>
 
                 <StackItem>
@@ -383,12 +396,12 @@ export function TrackPage() {
                                         )}
                                         {q.say_it_like_this && (
                                           <StackItem>
-                                            <Card isPlain>
-                                              <CardTitle>{strings.trackPage.sayItLikeThis}</CardTitle>
-                                              <CardBody>
-                                                <MarkdownText text={q.say_it_like_this} />
-                                              </CardBody>
-                                            </Card>
+                                            <div className="spk-callout">
+                                              <Title headingLevel="h4" size="md">
+                                                {strings.trackPage.sayItLikeThis}
+                                              </Title>
+                                              <MarkdownText text={q.say_it_like_this} />
+                                            </div>
                                           </StackItem>
                                         )}
                                         <StackItem>
@@ -693,7 +706,7 @@ export function TrackPage() {
               </Stack>
             </SidebarContent>
 
-            <SidebarPanel variant="sticky">
+            <SidebarPanel variant="sticky" className="spk-sidebar-panel">
               <Stack hasGutter>
                 <StackItem>
                   <Button
@@ -787,8 +800,8 @@ export function TrackPage() {
               </Stack>
             </SidebarPanel>
           </Sidebar>
-        </StackItem>
-      </Stack>
-    </PageSection>
+        </div>
+      </PageSection>
+    </>
   );
 }

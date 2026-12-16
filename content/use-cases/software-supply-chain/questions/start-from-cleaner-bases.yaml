@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Can we start from cleaner base images?
+answer: Red Hat Hardened Images provide a catalog of minimal, frequently rebuilt base images with far fewer packages and
+  a much smaller attack surface.
+capabilities:
+  - minimal-base-images
+intent: how-to-roll-out
+say_it_like_this: Cleaner building blocks mean fewer security alerts from day one.
+variants:
+  - hardened minimal base containers
+difficulty: basic
+owner: ralvares
+status: draft

@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../schemas/hub.schema.json
+name: Identity, authentication and least privilege
+summary: Integrate enterprise IdP/MFA, enforce least-privilege RBAC and issue short-lived attested workload identities.
+nist_pivot:
+  - AC-2
+  - AC-6
+  - IA-2
+  - IA-5
+owner: ralvares
+status: draft

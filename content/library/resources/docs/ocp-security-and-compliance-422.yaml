@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/resource.schema.json
+title: OpenShift 4.22 Security and Compliance Documentation
+url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/security_and_compliance/index
+read_this_if: Authoritative product documentation for SCCs, Compliance Operator, FIO, SPO, ESO, cert-manager, ZTWIM,
+  NBDE, audit logs and TLS profiles.
+tracks:
+  - platform-hardening
+  - secrets-and-certificates
+  - identity-and-access
+  - compliance-and-audit
+audiences:
+  - platform-engineer
+  - security-architect
+owner: ralvares
+status: draft

@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../schemas/topic.schema.json
+name: Container escape & runtime defense
+summary: Layered defense against container runtime and kernel escape vulnerabilities (such as runc flaws) using non-root
+  SCCs, seccomp, Kata sandboxing and process baselines.
+questions:
+  - platform-hardening/stop-containers-running-as-root
+  - segmentation-and-isolation/untrusted-or-sensitive-workloads
+capabilities:
+  - workload-privilege-guardrails
+  - workload-restriction-profiles
+  - stronger-runtime-isolation
+  - behavioral-baselines
+owner: ralvares
+status: draft

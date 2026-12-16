@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do you spot unusual behavior without writing custom rules for everything?
+answer: ACS learns the exact small set of processes each container runs normally; once locked, any unexpected command
+  raises a violation automatically without needing a signature.
+capabilities:
+  - behavioral-baselines
+intent: why-it-matters
+say_it_like_this: If only two employees ever enter a vault, you do not need a wanted poster for every criminal on earth
+  — anyone else walking in triggers the alarm.
+variants:
+  - container process baseline anomaly detection
+  - zero day container detection
+difficulty: basic
+owner: ralvares
+status: draft

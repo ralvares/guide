@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do we prove an image was built by our pipeline and not tampered with?
+answer: Trusted Artifact Signer (enterprise Sigstore) cryptographically signs images and build attestations using
+  short-lived pipeline identity — like a tamper-evident factory seal with zero laptop keys to manage.
+capabilities:
+  - signing-and-provenance
+intent: how-to-prove
+say_it_like_this: Keyless signing ties every image directly to the CI pipeline that built it, without anyone juggling
+  secret signing keys.
+variants:
+  - sigstore keyless container signing
+  - prove build provenance
+difficulty: basic
+owner: ralvares
+status: draft

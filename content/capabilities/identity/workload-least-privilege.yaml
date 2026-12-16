@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Workload least privilege
+concept: Flag over-privileged service accounts and unnecessary token automounts while enforcing short-lived bound
+  service account tokens by default.
+features:
+  - rhacs/privilege-view
+  - ocp/bound-sa-tokens
+hubs:
+  - hub: identity-and-access-control
+    coverage: full
+outcomes:
+  risk: Limits blast radius if an application container is compromised.
+  metric: Reduction in workloads running with automounted or privileged service accounts.
+  effort: Built-in projected tokens plus ACS deploy-time policies.
+  money: Prevents lateral cluster takeover without extra agents.
+mitigates:
+  - T1552
+labs:
+  - least-privilege-in-action
+  - rbac-built-in-roles
+owner: ralvares
+status: draft

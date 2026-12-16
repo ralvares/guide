@@ -142,6 +142,7 @@ export function buildData({
   fixedMeta = null,
   checkIssueForm = true,
   dataBudgetBytes = DEFAULT_DATA_BUDGET_BYTES,
+  pretty = false,
   quiet = false,
 } = {}) {
   const val = validateRepository({ contentDir, importedDir, checkIssueForm, now });
@@ -164,7 +165,7 @@ export function buildData({
   function writeOutJson(relPath, obj) {
     const full = path.join(outDir, relPath);
     fs.mkdirSync(path.dirname(full), { recursive: true });
-    const text = JSON.stringify(obj, null, 2) + '\n';
+    const text = (pretty ? JSON.stringify(obj, null, 2) : JSON.stringify(obj)) + '\n';
     fs.writeFileSync(full, text, 'utf8');
     totalBytes += Buffer.byteLength(text, 'utf8');
   }

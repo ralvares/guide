@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do we know the images we redeploy during recovery are clean?
+answer: During rebuild, ACS admission control and Conforma verify Trusted Artifact Signer signatures so only
+  cryptographically attested, untampered images can start.
+capabilities:
+  - trusted-rebuild-artifacts
+intent: how-to-prove
+say_it_like_this: Recovery is only as safe as what you restore — signature verification guarantees the attacker does not
+  ride back in on a poisoned image.
+variants:
+  - verify clean images after ransomware
+  - signed rebuild artifacts
+difficulty: intermediate
+owner: ralvares
+status: draft

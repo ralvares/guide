@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../schemas/regulation.schema.json
+name: SAMA Cyber Security Framework
+aliases:
+  - SAMA CSF
+  - SAMA
+countries:
+  - sa
+segments:
+  - fsi
+hubs:
+  - identity-and-access-control
+  - vulnerability-management
+  - network-segmentation
+  - runtime-threat-detection
+  - audit-and-logging
+  - secrets-and-cryptography
+  - resilience-and-recovery
+resolution: process
+url: https://rulebook.sama.gov.sa/
+owner: ralvares
+status: draft

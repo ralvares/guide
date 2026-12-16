@@ -1,9 +1,19 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Crypto agility
-concept: Manage cryptographic protocol and cipher policies centrally so platforms can tighten or rotate algorithms
-  without rebuilding every workload.
+concept: Control TLS protocol profiles and system-wide cryptographic policies centrally so platforms can tighten
+  algorithms and migrate to NIST post-quantum standards without rebuilding apps.
 features:
   - ocp/tls-security-profiles
   - rhel/pqc-default-crypto-policy
-owner: jdoe
+hubs:
+  - hub: secrets-and-cryptography
+    coverage: partial
+outcomes:
+  risk: Enables rapid response to regulatory PQC deadlines and deprecated cipher advisories.
+  metric: Time to rotate cluster-wide TLS or OS crypto policy across the fleet.
+  effort: Declarative TLS profiles on OpenShift and crypto-policies on RHEL.
+  money: Avoids per-application cryptographic re-engineering.
+tags:
+  - pqc
+owner: ralvares
 status: draft

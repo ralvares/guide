@@ -9,48 +9,106 @@ function parseCsafVex(cveId, json) {
   const updated = (json.document?.tracking?.current_release_date || new Date().toISOString()).slice(0, 10);
   const cveUrl = `https://access.redhat.com/security/cve/${cveId}`;
 
-  // Build product ID -> { name, cpe, version } map from product_tree
-  const prodMap = new Map();
+  // 1. Collect base products (with human name and CPE) from product_tree.branches
+  const baseProductMap = new Map();
   function walkBranches(branches = []) {
     for (const b of branches) {
       if (b.product?.product_id) {
-        prodMap.set(b.product.product_id, {
-          name: b.product.name || b.name || b.product.product_id,
-          cpe: b.product.product_identification_helper?.cpe || b.product.product_id,
-          version: b.category === 'product_version' ? b.name : '',
-        });
+        const cpe = b.product.product_identification_helper?.cpe || '';
+        const name = b.product.name || b.name || b.product.product_id;
+        baseProductMap.set(b.product.product_id, { name, cpe });
       }
       if (Array.isArray(b.branches)) walkBranches(b.branches);
     }
   }
   walkBranches(json.product_tree?.branches);
 
-  const products = [];
+  // 2. Map composite relationship full_product_name.product_id -> parent product & component
+  const relMap = new Map();
+  for (const rel of json.product_tree?.relationships || []) {
+    const fullId = rel.full_product_name?.product_id;
+    if (!fullId) continue;
+    const parent = baseProductMap.get(rel.relates_to_product_reference);
+    const comp = baseProductMap.get(rel.product_reference);
+    relMap.set(fullId, {
+      parentId: rel.relates_to_product_reference,
+      parentName: parent?.name || rel.relates_to_product_reference,
+      parentCpe: parent?.cpe || rel.relates_to_product_reference,
+      componentName: comp?.name || rel.product_reference,
+    });
+  }
+
+  // 3. Aggregate by (parentName, parentCpe, status) so each product+version appears once cleanly
   const vuln = (json.vulnerabilities || []).find((v) => v.cve === cveId) || json.vulnerabilities?.[0];
   const ps = vuln?.product_status || {};
   const remediations = vuln?.remediations || [];
   const flags = vuln?.flags || [];
 
-  const statuses = ['fixed', 'known_affected', 'known_not_affected', 'under_investigation'];
-  for (const st of statuses) {
-    for (const pid of ps[st] || []) {
-      const info = prodMap.get(pid) || { name: pid, cpe: pid, version: '' };
-      const relRem = remediations.filter((r) => (r.product_ids || []).includes(pid));
-      const advisories = relRem
-        .map((r) => r.url?.match(/RHSA-\d{4}:\d+/)?.[0] || r.details?.match(/RHSA-\d{4}:\d+/)?.[0])
-        .filter(Boolean);
-      const relFlag = flags.find((f) => (f.product_ids || []).includes(pid));
-      products.push({
-        name: info.name,
-        cpe: info.cpe,
-        version: info.version,
-        status: st,
-        fixed_versions: st === 'fixed' ? [info.version].filter(Boolean) : [],
-        advisories: [...new Set(advisories)],
-        ...(relFlag?.label ? { justification: relFlag.label } : {}),
-      });
+  // Index remediations and flags by product_id for fast lookup
+  const advByPid = new Map();
+  for (const r of remediations) {
+    const rhsa = r.url?.match(/RHSA-\d{4}:\d+/)?.[0] || r.details?.match(/RHSA-\d{4}:\d+/)?.[0];
+    if (!rhsa) continue;
+    for (const pid of r.product_ids || []) {
+      if (!advByPid.has(pid)) advByPid.set(pid, new Set());
+      advByPid.get(pid).add(rhsa);
     }
   }
+  const flagByPid = new Map();
+  for (const f of flags) {
+    if (!f.label) continue;
+    for (const pid of f.product_ids || []) {
+      flagByPid.set(pid, f.label);
+    }
+  }
+
+  const grouped = new Map();
+  const statuses = ['known_affected', 'under_investigation', 'fixed', 'known_not_affected'];
+
+  for (const st of statuses) {
+    for (const pid of ps[st] || []) {
+      const rel = relMap.get(pid);
+      const base = baseProductMap.get(pid);
+      const name = rel?.parentName || base?.name || pid;
+      const cpe = rel?.parentCpe || base?.cpe || pid;
+      const versionMatch = name.match(/\b(\d+(?:\.\d+)?)\s*$/);
+      const version = versionMatch ? versionMatch[1] : '';
+      const groupKey = `${name}||${cpe}||${st}`;
+
+      if (!grouped.has(groupKey)) {
+        grouped.set(groupKey, {
+          name,
+          cpe,
+          version,
+          status: st,
+          fixed_versions: new Set(),
+          advisories: new Set(),
+          justification: '',
+        });
+      }
+      const g = grouped.get(groupKey);
+      for (const adv of advByPid.get(pid) || []) g.advisories.add(adv);
+      if (st === 'fixed' && rel?.componentName && g.fixed_versions.size < 3) {
+        const shortComp = rel.componentName.replace(/@sha256:[a-f0-9]+.*/i, '');
+        g.fixed_versions.add(shortComp);
+      }
+      if (!g.justification && flagByPid.has(pid)) {
+        g.justification = flagByPid.get(pid);
+      }
+    }
+  }
+
+  const products = [...grouped.values()]
+    .map((g) => ({
+      name: g.name,
+      cpe: g.cpe,
+      version: g.version,
+      status: g.status,
+      fixed_versions: [...g.fixed_versions].sort(),
+      advisories: [...g.advisories].sort(),
+      ...(g.justification ? { justification: g.justification } : {}),
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name) || a.status.localeCompare(b.status));
 
   return {
     cve: cveId,

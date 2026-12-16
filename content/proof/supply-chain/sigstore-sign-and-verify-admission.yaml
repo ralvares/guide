@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+title: Block an unsigned image at admission, then admit it once signed
+capabilities:
+  - signing-and-provenance
+  - signature-verification-at-admission
+  - policy-gate-on-promotion
+  - trusted-sources
+  - model-provenance
+lab: shift-left-cicd-scanning-signing
+audiences:
+  - devsecops-engineer
+  - security-architect
+  - ciso
+  - developer
+minutes: 5
+environment:
+  needs: OpenShift cluster with ACS admission controller enforcing a signature verification policy and Trusted Artifact
+    Signer (cosign).
+steps:
+  - say: Watch what happens when an unsigned image tries to deploy into a protected namespace.
+    do: oc create deployment unsigned-app --image=quay.io/<org>/demo-app:unsigned
+    show: The admission controller rejects the deployment immediately.
+    expect: "Error from server: admission webhook denied the request (unsigned image policy)."
+  - say: Now sign the exact digest keylessly with Trusted Artifact Signer (Sigstore) and verify.
+    do: |-
+      cosign sign quay.io/<org>/demo-app@sha256:<digest>
+      cosign verify quay.io/<org>/demo-app@sha256:<digest>
+    show: Short-lived OIDC certificate recorded in the Rekor transparency log.
+    expect: Verified OK with pipeline identity.
+  - say: Redeploy the signed digest — admission checks the signature against the policy and allows it.
+    do: oc create deployment signed-app --image=quay.io/<org>/demo-app@sha256:<digest>
+    show: Signed workload admitted without manual tickets.
+    expect: deployment.apps/signed-app created
+proof: Only cryptographically signed artifacts from trusted pipelines can run on your clusters.
+evidence: ACS admission denial event plus Rekor transparency log entry.
+owner: ralvares
+status: draft

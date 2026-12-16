@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+title: Generate and verify least-privilege NetworkPolicies from observed traffic
+capabilities:
+  - policy-generation-from-traffic
+  - cluster-wide-network-guardrails
+  - segmentation-evidence
+  - egress-control
+  - network-multi-tenancy
+  - encryption-in-transit
+lab: network-policies-pod-segmentation
+audiences:
+  - network-engineer
+  - security-architect
+  - platform-engineer
+  - risk-compliance
+minutes: 5
+environment:
+  needs: OpenShift cluster with ACS Network Graph and a multi-tier sample namespace.
+steps:
+  - say: By default any pod can talk to any pod. Here is the live traffic map ACS observes in the namespace.
+    do: ACS console → Network Graph → select cluster and demo namespace
+    show: Observed active flows alongside missing network policy indicators.
+    expect: Graph of deployments with observed ingress/egress edges.
+  - say: Instead of hand-writing YAML from scratch, generate and simulate policies directly from observed traffic.
+    do: ACS console → Network Graph → Network Policy Generator → Generate and simulate network policies
+    show: Auto-generated least-privilege NetworkPolicy YAML and simulated diff.
+    expect: Per-deployment NetworkPolicies restricting traffic strictly to observed peers.
+  - say: Inspect packet drops and policy decisions in Network Observability to prove enforcement to auditors.
+    do: OpenShift Console → Observe → Network Traffic → Filter by namespace and Dropped packets
+    show: Exact flow records showing which NetworkPolicy allowed or dropped packets.
+    expect: Live eBPF flow telemetry confirming segmentation.
+proof: You move from open pod networking to enforced, auditor-provable micro-segmentation without guessing firewall rules.
+evidence: ACS Network Graph baseline export and NetObserv policy drop telemetry.
+owner: ralvares
+status: draft

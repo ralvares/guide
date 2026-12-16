@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How does this help with DORA, NIS2 or our local regulator?
+answer: Regional regulations (DORA, NIS2, CRA, UAE IA, SAMA CSF) map into the exact same common control hubs as PCI,
+  NIST and ISO, so technical platform controls answer multiple regulators at once while governance duties remain with
+  your GRC team.
+capabilities:
+  - workload-and-fleet-compliance
+intent: compliance
+say_it_like_this: You implement technical security once and show clear evidence across DORA, PCI, ISO and local
+  regulators without duplicating work.
+variants:
+  - dora nis2 sama uae ia openshift compliance
+  - regional regulator mapping
+difficulty: basic
+owner: ralvares
+status: draft

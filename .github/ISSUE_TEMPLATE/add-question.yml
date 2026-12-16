@@ -32,12 +32,12 @@ body:
         - Software Supply Chain
         - Segmentation & Isolation
         - Identity & Access
+        - Secrets & Certificates
         - Threat Detection & Forensics
         - Compliance & Audit
         - Multi-cluster Governance
         - Platform Hardening
         - Resilience & Recovery
-        - Secrets & Certificates
         - Data Protection & Confidential Computing
   - type: textarea
     id: context

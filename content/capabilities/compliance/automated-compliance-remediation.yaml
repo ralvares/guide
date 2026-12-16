@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Automated compliance remediation
+concept: Apply Compliance Operator platform and MachineConfig node remediations on demand or automatically within
+  planned maintenance windows.
+features:
+  - compliance-operator/automated-remediation
+hubs:
+  - hub: platform-compliance
+    coverage: full
+  - hub: configuration-hardening
+    coverage: full
+outcomes:
+  risk: Closes benchmark configuration drift consistently across nodes.
+  metric: Time from benchmark failure detection to verified remediation.
+  effort: Automated MachineConfig rollouts coordinated with maintenance windows.
+  money: Eliminates manual SSH host hardening.
+labs:
+  - compliance-operator-tailoring-profile
+owner: ralvares
+status: draft

@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Compliance Operator MachineConfig remediations
+summary: Applies automated platform and node compliance remediations on demand or continuously via MachineConfig.
+stages:
+  - platform
+maturity: ga
+docs: https://docs.okd.io/4.20/security/compliance_operator/co-scans/compliance-operator-supported-profiles.html
+owner: ralvares
+status: draft
+docs_ref: ocp-5.0:security/compliance_operator/co-scans/compliance-operator-remediation

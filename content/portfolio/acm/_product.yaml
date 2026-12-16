@@ -1,9 +1,18 @@
 # yaml-language-server: $schema=../../../schemas/product.schema.json
 name: Red Hat Advanced Cluster Management for Kubernetes
 short: ACM
-summary: Multi-cluster governance distributing configuration policies and PolicySets across managed clusters.
+summary: Multi-cluster governance, policy distribution, drift detection, fleet search and application lifecycle
+  management across hybrid clouds.
 upstream:
   - Open Cluster Management
+  - OPA Gatekeeper
 docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.15/html-single/governance/index
-owner: jdoe
+vex_match:
+  - cpe:/a:redhat:acm:2
+  - Advanced Cluster Management
+sku:
+  offerings:
+    - Red Hat Advanced Cluster Management for Kubernetes
+    - Red Hat OpenShift Platform Plus
+owner: ralvares
 status: draft

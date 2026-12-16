@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Node disk encryption (TPM / NBDE)
+concept: Encrypt RHCOS node disks at rest using TPM2 or Network-Bound Disk Encryption (NBDE Tang Server Operator) so
+  stolen physical disks stay locked outside the trusted network.
+features:
+  - ocp/nbde-disk-encryption
+hubs:
+  - hub: secrets-and-cryptography
+    coverage: full
+outcomes:
+  risk: Protects cluster node storage at rest in edge, datacenter and regulated environments.
+  metric: 100% of bare-metal and edge nodes using LUKS disk encryption.
+  effort: Configured at install with Tang Server Operator for unattended trusted unlock.
+  money: Avoids manual passphrase entry during node reboots.
+owner: ralvares
+status: draft

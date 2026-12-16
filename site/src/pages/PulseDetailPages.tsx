@@ -5,7 +5,6 @@ import {
   Card,
   CardBody,
   CardTitle,
-  Content,
   DescriptionList,
   DescriptionListDescription,
   DescriptionListGroup,
@@ -91,40 +90,48 @@ export function NewsPage() {
   });
 
   return (
-    <PageSection>
-      <Stack hasGutter>
-        <StackItem>
-          <Breadcrumb>
-            <BreadcrumbItem>
-              <Link to={buildHref('/')}>{strings.nav.today}</Link>
-            </BreadcrumbItem>
-            <BreadcrumbItem isActive>{news.title}</BreadcrumbItem>
-          </Breadcrumb>
-        </StackItem>
+    <>
+      <PageSection className="spk-page-header">
+        <div className="spk-container">
+          <Stack hasGutter>
+            <StackItem>
+              <Breadcrumb>
+                <BreadcrumbItem>
+                  <Link to={buildHref('/')}>{strings.nav.today}</Link>
+                </BreadcrumbItem>
+                <BreadcrumbItem isActive>{news.title}</BreadcrumbItem>
+              </Breadcrumb>
+            </StackItem>
+            <StackItem>
+              <Title headingLevel="h1" size="2xl">
+                {news.title}
+              </Title>
+              <LabelGroup>
+                <Label color={news.heat === 'high' ? 'red' : news.heat === 'medium' ? 'orange' : 'grey'}>
+                  {strings.enums.heat[news.heat]}
+                </Label>
+                <Label variant="outline">{news.date}</Label>
+                {news.topics?.map((t) => (
+                  <Label key={t} color="blue" onClick={() => navigate(buildHref(`/topic/${t}`))}>
+                    {t}
+                  </Label>
+                ))}
+              </LabelGroup>
+              <NodeMetaBar
+                file={news.file}
+                owner={news.owner}
+                status={news.status}
+                reviewed={news.reviewed}
+                stale={news.stale}
+              />
+            </StackItem>
+          </Stack>
+        </div>
+      </PageSection>
 
-        <StackItem>
-          <Title headingLevel="h1" size="2xl">
-            {news.title}
-          </Title>
-          <LabelGroup>
-            <Label color={news.heat === 'high' ? 'red' : news.heat === 'medium' ? 'orange' : 'grey'}>
-              {strings.enums.heat[news.heat]}
-            </Label>
-            <Label variant="outline">{news.date}</Label>
-            {news.topics?.map((t) => (
-              <Label key={t} color="blue" onClick={() => navigate(buildHref(`/topic/${t}`))}>
-                {t}
-              </Label>
-            ))}
-          </LabelGroup>
-          <NodeMetaBar
-            file={news.file}
-            owner={news.owner}
-            status={news.status}
-            reviewed={news.reviewed}
-            stale={news.stale}
-          />
-        </StackItem>
+      <PageSection className="spk-page-canvas">
+        <div className="spk-container">
+          <Stack hasGutter>
 
         <StackItem>
           <Card>
@@ -132,11 +139,9 @@ export function NewsPage() {
             <CardBody>
               <MarkdownText text={news.what_happened} />
               <MarkdownText text={news.why_customers_care} />
-              <Content>
-                <p>
-                  <strong>{strings.today.sayPrefix}</strong> {news.talk_track_30s}
-                </p>
-              </Content>
+            <div className="spk-callout">
+              <strong>{strings.today.sayPrefix}</strong> {news.talk_track_30s}
+            </div>
             </CardBody>
           </Card>
         </StackItem>
@@ -311,7 +316,9 @@ export function NewsPage() {
           <OptionalBlocks node={news as unknown as Record<string, unknown>} />
         </StackItem>
       </Stack>
-    </PageSection>
+        </div>
+      </PageSection>
+    </>
   );
 }
 
@@ -361,22 +368,30 @@ export function CvePage() {
   }
 
   return (
-    <PageSection>
-      <Stack hasGutter>
-        <StackItem>
-          <Breadcrumb>
-            <BreadcrumbItem>
-              <Link to={buildHref('/')}>{strings.nav.today}</Link>
-            </BreadcrumbItem>
-            <BreadcrumbItem isActive>{cve.id}</BreadcrumbItem>
-          </Breadcrumb>
-        </StackItem>
-        <StackItem>
-          <Title headingLevel="h1" size="2xl">
-            {cve.id}
-            {cve.name ? ` — ${cve.name}` : ''}
-          </Title>
-        </StackItem>
+    <>
+      <PageSection className="spk-page-header">
+        <div className="spk-container">
+          <Stack hasGutter>
+            <StackItem>
+              <Breadcrumb>
+                <BreadcrumbItem>
+                  <Link to={buildHref('/')}>{strings.nav.today}</Link>
+                </BreadcrumbItem>
+                <BreadcrumbItem isActive>{cve.id}</BreadcrumbItem>
+              </Breadcrumb>
+            </StackItem>
+            <StackItem>
+              <Title headingLevel="h1" size="2xl">
+                {cve.id}
+                {cve.name ? ` — ${cve.name}` : ''}
+              </Title>
+            </StackItem>
+          </Stack>
+        </div>
+      </PageSection>
+      <PageSection className="spk-page-canvas">
+        <div className="spk-container">
+          <Stack hasGutter>
         <StackItem>
           <CveCard cve={cve} showMeta />
         </StackItem>
@@ -397,7 +412,9 @@ export function CvePage() {
           </StackItem>
         )}
       </Stack>
-    </PageSection>
+        </div>
+      </PageSection>
+    </>
   );
 }
 
@@ -447,29 +464,37 @@ export function TopicPage() {
   }
 
   return (
-    <PageSection>
-      <Stack hasGutter>
-        <StackItem>
-          <Breadcrumb>
-            <BreadcrumbItem>
-              <Link to={buildHref('/')}>{strings.nav.today}</Link>
-            </BreadcrumbItem>
-            <BreadcrumbItem isActive>{topic.name}</BreadcrumbItem>
-          </Breadcrumb>
-        </StackItem>
-        <StackItem>
-          <Title headingLevel="h1" size="2xl">
-            {topic.name}
-          </Title>
-          <MarkdownText text={topic.summary} />
-          <NodeMetaBar
-            file={topic.file}
-            owner={topic.owner}
-            status={topic.status}
-            reviewed={topic.reviewed}
-            stale={topic.stale}
-          />
-        </StackItem>
+    <>
+      <PageSection className="spk-page-header">
+        <div className="spk-container">
+          <Stack hasGutter>
+            <StackItem>
+              <Breadcrumb>
+                <BreadcrumbItem>
+                  <Link to={buildHref('/')}>{strings.nav.today}</Link>
+                </BreadcrumbItem>
+                <BreadcrumbItem isActive>{topic.name}</BreadcrumbItem>
+              </Breadcrumb>
+            </StackItem>
+            <StackItem>
+              <Title headingLevel="h1" size="2xl">
+                {topic.name}
+              </Title>
+              <MarkdownText text={topic.summary} />
+              <NodeMetaBar
+                file={topic.file}
+                owner={topic.owner}
+                status={topic.status}
+                reviewed={topic.reviewed}
+                stale={topic.stale}
+              />
+            </StackItem>
+          </Stack>
+        </div>
+      </PageSection>
+      <PageSection className="spk-page-canvas">
+        <div className="spk-container">
+          <Stack hasGutter>
 
         {topic.questions.length > 0 && (
           <StackItem>
@@ -547,6 +572,8 @@ export function TopicPage() {
           <OptionalBlocks node={topic as unknown as Record<string, unknown>} />
         </StackItem>
       </Stack>
-    </PageSection>
+        </div>
+      </PageSection>
+    </>
   );
 }

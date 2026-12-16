@@ -75,15 +75,26 @@ function isNavItemActive(itemPath: string, currentPath: string): boolean {
 function AppMasthead() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { buildHref } = useApp();
+  const { catalog, buildHref } = useApp();
   const [query, setQuery] = useState('');
 
+  const badgeCount = (path: string): number | undefined => {
+    if (!catalog) return undefined;
+    if (path === '/') return catalog.counts.today;
+    if (path === '/tracks') return catalog.counts.tracks;
+    if (path === '/frameworks') return catalog.counts.frameworks;
+    if (path === '/glossary') return catalog.counts.glossary;
+    return undefined;
+  };
+
   return (
-    <Masthead className="pf-v6-theme-dark">
+    <Masthead className="spk-masthead">
       <MastheadMain>
         <MastheadBrand>
-          <MastheadLogo component="a" href={`#${buildHref('/')}`}>
-            {strings.appName}
+          <MastheadLogo component="a" href={`#${buildHref('/')}`} className="spk-masthead-brand">
+            <img src="./redhat-logo.svg" alt="Red Hat" className="spk-masthead-logo" />
+            <span className="spk-masthead-divider" aria-hidden="true" />
+            <span className="spk-masthead-title">{strings.appName}</span>
           </MastheadLogo>
         </MastheadBrand>
       </MastheadMain>
@@ -93,20 +104,24 @@ function AppMasthead() {
             <ToolbarItem>
               <Nav variant="horizontal" aria-label={strings.nav.label}>
                 <NavList>
-                  {navItems.map((item) => (
-                    <NavItem
-                      key={item.path}
-                      itemId={item.path}
-                      to={`#${buildHref(item.path)}`}
-                      isActive={isNavItemActive(item.path, pathname)}
-                    >
-                      {item.label}
-                    </NavItem>
-                  ))}
+                  {navItems.map((item) => {
+                    const cnt = badgeCount(item.path);
+                    return (
+                      <NavItem
+                        key={item.path}
+                        itemId={item.path}
+                        to={`#${buildHref(item.path)}`}
+                        isActive={isNavItemActive(item.path, pathname)}
+                      >
+                        {item.label}
+                        {cnt !== undefined && cnt > 0 ? ` (${cnt})` : ''}
+                      </NavItem>
+                    );
+                  })}
                 </NavList>
               </Nav>
             </ToolbarItem>
-            <ToolbarItem align={{ default: 'alignEnd' }}>
+            <ToolbarItem align={{ default: 'alignEnd' }} className="spk-masthead-search">
               <SearchInput
                 aria-label={strings.search.label}
                 placeholder={strings.search.placeholder}

@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Red Hat Developer Hub
+short: Developer Hub
+summary: Internal developer portal providing golden-path software templates with built-in scanning, signing and security
+  policy integrations.
+upstream:
+  - Backstage
+docs: https://docs.redhat.com/en/documentation/red_hat_developer_hub/
+sku:
+  offerings:
+    - Red Hat Developer Hub
+    - Red Hat Advanced Developer Suite
+owner: ralvares
+status: draft

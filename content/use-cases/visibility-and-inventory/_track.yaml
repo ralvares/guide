@@ -2,8 +2,51 @@
 order: 1
 name: Visibility & Inventory
 quote: I don't know what's running in production.
-primer: 'You cannot protect what you cannot see. In Kubernetes, "what is running" changes every minute: pods come and
-  go, images are swapped, and traffic paths appear with every new service. Visibility means a live, trustworthy answer
-  to four questions: what runs, from which image, with which components, talking to whom.'
-owner: jdoe
+primer: >-
+  Think of a modern Kubernetes cluster like a busy airport: containers take off and land every minute, images change,
+  and services talk to each other across hundreds of routes. You cannot secure an airport without a live radar screen.
+
+
+  Visibility gives every team one trustworthy live answer to four plain questions: **what is running right now**,
+  **which software package it was built from**, **what ingredients live inside it (SBOM)**, and **who is talking to whom
+  on the network**.
+featured_for:
+  - fsi
+  - public-sector
+  - telco
+gaps:
+  - external-cmdb-cspm
+labs:
+  - threat-modeling-control-mapping
+  - openshift-networking-demo-flow
+segment_notes:
+  fsi: Regulators like DORA and SAMA expect a live, accurate inventory of critical ICT systems and software dependencies —
+    spreadsheets go stale overnight.
+  public-sector: Asset inventory is the foundation of NIST CM-8 and zero-trust readiness.
+story:
+  headline: Turn opaque clusters into a live radar screen in minutes.
+  today: Teams rely on stale spreadsheets and separate scripts per cluster, unable to answer quickly what is running or
+    which open source libraries are inside.
+  if_nothing_changes: Every new zero-day or regulator audit triggers days of manual war-room discovery.
+  after: ACS, ACM, Quay, TPA and NetObserv give one live view of every workload, image, software ingredient and network
+    flow across the fleet.
+discovery:
+  - ask: If a critical flaw were announced in a Java or SSL library this morning, how long would it take to list every team
+      running it?
+    listen_for: Manual tickets to app teams, spreadsheets, "we do not track libraries inside images"
+    leads_to:
+      - visibility-and-inventory/what-components-inside-apps
+      - vulnerability-management/new-critical-cve
+  - ask: Can your network and security teams agree on which services are supposed to talk to each other?
+    listen_for: Flat cluster networks, tribal knowledge, fear of breaking apps when locking down traffic
+    leads_to:
+      - visibility-and-inventory/what-talks-to-what
+objections:
+  - they_say: We already have a CMDB.
+    audiences:
+      - ciso
+      - it-director
+    reply: CMDBs track servers and VMs well, but containers live for minutes. ACS and TPA feed live container, image and
+      SBOM truth that a traditional CMDB cannot see.
+owner: ralvares
 status: draft

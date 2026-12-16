@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Runtime threat detection
+concept: Detect cryptominers, reverse shells, package managers and suspicious container runtime behavior out of the box.
+features:
+  - rhacs/runtime-policies
+hubs:
+  - hub: runtime-threat-detection
+    coverage: full
+outcomes:
+  risk: Surfaces active container compromise in seconds rather than waiting for post-breach discovery.
+  metric: Mean time to detect active runtime compromise in containers.
+  effort: Ships with curated default runtime policies tuned per environment.
+  money: Container-native runtime detection without brittle signature sprawl.
+mitigates:
+  - T1496
+  - T1059
+  - T1609
+labs:
+  - anomaly-and-alerting-rules
+tags:
+  - runtime
+owner: ralvares
+status: draft

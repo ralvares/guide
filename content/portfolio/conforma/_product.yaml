@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Red Hat Conforma
+short: Conforma
+summary: Supply-chain policy engine (formerly Enterprise Contract) verifying signatures, SLSA provenance and OPA/Rego
+  release policies before promotion.
+upstream:
+  - Conforma
+  - OPA/Rego
+docs: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.8/html/managing_compliance_with_conforma/conforma-for-rhads_conforma-rhads
+sku:
+  offerings:
+    - Red Hat Advanced Developer Suite
+owner: ralvares
+status: draft

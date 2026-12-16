@@ -2,9 +2,53 @@
 order: 12
 name: Data Protection & Confidential Computing
 quote: Can we protect data even from our cloud provider?
-primer: "Data exists in three states, and each needs its own protection: **in transit** (moving over the network), **at
-  rest** (on disk), and **in use** (in memory while being processed). Encryption in transit and at rest is standard
-  practice. Protecting data in use is newer: confidential computing runs workloads inside hardware-isolated trusted
-  execution environments (TEEs), so even the infrastructure admin or cloud provider cannot read their memory."
-owner: jdoe
+primer: >-
+  Data needs protection in three everyday states: **moving across wires** (in transit — like an armored truck),
+  **sitting on disks** (at rest — like a locked safe), and **actively processed in memory** (in use — the hardest one).
+
+
+  OpenShift covers all three: **mTLS, IPsec and hybrid post-quantum TLS 1.3** protect data on the wire; **NBDE disk
+  encryption and etcd encryption** lock data on disk; and **Confidential Containers with remote attestation** act like a
+  hardware-locked envelope so even the cloud provider or server admin cannot peek into your app's memory.
+featured_for:
+  - fsi
+  - public-sector
+  - healthcare
+gaps:
+  - data-classification-dlp
+labs:
+  - enforcing-tls-end-to-end
+  - sandboxed-workloads-kata
+segment_notes:
+  fsi: Sovereign cloud and post-quantum readiness (harvest now, decrypt later) are top board topics — show that OpenShift
+    4.22 already negotiates hybrid post-quantum TLS by default.
+  public-sector: Emphasize FIPS-validated cryptography at install, NBDE Tang disk encryption for edge nodes, and
+    Confidential Containers with Trustee attestation.
+story:
+  headline: Protect sensitive data in transit, at rest, in use and against future quantum threats.
+  today: Regulated workloads stay trapped off public clouds due to privacy concerns, and boards worry about post-quantum
+    headlines.
+  if_nothing_changes: Cloud adoption stalls for sensitive data and long-lived encrypted traffic remains exposed to
+    harvest-now, decrypt-later collection.
+  after: mTLS, IPsec, NBDE, FIPS, Confidential Containers with Trustee and default hybrid post-quantum TLS protect data
+    across every state.
+discovery:
+  - ask: Are there regulated or sovereign workloads you want to run in public cloud, but cannot because cloud admins could
+      technically access host memory?
+    listen_for: Data sovereignty blocks, board privacy concerns, AI models with sensitive IP
+    leads_to:
+      - data-protection-and-confidential-computing/protect-data-from-cloud-provider
+  - ask: Has your board or regulator asked where you stand on post-quantum cryptography deadlines?
+    listen_for: Uncertain where to start, worried about breaking existing TLS apps
+    leads_to:
+      - data-protection-and-confidential-computing/are-we-ready-for-post-quantum
+objections:
+  - they_say: Post-quantum cryptography is years away — why talk about it now?
+    audiences:
+      - it-director
+      - ciso
+    reply: Attackers can record encrypted traffic today and decrypt it later once quantum computers mature (harvest now,
+      decrypt later). OpenShift 4.22 already turns on hybrid post-quantum TLS automatically without breaking older
+      clients.
+owner: ralvares
 status: draft

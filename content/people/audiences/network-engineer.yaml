@@ -2,11 +2,10 @@
 name: Network and infrastructure engineer
 group: practitioner
 cares_about:
-  - Segmentation and egress control
-  - Encryption in transit
-  - Traffic visibility
-speak_in: "[FIXTURE] speak_in"
-avoid: "[FIXTURE] avoid"
-owner: jdoe
+  - Deterministic segmentation and egress control
+  - In-transit encryption (mTLS, IPsec)
+  - Packet drop and flow visibility
+speak_in: AdminNetworkPolicy, EgressIP, User-Defined Networks, eBPF flow observability, VLAN/Multus and firewall boundaries.
+avoid: Treating Kubernetes networking as magic without clear north-south and east-west boundaries.
+owner: ralvares
 status: draft
-x-fixture: true

@@ -1,10 +1,10 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: System-wide post-quantum crypto policy
-summary: Includes post-quantum algorithms in the DEFAULT crypto policy on RHEL 10.1 and later.
+name: RHEL system-wide post-quantum crypto policy
+summary: Includes post-quantum algorithms in the DEFAULT crypto policy starting in RHEL 10.1 and fully supported in RHEL 10.2.
 stages:
   - platform
-maturity: verify
+maturity: ga
+since: "10.2"
 docs: https://access.redhat.com/security/pqc/rhel
-owner: jdoe
+owner: ralvares
 status: draft
-x-fixture: true

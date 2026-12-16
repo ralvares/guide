@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Lightwell signed backported library fixes
+summary: Delivers patched, signed builds for eligible open source libraries via secured repositories and Clearinghouse
+  submissions without major upgrades.
+stages:
+  - source
+maturity: verify
+support: Verify library eligibility and subscription scope per customer case.
+docs: https://access.redhat.com/support/policy/updates/lightwell
+owner: ralvares
+status: draft

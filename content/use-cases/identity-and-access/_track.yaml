@@ -2,9 +2,47 @@
 order: 5
 name: Identity & Access
 quote: Too many people and services have too much access.
-primer: "Two kinds of identities act on a cluster: **people** (admins, developers, auditors) and **workloads** (pods,
-  pipelines, operators, AI agents). Most breaches abuse one of them: a stolen admin token, a service account with far
-  more rights than it needs, a secret copied into a config file. The goal is least privilege for both, short-lived
-  credentials, and a record of who did what."
-owner: jdoe
+primer: >-
+  Every cluster has two kinds of visitors: **people** (admins, developers, auditors) and **automated software** (pods,
+  pipelines, operators, AI agents). Most breaches happen not from movie-style hacking, but from stolen master keys — an
+  admin account with permanent full power or a service password copied into a config file.
+
+
+  Good identity security works like a modern hotel: **check IDs at the front desk** (corporate IdP + MFA), **hand out
+  room-only keycards instead of master keys** (built-in RBAC roles), and give apps **self-expiring digital badges**
+  (short-lived tokens and SPIFFE workload identity) so nothing static can be stolen.
+featured_for:
+  - fsi
+  - public-sector
+  - healthcare
+gaps:
+  - human-pam
+labs:
+  - rbac-built-in-roles
+  - custom-rbac-in-action
+  - least-privilege-in-action
+  - audit-forensics-who-did-what
+segment_notes:
+  fsi: Auditors routinely ask "show me everyone with cluster-admin today" — pair ACS RBAC views with a Compliance Operator
+    CustomRule allow-list.
+  public-sector: Zero Trust mandates require short-lived, attested workload identities (SPIFFE/SPIRE via ZTWIM) and IdP-enforced MFA.
+story:
+  headline: Replace master keys and static service passwords with least-privilege, self-expiring badges.
+  today: Too many people hold cluster-admin and workloads authenticate with long-lived static tokens.
+  if_nothing_changes: One leaked credential gives an attacker full control over production workloads and secrets.
+  after: Federated IdP/MFA, built-in RBAC tiers, ACS privilege reviews and Zero Trust Workload Identity Manager lock down
+    both human and machine access.
+discovery:
+  - ask: Can you pull up a single list right now showing every human and service account that effectively has cluster-admin?
+    listen_for: Manual oc commands, "probably too many", quarterly spreadsheet reviews
+    leads_to:
+      - identity-and-access/who-has-cluster-admin
+objections:
+  - they_say: Developers need admin permissions to troubleshoot quickly.
+    audiences:
+      - it-director
+      - developer
+    reply: OpenShift ships graduated built-in roles (view, edit, admin) scoped to a project so teams deploy and debug freely
+      without ever holding cluster-wide master keys.
+owner: ralvares
 status: draft

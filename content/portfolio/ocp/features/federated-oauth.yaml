@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Federated OAuth with OIDC/LDAP and IdP MFA
+summary: >-
+  Integrates cluster authentication with enterprise identity providers (OIDC, LDAP, Keycloak) where MFA is
+  enforced.
+stages:
+  - platform
+maturity: ga
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/security_and_compliance/index
+owner: ralvares
+status: draft
+docs_ref: ocp-5.0:authentication/configuring-internal-oauth

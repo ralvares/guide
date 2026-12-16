@@ -2,42 +2,40 @@
 title: "No, RSA was not broken: what the Anthropic lattice papers and the NSA advisory mean"
 date: 2026-12-03
 shelf_life_days: 45
-topics: [post-quantum-readiness]
+topics:
+  - post-quantum-readiness
 heat: high
-what_happened: |
-  On 30 November 2026 Anthropic published four theoretical papers on lattice cryptography,
-  the mathematics behind the NIST post-quantum standards ML-KEM and ML-DSA. A rumor spread
-  that RSA had been broken; it had not. National cryptography authorities said the work does
-  not threaten the deployed standards and that migration should continue on plan. On 2 December
-  the NSA told national security systems to accelerate their move to post-quantum cryptography.
-why_customers_care: |
-  Boards read "encryption broken" headlines. Regulators and governments are bringing deadlines
-  forward. Data stolen today can be decrypted later (harvest now, decrypt later).
+what_happened: On 30 November 2026 Anthropic published four theoretical papers on lattice cryptography, the mathematics
+  behind NIST post-quantum standards ML-KEM and ML-DSA. A rumor spread that RSA had been broken; it had not. National
+  cryptography authorities confirmed the deployed standards stand, while the NSA urged accelerating post-quantum
+  migration.
+why_customers_care: Boards read "encryption broken" headlines, regulators are bringing migration deadlines forward, and
+  data stolen today can be decrypted later (harvest now, decrypt later).
 they_will_ask:
   - Is RSA broken? Are we exposed right now?
   - What is Red Hat's post-quantum status?
   - Do we need to change anything on OpenShift?
   - Where do we even start?
 answer_with:
-  questions: [data-protection-and-confidential-computing/are-we-ready-for-post-quantum]
-  capabilities: [post-quantum-key-exchange, crypto-agility, crypto-inventory]
+  questions:
+    - data-protection-and-confidential-computing/are-we-ready-for-post-quantum
+  capabilities:
+    - post-quantum-key-exchange
+    - crypto-agility
+    - crypto-inventory
 audiences:
-  ciso: >
-    RSA was not broken and the deployed post-quantum standards stand. The direction is
-    unchanged, but faster: inventory your cryptography, protect long-lived secrets first,
-    migrate on plan. Your OpenShift 4.22 clusters already negotiate hybrid post-quantum key
-    exchange by default with capable clients.
-  platform-engineer: >
-    OpenShift 4.22 negotiates X25519MLKEM768 over TLS 1.3 automatically. Check which clients
-    and ingress paths still use TLS 1.2, and consider the Modern TLS profile for TLS 1.3 only.
-talk_track_30s: >
-  The headline was wrong, the trend is right. Nobody broke RSA, but every authority is
-  pushing post-quantum migration earlier. The good news: the platform you run already does
-  hybrid post-quantum key exchange by default; your job is the inventory and the long-lived secrets.
+  ciso: RSA was not broken and NIST post-quantum standards stand. OpenShift 4.22 already protects cluster traffic with
+    hybrid post-quantum key exchange by default — focus your budget on inventorying legacy TLS 1.2 apps and long-lived
+    secrets.
+  platform-engineer: OpenShift 4.22 negotiates X25519MLKEM768 over TLS 1.3 automatically. Audit which ingress routes still
+    accept TLS 1.2 and evaluate switching to the Modern TLS profile.
+talk_track_30s: "The headline was wrong, the trend is right. Nobody broke RSA, but regulators are pulling post-quantum
+  deadlines forward. Good news: OpenShift 4.22 already speaks hybrid post-quantum TLS automatically — your job is
+  inventorying legacy apps and long-lived secrets."
 sources:
   - https://www.itpro.com/cybersecurity/encryption/anthropic-research-does-not-threaten-post-quantum-cryptography-says-ncsc
   - https://www.redhat.com/en/blog/road-to-quantum-safe-cryptography-red-hat-openshift
   - https://access.redhat.com/security/pqc/openshift
   - https://access.redhat.com/security/pqc/rhel
-owner: jdoe
+owner: ralvares
 status: draft

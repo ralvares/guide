@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do we enforce a default-deny network rule that app teams cannot override?
+answer: AdminNetworkPolicy enforces cluster-wide perimeter guardrails that namespace owners cannot bypass, while
+  BaselineAdminNetworkPolicy sets a cluster-wide default-deny floor beneath team NetworkPolicies.
+capabilities:
+  - cluster-wide-network-guardrails
+intent: how-it-works
+say_it_like_this: Think of AdminNetworkPolicy as the building perimeter locks owned by Security, while app teams manage
+  the interior doors inside their own suite.
+variants:
+  - admin network policy default deny
+  - prevent developers overriding network policy
+difficulty: intermediate
+owner: ralvares
+status: draft

@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Which workloads are the riskiest right now?
+answer: ACS ranks every running deployment by combining fixable CVEs, internet exposure, elevated privileges and runtime
+  behavior so teams focus on the highest-risk apps first.
+capabilities:
+  - risk-based-prioritization
+  - workload-inventory
+intent: why-it-matters
+say_it_like_this: Inventory alone is just a list; risk ranking turns it into Monday morning priorities.
+variants:
+  - rank riskiest kubernetes workloads
+  - top risky deployments
+difficulty: basic
+owner: ralvares
+status: draft

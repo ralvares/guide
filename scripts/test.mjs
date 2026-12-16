@@ -107,6 +107,7 @@ function runGoldenTests() {
       now: GOLDEN_FIXED_NOW,
       fixedMeta: GOLDEN_FIXED_META,
       checkIssueForm: false,
+      pretty: true,
       quiet: true,
     });
     validateBuiltDir(tmpOut);
@@ -145,6 +146,7 @@ function runSwapDataTest() {
       now: GOLDEN_FIXED_NOW,
       fixedMeta: GOLDEN_FIXED_META,
       checkIssueForm: false,
+      pretty: true,
       quiet: true,
     });
     const checked = validateBuiltDir(tmpOut);

@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do developers get all this without slowing down?
+answer: Red Hat Developer Hub ships self-service golden-path templates with scanning, signing and policy checks already
+  wired in, so the fastest path for developers is automatically the secure path.
+capabilities:
+  - golden-paths
+intent: how-to-roll-out
+say_it_like_this: Security by default inside a template beats waiting two weeks for a manual security ticket.
+variants:
+  - developer hub golden paths security
+  - devsecops without friction
+difficulty: basic
+owner: ralvares
+status: draft

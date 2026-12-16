@@ -161,26 +161,37 @@ export function SearchPage() {
   const suggestN = buildSuggestIssueUrl(meta, 'suggest-news.yml');
 
   return (
-    <PageSection>
-      <Stack hasGutter>
-        <StackItem>
-          <Title headingLevel="h1" size="2xl">
-            {strings.search.title}
-          </Title>
-        </StackItem>
-        <StackItem>
-          <SearchInput
-            aria-label={strings.search.label}
-            placeholder={strings.search.placeholder}
-            value={inputVal}
-            onChange={(_e, val) => setInputVal(val)}
-            onClear={() => {
-              setInputVal('');
-              runSearch('');
-            }}
-            onSearch={(_e, val) => runSearch(val)}
-          />
-        </StackItem>
+    <>
+      <PageSection className="spk-page-header">
+        <div className="spk-container">
+          <Stack hasGutter>
+            <StackItem>
+              <Title headingLevel="h1" size="2xl">
+                {strings.search.title}
+              </Title>
+            </StackItem>
+            <StackItem>
+              <div className="spk-hero-search">
+                <SearchInput
+                  aria-label={strings.search.label}
+                  placeholder={strings.search.placeholder}
+                  value={inputVal}
+                  onChange={(_e, val) => setInputVal(val)}
+                  onClear={() => {
+                    setInputVal('');
+                    runSearch('');
+                  }}
+                  onSearch={(_e, val) => runSearch(val)}
+                />
+              </div>
+            </StackItem>
+          </Stack>
+        </div>
+      </PageSection>
+
+      <PageSection className="spk-page-canvas">
+        <div className="spk-container">
+          <Stack hasGutter>
 
         {error && (
           <StackItem>
@@ -468,7 +479,9 @@ export function SearchPage() {
             </SidebarContent>
           </Sidebar>
         </StackItem>
-      </Stack>
-    </PageSection>
+          </Stack>
+        </div>
+      </PageSection>
+    </>
   );
 }

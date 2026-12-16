@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../../schemas/regulation.schema.json
+name: UAE Information Assurance (IA) Standards
+aliases:
+  - UAE IA
+  - NESA
+countries:
+  - ae
+segments:
+  - fsi
+  - public-sector
+  - telco
+  - energy-and-utilities
+  - healthcare
+hubs:
+  - asset-inventory
+  - identity-and-access-control
+  - network-segmentation
+  - vulnerability-management
+  - audit-and-logging
+  - secrets-and-cryptography
+  - resilience-and-recovery
+resolution: process
+url: https://csc.gov.ae/
+owner: ralvares
+status: draft

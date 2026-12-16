@@ -1,8 +1,21 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
-name: Policy distribution
-concept: Define security and configuration policies once on a management hub and distribute them consistently across
-  every managed cluster.
+name: Multi-cluster policy distribution and drift detection
+concept: Define security and configuration policies once on a central hub, distribute them via PolicySets, detect drift
+  in inform mode and enforce remediation automatically.
 features:
   - acm/governance-policy-distribution
-owner: jdoe
+  - acm/multi-site-placement
+hubs:
+  - hub: multi-cluster-governance
+    coverage: full
+outcomes:
+  risk: Prevents clusters across clouds, datacenters and edge sites from drifting out of security baseline.
+  metric: Percentage of managed clusters compliant with central PolicySets.
+  effort: Define once on ACM hub; roll out safely from inform to enforce.
+  money: Scales security operations to dozens or hundreds of clusters without linear headcount growth.
+gaps:
+  - cloud-account-cspm
+tags:
+  - multi-cluster
+owner: ralvares
 status: draft

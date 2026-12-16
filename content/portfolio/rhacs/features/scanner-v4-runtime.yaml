@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: ACS Scanner V4 continuous image scanning
+summary: >-
+  Scans images used by active deployments and continuously rescans as vulnerability feeds and Red Hat CSAF VEX
+  data update.
+stages:
+  - runtime
+maturity: ga
+docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
+owner: ralvares
+status: draft
+docs_ref: rhacs-5.0:operating/examine-images-for-vulnerabilities

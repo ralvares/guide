@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: We also run EKS, AKS or GKE. Can you secure those too?
+answer: "Yes — ACS secures supported EKS, AKS and GKE clusters from the same Central console, and ACM manages them
+  alongside OpenShift (note: cloud account IAM/VPC posture remains with your CSPM)."
+capabilities:
+  - cross-platform-security-view
+intent: comparison
+say_it_like_this: One security console across OpenShift and cloud Kubernetes — while staying honest that cloud-account
+  IAM still belongs to your CSPM.
+variants:
+  - rhacs on eks aks gke
+  - multi cloud kubernetes security
+difficulty: basic
+owner: ralvares
+status: draft

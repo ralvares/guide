@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Fleet admission control
+concept: Distribute OPA Gatekeeper configuration constraints via ACM and push unified security policies from ACS Central
+  across every secured cluster.
+features:
+  - acm/gatekeeper-fleet
+  - rhacs/admission-controller
+hubs:
+  - hub: multi-cluster-governance
+    coverage: full
+outcomes:
+  risk: Guarantees uniform admission guardrails across every cluster in the fleet.
+  metric: 100% of production clusters enforcing central admission constraints.
+  effort: Managed centrally from ACM hub and ACS Central.
+  money: Eliminates per-cluster admission policy drift.
+labs:
+  - admission-governance-gatekeeper
+owner: ralvares
+status: draft

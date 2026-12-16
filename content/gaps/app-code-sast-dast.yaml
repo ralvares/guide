@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../schemas/gap.schema.json
+name: Application source code SAST/DAST scanning
+statement: Static and dynamic testing of custom application source code (SAST/DAST) is outside the OpenShift security portfolio.
+mitigation: Integrate existing AppSec scanners into pipelines and surface findings in Red Hat Developer Hub.
+who_does_it: Customer existing AppSec tooling (SAST/DAST) integrated via CI and Developer Hub.
+owner: ralvares
+status: draft

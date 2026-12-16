@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../../schemas/controls.schema.json
+- key: CNTR-OS-000100
+  title: Enforce strong TLS protocols and FIPS cryptography
+  hub: secrets-and-cryptography
+  relation: intersects
+- key: CNTR-OS-000400
+  title: Restrict administrative privileges and cluster-admin bindings
+  hub: identity-and-access-control
+  relation: equal
+- key: CNTR-OS-000700
+  title: Generate and forward Kubernetes API audit logs
+  hub: audit-and-logging
+  relation: equal
+- key: CNTR-OS-000900
+  title: Encrypt sensitive etcd data at rest
+  hub: secrets-and-cryptography
+  relation: equal
+- key: CNTR-OS-001100
+  title: Prevent privileged and root containers by default
+  hub: configuration-hardening
+  relation: equal
+- key: CNTR-OS-001400
+  title: Enforce network policies isolating workloads
+  hub: network-segmentation
+  relation: equal

@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../schemas/controls.schema.json
+- key: CIP-005-7
+  title: Electronic Security Perimeter(s)
+  hub: network-segmentation
+  relation: intersects
+- key: CIP-007-6
+  title: System Security Management (Ports, Patches, Monitoring)
+  hub: vulnerability-management
+  relation: intersects
+- key: CIP-009-6
+  title: Recovery Plans for BES Cyber Systems
+  hub: resilience-and-recovery
+  relation: intersects
+- key: CIP-010-4
+  title: Configuration Change Management and Vulnerability Assessments
+  hub: configuration-hardening
+  relation: intersects
+- key: CIP-013-2
+  title: Supply Chain Risk Management
+  hub: supply-chain-integrity
+  relation: intersects

@@ -1,2 +1,61 @@
 # yaml-language-server: $schema=../../schemas/imported/docs-sources.schema.json
-[]
+- product: ocp
+  version: "4.22"
+  repo: https://github.com/openshift/openshift-docs.git
+  ref: enterprise-4.22
+  paths:
+    - security
+    - authentication
+    - networking/network_security
+    - observability/network_observability
+    - sandboxed_containers
+    - backup_and_restore
+  release_notes_paths:
+    - release_notes
+- product: ocp
+  version: "5.0"
+  repo: https://github.com/openshift/openshift-docs.git
+  ref: enterprise-5.0
+  paths:
+    - security
+    - authentication
+    - networking/network_security
+    - observability/network_observability
+    - sandboxed_containers
+    - backup_and_restore
+  release_notes_paths:
+    - release_notes
+- product: rhacs
+  version: "4.11"
+  repo: https://github.com/openshift/openshift-docs.git
+  ref: rhacs-docs-4.11
+  paths:
+    - operating
+    - configuration
+  release_notes_paths:
+    - release_notes
+- product: rhacs
+  version: "5.0"
+  repo: https://github.com/openshift/openshift-docs.git
+  ref: rhacs-docs-5.0
+  paths:
+    - operating
+    - configuration
+  release_notes_paths:
+    - release_notes
+- product: acm
+  version: "2.17"
+  repo: https://github.com/stolostron/rhacm-docs.git
+  ref: 2.17_prod
+  paths:
+    - governance
+  release_notes_paths:
+    - release_notes
+- product: acm
+  version: "5.0"
+  repo: https://github.com/stolostron/rhacm-docs.git
+  ref: 5.0_prod
+  paths:
+    - governance
+  release_notes_paths:
+    - release_notes

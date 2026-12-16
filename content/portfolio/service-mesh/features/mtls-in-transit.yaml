@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Service Mesh mutual TLS (mTLS)
+summary: Encrypts and mutually authenticates east-west traffic between services transparently using SPIFFE/mTLS.
+stages:
+  - runtime
+maturity: ga
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_service_mesh/
+owner: ralvares
+status: draft

@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: roxctl pipeline image scan and check
+summary: Runs image vulnerability and policy checks in CI pipelines (Tekton, Jenkins, GitHub Actions) using the same
+  policies enforced in clusters.
+stages:
+  - build
+maturity: ga
+docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
+owner: ralvares
+status: draft

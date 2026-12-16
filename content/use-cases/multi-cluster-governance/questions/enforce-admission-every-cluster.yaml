@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Can we enforce admission rules on every cluster?
+answer: ACM distributes OPA Gatekeeper constraints across clusters for configuration rules, while ACS Central pushes
+  unified security admission policies to every secured cluster.
+capabilities:
+  - fleet-admission-control
+intent: how-it-works
+say_it_like_this: Gatekeeper guards configuration hygiene across the fleet and ACS guards security — both managed from one central hub.
+variants:
+  - multi cluster opa gatekeeper acs admission
+difficulty: intermediate
+owner: ralvares
+status: draft

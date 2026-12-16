@@ -1,7 +1,13 @@
 # yaml-language-server: $schema=../../../../schemas/term.schema.json
 term: VEX
-aliases: [Vulnerability Exploitability eXchange, CSAF VEX]
-definition: A machine-readable statement from a vendor explaining whether a known CVE actually affects a specific product version.
-see_also: [cve, sbom]
-owner: jdoe
+aliases:
+  - Vulnerability Exploitability eXchange
+  - CSAF VEX
+definition: A vendor notice explaining whether a known CVE actually affects a specific product version — like a recall
+  saying "that faulty batch is not in your box."
+see_also:
+  - cve
+  - sbom
+  - csaf
+owner: ralvares
 status: draft

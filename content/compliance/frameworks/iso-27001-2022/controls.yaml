@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../../schemas/controls.schema.json
+- key: A.5.9
+  title: Inventory of information and other associated assets
+  hub: asset-inventory
+  relation: intersects
+- key: A.5.15
+  title: Access control
+  hub: identity-and-access-control
+  relation: intersects
+- key: A.5.30
+  title: ICT readiness for business continuity
+  hub: resilience-and-recovery
+  relation: intersects
+- key: A.8.8
+  title: Management of technical vulnerabilities
+  hub: vulnerability-management
+  relation: equal
+- key: A.8.9
+  title: Configuration management
+  hub: configuration-hardening
+  relation: equal
+- key: A.8.13
+  title: Information backup
+  hub: resilience-and-recovery
+  relation: equal
+- key: A.8.15
+  title: Logging
+  hub: audit-and-logging
+  relation: equal
+- key: A.8.16
+  title: Monitoring activities
+  hub: runtime-threat-detection
+  relation: equal
+- key: A.8.20
+  title: Networks security
+  hub: network-segmentation
+  relation: intersects
+- key: A.8.22
+  title: Segregation of networks
+  hub: network-segmentation
+  relation: equal
+- key: A.8.24
+  title: Use of cryptography
+  hub: secrets-and-cryptography
+  relation: equal
+- key: A.8.25
+  title: Secure development life cycle
+  hub: supply-chain-integrity
+  relation: intersects

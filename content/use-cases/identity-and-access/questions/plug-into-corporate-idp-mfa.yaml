@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do we plug the cluster into our corporate identity and MFA?
+answer: OpenShift OAuth connects directly to corporate OIDC, LDAP or Keycloak identity providers so MFA and employee
+  offboarding are enforced centrally at your IdP.
+capabilities:
+  - federated-authentication
+intent: how-to-roll-out
+say_it_like_this: MFA stays in your corporate identity provider — when someone leaves the company, their cluster access
+  stops automatically.
+variants:
+  - openshift oidc sso mfa integration
+  - connect active directory okta entra
+difficulty: basic
+owner: ralvares
+status: draft

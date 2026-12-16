@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Which images are in production, and where do they come from?
+answer: ACS maps every running deployment directly to its exact container image digest, while Quay tracks every stored
+  repository and tag so shadow registries stand out immediately.
+capabilities:
+  - image-inventory
+intent: how-it-works
+say_it_like_this: Most teams are surprised how many shadow registries are in use — this shows every image in production
+  and where it came from.
+variants:
+  - track container images in prod
+  - find shadow registries
+difficulty: basic
+owner: ralvares
+status: draft

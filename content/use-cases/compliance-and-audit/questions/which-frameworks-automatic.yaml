@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Which compliance frameworks can you check automatically?
+answer: Compliance Operator ships ready-to-run platform and node profiles for CIS OpenShift (plus VM extension), NIST
+  800-53 Moderate/High, PCI DSS 3.2.1/4.0, DISA STIG, NERC CIP, ACSC Essential Eight and BSI IT-Grundschutz.
+capabilities:
+  - benchmark-scanning
+intent: compliance
+say_it_like_this: Run platform and node profiles together to check hundreds of benchmark controls automatically in minutes.
+variants:
+  - compliance operator supported profiles
+  - automated cis pci nist stig scan
+difficulty: basic
+owner: ralvares
+status: draft

@@ -2,11 +2,10 @@
 name: Application developer
 group: practitioner
 cares_about:
-  - Not being slowed down
-  - Clear fixes
-  - Golden paths
-speak_in: "[FIXTURE] speak_in"
-avoid: "[FIXTURE] avoid"
-owner: jdoe
+  - Not being slowed down by security tickets
+  - Clear, fixable remediation guidance
+  - Golden paths with security wired in
+speak_in: Which exact package or base image to update, non-root defaults, self-service templates and fewer false-positive CVEs.
+avoid: Dumping thousands of unprioritized CVEs or requiring manual security tickets for every release.
+owner: ralvares
 status: draft
-x-fixture: true

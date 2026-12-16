@@ -1,0 +1,23 @@
+# source: https://github.com/openshift/openshift-docs.git (enterprise-4.22)
+# source_version: 4.22 release notes
+# imported: 2026-12-16
+# license: Apache-2.0 (Red Hat Documentation)
+# checksum: sha256:bc92f65047ed3571ab509d9616e1ea84aa4b9e466aa014fe9e56c6f2f036e7ba
+- id: release_notes/addtl-release-notes
+  title: Additional release notes
+  headings:
+    - The following release notes are for downstream Red Hat products only; upstream or community release notes for
+      related products are not included.
+    - "A::"
+  summary: Release notes for additional related components and products not included in the core OpenShift Container
+    Platform release notes are available in the following documentation.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/release_notes/addtl-release-notes
+- id: release_notes/ocp-4-22-release-notes
+  title: OpenShift Container Platform release notes
+  headings: []
+  summary: "RedHat OpenShift Container Platform provides developers and IT organizations with a hybrid cloud application
+    platform for deploying both new and existing applications on secure, scalable resources with minimal configuration
+    and management. OpenShift Container Platform supports a "
+  tech_preview: true
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/release_notes/ocp-4-22-release-notes

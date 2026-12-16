@@ -1,22 +1,33 @@
 # yaml-language-server: $schema=../../../../../schemas/news.schema.json
-title: "Copy Fail (CVE-2026-31431): Linux kernel privilege escalation"
+title: "Copy Fail (CVE-2026-31431): how to answer kernel privilege-escalation headlines calmly"
 date: 2026-04-15
 shelf_life_days: 300
-topics: [ai-found-vulnerabilities]
-cves: [CVE-2026-31431]
+topics:
+  - ai-found-vulnerabilities
+  - container-escape-mitigation
+cves:
+  - CVE-2026-31431
 heat: high
-what_happened: |
-  [FIXTURE] what_happened
-why_customers_care: |
-  [FIXTURE] why_customers_care
+what_happened: A high-profile Linux kernel privilege-escalation flaw nicknamed "Copy Fail" circulated widely in security
+  feeds, prompting immediate customer questions about shared host kernels beneath Kubernetes containers.
+why_customers_care: Because containers share the host Linux kernel, kernel bugs affect nodes rather than application
+  images — customers want to know both Red Hat patch status and how to verify their own cluster nodes.
 they_will_ask:
-  - Are Red Hat products affected by Copy Fail (CVE-2026-31431)?
-  - How do we check our nodes and workloads?
+  - Are Red Hat OpenShift or RHEL affected by Copy Fail?
+  - How do we check if our cluster nodes are patched?
+  - What protects us if a container tries to escalate privileges on a node?
 answer_with:
-  capabilities: [behavioral-baselines, platform-vulnerability-management, policy-distribution]
-talk_track_30s: "[FIXTURE] talk_track_30s"
+  questions:
+    - vulnerability-management/nodes-and-os-under-cluster
+    - platform-hardening/stop-containers-running-as-root
+  capabilities:
+    - behavioral-baselines
+    - platform-vulnerability-management
+    - policy-distribution
+talk_track_30s: "Always split the answer in two: check the official Red Hat CVE/VEX verdict for Red Hat software, then
+  show how ACS node scanning, non-root SCCs, process baselines and Sandboxed Containers protect the customer
+  environment."
 sources:
   - https://access.redhat.com/security/cve/CVE-2026-31431
-owner: jdoe
+owner: ralvares
 status: draft
-x-fixture: true

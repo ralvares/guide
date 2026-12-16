@@ -1,8 +1,20 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
-name: Crypto inventory
-concept: "[FIXTURE] concept"
+name: Cryptographic inventory readiness
+concept: Audit cluster TLS profile configurations and ingress endpoints to identify legacy TLS 1.2 paths and long-lived
+  secrets requiring post-quantum migration planning.
 features:
   - ocp/tls-security-profiles
-owner: jdoe
+hubs:
+  - hub: secrets-and-cryptography
+    coverage: partial
+outcomes:
+  risk: Pinpoints legacy TLS paths and long-lived secrets that still require migration.
+  metric: Share of ingress and client paths upgraded from TLS 1.2 to TLS 1.3.
+  effort: Combine platform TLS profile audits with application-level partner crypto discovery.
+  money: Focuses migration budget on long-lived regulated data first.
+gaps:
+  - data-classification-dlp
+tags:
+  - pqc
+owner: ralvares
 status: draft
-x-fixture: true

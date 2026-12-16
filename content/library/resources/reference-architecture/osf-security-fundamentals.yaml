@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schemas/resource.schema.json
+title: OpenShift Security Fundamentals (openshift-security-framework)
+url: https://github.com/ralvares/openshift-security-framework/blob/main/docs/openshift-security-fundamentals.adoc
+read_this_if: Plain-language narrative explaining immutable RHCOS, non-root SCCs and OpenShift secure-by-default architecture.
+tracks:
+  - platform-hardening
+  - identity-and-access
+audiences:
+  - platform-engineer
+  - developer
+owner: ralvares
+status: draft

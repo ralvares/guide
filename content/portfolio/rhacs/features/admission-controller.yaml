@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Deploy-time admission controller enforcement
+summary: >-
+  Evaluates deploy-time policies (CVEs, signatures, registries, privileged settings) and blocks non-compliant
+  workloads when enforced.
+stages:
+  - deploy
+maturity: ga
+docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
+owner: ralvares
+status: draft
+docs_ref: rhacs-5.0:operating/manage_security_policies/use-admission-controller-enforcement

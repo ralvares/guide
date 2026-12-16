@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/resource.schema.json
+title: Red Hat Advanced Cluster Security (RHACS) Documentation
+url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
+read_this_if: Authoritative guide for ACS vulnerability management, risk ranking, network graph, runtime policies and compliance.
+tracks:
+  - vulnerability-management
+  - visibility-and-inventory
+  - threat-detection-and-forensics
+  - segmentation-and-isolation
+audiences:
+  - security-engineer
+  - devsecops-engineer
+  - platform-engineer
+owner: ralvares
+status: draft

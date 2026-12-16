@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Segmentation evidence
+concept: "Prove network isolation to auditors using three independent signals: ACS observed-vs-allowed graph, NetObserv
+  eBPF policy allow/drop telemetry and Compliance Operator checks."
+features:
+  - rhacs/network-graph
+  - netobserv/ebpf-flow-and-drops
+  - compliance-operator/benchmark-profiles
+hubs:
+  - hub: network-segmentation
+    coverage: full
+  - hub: platform-compliance
+    coverage: partial
+outcomes:
+  risk: Provides verifiable proof that segmentation policies exist and actively block unauthorized flows.
+  metric: Audit evidence readiness across PCI 1.3 and NIST SC-7 requirements.
+  effort: Continuous telemetry from NetObserv, ACS and Compliance Operator.
+  money: Eliminates manual penetration-test screenshots for every audit cycle.
+labs:
+  - openshift-networking-demo-flow
+owner: ralvares
+status: draft

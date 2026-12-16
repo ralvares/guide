@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Managed seccomp and SELinux workload profiles
+summary: Records, distributes and enforces custom seccomp and SELinux policies to restrict container syscalls.
+stages:
+  - runtime
+maturity: ga
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/security_and_compliance/index
+owner: ralvares
+status: draft
+docs_ref: ocp-5.0:security/security_profiles_operator/spo-overview

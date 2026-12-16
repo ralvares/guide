@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../schemas/topic.schema.json
+name: Software supply chain attacks
+summary: Stopping poisoned open source libraries, tampered builds and unsigned images with SBOMs, keyless Sigstore
+  signing, Conforma policy gates and Hardened Images.
+questions:
+  - software-supply-chain/prove-image-not-tampered
+  - software-supply-chain/block-unsigned-images
+capabilities:
+  - signing-and-provenance
+  - signature-verification-at-admission
+  - policy-gate-on-promotion
+  - sbom-management
+owner: ralvares
+status: draft

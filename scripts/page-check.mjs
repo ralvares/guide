@@ -113,8 +113,9 @@ async function runPageChecks() {
       { hash: '#/prep/vulnerability-management?segment=fsi&aud=ciso', expect: 'Meeting prep sheet', a11y: true },
       { hash: '#/news/copy-fail', expect: 'Copy Fail', a11y: false },
       { hash: '#/cve/CVE-2026-31431', expect: 'CVE-2026-31431', a11y: false },
+      { hash: '#/cve/CVE-2024-21626', expect: 'Red Hat OpenShift Container Platform', a11y: false },
       { hash: '#/topic/post-quantum-readiness', expect: 'Post-quantum readiness', a11y: false },
-      { hash: '#/frameworks', expect: 'PCI DSS v4.0.1', a11y: false },
+      { hash: '#/frameworks', expect: 'PCI DSS v4.0.1', a11y: true },
       { hash: '#/framework/pci-dss-4', expect: '6.3', a11y: false },
       { hash: '#/control/pci-dss-4/6.3', expect: 'The same requirement elsewhere', a11y: false },
       { hash: '#/regulation/eu/dora', expect: 'Digital Operational Resilience Act', a11y: false },
@@ -134,19 +135,24 @@ async function runPageChecks() {
     }
     console.log(`PASS page check + WCAG 2.1 AA (${routes.length} routes verified with zero console/page errors).`);
 
-    // 2. Interactive checks: two clicks FSI -> Vulnerability Management, toggle CISO, print media check
+    // 2. Interactive checks: Red Hat logo render, two clicks FSI -> Vulnerability Management, toggle CISO, Frameworks overlap tab
     const cleanCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     const cleanPage = await cleanCtx.newPage();
     await cleanPage.goto(`${url}/#/tracks`, { waitUntil: 'networkidle' });
+    const logoLoaded = await cleanPage.evaluate(() => {
+      const img = document.querySelector('img.spk-masthead-logo');
+      return Boolean(img && img.complete && img.naturalWidth > 0);
+    });
+    if (!logoLoaded) throw new Error('Official Red Hat logo failed to load in masthead');
     await cleanPage.locator('label[for="seg-fsi"]').click();
     await cleanPage.locator('#track-vulnerability-management').click();
-    await cleanPage.waitForFunction(() => document.body.innerText.includes('FSI customers usually ask'), null, { timeout: 10000 });
+    await cleanPage.waitForFunction(() => document.body.innerText.includes('FSI regulators'), null, { timeout: 10000 });
     await cleanPage.locator('#q-toggle-what-to-fix-first').click();
     // Switch to "For your audience" tab, toggle CISO on and confirm CISO framing appears
     await cleanPage.getByRole('tab', { name: 'For your audience' }).click();
     await cleanPage.locator('#aud-ciso').click();
     await cleanPage.waitForFunction(
-      () => document.body.innerText.includes('You get a short, ranked list instead of thousands of findings'),
+      () => document.body.innerText.includes('You get a short, ranked risk queue instead of thousands of raw findings'),
       null,
       { timeout: 10000 },
     );
@@ -157,8 +163,12 @@ async function runPageChecks() {
       null,
       { timeout: 10000 },
     );
+    // Check Frameworks Cross-framework overlap tab
+    await cleanPage.goto(`${url}/#/frameworks`, { waitUntil: 'networkidle' });
+    await cleanPage.getByRole('tab', { name: 'Cross-framework overlap' }).click();
+    await cleanPage.waitForFunction(() => document.body.innerText.includes('Continuous vulnerability management'), null, { timeout: 10000 });
     await cleanCtx.close();
-    console.log('PASS interactive two-click segment/track + CISO audience toggle check.');
+    console.log('PASS interactive Red Hat logo + two-click segment/track + CISO toggle + frameworks overlap check.');
 
     // 3. Print media check on prep sheet (masthead hidden)
     await page.goto(`${url}/#/prep/vulnerability-management?segment=fsi&aud=ciso`, { waitUntil: 'networkidle' });

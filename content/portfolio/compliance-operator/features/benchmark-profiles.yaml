@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Automated platform and node benchmark profiles
+summary: >-
+  Scans clusters against CIS OpenShift (plus VM extension), NIST 800-53, PCI DSS, DISA STIG, NERC CIP,
+  Essential Eight and BSI profiles.
+stages:
+  - platform
+  - evidence
+maturity: ga
+docs: https://docs.okd.io/4.20/security/compliance_operator/co-scans/compliance-operator-supported-profiles.html
+owner: ralvares
+status: draft
+docs_ref: ocp-5.0:security/compliance_operator/co-scans/compliance-operator-supported-profiles

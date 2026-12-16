@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Encryption in transit
+concept: Encrypt cluster traffic end to end using Service Mesh mTLS between services, OVN-Kubernetes IPsec between
+  cluster nodes and enforced TLS on ingress routes.
+features:
+  - service-mesh/mtls-in-transit
+  - ocp/ovn-ipsec
+  - netobserv/ebpf-flow-and-drops
+hubs:
+  - hub: secrets-and-cryptography
+    coverage: full
+  - hub: network-segmentation
+    coverage: partial
+outcomes:
+  risk: Protects east-west and north-south data in transit against sniffing and spoofing.
+  metric: Percentage of service-to-service and node-to-node flows encrypted and verified.
+  effort: Cluster-wide IPsec and declarative Service Mesh mTLS policies.
+  money: Meets PCI, DORA and Zero Trust encryption mandates without app rewrites.
+labs:
+  - enforcing-tls-end-to-end
+tags:
+  - zero-trust
+  - networking
+owner: ralvares
+status: draft

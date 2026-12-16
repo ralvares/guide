@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: AI model provenance and signing
+concept: Sign and verify AI models packaged as OCI artifacts using the same enterprise Sigstore infrastructure used for
+  container images.
+features:
+  - tas/keyless-sigstore-signing
+hubs:
+  - hub: supply-chain-integrity
+    coverage: partial
+outcomes:
+  risk: Protects AI inference workloads against model poisoning and unverified weights.
+  metric: Percentage of deployed OCI AI models cryptographically signed and verified.
+  effort: Uses existing Trusted Artifact Signer keyless signing workflow.
+  money: Reuses container supply-chain tooling for AI governance.
+tags:
+  - ai-workloads
+  - supply-chain
+owner: ralvares
+status: draft

@@ -1,7 +1,12 @@
 # yaml-language-server: $schema=../../../../schemas/term.schema.json
 term: CVE
-aliases: [Common Vulnerabilities and Exposures]
-definition: A publicly catalogued identifier for a known security flaw in a piece of software.
-see_also: [vex, sbom]
-owner: jdoe
+aliases:
+  - Common Vulnerabilities and Exposures
+definition: A public catalog number (like CVE-2024-21626) assigned to a known security flaw in a piece of software so
+  everyone refers to the exact same bug.
+see_also:
+  - vex
+  - sbom
+  - kev
+owner: ralvares
 status: draft

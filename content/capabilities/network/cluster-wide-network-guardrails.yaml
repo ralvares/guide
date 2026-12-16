@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Cluster-wide network guardrails
+concept: Layer AdminNetworkPolicy perimeter rules that app teams cannot override on top of namespace NetworkPolicies and
+  a BaselineAdminNetworkPolicy default-deny posture.
+features:
+  - ocp/admin-network-policy
+hubs:
+  - hub: network-segmentation
+    coverage: full
+outcomes:
+  risk: Guarantees default-deny isolation across tenants even when application teams forget namespace policies.
+  metric: Percentage of cluster namespaces covered by baseline default-deny guardrails.
+  effort: Cluster-scoped policies managed by platform security via GitOps.
+  money: Delivers enterprise micro-segmentation natively in OVN-Kubernetes.
+gaps:
+  - perimeter-waf-ids
+mitigates:
+  - T1046
+labs:
+  - three-tier-admin-baseline-network-policy
+  - network-policies-pod-segmentation
+tags:
+  - networking
+  - zero-trust
+owner: ralvares
+status: draft

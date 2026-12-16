@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../schemas/gap.schema.json
+name: Layer-7 WAF, IDS/IPS and north-south perimeter firewalls
+statement: Web application firewalling, deep packet IDS/IPS and north-south perimeter firewalls are not replaced by
+  OpenShift networking.
+mitigation: Use EgressIP and AdminNetworkPolicy to integrate cleanly with external perimeter firewalls.
+who_does_it: Network security partners or customer existing perimeter firewall/WAF stack.
+owner: ralvares
+status: draft

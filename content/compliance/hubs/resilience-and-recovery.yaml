@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schemas/hub.schema.json
+name: Operational resilience, backup and recovery
+summary: Reconstruct clusters declaratively from Git, back up control-plane and workload state and test recovery procedures.
+nist_pivot:
+  - CP-9
+  - CP-10
+owner: ralvares
+status: draft

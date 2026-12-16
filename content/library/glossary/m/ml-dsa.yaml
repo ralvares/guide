@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: ML-DSA
+aliases:
+  - Dilithium
+definition: The NIST-standardized post-quantum digital signature algorithm used to sign certificates and software artifacts.
+see_also:
+  - ml-kem
+owner: ralvares
+status: draft

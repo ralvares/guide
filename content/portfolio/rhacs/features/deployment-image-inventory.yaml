@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Multi-cluster workload and image inventory
+summary: >-
+  Maintains a live inventory of all running deployments, pods and backing container images with security
+  context across secured clusters.
+stages:
+  - runtime
+maturity: ga
+docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
+owner: ralvares
+status: draft
+docs_ref: rhacs-5.0:operating/examine-images-for-vulnerabilities

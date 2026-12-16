@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Harvest now, decrypt later
+aliases:
+  - HNDL
+definition: An attack strategy where adversaries record encrypted traffic today and store it until future quantum
+  computers can break classical encryption.
+see_also:
+  - ml-kem
+owner: ralvares
+status: draft

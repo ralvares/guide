@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../schemas/regulation.schema.json
+name: UK NCSC Cyber Assessment Framework (CAF)
+aliases:
+  - NCSC CAF
+countries:
+  - gb
+segments:
+  - public-sector
+  - energy-and-utilities
+  - telco
+  - healthcare
+  - fsi
+hubs:
+  - asset-inventory
+  - identity-and-access-control
+  - vulnerability-management
+  - runtime-threat-detection
+  - resilience-and-recovery
+resolution: process
+url: https://www.ncsc.gov.uk/collection/caf
+owner: ralvares
+status: draft

@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Can it stop an active container attack automatically?
+answer: Yes — ACS runtime enforcement terminates compromised pods immediately while Kubernetes spawns a clean
+  replacement, and admission enforcement prevents the bad workload from returning.
+capabilities:
+  - automated-containment
+intent: how-it-works
+say_it_like_this: Start in inform mode while tuning, then turn on auto-kill for high-confidence alerts so attacks stop
+  in seconds even at 3 a.m.
+variants:
+  - auto kill compromised pod acs
+  - automated container containment
+difficulty: intermediate
+owner: ralvares
+status: draft

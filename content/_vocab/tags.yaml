@@ -1,3 +1,25 @@
 # yaml-language-server: $schema=../../schemas/vocab-tags.schema.json
-- key: fixture
-  label: Fixture
+- key: zero-trust
+  label: Zero Trust
+- key: supply-chain
+  label: Supply chain
+- key: compliance
+  label: Compliance
+- key: runtime
+  label: Runtime
+- key: networking
+  label: Networking
+- key: pqc
+  label: Post-quantum
+- key: ai-workloads
+  label: AI workloads
+- key: kernel
+  label: Kernel
+- key: containers
+  label: Containers
+- key: multi-cluster
+  label: Multi-cluster
+- key: secrets
+  label: Secrets
+- key: virtualization
+  label: Virtualization
