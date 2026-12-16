@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Policy distribution
+concept: Define security and configuration policies once on a management hub and distribute them consistently across
+  every managed cluster.
+features:
+  - acm/governance-policy-distribution
+owner: jdoe
+status: draft

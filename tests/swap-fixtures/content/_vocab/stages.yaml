@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../schemas/vocab-stages.schema.json
+- key: source
+  label: Alt Source
+  description: Alt Code and declared dependencies before an image is built.
+- key: build
+  label: Alt Build
+  description: Alt An image being produced and verified in CI.
+- key: at-rest
+  label: Alt At rest
+  description: Alt An image stored in a registry, not running anywhere.
+- key: deploy
+  label: Alt Deploy
+  description: Alt A workload being admitted to a cluster.
+- key: runtime
+  label: Alt Runtime
+  description: Alt Workloads running and communicating on the cluster.
+- key: platform
+  label: Alt Platform
+  description: Alt Nodes, operating system and cluster configuration.
+- key: evidence
+  label: Alt Evidence
+  description: Alt Records, reports and logs produced for auditors and responders.

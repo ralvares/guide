@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schemas/resource.schema.json
+title: Alt Red Hat guide to NIST SP 800-190 in container environments
+url: https://www.redhat.com/en/resources/guide-nist-compliance-container-environments-detail
+read_this_if: Alt Read this if you need a vendor-backed walkthrough of container security risks mapped to NIST guidance.
+tracks:
+  - alt-vulnerability-management
+  - alt-platform-hardening
+audiences:
+  - alt-security-architect
+  - alt-risk-compliance
+owner: jdoe
+status: draft

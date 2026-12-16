@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../schemas/vocab-domains.schema.json
+- key: visibility
+  label: Alt Visibility
+  description: Alt Workload, image, SBOM and network flow visibility.
+- key: vulnerability
+  label: Alt Vulnerability
+  description: Alt Scanning, prioritization, exploitability and remediation.
+- key: supply-chain
+  label: Alt Supply chain
+  description: Alt Signing, provenance, trusted bases and policy gates.
+- key: network
+  label: Alt Network
+  description: Alt Segmentation, egress control and network policies.
+- key: identity
+  label: Alt Identity
+  description: Alt Authentication, RBAC, service accounts and workload identity.
+- key: secrets
+  label: Alt Secrets
+  description: Alt Secret storage, external vault sync and certificate automation.
+- key: detection
+  label: Alt Detection
+  description: Alt Runtime threat detection, baselines and forensics.
+- key: compliance
+  label: Alt Compliance
+  description: Alt Benchmark scanning, continuous compliance and evidence.
+- key: governance
+  label: Alt Governance
+  description: Alt Multi-cluster policy distribution and drift control.
+- key: platform
+  label: Alt Platform
+  description: Alt Host OS, SCCs, profiles, file integrity and TLS hardening.
+- key: data-protection
+  label: Alt Data protection
+  description: Alt Encryption in transit, at rest, post-quantum and confidential computing.
+- key: resilience
+  label: Alt Resilience
+  description: Alt Declarative rebuild, backup and disaster recovery.

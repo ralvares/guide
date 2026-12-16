@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Alt CVE
+aliases:
+  - Alt Common Vulnerabilities and Exposures
+definition: Alt A publicly catalogued identifier for a known security flaw in a piece of software.
+see_also:
+  - alt-vex
+  - alt-sbom
+owner: jdoe
+status: draft

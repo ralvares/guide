@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Alt Behavioral baselines
+concept: Alt Learn the normal process activity inside each container and lock the baseline so unexpected shells, tools
+  or privilege escalations raise violations.
+features:
+  - alt-rhacs/alt-process-baselines
+outcomes:
+  risk: Alt [FIXTURE] risk
+  metric: Alt [FIXTURE] metric
+  effort: Alt [FIXTURE] effort
+  money: Alt [FIXTURE] money
+owner: jdoe
+status: draft
+x-fixture: true

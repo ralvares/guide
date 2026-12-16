@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../schemas/audience.schema.json
+name: Alt Network and infrastructure engineer
+group: practitioner
+cares_about:
+  - Alt Segmentation and egress control
+  - Alt Encryption in transit
+  - Alt Traffic visibility
+speak_in: Alt [FIXTURE] speak_in
+avoid: Alt [FIXTURE] avoid
+owner: jdoe
+status: draft
+x-fixture: true

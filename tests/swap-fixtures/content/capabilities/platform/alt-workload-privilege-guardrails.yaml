@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Alt Workload privilege guardrails
+concept: Alt Prevent containers from running as root or escalating privileges by default, requiring explicit, auditable
+  exceptions when justified.
+features:
+  - alt-ocp/alt-scc-restricted
+labs:
+  - alt-scc-non-root
+owner: jdoe
+status: draft

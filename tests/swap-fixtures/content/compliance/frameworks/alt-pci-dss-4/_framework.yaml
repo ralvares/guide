@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schemas/framework.schema.json
+name: Alt PCI DSS v4.0.1
+version: 4.0.1
+publisher: Alt PCI Security Standards Council
+url: https://www.pcisecuritystandards.org/document_library/
+aliases:
+  - Alt PCI
+  - Alt PCI DSS
+  - Alt PCI DSS 4
+scannable_by:
+  - ocp4-pci-dss
+  - ocp4-pci-dss-node
+co_annotation:
+  name: PCI-DSS
+  strip_prefix: Req-
+owner: jdoe
+status: draft

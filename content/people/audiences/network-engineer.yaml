@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../schemas/audience.schema.json
+name: Network and infrastructure engineer
+group: practitioner
+cares_about:
+  - Segmentation and egress control
+  - Encryption in transit
+  - Traffic visibility
+speak_in: "[FIXTURE] speak_in"
+avoid: "[FIXTURE] avoid"
+owner: jdoe
+status: draft
+x-fixture: true

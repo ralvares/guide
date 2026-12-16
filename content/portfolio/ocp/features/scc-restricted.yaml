@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Security Context Constraints and restricted pod security
+summary: Prevents containers from running as root or gaining host privileges by default unless an explicit exception is
+  approved.
+stages:
+  - deploy
+maturity: verify
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/security_and_compliance/index
+owner: jdoe
+status: draft
+x-fixture: true

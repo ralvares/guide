@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../schemas/audience.schema.json
+name: Alt CISO / head of security
+group: executive
+cares_about:
+  - Alt Lower and measurable risk
+  - Alt Regulatory exposure and board reporting
+  - Alt Budget, consolidation, total cost
+speak_in: Alt Risk, outcomes, timelines and money. One number beats ten features.
+avoid: Alt CLI commands, YAML, product internals, feature lists.
+first_demo_minutes: 5
+owner: jdoe
+status: draft

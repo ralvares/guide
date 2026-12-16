@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Alt Hybrid post-quantum TLS key exchange
+summary: Alt Negotiates hybrid X25519MLKEM768 over TLS 1.3 by default with capable clients on OpenShift 4.22.
+stages:
+  - platform
+maturity: verify
+since: "4.22"
+docs: https://access.redhat.com/security/pqc/openshift
+owner: jdoe
+status: draft
+x-fixture: true

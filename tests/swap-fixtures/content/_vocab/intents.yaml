@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../schemas/vocab-intents.schema.json
+- key: what-is-it
+  label: Alt What is it
+  description: Alt Plain-language concept and scope.
+- key: why-it-matters
+  label: Alt Why it matters
+  description: Alt Business risk and urgency behind the question.
+- key: how-it-works
+  label: Alt How it works
+  description: Alt Technical mechanics across lifecycle stages.
+- key: how-to-prove
+  label: Alt How to prove it
+  description: Alt Evidence, reports and audit artefacts.
+- key: how-to-roll-out
+  label: Alt How to roll it out
+  description: Alt Implementation effort and day-2 operations.
+- key: cost-and-consolidation
+  label: Alt Cost and consolidation
+  description: Alt Budget impact, licensing and tool consolidation.
+- key: comparison
+  label: Alt Comparison
+  description: Alt How it compares with existing customer tools.
+- key: limits
+  label: Alt Limits
+  description: Alt Honest gaps, failure modes and partner territory.
+- key: compliance
+  label: Alt Compliance
+  description: Alt Mapping to frameworks and regional regulations.
+- key: whats-new
+  label: Alt What's new
+  description: Alt Recent version changes and maturity updates.

@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Alt Multi-cluster governance policy distribution
+summary: Alt Places configuration and security policies across cluster sets grouped in PolicySets.
+stages:
+  - platform
+maturity: verify
+docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.15/html-single/governance/index
+owner: jdoe
+status: draft
+x-fixture: true

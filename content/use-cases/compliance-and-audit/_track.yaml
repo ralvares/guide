@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../schemas/track.schema.json
+order: 7
+name: Compliance & Audit
+quote: We're being audited.
+primer: "Compliance means proving, to someone outside the team, that required controls are in place and stay in place.
+  Auditors care about three things: the **requirement** (which framework, which clause), the **evidence** (a report, a
+  log, a configuration), and **continuity** (that it was true last month too, not only on audit day). Tools can check
+  configuration; they cannot make the organisation compliant on their own."
+owner: jdoe
+status: draft

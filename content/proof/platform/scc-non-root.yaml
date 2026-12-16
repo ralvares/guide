@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+title: Secure by default - why this third-party app will not run as root
+capabilities: [workload-privilege-guardrails]
+lab: scc-non-root
+minutes: 7
+audiences: [platform-engineer, developer, security-architect, ciso]
+environment:
+  needs: Any OpenShift 4 cluster; project admin. Cluster-admin only if you show the anyuid exception.
+setup:
+  - oc new-project scc-demo
+steps:
+  - say: This is a typical vendor image that wants root and port 80. Watch what the platform does by default.
+    do: |
+      oc create deployment vendor-app --image=registry.access.redhat.com/ubi9/python-311 -- python3 -m http.server 80
+      oc logs -l app=vendor-app --tail=50
+    show: The container cannot bind port 80.
+    expect: CrashLoopBackOff with PermissionError
+  - say: Even asking for root explicitly is refused.
+    do: |
+      oc patch deployment vendor-app --type=json -p='[{"op":"add","path":"/spec/template/spec/securityContext","value":{"runAsUser":0}}]'
+      oc get events --sort-by=.lastTimestamp | grep vendor-app | tail -n 5
+    show: The restricted policy rejects UID 0.
+    expect: invalid UID range / runAsUser error
+  - say: If the business accepts the risk, the exception is explicit, approved and auditable, not silent.
+    do: |
+      oc annotate namespace scc-demo openshift.io/risk-accepted.vendor-app="Requires anyuid for privileged port" openshift.io/risk-accepted-approved-by.vendor-app="InfoSec Team" --overwrite
+      oc get ns scc-demo -o yaml | grep risk-accepted
+    show: Who accepted what, recorded on the platform.
+    expect: the two annotations
+proof: Containers run without root by default; any exception is a visible, approved decision.
+if_it_fails:
+  - "The pod starts: the cluster or project already grants anyuid; check with 'oc get scc' and use a fresh project."
+cleanup:
+  - oc delete project scc-demo --wait=false
+evidence: "Port 80 start and runAsUser=0 fail under restricted; after anyuid grant pod runs as UID 0 illustrating risky exception."
+owner: jdoe
+status: draft

@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Alt SBOM
+aliases:
+  - Alt Software Bill of Materials
+definition: Alt A structured inventory of every software component and dependency bundled inside an application or container image.
+see_also:
+  - alt-vex
+  - alt-cve
+owner: jdoe
+status: draft

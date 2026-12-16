@@ -1,0 +1,3 @@
+# yaml-language-server: $schema=../../schemas/vocab-tags.schema.json
+- key: fixture
+  label: Alt Fixture

@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Compliance Operator
+short: Compliance Operator
+summary: Automates platform and node compliance scans and remediations on OpenShift clusters.
+upstream:
+  - ComplianceAsCode
+  - OpenSCAP
+docs: https://docs.okd.io/4.20/security/compliance_operator/co-scans/compliance-operator-supported-profiles.html
+owner: jdoe
+status: draft

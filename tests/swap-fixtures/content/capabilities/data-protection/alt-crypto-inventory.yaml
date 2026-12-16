@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Alt Crypto inventory
+concept: Alt [FIXTURE] concept
+features:
+  - alt-ocp/alt-tls-security-profiles
+owner: jdoe
+status: draft
+x-fixture: true

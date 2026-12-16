@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../schemas/vocab-components.schema.json
+- key: linux-kernel
+  label: Alt Linux kernel
+  kind: kernel
+- key: log4j-core
+  label: Alt Apache Log4j core
+  kind: library
+  purl: pkg:maven/org.apache.logging.log4j/log4j-core
+- key: openssl
+  label: Alt OpenSSL
+  kind: library
+- key: runc
+  label: Alt runc
+  kind: platform

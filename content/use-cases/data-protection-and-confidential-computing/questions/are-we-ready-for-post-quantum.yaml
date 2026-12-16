@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Are we ready for post-quantum cryptography?
+answer: OpenShift 4.22 already negotiates hybrid post-quantum key exchange (X25519MLKEM768) over TLS 1.3 by default; your remaining work is cryptographic inventory and long-lived secrets.
+capabilities: [post-quantum-key-exchange, crypto-agility, crypto-inventory]
+intent: whats-new
+difficulty: intermediate
+owner: jdoe
+status: draft

@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../schemas/track.schema.json
+order: 5
+name: Alt Identity & Access
+quote: Alt Too many people and services have too much access.
+primer: "Alt Two kinds of identities act on a cluster: **people** (admins, developers, auditors) and **workloads**
+  (pods, pipelines, operators, AI agents). Most breaches abuse one of them: a stolen admin token, a service account with
+  far more rights than it needs, a secret copied into a config file. The goal is least privilege for both, short-lived
+  credentials, and a record of who did what."
+owner: jdoe
+status: draft

@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Alt Who actually has cluster-admin today?
+answer: Alt Review effective permissions for users, groups and service accounts in ACS and enforce an approved
+  allow-list with a Compliance Operator CustomRule.
+capabilities:
+  - alt-privilege-review
+intent: how-to-prove
+difficulty: basic
+owner: jdoe
+status: draft

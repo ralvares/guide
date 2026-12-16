@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Alt Red Hat Trusted Profile Analyzer
+short: Alt TPA
+summary: Alt Stores and analyzes SPDX and CycloneDX SBOMs and cross-references them with CVEs and VEX.
+upstream:
+  - Trustification
+  - GUAC
+docs: https://access.redhat.com/products/red-hat-trusted-profile-analyzer
+owner: jdoe
+status: draft

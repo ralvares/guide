@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../schemas/track.schema.json
+order: 4
+name: Alt Segmentation & Isolation
+quote: Alt Workloads that should be separate are mixed.
+primer: "Alt By default, every pod in a Kubernetes cluster can talk to every other pod, and workloads of different trust
+  levels can land on the same node. Segmentation limits the blast radius: if one workload is compromised, the attacker
+  should not be able to reach the payment system, the database or the cluster API. It works in layers: **where** a
+  workload runs (nodes), **who** it can talk to (network), and **how strongly** it is isolated from its neighbours
+  (runtime)."
+owner: jdoe
+status: draft

@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Alt Red Hat Hardened Images
+short: Alt Hardened Images
+summary: Alt Minimal, frequently rebuilt base images with fewer packages and a smaller attack surface.
+upstream:
+  - Project Hummingbird
+docs: https://www.redhat.com/en/products/hardened-images
+owner: jdoe
+status: draft

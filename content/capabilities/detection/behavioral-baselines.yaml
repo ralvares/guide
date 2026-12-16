@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Behavioral baselines
+concept: Learn the normal process activity inside each container and lock the baseline so unexpected shells, tools or
+  privilege escalations raise violations.
+features:
+  - rhacs/process-baselines
+outcomes:
+  risk: "[FIXTURE] risk"
+  metric: "[FIXTURE] metric"
+  effort: "[FIXTURE] effort"
+  money: "[FIXTURE] money"
+owner: jdoe
+status: draft
+x-fixture: true

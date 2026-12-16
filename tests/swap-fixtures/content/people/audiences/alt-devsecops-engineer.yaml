@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../schemas/audience.schema.json
+name: Alt DevSecOps engineer
+group: practitioner
+cares_about:
+  - Alt Pipeline gates and signing
+  - Alt Policy as code
+  - Alt Actionable feedback to developers
+speak_in: Alt [FIXTURE] speak_in
+avoid: Alt [FIXTURE] avoid
+owner: jdoe
+status: draft
+x-fixture: true

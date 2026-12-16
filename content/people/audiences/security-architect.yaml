@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../schemas/audience.schema.json
+name: Security architect
+group: practitioner
+cares_about:
+  - Reference architecture and zero trust
+  - Segmentation model
+  - Integration with existing tools
+speak_in: "[FIXTURE] speak_in"
+avoid: "[FIXTURE] avoid"
+owner: jdoe
+status: draft
+x-fixture: true

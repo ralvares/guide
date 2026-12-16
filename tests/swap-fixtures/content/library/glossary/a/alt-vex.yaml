@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Alt VEX
+aliases:
+  - Alt Vulnerability Exploitability eXchange
+  - Alt CSAF VEX
+definition: Alt A machine-readable statement from a vendor explaining whether a known CVE actually affects a specific
+  product version.
+see_also:
+  - alt-cve
+  - alt-sbom
+owner: jdoe
+status: draft

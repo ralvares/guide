@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Alt Minimal hardened base images
+summary: Alt Provides minimal, frequently rebuilt base images to reduce package count and baseline CVE exposure.
+stages:
+  - build
+maturity: verify
+docs: https://www.redhat.com/en/products/hardened-images
+owner: jdoe
+status: draft
+x-fixture: true

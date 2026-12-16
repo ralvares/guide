@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Alt CustomRule cluster-admin allow-list
+summary: Alt Evaluates CEL-based custom rules to audit cluster-admin grants against an approved allow-list.
+stages:
+  - platform
+maturity: verify
+docs: https://docs.okd.io/4.20/security/compliance_operator/co-scans/compliance-operator-supported-profiles.html
+owner: jdoe
+status: draft
+x-fixture: true

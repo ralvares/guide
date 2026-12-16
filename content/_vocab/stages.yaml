@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../schemas/vocab-stages.schema.json
+- key: source
+  label: Source
+  description: Code and declared dependencies before an image is built.
+- key: build
+  label: Build
+  description: An image being produced and verified in CI.
+- key: at-rest
+  label: At rest
+  description: An image stored in a registry, not running anywhere.
+- key: deploy
+  label: Deploy
+  description: A workload being admitted to a cluster.
+- key: runtime
+  label: Runtime
+  description: Workloads running and communicating on the cluster.
+- key: platform
+  label: Platform
+  description: Nodes, operating system and cluster configuration.
+- key: evidence
+  label: Evidence
+  description: Records, reports and logs produced for auditors and responders.

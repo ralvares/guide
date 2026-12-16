@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Alt Effective RBAC privilege view
+summary: Alt Shows users, groups and service accounts with their effective cluster and namespace permissions.
+stages:
+  - runtime
+maturity: verify
+docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
+owner: jdoe
+status: draft
+x-fixture: true

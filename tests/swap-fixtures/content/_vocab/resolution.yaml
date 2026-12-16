@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../schemas/vocab-resolution.schema.json
+- key: automatic
+  label: Alt Automatic
+  description: Alt A Compliance Operator rule checks it automatically.
+- key: via-product
+  label: Alt Via product
+  description: Alt A portfolio product feature covers it.
+- key: process
+  label: Alt Process
+  description: Alt The customer runs the process; the platform helps produce evidence.

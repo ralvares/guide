@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../../../schemas/news.schema.json
+title: "Alt Copy Fail (CVE-2026-31431): Linux kernel privilege escalation"
+date: 2026-04-15
+shelf_life_days: 300
+topics:
+  - alt-ai-found-vulnerabilities
+cves:
+  - CVE-2026-99999
+heat: high
+what_happened: |
+  Alt [FIXTURE] what_happened
+why_customers_care: |
+  Alt [FIXTURE] why_customers_care
+they_will_ask:
+  - Alt Are Red Hat products affected by Copy Fail (CVE-2026-31431)?
+  - Alt How do we check our nodes and workloads?
+answer_with:
+  capabilities:
+    - alt-behavioral-baselines
+    - alt-platform-vulnerability-management
+    - alt-policy-distribution
+talk_track_30s: Alt [FIXTURE] talk_track_30s
+sources:
+  - https://access.redhat.com/security/cve/CVE-2026-31431
+owner: jdoe
+status: draft
+x-fixture: true

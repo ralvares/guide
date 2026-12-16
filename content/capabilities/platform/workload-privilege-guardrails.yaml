@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Workload privilege guardrails
+concept: Prevent containers from running as root or escalating privileges by default, requiring explicit, auditable
+  exceptions when justified.
+features:
+  - ocp/scc-restricted
+labs:
+  - scc-non-root
+owner: jdoe
+status: draft

@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../schemas/track.schema.json
+order: 10
+name: Alt Resilience & Recovery
+quote: Alt Can we rebuild after a ransomware hit?
+primer: "Alt Resilience is the ability to keep operating, or recover fast, after something breaks, whether that is
+  ransomware, a bad change or a lost data centre. Regulations such as DORA make this an explicit obligation for
+  financial entities. On OpenShift, recovery rests on two ideas: everything that defines the platform and applications
+  lives in Git, and the data that cannot be rebuilt is backed up somewhere the attacker cannot reach."
+owner: jdoe
+status: draft

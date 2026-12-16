@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../schemas/track.schema.json
+order: 6
+name: Alt Threat Detection & Forensics
+quote: Alt We had an incident and couldn't investigate.
+primer: "Alt Prevention eventually fails, so the question becomes: how fast do we notice, how fast do we contain, and
+  can we explain afterwards what happened? Containers help here. A container normally runs a small, predictable set of
+  processes, so anything outside that set (a shell, a package manager, a miner) stands out. The evidence sits in three
+  places: **process activity** inside containers, **API activity** against the cluster (audit logs), and **network
+  activity** between workloads."
+owner: jdoe
+status: draft

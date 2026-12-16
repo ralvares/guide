@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../schemas/audience.schema.json
+name: Alt Director or head of platform / IT
+group: executive
+cares_about:
+  - Alt Delivery speed
+  - Alt Operational cost and team effort
+  - Alt Vendor consolidation and outages avoided
+speak_in: Alt [FIXTURE] speak_in
+avoid: Alt [FIXTURE] avoid
+first_demo_minutes: 5
+owner: jdoe
+status: draft
+x-fixture: true

@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: CVE
+aliases: [Common Vulnerabilities and Exposures]
+definition: A publicly catalogued identifier for a known security flaw in a piece of software.
+see_also: [vex, sbom]
+owner: jdoe
+status: draft

@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schemas/track.schema.json
+order: 8
+name: Alt Multi-cluster Governance
+quote: Alt Too many clusters, each one different.
+primer: Alt One well-secured cluster is easy; fifty clusters across data centres, clouds and edge sites drift apart
+  within weeks. Governance means defining security once, applying it everywhere, detecting drift, and showing the whole
+  fleet's status in one place.
+owner: jdoe
+status: draft

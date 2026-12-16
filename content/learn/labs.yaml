@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../schemas/labs.schema.json
+- key: rbac-built-in-roles
+  title: RBAC with built-in roles
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b2.adoc
+  level: basic
+  audiences: [platform-engineer, security-engineer]
+  minutes: 20
+  lab_status: ready
+- key: scc-non-root
+  title: Why this third-party app fails (SCC and non-root)
+  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b3.adoc
+  level: basic
+  audiences: [platform-engineer, developer]
+  lab_status: ready

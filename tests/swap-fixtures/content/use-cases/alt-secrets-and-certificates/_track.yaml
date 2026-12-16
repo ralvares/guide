@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../schemas/track.schema.json
+order: 11
+name: Alt Secrets & Certificates
+quote: Alt Our secrets are in config files and certificates keep expiring.
+primer: "Alt A Kubernetes Secret is only base64-encoded, not encrypted, and anyone with read access to it sees the
+  value. Most organisations already have a vault (HashiCorp Vault, AWS Secrets Manager, Azure Key Vault) and want it to
+  stay the source of truth. Certificates are the other half: expired certificates cause outages, and manual renewal does
+  not scale."
+owner: jdoe
+status: draft

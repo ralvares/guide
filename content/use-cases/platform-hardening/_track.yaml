@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schemas/track.schema.json
+order: 9
+name: Platform Hardening
+quote: Is the platform itself secure?
+primer: "The platform is the foundation every workload trusts. OpenShift ships hardened by default: an immutable host OS
+  (RHCOS), workloads denied root and host access unless explicitly allowed, and a managed update path. The SA's job is
+  to explain what is already secure by default, and which knobs a regulated customer will want to tighten."
+owner: jdoe
+status: draft

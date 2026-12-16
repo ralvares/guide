@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../../schemas/controls.schema.json
+- key: RA-5
+  title: Alt Vulnerability Monitoring and Scanning
+  hub: alt-vulnerability-management
+  relation: equal
+- key: SI-2
+  title: Alt Flaw Remediation
+  hub: alt-vulnerability-management
+  relation: equal

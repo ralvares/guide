@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../schemas/vocab-maturity.schema.json
+- key: ga
+  label: Alt GA
+  color: green
+  guidance: Alt Sell it
+- key: tech-preview
+  label: Alt Tech Preview
+  color: orange
+  guidance: Alt Show it, don't promise it
+- key: dev-preview
+  label: Alt Dev Preview
+  color: purple
+  guidance: Alt Early look only; not supported for production
+- key: verify
+  label: Alt Verify
+  color: grey
+  guidance: Alt Check with the product team

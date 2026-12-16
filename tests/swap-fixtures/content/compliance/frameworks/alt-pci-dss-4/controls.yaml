@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../../schemas/controls.schema.json
+- key: "6.3"
+  title: Alt Security vulnerabilities are identified and addressed
+  hub: alt-vulnerability-management
+  relation: intersects
+- key: "11.3"
+  title: Alt External and internal vulnerabilities are regularly identified, prioritized, and addressed
+  hub: alt-vulnerability-management
+  relation: intersects

@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: What stops a container from becoming root on the node?
+answer: OpenShift enforces Security Context Constraints and restricted Pod Security Admission by default so containers cannot run as root unless an explicit exception is granted.
+capabilities: [workload-privilege-guardrails]
+intent: how-it-works
+difficulty: basic
+owner: jdoe
+status: draft

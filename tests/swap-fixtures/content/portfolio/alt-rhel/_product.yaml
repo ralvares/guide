@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Alt Red Hat Enterprise Linux
+short: Alt RHEL
+summary: Alt Enterprise Linux operating system with system-wide cryptographic policies including post-quantum algorithms.
+docs: https://access.redhat.com/security/pqc/rhel
+vex_match:
+  - cpe:/o:redhat:enterprise_linux:9
+  - cpe:/o:redhat:enterprise_linux:10
+owner: jdoe
+status: draft

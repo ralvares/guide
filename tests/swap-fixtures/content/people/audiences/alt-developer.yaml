@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../schemas/audience.schema.json
+name: Alt Application developer
+group: practitioner
+cares_about:
+  - Alt Not being slowed down
+  - Alt Clear fixes
+  - Alt Golden paths
+speak_in: Alt [FIXTURE] speak_in
+avoid: Alt [FIXTURE] avoid
+owner: jdoe
+status: draft
+x-fixture: true

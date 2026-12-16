@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../../../schemas/segment.schema.json
+name: "Financial Services"
+hint: "Banks, insurers, central banks, payments"
+classification: "By business, not legal form. A central bank is FSI."
+owner: jdoe
+status: draft

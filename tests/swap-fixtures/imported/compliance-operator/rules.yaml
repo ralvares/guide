@@ -1,0 +1,20 @@
+# source: https://docs.redhat.com/en/documentation/red_hat_openshift/4.21/secure-compliance_crd_rule
+# source_version: fixture
+# imported: 2026-01-01
+# license: BSD-3-Clause
+# checksum: sha256:52c89227a562fb3f2b572d565e6587bd17a8bd6082c4e4da340d291a9e52a319
+- name: api-server-api-priority-gate-enabled
+  title: Enable API priority and fairness gate on the API server
+  severity: medium
+  description: Ensures API server priority and fairness gate is enabled.
+  rationale: Protects API server stability under load.
+  manual: false
+  remediation: true
+  profiles:
+    - ocp4-pci-dss
+    - ocp4-moderate
+  controls:
+    PCI-DSS:
+      - Req-6.3
+    NIST-800-53:
+      - RA-5

@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+title: Alt Extra Demo Copy
+capabilities:
+  - alt-risk-based-prioritization
+lab: alt-rbac-built-in-roles
+minutes: 6
+audiences:
+  - alt-ciso
+  - alt-platform-engineer
+  - alt-security-architect
+  - alt-risk-compliance
+environment:
+  needs: Alt Any OpenShift 4 cluster; a user who can create projects and role bindings in them.
+setup:
+  - oc new-project rbac-demo
+steps:
+  - say: Alt Most access incidents are ordinary over-permission, not clever attacks. OpenShift ships graduated roles so
+      nobody needs cluster-admin.
+    do: oc create rolebinding dev-view --clusterrole=view --user=dev-user
+    show: Alt The binding uses a built-in role; no custom YAML.
+    expect: Alt rolebinding created
+  - say: Alt Let's ask the platform what this person can do, without logging in as them.
+    do: |
+      oc auth can-i get pods --as=dev-user
+      oc auth can-i create deployment --as=dev-user
+    show: Alt Read is allowed, change is not.
+    expect: Alt yes, then no
+  - say: Alt Promote to edit. They can now deploy, but still cannot grant themselves more rights.
+    do: |
+      oc delete rolebinding dev-view
+      oc create rolebinding dev-edit --clusterrole=edit --user=dev-user
+      oc auth can-i create rolebinding --as=dev-user
+    show: Alt The escalation path stops before permissions can be changed.
+    expect: Alt no
+  - say: Alt Service accounts start with nothing.
+    do: |
+      oc create sa app-sa
+      oc auth can-i list secrets --as=system:serviceaccount:rbac-demo:app-sa
+    show: Alt Default restraint for workloads.
+    expect: Alt no
+proof: Alt Access follows documented built-in tiers, and every grant is checkable without logging in as the user.
+if_it_fails:
+  - "'Forbidden' creating the binding: your own user lacks admin on the project; use a project you created."
+cleanup:
+  - oc delete project rbac-demo --wait=false
+evidence: "'oc auth can-i' shows view read-only, edit mutates without RBAC changes, admin adds RoleBinding and secret
+  management."
+owner: jdoe
+status: draft
