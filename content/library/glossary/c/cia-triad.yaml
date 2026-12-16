@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: CIA Triad (Confidentiality, Integrity, Availability)
+aliases:
+  - CIA Triad
+  - Confidentiality Integrity Availability
+category: fundamentals
+definition: >-
+  The three core goals of all security: Confidentiality (only authorized people can read data), Integrity
+  (nobody secretly changes data or code), and Availability (systems stay up and responsive even under attack
+  or heavy load).
+analogy: >-
+  Sending a bank transfer: Confidentiality means nobody reads your balance, Integrity means nobody changes
+  $100 to $10,000, and Availability means the bank is actually open when you need your money.
+see_also:
+  - risk
+  - encryption-states
+  - rpo-rto
+owner: ralvares
+status: draft

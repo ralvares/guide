@@ -3,15 +3,15 @@ order: 7
 name: Threat Detection & Forensics
 quote: We had an incident and couldn't investigate.
 primer: >-
-  Even the strongest locks eventually face a determined intruder, so security needs a great alarm system and security
-  cameras. Containers have a secret superpower here: unlike a general-purpose server that runs hundreds of random
-  programs, a container normally runs **only one or two exact processes**.
+  Even the strongest locks eventually face a determined intruder, so security needs a great alarm system and
+  security cameras. Containers have a secret superpower here: unlike a general-purpose server that runs
+  hundreds of random programs, a container normally runs **only one or two exact processes**.
 
 
   Think of it like a small bank vault where only the same two employees ever walk in. Once you lock that list
-  (**behavioral baseline**), anyone else opening a shell or running a cryptominer triggers an alarm in seconds — and
-  leaves behind **three crystal-clear camera recordings**: exact container processes, Kubernetes API audit logs (who did
-  what), and network flow history.
+  (**behavioral baseline**), anyone else opening a shell or running a cryptominer triggers an alarm in seconds
+  — and leaves behind **three crystal-clear camera recordings**: exact container processes, Kubernetes API
+  audit logs (who did what), and network flow history.
 featured_for:
   - fsi
   - telco
@@ -24,18 +24,22 @@ labs:
   - anomaly-and-alerting-rules
   - advanced-audit-logs-threat-detection
 segment_notes:
-  fsi: DORA requires rapid incident detection, classification and forensic reporting within strict hours — highlight ACS
-    process lineage + SIEM forwarding.
+  fsi: >-
+    DORA requires rapid incident detection, classification and forensic reporting within strict hours —
+    highlight ACS process lineage + SIEM forwarding.
 story:
   headline: Spot container intrusions in seconds and hand your SOC the full movie, not just a blurry alert.
-  today: When a pod is deleted or restarts, forensic evidence vanishes and generic host agents drown the SOC in false
-    positives.
+  today: >-
+    When a pod is deleted or restarts, forensic evidence vanishes and generic host agents drown the SOC in
+    false positives.
   if_nothing_changes: Attackers live inside clusters undetected and incident responders cannot reconstruct what happened.
-  after: ACS behavioral baselines, runtime containment, OpenShift API audit logs and NetObserv feed high-fidelity,
+  after: >-
+    ACS behavioral baselines, runtime containment, OpenShift API audit logs and NetObserv feed high-fidelity,
     MITRE-mapped alerts directly into your existing SIEM.
 discovery:
-  - ask: If someone opened an interactive shell inside a production pod right now, would your SOC see it and know which user
-      did it?
+  - ask: >-
+      If someone opened an interactive shell inside a production pod right now, would your SOC see it and know
+      which user did it?
     listen_for: Only host-level EDR, no Kubernetes user attribution, logs disappear when pods restart
     leads_to:
       - threat-detection-and-forensics/detect-shell-or-secret-read
@@ -45,7 +49,9 @@ objections:
     audiences:
       - ciso
       - security-engineer
-    reply: Keep your SIEM — ACS and OpenShift Logging feed it directly with Kubernetes-aware context (namespace, deployment,
-      user, process tree) that host-only EDR cannot see.
+    reply: >-
+      Keep your SIEM — ACS and OpenShift Logging feed it directly with Kubernetes-aware context (namespace,
+      deployment, user, process tree) that host-only EDR cannot see.
 owner: ralvares
 status: draft
+category: detect-and-govern

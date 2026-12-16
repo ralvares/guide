@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Blast Radius
+aliases:
+  - Containment
+  - Fault Isolation
+category: fundamentals
+definition: >-
+  How much of your business gets hurt if one container, account or cluster is compromised. Network
+  segmentation, non-root SCCs, separate namespaces and Hosted Control Planes shrink the blast radius to a
+  single small box.
+analogy: >-
+  Submarines have watertight bulkheads — if one compartment floods, you seal the hatch so the rest of the ship
+  keeps sailing.
+see_also:
+  - defense-in-depth
+  - lateral-movement
+  - hosted-control-planes
+owner: ralvares
+status: draft

@@ -14,3 +14,7 @@ see_also:
   - byok-hyok
 owner: ralvares
 status: draft
+category: architecture
+analogy: >-
+  A locked armored glovebox inside the processor itself so even the server’s landlord cannot see what numbers
+  are being calculated.

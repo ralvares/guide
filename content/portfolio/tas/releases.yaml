@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../../../schemas/releases.schema.json
+product: tas
+updated: "2026-12-16"
+releases:
+  - version: "1.5"
+    status: current
+    released: "2026"
+    headline: "New visual RHTAS Console (GA), Go-based PQC-ready tufcli with HSM/KMS backends, Cosign v3 verification, and RHEL host deployment."
+    summary: >
+      Red Hat Trusted Artifact Signer (RHTAS) 1.5 makes enterprise cryptographic signing far easier
+      to operate and audit: a brand-new visual RHTAS Console replaces the legacy Rekor Search UI,
+      `tufcli` replaces `tuftool` with enterprise signing backends ready for post-quantum crypto,
+      and full RHTAS stacks can now run on RHEL hosts as well as OpenShift.
+    highlights:
+      - title: "Red Hat Trusted Artifact Signer Console (GA)"
+        kind: new
+        what_changed: >
+          Introduces a generally available, centralized visual console managed by the RHTAS operator
+          that replaces the legacy Rekor Search UI and displays certificate health, signing
+          activity, and artifact verification records in one place.
+        why_it_matters: >
+          Auditors and security leads can visually inspect signing provenance and certificate health
+          without running raw CLI queries against Rekor transparency logs.
+        source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/html/release_notes/index
+      - title: "tufcli Replaces tuftool with Enterprise Signing Backends (PQC-Ready)"
+        kind: security
+        what_changed: >
+          Migrates TUF (The Update Framework) root and repository management to native Go-based
+          `tufcli` (`go-tuf`) with enterprise cryptographic signing backends instead of plaintext
+          file keys, laying the technical groundwork for post-quantum cryptography.
+        why_it_matters: >
+          Meets strict European financial and government key-protection policies where root trust
+          material must never sit as flat files on disk.
+        source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/html/release_notes/index
+      - title: "Cosign v3 Bundle Verification & RHEL Host Deployment"
+        kind: enhanced
+        what_changed: >
+          Adds Cosign v3 bundle-format verification in the policy controller and enables deploying
+          the full Fulcio, Rekor, TUF, and Timestamp Authority stack directly onto RHEL hosts
+          managed via Cockpit in addition to OpenShift.
+        why_it_matters: >
+          Lets sovereign or hybrid customers run a shared corporate signing authority even outside
+          OpenShift clusters while enforcing modern Cosign v3 attestations inside OpenShift.
+        source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/html/release_notes/index
+      - title: "AI Agent Card Signing & PKCS#11 HSM Support"
+        kind: tech-preview
+        what_changed: >
+          Introduces Technology Preview `rh-sigstore-a2a` tooling for signing/verifying AI Agent
+          Cards alongside PKCS#11 Hardware Security Module (HSM) signing support for Fulcio and
+          CTLog.
+        why_it_matters: >
+          Addresses two emerging European CISO priorities at once: hardware-backed sovereign signing
+          keys and cryptographic trust for agentic AI workflows.
+        source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/html/release_notes/index
+    deprecations:
+      - item: "Legacy Rekor Search UI & tuftool CLI"
+        impact: "Superseded by the new GA RHTAS Console and native Go `tufcli`."
+        replacement: "RHTAS Console & `tufcli`"
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/html/release_notes/index

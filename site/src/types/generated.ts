@@ -693,6 +693,7 @@ export interface BuiltCatalog {
     name: string;
     quote: string;
     order: number;
+    category?: 'see-and-prevent' | 'protect-and-isolate' | 'detect-and-govern' | 'sovereignty-resilience-ai';
     featured_for?: string[];
     question_count: number;
   }[];
@@ -1094,9 +1095,10 @@ export interface BuiltDemoPage {
 export interface BuiltFlashcards {
   cards: {
     id: string;
-    deck: 'objection' | 'question' | 'glossary' | 'limit';
+    deck: 'fundamentals' | 'glossary' | 'objection' | 'question' | 'limit';
     prompt: string;
     answer: string;
+    analogy?: string;
     talk_track?: string;
     hint?: string;
     track_id?: string;
@@ -1338,6 +1340,8 @@ export interface BuiltGlossary {
     term: string;
     aliases?: string[];
     definition: string;
+    analogy?: string;
+    category?: 'fundamentals' | 'platform' | 'compliance' | 'architecture';
     see_also?: string[];
     /**
      * This interface was referenced by `undefined`'s JSON-Schema definition
@@ -1356,6 +1360,10 @@ export interface BuiltGlossary {
           title: string;
           url: string;
         }[]
+      | 'fundamentals'
+      | 'platform'
+      | 'compliance'
+      | 'architecture'
       | undefined;
   }[];
 }
@@ -1402,6 +1410,28 @@ export interface BuiltGraph {
   rules: {};
   techniques: {};
   vex: {};
+}
+
+// Source: schemas/built/labs-page.schema.json
+export interface BuiltLabs {
+  labs: {
+    key: string;
+    title: string;
+    url: string;
+    level: 'basic' | 'intermediate' | 'advanced';
+    audiences?: string[];
+    minutes?: number;
+    lab_status: 'ready' | 'wip';
+    summary?: string;
+    goal?: string;
+    analogy?: string;
+    steps?: {
+      title: string;
+      why: string;
+      command?: string;
+      expect: string;
+    }[];
+  }[];
 }
 
 // Source: schemas/built/markdown-page.schema.json
@@ -3788,6 +3818,12 @@ export interface BuiltPortfolio {
     feature_count: number;
     capability_count: number;
     offerings?: string[];
+    latest_release?: {
+      version: string;
+      status: string;
+      headline: string;
+      release_count: number;
+    };
     features?: {
       id: string;
       name: string;
@@ -3910,6 +3946,48 @@ export interface BuiltProductPage {
     features: string[];
   }[];
   tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+  tracks?: {
+    id: string;
+    name: string;
+    quote: string;
+    question_count: number;
+  }[];
+  questions?: {
+    id: string;
+    slug: string;
+    track: string;
+    track_name: string;
+    text: string;
+    answer: string;
+    say_it_like_this?: string;
+  }[];
+  included_operators?: {
+    id: string;
+    name: string;
+    short: string;
+    summary: string;
+    feature_count: number;
+  }[];
+  releases?: {
+    version: string;
+    status: 'current' | 'eus' | 'previous' | 'upcoming';
+    released?: string;
+    headline: string;
+    summary: string;
+    highlights: {
+      title: string;
+      kind: 'new' | 'enhanced' | 'security' | 'tech-preview' | 'deprecated' | 'removed';
+      what_changed: string;
+      why_it_matters: string;
+      source: string;
+    }[];
+    deprecations?: {
+      item: string;
+      impact: string;
+      replacement: string;
+    }[];
+    release_notes_url: string;
+  }[];
   /**
    * This interface was referenced by `BuiltProductPage`'s JSON-Schema definition
    * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -4010,6 +4088,48 @@ export interface BuiltProductPage {
     | 'included-operator'
     | 'add-on-product'
     | 'partner-ecosystem'
+    | {
+        id: string;
+        name: string;
+        quote: string;
+        question_count: number;
+      }[]
+    | {
+        id: string;
+        slug: string;
+        track: string;
+        track_name: string;
+        text: string;
+        answer: string;
+        say_it_like_this?: string;
+      }[]
+    | {
+        id: string;
+        name: string;
+        short: string;
+        summary: string;
+        feature_count: number;
+      }[]
+    | {
+        version: string;
+        status: 'current' | 'eus' | 'previous' | 'upcoming';
+        released?: string;
+        headline: string;
+        summary: string;
+        highlights: {
+          title: string;
+          kind: 'new' | 'enhanced' | 'security' | 'tech-preview' | 'deprecated' | 'removed';
+          what_changed: string;
+          why_it_matters: string;
+          source: string;
+        }[];
+        deprecations?: {
+          item: string;
+          impact: string;
+          replacement: string;
+        }[];
+        release_notes_url: string;
+      }[]
     | undefined;
 }
 

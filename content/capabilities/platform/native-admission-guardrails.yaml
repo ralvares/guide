@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Kubernetes-native admission guardrails (ValidatingAdmissionPolicy)
+concept: >-
+  Enforce organization-wide deployment rules directly inside the Kubernetes API server using CEL expressions —
+  no extra webhook server to maintain, patch or become a single point of failure.
+delivery_mode: platform
+solution_layers:
+  process: >-
+    Agree on clear platform guardrails (for example required owner labels, forbidden hostPath mounts, approved
+    registries) and roll them out in warn/audit mode before blocking.
+  architecture: >-
+    Use native in-process ValidatingAdmissionPolicy for fast, zero-dependency Kubernetes rules; reserve
+    external admission engines (Gatekeeper/RHACS) for fleet-wide compliance reporting or CVE/signature checks.
+  platform: >-
+    OpenShift enforces ValidatingAdmissionPolicy (CEL) and Pod Security Admission natively inside
+    kube-apiserver.
+  products: >-
+    ACM distributes policies consistently across fleets; RHACS adds CVE, signature and runtime-aware admission
+    gates.
+features:
+  - ocp/validating-admission-policy
+  - ocp/pod-security-admission
+hubs:
+  - hub: configuration-hardening
+    coverage: full
+  - hub: platform-compliance
+    coverage: partial
+outcomes:
+  risk: >-
+    Blocks misconfigured or risky deployments at the API door without adding fragile third-party webhook
+    bottlenecks.
+  metric: 100% of API admission policy checks evaluated in-process with zero external webhook latency.
+  effort: Standard Kubernetes YAML + CEL expressions managed cleanly via GitOps.
+  money: >-
+    Included natively in OpenShift — eliminates separate webhook infrastructure for standard Kubernetes
+    guardrails.
+tags:
+  - compliance
+  - containers
+owner: ralvares
+status: draft

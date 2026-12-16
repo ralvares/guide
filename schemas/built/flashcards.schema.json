@@ -24,14 +24,16 @@
           "deck": {
             "type": "string",
             "enum": [
+              "fundamentals",
+              "glossary",
               "objection",
               "question",
-              "glossary",
               "limit"
             ]
           },
           "prompt": { "type": "string" },
           "answer": { "type": "string" },
+          "analogy": { "type": "string" },
           "talk_track": { "type": "string" },
           "hint": { "type": "string" },
           "track_id": { "type": "string" },

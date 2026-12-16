@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Vertical Pod Autoscaler (VPA), ResourceQuotas & LimitRanges
+summary: >-
+  Protects cluster availability (the "A" in CIA triad) by right-sizing container CPU/memory automatically via
+  VPA and capping namespace consumption via ResourceQuotas/LimitRanges so one runaway or malicious pod cannot
+  starve other workloads.
+stages:
+  - deploy
+  - runtime
+  - platform
+maturity: ga
+since: '4.12'
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/nodes/automatically-adjusting-pod-resource-levels-with-the-vertical-pod-autoscaler
+owner: ralvares
+status: draft

@@ -13,3 +13,7 @@ see_also:
   - confidential-computing
 owner: ralvares
 status: draft
+category: architecture
+analogy: >-
+  Putting a locked safe inside a rented storage unit where ONLY you carry the safe combination — the storage
+  manager cannot open it even if ordered to.

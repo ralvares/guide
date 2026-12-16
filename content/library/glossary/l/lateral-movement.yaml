@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Lateral Movement
+aliases:
+  - East-West Movement
+category: fundamentals
+definition: >-
+  What attackers do AFTER breaking into one low-value app: they quietly scan internal networks and hop from
+  pod to pod looking for databases, secrets or admin credentials. NetworkPolicies and Service Mesh block
+  lateral movement.
+analogy: >-
+  A burglar breaks into an unlocked ground-floor supply closet, then walks down every office hallway trying
+  door handles until they find the finance office.
+see_also:
+  - blast-radius
+  - zero-trust
+  - anp
+owner: ralvares
+status: draft

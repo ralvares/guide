@@ -2,7 +2,8 @@
 term: CVE
 aliases:
   - Common Vulnerabilities and Exposures
-definition: A public catalog number (like CVE-2024-21626) assigned to a known security flaw in a piece of software so
+definition: >-
+  A public catalog number (like CVE-2024-21626) assigned to a known security flaw in a piece of software so
   everyone refers to the exact same bug.
 see_also:
   - vex
@@ -10,3 +11,7 @@ see_also:
   - kev
 owner: ralvares
 status: draft
+category: platform
+analogy: >-
+  Like a numbered safety recall notice for a specific car part — it tells everyone which exact model and part
+  has a known defect.

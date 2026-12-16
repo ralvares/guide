@@ -11,6 +11,9 @@ segments:
 hubs:
   - vulnerability-management
   - supply-chain-integrity
+  - identity-and-access-control
+  - audit-and-logging
+  - platform-compliance
   - network-segmentation
   - runtime-threat-detection
   - resilience-and-recovery
@@ -19,5 +22,9 @@ hubs:
 resolution: process
 in_force: '2024-10-17'
 url: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32022L2555
+links:
+  - type: blog
+    title: Red Hat Security & European Compliance Blog (NIS2, DORA, CRA)
+    url: https://www.redhat.com/en/blog/channel/security
 owner: ralvares
 status: draft

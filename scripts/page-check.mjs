@@ -107,13 +107,17 @@ async function runPageChecks() {
     const routes = [
       { hash: '#/', expect: 'Today', a11y: true },
       { hash: '#/tracks', expect: 'Vulnerability Management', a11y: true },
-      { hash: '#/practice', expect: 'Practice flashcards', a11y: true },
-      { hash: '#/portfolio', expect: 'Portfolio cheat sheet', a11y: true },
+      { hash: '#/practice', expect: 'What is Risk (Security Risk)?', a11y: true },
+      { hash: '#/labs', expect: 'Hands-on Labs', a11y: true },
+      { hash: '#/lab/validating-admission-policy-cel', expect: 'ValidatingAdmissionPolicy', a11y: true },
+      { hash: '#/portfolio', expect: 'Security Portfolio', a11y: true },
+      { hash: '#/product/rhacs?tab=whats-new', expect: 'CISA Known Exploited Vulnerabilities', a11y: true },
       { hash: '#/prep', expect: '5-Minute Meeting Prep Builder', a11y: true },
       { hash: '#/track/digital-sovereignty', expect: 'Digital Sovereignty', a11y: true },
       { hash: '#/track/ai-and-model-security', expect: 'AI & Model Security', a11y: false },
       { hash: '#/track/vulnerability-management?segment=fsi&q=what-to-fix-first', expect: 'We have thousands of CVEs', a11y: true },
       { hash: '#/search?q=PCI+6.3', expect: 'PCI DSS v4.0.1 6.3', a11y: true },
+      { hash: '#/search?q=acs', expect: 'Red Hat Advanced Cluster Security', a11y: false },
       { hash: '#/search?q=copy+fail', expect: 'CVE-2026-31431', a11y: false },
       { hash: '#/prep/vulnerability-management?segment=fsi&aud=ciso', expect: 'Meeting prep sheet', a11y: true },
       { hash: '#/news/copy-fail', expect: 'Copy Fail', a11y: false },
@@ -131,7 +135,7 @@ async function runPageChecks() {
       { hash: '#/glossary', expect: 'VEX', a11y: false },
       { hash: '#/glossary/vex', expect: 'VEX', a11y: false },
       { hash: '#/resources', expect: 'NIST SP 800-190', a11y: false },
-      { hash: '#/contribute', expect: 'Contribute', a11y: false },
+      { hash: '#/contribute', expect: 'security-prep-kit', a11y: false },
       { hash: '#/journey', expect: 'Security Prep Kit', a11y: false },
     ];
 
@@ -169,10 +173,17 @@ async function runPageChecks() {
       null,
       { timeout: 10000 },
     );
-    // Check Flashcards interactive flip
+    // Check Flashcards interactive 3D flip (Security 101 default)
     await cleanPage.goto(`${url}/#/practice`, { waitUntil: 'networkidle' });
     await cleanPage.locator('#btn-flip-card').click();
-    await cleanPage.waitForFunction(() => document.body.innerText.includes('How to answer'), null, { timeout: 10000 });
+    await cleanPage.waitForFunction(() => document.body.innerText.includes('Everyday analogy'), null, { timeout: 10000 });
+    // Check Search precision for short acronym "acs" (must NOT highlight EU AI Act as Best control match)
+    await cleanPage.goto(`${url}/#/search?q=acs`, { waitUntil: 'networkidle' });
+    await cleanPage.waitForFunction(() => document.body.innerText.includes('Red Hat Advanced Cluster Security'), null, { timeout: 10000 });
+    const acsText = await cleanPage.evaluate(() => document.body.innerText);
+    if (acsText.includes('Best control match') && acsText.includes('EU Artificial Intelligence Act')) {
+      throw new Error('Search precision regression: "acs" falsely matched EU AI Act as Best control match');
+    }
     // Check Frameworks Cross-framework overlap tab
     await cleanPage.goto(`${url}/#/frameworks`, { waitUntil: 'networkidle' });
     await cleanPage.getByRole('tab', { name: 'Cross-framework overlap' }).click();

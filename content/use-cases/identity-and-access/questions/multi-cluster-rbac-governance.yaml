@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do we enforce consistent RBAC and remove leavers across dozens of OpenShift clusters?
+answer: >-
+  Federate every cluster to your central corporate IdP so offboarding revokes login everywhere at once, bind
+  permissions strictly to IdP groups (never individuals), and distribute group RoleBindings declaratively across
+  all clusters using RHACM MulticlusterRoleAssignment and GitOps.
+capabilities:
+  - federated-authentication
+  - privilege-review
+intent: how-to-roll-out
+say_it_like_this: >-
+  Grant access to corporate groups instead of individuals, and let RHACM and GitOps stamp the exact same
+  rules onto every cluster automatically — when HR disables a user, every cluster locks them out immediately.
+variants:
+  - multi cluster rbac governance acm
+  - offboarding leavers across multiple clusters
+  - prevent rbac drift openshift fleet
+difficulty: intermediate
+owner: ralvares
+status: draft

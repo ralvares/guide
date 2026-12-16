@@ -1,0 +1,63 @@
+# Security Prep Kit — Updates & Delivery Log
+
+Living record of implemented architecture, content, skills, and UX milestones.
+
+---
+
+## 2026-12-16 (v1.2) — True 3D Flashcards, Security 101, OpenShift VAP/VPA/PSA, In-App Labs, Search Precision & Skill Governance
+
+### Learning & Flashcards
+- **Tactile 3D-Flipping Flashcards (`#/practice`)**: Redesigned [FlashcardsPage.tsx](site/src/pages/FlashcardsPage.tsx) and [app.css](site/src/styles/app.css) into a real stacked 3D flip card (`rotateY(180deg)`, `280ms cubic-bezier(0.77, 0, 0.175, 1)` GPU transform, `prefers-reduced-motion` opacity fallback, `@media (hover: hover)` elevation) with 5 deck cards (**Security 101**, **Platform Glossary**, **Customer Objections**, **Customer Q&A**, **Honest Limits**) + offline `localStorage` mastery progress.
+- **Security 101 Core Concepts (18 terms + analogies)**: Added `analogy` and `category` to `schemas/term.schema.json` and authored 18 foundational plain-English concepts (*Risk*, *Threat vs. Vulnerability vs. Exploit*, *Attack Surface*, *Defense in Depth*, *Zero Trust*, *Least Privilege*, *Blast Radius*, *Shift Left*, *Compliance vs. Security*, *CIA Triad*, *AuthN vs. AuthZ*, *Encryption At Rest / In Transit / In Use*, *Shared Responsibility*, *Supply Chain Attack*, *Lateral Movement*, *Immutable Infrastructure*, *MTTD & MTTR*, *RPO & RTO*) plus analogies on key platform terms.
+
+### OpenShift Core Features & Self-Contained Digestible Labs
+- **Added OpenShift Platform Capabilities**: Added **ValidatingAdmissionPolicy (VAP / CEL)**, **Vertical Pod Autoscaler (VPA) + ResourceQuotas + LimitRanges**, and **Pod Security Admission (PSA)** features, capabilities, and plain-English Q&As.
+- **Converted All 31 Labs Into In-App Step-by-Step Guides (`#/labs`, `#/lab/:key`)**: Eliminated every external GitHub `.adoc` link (`ralvares/openshift-security-framework/...`). Every lab in `content/learn/labs.yaml` now includes plain-English `summary`, `goal`, `analogy`, 3 digestible copyable-command steps, and an official `docs.redhat.com` reference link, rendered natively via [LabDetailPage.tsx](site/src/pages/LabDetailPage.tsx).
+
+### Search Precision, Clean UI & Skill Updates
+- **Fixed Short-Acronym Search Precision**: Indexed Products (`product`) and Labs (`lab`) into `search-index.json`, disabled fuzzy matching on short ≤4-letter acronyms (`term.length <= 4 ? false : 0.2`) so `acs` no longer fuzzy-matches `EU AI Act`, and gated `"Best control match"` to only show when a control genuinely scores at the top.
+- **UI Cleanups**:
+  - Removed `Owner: ...` display from [NodeMetaBar.tsx](site/src/components/NodeMetaBar.tsx) across all pages.
+  - Removed the confusing `All regions` dropdown from `Applicable regulations:` on [TrackPage.tsx](site/src/pages/TrackPage.tsx) — all applicable regulations now display clearly with region codes (`EU · DORA`, `AE · UAE IA`, `SA · SAMA CSF`, etc.).
+  - Removed `"Suggest a question"` / `"Suggest a news item or CVE"` buttons from track, search, and Today views so contribution guidance lives cleanly on `#/contribute`.
+  - Slimmed down **Today (`#/`)**: removed the noisy `"What changed"` box, made both **In the news** and **Are we affected? (CVEs)** clean click-to-expand accordions, and sorted **Are we affected?** and **CVEs in the news** newest-first (`CVE-2026-...` at top) so outdated 2021/2024 CVEs never bury recent alerts.
+  - **Portfolio & Per-Product Verbose "What's New" (`releases.yaml`)**:
+    - Removed standalone `rhel` product entry (folded PQC/FIPS cleanly into OpenShift) and removed the unhelpful `"By lifecycle stage"` and link-only `"What's new"` tabs from [PortfolioPage.tsx](site/src/pages/PortfolioPage.tsx).
+    - Added a dedicated **`content/portfolio/<product>/releases.yaml`** schema (`schemas/releases.schema.json`), template (`templates/releases.yaml`), validator, search indexer, and verbose **What's new** tab inside [EntityDetailPages.tsx](site/src/pages/EntityDetailPages.tsx) (`ProductDetailPage`) with version switcher, executive summary, full `What changed` + `Why customers care` highlight cards, and `Deprecations & upgrade notes` tables.
+    - Authored full, verbose `releases.yaml` briefings grounded in official Red Hat release notes for **RHACS (5.0, 4.11, 4.8)**, **OpenShift (5.0, 4.22, 4.21/4.20)**, **RHACM (5.0, 2.17/2.16)**, **Quay (3.16/3.15)**, **RHTAS (1.5)**, **RHTPA (3.2)**, and **OpenShift AI (3.x)**.
+    - Upgraded every Product detail page into a tabbed journey showing **Use Cases & Customer Questions**, **What's new**, **Features**, **Included OpenShift Operators**, and **Capabilities**, plus a consistent Apple-style `← Back` + Breadcrumb bar (`BackNavBar`) across all detail pages.
+  - **Single Unified AI Skill (`skills/security-prep-kit/SKILL.md`) & Simplified `#/contribute`**:
+    - Merged the previous two skills into **one single skill** (`skills/security-prep-kit/SKILL.md`) covering live docs/VEX/release-notes harvesting (`releases.yaml`), use-case/track expansion, Security 101 flashcards, digestible labs, and clarifying questions for non-Red Hat sources.
+    - Simplified [CONTRIBUTING.md](CONTRIBUTING.md) (`#/contribute`) with exact copy-paste install instructions for **Claude Code**, **OpenAI Codex CLI**, and **Google Antigravity**, plus 8 real-world copy-paste prompt examples.
+  - **Meeting-Ready 5-Min Prep Builder (`#/prep`) & Enriched Identity & Access Track**:
+    - Upgraded [PrepBuilderPage.tsx](site/src/pages/PrepBuilderPage.tsx) to assemble a full, zero-duplication SA Call Battlecard from the single YAML source of truth: industry angle + regional regulations, 30s story + plain-English primer, **4-Layer Solution Breakdown**, **Audience-tailored framing & executive outcomes** for who is in the room, all discovery questions, prioritized objections, **all customer Q&As** with `Say it like this`, Red Hat features & maturity, Demos & Labs to show, mapped compliance controls, honest boundaries, and full Markdown/Print export.
+    - Enriched `content/use-cases/identity-and-access/` (10 full Q&As including JIT/Break-Glass PAM honesty, Multi-Cluster RBAC via RHACM, DORA/NIS2/ISO 27001 audit evidence, and OAuth vs. External OIDC vs. Keycloak; 5 discovery questions; 5 objections; 5 industry segment notes), plus enriched Discovery & Objections on `vulnerability-management` and `compliance-and-audit`, and added a collapsible **Focus on battlecard (hide setup)** toggle on `#/prep` so battlecards sit immediately above the fold.
+  - **Full Content Quality Audit & Red Hat Security Blog Q3 2026 Signals**:
+    - Audited all 100+ questions, `say_it_like_this` talk tracks, and `Show it` demo mappings: fixed vague pronoun talk tracks on **OpenShift Lightspeed** Q&As to explicitly name OpenShift Lightspeed + RHACS, detached mismatched demos (`fleet-workload-and-sbom-inventory` from `assisted-triage`, `acs-network-policy-generation` from `encryption-in-transit`), and authored 3 dedicated walkthroughs (`lightspeed-security-query-walkthrough`, `encryption-transit-and-rest-walkthrough`, `trustee-tee-attestation-walkthrough`).
+    - Harvested official **Red Hat Security Blog** publications into **Today (`#/`)** Pulse briefings + new Q&As: **Open Source Security Signals (Q3 2026)** (`open-source-security-signals-q3-2026`), **Production-Ready Post-Quantum Cryptography (PQC) in OpenShift** (`X25519MLKEM768` hybrid TLS 1.3 + RHTPA 3.2 PQC assessment), and **Securing Enterprise AI Infrastructure Defense-in-Depth**, plus 4 new customer Q&As (`ai-speed-cves-and-deep-dependencies`, `high-leverage-open-source-remediation`, `harden-ai-gateways-and-guardrails`, `runc-to-crun-and-openshift-5-security`).
+    - Upgraded [SearchPage.tsx](site/src/pages/SearchPage.tsx) to sort result groups dynamically by top match score (so `dora` / `nis2` rank Regulations #1, `acs` ranks Portfolio #1, `sovereignty` ranks Digital Sovereignty #1, and `break glass` ranks Questions #1) and truncate long snippets cleanly.
+  - **Spacious Topic-Grouped Conversation Tracks (`#/tracks`)**: Added `category` (`see-and-prevent`, `protect-and-isolate`, `detect-and-govern`, `sovereignty-resilience-ai`) to `schemas/track.schema.json` and redesigned `#/tracks` with larger, bolder Track cards organized into 4 security journey themes, all topic filter pills visible without truncation, and live instant track search.
+  - **Visual Audit & In-Page Filtering Polish**:
+    - Fixed **`3. Customer Q&A`** on [TrackPage.tsx](site/src/pages/TrackPage.tsx): replaced the overflowing 3-column horizontal `ToggleGroup` role selector with clean, wrapping stacked role rows (`Executive`, `Manager`, `Practitioner`), un-collapsed all Difficulty pills, and added an **in-page Q&A keyword filter**.
+    - Added **in-page search / filtering** across all 4 tabs of **Frameworks (`#/frameworks`)** (Frameworks, Cross-framework overlap matrix, All mapped controls, Regional regulations) and shortened the truncated `"Compliance Operator profiles"` card label to `"Profiles"`.
+    - Added **in-page search + category filter pills** (`All terms`, `Security 101`, `Platform & OpenShift`, `Architecture`, `Compliance`) to **Glossary (`#/glossary`)**.
+    - Rendered inline code backticks cleanly via `MarkdownText` in **Lab Walkthroughs (`#/lab/:key`)**.
+- **Contribute Page & Skill Source-Verification Rules**: Rewrote [CONTRIBUTING.md](CONTRIBUTING.md) to explain how to use `knowledge-graph-author` and `release-and-docs-harvester` with copy-paste recipes; updated both skills and [AGENTS.md](AGENTS.md) to prioritize official Red Hat publications (Red Hat Security Blog, CSAF VEX, `docs.redhat.com`) for Pulse news and **require clarifying context questions before authoring YAML for non-Red Hat sources**.
+- **Updated Spec**: Documented all schema and pipeline extensions in [docs/yaml-reference.md](docs/yaml-reference.md) (Section 9 & Section 18).
+
+---
+
+## 2026-12-16 (v1.1) — 4-Layer Use-Case-First Model, Digital Sovereignty, AI Security & Learning Hub (`0473db5`)
+
+- Extended `schemas/capability.schema.json` (`delivery_mode`, `solution_layers`, `features` minItems 0) and `schemas/product.schema.json` (`tier`).
+- Audited and fixed all 9 misassigned capability mappings, stale Korean/OKD links, and overloaded catch-all features; organized 31 products into *Core Platform (2)*, *Included Operators (16)*, and *Add-on Products (13)*.
+- Authored **Track 13: Digital Sovereignty & Air-Gapped Operations** (Red Hat's 4 pillars, EU Cloud Sovereignty Framework / SEAL, GCC UAE/SAMA/Qatar rules, HYOK/BYOK, disconnected `oc-mirror` + offline Quay/ACS/TAS) and **Track 14: AI & Model Security (Sovereign AI)** (ModelCar signing, Confidential GPUs + Trustee, TrustyAI guardrails, RAG/agentic least privilege, EU AI Act).
+- Built **4-Tab Track Workspace** (`1. Learn the basics`, `2. Pitch & objections`, `3. Customer Q&A`, `4. Show & prove`), **Portfolio Cheat Sheet & 5.0 What's New** (`#/portfolio`), **5-Minute Meeting Prep Builder** (`#/prep`), and welcoming **Start Here** Home hero.
+
+---
+
+## 2026-12-16 (v1.0) — Full Portfolio Extraction, Live 5.0 Docs/VEX/MITRE & Red Hat PatternFly 6 Polish (`94d08f1`)
+
+- Rebuilt Steps 0–9 end-to-end with strict PatternFly 6 components/tokens, zero content in `site/src/`, official Red Hat reverse logo (`site/public/redhat-logo.svg`) on dark Console masthead (`--pf-t--color--gray--95`), PWA + portable `file://` offline zip, and CI workflows.
+- Created `skills/release-and-docs-harvester/SKILL.md` and upgraded `scripts/import-docs.mjs` (`--discover`, AsciiDoc parsing, release notes) and `scripts/import-vex.mjs` (product-level CSAF 2.0 grouping).
+- Harvested live **OpenShift 5.0 & 4.22**, **RHACS 5.0 & 4.11**, and **ACM 5.0 & 2.17** security docs + release notes, 48 MITRE ATT&CK Container techniques, 580 crosswalks, 461 mapped compliance controls across 7 frameworks, and live Red Hat CSAF 2.0 VEX snapshots.

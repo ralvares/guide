@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: 'Availability protection: VPA right-sizing, ResourceQuotas & LimitRanges'
+concept: >-
+  Security is not only about blocking hackers — Availability is one-third of the CIA triad. Capping namespace
+  resources with Quotas/LimitRanges and right-sizing pods with Vertical Pod Autoscaler (VPA) stops runaway
+  workloads or denial-of-service spikes from knocking neighboring apps offline.
+delivery_mode: platform
+solution_layers:
+  process: >-
+    Define tenant sizing tiers (Small / Medium / Large namespaces) and review VPA recommendations during
+    performance engineering cycles.
+  architecture: >-
+    Enforce mandatory CPU/memory LimitRanges and namespace ResourceQuotas on every tenant project so no single
+    workload can exhaust node memory or starve critical services.
+  platform: >-
+    OpenShift enforces ResourceQuotas and LimitRanges natively and includes the Vertical Pod Autoscaler (VPA)
+    Operator to continuously right-size pod CPU and memory requests.
+features:
+  - ocp/vpa-and-resource-quotas
+hubs:
+  - hub: resilience-and-recovery
+    coverage: partial
+  - hub: configuration-hardening
+    coverage: partial
+outcomes:
+  risk: Prevents resource-exhaustion denial of service and noisy-neighbor outages on shared multi-tenant clusters.
+  metric: >-
+    100% of tenant namespaces protected by ResourceQuotas and LimitRanges with VPA right-sizing
+    recommendations.
+  effort: Automated via project templates and VPA custom resources in minutes.
+  money: Included with OpenShift and lowers wasted cloud/compute spend by right-sizing over-provisioned pods.
+tags:
+  - containers
+owner: ralvares
+status: draft

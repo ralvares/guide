@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Software Supply Chain Attack
+aliases:
+  - Supply Chain Security
+  - Poisoned Dependency
+category: fundamentals
+definition: >-
+  Attacking an organization indirectly by sneaking malicious code into an open-source library, base image,
+  CI/CD build step or AI model weight before it ever reaches production.
+analogy: >-
+  Instead of breaking into a restaurant kitchen, the attacker tampers with the flour at the factory so every
+  bakery using that flour serves a tainted cake.
+see_also:
+  - sbom
+  - slsa
+  - model-provenance
+owner: ralvares
+status: draft

@@ -14,8 +14,13 @@ hubs:
   - supply-chain-integrity
   - asset-inventory
   - configuration-hardening
+  - secrets-and-cryptography
 resolution: process
 in_force: 2026-09-11
 url: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32024R2847
+links:
+  - type: blog
+    title: Red Hat Open Source Security Signals & CRA Supply Chain Guidance
+    url: https://www.redhat.com/en/blog/open-source-security-signals-q3-2026
 owner: ralvares
 status: draft

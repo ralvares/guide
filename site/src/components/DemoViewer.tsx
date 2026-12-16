@@ -266,9 +266,9 @@ export function DemoViewer({
           <Content>
             <p>
               <strong>{strings.demo.relatedLab}:</strong>{' '}
-              <a href={demo.lab_info.url} target="_blank" rel="noopener noreferrer">
+              <Link to={buildHref(`/lab/${demo.lab_info.key}`)}>
                 {demo.lab_info.title}
-              </a>
+              </Link>
             </p>
           </Content>
         </StackItem>

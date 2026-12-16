@@ -1,4 +1,5 @@
 import {
+  Alert,
   Button,
   Card,
   CardBody,
@@ -19,80 +20,152 @@ import {
   Title,
 } from '@patternfly/react-core';
 import { CheckCircleIcon } from '@patternfly/react-icons';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useApp } from '../lib/context';
 import { useReadiness } from '../lib/readiness';
 import { isEffectiveSegment, orderTracksForSegment } from '../lib/resolution';
 import { strings } from '../strings';
 
+type TrackCategory = 'see-and-prevent' | 'protect-and-isolate' | 'detect-and-govern' | 'sovereignty-resilience-ai';
+
+const CATEGORY_ORDER: TrackCategory[] = [
+  'see-and-prevent',
+  'protect-and-isolate',
+  'detect-and-govern',
+  'sovereignty-resilience-ai',
+];
+
 export function TracksPage() {
   const { catalog, filters, setSegment, buildHref } = useApp();
   const { learnedTracks } = useReadiness();
   const navigate = useNavigate();
-  const [query, setQuery] = useState('');
+  const [trackFilter, setTrackFilter] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string>('');
+
+  const effSeg = isEffectiveSegment(filters.segment) ? filters.segment : '';
+  const orderedTracks = useMemo(
+    () => (catalog ? orderTracksForSegment(catalog.tracks, filters.segment) : []),
+    [catalog, filters.segment],
+  );
+
+  const hasCategories = useMemo(
+    () => orderedTracks.some((t) => Boolean(t.category)),
+    [orderedTracks],
+  );
+
+  const filteredTracks = useMemo(() => {
+    const q = trackFilter.trim().toLowerCase();
+    return orderedTracks.filter((t) => {
+      if (selectedCategory && t.category !== selectedCategory) return false;
+      if (!q) return true;
+      return t.name.toLowerCase().includes(q) || t.quote.toLowerCase().includes(q) || t.id.toLowerCase().includes(q);
+    });
+  }, [orderedTracks, trackFilter, selectedCategory]);
 
   if (!catalog) return null;
 
-  const effSeg = isEffectiveSegment(filters.segment) ? filters.segment : '';
-  const orderedTracks = orderTracksForSegment(catalog.tracks, filters.segment);
+  const renderTrackCard = (track: (typeof orderedTracks)[number]) => {
+    const isFeatured = Boolean(effSeg && track.featured_for?.includes(effSeg));
+    const isReady = learnedTracks.includes(track.id);
+    return (
+      <GalleryItem key={track.id}>
+        <Card
+          isClickable
+          isFullHeight
+          className={`spk-clickable-card spk-track-card-big ${isFeatured ? 'spk-segment-selected' : ''}`}
+        >
+          <CardHeader
+            selectableActions={{
+              to: `#${buildHref(`/track/${track.id}`)}`,
+              selectableActionId: `track-${track.id}`,
+              selectableActionAriaLabelledby: `track-title-${track.id}`,
+            }}
+          >
+            <CardTitle id={`track-title-${track.id}`} className="spk-track-title-big">
+              {track.name}
+            </CardTitle>
+          </CardHeader>
+          <CardBody>
+            <p className="spk-track-quote-big">&ldquo;{track.quote}&rdquo;</p>
+          </CardBody>
+          <CardFooter>
+            <Flex
+              justifyContent={{ default: 'justifyContentSpaceBetween' }}
+              alignItems={{ default: 'alignItemsCenter' }}
+              flexWrap={{ default: 'wrap' }}
+              spaceItems={{ default: 'spaceItemsSm' }}
+            >
+              <FlexItem>
+                <LabelGroup>
+                  {isReady && (
+                    <Label isCompact color="green" icon={<CheckCircleIcon />}>
+                      {strings.common.markedReady}
+                    </Label>
+                  )}
+                  {isFeatured && (
+                    <Label isCompact color="blue">
+                      {strings.tracks.featuredBadge}
+                    </Label>
+                  )}
+                  <Label isCompact variant="outline">
+                    {track.question_count}{' '}
+                    {track.question_count === 1
+                      ? strings.tracks.questionCountSingular
+                      : strings.tracks.questionsCountSuffix}
+                  </Label>
+                </LabelGroup>
+              </FlexItem>
+            </Flex>
+          </CardFooter>
+        </Card>
+      </GalleryItem>
+    );
+  };
 
   return (
     <>
-      <PageSection className="pf-v6-theme-dark spk-hero-section">
+      <PageSection className="spk-page-header">
         <div className="spk-container">
           <Stack hasGutter>
             <StackItem>
-              <Title headingLevel="h1" size="3xl">
-                {strings.tracks.heroTitle}
-              </Title>
-            </StackItem>
-            <StackItem>
-              <Content>
-                <p>{strings.tracks.heroSubtitle}</p>
-              </Content>
-            </StackItem>
-            <StackItem>
-              <Flex spaceItems={{ default: 'spaceItemsMd' }} alignItems={{ default: 'alignItemsCenter' }} flexWrap={{ default: 'wrap' }}>
-                <FlexItem className="spk-hero-search" style={{ flex: '1 1 360px' }}>
-                  <SearchInput
-                    aria-label={strings.search.label}
-                    placeholder={strings.search.placeholder}
-                    value={query}
-                    onChange={(_e, val) => setQuery(val)}
-                    onClear={() => setQuery('')}
-                    onSearch={(_e, val) => {
-                      const trimmed = val.trim();
-                      if (trimmed) navigate(buildHref('/search', { q: trimmed }));
-                    }}
-                  />
+              <Flex
+                justifyContent={{ default: 'justifyContentSpaceBetween' }}
+                alignItems={{ default: 'alignItemsFlexStart' }}
+                flexWrap={{ default: 'wrap' }}
+                spaceItems={{ default: 'spaceItemsMd' }}
+              >
+                <FlexItem>
+                  <Title headingLevel="h1" size="3xl">
+                    {strings.tracks.heroTitle}
+                  </Title>
+                  <Content>
+                    <p>{strings.tracks.heroSubtitle}</p>
+                  </Content>
                 </FlexItem>
                 <FlexItem>
-                  <Button variant="primary" component={(props) => <Link {...props} to={buildHref('/prep')} />}>
-                    {strings.home.prepCardCta}
-                  </Button>
-                </FlexItem>
-                <FlexItem>
-                  <Button variant="secondary" component={(props) => <Link {...props} to={buildHref('/practice')} />}>
-                    {strings.home.practiceCardCta}
-                  </Button>
+                  <Flex spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
+                    <FlexItem>
+                      <Button variant="primary" component={(props) => <Link {...props} to={buildHref('/prep')} />}>
+                        {strings.home.prepCardCta}
+                      </Button>
+                    </FlexItem>
+                    <FlexItem>
+                      <Button variant="secondary" component={(props) => <Link {...props} to={buildHref('/practice')} />}>
+                        {strings.home.practiceCardCta}
+                      </Button>
+                    </FlexItem>
+                  </Flex>
                 </FlexItem>
               </Flex>
             </StackItem>
-          </Stack>
-        </div>
-      </PageSection>
 
-      <PageSection className="spk-page-canvas">
-        <div className="spk-container">
-          <Stack hasGutter>
+            {/* Step 1: Compact Customer Segment Selector */}
             <StackItem>
-              <Title headingLevel="h2" size="xl">
+              <Title headingLevel="h2" size="lg" style={{ marginBottom: 'var(--pf-t--global--spacer--sm)' }}>
                 {strings.tracks.segmentsHeading}
               </Title>
-            </StackItem>
-            <StackItem>
-              <Gallery hasGutter minWidths={{ default: '210px' }}>
+              <Gallery hasGutter minWidths={{ default: '185px' }}>
                 {catalog.segments.map((seg) => {
                   const isSelected =
                     seg.id === 'cross-industry'
@@ -119,75 +192,125 @@ export function TracksPage() {
                         >
                           <CardTitle id={`seg-title-${seg.id}`}>{seg.name}</CardTitle>
                         </CardHeader>
-                        <CardBody>{seg.hint}</CardBody>
+                        <CardBody>
+                          <small>{seg.hint}</small>
+                        </CardBody>
                       </Card>
                     </GalleryItem>
                   );
                 })}
               </Gallery>
+            </StackItem>
+          </Stack>
+        </div>
+      </PageSection>
+
+      <PageSection className="spk-page-canvas">
+        <div className="spk-container">
+          <Stack hasGutter>
+            {/* Step 2: Big Conversation Tracks Header + Live Search + Topic Filter Pills */}
+            <StackItem>
+              <Flex
+                justifyContent={{ default: 'justifyContentSpaceBetween' }}
+                alignItems={{ default: 'alignItemsCenter' }}
+                flexWrap={{ default: 'wrap' }}
+                spaceItems={{ default: 'spaceItemsMd' }}
+              >
+                <FlexItem>
+                  <Title headingLevel="h2" size="2xl">
+                    {strings.tracks.tracksHeading} ({filteredTracks.length})
+                  </Title>
+                </FlexItem>
+                <FlexItem style={{ flex: '1 1 340px', maxWidth: '480px' }}>
+                  <SearchInput
+                    aria-label={strings.tracks.filterPlaceholder}
+                    placeholder={strings.tracks.filterPlaceholder}
+                    value={trackFilter}
+                    onChange={(_e, val) => setTrackFilter(val)}
+                    onClear={() => setTrackFilter('')}
+                    onSearch={(_e, val) => {
+                      const trimmed = val.trim();
+                      if (trimmed && filteredTracks.length === 0) {
+                        navigate(buildHref('/search', { q: trimmed }));
+                      }
+                    }}
+                  />
+                </FlexItem>
+              </Flex>
             </StackItem>
 
-            <StackItem style={{ marginTop: 'var(--pf-t--global--spacer--md)' }}>
-              <Title headingLevel="h2" size="xl">
-                {strings.tracks.tracksHeading}
-              </Title>
-            </StackItem>
-            <StackItem>
-              <Gallery hasGutter minWidths={{ default: '310px' }}>
-                {orderedTracks.map((track) => {
-                  const isFeatured = Boolean(effSeg && track.featured_for?.includes(effSeg));
-                  const isReady = learnedTracks.includes(track.id);
-                  return (
-                    <GalleryItem key={track.id}>
-                      <Card
-                        isClickable
-                        isFullHeight
-                        className={`spk-clickable-card ${isFeatured ? 'spk-segment-selected' : ''}`}
+            {hasCategories && (
+              <StackItem>
+                <LabelGroup numLabels={10}>
+                  <Label
+                    color={!selectedCategory ? 'blue' : 'grey'}
+                    onClick={() => setSelectedCategory('')}
+                  >
+                    {strings.tracks.allTopics} ({orderedTracks.length})
+                  </Label>
+                  {CATEGORY_ORDER.map((cat) => {
+                    const cnt = orderedTracks.filter((t) => t.category === cat).length;
+                    if (cnt === 0) return null;
+                    return (
+                      <Label
+                        key={cat}
+                        color={selectedCategory === cat ? 'blue' : 'grey'}
+                        onClick={() => setSelectedCategory(selectedCategory === cat ? '' : cat)}
                       >
-                        <CardHeader
-                          selectableActions={{
-                            to: `#${buildHref(`/track/${track.id}`)}`,
-                            selectableActionId: `track-${track.id}`,
-                            selectableActionAriaLabelledby: `track-title-${track.id}`,
-                          }}
-                        >
-                          <CardTitle id={`track-title-${track.id}`} className="spk-track-quote">
-                            &ldquo;{track.quote}&rdquo;
-                          </CardTitle>
-                        </CardHeader>
-                        <CardFooter>
-                          <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsCenter' }} flexWrap={{ default: 'wrap' }}>
-                            <FlexItem>
-                              <strong>{track.name}</strong>
-                            </FlexItem>
-                            <FlexItem>
-                              <LabelGroup>
-                                {isReady && (
-                                  <Label isCompact color="green" icon={<CheckCircleIcon />}>
-                                    {strings.common.markedReady}
-                                  </Label>
-                                )}
-                                {isFeatured && (
-                                  <Label isCompact color="blue">
-                                    {strings.tracks.featuredBadge}
-                                  </Label>
-                                )}
-                                <Label isCompact variant="outline">
-                                  {track.question_count}{' '}
-                                  {track.question_count === 1
-                                    ? strings.tracks.questionCountSingular
-                                    : strings.tracks.questionsCountSuffix}
-                                </Label>
-                              </LabelGroup>
-                            </FlexItem>
-                          </Flex>
-                        </CardFooter>
-                      </Card>
-                    </GalleryItem>
-                  );
-                })}
-              </Gallery>
-            </StackItem>
+                        {strings.tracks.categories[cat]} ({cnt})
+                      </Label>
+                    );
+                  })}
+                </LabelGroup>
+              </StackItem>
+            )}
+
+            {filteredTracks.length === 0 ? (
+              <StackItem>
+                <Alert
+                  isInline
+                  variant="info"
+                  title={strings.tracks.noMatchingTracks}
+                  actionLinks={
+                    trackFilter.trim() ? (
+                      <Button
+                        variant="link"
+                        onClick={() => navigate(buildHref('/search', { q: trackFilter.trim() }))}
+                      >
+                        {strings.search.button}: &ldquo;{trackFilter.trim()}&rdquo; →
+                      </Button>
+                    ) : undefined
+                  }
+                />
+              </StackItem>
+            ) : hasCategories && !selectedCategory && !trackFilter.trim() ? (
+              CATEGORY_ORDER.map((cat) => {
+                const groupItems = filteredTracks.filter((t) => t.category === cat);
+                if (groupItems.length === 0) return null;
+                return (
+                  <StackItem key={cat} style={{ marginTop: 'var(--pf-t--global--spacer--md)' }}>
+                    <Stack hasGutter>
+                      <StackItem>
+                        <Title headingLevel="h3" size="xl">
+                          {strings.tracks.categories[cat]}
+                        </Title>
+                      </StackItem>
+                      <StackItem>
+                        <Gallery hasGutter minWidths={{ default: '380px' }}>
+                          {groupItems.map(renderTrackCard)}
+                        </Gallery>
+                      </StackItem>
+                    </Stack>
+                  </StackItem>
+                );
+              })
+            ) : (
+              <StackItem>
+                <Gallery hasGutter minWidths={{ default: '380px' }}>
+                  {filteredTracks.map(renderTrackCard)}
+                </Gallery>
+              </StackItem>
+            )}
           </Stack>
         </div>
       </PageSection>

@@ -5,6 +5,7 @@ concept: >-
   SELinux profiles.
 features:
   - security-profiles-operator/seccomp-selinux-profiles
+  - ocp/pod-security-admission
 hubs:
   - hub: configuration-hardening
     coverage: full

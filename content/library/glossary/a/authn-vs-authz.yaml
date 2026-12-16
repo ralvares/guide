@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Authentication vs. Authorization (AuthN vs. AuthZ)
+aliases:
+  - AuthN
+  - AuthZ
+  - RBAC
+category: fundamentals
+definition: >-
+  Authentication proves WHO you are (SSO, MFA, cryptographic badge). Authorization decides WHAT you are
+  allowed to do once inside (RBAC roles, API policies). Both must work together.
+analogy: >-
+  At the airport, your passport is Authentication (proves who you are); your boarding pass is Authorization
+  (only lets you sit in Seat 12A, not the cockpit).
+see_also:
+  - least-privilege
+  - zero-trust
+  - spiffe
+owner: ralvares
+status: draft

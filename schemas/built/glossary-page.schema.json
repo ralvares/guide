@@ -122,6 +122,18 @@
           "definition": {
             "type": "string"
           },
+          "analogy": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "fundamentals",
+              "platform",
+              "compliance",
+              "architecture"
+            ]
+          },
           "see_also": {
             "type": "array",
             "items": {

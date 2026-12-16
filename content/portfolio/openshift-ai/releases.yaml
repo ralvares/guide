@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../../../schemas/releases.schema.json
+product: openshift-ai
+updated: "2026-12-16"
+releases:
+  - version: "3.x"
+    status: current
+    released: "2026"
+    headline: "TrustyAI Guardrails Orchestrator + Llama Stack integration, MCP gateway governance for AI agents, OCI ModelCar disconnected serving, and OIDC multitenancy."
+    summary: >
+      Red Hat OpenShift AI 3.x puts enterprise AI governance front and center for regulated
+      European organizations: TrustyAI Guardrails filter prompt injections and unsafe outputs in
+      real time, Model Context Protocol (MCP) gateways apply tool-level security for AI agents, and
+      OCI ModelCar packaging lets sovereign clusters serve signed models completely air-gapped.
+    highlights:
+      - title: "TrustyAI Guardrails Orchestrator & Llama Stack Integration"
+        kind: new
+        what_changed: >
+          Orchestrates modular input/output detectors (blocking prompt injection, hate speech, PII
+          leakage, and off-topic queries) in front of LLMs, with Technology Preview Llama Stack
+          integration simplifying built-in safety evaluations.
+        why_it_matters: >
+          Gives CISOs concrete, auditable technical controls for EU AI Act high-risk system safety
+          and data-leakage prevention without rebuilding every AI app.
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/
+      - title: "OCI ModelCar Distribution for Sovereign & Disconnected AI"
+        kind: enhanced
+        what_changed: >
+          Standardizes packaging and serving LLM weights as OCI container artifacts (ModelCars)
+          pulled from private Quay registries — including fully air-gapped / disconnected clusters
+          where models can be scanned and signed with RHTAS just like containers.
+        why_it_matters: >
+          Solves the #1 European sovereign AI headache: proving model provenance and running LLMs
+          strictly inside national or on-premises boundaries with zero public HuggingFace calls.
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/
+      - title: "MCP Gateway Security & Enterprise OIDC/Keycloak Multitenancy"
+        kind: security
+        what_changed: >
+          Extends credential segregation, tool-level validation, and content guardrails to Model
+          Context Protocol (MCP) agent gateways while enforcing OIDC/Keycloak boundaries across
+          workbenches and Model-as-a-Service (MaaS) endpoints.
+        why_it_matters: >
+          Prevents autonomous AI agents from exceeding user permissions or calling unapproved
+          enterprise APIs.
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/

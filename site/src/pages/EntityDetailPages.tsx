@@ -1,10 +1,15 @@
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionToggle,
   Alert,
   Breadcrumb,
   BreadcrumbItem,
   Button,
   Card,
   CardBody,
+  CardFooter,
   CardTitle,
   Content,
   DescriptionList,
@@ -13,20 +18,28 @@ import {
   DescriptionListTerm,
   Flex,
   FlexItem,
+  Gallery,
+  GalleryItem,
   Label,
   LabelGroup,
   List,
   ListItem,
   PageSection,
+  SearchInput,
   Spinner,
   Stack,
   StackItem,
+  Tab,
+  Tabs,
+  TabTitleText,
   Title,
 } from '@patternfly/react-core';
 import { ExternalLinkAltIcon } from '@patternfly/react-icons';
-import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
+import { Table, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table';
 import { OptionalBlocks } from '../blocks';
+import { BackNavBar } from '../components/BackNavBar';
 import { DemoViewer } from '../components/DemoViewer';
 import { FeaturesTable } from '../components/FeaturesTable';
 import { MarkdownText } from '../components/MarkdownText';
@@ -35,7 +48,6 @@ import { NodeMetaBar } from '../components/NodeMetaBar';
 import { SolutionLayersCard } from '../components/SolutionLayersCard';
 import { useApp } from '../lib/context';
 import {
-  buildSuggestIssueUrl,
   loadCapabilityPage,
   loadDemoPage,
   loadMarkdownPage,
@@ -101,6 +113,9 @@ export function CapabilityDetailPage() {
     <PageSection className="spk-page-canvas">
       <div className="spk-container">
         <Stack hasGutter>
+          <StackItem>
+            <BackNavBar parentPath="/tracks" parentLabel={strings.nav.tracks} currentLabel={cap.name} />
+          </StackItem>
           <StackItem>
             <Card>
               <CardBody>
@@ -227,9 +242,9 @@ export function CapabilityDetailPage() {
                 <List>
                   {cap.labs.map((l) => (
                     <ListItem key={l.key}>
-                      <a href={l.url} target="_blank" rel="noopener noreferrer">
+                      <Link to={buildHref(`/lab/${l.key}`)}>
                         {l.title}
-                      </a>
+                      </Link>
                     </ListItem>
                   ))}
                 </List>
@@ -292,16 +307,32 @@ export function CapabilityDetailPage() {
   );
 }
 
+const HIGHLIGHT_KIND_COLOR: Record<string, 'blue' | 'green' | 'purple' | 'orange' | 'red' | 'grey'> = {
+  new: 'blue',
+  enhanced: 'green',
+  security: 'purple',
+  'tech-preview': 'orange',
+  deprecated: 'red',
+  removed: 'red',
+};
+
 export function ProductDetailPage() {
   const { id = '' } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { buildHref } = useApp();
   const [prod, setProd] = useState<BuiltProductPage | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<number>(() => (searchParams.get('tab') === 'whats-new' ? 4 : 0));
+  const [selectedVersion, setSelectedVersion] = useState<string>(() => searchParams.get('v') ?? '');
+  const [expandedQ, setExpandedQ] = useState('');
 
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setActiveTab(searchParams.get('tab') === 'whats-new' ? 4 : 0);
+    setSelectedVersion(searchParams.get('v') ?? '');
+    setExpandedQ('');
     loadProductPage(id)
       .then((d) => {
         if (active) {
@@ -318,7 +349,7 @@ export function ProductDetailPage() {
     return () => {
       active = false;
     };
-  }, [id]);
+  }, [id, searchParams]);
 
   if (loading) {
     return (
@@ -337,62 +368,387 @@ export function ProductDetailPage() {
     );
   }
 
+  const tracks = prod.tracks ?? [];
+  const questions = prod.questions ?? [];
+  const includedOps = prod.included_operators ?? [];
+  const releases = prod.releases ?? [];
+  const effectiveTab = activeTab === 4 && releases.length === 0 ? 0 : activeTab;
+  const activeRelease = releases.find((r) => r.version === selectedVersion) ?? releases[0];
+
+  const handleTabSelect = (key: number) => {
+    setActiveTab(key);
+    const next = new URLSearchParams(searchParams);
+    if (key === 4) {
+      next.set('tab', 'whats-new');
+    } else {
+      next.delete('tab');
+      next.delete('v');
+    }
+    setSearchParams(next, { replace: true });
+  };
+
   return (
-    <PageSection className="spk-page-canvas">
-      <div className="spk-container">
-        <Stack hasGutter>
-          <StackItem>
-            <Card>
-              <CardBody>
-                <Title headingLevel="h1" size="2xl">
-                  {prod.name} ({prod.short})
-                </Title>
-                <MarkdownText text={prod.summary} />
-                <Content>
-                  <p>
-                    <a href={prod.docs} target="_blank" rel="noopener noreferrer">
-                      {strings.search.officialDocs} <ExternalLinkAltIcon />
-                    </a>
-                  </p>
-                </Content>
-                <NodeMetaBar
-                  file={prod.file}
-                  owner={prod.owner}
-                  status={prod.status}
-                  reviewed={prod.reviewed}
-                  stale={prod.stale}
+    <>
+      <PageSection className="spk-page-header">
+        <div className="spk-container">
+          <Stack hasGutter>
+            <StackItem>
+              <BackNavBar parentPath="/portfolio" parentLabel={strings.nav.portfolio} currentLabel={prod.name} />
+            </StackItem>
+            <StackItem>
+              <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
+                <FlexItem>
+                  <Title headingLevel="h1" size="2xl">
+                    {prod.name} ({prod.short})
+                  </Title>
+                </FlexItem>
+                {prod.tier && (
+                  <FlexItem>
+                    <Label color={prod.tier === 'core-platform' ? 'blue' : prod.tier === 'included-operator' ? 'green' : 'orange'}>
+                      {strings.portfolioPage.tiers[prod.tier]}
+                    </Label>
+                  </FlexItem>
+                )}
+              </Flex>
+              <MarkdownText text={prod.summary} />
+              <Content>
+                <p>
+                  <a href={prod.docs} target="_blank" rel="noopener noreferrer">
+                    {strings.search.officialDocs} <ExternalLinkAltIcon />
+                  </a>
+                </p>
+              </Content>
+              <NodeMetaBar
+                file={prod.file}
+                status={prod.status}
+                reviewed={prod.reviewed}
+                stale={prod.stale}
+              />
+            </StackItem>
+            <StackItem>
+              <Tabs activeKey={effectiveTab} onSelect={(_e, k) => handleTabSelect(Number(k))} aria-label={prod.name}>
+                <Tab
+                  eventKey={0}
+                  tabContentId="prod-tab-0"
+                  title={<TabTitleText>{strings.nav.tracks} & {strings.search.groups.questions} ({questions.length})</TabTitleText>}
                 />
-              </CardBody>
-            </Card>
-          </StackItem>
+                {releases.length > 0 && (
+                  <Tab
+                    eventKey={4}
+                    tabContentId="prod-tab-4"
+                    title={
+                      <TabTitleText>
+                        {strings.portfolioPage.whatsNewTab} (v{releases[0].version})
+                      </TabTitleText>
+                    }
+                  />
+                )}
+                <Tab
+                  eventKey={1}
+                  tabContentId="prod-tab-1"
+                  title={<TabTitleText>{strings.trackPage.featuresTable.feature}s ({prod.features.length})</TabTitleText>}
+                />
+                {includedOps.length > 0 && (
+                  <Tab
+                    eventKey={2}
+                    tabContentId="prod-tab-2"
+                    title={<TabTitleText>{strings.portfolioPage.tiers['included-operator']} ({includedOps.length})</TabTitleText>}
+                  />
+                )}
+                <Tab
+                  eventKey={3}
+                  tabContentId="prod-tab-3"
+                  title={<TabTitleText>{strings.search.groups.capabilities} ({prod.capabilities.length})</TabTitleText>}
+                />
+              </Tabs>
+            </StackItem>
+          </Stack>
+        </div>
+      </PageSection>
 
-        <StackItem>
-          <FeaturesTable features={prod.features} />
-        </StackItem>
+      <PageSection className="spk-page-canvas">
+        <div className="spk-container">
+          <div id="prod-tab-0" role="tabpanel" hidden={effectiveTab !== 0}>
+            {effectiveTab === 0 && (
+              <Stack hasGutter>
+                {tracks.length > 0 && (
+                  <StackItem>
+                    <Title headingLevel="h2" size="xl" style={{ marginBottom: 'var(--pf-t--global--spacer--sm)' }}>
+                      {strings.nav.tracks} ({tracks.length})
+                    </Title>
+                    <Gallery hasGutter minWidths={{ default: '280px' }}>
+                      {tracks.map((t) => (
+                        <GalleryItem key={t.id}>
+                          <Card isCompact isFullHeight className="spk-hero-card">
+                            <CardTitle>
+                              <Link to={buildHref(`/track/${t.id}`)}>{t.name}</Link>
+                            </CardTitle>
+                            <CardBody>
+                              <small>&ldquo;{t.quote}&rdquo;</small>
+                            </CardBody>
+                            <CardFooter>
+                              <Label color="blue" isCompact>
+                                {t.question_count} {t.question_count === 1 ? strings.tracks.questionCountSingular : strings.tracks.questionsCountSuffix}
+                              </Label>
+                            </CardFooter>
+                          </Card>
+                        </GalleryItem>
+                      ))}
+                    </Gallery>
+                  </StackItem>
+                )}
 
-        {prod.capabilities.length > 0 && (
-          <StackItem>
-            <Card isCompact>
-              <CardTitle>{strings.search.groups.capabilities}</CardTitle>
-              <CardBody>
-                <List>
-                  {prod.capabilities.map((c) => (
-                    <ListItem key={c.id}>
-                      <Link to={buildHref(`/capability/${c.id}`)}>{c.name}</Link>
-                    </ListItem>
+                <StackItem>
+                  <Title headingLevel="h2" size="xl" style={{ marginBottom: 'var(--pf-t--global--spacer--sm)' }}>
+                    {strings.trackPage.questionsHeading} ({questions.length})
+                  </Title>
+                  {questions.length === 0 ? (
+                    <Alert isInline variant="info" title={strings.common.noItems} />
+                  ) : (
+                    <Accordion asDefinitionList={false} isBordered displaySize="lg">
+                      {questions.map((q) => {
+                        const isOpen = expandedQ === q.id;
+                        return (
+                          <AccordionItem key={q.id} isExpanded={isOpen}>
+                            <AccordionToggle
+                              id={`prod-q-${q.id.replace(/[^a-z0-9-]/gi, '-')}`}
+                              onClick={() => setExpandedQ(isOpen ? '' : q.id)}
+                            >
+                              <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsCenter' }} flexWrap={{ default: 'wrap' }} spaceItems={{ default: 'spaceItemsSm' }}>
+                                <FlexItem>{q.text}</FlexItem>
+                                <FlexItem>
+                                  <Label isCompact variant="outline">
+                                    {q.track_name}
+                                  </Label>
+                                </FlexItem>
+                              </Flex>
+                            </AccordionToggle>
+                            <AccordionContent>
+                              {isOpen && (
+                                <Stack hasGutter>
+                                  {q.say_it_like_this && (
+                                    <StackItem>
+                                      <div className="spk-callout">
+                                        <strong>{strings.trackPage.sayItLikeThis}:</strong> {q.say_it_like_this}
+                                      </div>
+                                    </StackItem>
+                                  )}
+                                  <StackItem>
+                                    <MarkdownText text={q.answer} />
+                                  </StackItem>
+                                  <StackItem>
+                                    <Button
+                                      variant="link"
+                                      isInline
+                                      component={(props) => <Link {...props} to={buildHref(`/track/${q.track}`, { q: q.slug })} />}
+                                    >
+                                      {strings.common.openFullAnswer} →
+                                    </Button>
+                                  </StackItem>
+                                </Stack>
+                              )}
+                            </AccordionContent>
+                          </AccordionItem>
+                        );
+                      })}
+                    </Accordion>
+                  )}
+                </StackItem>
+              </Stack>
+            )}
+          </div>
+
+          <div id="prod-tab-1" role="tabpanel" hidden={effectiveTab !== 1}>
+            {effectiveTab === 1 && (
+              <Stack hasGutter>
+                <StackItem>
+                  <FeaturesTable features={prod.features} />
+                </StackItem>
+                <StackItem>
+                  <OptionalBlocks node={prod as unknown as Record<string, unknown>} />
+                </StackItem>
+              </Stack>
+            )}
+          </div>
+
+          {includedOps.length > 0 && (
+            <div id="prod-tab-2" role="tabpanel" hidden={effectiveTab !== 2}>
+              {effectiveTab === 2 && (
+                <Gallery hasGutter minWidths={{ default: '300px' }}>
+                  {includedOps.map((op) => (
+                    <GalleryItem key={op.id}>
+                      <Card isCompact isFullHeight>
+                        <CardTitle>
+                          <Link to={buildHref(`/product/${op.id}`)}>{op.name}</Link>{' '}
+                          <Label isCompact color="green">
+                            {op.short}
+                          </Label>
+                        </CardTitle>
+                        <CardBody>
+                          <p>{op.summary}</p>
+                        </CardBody>
+                        <CardFooter>
+                          <Link to={buildHref(`/product/${op.id}`)}>
+                            {op.feature_count} {strings.portfolioPage.featuresSuffix} →
+                          </Link>
+                        </CardFooter>
+                      </Card>
+                    </GalleryItem>
                   ))}
-                </List>
-              </CardBody>
-            </Card>
-          </StackItem>
-        )}
+                </Gallery>
+              )}
+            </div>
+          )}
 
-        <StackItem>
-          <OptionalBlocks node={prod as unknown as Record<string, unknown>} />
-        </StackItem>
-        </Stack>
-      </div>
-    </PageSection>
+          <div id="prod-tab-3" role="tabpanel" hidden={effectiveTab !== 3}>
+            {effectiveTab === 3 && (
+              <Card>
+                <CardTitle>{strings.search.groups.capabilities}</CardTitle>
+                <CardBody>
+                  <List>
+                    {prod.capabilities.map((c) => (
+                      <ListItem key={c.id}>
+                        <Link to={buildHref(`/capability/${c.id}`)}>{c.name}</Link>
+                      </ListItem>
+                    ))}
+                  </List>
+                </CardBody>
+              </Card>
+            )}
+          </div>
+
+          {releases.length > 0 && activeRelease && (
+            <div id="prod-tab-4" role="tabpanel" hidden={effectiveTab !== 4}>
+              {effectiveTab === 4 && (
+                <Stack hasGutter>
+                  <StackItem>
+                    <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
+                      <FlexItem>
+                        <strong>{strings.portfolioPage.releaseVersionLabel}:</strong>
+                      </FlexItem>
+                      {releases.map((rel) => {
+                        const isSelected = rel.version === activeRelease.version;
+                        return (
+                          <FlexItem key={rel.version}>
+                            <Button
+                              size="sm"
+                              variant={isSelected ? 'primary' : 'secondary'}
+                              onClick={() => setSelectedVersion(rel.version)}
+                            >
+                              v{rel.version} · {strings.portfolioPage.releaseStatus[rel.status]}
+                            </Button>
+                          </FlexItem>
+                        );
+                      })}
+                    </Flex>
+                  </StackItem>
+
+                  <StackItem>
+                    <Card className="spk-hero-card">
+                      <CardTitle>
+                        <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsCenter' }} flexWrap={{ default: 'wrap' }} spaceItems={{ default: 'spaceItemsSm' }}>
+                          <FlexItem>
+                            {prod.name} {activeRelease.version}
+                          </FlexItem>
+                          <FlexItem>
+                            <LabelGroup numLabels={4}>
+                              <Label color={activeRelease.status === 'current' ? 'blue' : activeRelease.status === 'eus' ? 'green' : 'grey'}>
+                                {strings.portfolioPage.releaseStatus[activeRelease.status]}
+                              </Label>
+                              {activeRelease.released && (
+                                <Label variant="outline">{activeRelease.released}</Label>
+                              )}
+                            </LabelGroup>
+                          </FlexItem>
+                        </Flex>
+                      </CardTitle>
+                      <CardBody>
+                        <Stack hasGutter>
+                          <StackItem>
+                            <div className="spk-callout">
+                              <strong>{activeRelease.headline}</strong>
+                            </div>
+                          </StackItem>
+                          <StackItem>
+                            <MarkdownText text={activeRelease.summary} />
+                          </StackItem>
+                        </Stack>
+                      </CardBody>
+                      <CardFooter>
+                        <a href={activeRelease.release_notes_url} target="_blank" rel="noopener noreferrer">
+                          {strings.portfolioPage.officialReleaseNotes} (v{activeRelease.version}) <ExternalLinkAltIcon />
+                        </a>
+                      </CardFooter>
+                    </Card>
+                  </StackItem>
+
+                  {activeRelease.highlights.map((hl, idx) => (
+                    <StackItem key={idx}>
+                      <Card>
+                        <CardTitle>
+                          <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsCenter' }} flexWrap={{ default: 'wrap' }} spaceItems={{ default: 'spaceItemsSm' }}>
+                            <FlexItem>{hl.title}</FlexItem>
+                            <FlexItem>
+                              <Label isCompact color={HIGHLIGHT_KIND_COLOR[hl.kind] ?? 'blue'}>
+                                {strings.portfolioPage.highlightKind[hl.kind]}
+                              </Label>
+                            </FlexItem>
+                          </Flex>
+                        </CardTitle>
+                        <CardBody>
+                          <Stack hasGutter>
+                            <StackItem>
+                              <strong>{strings.portfolioPage.whatChangedLabel}:</strong>
+                              <MarkdownText text={hl.what_changed} />
+                            </StackItem>
+                            <StackItem>
+                              <div className="spk-analogy-box">
+                                <strong>{strings.portfolioPage.whyItMattersLabel}:</strong>
+                                <MarkdownText text={hl.why_it_matters} />
+                              </div>
+                            </StackItem>
+                          </Stack>
+                        </CardBody>
+                        <CardFooter>
+                          <a href={hl.source} target="_blank" rel="noopener noreferrer">
+                            {strings.search.officialDocs} <ExternalLinkAltIcon />
+                          </a>
+                        </CardFooter>
+                      </Card>
+                    </StackItem>
+                  ))}
+
+                  {activeRelease.deprecations && activeRelease.deprecations.length > 0 && (
+                    <StackItem>
+                      <Alert isInline variant="warning" title={strings.portfolioPage.deprecationsHeading}>
+                        <Table variant="compact" aria-label={strings.portfolioPage.deprecationsHeading}>
+                          <Thead>
+                            <Tr>
+                              <Th>{strings.portfolioPage.depItem}</Th>
+                              <Th>{strings.portfolioPage.depImpact}</Th>
+                              <Th>{strings.portfolioPage.depReplacement}</Th>
+                            </Tr>
+                          </Thead>
+                          <Tbody>
+                            {activeRelease.deprecations.map((dep, idx) => (
+                              <Tr key={idx}>
+                                <Td dataLabel={strings.portfolioPage.depItem}><strong>{dep.item}</strong></Td>
+                                <Td dataLabel={strings.portfolioPage.depImpact}>{dep.impact}</Td>
+                                <Td dataLabel={strings.portfolioPage.depReplacement}>{dep.replacement}</Td>
+                              </Tr>
+                            ))}
+                          </Tbody>
+                        </Table>
+                      </Alert>
+                    </StackItem>
+                  )}
+                </Stack>
+              )}
+            </div>
+          )}
+        </div>
+      </PageSection>
+    </>
   );
 }
 
@@ -586,60 +942,155 @@ export function DemoDetailPage() {
 export function GlossaryPage() {
   const { term: activeTermId } = useParams();
   const { glossary, buildHref } = useApp();
+  const [termFilter, setTermFilter] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('');
+
+  const filteredTerms = useMemo(() => {
+    if (!glossary) return [];
+    const q = termFilter.trim().toLowerCase();
+    return glossary.terms.filter((t) => {
+      if (categoryFilter && t.category !== categoryFilter) return false;
+      if (!q) return true;
+      return (
+        t.term.toLowerCase().includes(q) ||
+        t.definition.toLowerCase().includes(q) ||
+        (t.analogy ?? '').toLowerCase().includes(q) ||
+        (t.aliases ?? []).some((a) => a.toLowerCase().includes(q))
+      );
+    });
+  }, [glossary, termFilter, categoryFilter]);
 
   if (!glossary) return null;
+
+  const categories = ['fundamentals', 'platform', 'architecture', 'compliance'] as const;
+  const hasCategories = glossary.terms.some((t) => Boolean(t.category));
 
   return (
     <>
       <PageSection className="spk-page-header">
         <div className="spk-container">
-          <Title headingLevel="h1" size="2xl">
-            {strings.glossaryPage.heading}
-          </Title>
+          <Stack hasGutter>
+            <StackItem>
+              <Title headingLevel="h1" size="2xl">
+                {strings.glossaryPage.heading} ({filteredTerms.length})
+              </Title>
+              <Content>
+                <p>{strings.glossaryPage.subtitle}</p>
+              </Content>
+            </StackItem>
+            <StackItem>
+              <Flex
+                spaceItems={{ default: 'spaceItemsMd' }}
+                alignItems={{ default: 'alignItemsCenter' }}
+                flexWrap={{ default: 'wrap' }}
+              >
+                <FlexItem style={{ flex: '1 1 320px', maxWidth: '480px' }}>
+                  <SearchInput
+                    aria-label={strings.glossaryPage.filterPlaceholder}
+                    placeholder={strings.glossaryPage.filterPlaceholder}
+                    value={termFilter}
+                    onChange={(_e, v) => setTermFilter(v)}
+                    onClear={() => setTermFilter('')}
+                  />
+                </FlexItem>
+                {hasCategories && (
+                  <FlexItem>
+                    <LabelGroup numLabels={10}>
+                      <Label
+                        color={!categoryFilter ? 'blue' : 'grey'}
+                        onClick={() => setCategoryFilter('')}
+                      >
+                        {strings.glossaryPage.allCategories} ({glossary.terms.length})
+                      </Label>
+                      {categories.map((cat) => {
+                        const cnt = glossary.terms.filter((t) => t.category === cat).length;
+                        if (cnt === 0) return null;
+                        return (
+                          <Label
+                            key={cat}
+                            color={categoryFilter === cat ? 'blue' : 'grey'}
+                            onClick={() => setCategoryFilter(categoryFilter === cat ? '' : cat)}
+                          >
+                            {strings.glossaryPage.categories[cat]} ({cnt})
+                          </Label>
+                        );
+                      })}
+                    </LabelGroup>
+                  </FlexItem>
+                )}
+              </Flex>
+            </StackItem>
+          </Stack>
         </div>
       </PageSection>
       <PageSection className="spk-page-canvas">
         <div className="spk-container">
           <Stack hasGutter>
-            {glossary.terms.map((t) => (
-          <StackItem key={t.id}>
-            <Card isCompact isSelected={activeTermId === t.id}>
-              <CardTitle>
-                <Link to={buildHref(`/glossary/${t.id}`)}>{t.term}</Link>
-              </CardTitle>
-              <CardBody>
-                <MarkdownText text={t.definition} highlightGlossary={false} />
-                {t.aliases && t.aliases.length > 0 && (
-                  <Content>
-                    <p>
-                      <strong>{strings.glossaryPage.aliases}:</strong> {t.aliases.join(', ')}
-                    </p>
-                  </Content>
-                )}
-                {t.see_also && t.see_also.length > 0 && (
-                  <Content>
-                    <p>
-                      <strong>{strings.glossaryPage.seeAlso}:</strong>{' '}
-                      {t.see_also.map((sid, idx) => (
-                        <span key={sid}>
-                          {idx > 0 ? ', ' : ''}
-                          <Link to={buildHref(`/glossary/${sid}`)}>{sid}</Link>
-                        </span>
-                      ))}
-                    </p>
-                  </Content>
-                )}
-                <NodeMetaBar
-                  file={t.file}
-                  owner={t.owner}
-                  status={t.status}
-                  reviewed={t.reviewed}
-                  stale={t.stale}
-                />
-              </CardBody>
-            </Card>
-          </StackItem>
-        ))}
+            {filteredTerms.length === 0 ? (
+              <StackItem>
+                <Alert isInline variant="info" title={strings.glossaryPage.noMatches} />
+              </StackItem>
+            ) : (
+              filteredTerms.map((t) => (
+                <StackItem key={t.id}>
+                  <Card isCompact isSelected={activeTermId === t.id}>
+                    <CardTitle>
+                      <Flex
+                        justifyContent={{ default: 'justifyContentSpaceBetween' }}
+                        alignItems={{ default: 'alignItemsCenter' }}
+                        flexWrap={{ default: 'wrap' }}
+                      >
+                        <FlexItem>
+                          <Link to={buildHref(`/glossary/${t.id}`)}>{t.term}</Link>
+                        </FlexItem>
+                        {t.category && (
+                          <FlexItem>
+                            <Label isCompact color={t.category === 'fundamentals' ? 'teal' : 'grey'}>
+                              {strings.glossaryPage.categories[t.category]}
+                            </Label>
+                          </FlexItem>
+                        )}
+                      </Flex>
+                    </CardTitle>
+                    <CardBody>
+                      <MarkdownText text={t.definition} highlightGlossary={false} />
+                      {t.analogy && (
+                        <div className="spk-analogy-box" style={{ marginTop: 'var(--pf-t--global--spacer--sm)' }}>
+                          <strong>{strings.practice.analogyLabel}:</strong> {t.analogy}
+                        </div>
+                      )}
+                      {t.aliases && t.aliases.length > 0 && (
+                        <Content>
+                          <p>
+                            <strong>{strings.glossaryPage.aliases}:</strong> {t.aliases.join(', ')}
+                          </p>
+                        </Content>
+                      )}
+                      {t.see_also && t.see_also.length > 0 && (
+                        <Content>
+                          <p>
+                            <strong>{strings.glossaryPage.seeAlso}:</strong>{' '}
+                            {t.see_also.map((sid, idx) => (
+                              <span key={sid}>
+                                {idx > 0 ? ', ' : ''}
+                                <Link to={buildHref(`/glossary/${sid}`)}>{sid}</Link>
+                              </span>
+                            ))}
+                          </p>
+                        </Content>
+                      )}
+                      <NodeMetaBar
+                        file={t.file}
+                        owner={t.owner}
+                        status={t.status}
+                        reviewed={t.reviewed}
+                        stale={t.stale}
+                      />
+                    </CardBody>
+                  </Card>
+                </StackItem>
+              ))
+            )}
           </Stack>
         </div>
       </PageSection>
@@ -738,7 +1189,7 @@ export function ResourcesPage() {
 }
 
 export function MarkdownPage({ page }: { page: 'contribute' | 'journey' }) {
-  const { meta, buildHref } = useApp();
+  const { buildHref } = useApp();
   const [doc, setDoc] = useState<BuiltMarkdownPage | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -781,9 +1232,6 @@ export function MarkdownPage({ page }: { page: 'contribute' | 'journey' }) {
     );
   }
 
-  const suggestQ = buildSuggestIssueUrl(meta, 'add-question.yml');
-  const suggestN = buildSuggestIssueUrl(meta, 'suggest-news.yml');
-
   return (
     <>
       <PageSection className="spk-page-header">
@@ -799,20 +1247,6 @@ export function MarkdownPage({ page }: { page: 'contribute' | 'journey' }) {
             {page === 'contribute' && (
           <StackItem>
             <Flex spaceItems={{ default: 'spaceItemsMd' }} flexWrap={{ default: 'wrap' }}>
-              {suggestQ && (
-                <FlexItem>
-                  <Button variant="primary" component="a" href={suggestQ} target="_blank" rel="noopener noreferrer">
-                    {strings.contributePage.suggestQuestion}
-                  </Button>
-                </FlexItem>
-              )}
-              {suggestN && (
-                <FlexItem>
-                  <Button variant="secondary" component="a" href={suggestN} target="_blank" rel="noopener noreferrer">
-                    {strings.contributePage.suggestNews}
-                  </Button>
-                </FlexItem>
-              )}
               <FlexItem>
                 <Button variant="secondary" component={(props) => <Link {...props} to={buildHref('/journey')} />}>
                   {strings.contributePage.howItWorksLink}

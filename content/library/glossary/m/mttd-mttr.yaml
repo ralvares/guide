@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: MTTD & MTTR (Detect & Respond Speed)
+aliases:
+  - MTTD
+  - MTTR
+  - Mean Time to Detect
+  - Mean Time to Respond
+category: fundamentals
+definition: >-
+  Two key executive security metrics: MTTD (Mean Time to Detect) is how long it takes to notice an intrusion
+  or flaw; MTTR (Mean Time to Respond/Remediate) is how fast you contain or fix it.
+analogy: MTTD is how fast the smoke alarm rings; MTTR is how fast the fire department puts the fire out.
+see_also:
+  - risk
+  - rpo-rto
+owner: ralvares
+status: draft

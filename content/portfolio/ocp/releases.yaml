@@ -1,0 +1,132 @@
+# yaml-language-server: $schema=../../../schemas/releases.schema.json
+product: ocp
+updated: "2026-12-16"
+releases:
+  - version: "5.0"
+    status: current
+    released: "2026"
+    headline: "Kubernetes 1.36 & CRI-O 1.36 baseline, zero-trust & PQC confidential computing readiness, mandatory shift from runC to crun, and OLM v1 least-privilege operator isolation."
+    summary: >
+      Red Hat OpenShift Container Platform 5.0 establishes the next-generation enterprise Kubernetes
+      baseline (Kubernetes 1.36 and CRI-O 1.36) with stronger zero-trust defaults, post-quantum
+      readiness for confidential computing, and tighter operator privilege boundaries under OLM v1.
+      Platform teams planning upgrades must verify clusters have transitioned from legacy runC to
+      crun and migrated away from deprecated SQLite operator catalogs and DeploymentConfigs.
+    highlights:
+      - title: "Kubernetes 1.36 & CRI-O 1.36 Security Baseline"
+        kind: new
+        what_changed: >
+          Ships with upstream Kubernetes 1.36 and CRI-O 1.36, bringing native ValidatingAdmissionPolicy
+          (CEL) maturity, tightened Pod Security Admission, and modern container runtime isolation
+          compiled and supported by Red Hat.
+        why_it_matters: >
+          Gives customers built-in API guardrails and hardened container execution with zero extra
+          add-on licenses required.
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/release_notes/ocp-5-0-release-notes
+      - title: "Zero-Trust Controls & Post-Quantum Confidential Computing Readiness"
+        kind: security
+        what_changed: >
+          Expands zero-trust identity isolation controls and prepares confidential computing layers
+          for post-quantum cryptography (PQC) alongside RHEL CoreOS FIPS-validated cryptographic
+          modules.
+        why_it_matters: >
+          Directly answers European CISO questions on sovereign cloud protection, "harvest now,
+          decrypt later" quantum risk, and protecting sensitive AI/FSI workloads in memory.
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/release_notes/ocp-5-0-release-notes
+      - title: "OLM v1 Dedicated Operator Service Accounts (Least Privilege)"
+        kind: security
+        what_changed: >
+          Standardizes Operator Lifecycle Manager (OLM) v1 ClusterExtensions on dedicated built-in
+          service accounts (`Operator.Controller`) with strict cluster-admin isolation, deprecating
+          the custom `spec.serviceAccount` override field.
+        why_it_matters: >
+          Reduces over-privileged operator blast radius and simplifies auditing what permissions
+          each installed operator holds.
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/release_notes/ocp-5-0-release-notes
+      - title: "Container Runtime Transition: runC Deprecated in Favor of crun"
+        kind: deprecated
+        what_changed: >
+          `runC` is formally deprecated in OpenShift 5.0 in favor of `crun` (the faster, lighter,
+          memory-safe C runtime). Clusters still configured to use `runC` cannot update underlying
+          RHCOS node versions until switched to `crun`.
+        why_it_matters: >
+          A must-know upgrade check for SAs advising existing OpenShift 4.x customers: `crun` is
+          faster, lowers memory overhead, and avoids recurring Go-runtime container escape pitfalls.
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/release_notes/ocp-5-0-release-notes
+    deprecations:
+      - item: "runC container runtime"
+        impact: "Clusters still using runC cannot update RHCOS nodes on OpenShift 5.0."
+        replacement: "crun (default OpenShift container runtime)"
+      - item: "SQLite operator catalog format"
+        impact: "Disconnected and custom operator catalogs using legacy SQLite indexes are deprecated."
+        replacement: "File-Based Catalogs (FBC) with oc-mirror v2"
+      - item: "Red Hat Marketplace integration"
+        impact: "Removed completely in OpenShift 5.0."
+        replacement: "Red Hat Ecosystem Catalog / OperatorHub"
+      - item: "DeploymentConfig workload objects"
+        impact: "Continues deprecation path; new workloads should not use DeploymentConfig."
+        replacement: "Standard Kubernetes Deployments (with GitOps / Argo CD)"
+    release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/release_notes/ocp-5-0-release-notes
+
+  - version: "4.22"
+    status: previous
+    released: "2026"
+    headline: "Per-layer ClusterImagePolicy signature verification, Kubernetes 1.35 baseline, and tightened default operator RBAC."
+    summary: >
+      OpenShift 4.22 (Kubernetes 1.35 & CRI-O 1.35) strengthens supply-chain trust directly inside
+      the core platform by upgrading `ClusterImagePolicy` to verify signatures across every image
+      layer, while tightening certificate lifecycle management and default operator RBAC permissions.
+    highlights:
+      - title: "Per-Layer Image Signature Verification in ClusterImagePolicy"
+        kind: security
+        what_changed: >
+          `ClusterImagePolicy` now enforces cryptographic signature verification across every
+          individual container image layer rather than validating only the top-level image manifest.
+        why_it_matters: >
+          Closes a sneaky supply-chain gap where an attacker tampers with an underlying base layer
+          while keeping a familiar image tag — critical for EU CRA and NIS2 software integrity.
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/release_notes/ocp-4-22-release-notes
+      - title: "Tightened Default Operator RBAC & Certificate Lifecycle"
+        kind: enhanced
+        what_changed: >
+          Further reduced default RBAC scopes across core platform operators and refined automated
+          internal certificate rotation workflows.
+        why_it_matters: >
+          Demonstrates OpenShift's "secure by default" engineering posture — security improves
+          automatically with every minor platform upgrade.
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/release_notes/ocp-4-22-release-notes
+    deprecations:
+      - item: "Red Hat Quay Container Security Operator (deprecated since 4.20)"
+        impact: "Legacy inline image vulnerability console widget is being phased out."
+        replacement: "Red Hat Advanced Cluster Security for Kubernetes (RHACS)"
+    release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/release_notes/ocp-4-22-release-notes
+
+  - version: "4.21 & 4.20"
+    status: eus
+    released: "2025-2026"
+    headline: "Bare Metal Operator read-only root filesystems by default, disconnected Sigstore pre-upgrade checks, and 24-month EUS."
+    summary: >
+      OpenShift 4.20 (Extended Update Support — 24-month baseline on Kubernetes 1.33) and 4.21
+      delivered hardened Bare Metal Operator defaults (`readOnlyRootFilesystem: true`) and proactive
+      Sigstore signature checks for air-gapped / disconnected mirror registries before upgrades run.
+    highlights:
+      - title: "Disconnected Sigstore Signature Pre-Upgrade Verification"
+        kind: security
+        what_changed: >
+          Added pre-upgrade checks and warnings for disconnected clusters to verify that required
+          Sigstore cryptographic signatures exist on internal OCI mirror registries before starting
+          an upgrade.
+        why_it_matters: >
+          Prevents air-gapped European defense, banking, and telco clusters from hitting broken
+          signature trust chains mid-maintenance window.
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/release_notes/ocp-4-20-release-notes
+      - title: "Bare Metal Operator Read-Only Root Filesystem Default"
+        kind: security
+        what_changed: >
+          Enabled `readOnlyRootFilesystem` by default on the Bare Metal Operator so infrastructure
+          control pods cannot have binaries modified at runtime.
+        why_it_matters: >
+          Reinforces immutable-infrastructure guarantees even on sovereign on-premises bare-metal
+          clusters.
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/release_notes/ocp-4-20-release-notes
+    release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/release_notes/ocp-4-20-release-notes

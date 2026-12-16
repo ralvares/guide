@@ -51,6 +51,36 @@
           "ready",
           "wip"
         ]
+      },
+      "summary": {
+        "type": "string",
+        "minLength": 1
+      },
+      "goal": {
+        "type": "string",
+        "minLength": 1
+      },
+      "analogy": {
+        "type": "string",
+        "minLength": 1
+      },
+      "steps": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "title",
+            "why",
+            "expect"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "title": { "type": "string", "minLength": 1 },
+            "why": { "type": "string", "minLength": 1 },
+            "command": { "type": "string", "minLength": 1 },
+            "expect": { "type": "string", "minLength": 1 }
+          }
+        }
       }
     }
   }

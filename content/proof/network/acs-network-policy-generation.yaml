@@ -6,7 +6,6 @@ capabilities:
   - segmentation-evidence
   - egress-control
   - network-multi-tenancy
-  - encryption-in-transit
 lab: network-policies-pod-segmentation
 audiences:
   - network-engineer

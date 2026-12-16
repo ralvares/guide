@@ -6,6 +6,7 @@ import type {
   BuiltFlashcards,
   BuiltFrameworkPage,
   BuiltGlossary,
+  BuiltLabs,
   BuiltMarkdownPage,
   BuiltMeta,
   BuiltNewsPage,
@@ -58,6 +59,7 @@ export const loadGlossary = () => fetchDataJson<BuiltGlossary>('glossary.json');
 export const loadResources = () => fetchDataJson<BuiltResources>('resources.json');
 export const loadPortfolio = () => fetchDataJson<BuiltPortfolio>('portfolio.json');
 export const loadFlashcards = () => fetchDataJson<BuiltFlashcards>('flashcards.json');
+export const loadLabs = () => fetchDataJson<BuiltLabs>('labs.json');
 export const loadTrackPage = (id: string) => fetchDataJson<BuiltTrackPage>(`tracks/${id}.json`);
 export const loadNewsPage = (id: string) => fetchDataJson<BuiltNewsPage>(`news/${id}.json`);
 export const loadTopicPage = (id: string) => fetchDataJson<BuiltTopicPage>(`topics/${id}.json`);

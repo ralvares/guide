@@ -1,4 +1,8 @@
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionToggle,
   Alert,
   Button,
   Card,
@@ -30,7 +34,7 @@ import { CveCard } from '../components/CveCard';
 import { MarkdownText } from '../components/MarkdownText';
 import { NodeMetaBar } from '../components/NodeMetaBar';
 import { useApp } from '../lib/context';
-import { buildSuggestIssueUrl, loadToday } from '../lib/data';
+import { loadToday } from '../lib/data';
 import { useReadiness } from '../lib/readiness';
 import { strings } from '../strings';
 import type { BuiltToday } from '../types/generated';
@@ -41,13 +45,35 @@ function heatColor(heat: 'high' | 'medium' | 'low'): LabelProps['color'] {
   return 'grey';
 }
 
+function severityColor(sev?: string): LabelProps['color'] {
+  if (sev === 'critical') return 'red';
+  if (sev === 'important') return 'orange';
+  if (sev === 'moderate') return 'yellow';
+  return 'grey';
+}
+
+function parseCveOrder(id: string): [number, number] {
+  const m = /^CVE-(\d{4})-(\d+)$/i.exec(id);
+  return m ? [Number(m[1]), Number(m[2])] : [0, 0];
+}
+
+function compareCveNewestFirst(a: { id: string }, b: { id: string }): number {
+  const [ya, na] = parseCveOrder(a.id);
+  const [yb, nb] = parseCveOrder(b.id);
+  if (yb !== ya) return yb - ya;
+  if (nb !== na) return nb - na;
+  return b.id.localeCompare(a.id);
+}
+
 export function TodayPage() {
-  const { meta, catalog, filters, buildHref } = useApp();
+  const { catalog, filters, buildHref } = useApp();
   const { learnedTracks, masteredCards } = useReadiness();
   const navigate = useNavigate();
   const [today, setToday] = useState<BuiltToday | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [expandedNews, setExpandedNews] = useState<string>('');
+  const [expandedCve, setExpandedCve] = useState<string>('');
 
   useEffect(() => {
     let active = true;
@@ -88,13 +114,12 @@ export function TodayPage() {
   }
 
   const topicMap = new Map(catalog.topics.map((t) => [t.id, t.name]));
+  const sortedCves = [...today.cves].sort(compareCveNewestFirst);
   const dayNumber = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
   const dailyCard =
     today.one_thing_a_day.length > 0
       ? today.one_thing_a_day[dayNumber % today.one_thing_a_day.length]
       : null;
-
-  const suggestNewsUrl = buildSuggestIssueUrl(meta, 'suggest-news.yml');
 
   return (
     <>
@@ -184,12 +209,12 @@ export function TodayPage() {
 
       <PageSection className="spk-page-canvas">
         <div className="spk-container">
-          <Sidebar hasGutter>
+          <Sidebar hasGutter isPanelRight>
             <SidebarContent>
               <Stack hasGutter>
                 <StackItem>
                   <Title headingLevel="h2" size="xl">
-                    {strings.today.pulseHeading}
+                    {strings.today.pulseHeading} ({today.items.length})
                   </Title>
                 </StackItem>
 
@@ -198,120 +223,162 @@ export function TodayPage() {
                     <Alert isInline variant="info" title={strings.today.noCurrentNews} />
                   </StackItem>
                 ) : (
-                  today.items.map((item) => {
-                    const firstAud = filters.audiences.find((a) => item.audiences?.[a]);
-                    const talkTrack = firstAud && item.audiences?.[firstAud] ? item.audiences[firstAud] : item.talk_track_30s;
-                    const firstTopicId = item.topics?.[0];
+                  <StackItem>
+                    <Accordion asDefinitionList={false} isBordered displaySize="lg">
+                      {today.items.map((item) => {
+                        const isOpen = expandedNews === item.id;
+                        const firstAud = filters.audiences.find((a) => item.audiences?.[a]);
+                        const talkTrack = firstAud && item.audiences?.[firstAud] ? item.audiences[firstAud] : item.talk_track_30s;
+                        const firstTopicId = item.topics?.[0];
 
-                    return (
-                      <StackItem key={item.id}>
-                        <Card>
-                          <CardTitle>
-                            <Stack hasGutter>
-                              <StackItem>
-                                <LabelGroup>
-                                  <Label color={heatColor(item.heat)} isCompact>
-                                    {strings.enums.heat[item.heat]}
-                                  </Label>
-                                  {firstTopicId && (
-                                    <Label
-                                      color="blue"
-                                      isCompact
-                                      onClick={() => navigate(buildHref(`/topic/${firstTopicId}`))}
-                                    >
-                                      {topicMap.get(firstTopicId) ?? firstTopicId}
+                        return (
+                          <AccordionItem key={item.id} isExpanded={isOpen}>
+                            <AccordionToggle
+                              id={`news-toggle-${item.id}`}
+                              onClick={() => setExpandedNews(isOpen ? '' : item.id)}
+                            >
+                              <Stack hasGutter={false}>
+                                <StackItem>
+                                  <LabelGroup>
+                                    <Label color={heatColor(item.heat)} isCompact>
+                                      {strings.enums.heat[item.heat]}
                                     </Label>
-                                  )}
-                                  <Label variant="outline" isCompact>
-                                    {item.date}
-                                  </Label>
-                                </LabelGroup>
-                              </StackItem>
-                              <StackItem>
-                                <Link to={buildHref(`/news/${item.id}`)}>{item.title}</Link>
-                              </StackItem>
-                            </Stack>
-                          </CardTitle>
-                          <CardBody>
-                            <Stack hasGutter>
-                              <StackItem>
-                                <MarkdownText text={item.what_happened} />
-                              </StackItem>
-                              <StackItem>
-                                <Title headingLevel="h3" size="md">
-                                  {strings.today.theyWillAsk}
-                                </Title>
-                                <List>
-                                  {item.they_will_ask.map((q, idx) => (
-                                    <ListItem key={idx}>{q}</ListItem>
-                                  ))}
-                                </List>
-                              </StackItem>
-                              <StackItem>
-                                <div className="spk-callout">
-                                  <Content>
-                                    <p>
-                                      <strong>{strings.today.sayPrefix}</strong> {talkTrack}
-                                    </p>
-                                  </Content>
-                                </div>
-                              </StackItem>
-                              <StackItem>
-                                <NodeMetaBar
-                                  file={item.file}
-                                  owner={item.owner}
-                                  status={item.status}
-                                  reviewed={item.reviewed}
-                                  stale={item.stale}
-                                />
-                              </StackItem>
-                            </Stack>
-                          </CardBody>
-                          <CardFooter>
-                            <Flex spaceItems={{ default: 'spaceItemsMd' }} flexWrap={{ default: 'wrap' }}>
-                              <FlexItem>
-                                <Button
-                                  variant="primary"
-                                  component={(props) => <Link {...props} to={buildHref(`/news/${item.id}`)} />}
-                                >
-                                  {strings.common.openFullAnswer}
-                                </Button>
-                              </FlexItem>
-                              {item.first_demo && (
-                                <FlexItem>
-                                  <Button
-                                    variant="secondary"
-                                    component={(props) => (
-                                      <Link {...props} to={buildHref(`/demo/${item.first_demo!.id}`)} />
+                                    {firstTopicId && (
+                                      <Label color="blue" isCompact>
+                                        {topicMap.get(firstTopicId) ?? firstTopicId}
+                                      </Label>
                                     )}
-                                  >
-                                    {strings.common.showIt}
-                                    {item.first_demo.minutes !== undefined
-                                      ? ` (${item.first_demo.minutes} ${strings.common.minutesShort})`
-                                      : ''}
-                                  </Button>
-                                </FlexItem>
+                                    <Label variant="outline" isCompact>
+                                      {item.date}
+                                    </Label>
+                                  </LabelGroup>
+                                </StackItem>
+                                <StackItem style={{ marginTop: 'var(--pf-t--global--spacer--xs)' }}>
+                                  <strong>{item.title}</strong>
+                                </StackItem>
+                              </Stack>
+                            </AccordionToggle>
+                            <AccordionContent id={`news-content-${item.id}`}>
+                              {isOpen && (
+                                <Stack hasGutter>
+                                  <StackItem>
+                                    <div className="spk-callout">
+                                      <strong>{strings.today.sayPrefix}</strong> {talkTrack}
+                                    </div>
+                                  </StackItem>
+                                  <StackItem>
+                                    <MarkdownText text={item.what_happened} />
+                                  </StackItem>
+                                  <StackItem>
+                                    <Title headingLevel="h3" size="md">
+                                      {strings.today.theyWillAsk}
+                                    </Title>
+                                    <List>
+                                      {item.they_will_ask.map((q, idx) => (
+                                        <ListItem key={idx}>{q}</ListItem>
+                                      ))}
+                                    </List>
+                                  </StackItem>
+                                  <StackItem>
+                                    <Flex spaceItems={{ default: 'spaceItemsMd' }} flexWrap={{ default: 'wrap' }}>
+                                      <FlexItem>
+                                        <Button
+                                          variant="primary"
+                                          component={(props) => <Link {...props} to={buildHref(`/news/${item.id}`)} />}
+                                        >
+                                          {strings.common.openFullAnswer}
+                                        </Button>
+                                      </FlexItem>
+                                      {item.first_demo && (
+                                        <FlexItem>
+                                          <Button
+                                            variant="secondary"
+                                            component={(props) => (
+                                              <Link {...props} to={buildHref(`/demo/${item.first_demo!.id}`)} />
+                                            )}
+                                          >
+                                            {strings.common.showIt}
+                                            {item.first_demo.minutes !== undefined
+                                              ? ` (${item.first_demo.minutes} ${strings.common.minutesShort})`
+                                              : ''}
+                                          </Button>
+                                        </FlexItem>
+                                      )}
+                                    </Flex>
+                                  </StackItem>
+                                  <StackItem>
+                                    <NodeMetaBar
+                                      file={item.file}
+                                      status={item.status}
+                                      reviewed={item.reviewed}
+                                      stale={item.stale}
+                                    />
+                                  </StackItem>
+                                </Stack>
                               )}
-                            </Flex>
-                          </CardFooter>
-                        </Card>
-                      </StackItem>
-                    );
-                  })
+                            </AccordionContent>
+                          </AccordionItem>
+                        );
+                      })}
+                    </Accordion>
+                  </StackItem>
                 )}
 
-                {today.cves.length > 0 && (
+                {sortedCves.length > 0 && (
                   <>
-                    <StackItem>
+                    <StackItem style={{ marginTop: 'var(--pf-t--global--spacer--md)' }}>
                       <Title headingLevel="h2" size="xl">
-                        {strings.today.areWeAffectedHeading}
+                        {strings.today.areWeAffectedHeading} ({sortedCves.length})
                       </Title>
                     </StackItem>
-                    {today.cves.map((cve) => (
-                      <StackItem key={cve.id}>
-                        <CveCard cve={cve} />
-                      </StackItem>
-                    ))}
+                    <StackItem>
+                      <Accordion asDefinitionList={false} isBordered displaySize="lg">
+                        {sortedCves.map((cve) => {
+                          const isOpen = expandedCve === cve.id;
+                          return (
+                            <AccordionItem key={cve.id} isExpanded={isOpen}>
+                              <AccordionToggle
+                                id={`cve-toggle-${cve.id}`}
+                                onClick={() => setExpandedCve(isOpen ? '' : cve.id)}
+                              >
+                                <Flex
+                                  justifyContent={{ default: 'justifyContentSpaceBetween' }}
+                                  alignItems={{ default: 'alignItemsCenter' }}
+                                  flexWrap={{ default: 'wrap' }}
+                                  spaceItems={{ default: 'spaceItemsSm' }}
+                                >
+                                  <FlexItem>
+                                    <strong>{cve.id}</strong>
+                                    {cve.name ? ` — ${cve.name}` : ''}
+                                  </FlexItem>
+                                  <FlexItem>
+                                    <LabelGroup>
+                                      {cve.severity && (
+                                        <Label isCompact color={severityColor(cve.severity)}>
+                                          {strings.enums.severity[cve.severity]}
+                                        </Label>
+                                      )}
+                                      {cve.vex.found ? (
+                                        <Label isCompact color="blue">
+                                          VEX ({cve.vex.matched_products.length + cve.vex.other_products.length})
+                                        </Label>
+                                      ) : (
+                                        <Label isCompact color="grey">
+                                          VEX
+                                        </Label>
+                                      )}
+                                    </LabelGroup>
+                                  </FlexItem>
+                                </Flex>
+                              </AccordionToggle>
+                              <AccordionContent id={`cve-content-${cve.id}`}>
+                                {isOpen && <CveCard cve={cve} />}
+                              </AccordionContent>
+                            </AccordionItem>
+                          );
+                        })}
+                      </Accordion>
+                    </StackItem>
                   </>
                 )}
               </Stack>
@@ -343,13 +410,13 @@ export function TodayPage() {
                   </Card>
                 </StackItem>
 
-                {today.cves.length > 0 && (
+                {sortedCves.length > 0 && (
                   <StackItem>
                     <Card isCompact>
                       <CardTitle>{strings.today.cvesInTheNews}</CardTitle>
                       <CardBody>
                         <List isPlain>
-                          {today.cves.map((cve) => (
+                          {sortedCves.map((cve) => (
                             <ListItem key={cve.id}>
                               <Link to={buildHref(`/cve/${cve.id}`)}>
                                 {cve.id}
@@ -380,53 +447,6 @@ export function TodayPage() {
                       </LabelGroup>
                     </CardBody>
                   </Card>
-                </StackItem>
-
-                <StackItem>
-                  <Card isCompact>
-                    <CardTitle>{strings.today.whatChanged}</CardTitle>
-                    <CardBody>
-                      {today.what_changed.length === 0 ? (
-                        <Content>
-                          <p>{strings.today.noChanges}</p>
-                        </Content>
-                      ) : (
-                        <List isPlain>
-                          {today.what_changed.map((ch, idx) => (
-                            <ListItem key={idx}>
-                              <Label isCompact variant="outline">
-                                {strings.today.whatChangedKind[ch.kind]}
-                              </Label>{' '}
-                              <Link to={buildHref(ch.route)}>{ch.title}</Link>
-                            </ListItem>
-                          ))}
-                        </List>
-                      )}
-                    </CardBody>
-                  </Card>
-                </StackItem>
-
-                <StackItem>
-                  {suggestNewsUrl ? (
-                    <Button
-                      variant="secondary"
-                      isBlock
-                      component="a"
-                      href={suggestNewsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {strings.search.suggestNews}
-                    </Button>
-                  ) : (
-                    <Button
-                      variant="secondary"
-                      isBlock
-                      component={(props) => <Link {...props} to={buildHref('/contribute')} />}
-                    >
-                      {strings.search.suggestNews}
-                    </Button>
-                  )}
                 </StackItem>
               </Stack>
             </SidebarPanel>

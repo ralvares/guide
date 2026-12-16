@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do we fix deep transitive open-source dependencies without breaking our Java or Python apps?
+answer: >-
+  Instead of forcing risky major framework upgrades across hundreds of applications, use Red Hat Trusted Profile
+  Analyzer (RHTPA) to pinpoint high-leverage shared transitive libraries across SBOMs, and consume Red Hat
+  Lightwell's enterprise-remediated, backported open-source packages (such as patched Java/Python dependencies)
+  backed by VEX advisories.
+capabilities:
+  - trusted-dependencies
+  - backported-remediation
+  - sbom-management
+intent: how-it-works
+say_it_like_this: >-
+  Red Hat Trusted Profile Analyzer shows which deep open-source library fix eliminates the most risk across your
+  portfolio, and Red Hat Lightwell supplies drop-in patched packages so developers fix CVEs without rewriting
+  working apps.
+variants:
+  - fix transitive dependencies java python lightwell
+  - jaxb ultralytics deep dependency tree remediation
+  - upgrade library without breaking application
+difficulty: intermediate
+owner: ralvares
+status: draft

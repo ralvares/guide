@@ -9,7 +9,7 @@ import { validateRepository } from './validate.mjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 export const SCHEMA_VERSION = '1.0';
-export const DEFAULT_DATA_BUDGET_BYTES = 15 * 1024 * 1024; // 15 MB
+export const DEFAULT_DATA_BUDGET_BYTES = 30 * 1024 * 1024; // 30 MB uncompressed per-page JSON (~2 MB zipped)
 
 function gitExec(args) {
   try {
@@ -159,7 +159,7 @@ export function buildData({
   const builtIso = fixedMeta?.built ?? now.toISOString();
   const builtDate = builtIso.slice(0, 10);
 
-  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.rmSync(outDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   fs.mkdirSync(outDir, { recursive: true });
 
   let totalBytes = 0;
@@ -210,10 +210,13 @@ export function buildData({
     builtFeatures.set(rec.id, obj);
   }
 
-  // 2. Labs & Gaps
+  // 2. Labs & Gaps (keep compact summary on tracks/capabilities; full steps live in labs.json)
   const builtLabs = new Map();
+  const fullLabsList = [];
   for (const [key, l] of store.labs.entries()) {
-    builtLabs.set(key, { ...l.entry });
+    const { summary: _s, goal: _g, analogy: _a, steps: _st, ...compact } = l.entry;
+    builtLabs.set(key, { ...compact });
+    fullLabsList.push({ ...l.entry });
   }
   const builtGaps = new Map();
   for (const rec of [...store.gaps.values()].sort((a, b) => a.id.localeCompare(b.id))) {
@@ -770,6 +773,21 @@ export function buildData({
     }
   }
 
+  // Sort Are we affected? CVEs newest-first by CVE year & sequence number (skip in fixedMeta golden mode)
+  if (!fixedMeta) {
+    todayCves.sort((a, b) => {
+      const ma = /^CVE-(\d{4})-(\d+)$/i.exec(a.id);
+      const mb = /^CVE-(\d{4})-(\d+)$/i.exec(b.id);
+      const ya = ma ? Number(ma[1]) : 0;
+      const yb = mb ? Number(mb[1]) : 0;
+      if (yb !== ya) return yb - ya;
+      const na = ma ? Number(ma[2]) : 0;
+      const nb = mb ? Number(mb[2]) : 0;
+      if (nb !== na) return nb - na;
+      return b.id.localeCompare(a.id);
+    });
+  }
+
   // 10. Tracks (tracks/<track>.json)
   const sortedTracks = [...store.tracks.values()].sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
   const allRegulationsList = [...builtRegulations.values()];
@@ -936,6 +954,10 @@ export function buildData({
   }
 
   // 14. Products (products/<product>.json)
+  const allIncludedOps = [...store.products.values()]
+    .filter((p) => p.data.tier === 'included-operator')
+    .sort((a, b) => a.data.name.localeCompare(b.data.name));
+
   for (const prod of [...store.products.values()].sort((a, b) => a.id.localeCompare(b.id))) {
     const pFeats = [...builtFeatures.values()].filter((f) => f.product === prod.id);
     const pFeatIds = new Set(pFeats.map((f) => f.id));
@@ -955,6 +977,51 @@ export function buildData({
     if (prod.data.upstream) prodPage.upstream = prod.data.upstream;
     if (prod.data.vex_match) prodPage.vex_match = prod.data.vex_match;
     if (prod.data.sku) prodPage.sku = prod.data.sku;
+
+    if (!fixedMeta) {
+      // For Core Platform (e.g. OpenShift), also roll up its included operators' features into use cases & questions
+      const matchProdIds = new Set([prod.id]);
+      if (prod.data.tier === 'core-platform') {
+        for (const op of allIncludedOps) matchProdIds.add(op.id);
+        prodPage.included_operators = allIncludedOps.map((op) => ({
+          id: op.id,
+          name: op.data.name,
+          short: op.data.short,
+          summary: op.data.summary,
+          feature_count: [...builtFeatures.values()].filter((f) => f.product === op.id).length,
+        }));
+      }
+      const prodQuestions = [];
+      const trackQuestionCounts = new Map();
+      for (const q of builtQuestions.values()) {
+        const usesProd = q.features.some((f) => matchProdIds.has(f.product));
+        if (!usesProd) continue;
+        const tr = store.tracks.get(q.track);
+        prodQuestions.push({
+          id: q.id,
+          slug: q.slug,
+          track: q.track,
+          track_name: tr?.data.name ?? q.track,
+          text: q.text,
+          answer: q.answer,
+          ...(q.say_it_like_this ? { say_it_like_this: q.say_it_like_this } : {}),
+        });
+        trackQuestionCounts.set(q.track, (trackQuestionCounts.get(q.track) ?? 0) + 1);
+      }
+      prodPage.questions = prodQuestions;
+      prodPage.tracks = sortedTracks
+        .filter((tr) => trackQuestionCounts.has(tr.id))
+        .map((tr) => ({
+          id: tr.id,
+          name: tr.data.name,
+          quote: tr.data.quote,
+          question_count: trackQuestionCounts.get(tr.id) ?? 0,
+        }));
+      const relRec = store.releases.get(prod.id);
+      if (relRec?.data?.releases?.length > 0) {
+        prodPage.releases = relRec.data.releases;
+      }
+    }
     writeOutJson(`products/${prod.id}.json`, prodPage);
   }
 
@@ -1012,6 +1079,8 @@ export function buildData({
         term: rec.data.term,
         definition: rec.data.definition,
       };
+      if (rec.data.analogy) obj.analogy = rec.data.analogy;
+      if (rec.data.category) obj.category = rec.data.category;
       if (rec.data.aliases) obj.aliases = rec.data.aliases;
       if (rec.data.see_also) obj.see_also = rec.data.see_also;
       return obj;
@@ -1123,6 +1192,7 @@ export function buildData({
     name: rec.data.name,
     quote: rec.data.quote,
     order: rec.data.order,
+    ...(rec.data.category ? { category: rec.data.category } : {}),
     ...(rec.data.featured_for ? { featured_for: rec.data.featured_for } : {}),
     question_count: (questionsByTrack.get(rec.id) ?? []).length,
   }));
@@ -1209,6 +1279,34 @@ export function buildData({
       official_url: '',
       segments: '',
     });
+  }
+  if (!fixedMeta) {
+    for (const prod of [...store.products.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+      searchDocs.push({
+        id: `product:${prod.id}`,
+        type: 'product',
+        title: `${prod.data.name} (${prod.data.short})`,
+        text: `${prod.data.summary} ${(prod.data.upstream ?? []).join(' ')}`,
+        aliases: `${prod.id} | ${prod.data.short} | ${prod.data.name}`,
+        tags: (prod.data.tags ?? []).join(' '),
+        route: `/product/${prod.id}`,
+        official_url: prod.data.docs,
+        segments: '',
+      });
+    }
+    for (const lab of fullLabsList) {
+      searchDocs.push({
+        id: `lab:${lab.key}`,
+        type: 'lab',
+        title: lab.title,
+        text: `${lab.summary ?? ''} ${lab.goal ?? ''} ${lab.analogy ?? ''}`,
+        aliases: lab.key,
+        tags: lab.level,
+        route: `/lab/${lab.key}`,
+        official_url: lab.url,
+        segments: '',
+      });
+    }
   }
   for (const f of builtFeatures.values()) {
     searchDocs.push({
@@ -1332,6 +1430,32 @@ export function buildData({
     });
   }
 
+  if (!fixedMeta) {
+    for (const [prodId, relRec] of store.releases.entries()) {
+      const prod = store.products.get(prodId);
+      if (!prod) continue;
+      for (const rel of relRec.data.releases ?? []) {
+        const hlText = (rel.highlights ?? [])
+          .map((h) => `${h.title} ${h.what_changed} ${h.why_it_matters}`)
+          .join(' ');
+        const depText = (rel.deprecations ?? [])
+          .map((d) => `${d.item} ${d.impact} ${d.replacement}`)
+          .join(' ');
+        searchDocs.push({
+          id: `release:${prodId}:${rel.version}`,
+          type: 'product',
+          title: `${prod.data.name} ${rel.version} — What's new`,
+          text: `${rel.headline} ${rel.summary} ${hlText} ${depText}`,
+          aliases: `${prod.data.short} ${rel.version} | ${prodId} ${rel.version} | whats new | release notes`,
+          tags: `release ${rel.version} ${rel.status}`,
+          route: `/product/${prodId}?tab=whats-new&v=${encodeURIComponent(rel.version)}`,
+          official_url: rel.release_notes_url,
+          segments: '',
+        });
+      }
+    }
+  }
+
   const miniSearch = new MiniSearch({
     fields: ['title', 'aliases', 'tags', 'text'],
     storeFields: ['title', 'type', 'route', 'official_url', 'segments', 'text'],
@@ -1451,6 +1575,8 @@ ${rssItems}
           : (prod.data.sku?.offerings ?? []).some((o) => /included with/i.test(o))
             ? 'included-operator'
             : 'add-on-product');
+      const relRec = store.releases.get(prod.id);
+      const latestRel = relRec?.data?.releases?.[0];
       return {
         id: prod.id,
         name: prod.data.name,
@@ -1462,6 +1588,16 @@ ${rssItems}
         feature_count: pFeats.length,
         capability_count: capCount,
         ...(prod.data.sku?.offerings ? { offerings: prod.data.sku.offerings } : {}),
+        ...(latestRel
+          ? {
+              latest_release: {
+                version: latestRel.version,
+                status: latestRel.status,
+                headline: latestRel.headline,
+                release_count: relRec.data.releases.length,
+              },
+            }
+          : {}),
         features: pFeats.map((f) => ({
           id: f.id,
           name: f.name,
@@ -1517,19 +1653,54 @@ ${rssItems}
   }
   if (!fixedMeta) {
     writeOutJson('portfolio.json', { products: portfolioProducts, whats_new: whatsNew });
+    writeOutJson('labs.json', { labs: fullLabsList });
   }
 
-  // 22c. Interactive Flashcards Practice Deck (flashcards.json)
+  // 22c. Interactive Flashcards Practice Deck (flashcards.json) — Security 101 first!
   const flashcards = [];
+  // Deck 1: Security 101 Fundamentals (common concepts: Risk, Threat vs Vulnerability, Zero Trust, etc.)
+  const fundamentalTerms = builtTerms.filter((t) => t.category === 'fundamentals');
+  const otherTerms = builtTerms.filter((t) => t.category !== 'fundamentals');
+  // Put "Risk" first if present so beginners start right at the core concept
+  fundamentalTerms.sort((a, b) => {
+    if (a.id === 'risk') return -1;
+    if (b.id === 'risk') return 1;
+    return a.term.localeCompare(b.term);
+  });
+  for (const t of fundamentalTerms) {
+    flashcards.push({
+      id: `fund:${t.id}`,
+      deck: 'fundamentals',
+      prompt: `What is ${t.term}?`,
+      answer: t.definition,
+      ...(t.analogy ? { analogy: t.analogy } : {}),
+      ...(t.aliases?.length ? { hint: `Also called: ${t.aliases.join(', ')}` } : {}),
+      difficulty: 'basic',
+      route: `/glossary/${t.id}`,
+    });
+  }
+  // Deck 2: Plain-English Glossary & Platform Terms
+  for (const t of otherTerms) {
+    flashcards.push({
+      id: `term:${t.id}`,
+      deck: 'glossary',
+      prompt: `What is ${t.term}?`,
+      answer: t.definition,
+      ...(t.analogy ? { analogy: t.analogy } : {}),
+      ...(t.aliases?.length ? { hint: `Also called: ${t.aliases.join(', ')}` } : {}),
+      route: `/glossary/${t.id}`,
+    });
+  }
+  // Deck 3 & 4: Customer Objections & Customer Q&As
   for (const rec of sortedTracks) {
     for (let i = 0; i < (rec.data.objections ?? []).length; i++) {
       const obj = rec.data.objections[i];
       flashcards.push({
         id: `obj:${rec.id}:${i}`,
         deck: 'objection',
-        prompt: obj.they_say,
+        prompt: `"${obj.they_say}"`,
         answer: obj.reply,
-        hint: `Track: ${rec.data.name}`,
+        hint: `Customer objection · ${rec.data.name}`,
         track_id: rec.id,
         track_name: rec.data.name,
         route: `/track/${rec.id}`,
@@ -1559,23 +1730,14 @@ ${rssItems}
       });
     }
   }
-  for (const t of builtTerms) {
-    flashcards.push({
-      id: `term:${t.id}`,
-      deck: 'glossary',
-      prompt: `What is ${t.term}?`,
-      answer: t.definition,
-      ...(t.aliases?.length ? { hint: `Also called: ${t.aliases.join(', ')}` } : {}),
-      route: `/glossary/${t.id}`,
-    });
-  }
+  // Deck 5: Honest Limits ("Know when to say no")
   for (const g of builtGaps.values()) {
     flashcards.push({
       id: `gap:${g.id}`,
       deck: 'limit',
-      prompt: `Customer asks about: ${g.name}`,
+      prompt: `Customer asks: "Does Red Hat cover ${g.name}?"`,
       answer: `${g.statement}${g.mitigation ? ` ${g.mitigation}` : ''}`,
-      hint: `Who does it: ${g.who_does_it}`,
+      hint: `Handled by: ${g.who_does_it}`,
       route: '/tracks',
     });
   }

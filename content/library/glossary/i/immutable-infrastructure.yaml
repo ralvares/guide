@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Immutable Infrastructure
+aliases:
+  - Immutable OS
+  - RHCOS
+category: fundamentals
+definition: >-
+  Servers and containers are never patched manually by hand via SSH. Instead, every update replaces the system
+  cleanly from a verified image — eliminating configuration drift and making tampering obvious.
+analogy: >-
+  Instead of trying to scrub a chipped plate at the table, you swap in a fresh, sealed plate straight from the
+  dishwasher.
+see_also:
+  - defense-in-depth
+  - shift-left
+owner: ralvares
+status: draft

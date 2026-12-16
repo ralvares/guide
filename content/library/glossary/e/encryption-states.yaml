@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: 'Encryption: At Rest, In Transit & In Use'
+aliases:
+  - Data at Rest
+  - Data in Transit
+  - Data in Use
+category: fundamentals
+definition: >-
+  Data moves through three states: At Rest (saved on disks/databases — protected by disk & etcd encryption),
+  In Transit (moving across networks — protected by TLS/mTLS/IPsec), and In Use (actively inside CPU/GPU RAM —
+  protected by Confidential Computing).
+analogy: >-
+  Cash in a bank vault (at rest), transported in an armored truck (in transit), and counted inside a locked
+  windowless room (in use).
+see_also:
+  - confidential-computing
+  - byok-hyok
+  - cia-triad
+owner: ralvares
+status: draft

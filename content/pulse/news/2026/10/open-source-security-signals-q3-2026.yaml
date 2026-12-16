@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../../../../schemas/news.schema.json
+title: "Red Hat Open Source Security Signals (Q3 2026): AI-speed CVEs vs. deep dependency risk"
+date: '2026-10-15'
+shelf_life_days: 150
+heat: high
+topics:
+  - ai-found-vulnerabilities
+  - software-supply-chain-attacks
+segments:
+  - fsi
+  - public-sector
+  - telco
+  - healthcare
+what_happened: >-
+  Red Hat's inaugural Open Source Security Signals (Q3 2026) report highlights a fundamental shift in software
+  security: AI-assisted vulnerability discovery and exploitation are accelerating faster than human-speed
+  patching, while raw CVSS severity counts routinely misjudge real exposure across deep transitive open-source
+  dependency trees.
+why_customers_care: >-
+  Security and development teams are drowning in CVEs inside nested Java, Python, and container dependencies
+  (such as Ultralytics and JAXB supply-chain paths) while EU CRA and DORA tighten remediation SLAs. Customers
+  want to know how to prioritize what is truly exploited and fix high-leverage dependencies without breaking
+  production applications.
+they_will_ask:
+  - AI is finding vulnerabilities faster than we can patch — why aren't CVSS severity scores enough anymore?
+  - How do we fix deep transitive open-source libraries without breaking legacy Java or Python apps?
+  - How do CISA KEV, Red Hat VEX, and Lightwell shrink our CVE backlog in practice?
+answer_with:
+  questions:
+    - vulnerability-management/ai-speed-cves-and-deep-dependencies
+    - vulnerability-management/what-to-fix-first
+    - software-supply-chain/high-leverage-open-source-remediation
+  capabilities:
+    - risk-based-prioritization
+    - exploitability-analysis
+    - backported-remediation
+    - sbom-management
+talk_track_30s: >-
+  Red Hat's Q3 2026 Open Source Security Signals report makes one thing clear: counting raw CVSS scores cannot
+  keep up with AI-speed vulnerabilities. Pair RHACS 5.0 (CISA KEV + Red Hat VEX) to isolate what is actually
+  exploitable with Red Hat Trusted Profile Analyzer and Red Hat Lightwell to remediate deep open-source
+  dependencies cleanly without breaking apps.
+audiences:
+  ciso: >-
+    Use the Q3 2026 Security Signals report to shift board reporting from "total CVE count" to "exploited and
+    reachable exposure" — backed by CISA KEV policies in RHACS 5.0 and SBOM/VEX proof in RHTPA.
+  devsecops-engineer: >-
+    Focus on high-leverage dependency remediation: identify shared transitive libraries via RHTPA SBOM graphs,
+    drop in Red Hat Lightwell backported fixes without risky major version jumps, and gate CI builds on
+    fixable KEV findings.
+sources:
+  - https://www.redhat.com/en/blog/open-source-security-signals-q3-2026
+  - https://www.redhat.com/en/blog/channel/security
+owner: ralvares
+status: draft

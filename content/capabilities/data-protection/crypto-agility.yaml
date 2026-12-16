@@ -5,7 +5,6 @@ concept: >-
   algorithms and migrate to NIST post-quantum standards without rebuilding apps.
 features:
   - ocp/tls-security-profiles
-  - rhel/pqc-default-crypto-policy
 hubs:
   - hub: secrets-and-cryptography
     coverage: partial
@@ -20,4 +19,4 @@ owner: ralvares
 status: draft
 delivery_mode: platform
 solution_layers:
-  platform: Delivered natively with OpenShift and included operators (OpenShift, RHEL).
+  platform: Delivered natively with OpenShift TLS security profiles and RHCOS crypto policies.

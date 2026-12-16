@@ -2,10 +2,15 @@
 term: Zero Trust
 aliases:
   - Zero Trust Architecture
-definition: A security principle meaning "never trust automatically just because traffic is inside the network" — verify
+definition: >-
+  A security principle meaning "never trust automatically just because traffic is inside the network" — verify
   every user, workload and connection continuously.
 see_also:
   - spiffe
   - anp
 owner: ralvares
 status: draft
+category: fundamentals
+analogy: >-
+  Like an embassy where showing your badge at the front gate is not enough — you verify your identity again at
+  every secure floor and door inside.

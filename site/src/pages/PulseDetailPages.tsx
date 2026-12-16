@@ -1,7 +1,5 @@
 import {
   Alert,
-  Breadcrumb,
-  BreadcrumbItem,
   Card,
   CardBody,
   CardTitle,
@@ -23,6 +21,7 @@ import { ExternalLinkAltIcon } from '@patternfly/react-icons';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { OptionalBlocks } from '../blocks';
+import { BackNavBar } from '../components/BackNavBar';
 import { CveCard } from '../components/CveCard';
 import { DemoViewer } from '../components/DemoViewer';
 import { MarkdownText } from '../components/MarkdownText';
@@ -95,12 +94,7 @@ export function NewsPage() {
         <div className="spk-container">
           <Stack hasGutter>
             <StackItem>
-              <Breadcrumb>
-                <BreadcrumbItem>
-                  <Link to={buildHref('/')}>{strings.nav.today}</Link>
-                </BreadcrumbItem>
-                <BreadcrumbItem isActive>{news.title}</BreadcrumbItem>
-              </Breadcrumb>
+              <BackNavBar parentPath="/" parentLabel={strings.nav.today} currentLabel={news.title} />
             </StackItem>
             <StackItem>
               <Title headingLevel="h1" size="2xl">
@@ -373,12 +367,7 @@ export function CvePage() {
         <div className="spk-container">
           <Stack hasGutter>
             <StackItem>
-              <Breadcrumb>
-                <BreadcrumbItem>
-                  <Link to={buildHref('/')}>{strings.nav.today}</Link>
-                </BreadcrumbItem>
-                <BreadcrumbItem isActive>{cve.id}</BreadcrumbItem>
-              </Breadcrumb>
+              <BackNavBar parentPath="/" parentLabel={strings.nav.today} currentLabel={cve.id} />
             </StackItem>
             <StackItem>
               <Title headingLevel="h1" size="2xl">
@@ -469,12 +458,7 @@ export function TopicPage() {
         <div className="spk-container">
           <Stack hasGutter>
             <StackItem>
-              <Breadcrumb>
-                <BreadcrumbItem>
-                  <Link to={buildHref('/')}>{strings.nav.today}</Link>
-                </BreadcrumbItem>
-                <BreadcrumbItem isActive>{topic.name}</BreadcrumbItem>
-              </Breadcrumb>
+              <BackNavBar parentPath="/" parentLabel={strings.nav.today} currentLabel={topic.name} />
             </StackItem>
             <StackItem>
               <Title headingLevel="h1" size="2xl">

@@ -430,9 +430,9 @@ export function PrepSheetPage() {
             <List>
               {labs.map((l) => (
                 <ListItem key={l.key}>
-                  <a href={l.url} target="_blank" rel="noopener noreferrer">
+                  <Link to={buildHref(`/lab/${l.key}`)}>
                     {l.title}
-                  </a>
+                  </Link>
                 </ListItem>
               ))}
               {track.resources.map((r) => (

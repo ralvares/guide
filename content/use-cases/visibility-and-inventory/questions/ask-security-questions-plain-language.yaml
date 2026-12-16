@@ -5,7 +5,7 @@ answer: OpenShift Lightspeed with ACS data lets teams ask plain-language securit
 capabilities:
   - assisted-triage
 intent: whats-new
-say_it_like_this: It is a great assistant for fast plain-English questions, backed by the same trusted ACS data underneath.
+say_it_like_this: OpenShift Lightspeed acts as a plain-English security assistant right inside the OpenShift console, querying trusted RHACS posture data for fast answers while deterministic dashboards remain your system of record.
 variants:
   - ai security assistant openshift lightspeed
   - natural language query acs

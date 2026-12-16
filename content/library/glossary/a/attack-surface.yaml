@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Attack Surface
+aliases:
+  - Exposure
+  - Surface Area
+category: fundamentals
+definition: >-
+  Every place an attacker could try to get in — open ports, extra packages inside container images, unused
+  admin accounts, public APIs and writable filesystems. Smaller images and stricter guardrails shrink your
+  attack surface before an attacker even knocks.
+analogy: >-
+  Every unlocked door, window, skylight and side gate on a building is part of its attack surface. Fewer doors
+  mean fewer places to guard.
+see_also:
+  - risk
+  - least-privilege
+  - defense-in-depth
+owner: ralvares
+status: draft

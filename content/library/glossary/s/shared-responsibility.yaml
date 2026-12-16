@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Shared Responsibility Model
+aliases:
+  - Responsibility Boundary
+category: fundamentals
+definition: >-
+  The clear line between what a cloud or platform provider secures and what you still own. Even on a hardened
+  platform, the customer still owns their application code, data classification, user access reviews and
+  incident response playbooks.
+analogy: >-
+  In a rented apartment, the landlord secures the building lobby and repairs the roof, but you still have to
+  lock your own apartment door and decide who gets a spare key.
+see_also:
+  - digital-sovereignty
+  - compliance-vs-security
+owner: ralvares
+status: draft

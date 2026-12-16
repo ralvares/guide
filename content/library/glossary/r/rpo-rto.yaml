@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: RPO & RTO (Recovery Objectives)
+aliases:
+  - RPO
+  - RTO
+  - Disaster Recovery
+category: fundamentals
+definition: >-
+  The two numbers behind every resilience and ransomware recovery plan: RPO (Recovery Point Objective) is how
+  much recent data you can afford to lose; RTO (Recovery Time Objective) is how fast systems must be back
+  online.
+analogy: >-
+  If a storm hits your shop, RPO is how many hours of paper receipts you could afford to re-enter, and RTO is
+  how many hours until you unlock the front door for customers again.
+see_also:
+  - cia-triad
+  - mttd-mttr
+owner: ralvares
+status: draft

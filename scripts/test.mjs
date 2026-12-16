@@ -42,6 +42,7 @@ function schemaForBuiltJson(rel) {
   if (rel === 'resources.json') return 'resources-page.schema.json';
   if (rel === 'portfolio.json') return 'portfolio.schema.json';
   if (rel === 'flashcards.json') return 'flashcards.schema.json';
+  if (rel === 'labs.json') return 'labs-page.schema.json';
   if (rel === 'graph.json') return 'graph.schema.json';
   if (rel === 'search-index.json') return null; // MiniSearch serialized index
   if (rel.startsWith('tracks/')) return 'track-page.schema.json';
@@ -203,7 +204,7 @@ function runCodeScan() {
       rel.startsWith('use-cases/') ||
       rel.startsWith('portfolio/')
     ) {
-      if (basename !== '_track' && basename !== '_product' && basename !== 'cross-industry') {
+      if (basename !== '_track' && basename !== '_product' && basename !== 'releases' && basename !== 'cross-industry') {
         addToken(basename);
       }
       if (basename === '_track' || basename === '_product') {

@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=../../../schemas/releases.schema.json
+product: acm
+updated: "2026-12-16"
+releases:
+  - version: "5.0"
+    status: current
+    released: "2026"
+    headline: "Unified OpenShift 5.0 console plug-in experience, standardized fleet policy governance, and multi-cluster RBAC & VM resilience."
+    summary: >
+      Red Hat Advanced Cluster Management (RHACM) 5.0 aligns directly with the OpenShift 5.0
+      generation, unifying multi-cluster governance, fleet lifecycle, and OpenShift Virtualization
+      management inside a single OpenShift console plug-in while tightening policy naming and RBAC
+      placement guarantees across hybrid and sovereign fleets.
+    highlights:
+      - title: "Unified OpenShift 5.0 Console Plug-In Structure"
+        kind: enhanced
+        what_changed: >
+          Integrates RHACM fleet views, governance policies, and cluster lifecycle controls directly
+          inside the OpenShift 5.0 web console plug-in framework instead of jumping between separate
+          consoles.
+        why_it_matters: >
+          Platform engineers and auditors get one consistent pane of glass across on-premises
+          sovereign clusters, edge sites, and public cloud clusters.
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/index
+      - title: "Standardized Fleet Governance & Policy Replication Guardrails"
+        kind: security
+        what_changed: >
+          Enforces consistent policy automation rules and Kubernetes-compliant label limits
+          (`namespaceName.policyName` max 63 characters) so fleet-wide security policies replicate
+          predictably from the hub to every managed cluster.
+        why_it_matters: >
+          Prevents silent policy propagation failures when rolling out CIS, DORA, or NIS2 baseline
+          guardrails across dozens or hundreds of clusters.
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/index
+      - title: "FIPS-Ready Fleet Control Plane & Continuous Security Errata"
+        kind: security
+        what_changed: >
+          Regular z-stream security updates harden Go/OpenTelemetry control plane components and
+          maintain FIPS cryptographic compliance across hub and managed cluster agents.
+        why_it_matters: >
+          Required by European financial and defense customers operating multi-cluster fleets under
+          strict cryptographic mandates.
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/index
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/index
+
+  - version: "2.17 & 2.16"
+    status: previous
+    released: "2026"
+    headline: "Stricter MulticlusterRoleAssignment RBAC, Global Hub fleet visibility, VM & VolSync DR, and GitOps-first delivery."
+    summary: >
+      RHACM 2.16 and 2.17 tightened multi-cluster identity governance (making placement selectors
+      mandatory on `MulticlusterRoleAssignment`), expanded Multicluster Global Hub compliance
+      rollups and OpenShift Virtualization VM fleet management, and completed the shift from legacy
+      subscriptions to GitOps (Argo CD).
+    highlights:
+      - title: "Strict MulticlusterRoleAssignment Placement Governance"
+        kind: security
+        what_changed: >
+          The `clusterSelection.placements` field on `MulticlusterRoleAssignment` became mandatory
+          starting in 2.16 so every multi-cluster RBAC grant is explicitly bound to an approved
+          cluster placement set.
+        why_it_matters: >
+          Stops accidental fleet-wide privilege sprawl — admins can grant access only to "EU-FSI-Prod"
+          or "Dev-Sandbox" cluster sets with full auditability.
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/index
+      - title: "Global Hub Fleet Governance & VolSync VM Disaster Recovery"
+        kind: enhanced
+        what_changed: >
+          Deepened Multicluster Global Hub historical compliance tracking alongside fleet-wide
+          OpenShift Virtualization VM lifecycle and asynchronous persistent volume replication via
+          VolSync.
+        why_it_matters: >
+          Directly supports EU DORA ICT operational resilience testing by proving both compliance
+          history and cross-site workload recovery across clusters.
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/index
+      - title: "OpenShift Lightspeed Integration & OPA Gatekeeper Governance"
+        kind: new
+        what_changed: >
+          Introduced the Lightspeed "Attach" workflow (passing managed cluster YAML context into
+          OpenShift Lightspeed) alongside native OPA Gatekeeper policy distribution that safely
+          excludes `openshift-*` and `kube-*` system namespaces by default.
+        why_it_matters: >
+          Helps operators diagnose cross-cluster policy violations faster without risking accidental
+          lockout of core platform namespaces.
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/index
+    deprecations:
+      - item: "Legacy subscription-based application delivery"
+        impact: "Being phased out across 2.16–5.0 in favor of declarative GitOps."
+        replacement: "OpenShift GitOps (Argo CD ApplicationSets with ACM pull model)"
+      - item: "Unscoped MulticlusterRoleAssignment CRDs (pre-2.16)"
+        impact: "Upgrades from 2.15 to 2.16+ require recreating CRs missing `clusterSelection.placements`."
+        replacement: "MulticlusterRoleAssignment with explicit `clusterSelection.placements`"
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/index

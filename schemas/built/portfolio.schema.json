@@ -49,6 +49,17 @@
             "type": "array",
             "items": { "type": "string" }
           },
+          "latest_release": {
+            "type": "object",
+            "required": ["version", "status", "headline", "release_count"],
+            "additionalProperties": false,
+            "properties": {
+              "version": { "type": "string" },
+              "status": { "type": "string" },
+              "headline": { "type": "string" },
+              "release_count": { "type": "number" }
+            }
+          },
           "features": {
             "type": "array",
             "items": {

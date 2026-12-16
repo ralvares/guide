@@ -3,14 +3,16 @@ order: 5
 name: Identity & Access
 quote: Too many people and services have too much access.
 primer: >-
-  Every cluster has two kinds of visitors: **people** (admins, developers, auditors) and **automated software** (pods,
-  pipelines, operators, AI agents). Most breaches happen not from movie-style hacking, but from stolen master keys — an
-  admin account with permanent full power or a service password copied into a config file.
+  Every cluster has two kinds of visitors: **people** (admins, developers, auditors) and **automated
+  software** (pods, pipelines, operators, AI agents). Most real-world breaches happen not from movie-style
+  zero-day hacking, but from stolen master keys — an admin account with permanent full power or a static
+  service password copied into a config file.
 
 
-  Good identity security works like a modern hotel: **check IDs at the front desk** (corporate IdP + MFA), **hand out
-  room-only keycards instead of master keys** (built-in RBAC roles), and give apps **self-expiring digital badges**
-  (short-lived tokens and SPIFFE workload identity) so nothing static can be stolen.
+  Good identity security works like a modern hotel: **check IDs at the front desk** (corporate IdP + MFA),
+  **hand out room-only keycards instead of master keys** (built-in RBAC roles scoped to namespaces), and give
+  apps and AI agents **self-expiring digital badges** (short-lived bound tokens and SPIFFE/SPIRE workload
+  identity) so nothing static can ever be stolen or reused.
 featured_for:
   - fsi
   - public-sector
@@ -23,26 +25,108 @@ labs:
   - least-privilege-in-action
   - audit-forensics-who-did-what
 segment_notes:
-  fsi: Auditors routinely ask "show me everyone with cluster-admin today" — pair ACS RBAC views with a Compliance Operator
-    CustomRule allow-list.
-  public-sector: Zero Trust mandates require short-lived, attested workload identities (SPIFFE/SPIRE via ZTWIM) and IdP-enforced MFA.
+  fsi: >-
+    European and global FSI regulators (DORA Art. 9, PCI DSS 4.0.1 Req. 7–8, SAMA) mandate quarterly
+    privilege reviews, MFA on every administrative action, and immediate offboarding — lead with corporate
+    OIDC/Entra ID federation, ACS live cluster-admin inventory, and Compliance Operator allow-lists.
+  public-sector: >-
+    National sovereignty and Zero Trust mandates (EU NIS2, BSI Grundschutz, UAE IA) require sovereign
+    on-premises identity brokering (Red Hat build of Keycloak when cloud IdPs are forbidden) plus
+    cryptographically attested workload identities via Zero Trust Workload Identity Manager (SPIFFE/SPIRE).
+  healthcare: >-
+    Clinical and research teams share clusters with strict patient-data isolation requirements — combine
+    namespace-scoped built-in RBAC (view/edit/admin) with real-time ACS alerts on secret reads and pod exec.
+  telco: >-
+    Multi-site 5G core and edge clusters cannot rely on local kubeadmin accounts — standardize fleet-wide
+    group-based RBAC via RHACM MulticlusterRoleAssignment and remove bootstrap admin credentials on day one.
+  energy-and-utilities: >-
+    Critical infrastructure operators under NIS2 and NERC CIP must separate IT developers from OT production
+    clusters and prove exact user attribution in immutable API audit trails for every change.
 story:
   headline: Replace master keys and static service passwords with least-privilege, self-expiring badges.
-  today: Too many people hold cluster-admin and workloads authenticate with long-lived static tokens.
-  if_nothing_changes: One leaked credential gives an attacker full control over production workloads and secrets.
-  after: Federated IdP/MFA, built-in RBAC tiers, ACS privilege reviews and Zero Trust Workload Identity Manager lock down
-    both human and machine access.
+  today: >-
+    Too many engineers hold permanent cluster-admin across production clusters, leavers keep stale kubeconfigs,
+    and workloads or CI/CD pipelines authenticate with long-lived static secrets.
+  if_nothing_changes: >-
+    One phished developer laptop or leaked service token gives an attacker full control over production
+    workloads, customer secrets, and audit logs — failing DORA, NIS2, and ISO 27001 audits.
+  after: >-
+    Corporate IdP + MFA (or sovereign Red Hat build of Keycloak) controls every human login, built-in RBAC
+    and RHACM lock down fleet permissions, ACS continuously audits effective privilege and flags secret reads
+    or shells in real time, and Zero Trust Workload Identity Manager eliminates static machine secrets.
 discovery:
-  - ask: Can you pull up a single list right now showing every human and service account that effectively has cluster-admin?
-    listen_for: Manual oc commands, "probably too many", quarterly spreadsheet reviews
+  - ask: >-
+      Can you pull up a single list right now showing every human and service account that effectively has
+      cluster-admin across your clusters?
+    listen_for: Manual oc/kubectl scripts, "probably too many", quarterly spreadsheet reviews
     leads_to:
       - identity-and-access/who-has-cluster-admin
+  - ask: >-
+      When an engineer leaves the company or changes teams, how many minutes does it take before their
+      OpenShift or Kubernetes access stops working everywhere?
+    listen_for: Local user accounts, shared kubeadmin credentials, manual ticket cleanup per cluster
+    leads_to:
+      - identity-and-access/plug-into-corporate-idp-mfa
+      - identity-and-access/multi-cluster-rbac-governance
+  - ask: >-
+      How do you handle emergency production troubleshooting today — do teams keep permanent admin rights,
+      or do you use a break-glass / PAM workflow?
+    listen_for: Permanent cluster-admin "just in case", CyberArk/BeyondTrust/Delinea in place, auditor pushback
+    leads_to:
+      - identity-and-access/break-glass-and-jit-admin
+  - ask: >-
+      How do your pods, CI/CD pipelines, and AI agents prove who they are to databases, Vault, or cloud APIs
+      today?
+    listen_for: Static API keys in secrets, long-lived AWS/Azure keys, hard-to-rotate credentials
+    leads_to:
+      - identity-and-access/authenticate-without-static-secrets
+      - identity-and-access/cloud-credentials-safely
+  - ask: >-
+      If an auditor asked tomorrow for proof of every production secret read or shell session last quarter,
+      could you produce it with the exact corporate username?
+    listen_for: Generic service-account logins, missing API audit forwarding, no real-time exec alerts
+    leads_to:
+      - identity-and-access/dora-nis2-access-audit-evidence
+      - identity-and-access/notice-secret-read-or-shell
 objections:
   - they_say: Developers need admin permissions to troubleshoot quickly.
     audiences:
       - it-director
       - developer
-    reply: OpenShift ships graduated built-in roles (view, edit, admin) scoped to a project so teams deploy and debug freely
-      without ever holding cluster-wide master keys.
+    reply: >-
+      OpenShift ships graduated built-in roles (view, edit, admin) scoped strictly to a project so teams
+      deploy, read logs, and debug freely without ever holding cluster-wide master keys.
+  - they_say: We already standardize on Microsoft Entra ID / Okta / Ping — we don't want another identity system.
+    audiences:
+      - ciso
+      - security-architect
+    reply: >-
+      You don't need one. OpenShift integrates directly with your existing corporate OIDC or LDAP provider so
+      MFA, Conditional Access, and HR offboarding stay in Entra ID or Okta. Red Hat build of Keycloak is only
+      needed when you want sovereign on-premises brokering or app-level SSO.
+  - they_say: Can OpenShift replace our PAM tool like CyberArk or BeyondTrust for break-glass admin approvals?
+    audiences:
+      - ciso
+      - risk-compliance
+    reply: >-
+      Honestly, no — and we should say that upfront. OpenShift provides the group-based RBAC, short-lived OIDC
+      tokens, and tamper-evident API audit logs, while human approval workflows, session recording, and
+      time-boxed elevation belong to your PAM/IAM tool (such as CyberArk, BeyondTrust, or Entra PIM).
+  - they_say: Managing RBAC across 30+ clusters is a nightmare — drift always creeps in.
+    audiences:
+      - platform-engineer
+      - it-director
+    reply: >-
+      Bind cluster roles to corporate IdP groups rather than individual users, and enforce RoleBindings
+      declaratively across your fleet using RHACM MulticlusterRoleAssignment and GitOps so drift self-heals.
+  - they_say: Moving away from static service passwords and API keys sounds like a massive app rewrite.
+    audiences:
+      - developer
+      - devsecops-engineer
+    reply: >-
+      Start with zero app changes: OpenShift already issues short-lived projected ServiceAccount tokens and
+      Cloud Credential Operator STS tokens by default, and Zero Trust Workload Identity Manager (SPIFFE/SPIRE)
+      hands short-lived cryptographic SVIDs to Service Mesh, Vault, and workloads transparently.
 owner: ralvares
 status: draft
+category: protect-and-isolate

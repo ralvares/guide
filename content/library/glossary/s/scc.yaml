@@ -2,9 +2,14 @@
 term: SCC
 aliases:
   - Security Context Constraints
-definition: OpenShift built-in guardrails that block containers from running as root or accessing host privileges unless
+definition: >-
+  OpenShift built-in guardrails that block containers from running as root or accessing host privileges unless
   an explicit, auditable exception is granted.
 see_also:
   - zero-trust
 owner: ralvares
 status: draft
+category: platform
+analogy: >-
+  Like building safety rules enforced automatically by the elevator — a container cannot even start if it asks
+  for master-key (root) access.

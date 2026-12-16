@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Defense in Depth
+aliases:
+  - Layered Security
+  - Layered Defense
+category: fundamentals
+definition: >-
+  Never relying on a single security tool or wall. You stack independent layers — build-time scanning,
+  admission guardrails, network segmentation, non-root containers, runtime detection and audit logs — so if
+  one layer fails, the next still stops the attack.
+analogy: >-
+  A bank does not rely on just a front door lock — it has cameras, guards, security doors, motion alarms and a
+  steel vault inside.
+see_also:
+  - zero-trust
+  - blast-radius
+  - attack-surface
+owner: ralvares
+status: draft

@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Least Privilege
+aliases:
+  - Principle of Least Privilege
+  - PoLP
+category: fundamentals
+definition: >-
+  Giving every person, container and AI agent only the minimum permissions required to do its job — and
+  nothing more. If an account or workload is compromised, the attacker hits a locked door immediately.
+analogy: >-
+  When you hand your car to a valet, you give them the valet key that starts the engine — not the master key
+  to your trunk, glovebox and house.
+see_also:
+  - authn-vs-authz
+  - blast-radius
+  - scc
+owner: ralvares
+status: draft

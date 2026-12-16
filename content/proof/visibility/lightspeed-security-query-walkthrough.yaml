@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+title: Query cluster & ACS security posture in plain English with OpenShift Lightspeed
+capabilities:
+  - assisted-triage
+audiences:
+  - ciso
+  - platform-engineer
+  - security-architect
+  - devsecops-engineer
+environment:
+  needs: OpenShift cluster with OpenShift Lightspeed Operator enabled and RHACS connected (or OpenShift Console Lightspeed drawer).
+setup:
+  - Open the OpenShift Web Console and click the OpenShift Lightspeed icon in the bottom-right corner.
+steps:
+  - say: OpenShift Lightspeed brings a plain-English security assistant directly inside the OpenShift console so operators and leads can ask questions without memorizing complex CLI filters.
+    do: Open the Lightspeed panel and ask "Which pods in the payments namespace are running with privileged security context or fixable critical CVEs?"
+    show: OpenShift Lightspeed summarizes the matching workloads and references the underlying OpenShift / RHACS posture data.
+    expect: Plain-English summary listing affected deployments and recommended remediation steps.
+  - say: Lightspeed is also useful for explaining why an admission guardrail or SCC blocked a deployment — turning cryptic error messages into an action plan for developers.
+    do: Click "Attach" on a blocked pod or Deployment YAML in the console and ask "Why is this pod failing restricted-v2 SCC, and what minimal YAML change fixes it?"
+    show: Lightspeed explains the exact missing securityContext fields (runAsNonRoot, drop ALL capabilities) without loosening cluster security.
+    expect: Actionable patch suggestion that keeps restricted-v2 intact.
+  - say: Be completely transparent with auditors — Lightspeed accelerates human triage, while deterministic policy enforcement and official audit exports always come directly from OpenShift and RHACS.
+    do: Open RHACS Vulnerability Management or Compliance reports to show the deterministic, exportable system of record underneath.
+    show: Official CSV/PDF compliance and CVE reports generated deterministically without LLM guesswork.
+    expect: Clear separation between AI-assisted triage and deterministic audit proof.
+proof: OpenShift Lightspeed speeds up day-2 security triage and developer troubleshooting in plain English while OpenShift and RHACS remain the deterministic policy and audit engines.
+if_it_fails:
+  - Confirm the OpenShift Lightspeed Operator is configured with an approved enterprise LLM endpoint (or sovereign on-prem vLLM endpoint) and confirm the current RHACS integration maturity for your target version.
+cleanup:
+  - Close the Lightspeed drawer — no cluster state was modified.
+evidence: Live walkthrough showing OpenShift Lightspeed answering workload security questions alongside deterministic RHACS compliance reports.
+owner: ralvares
+status: draft

@@ -92,6 +92,7 @@ content/
 ├─ portfolio/                       LAYER 3
 │  └─ <product>/
 │     ├─ _product.yaml
+│     ├─ releases.yaml              optional: verbose per-version What's New & deprecations
 │     └─ features/<feature>.yaml
 ├─ learn/labs.yaml                  LAYER 4 · one list file
 ├─ compliance/                      LAYER 5
@@ -144,6 +145,7 @@ No folder is expected to hold more than about 100 files: capabilities and demos 
 | segment | `content/people/segments/fsi.yaml` | `fsi` |
 | audience | `content/people/audiences/ciso.yaml` | `ciso` |
 | product | `content/portfolio/rhacs/_product.yaml` | `rhacs` |
+| product releases | `content/portfolio/rhacs/releases.yaml` | `rhacs` (keyed by product folder) |
 | feature | `content/portfolio/rhacs/features/risk-ranking.yaml` | `rhacs/risk-ranking` |
 | lab | entry `key: rbac-built-in-roles` in `content/learn/labs.yaml` | `rbac-built-in-roles` |
 | hub | `content/compliance/hubs/vulnerability-management.yaml` | `vulnerability-management` |
@@ -350,17 +352,21 @@ reviewed: 2026-12-15
 
 ## 9. Layer 4 · Learn (`content/learn/labs.yaml`)
 
-One list file of hands-on labs and courses, wherever they live: Red Hat interactive labs, product tutorials, or public lab repositories such as the project lead's earlier `openshift-security-framework`. The kit links to them; it never copies them.
+Self-contained, digestible hands-on lab guides rendered directly inside the app (`#/labs` and `#/lab/<key>`). Never link to raw external `.adoc` files on GitHub; use `url` strictly for the official `docs.redhat.com` reference documentation.
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
 | `key` | kebab-case text | yes | The lab ID |
 | `title` | text | yes |  |
-| `url` | URL | yes | Where the lab lives |
+| `url` | URL | yes | Official `docs.redhat.com` reference documentation link |
 | `level` | `basic` \| `intermediate` \| `advanced` | yes |  |
 | `audiences` | list of audience IDs | no | Who it is right for; drives "Go deeper" |
 | `minutes` | number | no | Typical time to complete |
 | `lab_status` | `ready` \| `wip` | yes | `wip` labs are shown greyed with "In progress" |
+| `summary` | text | no | Plain-English 1-sentence overview |
+| `goal` | text | no | What the learner proves by completing this lab |
+| `analogy` | text | no | Everyday analogy explaining the concept without jargon |
+| `steps` | list of `{title, why, command?, expect}` | no | 3–4 digestible in-app steps with copyable commands |
 
 ```yaml
 # content/learn/labs.yaml
@@ -743,3 +749,28 @@ Every script-written file starts with this header. Nothing below it is edited by
 | `imported/docs/_sources.yaml` | list | `product` (a product folder name), `version` (quoted), `repo`, `ref` (tag or branch) |
 
 The `_sources.yaml` files have no header and no checksum. Crosswalks are never shown in the app: the authoring skill and `npm run coverage` read them to propose a `hub` for a control.
+
+## 18. Schema Extensions (v1.1 — Use-Case-First 4-Layer Model, Flashcards & In-App Labs)
+
+The following optional fields extend the base schemas cleanly without breaking existing files or golden snapshots:
+
+- **Tracks (`schemas/track.schema.json`)**:
+  - `category`: `see-and-prevent | protect-and-isolate | detect-and-govern | sovereignty-resilience-ai` — groups Conversation Tracks into 4 clear journey themes on `#/tracks`.
+- **Products (`schemas/product.schema.json`)**:
+  - `tier`: `core-platform | included-operator | add-on-product | partner-ecosystem` — powers the tiered Portfolio Cheat Sheet (`#/portfolio`) and distinguishes core platform, included operators (no extra SKU), add-on products, and partners.
+- **Capabilities (`schemas/capability.schema.json`)**:
+  - `features`: now permits `minItems: 0` (`features: []`) so pure process or architecture capabilities are never forced onto an unrelated product feature.
+  - `delivery_mode`: `process | architecture | platform | product | hybrid`.
+  - `solution_layers`: `{ process?, architecture?, platform?, products?, partners? }` — plain-English 4-layer decomposition rendered on tracks, Q&As, and capability pages.
+- **Glossary Terms (`schemas/term.schema.json`)**:
+  - `analogy`: 1-sentence everyday analogy shown on Glossary cards and Practice Flashcards.
+  - `category`: `fundamentals | platform | compliance | architecture` — `fundamentals` automatically populates the **Security 101** flashcard deck (`#/practice`).
+- **Labs (`schemas/labs.schema.json`)**:
+  - `summary`, `goal`, `analogy`, and `steps: [{ title, why, command?, expect }]` — compiled to `data/labs.json` and rendered natively at `#/labs` and `#/lab/<key>` (no external GitHub `.adoc` links).
+- **Additional Built JSON Outputs (`scripts/build-data.mjs`)**:
+  - `portfolio.json` (`schemas/built/portfolio.schema.json`): tiered product catalog + harvested release notes (`*-whats-new.yaml`).
+  - `flashcards.json` (`schemas/built/flashcards.schema.json`): compiled tactile study decks (`fundamentals`, `glossary`, `objection`, `question`, `limit`).
+  - `labs.json` (`schemas/built/labs-page.schema.json`): full self-contained lab steps.
+- **Vocabulary Additions**:
+  - Domains (`content/_vocab/domains.yaml`): `sovereignty`, `ai-security`.
+  - Tags (`content/_vocab/tags.yaml`): `sovereignty`, `air-gapped`.

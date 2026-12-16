@@ -1,16 +1,40 @@
 # yaml-language-server: $schema=../../schemas/labs.schema.json
 - key: least-privilege-in-action
   title: Least Privilege in Action (Why "It Works on My Laptop" Fails Here)
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b1.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication_and_authorization/index
   level: basic
   audiences:
     - platform-engineer
     - developer
   minutes: 15
   lab_status: ready
+  summary: See firsthand why OpenShift refuses root containers out of the box and how that shrinks your blast radius.
+  goal: >-
+    Deploy a standard container that expects root, observe OpenShift blocking it automatically, and fix it
+    cleanly to run as a random non-root user.
+  analogy: >-
+    Like a hotel keycard that only opens your own room — if an app demands the master building key, OpenShift
+    says no immediately.
+  steps:
+    - title: Create a sandbox project
+      why: Always isolate hands-on tests inside a dedicated namespace.
+      command: oc new-project lab-least-privilege
+      expect: A fresh project is created with default restricted Pod Security and SCC policies.
+    - title: Attempt to run a root-only container
+      why: Show that OpenShift enforces non-root security automatically without extra tools.
+      command: >-
+        oc run root-test --image=registry.access.redhat.com/ubi9/ubi-minimal
+        --overrides='{"spec":{"containers":[{"name":"root-test","image":"registry.access.redhat.com/ubi9/ubi-minimal","command":["sleep","300"],"securityContext":{"runAsUser":0}}]}}'
+      expect: OpenShift rejects the pod because UID 0 (root) violates the restricted-v2 SCC.
+    - title: Run cleanly as a non-root user
+      why: Prove that cloud-native apps run safely with an assigned random UID.
+      command: >-
+        oc run safe-app --image=registry.access.redhat.com/ubi9/ubi-minimal -- sleep 300 && oc exec safe-app
+        -- id
+      expect: The pod starts cleanly and `id` shows a high random UID (not 0).
 - key: rbac-built-in-roles
   title: Who Really Has Access? (Default RBAC in Action)
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b2.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication_and_authorization/index
   level: basic
   audiences:
     - platform-engineer
@@ -18,9 +42,31 @@
     - risk-compliance
   minutes: 20
   lab_status: ready
+  summary: Inspect who has view, edit, admin and cluster-admin access using built-in OpenShift RBAC roles.
+  goal: >-
+    Verify effective user permissions with `oc auth can-i` so you can answer "who can touch production?" in
+    seconds.
+  analogy: >-
+    Like checking the badge log to prove interns have read-only visitor passes while only two leads hold vault
+    keys.
+  steps:
+    - title: Compare built-in namespace roles
+      why: OpenShift ships standard view, edit and admin roles so teams do not invent overly broad rules.
+      command: oc get clusterrole view edit admin
+      expect: All three built-in roles appear without needing custom YAML.
+    - title: Check effective permissions for a user or service account
+      why: Auditors want proof of what someone can actually do, not just a policy document.
+      command: oc auth can-i --list --namespace=default
+      expect: A crisp matrix of allowed verbs and resources for the current identity.
+    - title: Audit who holds cluster-admin
+      why: Keeping cluster-admin tiny is one of the highest-impact security controls.
+      command: >-
+        oc get clusterrolebindings -o json | jq -r '.items[] | select(.roleRef.name=="cluster-admin") |
+        .subjects[]?.name'
+      expect: Only explicitly authorized break-glass/platform identities appear.
 - key: scc-non-root
   title: Why This Third-Party App Fails (SCC & Non-Root Realities)
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b3.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication_and_authorization/index
   level: basic
   audiences:
     - platform-engineer
@@ -28,18 +74,60 @@
     - security-architect
   minutes: 20
   lab_status: ready
+  summary: >-
+    Understand why third-party images sometimes fail on OpenShift and how to fix them safely without weakening
+    cluster security.
+  goal: Diagnose an SCC permission error and fix the image/manifest rather than granting `anyuid`.
+  analogy: >-
+    If a delivery truck is too tall for the garage, you repack the load — you do not tear down the safety
+    beam.
+  steps:
+    - title: Inspect the restricted-v2 SCC
+      why: See the exact guardrails OpenShift applies to every workload by default.
+      command: oc describe scc restricted-v2
+      expect: 'Shows `MustRunAsRange`, dropped Linux capabilities, and `Allow Privilege Escalation: false`.'
+    - title: Check which SCC matched a running pod
+      why: Quickly verify what security level any workload actually received.
+      command: oc get pods -o custom-columns=NAME:.metadata.name,SCC:.metadata.annotations.openshift\.io/scc
+      expect: Standard apps show `restricted-v2`.
+    - title: Make directories group-writable (GID 0) instead of granting root
+      why: >-
+        OpenShift assigns a random UID in GID 0; group-writable app paths let third-party apps run cleanly
+        under restricted-v2.
+      command: oc logs <pod-name> | tail -n 20
+      expect: >-
+        Permission-denied paths are fixed in the Dockerfile with `chgrp -R 0` and `chmod -R g=u` instead of
+        relaxing cluster security.
 - key: quotas-and-limits
   title: No Free Lunch – Controlling Resource Usage (Quotas & Limits)
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b3a.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/nodes/index
   level: basic
   audiences:
     - platform-engineer
     - developer
   minutes: 15
   lab_status: ready
+  summary: Stop one runaway or compromised app from starving the entire cluster using ResourceQuotas and LimitRanges.
+  goal: Apply hard CPU/memory caps to a namespace and confirm OpenShift blocks over-sized pods automatically.
+  analogy: >-
+    Like circuit breakers in a house — one overloaded toaster trips its own breaker instead of blacking out
+    the whole neighborhood.
+  steps:
+    - title: Create a namespace ResourceQuota
+      why: Caps total CPU, memory and pod count a team can consume.
+      command: oc create quota team-cap --hard=cpu=2,memory=2Gi,pods=10
+      expect: ResourceQuota `team-cap` is active immediately.
+    - title: Add a default LimitRange
+      why: Ensures every pod gets sane default CPU/memory limits even if a developer forgets to set them.
+      command: oc describe limitrange
+      expect: New pods automatically inherit safe default requests and limits.
+    - title: Verify quota enforcement
+      why: Confirm OpenShift rejects a workload requesting more resources than the tenant budget allows.
+      command: oc describe quota team-cap
+      expect: Displays live `Used` vs `Hard` resource usage.
 - key: network-policies-pod-segmentation
   title: You Shall Not Pass – Segmenting Pod Traffic with NetworkPolicies
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b4.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/index
   level: basic
   audiences:
     - network-engineer
@@ -47,54 +135,177 @@
     - security-architect
   minutes: 25
   lab_status: ready
+  summary: Block lateral movement inside a cluster by applying default-deny and explicit allow NetworkPolicies.
+  goal: Lock down pod-to-pod traffic so only the frontend can talk to the backend database.
+  analogy: Like adding keycard doors between office departments so a visitor in the lobby cannot stroll into payroll.
+  steps:
+    - title: Apply a default-deny ingress policy
+      why: Zero Trust networking starts by closing all unapproved pod-to-pod paths.
+      command: |-
+        oc apply -f - <<EOF
+        apiVersion: networking.k8s.io/v1
+        kind: NetworkPolicy
+        metadata:
+          name: default-deny-all
+        spec:
+          podSelector: {}
+          policyTypes: [Ingress]
+        EOF
+      expect: All unapproved inbound traffic to pods in the namespace is now blocked.
+    - title: Verify unauthorized traffic is blocked
+      why: Prove segmentation works instead of assuming it does.
+      command: oc exec client-pod -- curl -m 3 http://backend-svc:8080
+      expect: Connection times out cleanly.
+    - title: Allow only the authorized frontend label
+      why: Open the exact minimal path required by the application.
+      command: oc get networkpolicy
+      expect: Traffic succeeds from pods matching the allowed label while all other pods remain blocked.
 - key: managing-secrets-right-way
   title: Don’t Hardcode – Managing Secrets the Right Way
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b5.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
   level: basic
   audiences:
     - developer
     - platform-engineer
   minutes: 20
   lab_status: ready
+  summary: Stop putting passwords in Git or container images by injecting Kubernetes Secrets safely at runtime.
+  goal: >-
+    Mount secrets as in-memory files rather than baking credentials into images or printing them in
+    environment variables.
+  analogy: >-
+    Handing a cashier a locked cash drawer at the start of their shift instead of writing the vault code on
+    the wall.
+  steps:
+    - title: Create a Secret outside Git
+      why: Credentials must never be committed in plaintext source repositories.
+      command: oc create secret generic app-db-creds --from-literal=password=example-only
+      expect: Secret `app-db-creds` is stored encrypted in etcd (when etcd encryption is enabled).
+    - title: Mount the Secret as a read-only tmpfs volume
+      why: Mounted files avoid accidental leaks in crash dumps or `env` output.
+      command: >-
+        oc set volume deployment/demo-app --add --name=creds --mount-path=/etc/creds
+        --secret-name=app-db-creds --read-only
+      expect: The app reads `/etc/creds/password` from memory without writing plaintext to disk.
+    - title: Verify RBAC restricts Secret reads
+      why: Least privilege ensures developers cannot read production secrets unnecessarily.
+      command: oc auth can-i get secrets --as=system:serviceaccount:default:default
+      expect: Returns `no` for standard unprivileged service accounts.
 - key: trusted-sources-allowed-registries
   title: Trusted Sources Only – Guardrails Against Unapproved Images
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b6.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
   level: basic
   audiences:
     - devsecops-engineer
     - platform-engineer
   minutes: 20
   lab_status: ready
+  summary: Lock OpenShift so clusters can only pull container images from your approved private registries.
+  goal: Inspect and configure `allowedRegistries` so random public internet images are blocked at the node level.
+  analogy: >-
+    Like a restaurant that only accepts deliveries from vetted suppliers — unknown trucks are turned away at
+    the loading dock.
+  steps:
+    - title: Inspect current cluster registry rules
+      why: See which image registries nodes are currently permitted to contact.
+      command: oc get image.config.openshift.io/cluster -o yaml
+      expect: Shows `spec.registrySources.allowedRegistries` (or empty if unrestricted).
+    - title: Restrict pulls to approved Red Hat and private Quay registries
+      why: Eliminates shadow pulls from unverified public repositories and supports sovereign enclaves.
+      command: >-
+        oc patch image.config.openshift.io/cluster --type=merge -p
+        '{"spec":{"registrySources":{"allowedRegistries":["registry.redhat.io","quay.internal.example"]}}}'
+      expect: Machine Config Operator updates container runtime policy across nodes cleanly.
+    - title: Test pulling from an unapproved registry
+      why: Confirm the guardrail blocks unauthorized images immediately.
+      command: oc run blocked-test --image=docker.io/library/alpine -- sleep 60
+      expect: Pod fails with `ImagePullBackOff` citing blocked registry policy.
 - key: audit-forensics-who-did-what
   title: Logs Don’t Lie – Tracing Who Did What (Audit Forensics)
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b7.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
   level: basic
   audiences:
     - security-engineer
     - risk-compliance
   minutes: 20
   lab_status: ready
+  summary: Trace who changed a Secret, RoleBinding or Pod using OpenShift immutable Kubernetes API audit logs.
+  goal: Query API audit logs to reconstruct a timeline of sensitive cluster actions.
+  analogy: Like security-camera footage with timestamps showing exactly whose badge opened the server room door.
+  steps:
+    - title: Check active API audit log profile
+      why: Higher profiles like `WriteRequestBodies` capture full mutation context for forensics.
+      command: |-
+        oc get apiserver/cluster -o jsonpath="{.spec.audit.profile}
+        "
+      expect: Outputs the configured audit profile (e.g., `Default` or `WriteRequestBodies`).
+    - title: Inspect recent audit entries on control-plane nodes
+      why: Verify every API call records username, source IP, timestamp and HTTP status.
+      command: oc adm node-logs --role=master --path=kube-apiserver/audit.log | tail -n 5
+      expect: Structured JSON audit events showing user, verb, resource and response code.
+    - title: Forward logs to a central SIEM via OpenShift Logging
+      why: Off-cluster forwarding ensures an attacker cannot erase local tracks.
+      command: oc get clusterlogforwarder -A
+      expect: Shows active mTLS log forwarding to your SIEM.
 - key: security-compliance-addons-layered-defense
   title: Security & Compliance Add‑Ons – Building the Layered Defense
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b8.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
   level: basic
   audiences:
     - security-architect
     - platform-engineer
   minutes: 25
   lab_status: ready
+  summary: See how OpenShift core guardrails, Compliance Operator, RHACS and ACM work together as Defense in Depth.
+  goal: Map which layer stops each threat across Build, Deploy, Runtime and Compliance.
+  analogy: >-
+    Like checking every lock on a house — fence, front door, alarm and safe — so you know there are no blind
+    spots.
+  steps:
+    - title: Check installed security operators
+      why: Verify which included operators and add-ons are active in your cluster.
+      command: oc get csv -A | grep -E "compliance|acs|advanced-cluster|file-integrity|cert-manager"
+      expect: Lists active security operators and their versions.
+    - title: Inspect Compliance Operator benchmark status
+      why: Platform/node compliance is checked continuously against CIS, NIST or PCI profiles.
+      command: oc get compliancescan -n openshift-compliance
+      expect: Shows `DONE` scans and compliance summary.
+    - title: Review RHACS workload risk ranking
+      why: Add-on RHACS layers image CVEs, admission gates and runtime anomaly detection on top of OpenShift.
+      command: oc get central -n stackrox
+      expect: Confirms RHACS Central is healthy and protecting workloads.
 - key: rebuilding-images-for-openshift
   title: Secure by Design – Rebuilding Images for OpenShift
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b9.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
   level: basic
   audiences:
     - developer
     - devsecops-engineer
   minutes: 25
   lab_status: ready
+  summary: >-
+    Shrink container attack surface and fix root-permission issues by switching to minimal UBI / Hardened
+    Images.
+  goal: Rebuild a bloated root container into a clean, non-root minimal image with far fewer CVEs.
+  analogy: >-
+    Packing a carry-on bag with only the clothes you need instead of dragging three heavy trunks through
+    airport security.
+  steps:
+    - title: Switch the base image to Red Hat UBI Minimal or Hardened Images
+      why: Removing unused shells and OS packages immediately eliminates hundreds of irrelevant CVEs.
+      command: grep "^FROM" Containerfile
+      expect: Base image references `registry.access.redhat.com/ubi9/ubi-minimal` or a Red Hat Hardened Image.
+    - title: Set non-root USER and group-0 writable paths
+      why: Guarantees compatibility with OpenShift restricted-v2 SCC out of the box.
+      command: grep -E "USER|chgrp|chmod" Containerfile
+      expect: Container runs with a numeric non-root `USER 1001`.
+    - title: Scan the rebuilt image before pushing
+      why: Shift-left scanning proves the CVE count dropped dramatically.
+      command: roxctl image scan --image <your-image:tag>
+      expect: Clean scan showing minimal packages and zero critical fixable CVEs.
 - key: enforcing-tls-end-to-end
   title: Friends Don’t Let Friends Use HTTP – Enforcing TLS End-to-End
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b10.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
   level: basic
   audiences:
     - network-engineer
@@ -102,143 +313,471 @@
     - security-architect
   minutes: 20
   lab_status: ready
+  summary: Encrypt traffic from browser to pod using OpenShift TLS Security Profiles and re-encrypt Routes.
+  goal: Enforce modern TLS 1.2/1.3 ciphers and eliminate plaintext HTTP routes.
+  analogy: >-
+    Sending letters inside sealed tamper-evident envelopes from your desk all the way to the recipient’s desk
+    — never as open postcards.
+  steps:
+    - title: Check cluster-wide TLS Security Profile
+      why: One setting enforces modern or FIPS-aligned TLS ciphers across ingress and API endpoints.
+      command: |-
+        oc get ingresscontroller default -n openshift-ingress-operator -o jsonpath="{.spec.tlsSecurityProfile}
+        "
+      expect: Displays `Intermediate`, `Modern` or custom TLS profile.
+    - title: Create a re-encrypt TLS Route with HTTP→HTTPS redirect
+      why: Re-encrypt protects traffic both outside the cluster and internally to the pod.
+      command: oc create route reencrypt secure-app --service=demo-svc --insecure-policy=Redirect
+      expect: Plain HTTP requests automatically redirect to HTTPS.
+    - title: Verify TLS version and certificate
+      why: Confirm weak protocols (TLS 1.0/1.1) are rejected.
+      command: |-
+        oc get route secure-app -o jsonpath="{.spec.tls.termination}
+        "
+      expect: Outputs `reencrypt`.
 - key: threat-modeling-control-mapping
   title: See the Attack Surface – Threat Modeling & Control Mapping
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i1.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
   level: intermediate
   audiences:
     - security-architect
     - risk-compliance
   minutes: 30
   lab_status: ready
+  summary: >-
+    Walk through a real app architecture to identify threats and map them to Process, Architecture, Platform
+    and Product controls.
+  goal: Map each threat on an app flow directly to MITRE ATT&CK and concrete OpenShift controls.
+  analogy: >-
+    Walking through a store floorplan with a security advisor to decide where cameras, locks and staff
+    procedures belong before opening day.
+  steps:
+    - title: List your app’s entry points and crown-jewel data
+      why: You cannot defend everything equally — start with what hurts most if breached.
+      command: oc get routes,services,secrets -n <app-namespace>
+      expect: A crisp inventory of external routes, internal services and secrets.
+    - title: Ask the 4-layer question for each risk
+      why: Avoid pitching a product where a process or network segmentation rule is the real fix.
+      expect: Every threat is mapped to Process, Architecture, Built-in OpenShift or Add-on Product.
+    - title: Link controls to your compliance hub
+      why: One technical control satisfies multiple frameworks (PCI, NIST, ISO, DORA) at once.
+      expect: Clear traceability from threat → capability → audit evidence.
 - key: custom-rbac-in-action
   title: Write Your Own Keycard – Custom RBAC in Action
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i2.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication_and_authorization/index
   level: intermediate
   audiences:
     - platform-engineer
     - security-architect
   minutes: 25
   lab_status: ready
+  summary: Build a narrow, least-privilege custom Role when built-in view/edit/admin roles are still too broad.
+  goal: Grant a support team permission to read pod logs and restart deployments without reading Secrets.
+  analogy: Printing a custom keycard that opens the equipment room for maintenance without opening the safe inside.
+  steps:
+    - title: Define a minimal Role YAML (pods/log only, no secrets)
+      why: Explicitly listing verbs and resources guarantees least privilege.
+      command: oc create role log-reader --verb=get,list,watch --resource=pods,pods/log
+      expect: Role `log-reader` created in the namespace.
+    - title: Bind the Role to a specific group
+      why: Always bind roles to enterprise SSO groups rather than individual usernames.
+      command: oc create rolebinding support-logs --role=log-reader --group=app-support
+      expect: RoleBinding links the SSO group to the narrow role.
+    - title: Prove Secret access is denied
+      why: Verify negative test cases, not just positive ones.
+      command: oc auth can-i get secrets --as=alice --as-group=app-support
+      expect: Outputs `no` while `oc auth can-i get pods/log` outputs `yes`.
 - key: workload-hardening-scc-seccomp-selinux
   title: Putting Guardrails to Work – Workload Hardening (Custom SCC, Seccomp, SELinux)
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i3.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
   level: intermediate
   audiences:
     - platform-engineer
     - security-engineer
   minutes: 30
   lab_status: ready
+  summary: >-
+    Combine SCC, Seccomp syscall filters and SELinux labels so even a compromised app cannot escape its
+    container.
+  goal: Verify a pod runs with `RuntimeDefault` seccomp, unique SELinux MCS labels and read-only root filesystem.
+  analogy: >-
+    Putting a fragile chemistry experiment inside a locked fume hood with thick gloves — even if a beaker
+    breaks, nothing spills into the room.
+  steps:
+    - title: Verify SELinux MCS isolation on running pods
+      why: >-
+        SELinux assigns unique category labels per pod so a container breakout cannot read another pod’s files
+        on the host.
+      command: |-
+        oc get pod <pod-name> -o jsonpath="{.spec.securityContext.seLinuxOptions}
+        "
+      expect: Displays unique MCS level labels (e.g. `s0:c26,c5`).
+    - title: Confirm Seccomp profile is active
+      why: Seccomp blocks dangerous Linux kernel system calls the app never needs.
+      command: |-
+        oc get pod <pod-name> -o jsonpath="{.spec.securityContext.seccompProfile.type}
+        "
+      expect: Outputs `RuntimeDefault` (or a tailored SPO profile).
+    - title: Enable readOnlyRootFilesystem
+      why: Stops attackers from dropping malware binaries onto the container filesystem.
+      command: |-
+        oc get pod <pod-name> -o jsonpath="{.spec.containers[0].securityContext.readOnlyRootFilesystem}
+        "
+      expect: Outputs `true`.
 - key: outbound-identity-egress-ip
   title: Who Am I on the Outside? – Controlling Outbound Identity with EgressIP
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i4a.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/index
   level: intermediate
   audiences:
     - network-engineer
     - platform-engineer
   minutes: 25
   lab_status: ready
+  summary: >-
+    Assign deterministic outbound source IPs to specific namespaces so external firewalls can enforce strict
+    allow-lists.
+  goal: Bind a dedicated EgressIP to a regulated namespace and verify outbound connections use that exact IP.
+  analogy: >-
+    Giving the finance department its own dedicated outbound phone number so partner banks immediately
+    recognize and allow only authorized calls.
+  steps:
+    - title: Label egress-capable worker nodes
+      why: Designates which nodes host the deterministic outbound IP addresses.
+      command: oc label nodes <node-name> k8s.ovn.org/egress-assignable=""
+      expect: Node is marked ready to host EgressIPs.
+    - title: Create an EgressIP object targeting one namespace
+      why: Only pods in the selected namespace leave the cluster via that trusted IP.
+      command: oc get egressip
+      expect: Shows the assigned IP mapped to the target namespace.
+    - title: Verify outbound source IP from a test pod
+      why: Confirms external firewalls see the dedicated namespace IP rather than random node IPs.
+      command: oc exec -n <namespace> test-pod -- curl -s https://ifconfig.me
+      expect: Returns the exact configured EgressIP.
 - key: three-tier-admin-baseline-network-policy
   title: The Three Tiers – Admin vs Developer vs Baseline NetworkPolicy
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i4b.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/index
   level: intermediate
   audiences:
     - network-engineer
     - security-architect
   minutes: 35
   lab_status: ready
+  summary: >-
+    Understand the 3-tier OVN-Kubernetes network model: AdminNetworkPolicy (top override) → developer
+    NetworkPolicy → BaselineAdminNetworkPolicy (fallback default-deny).
+  goal: >-
+    Configure cluster-wide guardrails that developers cannot accidentally weaken while still giving teams
+    self-service inside their namespace.
+  analogy: >-
+    City building codes (AdminNetworkPolicy) override everything, homeowners decorate inside their rooms
+    (NetworkPolicy), and default locks keep doors shut if nobody sets a rule (Baseline).
+  steps:
+    - title: Check AdminNetworkPolicy (Tier 1 — highest priority)
+      why: Platform/Security admins enforce non-bypassable rules such as blocking cross-tenant PCI traffic.
+      command: oc get adminnetworkpolicy
+      expect: Lists cluster-scoped AdminNetworkPolicies evaluated before any namespace rule.
+    - title: Review developer NetworkPolicy (Tier 2 — namespace level)
+      why: App teams define fine-grained allow rules between their own microservices.
+      command: oc get networkpolicy -A
+      expect: Shows namespace-level allow rules operating inside admin guardrails.
+    - title: Confirm BaselineAdminNetworkPolicy (Tier 3 — safety net)
+      why: >-
+        Catches any namespace where a developer forgot to write a NetworkPolicy by denying unapproved
+        cross-namespace traffic by default.
+      command: oc get baselineadminnetworkpolicy
+      expect: Shows the cluster-wide default-deny safety net.
 - key: network-policy-egress-verification
   title: Likely no listener, but network path check
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i4c.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/index
   level: intermediate
   audiences:
     - network-engineer
     - platform-engineer
   minutes: 25
   lab_status: ready
+  summary: Verify outbound EgressFirewall rules so compromised pods cannot phone home to unapproved internet hosts.
+  goal: >-
+    Apply an EgressFirewall allowing only approved DNS domains and test that unauthorized outbound
+    destinations are dropped.
+  analogy: >-
+    Like a company phone system that lets staff dial approved suppliers but automatically blocks unknown
+    international numbers.
+  steps:
+    - title: Inspect namespace EgressFirewall rules
+      why: Controls which external IPs or DNS domains pods in a namespace may contact.
+      command: oc get egressfirewall -A
+      expect: Lists active outbound allow/deny rules.
+    - title: Test an allowed destination
+      why: Verify legitimate APIs and local registries remain reachable.
+      command: oc exec test-pod -- curl -I -m 3 https://access.redhat.com
+      expect: Returns an HTTP response code.
+    - title: Test a blocked outbound destination
+      why: Prove data exfiltration or rogue command-and-control domains are dropped.
+      command: oc exec test-pod -- curl -I -m 3 https://example.org
+      expect: Connection is refused or times out cleanly.
 - key: vlan-dedicated-nodes-multus
   title: Wired for Trust – Binding VLAN Networks to Dedicated Nodes (Multus)
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i4d.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/index
   level: intermediate
   audiences:
     - network-engineer
     - platform-engineer
   minutes: 30
   lab_status: ready
+  summary: >-
+    Attach regulated pods or VMs directly to dedicated physical VLANs on isolated worker nodes using Multus /
+    User-Defined Networks.
+  goal: Verify physical network separation for OT, telco or strict banking zones.
+  analogy: Giving armored trucks their own dedicated highway lane completely separate from regular commuter traffic.
+  steps:
+    - title: Inspect NetworkAttachmentDefinitions or UserDefinedNetworks
+      why: Defines secondary isolated L2/L3 networks attached cleanly to workloads.
+      command: oc get network-attachment-definitions,userdefinednetworks -A
+      expect: Displays isolated VLAN/UDN definitions.
+    - title: Pin regulated workloads to dedicated nodes
+      why: Ensures sensitive VLAN interfaces exist only on approved hardware.
+      command: oc get nodes -l node-role.kubernetes.io/regulated=
+      expect: Lists dedicated worker nodes.
+    - title: Confirm secondary interface inside the pod
+      why: Verifies isolated traffic flows over the dedicated VLAN.
+      command: oc exec <pod-name> -- ip addr show net1
+      expect: Shows the dedicated VLAN interface and IP.
 - key: shift-left-cicd-scanning-signing
   title: Shift Left – CI/CD Scanning & Signing Pipeline
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i5.adoc
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/operating/index
   level: intermediate
   audiences:
     - devsecops-engineer
     - developer
   minutes: 35
   lab_status: ready
+  summary: >-
+    Scan images for fixable CVEs in CI, generate SBOM provenance and sign artifacts with Sigstore (RHTAS)
+    before deployment.
+  goal: Run `roxctl` in a pipeline, verify signature with Cosign/RHTAS, and see bad builds fail early.
+  analogy: >-
+    Checking food quality and sealing the jar with a tamper-proof stamp at the factory before it ever ships to
+    stores.
+  steps:
+    - title: Scan image in CI with roxctl
+      why: Gives developers immediate feedback on fixable Critical/High CVEs before merging.
+      command: roxctl image check --image <registry/app:tag>
+      expect: Evaluates your exact RHACS build-time policies and highlights any failing policy.
+    - title: Sign the verified digest with RHTAS / Cosign
+      why: Creates cryptographic proof that the artifact came from your trusted pipeline.
+      command: cosign sign <registry/app@sha256:...>
+      expect: Signature is stored alongside the image and recorded in the Rekor transparency log.
+    - title: Verify signature at deploy time
+      why: Blocks any unsigned or tampered image from starting in production.
+      command: cosign verify <registry/app@sha256:...>
+      expect: Confirms valid cryptographic provenance.
 - key: vault-csi-ephemeral-secrets
   title: Secrets Without Static Copies – Vault CSI Integration
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i6.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
   level: intermediate
   audiences:
     - platform-engineer
     - security-architect
   minutes: 30
   lab_status: ready
+  summary: >-
+    Mount secrets directly from an external Vault into pod memory via Secrets Store CSI Driver without
+    creating etcd Secret objects.
+  goal: Verify ephemeral secrets disappear automatically when a pod stops.
+  analogy: >-
+    Reading a confidential blueprint in a secure viewing room instead of photocopying it and leaving copies in
+    desk drawers.
+  steps:
+    - title: Check Secrets Store CSI Driver installation
+      why: Enables direct vault-to-pod tmpfs mounts.
+      command: oc get csidrivers | grep secrets-store
+      expect: Shows `secrets-store.csi.k8s.io` active.
+    - title: Inspect the SecretProviderClass
+      why: Declaratively maps external Vault paths to mounted files.
+      command: oc get secretproviderclass -A
+      expect: Lists vault provider mappings.
+    - title: Verify secret is mounted in-memory with zero Kubernetes Secret copy
+      why: Reduces secret sprawl inside etcd.
+      command: oc exec <pod-name> -- ls -la /mnt/secrets-store
+      expect: Secret file is present inside tmpfs and disappears when the pod terminates.
 - key: external-secrets-operator-declarative
   title: Declarative Distribution – External Secrets Operator (ESO)
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i6a.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
   level: intermediate
   audiences:
     - platform-engineer
     - devsecops-engineer
   minutes: 25
   lab_status: ready
+  summary: >-
+    Sync secrets declaratively from HashiCorp Vault, AWS Secrets Manager or Azure Key Vault into OpenShift
+    with automatic rotation.
+  goal: Connect a `SecretStore` and `ExternalSecret` so rotated vault credentials refresh automatically.
+  analogy: >-
+    Like an automatic bank-vault courier that swaps in fresh credentials on schedule so no human ever copies
+    passwords by hand.
+  steps:
+    - title: Verify External Secrets Operator status
+      why: Included with OpenShift for enterprise vault integration.
+      command: oc get pods -n external-secrets-operator
+      expect: Operator controller pods are `Running`.
+    - title: Check SecretStore connection health
+      why: Confirms authenticated connectivity to your external vault.
+      command: oc get secretstore,clustersecretstore -A
+      expect: 'Status shows `Valid` and `Ready: True`.'
+    - title: Verify ExternalSecret sync status
+      why: Tracks automated rotation and last sync timestamp.
+      command: oc get externalsecret -A
+      expect: Status shows `SecretSynced`.
 - key: audit-log-monitoring-correlation
   title: See the Story – Audit Log & Monitoring Correlation
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i7.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
   level: intermediate
   audiences:
     - security-engineer
     - platform-engineer
   minutes: 30
   lab_status: ready
+  summary: >-
+    Correlate Kubernetes API audit trails with Prometheus/Alertmanager alerts so suspicious admin actions
+    trigger real-time SOC tickets.
+  goal: Verify end-to-end visibility from API mutation to central alert.
+  analogy: >-
+    Linking the badge reader to the alarm desk so an after-hours vault entry immediately pops up on the
+    guard’s screen.
+  steps:
+    - title: Check OpenShift Logging and Monitoring health
+      why: Ensures audit logs and metrics flow reliably without drops.
+      command: oc get pods -n openshift-logging -n openshift-monitoring | head -n 15
+      expect: Logging collector and monitoring pods are `Running`.
+    - title: Inspect PrometheusRule security alerts
+      why: Triggers alerts on unexpected cluster-admin grants or repeated auth failures.
+      command: oc get prometheusrule -A | grep -iE "security|audit|auth"
+      expect: Lists active security alerting rules.
+    - title: Verify alert routing to SOC / SIEM
+      why: Alerts nobody sees do not reduce response time (MTTR).
+      command: oc get alertmanagerconfig -A
+      expect: Shows configured webhook/SIEM receivers.
 - key: anomaly-and-alerting-rules
   title: Catch the Oddities – Anomaly & Alerting Rules
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i7b.adoc
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/operating/index
   level: intermediate
   audiences:
     - security-engineer
   minutes: 30
   lab_status: ready
+  summary: >-
+    Detect shells spawned inside containers, package managers running at runtime, or suspicious process
+    deviations using RHACS baselines.
+  goal: >-
+    Trigger a harmless runtime policy alert (`sh` or `apt/dnf` inside a pod) and inspect the full process &
+    network trail in RHACS.
+  analogy: >-
+    Like a burglar alarm that knows the normal footsteps in a house and rings the moment someone opens a
+    window at 3 AM.
+  steps:
+    - title: Review active runtime policies in RHACS
+      why: RHACS ships 80+ ready-to-use runtime policies mapped to MITRE ATT&CK.
+      command: roxctl central whoami
+      expect: Authenticated to RHACS Central.
+    - title: Inspect a deployment’s learned process baseline
+      why: Baselines record normal processes so unexpected commands stand out immediately.
+      expect: RHACS → Violations / Risk shows the deployment’s approved process baseline.
+    - title: Trigger a safe shell-exec test in a sandbox pod
+      why: Verify real-time detection and optional pod isolation/SIEM alert.
+      command: oc exec safe-app -- /bin/sh -c "whoami"
+      expect: RHACS flags an interactive shell or unexpected process violation within seconds.
 - key: compliance-operator-tailoring-profile
   title: Meaningful Compliance – Tailoring a Profile
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i8.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
   level: intermediate
   audiences:
     - platform-engineer
     - risk-compliance
   minutes: 30
   lab_status: ready
+  summary: >-
+    Customize an official CIS, NIST or PCI compliance profile with a `TailoredProfile` so scans match your
+    real environment without false alarms.
+  goal: Create a TailoredProfile documenting an approved organizational variable or exception.
+  analogy: >-
+    Adjusting a standard airplane checklist for a seaplane — every tweak is written down and signed off for
+    the inspector.
+  steps:
+    - title: List available out-of-the-box compliance profiles
+      why: Compliance Operator ships CIS, NIST 800-53, PCI DSS, STIG and E8 profiles.
+      command: oc get profiles.compliance -n openshift-compliance
+      expect: Lists available platform and node compliance profiles.
+    - title: Inspect or create a TailoredProfile
+      why: Tailoring keeps exceptions transparent, version-controlled in Git and audit-ready.
+      command: oc get tailoredprofile -n openshift-compliance
+      expect: Shows tailored profiles extending standard baselines.
+    - title: Inspect CheckResults and auto-remediations
+      why: See which checks pass, fail or have ready-to-apply MachineConfig remediations.
+      command: oc get compliancecheckresult -n openshift-compliance | head -n 15
+      expect: Lists `PASS`, `FAIL` and `MANUAL` results clearly.
 - key: sandboxed-workloads-kata
   title: Not All Pods Are Equal – Running Sandboxed Workloads (Kata)
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i9.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
   level: intermediate
   audiences:
     - platform-engineer
     - security-architect
   minutes: 30
   lab_status: ready
+  summary: >-
+    Isolate untrusted or high-sensitivity pods inside lightweight micro-VMs using OpenShift Sandboxed
+    Containers (Kata).
+  goal: 'Deploy a pod with `runtimeClassName: kata` and verify it runs its own dedicated Linux kernel.'
+  analogy: >-
+    Instead of sharing one apartment kitchen with a stranger, you put them in a separate locked guest cottage
+    with their own plumbing.
+  steps:
+    - title: Verify the `kata` RuntimeClass is available
+      why: OpenShift Sandboxed Containers registers the `kata` runtime class cleanly.
+      command: oc get runtimeclass
+      expect: Shows `kata` (and `kata-remote` for Confidential Containers where configured).
+    - title: 'Deploy a pod with `runtimeClassName: kata`'
+      why: Only workloads needing hardware VM isolation opt in — zero rewrite to app code.
+      command: >-
+        oc run kata-demo --image=registry.access.redhat.com/ubi9/ubi-minimal
+        --overrides='{"spec":{"runtimeClassName":"kata"}}' -- sleep 300
+      expect: Pod starts inside its own lightweight micro-VM.
+    - title: Compare pod kernel vs host kernel
+      why: Proves the workload has a separate kernel boundary.
+      command: oc exec kata-demo -- uname -r
+      expect: Displays the isolated Kata guest kernel version.
 - key: seccomp-selinux-security-profiles-operator
   title: Safer by Default – Seccomp & SELinux With Security Profiles Operator (SPO)
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i9a.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
   level: intermediate
   audiences:
     - platform-engineer
     - security-engineer
   minutes: 30
   lab_status: ready
+  summary: >-
+    Record an app’s exact Linux system calls automatically with Security Profiles Operator (SPO) and lock down
+    every other syscall.
+  goal: Verify SPO is running and inspect recorded Seccomp / SELinux profiles.
+  analogy: >-
+    Watching a factory robot do its job for a day, then programming its arm so it physically cannot swing
+    outside that safe path.
+  steps:
+    - title: Check Security Profiles Operator status
+      why: SPO automates creating, distributing and enforcing custom Seccomp and SELinux profiles across nodes.
+      command: oc get pods -n openshift-security-profiles
+      expect: SPO daemonset and controller pods are `Running`.
+    - title: List managed Seccomp and SELinux profiles
+      why: Profiles are stored as standard Kubernetes custom resources managed via GitOps.
+      command: oc get seccompprofile,selinuxprofile -A
+      expect: Shows cluster-synced profiles.
+    - title: Attach a recorded profile to a workload
+      why: Locks the container strictly to the syscalls it genuinely uses.
+      expect: Pod runs cleanly while unauthorized syscalls are blocked by the kernel.
 - key: admission-governance-gatekeeper
   title: Policy at the Front Door – Admission Governance (Gatekeeper)
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/intermediate/i10.adoc
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/index
   level: intermediate
   audiences:
     - platform-engineer
@@ -246,21 +785,160 @@
     - devsecops-engineer
   minutes: 30
   lab_status: ready
+  summary: >-
+    Distribute fleet-wide admission policies across dozens of OpenShift clusters using ACM Governance and OPA
+    Gatekeeper.
+  goal: Inspect ACM Policy enforcement and Gatekeeper ConstraintTemplates across managed clusters.
+  analogy: Sending one updated traffic rule from city hall to every neighborhood intersection automatically.
+  steps:
+    - title: Inspect ACM governance policies on the hub
+      why: ACM tracks compliance across every managed cluster from one dashboard.
+      command: oc get policy -A
+      expect: Lists policies with `Compliant` / `NonCompliant` status per cluster.
+    - title: Inspect Gatekeeper ConstraintTemplates
+      why: Defines reusable Rego admission rules for complex cross-object checks.
+      command: oc get constrainttemplates
+      expect: Lists active Gatekeeper templates.
+    - title: Test dry-run (warn) before switching to enforce
+      why: Safe rollout prevents unexpected developer outages.
+      expect: Violations surface in audit dashboards before hard blocking is turned on.
 - key: advanced-audit-logs-threat-detection
   title: Using OpenShift Audit Logs for Threat Detection and Incident Response
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/advanced/audit-logs.md
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
   level: advanced
   audiences:
     - security-engineer
     - security-architect
   minutes: 45
   lab_status: ready
+  summary: Hunt for privilege escalation, secret dumping and exec-into-pod activity across OpenShift API audit logs.
+  goal: Run targeted `jq` forensics queries against API audit trails to reconstruct an incident timeline.
+  analogy: >-
+    Using forensic filters on airport CCTV to pull up every person who entered a restricted gate in the last 2
+    hours.
+  steps:
+    - title: Filter audit logs for interactive `pods/exec` sessions
+      why: >-
+        Interactive exec into production pods is a prime indicator of live attacker hands-on-keyboard
+        activity.
+      command: >-
+        oc adm node-logs --role=master --path=kube-apiserver/audit.log | jq -r
+        'select(.objectRef.subresource=="exec") |
+        [.requestReceivedTimestamp,.user.username,.objectRef.namespace,.objectRef.name] | @tsv' | tail -n 10
+      expect: Lists exact timestamps, users and target pods for exec activity.
+    - title: Hunt for bulk Secret reads or RoleBinding changes
+      why: Catches credential harvesting and persistence attempts early.
+      command: >-
+        oc adm node-logs --role=master --path=kube-apiserver/audit.log | jq -r
+        'select(.objectRef.resource=="secrets" and .verb=="list") |
+        [.requestReceivedTimestamp,.user.username,.objectRef.namespace] | @tsv' | tail -n 10
+      expect: Highlights any unexpected bulk Secret list calls.
+    - title: Correlate with RHACS runtime alerts
+      why: Combines control-plane API truth with in-container process telemetry.
+      expect: Complete end-to-end attack timeline for SOC incident response.
 - key: openshift-networking-demo-flow
   title: OpenShift Networking Demo Flow (From Default OVN to Advanced Controls)
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/demo/network-flow.adoc
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/index
   level: intermediate
   audiences:
     - network-engineer
     - security-architect
   minutes: 30
   lab_status: ready
+  summary: >-
+    Step-by-step live demo walkthrough from default OVN-Kubernetes to AdminNetworkPolicy, EgressFirewall,
+    IPsec and NetObserv flow visibility.
+  goal: Show a network security team how OpenShift gives both hard segmentation and real-time packet/drop proof.
+  analogy: >-
+    Taking a network architect on a tour from open hallways to locked security zones with live traffic cameras
+    proving every drop.
+  steps:
+    - title: Verify OVN-Kubernetes IPsec encryption between nodes
+      why: Encrypts all east-west pod traffic across hosts transparently.
+      command: |-
+        oc get network.operator/cluster -o jsonpath="{.spec.defaultNetwork.ovnKubernetesConfig.ipsecConfig}
+        "
+      expect: Displays active IPsec mode.
+    - title: Show 3-tier AdminNetworkPolicy + NetworkPolicy enforcement
+      why: Demonstrates non-bypassable security guardrails with developer self-service.
+      command: oc get adminnetworkpolicy,networkpolicy -A
+      expect: Clear separation between admin guardrails and app rules.
+    - title: Open NetObserv in the OpenShift Console
+      why: Visualizes live pod-to-pod flows and dropped packets for auditors and troubleshooting.
+      expect: Observe → Network Traffic shows live flow graph and dropped packet proof.
+- key: validating-admission-policy-cel
+  title: Zero-Webhook Guardrails – Native ValidatingAdmissionPolicy (CEL)
+  level: intermediate
+  audiences:
+    - platform-engineer
+    - security-architect
+    - devsecops-engineer
+  minutes: 15
+  lab_status: ready
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+  summary: >-
+    Write a 15-line Kubernetes-native ValidatingAdmissionPolicy using CEL — zero external webhook servers
+    needed.
+  goal: >-
+    Block deployments missing a required `cost-center` or `owner-team` label directly inside the OpenShift API
+    server.
+  analogy: >-
+    Teaching the building receptionist a simple rule directly instead of calling an outside security agency
+    every time someone walks in.
+  steps:
+    - title: Create a ValidatingAdmissionPolicy with a CEL expression
+      why: Runs natively inside kube-apiserver with millisecond latency and zero webhook downtime risk.
+      command: |-
+        oc apply -f - <<EOF
+        apiVersion: admissionregistration.k8s.io/v1
+        kind: ValidatingAdmissionPolicy
+        metadata:
+          name: require-team-label
+        spec:
+          failurePolicy: Fail
+          matchConstraints:
+            resourceRules:
+              - apiGroups: ["apps"]
+                apiVersions: ["v1"]
+                operations: ["CREATE", "UPDATE"]
+                resources: ["deployments"]
+          validations:
+            - expression: "has(object.metadata.labels) && 'team' in object.metadata.labels"
+              message: "Every Deployment must include a team label."
+        EOF
+      expect: Policy is registered directly inside the API server.
+    - title: Bind the policy in Warn mode first, then Deny
+      why: Warn mode lets teams fix pipelines cleanly before hard enforcement.
+      command: oc get validatingadmissionpolicy,validatingadmissionpolicybinding
+      expect: Shows the active policy and binding.
+    - title: Test creating a Deployment without the label
+      why: Confirm instant in-process rejection with a helpful developer error message.
+      command: oc create deployment bad-deploy --image=registry.access.redhat.com/ubi9/ubi-minimal
+      expect: API server immediately rejects with `Every Deployment must include a team label.`
+- key: vpa-and-quotas-availability
+  title: Protect Availability – Vertical Pod Autoscaler (VPA) & Quotas
+  level: basic
+  audiences:
+    - platform-engineer
+    - developer
+  minutes: 15
+  lab_status: ready
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/nodes/index
+  summary: Use Vertical Pod Autoscaler (VPA) alongside ResourceQuotas to keep workloads available and right-sized.
+  goal: Inspect VPA CPU/memory recommendations and verify namespace quotas prevent resource-exhaustion outages.
+  analogy: >-
+    Giving each department a sensible expense limit (Quota) plus an advisor that tunes each project’s exact
+    budget (VPA) so nobody runs out of cash.
+  steps:
+    - title: Check Vertical Pod Autoscaler Operator health
+      why: VPA continuously observes real pod CPU/memory usage and calculates safe bounds.
+      command: oc get pods -n openshift-vertical-pod-autoscaler
+      expect: VPA recommender, updater and admission controller pods are `Running`.
+    - title: Create a VPA in Recommendation (`Off`) mode first
+      why: Lets platform and app teams inspect right-sizing recommendations safely before enabling auto-updates.
+      command: oc get vpa -A
+      expect: Shows `Lower Bound`, `Target` and `Upper Bound` CPU/memory recommendations.
+    - title: Pair with namespace ResourceQuotas and LimitRanges
+      why: Guarantees that even a compromised or buggy workload cannot starve neighboring apps on the cluster.
+      command: oc get resourcequota,limitrange -A
+      expect: Confirms every tenant namespace has hard availability ceilings.

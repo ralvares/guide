@@ -1,7 +1,5 @@
 import {
   Alert,
-  Breadcrumb,
-  BreadcrumbItem,
   Card,
   CardBody,
   CardFooter,
@@ -30,6 +28,7 @@ import { Table, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { OptionalBlocks } from '../blocks';
+import { BackNavBar } from '../components/BackNavBar';
 import { NodeMetaBar } from '../components/NodeMetaBar';
 import { useApp } from '../lib/context';
 import { loadFrameworkPage, loadRegulationRegion } from '../lib/data';
@@ -43,6 +42,9 @@ export function FrameworksPage() {
   const [fwPages, setFwPages] = useState<BuiltFrameworkPage[]>([]);
   const [loadingAll, setLoadingAll] = useState(true);
   const [filterText, setFilterText] = useState('');
+  const [fwFilter, setFwFilter] = useState('');
+  const [hubFilter, setHubFilter] = useState('');
+  const [regFilter, setRegFilter] = useState('');
 
   useEffect(() => {
     if (!catalog) return;
@@ -146,6 +148,42 @@ export function FrameworksPage() {
       .slice(0, 200);
   }, [allControls, filterText]);
 
+  const filteredFrameworks = useMemo(() => {
+    const q = fwFilter.trim().toLowerCase();
+    if (!q || !catalog) return catalog?.frameworks ?? [];
+    return catalog.frameworks.filter(
+      (fw) =>
+        fw.name.toLowerCase().includes(q) ||
+        fw.publisher.toLowerCase().includes(q) ||
+        fw.aliases.some((a) => a.toLowerCase().includes(q)) ||
+        (fw.scannable_by ?? []).some((p) => p.toLowerCase().includes(q)),
+    );
+  }, [catalog, fwFilter]);
+
+  const filteredHubRows = useMemo(() => {
+    const q = hubFilter.trim().toLowerCase();
+    if (!q) return hubRows;
+    return hubRows.filter(
+      (row) =>
+        row.hubName.toLowerCase().includes(q) ||
+        [...row.regulations.values()].some((r) => r.name.toLowerCase().includes(q) || r.region.toLowerCase().includes(q)) ||
+        [...row.capabilities.values()].some((c) => c.toLowerCase().includes(q)) ||
+        [...row.byFw.values()].some((list) => list.some((item) => item.key.toLowerCase().includes(q) || item.title.toLowerCase().includes(q))),
+    );
+  }, [hubRows, hubFilter]);
+
+  const filteredRegulations = useMemo(() => {
+    const q = regFilter.trim().toLowerCase();
+    if (!q || !catalog) return catalog?.regulations ?? [];
+    return catalog.regulations.filter(
+      (reg) =>
+        reg.name.toLowerCase().includes(q) ||
+        reg.region.toLowerCase().includes(q) ||
+        (reg.aliases ?? []).some((a) => a.toLowerCase().includes(q)) ||
+        reg.segments.some((s) => s.toLowerCase().includes(q)),
+    );
+  }, [catalog, regFilter]);
+
   if (!catalog) return null;
 
   return (
@@ -209,94 +247,122 @@ export function FrameworksPage() {
         <div className="spk-container">
           <div id="fw-tab-panel-0" role="tabpanel" hidden={activeTab !== 0}>
           {activeTab === 0 && (
-            <Gallery hasGutter minWidths={{ default: '320px' }}>
-              {catalog.frameworks.map((fw) => (
-                <GalleryItem key={fw.id}>
-                  <Card isFullHeight>
-                    <CardTitle>
-                      <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsCenter' }}>
-                        <FlexItem>
-                          <Link to={buildHref(`/framework/${fw.id}`)}>{fw.name}</Link>
-                        </FlexItem>
-                        <FlexItem>
-                          <Label isCompact color="blue">
-                            {fw.control_count} {strings.frameworksPage.controlsCount}
-                          </Label>
-                        </FlexItem>
-                      </Flex>
-                    </CardTitle>
-                    <CardBody>
-                      <Stack hasGutter>
-                        <StackItem>
-                          <Content>
-                            <p>{fw.publisher} · v{fw.version}</p>
-                          </Content>
-                        </StackItem>
-                        {fw.scannable_by && fw.scannable_by.length > 0 && (
-                          <StackItem>
-                            <LabelGroup categoryName={strings.frameworksPage.scannableBy}>
-                              {fw.scannable_by.map((p) => (
-                                <Label key={p} isCompact color="green">
-                                  {p}
+            <Stack hasGutter>
+              <StackItem>
+                <SearchInput
+                  aria-label={strings.frameworksPage.filterFrameworksPlaceholder}
+                  placeholder={strings.frameworksPage.filterFrameworksPlaceholder}
+                  value={fwFilter}
+                  onChange={(_e, v) => setFwFilter(v)}
+                  onClear={() => setFwFilter('')}
+                />
+              </StackItem>
+              <StackItem>
+                {filteredFrameworks.length === 0 ? (
+                  <Alert isInline variant="info" title={strings.frameworksPage.noMatches} />
+                ) : (
+                  <Gallery hasGutter minWidths={{ default: '320px' }}>
+                    {filteredFrameworks.map((fw) => (
+                      <GalleryItem key={fw.id}>
+                        <Card isFullHeight>
+                          <CardTitle>
+                            <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsCenter' }}>
+                              <FlexItem>
+                                <Link to={buildHref(`/framework/${fw.id}`)}>{fw.name}</Link>
+                              </FlexItem>
+                              <FlexItem>
+                                <Label isCompact color="blue">
+                                  {fw.control_count} {strings.frameworksPage.controlsCount}
                                 </Label>
-                              ))}
-                            </LabelGroup>
-                          </StackItem>
-                        )}
-                        <StackItem>
-                          <LabelGroup>
-                            {fw.aliases.map((a) => (
-                              <Label key={a} isCompact variant="outline">
-                                {a}
-                              </Label>
-                            ))}
-                          </LabelGroup>
-                        </StackItem>
-                      </Stack>
-                    </CardBody>
-                    <CardFooter>
-                      <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }}>
-                        <FlexItem>
-                          <Link to={buildHref(`/framework/${fw.id}`)}>
-                            {strings.frameworksPage.allControlsTab} →
-                          </Link>
-                        </FlexItem>
-                        <FlexItem>
-                          <a href={fw.url} target="_blank" rel="noopener noreferrer">
-                            {strings.search.officialDocs} <ExternalLinkAltIcon />
-                          </a>
-                        </FlexItem>
-                      </Flex>
-                    </CardFooter>
-                  </Card>
-                </GalleryItem>
-              ))}
-            </Gallery>
+                              </FlexItem>
+                            </Flex>
+                          </CardTitle>
+                          <CardBody>
+                            <Stack hasGutter>
+                              <StackItem>
+                                <Content>
+                                  <p>{fw.publisher} · v{fw.version}</p>
+                                </Content>
+                              </StackItem>
+                              {fw.scannable_by && fw.scannable_by.length > 0 && (
+                                <StackItem>
+                                  <LabelGroup categoryName={strings.frameworksPage.scannableByShort} numLabels={6}>
+                                    {fw.scannable_by.map((p) => (
+                                      <Label key={p} isCompact color="green">
+                                        {p}
+                                      </Label>
+                                    ))}
+                                  </LabelGroup>
+                                </StackItem>
+                              )}
+                              <StackItem>
+                                <LabelGroup numLabels={6}>
+                                  {fw.aliases.map((a) => (
+                                    <Label key={a} isCompact variant="outline">
+                                      {a}
+                                    </Label>
+                                  ))}
+                                </LabelGroup>
+                              </StackItem>
+                            </Stack>
+                          </CardBody>
+                          <CardFooter>
+                            <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }}>
+                              <FlexItem>
+                                <Link to={buildHref(`/framework/${fw.id}`)}>
+                                  {strings.frameworksPage.allControlsTab} →
+                                </Link>
+                              </FlexItem>
+                              <FlexItem>
+                                <a href={fw.url} target="_blank" rel="noopener noreferrer">
+                                  {strings.search.officialDocs} <ExternalLinkAltIcon />
+                                </a>
+                              </FlexItem>
+                            </Flex>
+                          </CardFooter>
+                        </Card>
+                      </GalleryItem>
+                    ))}
+                  </Gallery>
+                )}
+              </StackItem>
+            </Stack>
           )}
           </div>
 
           <div id="fw-tab-panel-1" role="tabpanel" hidden={activeTab !== 1}>
           {activeTab === 1 && (
-            <Card>
-              <CardBody>
-                {loadingAll ? (
-                  <Spinner aria-label={strings.loading} />
-                ) : (
-                  <div style={{ overflowX: 'auto' }}>
-                    <Table variant="compact" aria-label={strings.frameworksPage.overlapTab}>
-                      <Thead>
-                        <Tr>
-                          <Th>{strings.frameworksPage.hubLabel}</Th>
-                          {fwPages.map((fw) => (
-                            <Th key={fw.id}>
-                              <Link to={buildHref(`/framework/${fw.id}`)}>{fw.aliases[0] ?? fw.name}</Link>
-                            </Th>
-                          ))}
-                          <Th>{strings.frameworksPage.regulationsTab}</Th>
-                        </Tr>
-                      </Thead>
-                      <Tbody>
-                        {hubRows.map((row) => (
+            <Stack hasGutter>
+              <StackItem>
+                <SearchInput
+                  aria-label={strings.frameworksPage.filterOverlapPlaceholder}
+                  placeholder={strings.frameworksPage.filterOverlapPlaceholder}
+                  value={hubFilter}
+                  onChange={(_e, v) => setHubFilter(v)}
+                  onClear={() => setHubFilter('')}
+                />
+              </StackItem>
+              <StackItem>
+                <Card>
+                  <CardBody>
+                    {loadingAll ? (
+                      <Spinner aria-label={strings.loading} />
+                    ) : (
+                      <div style={{ overflowX: 'auto' }}>
+                        <Table variant="compact" aria-label={strings.frameworksPage.overlapTab}>
+                          <Thead>
+                            <Tr>
+                              <Th>{strings.frameworksPage.hubLabel}</Th>
+                              {fwPages.map((fw) => (
+                                <Th key={fw.id}>
+                                  <Link to={buildHref(`/framework/${fw.id}`)}>{fw.aliases[0] ?? fw.name}</Link>
+                                </Th>
+                              ))}
+                              <Th>{strings.frameworksPage.regulationsTab}</Th>
+                            </Tr>
+                          </Thead>
+                          <Tbody>
+                            {filteredHubRows.map((row) => (
                           <Tr key={row.hubId}>
                             <Td dataLabel={strings.frameworksPage.hubLabel}>
                               <strong>{row.hubName}</strong>
@@ -353,6 +419,8 @@ export function FrameworksPage() {
                 )}
               </CardBody>
             </Card>
+              </StackItem>
+            </Stack>
           )}
           </div>
 
@@ -421,41 +489,58 @@ export function FrameworksPage() {
 
           <div id="fw-tab-panel-3" role="tabpanel" hidden={activeTab !== 3}>
           {activeTab === 3 && (
-            <Gallery hasGutter minWidths={{ default: '300px' }}>
-              {catalog.regulations.map((reg) => (
-                <GalleryItem key={reg.id}>
-                  <Card isFullHeight>
-                    <CardTitle>
-                      <Link to={buildHref(`/regulation/${reg.region}/${reg.id.split('/')[1]}`)}>
-                        {reg.name}
-                      </Link>
-                    </CardTitle>
-                    <CardBody>
-                      <LabelGroup>
-                        <Label isCompact color="teal">
-                          {reg.region.toUpperCase()}
-                        </Label>
-                        {reg.in_force && (
-                          <Label isCompact variant="outline">
-                            {reg.in_force}
-                          </Label>
-                        )}
-                        {reg.segments.map((s) => (
-                          <Label key={s} isCompact variant="outline">
-                            {s}
-                          </Label>
-                        ))}
-                      </LabelGroup>
-                    </CardBody>
-                    <CardFooter>
-                      <a href={reg.url} target="_blank" rel="noopener noreferrer">
-                        {strings.search.officialDocs} <ExternalLinkAltIcon />
-                      </a>
-                    </CardFooter>
-                  </Card>
-                </GalleryItem>
-              ))}
-            </Gallery>
+            <Stack hasGutter>
+              <StackItem>
+                <SearchInput
+                  aria-label={strings.frameworksPage.filterRegulationsPlaceholder}
+                  placeholder={strings.frameworksPage.filterRegulationsPlaceholder}
+                  value={regFilter}
+                  onChange={(_e, v) => setRegFilter(v)}
+                  onClear={() => setRegFilter('')}
+                />
+              </StackItem>
+              <StackItem>
+                {filteredRegulations.length === 0 ? (
+                  <Alert isInline variant="info" title={strings.frameworksPage.noMatches} />
+                ) : (
+                  <Gallery hasGutter minWidths={{ default: '300px' }}>
+                    {filteredRegulations.map((reg) => (
+                      <GalleryItem key={reg.id}>
+                        <Card isFullHeight>
+                          <CardTitle>
+                            <Link to={buildHref(`/regulation/${reg.region}/${reg.id.split('/')[1]}`)}>
+                              {reg.name}
+                            </Link>
+                          </CardTitle>
+                          <CardBody>
+                            <LabelGroup numLabels={10}>
+                              <Label isCompact color="teal">
+                                {reg.region.toUpperCase()}
+                              </Label>
+                              {reg.in_force && (
+                                <Label isCompact variant="outline">
+                                  {reg.in_force}
+                                </Label>
+                              )}
+                              {reg.segments.map((s) => (
+                                <Label key={s} isCompact variant="outline">
+                                  {s}
+                                </Label>
+                              ))}
+                            </LabelGroup>
+                          </CardBody>
+                          <CardFooter>
+                            <a href={reg.url} target="_blank" rel="noopener noreferrer">
+                              {strings.search.officialDocs} <ExternalLinkAltIcon />
+                            </a>
+                          </CardFooter>
+                        </Card>
+                      </GalleryItem>
+                    ))}
+                  </Gallery>
+                )}
+              </StackItem>
+            </Stack>
           )}
           </div>
         </div>
@@ -522,12 +607,7 @@ export function FrameworkDetailPage() {
         <div className="spk-container">
           <Stack hasGutter>
             <StackItem>
-              <Breadcrumb>
-                <BreadcrumbItem>
-                  <Link to={buildHref('/frameworks')}>{strings.nav.frameworks}</Link>
-                </BreadcrumbItem>
-                <BreadcrumbItem isActive>{fw.name}</BreadcrumbItem>
-              </Breadcrumb>
+              <BackNavBar parentPath="/frameworks" parentLabel={strings.nav.frameworks} currentLabel={fw.name} />
             </StackItem>
             <StackItem>
               <Title headingLevel="h1" size="2xl">
@@ -654,15 +734,11 @@ export function ControlDetailPage() {
         <div className="spk-container">
           <Stack hasGutter>
             <StackItem>
-              <Breadcrumb>
-                <BreadcrumbItem>
-                  <Link to={buildHref('/frameworks')}>{strings.nav.frameworks}</Link>
-                </BreadcrumbItem>
-                <BreadcrumbItem>
-                  <Link to={buildHref(`/framework/${fw.id}`)}>{fw.name}</Link>
-                </BreadcrumbItem>
-                <BreadcrumbItem isActive>{control.key}</BreadcrumbItem>
-              </Breadcrumb>
+              <BackNavBar
+                parentPath={`/framework/${fw.id}`}
+                parentLabel={fw.name}
+                currentLabel={control.key}
+              />
             </StackItem>
 
             <StackItem>
@@ -843,12 +919,7 @@ export function RegulationDetailPage() {
         <div className="spk-container">
           <Stack hasGutter>
             <StackItem>
-              <Breadcrumb>
-                <BreadcrumbItem>
-                  <Link to={buildHref('/frameworks')}>{strings.nav.frameworks}</Link>
-                </BreadcrumbItem>
-                <BreadcrumbItem isActive>{reg.name}</BreadcrumbItem>
-              </Breadcrumb>
+              <BackNavBar parentPath="/frameworks" parentLabel={strings.nav.frameworks} currentLabel={reg.name} />
             </StackItem>
             <StackItem>
               <Title headingLevel="h1" size="2xl">

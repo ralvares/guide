@@ -5,7 +5,6 @@ capabilities:
   - image-inventory
   - sbom-inventory
   - network-flow-map
-  - assisted-triage
 lab: threat-modeling-control-mapping
 audiences:
   - security-architect

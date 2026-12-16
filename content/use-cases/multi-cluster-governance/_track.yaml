@@ -3,14 +3,14 @@ order: 9
 name: Multi-cluster Governance
 quote: Too many clusters, each one different.
 primer: >-
-  Keeping one cluster secure is manageable. Keeping fifty clusters across datacenters, public clouds and edge sites
-  configured identically is where drift creeps in — one quick manual hotfix on Friday becomes an audit finding next
-  quarter.
+  Keeping one cluster secure is manageable. Keeping fifty clusters across datacenters, public clouds and edge
+  sites configured identically is where drift creeps in — one quick manual hotfix on Friday becomes an audit
+  finding next quarter.
 
 
-  Multi-cluster governance works like a **franchise headquarters**: define your security recipe once on the ACM hub,
-  ship it automatically to every cluster, watch a single dashboard for any location that drifts off recipe, and let
-  automation gently bring it back in line.
+  Multi-cluster governance works like a **franchise headquarters**: define your security recipe once on the
+  ACM hub, ship it automatically to every cluster, watch a single dashboard for any location that drifts off
+  recipe, and let automation gently bring it back in line.
 featured_for:
   - telco
   - fsi
@@ -27,11 +27,13 @@ story:
   headline: Define security once, enforce it across every cluster and spot drift in one screen.
   today: Clusters across teams and clouds diverge over time, creating inconsistent policies and blind spots.
   if_nothing_changes: Security headcount has to scale linearly with every new cluster.
-  after: ACM PolicySets, GitOps and ACS Central govern OpenShift and hybrid Kubernetes clusters from one consistent
+  after: >-
+    ACM PolicySets, GitOps and ACS Central govern OpenShift and hybrid Kubernetes clusters from one consistent
     control plane.
 discovery:
-  - ask: When you spin up a new cluster today, how do you guarantee it gets the exact same security controls as your oldest
-      production cluster?
+  - ask: >-
+      When you spin up a new cluster today, how do you guarantee it gets the exact same security controls as
+      your oldest production cluster?
     listen_for: Manual runbooks, checklists, inconsistent operators across environments
     leads_to:
       - multi-cluster-governance/roll-out-security-stack
@@ -41,7 +43,9 @@ objections:
     audiences:
       - it-director
       - security-architect
-    reply: ACS secures supported EKS, AKS and GKE clusters from the same Central console, and ACM brings them into unified
-      fleet governance.
+    reply: >-
+      ACS secures supported EKS, AKS and GKE clusters from the same Central console, and ACM brings them into
+      unified fleet governance.
 owner: ralvares
 status: draft
+category: detect-and-govern

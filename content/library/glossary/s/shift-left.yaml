@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Shift Left
+aliases:
+  - DevSecOps
+  - Early Security Checks
+category: fundamentals
+definition: >-
+  Catching vulnerabilities, leaked secrets and bad configurations early while developers are writing and
+  building code — instead of discovering them in production right before launch or during an audit.
+analogy: >-
+  Testing a car’s brakes on the factory assembly line costs pennies; finding out on the highway costs a
+  fortune.
+see_also:
+  - supply-chain-attack
+  - slsa
+owner: ralvares
+status: draft

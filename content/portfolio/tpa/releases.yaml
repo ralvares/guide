@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../../../schemas/releases.schema.json
+product: tpa
+updated: "2026-12-16"
+releases:
+  - version: "3.2"
+    status: current
+    released: "2026"
+    headline: "Built-in Post-Quantum Cryptography (PQC) supply-chain assessment, CycloneDX 1.7 SBOMs, Entra ID OIDC, and Lightwell Pulp manifest ingestion."
+    summary: >
+      Red Hat Trusted Profile Analyzer (RHTPA) 3.2 turns SBOM and VEX management into a forward-looking
+      European compliance engine: it adds a built-in Post-Quantum Cryptography (PQC) assessment view,
+      supports CycloneDX v1.7 SBOMs, integrates natively with enterprise OIDC/Entra ID, and ingests
+      advisories directly from HTTP Pulp repositories (including Red Hat Lightwell).
+    highlights:
+      - title: "Post-Quantum Cryptography (PQC) Supply-Chain Assessment"
+        kind: new
+        what_changed: >
+          Adds a dedicated PQC assessment capability on the Cryptography page to evaluate
+          cryptographic algorithms discovered across ingested SBOMs against post-quantum readiness
+          policies.
+        why_it_matters: >
+          European banks and governments now face formal PQC inventory deadlines — TPA lets them
+          spot weak legacy algorithms across their software supply chain automatically.
+        source: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/html/release_notes/index
+      - title: "CycloneDX v1.7 SBOM & HTTP Pulp Manifest Ingestion"
+        kind: enhanced
+        what_changed: >
+          Adds CycloneDX SBOM v1.7 support and an HTTP Pulp importer using `PULP_MANIFEST` discovery
+          to automatically pull SBOMs and advisories (including Red Hat Lightwell remediated
+          advisories).
+        why_it_matters: >
+          Directly streamlines EU Cyber Resilience Act (CRA) SBOM + VEX reporting pipelines across
+          internal builds and Red Hat trusted libraries.
+        source: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/html/release_notes/index
+      - title: "Enterprise OIDC & Microsoft Entra ID OAuth 2.0 Integration"
+        kind: security
+        what_changed: >
+          Supports Keycloak, Microsoft Entra ID, and AWS Cognito for user login, enables OAuth 2.0
+          client-credentials callbacks for the Exploit Intelligence Operator, and unifies Basic,
+          Bearer, and API-key credential resolution with external secrets for Quay imports.
+        why_it_matters: >
+          Eliminates long-lived static service tokens when connecting TPA to enterprise identity
+          providers and private Quay registries.
+        source: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/html/release_notes/index
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/html/release_notes/index

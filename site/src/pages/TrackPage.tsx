@@ -4,8 +4,6 @@ import {
   AccordionItem,
   AccordionToggle,
   Alert,
-  Breadcrumb,
-  BreadcrumbItem,
   Button,
   Card,
   CardBody,
@@ -21,13 +19,12 @@ import {
   EmptyStateFooter,
   Flex,
   FlexItem,
-  FormSelect,
-  FormSelectOption,
   Label,
   LabelGroup,
   List,
   ListItem,
   PageSection,
+  SearchInput,
   Sidebar,
   SidebarContent,
   SidebarPanel,
@@ -38,14 +35,13 @@ import {
   Tabs,
   TabTitleText,
   Title,
-  ToggleGroup,
-  ToggleGroupItem,
   Tooltip,
 } from '@patternfly/react-core';
 import { CheckCircleIcon } from '@patternfly/react-icons';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { OptionalBlocks } from '../blocks';
+import { BackNavBar } from '../components/BackNavBar';
 import { DemoViewer } from '../components/DemoViewer';
 import { FeaturesTable } from '../components/FeaturesTable';
 import { MarkdownText } from '../components/MarkdownText';
@@ -53,14 +49,13 @@ import { MaturityLabel } from '../components/MaturityLabel';
 import { NodeMetaBar } from '../components/NodeMetaBar';
 import { SolutionLayerBadges, SolutionLayersCard, type SolutionLayers } from '../components/SolutionLayersCard';
 import { useApp } from '../lib/context';
-import { buildSuggestIssueUrl, loadTrackPage } from '../lib/data';
+import { loadTrackPage } from '../lib/data';
 import { useReadiness } from '../lib/readiness';
 import {
   filterDemosForAudiences,
   filterLabsForAudiences,
   filterQuestionsForSegment,
   filterRegulations,
-  getRegionsForSegment,
   isEffectiveSegment,
   resolveAudienceBlocks,
 } from '../lib/resolution';
@@ -71,7 +66,7 @@ export function TrackPage() {
   const { trackId = '' } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { meta, catalog, filters, setRegion, setAudiences, toggleAudience, buildHref } = useApp();
+  const { catalog, filters, setAudiences, toggleAudience, buildHref } = useApp();
   const { learnedTracks, toggleTrackLearned } = useReadiness();
 
   const [track, setTrack] = useState<BuiltTrackPage | null>(null);
@@ -79,6 +74,7 @@ export function TrackPage() {
   const [error, setError] = useState<string | null>(null);
   const [activeTabByQ, setActiveTabByQ] = useState<Record<string, number>>({});
   const [difficultyFilter, setDifficultyFilter] = useState<string>('');
+  const [qaFilter, setQaFilter] = useState<string>('');
 
   const expandedSlug = searchParams.get('q') ?? '';
   const [mainTab, setMainTab] = useState<number>(() => (expandedSlug ? 2 : 0));
@@ -139,11 +135,19 @@ export function TrackPage() {
   const effectiveSeg = isEffectiveSegment(filters.segment) ? filters.segment : '';
   const segObj = effectiveSeg ? catalog.segments.find((s) => s.id === effectiveSeg) : undefined;
   const visibleQuestions = filterQuestionsForSegment(track.questions, effectiveSeg);
-  const filteredQuestions = difficultyFilter
-    ? visibleQuestions.filter((q) => (q.difficulty ?? 'basic') === difficultyFilter)
-    : visibleQuestions;
-  const availableRegions = getRegionsForSegment(track.regulations, effectiveSeg);
-  const applicableRegulations = filterRegulations(track.regulations, effectiveSeg, filters.region);
+  const filteredQuestions = visibleQuestions.filter((q) => {
+    if (difficultyFilter && (q.difficulty ?? 'basic') !== difficultyFilter) return false;
+    const kw = qaFilter.trim().toLowerCase();
+    if (!kw) return true;
+    return (
+      q.text.toLowerCase().includes(kw) ||
+      q.answer.toLowerCase().includes(kw) ||
+      (q.say_it_like_this ?? '').toLowerCase().includes(kw) ||
+      (q.variants ?? []).some((v) => v.toLowerCase().includes(kw))
+    );
+  });
+  // Always display all applicable regulations across all regions (no confusing region dropdown filter)
+  const applicableRegulations = filterRegulations(track.regulations, effectiveSeg, '');
   const trackSegmentNote = effectiveSeg ? track.segment_notes?.[effectiveSeg] : undefined;
   const isTrackReady = learnedTracks.includes(track.id);
 
@@ -212,11 +216,6 @@ export function TrackPage() {
     setSearchParams(next, { replace: true });
   };
 
-  const suggestUrl = buildSuggestIssueUrl(meta, 'add-question.yml', {
-    segment: segObj?.name,
-    track: track.name,
-  });
-
   // Collect all gaps (track + capabilities)
   const allGapsMap = new Map<string, BuiltTrackPage['gaps'][number]>();
   for (const g of track.gaps) allGapsMap.set(g.id, g);
@@ -240,17 +239,7 @@ export function TrackPage() {
         <div className="spk-container">
           <Stack hasGutter>
             <StackItem>
-              <Breadcrumb>
-                <BreadcrumbItem>
-                  <Link to={buildHref('/tracks')}>{strings.nav.tracks}</Link>
-                </BreadcrumbItem>
-                {segObj && (
-                  <BreadcrumbItem>
-                    <Link to={buildHref('/tracks')}>{segObj.name}</Link>
-                  </BreadcrumbItem>
-                )}
-                <BreadcrumbItem isActive>{track.name}</BreadcrumbItem>
-              </Breadcrumb>
+              <BackNavBar parentPath="/tracks" parentLabel={strings.nav.tracks} currentLabel={track.name} />
             </StackItem>
 
             <StackItem>
@@ -315,22 +304,8 @@ export function TrackPage() {
                           <FlexItem>
                             <strong>{strings.trackPage.segmentRegulations}:</strong>
                           </FlexItem>
-                          {availableRegions.length > 1 && (
-                            <FlexItem>
-                              <FormSelect
-                                aria-label={strings.trackPage.regionFilterLabel}
-                                value={filters.region}
-                                onChange={(_e, val) => setRegion(val)}
-                              >
-                                <FormSelectOption value="" label={strings.common.allRegions} />
-                                {availableRegions.map((reg) => (
-                                  <FormSelectOption key={reg} value={reg} label={reg.toUpperCase()} />
-                                ))}
-                              </FormSelect>
-                            </FlexItem>
-                          )}
                           <FlexItem>
-                            <LabelGroup>
+                            <LabelGroup numLabels={10}>
                               {applicableRegulations.map((r) => (
                                 <Label
                                   key={r.id}
@@ -338,7 +313,7 @@ export function TrackPage() {
                                   isCompact
                                   onClick={() => navigate(buildHref(`/regulation/${r.region}/${r.id.split('/')[1]}`))}
                                 >
-                                  {r.aliases?.[0] ?? r.name}
+                                  {r.region.toUpperCase()} · {r.aliases?.[0] ?? r.name}
                                 </Label>
                               ))}
                             </LabelGroup>
@@ -609,11 +584,51 @@ export function TrackPage() {
               <div id="track-workspace-panel-2" role="tabpanel" hidden={mainTab !== 2}>
                 {mainTab === 2 && (
                   <Stack hasGutter>
-                    {/* Grouped 3-tier audience selector + presets */}
+                    {/* Search, difficulty & clean wrapping role selector */}
                     <StackItem>
                       <Card isCompact>
                         <CardBody>
                           <Stack hasGutter>
+                            <StackItem>
+                              <Flex
+                                justifyContent={{ default: 'justifyContentSpaceBetween' }}
+                                alignItems={{ default: 'alignItemsCenter' }}
+                                flexWrap={{ default: 'wrap' }}
+                                spaceItems={{ default: 'spaceItemsMd' }}
+                              >
+                                <FlexItem style={{ flex: '1 1 260px' }}>
+                                  <SearchInput
+                                    aria-label={strings.trackPage.filterQuestionsPlaceholder}
+                                    placeholder={strings.trackPage.filterQuestionsPlaceholder}
+                                    value={qaFilter}
+                                    onChange={(_e, v) => setQaFilter(v)}
+                                    onClear={() => setQaFilter('')}
+                                  />
+                                </FlexItem>
+                                <FlexItem>
+                                  <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
+                                    <FlexItem>
+                                      <strong>{strings.trackTabs.difficultyFilter}:</strong>
+                                    </FlexItem>
+                                    <FlexItem>
+                                      <LabelGroup numLabels={10}>
+                                        {(['', 'basic', 'intermediate', 'advanced'] as const).map((lvl) => (
+                                          <Label
+                                            key={lvl || 'all'}
+                                            isCompact
+                                            color={difficultyFilter === lvl ? 'blue' : 'grey'}
+                                            onClick={() => setDifficultyFilter(lvl)}
+                                          >
+                                            {lvl ? strings.enums.level[lvl] : strings.common.all}
+                                          </Label>
+                                        ))}
+                                      </LabelGroup>
+                                    </FlexItem>
+                                  </Flex>
+                                </FlexItem>
+                              </Flex>
+                            </StackItem>
+
                             <StackItem>
                               <Flex
                                 justifyContent={{ default: 'justifyContentSpaceBetween' }}
@@ -627,17 +642,17 @@ export function TrackPage() {
                                 <FlexItem>
                                   <Flex spaceItems={{ default: 'spaceItemsXs' }} flexWrap={{ default: 'wrap' }}>
                                     <FlexItem>
-                                      <Button size="sm" variant="secondary" onClick={() => applyPreset(audiencesByGroup.executive.map((a) => a.id))}>
+                                      <Button size="sm" variant="tertiary" onClick={() => applyPreset(audiencesByGroup.executive.map((a) => a.id))}>
                                         {strings.enums.audienceGroup.executive}
                                       </Button>
                                     </FlexItem>
                                     <FlexItem>
-                                      <Button size="sm" variant="secondary" onClick={() => applyPreset(audiencesByGroup.manager.map((a) => a.id))}>
+                                      <Button size="sm" variant="tertiary" onClick={() => applyPreset(audiencesByGroup.manager.map((a) => a.id))}>
                                         {strings.enums.audienceGroup.manager}
                                       </Button>
                                     </FlexItem>
                                     <FlexItem>
-                                      <Button size="sm" variant="secondary" onClick={() => applyPreset(audiencesByGroup.practitioner.map((a) => a.id))}>
+                                      <Button size="sm" variant="tertiary" onClick={() => applyPreset(audiencesByGroup.practitioner.map((a) => a.id))}>
                                         {strings.enums.audienceGroup.practitioner}
                                       </Button>
                                     </FlexItem>
@@ -656,49 +671,29 @@ export function TrackPage() {
                             <StackItem>
                               <div className="spk-role-groups">
                                 {(['executive', 'manager', 'practitioner'] as const).map((grp) => (
-                                  <div key={grp} className="spk-role-bucket">
-                                    <div style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
-                                      <Label isCompact variant="outline">
-                                        {strings.enums.audienceGroup[grp]}
-                                      </Label>
-                                    </div>
-                                    <ToggleGroup aria-label={strings.enums.audienceGroup[grp]} isCompact>
-                                      {audiencesByGroup[grp].map((aud) => (
+                                  <div key={grp} className="spk-role-row">
+                                    <span className="spk-role-row-label">
+                                      {strings.enums.audienceGroup[grp]}
+                                    </span>
+                                    {audiencesByGroup[grp].map((aud) => {
+                                      const selected = filters.audiences.includes(aud.id);
+                                      return (
                                         <Tooltip key={aud.id} content={`${strings.trackPage.caresAbout}: ${aud.cares_about.join(' · ')}`}>
-                                          <ToggleGroupItem
-                                            text={aud.name}
-                                            buttonId={`aud-${aud.id}`}
-                                            isSelected={filters.audiences.includes(aud.id)}
-                                            onChange={() => toggleAudience(aud.id)}
-                                          />
+                                          <Button
+                                            id={`aud-${aud.id}`}
+                                            size="sm"
+                                            variant={selected ? 'primary' : 'secondary'}
+                                            aria-pressed={selected}
+                                            onClick={() => toggleAudience(aud.id)}
+                                          >
+                                            {aud.name}
+                                          </Button>
                                         </Tooltip>
-                                      ))}
-                                    </ToggleGroup>
+                                      );
+                                    })}
                                   </div>
                                 ))}
                               </div>
-                            </StackItem>
-
-                            <StackItem>
-                              <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
-                                <FlexItem>
-                                  <strong>{strings.trackTabs.difficultyFilter}:</strong>
-                                </FlexItem>
-                                <FlexItem>
-                                  <LabelGroup>
-                                    {(['', 'basic', 'intermediate', 'advanced'] as const).map((lvl) => (
-                                      <Label
-                                        key={lvl || 'all'}
-                                        isCompact
-                                        color={difficultyFilter === lvl ? 'blue' : 'grey'}
-                                        onClick={() => setDifficultyFilter(lvl)}
-                                      >
-                                        {lvl ? strings.enums.level[lvl] : strings.common.all}
-                                      </Label>
-                                    ))}
-                                  </LabelGroup>
-                                </FlexItem>
-                              </Flex>
                             </StackItem>
                           </Stack>
                         </CardBody>
@@ -739,7 +734,7 @@ export function TrackPage() {
                                     flexWrap={{ default: 'wrap' }}
                                     spaceItems={{ default: 'spaceItemsSm' }}
                                   >
-                                    <FlexItem>{q.text}</FlexItem>
+                                    <FlexItem className="spk-qa-toggle-title">{q.text}</FlexItem>
                                     <FlexItem>
                                       <SolutionLayerBadges layers={qLayers} />
                                     </FlexItem>
@@ -1036,20 +1031,6 @@ export function TrackPage() {
                     {strings.home.practiceCardCta}
                   </Button>
                 </StackItem>
-                {suggestUrl && (
-                  <StackItem>
-                    <Button
-                      isBlock
-                      variant="link"
-                      component="a"
-                      href={suggestUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {strings.trackPage.suggestQuestion}
-                    </Button>
-                  </StackItem>
-                )}
 
                 {goDeeperLabs.length > 0 && (
                   <StackItem>
@@ -1059,9 +1040,9 @@ export function TrackPage() {
                         <List isPlain>
                           {goDeeperLabs.map((l) => (
                             <ListItem key={l.key}>
-                              <a href={l.url} target="_blank" rel="noopener noreferrer">
+                              <Link to={buildHref(`/lab/${l.key}`)}>
                                 {l.title}
-                              </a>{' '}
+                              </Link>{' '}
                               <Label isCompact color={l.lab_status === 'ready' ? 'green' : 'orange'}>
                                 {strings.enums.labStatus[l.lab_status]}
                               </Label>

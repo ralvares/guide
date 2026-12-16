@@ -386,6 +386,159 @@
         "add-on-product",
         "partner-ecosystem"
       ]
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "quote",
+          "question_count"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "question_count": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "track",
+          "track_name",
+          "text",
+          "answer"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "track": {
+            "type": "string"
+          },
+          "track_name": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "say_it_like_this": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "included_operators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "short",
+          "summary",
+          "feature_count"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "short": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "feature_count": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "releases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "version",
+          "status",
+          "headline",
+          "summary",
+          "highlights",
+          "release_notes_url"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "version": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["current", "eus", "previous", "upcoming"]
+          },
+          "released": { "type": "string" },
+          "headline": { "type": "string" },
+          "summary": { "type": "string" },
+          "highlights": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["title", "kind", "what_changed", "why_it_matters", "source"],
+              "additionalProperties": false,
+              "properties": {
+                "title": { "type": "string" },
+                "kind": {
+                  "type": "string",
+                  "enum": ["new", "enhanced", "security", "tech-preview", "deprecated", "removed"]
+                },
+                "what_changed": { "type": "string" },
+                "why_it_matters": { "type": "string" },
+                "source": { "type": "string" }
+              }
+            }
+          },
+          "deprecations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["item", "impact", "replacement"],
+              "additionalProperties": false,
+              "properties": {
+                "item": { "type": "string" },
+                "impact": { "type": "string" },
+                "replacement": { "type": "string" }
+              }
+            }
+          },
+          "release_notes_url": { "type": "string" }
+        }
+      }
     }
   }
 }

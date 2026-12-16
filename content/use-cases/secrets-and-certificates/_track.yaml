@@ -3,14 +3,14 @@ order: 6
 name: Secrets & Certificates
 quote: Our secrets are in config files and certificates keep expiring.
 primer: >-
-  Here is a surprise many teams learn the hard way: a standard Kubernetes "Secret" is only scrambled in plain base64 —
-  like writing a password backwards on a sticky note. Meanwhile, TLS certificates quietly tick toward expiration until a
-  production outage hits at 2 a.m.
+  Here is a surprise many teams learn the hard way: a standard Kubernetes "Secret" is only scrambled in plain
+  base64 — like writing a password backwards on a sticky note. Meanwhile, TLS certificates quietly tick toward
+  expiration until a production outage hits at 2 a.m.
 
 
-  OpenShift solves both cleanly: **lock the filing cabinet** (etcd encryption at rest), **keep your existing enterprise
-  vault as the single source of truth** (External Secrets or CSI ephemeral mounts so secrets never sit in Git), and
-  **put certificate renewal on autopilot** (cert-manager).
+  OpenShift solves both cleanly: **lock the filing cabinet** (etcd encryption at rest), **keep your existing
+  enterprise vault as the single source of truth** (External Secrets or CSI ephemeral mounts so secrets never
+  sit in Git), and **put certificate renewal on autopilot** (cert-manager).
 featured_for:
   - fsi
   - telco
@@ -23,14 +23,18 @@ labs:
   - vault-csi-ephemeral-secrets
   - enforcing-tls-end-to-end
 segment_notes:
-  fsi: When internal policy forbids secrets from being stored in etcd at all, lead with Secrets Store CSI Driver mounting
-    ephemeral volumes directly from the bank vault.
+  fsi: >-
+    When internal policy forbids secrets from being stored in etcd at all, lead with Secrets Store CSI Driver
+    mounting ephemeral volumes directly from the bank vault.
 story:
   headline: Keep your existing vault as the source of truth and put certificate renewal on autopilot.
-  today: Secrets leak into Git or sit unencrypted in etcd, and expired TLS certificates cause avoidable production outages.
+  today: >-
+    Secrets leak into Git or sit unencrypted in etcd, and expired TLS certificates cause avoidable production
+    outages.
   if_nothing_changes: Teams waste hours rotating credentials manually and risk credential exposure during audits or incidents.
-  after: etcd encryption, External Secrets, Secrets Store CSI, cert-manager and SPIFFE workload identity eliminate static
-    secret sprawl and expiry outages.
+  after: >-
+    etcd encryption, External Secrets, Secrets Store CSI, cert-manager and SPIFFE workload identity eliminate
+    static secret sprawl and expiry outages.
 discovery:
   - ask: How many outages in the last year came from an expired TLS certificate or a forgotten password rotation?
     listen_for: Manual calendar reminders, spreadsheet tracking, weekend emergency renewals
@@ -41,7 +45,9 @@ objections:
     audiences:
       - ciso
       - security-architect
-    reply: You keep your vault as the single source of truth. External Secrets Operator and Secrets Store CSI simply plug
-      OpenShift cleanly into it with automatic rotation.
+    reply: >-
+      You keep your vault as the single source of truth. External Secrets Operator and Secrets Store CSI
+      simply plug OpenShift cleanly into it with automatic rotation.
 owner: ralvares
 status: draft
+category: protect-and-isolate

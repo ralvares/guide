@@ -3,7 +3,8 @@ term: VEX
 aliases:
   - Vulnerability Exploitability eXchange
   - CSAF VEX
-definition: A vendor notice explaining whether a known CVE actually affects a specific product version — like a recall
+definition: >-
+  A vendor notice explaining whether a known CVE actually affects a specific product version — like a recall
   saying "that faulty batch is not in your box."
 see_also:
   - cve
@@ -11,3 +12,7 @@ see_also:
   - csaf
 owner: ralvares
 status: draft
+category: platform
+analogy: >-
+  Like a mechanic’s inspection note saying "yes, that recalled screw is in your trunk, but it is not connected
+  to your brakes, so your car is safe to drive."

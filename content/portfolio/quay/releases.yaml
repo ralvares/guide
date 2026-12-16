@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../../../schemas/releases.schema.json
+product: quay
+updated: "2026-12-16"
+releases:
+  - version: "3.16 & 3.15"
+    status: current
+    released: "2026"
+    headline: "Clair 4.8 scanning, AI Model Card UI enabled by default, global notification drawer, and formal retirement of legacy v1 UI."
+    summary: >
+      Red Hat Quay 3.15 and 3.16 modernize private enterprise container and AI model registries:
+      Clair 4.8 provides continuous vulnerability scanning, AI Model Cards render by default in the
+      PatternFly v2 UI (ideal for ModelCar OCI registries), and legacy v1 UI and the old Container
+      Security Operator enter formal deprecation.
+    highlights:
+      - title: "AI Model Cards Enabled by Default in v2 UI"
+        kind: new
+        what_changed: >
+          Quay's modern v2 UI now renders AI Model Cards natively by default (no longer requiring
+          manual `FEATURE_UI_MODELCARD` configuration), making OCI ModelCar artifacts first-class
+          citizens alongside container images.
+        why_it_matters: >
+          Sovereign AI teams can store, sign, scan, and govern approved LLM weights in the exact
+          same private air-gapped registry they already trust for production containers.
+        source: https://docs.redhat.com/en/documentation/red_hat_quay/3.16/html/red_hat_quay_release_notes/index
+      - title: "Clair 4.8 Continuous Vulnerability Scanning"
+        kind: security
+        what_changed: >
+          Ships with Clair 4.8 to scan stored container images continuously against updated CVE
+          databases and report package-level vulnerabilities inside Quay repositories.
+        why_it_matters: >
+          Catches newly disclosed vulnerabilities in images sitting in your registry before a single
+          pod is even deployed to production.
+        source: https://docs.redhat.com/en/documentation/red_hat_quay/3.16/html/red_hat_quay_release_notes/index
+      - title: "Global v2 UI Notification Drawer & Large-Layer Push Reliability"
+        kind: enhanced
+        what_changed: >
+          Added a global notification drawer in the v2 navigation bar, refined GCS compressed build
+          log handling, and exposed configurable route timeouts and automated secret garbage
+          collection in the Quay Operator (introduced in 3.14+).
+        why_it_matters: >
+          Improves day-2 operations when pushing multi-gigabyte AI ModelCar layers and keeps
+          registry credentials tidy automatically.
+        source: https://docs.redhat.com/en/documentation/red_hat_quay/3.16/html/red_hat_quay_release_notes/index
+    deprecations:
+      - item: "Legacy Red Hat Quay v1 User Interface"
+        impact: "Formally deprecated in Quay 3.16; teams should standardize on the PatternFly v2 UI."
+        replacement: "Red Hat Quay v2 UI"
+      - item: "Legacy Container Security Operator"
+        impact: "Deprecated across Quay 3.16 / OpenShift 4.20+."
+        replacement: "Red Hat Advanced Cluster Security for Kubernetes (RHACS)"
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_quay/3.16/html/red_hat_quay_release_notes/index

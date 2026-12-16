@@ -26,6 +26,7 @@ function classifyContentFile(rel) {
   if ((m = rel.match(/^people\/segments\/([^/]+)\.yaml$/))) return { kind: 'segment', id: m[1], schema: 'segment.schema.json' };
   if ((m = rel.match(/^people\/audiences\/([^/]+)\.yaml$/))) return { kind: 'audience', id: m[1], schema: 'audience.schema.json' };
   if ((m = rel.match(/^portfolio\/([^/]+)\/_product\.yaml$/))) return { kind: 'product', id: m[1], schema: 'product.schema.json' };
+  if ((m = rel.match(/^portfolio\/([^/]+)\/releases\.yaml$/))) return { kind: 'releases', product: m[1], id: m[1], schema: 'releases.schema.json' };
   if ((m = rel.match(/^portfolio\/([^/]+)\/features\/([^/]+)\.yaml$/))) return { kind: 'feature', product: m[1], slug: m[2], id: `${m[1]}/${m[2]}`, schema: 'feature.schema.json' };
   if (rel === 'learn/labs.yaml') return { kind: 'labs', schema: 'labs.schema.json' };
   if ((m = rel.match(/^compliance\/hubs\/([^/]+)\.yaml$/))) return { kind: 'hub', id: m[1], schema: 'hub.schema.json' };
@@ -118,6 +119,7 @@ export function validateRepository({
     segments: new Map(),
     audiences: new Map(),
     products: new Map(),
+    releases: new Map(),
     features: new Map(),
     labs: new Map(),
     hubs: new Map(),
@@ -210,6 +212,12 @@ export function validateRepository({
       }
     } else if (cls.kind === 'manual_rules') {
       store.manual_rules = parsed.data.map((entry, index) => ({ ...record, index, entry }));
+    } else if (cls.kind === 'releases') {
+      if (parsed.data.product !== cls.product) {
+        addError(displayFile, findLine(parsed.doc, parsed.lineCounter, ['product']), `releases.yaml product "${parsed.data.product}" must match folder "${cls.product}"`);
+      } else {
+        store.releases.set(cls.product, record);
+      }
     } else if (cls.kind === 'pulse_sources') {
       // validated by schema
     } else {

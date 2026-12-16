@@ -41,6 +41,7 @@ import {
 import { PrepBuilderPage } from './pages/PrepBuilderPage';
 import { PrepSheetPage } from './pages/PrepSheetPage';
 import { FlashcardsPage } from './pages/FlashcardsPage';
+import { LabDetailPage, LabsIndexPage } from './pages/LabDetailPage';
 import { PortfolioPage } from './pages/PortfolioPage';
 import { CvePage, NewsPage, TopicPage } from './pages/PulseDetailPages';
 import { SearchPage } from './pages/SearchPage';
@@ -200,6 +201,8 @@ function AppShell() {
           <Route path="/tracks" element={<TracksPage />} />
           <Route path="/track/:trackId" element={<TrackPage />} />
           <Route path="/practice" element={<FlashcardsPage />} />
+          <Route path="/labs" element={<LabsIndexPage />} />
+          <Route path="/lab/:key" element={<LabDetailPage />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/prep" element={<PrepBuilderPage />} />
           <Route path="/prep/:trackId" element={<PrepSheetPage />} />

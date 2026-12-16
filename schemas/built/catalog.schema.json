@@ -497,6 +497,15 @@
           "order": {
             "type": "number"
           },
+          "category": {
+            "type": "string",
+            "enum": [
+              "see-and-prevent",
+              "protect-and-isolate",
+              "detect-and-govern",
+              "sovereignty-resilience-ai"
+            ]
+          },
           "featured_for": {
             "type": "array",
             "items": {

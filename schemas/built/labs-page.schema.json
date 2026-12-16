@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BuiltLabs",
+  "type": "object",
+  "required": [
+    "labs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "labs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "title",
+          "url",
+          "level",
+          "lab_status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key": { "type": "string" },
+          "title": { "type": "string" },
+          "url": { "type": "string" },
+          "level": {
+            "type": "string",
+            "enum": ["basic", "intermediate", "advanced"]
+          },
+          "audiences": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "minutes": { "type": "number" },
+          "lab_status": {
+            "type": "string",
+            "enum": ["ready", "wip"]
+          },
+          "summary": { "type": "string" },
+          "goal": { "type": "string" },
+          "analogy": { "type": "string" },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["title", "why", "expect"],
+              "additionalProperties": false,
+              "properties": {
+                "title": { "type": "string" },
+                "why": { "type": "string" },
+                "command": { "type": "string" },
+                "expect": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

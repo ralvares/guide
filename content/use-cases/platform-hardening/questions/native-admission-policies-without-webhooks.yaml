@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Can we enforce custom Kubernetes admission policies without deploying heavy third-party webhooks?
+answer: >-
+  Yes. OpenShift includes Kubernetes-native ValidatingAdmissionPolicy (using CEL) and Pod Security Admission
+  directly inside the API server — letting you block unsafe pod specs, missing labels or forbidden volumes
+  with zero external webhook latency, and then layer ACM or RHACS when you need fleet-wide governance or
+  CVE/signature checks.
+capabilities:
+  - native-admission-guardrails
+intent: how-it-works
+why_they_ask: Platform teams have been burned by external admission webhooks timing out or blocking cluster upgrades.
+say_it_like_this: >-
+  For standard Kubernetes rules, ValidatingAdmissionPolicy runs right inside the OpenShift API server — no
+  external webhook to crash, patch or slow down deployments.
+variants:
+  - ValidatingAdmissionPolicy on OpenShift
+  - CEL admission policies vs OPA Gatekeeper
+  - native Kubernetes admission guardrails
+difficulty: intermediate
+owner: ralvares
+status: draft

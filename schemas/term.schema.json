@@ -57,6 +57,19 @@
       "type": "string",
       "minLength": 1
     },
+    "analogy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "fundamentals",
+        "platform",
+        "compliance",
+        "architecture"
+      ]
+    },
     "see_also": {
       "type": "array",
       "items": {

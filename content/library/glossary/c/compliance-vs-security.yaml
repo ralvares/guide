@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Compliance vs. Security
+aliases:
+  - Audit Readiness
+  - Continuous Compliance
+category: fundamentals
+definition: >-
+  Compliance means proving to an auditor or regulator that you follow a rulebook (like PCI DSS, DORA or ISO
+  27001). Security means actively stopping real attackers every minute. Good platforms automate both so
+  compliance becomes continuous evidence of real security.
+analogy: >-
+  Compliance is passing your annual car safety inspection; security is actually wearing your seatbelt and
+  checking your mirrors every day.
+see_also:
+  - risk
+  - defense-in-depth
+owner: ralvares
+status: draft

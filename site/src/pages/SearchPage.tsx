@@ -37,7 +37,7 @@ import MiniSearch from 'minisearch';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useApp } from '../lib/context';
-import { buildSuggestIssueUrl, loadSearchIndexJson } from '../lib/data';
+import { loadSearchIndexJson } from '../lib/data';
 import { isEffectiveSegment } from '../lib/resolution';
 import { strings } from '../strings';
 
@@ -53,12 +53,14 @@ interface SearchDoc {
 }
 
 const ALL_TYPES = [
+  'product',
   'control',
   'regulation',
   'question',
   'capability',
   'feature',
   'demo',
+  'lab',
   'news',
   'cve',
   'track',
@@ -82,7 +84,7 @@ function getSearchIndex(): Promise<MiniSearch<SearchDoc>> {
 }
 
 export function SearchPage() {
-  const { meta, catalog, filters, setSegment, buildHref } = useApp();
+  const { catalog, filters, setSegment, buildHref } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
   const queryParam = searchParams.get('q') ?? '';
   const typeParam = searchParams.get('type') ?? '';
@@ -118,10 +120,13 @@ export function SearchPage() {
     if (!index || !queryParam.trim()) return [];
     const effSeg = isEffectiveSegment(filters.segment) ? filters.segment : '';
     const hits = index.search(queryParam.trim(), {
-      boost: { title: 4, aliases: 4, tags: 2, text: 1 },
-      prefix: true,
-      fuzzy: 0.2,
-      boostDocument: (_id, _term, stored) => {
+      boost: { title: 4, aliases: 5, tags: 2, text: 1 },
+      prefix: (term) => term.length >= 3,
+      fuzzy: (term) => (term.length <= 4 ? false : 0.2),
+      combineWith: 'AND',
+      boostDocument: (id, _term, stored) => {
+        if (stored?.type === 'product' && String(id).startsWith('product:')) return 1.25;
+        if (stored?.type === 'regulation' || stored?.type === 'track') return 1.15;
         if (effSeg && stored?.type === 'question') {
           const segs = String(stored.segments ?? '').split(',').filter(Boolean);
           if (segs.includes(effSeg)) return 1.5;
@@ -129,7 +134,16 @@ export function SearchPage() {
         return 1;
       },
     }) as unknown as SearchDoc[];
-    return hits.filter((h) => selectedTypes.has(h.type));
+    // Fallback to OR only when AND returns zero hits for multi-word queries
+    const finalHits =
+      hits.length > 0
+        ? hits
+        : (index.search(queryParam.trim(), {
+            boost: { title: 4, aliases: 5, tags: 2, text: 1 },
+            prefix: (term) => term.length >= 3,
+            fuzzy: (term) => (term.length <= 4 ? false : 0.2),
+          }) as unknown as SearchDoc[]);
+    return finalHits.filter((h) => selectedTypes.has(h.type));
   }, [index, queryParam, filters.segment, selectedTypes]);
 
   const toggleType = (t: string) => {
@@ -149,16 +163,31 @@ export function SearchPage() {
     setSearchParams(qs, { replace: true });
   };
 
+  const productsGroup = results.filter((r) => r.type === 'product');
   const controlsGroup = results.filter((r) => r.type === 'control' || r.type === 'regulation');
   const questionsGroup = results.filter((r) => r.type === 'question');
   const capsGroup = results.filter((r) => r.type === 'capability' || r.type === 'feature');
-  const demosGroup = results.filter((r) => r.type === 'demo');
+  const demosGroup = results.filter((r) => r.type === 'demo' || r.type === 'lab');
   const newsGroup = results.filter((r) => r.type === 'news' || r.type === 'cve');
   const otherGroup = results.filter((r) => ['track', 'topic', 'term', 'resource'].includes(r.type));
-  const bestControl = controlsGroup[0];
+  const topScore = results[0]?.score ?? 0;
+  const bestControl =
+    controlsGroup[0] && controlsGroup[0].score >= topScore * 0.65 ? controlsGroup[0] : undefined;
 
-  const suggestQ = buildSuggestIssueUrl(meta, 'add-question.yml', { question: queryParam });
-  const suggestN = buildSuggestIssueUrl(meta, 'suggest-news.yml');
+  const snippet = (txt: string, max = 220) => (txt.length > max ? `${txt.slice(0, max).trim()}…` : txt);
+
+  const orderedSectionKeys = [
+    { key: 'products', score: productsGroup[0]?.score ?? -1 },
+    { key: 'controls', score: controlsGroup[0]?.score ?? -1 },
+    { key: 'news', score: newsGroup[0]?.score ?? -1 },
+    { key: 'questions', score: questionsGroup[0]?.score ?? -1 },
+    { key: 'caps', score: capsGroup[0]?.score ?? -1 },
+    { key: 'demos', score: demosGroup[0]?.score ?? -1 },
+    { key: 'other', score: otherGroup[0]?.score ?? -1 },
+  ]
+    .filter((s) => s.score >= 0)
+    .sort((a, b) => b.score - a.score)
+    .map((s) => s.key);
 
   return (
     <>
@@ -260,24 +289,9 @@ export function SearchPage() {
                   <EmptyStateBody>{strings.search.emptyBody}</EmptyStateBody>
                   <EmptyStateFooter>
                     <EmptyStateActions>
-                      {suggestQ ? (
-                        <Button variant="primary" component="a" href={suggestQ} target="_blank" rel="noopener noreferrer">
-                          {strings.search.suggestQuestion}
-                        </Button>
-                      ) : (
-                        <Button variant="primary" component={(props) => <Link {...props} to={buildHref('/contribute')} />}>
-                          {strings.search.suggestQuestion}
-                        </Button>
-                      )}
-                      {suggestN ? (
-                        <Button variant="secondary" component="a" href={suggestN} target="_blank" rel="noopener noreferrer">
-                          {strings.search.suggestNews}
-                        </Button>
-                      ) : (
-                        <Button variant="secondary" component={(props) => <Link {...props} to={buildHref('/contribute')} />}>
-                          {strings.search.suggestNews}
-                        </Button>
-                      )}
+                      <Button variant="primary" component={(props) => <Link {...props} to={buildHref('/contribute')} />}>
+                        {strings.trackPage.contributeLink}
+                      </Button>
                     </EmptyStateActions>
                   </EmptyStateFooter>
                 </EmptyState>
@@ -292,7 +306,7 @@ export function SearchPage() {
                           </Label>{' '}
                           <Link to={buildHref(bestControl.route)}>{bestControl.title}</Link>
                         </CardTitle>
-                        <CardBody>{bestControl.text}</CardBody>
+                        <CardBody>{snippet(bestControl.text)}</CardBody>
                         {bestControl.official_url && (
                           <CardFooter>
                             <a href={bestControl.official_url} target="_blank" rel="noopener noreferrer">
@@ -304,176 +318,211 @@ export function SearchPage() {
                     </StackItem>
                   )}
 
-                  {controlsGroup.length > 0 && (
-                    <StackItem>
-                      <Title headingLevel="h2" size="lg">
-                        {strings.search.groups.controls}
-                      </Title>
-                      <DataList aria-label={strings.search.groups.controls} isCompact>
-                        {controlsGroup.map((r) => (
-                          <DataListItem key={r.id}>
-                            <DataListItemRow>
-                              <DataListItemCells
-                                dataListCells={[
-                                  <DataListCell key="main">
-                                    <Link to={buildHref(r.route)}>
-                                      <strong>{r.title}</strong>
-                                    </Link>
-                                    <div>{r.text}</div>
-                                  </DataListCell>,
-                                  <DataListCell key="url" isFilled={false}>
-                                    {r.official_url && (
+                  {orderedSectionKeys.map((secKey) => {
+                    if (secKey === 'products') {
+                      return (
+                        <StackItem key="products">
+                          <Title headingLevel="h2" size="lg">
+                            {strings.nav.portfolio}
+                          </Title>
+                          <Gallery hasGutter minWidths={{ default: '260px' }}>
+                            {productsGroup.map((r) => (
+                              <GalleryItem key={r.id}>
+                                <Card isCompact isFullHeight className="spk-hero-card">
+                                  <CardTitle>
+                                    <Link to={buildHref(r.route)}>{r.title}</Link>
+                                  </CardTitle>
+                                  <CardBody>{snippet(r.text)}</CardBody>
+                                  {r.official_url && (
+                                    <CardFooter>
                                       <a href={r.official_url} target="_blank" rel="noopener noreferrer">
                                         {strings.search.officialDocs} <ExternalLinkAltIcon />
                                       </a>
-                                    )}
-                                  </DataListCell>,
-                                ]}
-                              />
-                            </DataListItemRow>
-                          </DataListItem>
-                        ))}
-                      </DataList>
-                    </StackItem>
-                  )}
-
-                  {newsGroup.length > 0 && (
-                    <StackItem>
-                      <Title headingLevel="h2" size="lg">
-                        {strings.search.groups.news}
-                      </Title>
-                      <DataList aria-label={strings.search.groups.news} isCompact>
-                        {newsGroup.map((r) => (
-                          <DataListItem key={r.id}>
-                            <DataListItemRow>
-                              <DataListItemCells
-                                dataListCells={[
-                                  <DataListCell key="main">
-                                    <Label isCompact color={r.type === 'cve' ? 'red' : 'blue'}>
-                                      {r.type}
-                                    </Label>{' '}
-                                    <Link to={buildHref(r.route)}>
-                                      <strong>{r.title}</strong>
-                                    </Link>
-                                    <div>{r.text}</div>
-                                  </DataListCell>,
-                                ]}
-                              />
-                            </DataListItemRow>
-                          </DataListItem>
-                        ))}
-                      </DataList>
-                    </StackItem>
-                  )}
-
-                  {questionsGroup.length > 0 && (
-                    <StackItem>
-                      <Title headingLevel="h2" size="lg">
-                        {strings.search.groups.questions}
-                      </Title>
-                      <DataList aria-label={strings.search.groups.questions} isCompact>
-                        {questionsGroup.map((r) => (
-                          <DataListItem key={r.id}>
-                            <DataListItemRow>
-                              <DataListItemCells
-                                dataListCells={[
-                                  <DataListCell key="main">
-                                    <Link to={buildHref(r.route)}>
-                                      <strong>{r.title}</strong>
-                                    </Link>
-                                    <div>{r.text}</div>
-                                  </DataListCell>,
-                                ]}
-                              />
-                            </DataListItemRow>
-                          </DataListItem>
-                        ))}
-                      </DataList>
-                    </StackItem>
-                  )}
-
-                  {capsGroup.length > 0 && (
-                    <StackItem>
-                      <Title headingLevel="h2" size="lg">
-                        {strings.search.groups.capabilities}
-                      </Title>
-                      <Gallery hasGutter minWidths={{ default: '240px' }}>
-                        {capsGroup.map((r) => (
-                          <GalleryItem key={r.id}>
-                            <Card isCompact isFullHeight>
-                              <CardTitle>
-                                <Link to={buildHref(r.route)}>{r.title}</Link>
-                              </CardTitle>
-                              <CardBody>{r.text}</CardBody>
+                                    </CardFooter>
+                                  )}
+                                </Card>
+                              </GalleryItem>
+                            ))}
+                          </Gallery>
+                        </StackItem>
+                      );
+                    }
+                    if (secKey === 'controls') {
+                      return (
+                        <StackItem key="controls">
+                          <Title headingLevel="h2" size="lg">
+                            {strings.search.groups.controls}
+                          </Title>
+                          <DataList aria-label={strings.search.groups.controls} isCompact>
+                            {controlsGroup.map((r) => (
+                              <DataListItem key={r.id}>
+                                <DataListItemRow>
+                                  <DataListItemCells
+                                    dataListCells={[
+                                      <DataListCell key="main">
+                                        <Link to={buildHref(r.route)}>
+                                          <strong>{r.title}</strong>
+                                        </Link>
+                                        <div>{snippet(r.text)}</div>
+                                      </DataListCell>,
+                                      <DataListCell key="url" isFilled={false}>
+                                        {r.official_url && (
+                                          <a href={r.official_url} target="_blank" rel="noopener noreferrer">
+                                            {strings.search.officialDocs} <ExternalLinkAltIcon />
+                                          </a>
+                                        )}
+                                      </DataListCell>,
+                                    ]}
+                                  />
+                                </DataListItemRow>
+                              </DataListItem>
+                            ))}
+                          </DataList>
+                        </StackItem>
+                      );
+                    }
+                    if (secKey === 'news') {
+                      return (
+                        <StackItem key="news">
+                          <Title headingLevel="h2" size="lg">
+                            {strings.search.groups.news}
+                          </Title>
+                          <DataList aria-label={strings.search.groups.news} isCompact>
+                            {newsGroup.map((r) => (
+                              <DataListItem key={r.id}>
+                                <DataListItemRow>
+                                  <DataListItemCells
+                                    dataListCells={[
+                                      <DataListCell key="main">
+                                        <Label isCompact color={r.type === 'cve' ? 'red' : 'blue'}>
+                                          {r.type}
+                                        </Label>{' '}
+                                        <Link to={buildHref(r.route)}>
+                                          <strong>{r.title}</strong>
+                                        </Link>
+                                        <div>{snippet(r.text)}</div>
+                                      </DataListCell>,
+                                    ]}
+                                  />
+                                </DataListItemRow>
+                              </DataListItem>
+                            ))}
+                          </DataList>
+                        </StackItem>
+                      );
+                    }
+                    if (secKey === 'questions') {
+                      return (
+                        <StackItem key="questions">
+                          <Title headingLevel="h2" size="lg">
+                            {strings.search.groups.questions}
+                          </Title>
+                          <DataList aria-label={strings.search.groups.questions} isCompact>
+                            {questionsGroup.map((r) => (
+                              <DataListItem key={r.id}>
+                                <DataListItemRow>
+                                  <DataListItemCells
+                                    dataListCells={[
+                                      <DataListCell key="main">
+                                        <Link to={buildHref(r.route)}>
+                                          <strong>{r.title}</strong>
+                                        </Link>
+                                        <div>{snippet(r.text)}</div>
+                                      </DataListCell>,
+                                    ]}
+                                  />
+                                </DataListItemRow>
+                              </DataListItem>
+                            ))}
+                          </DataList>
+                        </StackItem>
+                      );
+                    }
+                    if (secKey === 'caps') {
+                      return (
+                        <StackItem key="caps">
+                          <Title headingLevel="h2" size="lg">
+                            {strings.search.groups.capabilities}
+                          </Title>
+                          <Gallery hasGutter minWidths={{ default: '240px' }}>
+                            {capsGroup.map((r) => (
+                              <GalleryItem key={r.id}>
+                                <Card isCompact isFullHeight>
+                                  <CardTitle>
+                                    <Link to={buildHref(r.route)}>{r.title}</Link>
+                                  </CardTitle>
+                                  <CardBody>{snippet(r.text)}</CardBody>
+                                  {r.official_url && (
+                                    <CardFooter>
+                                      <a href={r.official_url} target="_blank" rel="noopener noreferrer">
+                                        {strings.search.officialDocs} <ExternalLinkAltIcon />
+                                      </a>
+                                    </CardFooter>
+                                  )}
+                                </Card>
+                              </GalleryItem>
+                            ))}
+                          </Gallery>
+                        </StackItem>
+                      );
+                    }
+                    if (secKey === 'demos') {
+                      return (
+                        <StackItem key="demos">
+                          <Title headingLevel="h2" size="lg">
+                            {strings.search.groups.demos}
+                          </Title>
+                          <DataList aria-label={strings.search.groups.demos} isCompact>
+                            {demosGroup.map((r) => (
+                              <DataListItem key={r.id}>
+                                <DataListItemRow>
+                                  <DataListItemCells
+                                    dataListCells={[
+                                      <DataListCell key="main">
+                                        <Link to={buildHref(r.route)}>
+                                          <strong>{r.title}</strong>
+                                        </Link>
+                                        <div>{snippet(r.text)}</div>
+                                      </DataListCell>,
+                                    ]}
+                                  />
+                                </DataListItemRow>
+                              </DataListItem>
+                            ))}
+                          </DataList>
+                        </StackItem>
+                      );
+                    }
+                    return (
+                      <StackItem key="other">
+                        <Title headingLevel="h2" size="lg">
+                          {strings.search.groups.other}
+                        </Title>
+                        <Flex direction={{ default: 'column' }} spaceItems={{ default: 'spaceItemsSm' }}>
+                          {otherGroup.map((r) => (
+                            <FlexItem key={r.id}>
+                              <Label isCompact variant="outline">
+                                {r.type}
+                              </Label>{' '}
+                              <Link to={buildHref(r.route)}>
+                                <strong>{r.title}</strong>
+                              </Link>
                               {r.official_url && (
-                                <CardFooter>
+                                <>
+                                  {' '}
+                                  (
                                   <a href={r.official_url} target="_blank" rel="noopener noreferrer">
-                                    {strings.search.officialDocs} <ExternalLinkAltIcon />
+                                    {strings.search.officialDocs}
                                   </a>
-                                </CardFooter>
+                                  )
+                                </>
                               )}
-                            </Card>
-                          </GalleryItem>
-                        ))}
-                      </Gallery>
-                    </StackItem>
-                  )}
-
-                  {demosGroup.length > 0 && (
-                    <StackItem>
-                      <Title headingLevel="h2" size="lg">
-                        {strings.search.groups.demos}
-                      </Title>
-                      <DataList aria-label={strings.search.groups.demos} isCompact>
-                        {demosGroup.map((r) => (
-                          <DataListItem key={r.id}>
-                            <DataListItemRow>
-                              <DataListItemCells
-                                dataListCells={[
-                                  <DataListCell key="main">
-                                    <Link to={buildHref(r.route)}>
-                                      <strong>{r.title}</strong>
-                                    </Link>
-                                    <div>{r.text}</div>
-                                  </DataListCell>,
-                                ]}
-                              />
-                            </DataListItemRow>
-                          </DataListItem>
-                        ))}
-                      </DataList>
-                    </StackItem>
-                  )}
-
-                  {otherGroup.length > 0 && (
-                    <StackItem>
-                      <Title headingLevel="h2" size="lg">
-                        {strings.search.groups.other}
-                      </Title>
-                      <Flex direction={{ default: 'column' }} spaceItems={{ default: 'spaceItemsSm' }}>
-                        {otherGroup.map((r) => (
-                          <FlexItem key={r.id}>
-                            <Label isCompact variant="outline">
-                              {r.type}
-                            </Label>{' '}
-                            <Link to={buildHref(r.route)}>
-                              <strong>{r.title}</strong>
-                            </Link>
-                            {r.official_url && (
-                              <>
-                                {' '}
-                                (
-                                <a href={r.official_url} target="_blank" rel="noopener noreferrer">
-                                  {strings.search.officialDocs}
-                                </a>
-                                )
-                              </>
-                            )}
-                          </FlexItem>
-                        ))}
-                      </Flex>
-                    </StackItem>
-                  )}
+                            </FlexItem>
+                          ))}
+                        </Flex>
+                      </StackItem>
+                    );
+                  })}
                 </Stack>
               )}
             </SidebarContent>
