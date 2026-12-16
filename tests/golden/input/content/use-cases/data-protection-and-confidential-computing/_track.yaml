@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../schemas/track.schema.json
+order: 12
+name: Data Protection & Confidential Computing
+quote: Can we protect data even from our cloud provider?
+primer: "Data exists in three states, and each needs its own protection: **in transit** (moving over the network), **at
+  rest** (on disk), and **in use** (in memory while being processed). Encryption in transit and at rest is standard
+  practice. Protecting data in use is newer: confidential computing runs workloads inside hardware-isolated trusted
+  execution environments (TEEs), so even the infrastructure admin or cloud provider cannot read their memory."
+owner: jdoe
+status: draft

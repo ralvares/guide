@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Red Hat OpenShift Container Platform
+short: OpenShift
+summary: Enterprise Kubernetes platform with secure-by-default host OS, pod security, TLS profiles and update channels.
+upstream:
+  - Kubernetes
+  - OKD
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/security_and_compliance/index
+vex_match:
+  - cpe:/a:redhat:openshift:4
+owner: jdoe
+status: draft

@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Crypto inventory
+concept: "[FIXTURE] concept"
+features:
+  - ocp/tls-security-profiles
+owner: jdoe
+status: draft
+x-fixture: true

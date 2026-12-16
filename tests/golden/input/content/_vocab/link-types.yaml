@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../schemas/vocab-link-types.schema.json
+- key: docs
+  label: Documentation
+  icon: BookOpenIcon
+- key: release-notes
+  label: Release notes
+  icon: ListIcon
+- key: blog
+  label: Blog
+  icon: NewspaperIcon
+- key: video
+  label: Video
+  icon: PlayCircleIcon
+- key: interactive-demo
+  label: Interactive demo
+  icon: DesktopIcon
+- key: whitepaper
+  label: Whitepaper
+  icon: FileAltIcon
+- key: reference-architecture
+  label: Reference architecture
+  icon: CubesIcon
+- key: advisory
+  label: Advisory
+  icon: ExclamationTriangleIcon
+- key: regulator-guidance
+  label: Regulator guidance
+  icon: BalanceScaleIcon
+- key: analyst-note
+  label: Analyst note
+  icon: ChartLineIcon

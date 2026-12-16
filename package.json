@@ -6,12 +6,12 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "vite site",
-    "build": "tsc -p site && tsc -p site/tsconfig.node.json && vite build site",
-    "build:data": "node scripts/not-yet.mjs build:data 4",
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build:data && tsc -p site && tsc -p site/tsconfig.node.json && vite build site",
+    "build:data": "node scripts/build-data.mjs",
     "build:offline": "node scripts/not-yet.mjs build:offline 7",
     "validate": "node scripts/validate.mjs",
-    "test": "node scripts/not-yet.mjs test 4",
+    "test": "node scripts/test.mjs",
     "new": "node scripts/not-yet.mjs new 8",
     "rename": "node scripts/not-yet.mjs rename 8",
     "rename-field": "node scripts/not-yet.mjs rename-field 8",

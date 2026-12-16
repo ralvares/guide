@@ -1,0 +1,640 @@
+{
+  "vocab": {
+    "stages": [
+      {
+        "key": "source",
+        "label": "Source",
+        "description": "Code and declared dependencies before an image is built."
+      },
+      {
+        "key": "build",
+        "label": "Build",
+        "description": "An image being produced and verified in CI."
+      },
+      {
+        "key": "at-rest",
+        "label": "At rest",
+        "description": "An image stored in a registry, not running anywhere."
+      },
+      {
+        "key": "deploy",
+        "label": "Deploy",
+        "description": "A workload being admitted to a cluster."
+      },
+      {
+        "key": "runtime",
+        "label": "Runtime",
+        "description": "Workloads running and communicating on the cluster."
+      },
+      {
+        "key": "platform",
+        "label": "Platform",
+        "description": "Nodes, operating system and cluster configuration."
+      },
+      {
+        "key": "evidence",
+        "label": "Evidence",
+        "description": "Records, reports and logs produced for auditors and responders."
+      }
+    ],
+    "maturity": [
+      {
+        "key": "ga",
+        "label": "GA",
+        "color": "green",
+        "guidance": "Sell it"
+      },
+      {
+        "key": "tech-preview",
+        "label": "Tech Preview",
+        "color": "orange",
+        "guidance": "Show it, don't promise it"
+      },
+      {
+        "key": "dev-preview",
+        "label": "Dev Preview",
+        "color": "purple",
+        "guidance": "Early look only; not supported for production"
+      },
+      {
+        "key": "verify",
+        "label": "Verify",
+        "color": "grey",
+        "guidance": "Check with the product team"
+      }
+    ],
+    "resolution": [
+      {
+        "key": "automatic",
+        "label": "Automatic",
+        "description": "A Compliance Operator rule checks it automatically."
+      },
+      {
+        "key": "via-product",
+        "label": "Via product",
+        "description": "A portfolio product feature covers it."
+      },
+      {
+        "key": "process",
+        "label": "Process",
+        "description": "The customer runs the process; the platform helps produce evidence."
+      }
+    ],
+    "intents": [
+      {
+        "key": "what-is-it",
+        "label": "What is it",
+        "description": "Plain-language concept and scope."
+      },
+      {
+        "key": "why-it-matters",
+        "label": "Why it matters",
+        "description": "Business risk and urgency behind the question."
+      },
+      {
+        "key": "how-it-works",
+        "label": "How it works",
+        "description": "Technical mechanics across lifecycle stages."
+      },
+      {
+        "key": "how-to-prove",
+        "label": "How to prove it",
+        "description": "Evidence, reports and audit artefacts."
+      },
+      {
+        "key": "how-to-roll-out",
+        "label": "How to roll it out",
+        "description": "Implementation effort and day-2 operations."
+      },
+      {
+        "key": "cost-and-consolidation",
+        "label": "Cost and consolidation",
+        "description": "Budget impact, licensing and tool consolidation."
+      },
+      {
+        "key": "comparison",
+        "label": "Comparison",
+        "description": "How it compares with existing customer tools."
+      },
+      {
+        "key": "limits",
+        "label": "Limits",
+        "description": "Honest gaps, failure modes and partner territory."
+      },
+      {
+        "key": "compliance",
+        "label": "Compliance",
+        "description": "Mapping to frameworks and regional regulations."
+      },
+      {
+        "key": "whats-new",
+        "label": "What's new",
+        "description": "Recent version changes and maturity updates."
+      }
+    ],
+    "domains": [
+      {
+        "key": "visibility",
+        "label": "Visibility",
+        "description": "Workload, image, SBOM and network flow visibility."
+      },
+      {
+        "key": "vulnerability",
+        "label": "Vulnerability",
+        "description": "Scanning, prioritization, exploitability and remediation."
+      },
+      {
+        "key": "supply-chain",
+        "label": "Supply chain",
+        "description": "Signing, provenance, trusted bases and policy gates."
+      },
+      {
+        "key": "network",
+        "label": "Network",
+        "description": "Segmentation, egress control and network policies."
+      },
+      {
+        "key": "identity",
+        "label": "Identity",
+        "description": "Authentication, RBAC, service accounts and workload identity."
+      },
+      {
+        "key": "secrets",
+        "label": "Secrets",
+        "description": "Secret storage, external vault sync and certificate automation."
+      },
+      {
+        "key": "detection",
+        "label": "Detection",
+        "description": "Runtime threat detection, baselines and forensics."
+      },
+      {
+        "key": "compliance",
+        "label": "Compliance",
+        "description": "Benchmark scanning, continuous compliance and evidence."
+      },
+      {
+        "key": "governance",
+        "label": "Governance",
+        "description": "Multi-cluster policy distribution and drift control."
+      },
+      {
+        "key": "platform",
+        "label": "Platform",
+        "description": "Host OS, SCCs, profiles, file integrity and TLS hardening."
+      },
+      {
+        "key": "data-protection",
+        "label": "Data protection",
+        "description": "Encryption in transit, at rest, post-quantum and confidential computing."
+      },
+      {
+        "key": "resilience",
+        "label": "Resilience",
+        "description": "Declarative rebuild, backup and disaster recovery."
+      }
+    ],
+    "tags": [
+      {
+        "key": "fixture",
+        "label": "Fixture"
+      }
+    ],
+    "components": [
+      {
+        "key": "linux-kernel",
+        "label": "Linux kernel",
+        "kind": "kernel"
+      },
+      {
+        "key": "log4j-core",
+        "label": "Apache Log4j core",
+        "kind": "library",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-core"
+      },
+      {
+        "key": "openssl",
+        "label": "OpenSSL",
+        "kind": "library"
+      },
+      {
+        "key": "runc",
+        "label": "runc",
+        "kind": "platform"
+      }
+    ],
+    "link_types": [
+      {
+        "key": "docs",
+        "label": "Documentation",
+        "icon": "BookOpenIcon"
+      },
+      {
+        "key": "release-notes",
+        "label": "Release notes",
+        "icon": "ListIcon"
+      },
+      {
+        "key": "blog",
+        "label": "Blog",
+        "icon": "NewspaperIcon"
+      },
+      {
+        "key": "video",
+        "label": "Video",
+        "icon": "PlayCircleIcon"
+      },
+      {
+        "key": "interactive-demo",
+        "label": "Interactive demo",
+        "icon": "DesktopIcon"
+      },
+      {
+        "key": "whitepaper",
+        "label": "Whitepaper",
+        "icon": "FileAltIcon"
+      },
+      {
+        "key": "reference-architecture",
+        "label": "Reference architecture",
+        "icon": "CubesIcon"
+      },
+      {
+        "key": "advisory",
+        "label": "Advisory",
+        "icon": "ExclamationTriangleIcon"
+      },
+      {
+        "key": "regulator-guidance",
+        "label": "Regulator guidance",
+        "icon": "BalanceScaleIcon"
+      },
+      {
+        "key": "analyst-note",
+        "label": "Analyst note",
+        "icon": "ChartLineIcon"
+      }
+    ]
+  },
+  "segments": [
+    {
+      "id": "energy-and-utilities",
+      "file": "tests/golden/input/content/people/segments/energy-and-utilities.yaml",
+      "owner": "jdoe",
+      "status": "draft",
+      "x-fixture": true,
+      "name": "Energy & Utilities",
+      "hint": "[FIXTURE] hint"
+    },
+    {
+      "id": "fsi",
+      "file": "tests/golden/input/content/people/segments/fsi.yaml",
+      "owner": "jdoe",
+      "status": "draft",
+      "name": "Financial Services",
+      "hint": "Banks, insurers, central banks, payments",
+      "classification": "By business, not legal form. A central bank is FSI."
+    },
+    {
+      "id": "healthcare",
+      "file": "tests/golden/input/content/people/segments/healthcare.yaml",
+      "owner": "jdoe",
+      "status": "draft",
+      "x-fixture": true,
+      "name": "Healthcare",
+      "hint": "[FIXTURE] hint"
+    },
+    {
+      "id": "public-sector",
+      "file": "tests/golden/input/content/people/segments/public-sector.yaml",
+      "owner": "jdoe",
+      "status": "draft",
+      "x-fixture": true,
+      "name": "Public Sector",
+      "hint": "[FIXTURE] hint"
+    },
+    {
+      "id": "telco",
+      "file": "tests/golden/input/content/people/segments/telco.yaml",
+      "owner": "jdoe",
+      "status": "draft",
+      "x-fixture": true,
+      "name": "Telco",
+      "hint": "[FIXTURE] hint"
+    },
+    {
+      "id": "cross-industry",
+      "file": "tests/golden/input/content/people/segments/cross-industry.yaml",
+      "owner": "jdoe",
+      "status": "draft",
+      "name": "Cross-industry",
+      "hint": "All industries; no segment filter applied"
+    }
+  ],
+  "audiences": [
+    {
+      "id": "ciso",
+      "file": "tests/golden/input/content/people/audiences/ciso.yaml",
+      "owner": "jdoe",
+      "status": "draft",
+      "name": "CISO / head of security",
+      "group": "executive",
+      "cares_about": [
+        "Lower and measurable risk",
+        "Regulatory exposure and board reporting",
+        "Budget, consolidation, total cost"
+      ],
+      "speak_in": "Risk, outcomes, timelines and money. One number beats ten features.",
+      "avoid": "CLI commands, YAML, product internals, feature lists.",
+      "first_demo_minutes": 5
+    },
+    {
+      "id": "it-director",
+      "file": "tests/golden/input/content/people/audiences/it-director.yaml",
+      "owner": "jdoe",
+      "status": "draft",
+      "x-fixture": true,
+      "name": "Director or head of platform / IT",
+      "group": "executive",
+      "cares_about": [
+        "Delivery speed",
+        "Operational cost and team effort",
+        "Vendor consolidation and outages avoided"
+      ],
+      "speak_in": "[FIXTURE] speak_in",
+      "avoid": "[FIXTURE] avoid",
+      "first_demo_minutes": 5
+    },
+    {
+      "id": "risk-compliance",
+      "file": "tests/golden/input/content/people/audiences/risk-compliance.yaml",
+      "owner": "jdoe",
+      "status": "draft",
+      "x-fixture": true,
+      "name": "Risk, compliance and audit",
+      "group": "manager",
+      "cares_about": [
+        "Evidence and control coverage",
+        "Audit findings",
+        "Continuous compliance"
+      ],
+      "speak_in": "[FIXTURE] speak_in",
+      "avoid": "[FIXTURE] avoid"
+    },
+    {
+      "id": "developer",
+      "file": "tests/golden/input/content/people/audiences/developer.yaml",
+      "owner": "jdoe",
+      "status": "draft",
+      "x-fixture": true,
+      "name": "Application developer",
+      "group": "practitioner",
+      "cares_about": [
+        "Not being slowed down",
+        "Clear fixes",
+        "Golden paths"
+      ],
+      "speak_in": "[FIXTURE] speak_in",
+      "avoid": "[FIXTURE] avoid"
+    },
+    {
+      "id": "devsecops-engineer",
+      "file": "tests/golden/input/content/people/audiences/devsecops-engineer.yaml",
+      "owner": "jdoe",
+      "status": "draft",
+      "x-fixture": true,
+      "name": "DevSecOps engineer",
+      "group": "practitioner",
+      "cares_about": [
+        "Pipeline gates and signing",
+        "Policy as code",
+        "Actionable feedback to developers"
+      ],
+      "speak_in": "[FIXTURE] speak_in",
+      "avoid": "[FIXTURE] avoid"
+    },
+    {
+      "id": "network-engineer",
+      "file": "tests/golden/input/content/people/audiences/network-engineer.yaml",
+      "owner": "jdoe",
+      "status": "draft",
+      "x-fixture": true,
+      "name": "Network and infrastructure engineer",
+      "group": "practitioner",
+      "cares_about": [
+        "Segmentation and egress control",
+        "Encryption in transit",
+        "Traffic visibility"
+      ],
+      "speak_in": "[FIXTURE] speak_in",
+      "avoid": "[FIXTURE] avoid"
+    },
+    {
+      "id": "platform-engineer",
+      "file": "tests/golden/input/content/people/audiences/platform-engineer.yaml",
+      "owner": "jdoe",
+      "status": "draft",
+      "x-fixture": true,
+      "name": "Platform engineer / operator",
+      "group": "practitioner",
+      "cares_about": [
+        "Hardening and upgrades",
+        "Multi-cluster consistency",
+        "Day-2 operational effort"
+      ],
+      "speak_in": "[FIXTURE] speak_in",
+      "avoid": "[FIXTURE] avoid"
+    },
+    {
+      "id": "security-architect",
+      "file": "tests/golden/input/content/people/audiences/security-architect.yaml",
+      "owner": "jdoe",
+      "status": "draft",
+      "x-fixture": true,
+      "name": "Security architect",
+      "group": "practitioner",
+      "cares_about": [
+        "Reference architecture and zero trust",
+        "Segmentation model",
+        "Integration with existing tools"
+      ],
+      "speak_in": "[FIXTURE] speak_in",
+      "avoid": "[FIXTURE] avoid"
+    },
+    {
+      "id": "security-engineer",
+      "file": "tests/golden/input/content/people/audiences/security-engineer.yaml",
+      "owner": "jdoe",
+      "status": "draft",
+      "x-fixture": true,
+      "name": "Security engineer / SOC",
+      "group": "practitioner",
+      "cares_about": [
+        "Detection quality and alert noise",
+        "Investigation trail",
+        "SIEM and SOAR integration"
+      ],
+      "speak_in": "[FIXTURE] speak_in",
+      "avoid": "[FIXTURE] avoid"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "visibility-and-inventory",
+      "name": "Visibility & Inventory",
+      "quote": "I don't know what's running in production.",
+      "order": 1,
+      "question_count": 0
+    },
+    {
+      "id": "vulnerability-management",
+      "name": "Vulnerability Management",
+      "quote": "Too many CVEs, I don't know what to fix first.",
+      "order": 2,
+      "featured_for": [
+        "fsi"
+      ],
+      "question_count": 2
+    },
+    {
+      "id": "software-supply-chain",
+      "name": "Software Supply Chain",
+      "quote": "I'm afraid of malicious images or libraries.",
+      "order": 3,
+      "question_count": 0
+    },
+    {
+      "id": "segmentation-and-isolation",
+      "name": "Segmentation & Isolation",
+      "quote": "Workloads that should be separate are mixed.",
+      "order": 4,
+      "question_count": 0
+    },
+    {
+      "id": "identity-and-access",
+      "name": "Identity & Access",
+      "quote": "Too many people and services have too much access.",
+      "order": 5,
+      "question_count": 1
+    },
+    {
+      "id": "threat-detection-and-forensics",
+      "name": "Threat Detection & Forensics",
+      "quote": "We had an incident and couldn't investigate.",
+      "order": 6,
+      "question_count": 0
+    },
+    {
+      "id": "compliance-and-audit",
+      "name": "Compliance & Audit",
+      "quote": "We're being audited.",
+      "order": 7,
+      "question_count": 0
+    },
+    {
+      "id": "multi-cluster-governance",
+      "name": "Multi-cluster Governance",
+      "quote": "Too many clusters, each one different.",
+      "order": 8,
+      "question_count": 0
+    },
+    {
+      "id": "platform-hardening",
+      "name": "Platform Hardening",
+      "quote": "Is the platform itself secure?",
+      "order": 9,
+      "question_count": 1
+    },
+    {
+      "id": "resilience-and-recovery",
+      "name": "Resilience & Recovery",
+      "quote": "Can we rebuild after a ransomware hit?",
+      "order": 10,
+      "question_count": 0
+    },
+    {
+      "id": "secrets-and-certificates",
+      "name": "Secrets & Certificates",
+      "quote": "Our secrets are in config files and certificates keep expiring.",
+      "order": 11,
+      "question_count": 0
+    },
+    {
+      "id": "data-protection-and-confidential-computing",
+      "name": "Data Protection & Confidential Computing",
+      "quote": "Can we protect data even from our cloud provider?",
+      "order": 12,
+      "question_count": 1
+    }
+  ],
+  "frameworks": [
+    {
+      "id": "nist-800-53-r5",
+      "name": "NIST SP 800-53 Rev 5",
+      "version": "5.1.1",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final",
+      "aliases": [
+        "NIST",
+        "NIST 800-53",
+        "SP 800-53"
+      ],
+      "scannable_by": [
+        "ocp4-moderate",
+        "ocp4-high"
+      ],
+      "control_count": 2
+    },
+    {
+      "id": "pci-dss-4",
+      "name": "PCI DSS v4.0.1",
+      "version": "4.0.1",
+      "publisher": "PCI Security Standards Council",
+      "url": "https://www.pcisecuritystandards.org/document_library/",
+      "aliases": [
+        "PCI",
+        "PCI DSS",
+        "PCI DSS 4"
+      ],
+      "scannable_by": [
+        "ocp4-pci-dss",
+        "ocp4-pci-dss-node"
+      ],
+      "control_count": 2
+    }
+  ],
+  "regulations": [
+    {
+      "id": "eu/dora",
+      "region": "eu",
+      "name": "Digital Operational Resilience Act (DORA)",
+      "aliases": [
+        "DORA"
+      ],
+      "segments": [
+        "fsi"
+      ],
+      "resolution": "process",
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj"
+    }
+  ],
+  "topics": [
+    {
+      "id": "ai-found-vulnerabilities",
+      "name": "AI-found vulnerabilities",
+      "summary": "Rapidly triaging and responding to high-profile vulnerabilities discovered with AI tooling across kernels and core components."
+    },
+    {
+      "id": "post-quantum-readiness",
+      "name": "Post-quantum readiness",
+      "summary": "Preparing cluster traffic, operating system crypto policies and long-lived secrets for post-quantum cryptography standards such as ML-KEM and ML-DSA."
+    }
+  ],
+  "counts": {
+    "today": 2,
+    "tracks": 12,
+    "frameworks": 2,
+    "glossary": 3,
+    "resources": 1
+  }
+}

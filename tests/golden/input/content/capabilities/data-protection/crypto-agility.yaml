@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Crypto agility
+concept: Manage cryptographic protocol and cipher policies centrally so platforms can tighten or rotate algorithms
+  without rebuilding every workload.
+features:
+  - ocp/tls-security-profiles
+  - rhel/pqc-default-crypto-policy
+owner: jdoe
+status: draft

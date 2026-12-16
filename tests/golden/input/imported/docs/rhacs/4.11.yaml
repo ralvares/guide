@@ -1,0 +1,12 @@
+# source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/
+# source_version: 4.11
+# imported: 2026-01-01
+# license: Apache-2.0
+# checksum: sha256:850854985db6a9e450d747ce8c2352d08f737f981024879b147bc70cbf8ea3d5
+- id: operating/risk-ranking
+  title: Examine risk ranking across deployments
+  headings:
+    - Risk ranking
+  summary: Explains how ACS scores deployment risk from CVEs, exposure and privileges.
+  tech_preview: false
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/examine-images-for-vulnerabilities

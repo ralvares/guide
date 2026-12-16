@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: SBOM and VEX exploitability analysis
+summary: Cross-references SPDX and CycloneDX SBOMs with CVEs and VEX statements to separate affected from unaffected packages.
+stages:
+  - source
+  - at-rest
+maturity: verify
+docs: https://access.redhat.com/products/red-hat-trusted-profile-analyzer
+owner: jdoe
+status: draft
+x-fixture: true

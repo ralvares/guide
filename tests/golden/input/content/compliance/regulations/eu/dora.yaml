@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../../schemas/regulation.schema.json
+name: Digital Operational Resilience Act (DORA)
+aliases: [DORA]
+segments: [fsi]
+hubs: [vulnerability-management]
+resolution: process
+url: https://eur-lex.europa.eu/eli/reg/2022/2554/oj
+owner: jdoe
+status: draft

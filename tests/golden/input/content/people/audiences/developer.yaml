@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../schemas/audience.schema.json
+name: Application developer
+group: practitioner
+cares_about:
+  - Not being slowed down
+  - Clear fixes
+  - Golden paths
+speak_in: "[FIXTURE] speak_in"
+avoid: "[FIXTURE] avoid"
+owner: jdoe
+status: draft
+x-fixture: true

@@ -1,0 +1,10 @@
+# source: https://attack.mitre.org/matrices/enterprise/containers/
+# source_version: fixture
+# imported: 2026-01-01
+# license: MITRE ATT&CK Terms of Use
+# checksum: sha256:b024665b931a6d8050a43a976bccf460410c063cc5f614725509925bc9e9d61a
+- id: T1190
+  name: Exploit Public-Facing Application
+  tactics:
+    - initial-access
+  url: https://attack.mitre.org/techniques/T1190/

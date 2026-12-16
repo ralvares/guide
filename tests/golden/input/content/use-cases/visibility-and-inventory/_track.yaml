@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schemas/track.schema.json
+order: 1
+name: Visibility & Inventory
+quote: I don't know what's running in production.
+primer: 'You cannot protect what you cannot see. In Kubernetes, "what is running" changes every minute: pods come and
+  go, images are swapped, and traffic paths appear with every new service. Visibility means a live, trustworthy answer
+  to four questions: what runs, from which image, with which components, talking to whom.'
+owner: jdoe
+status: draft

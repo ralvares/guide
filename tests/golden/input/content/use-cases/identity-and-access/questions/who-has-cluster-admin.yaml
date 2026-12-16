@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Who actually has cluster-admin today?
+answer: Review effective permissions for users, groups and service accounts in ACS and enforce an approved allow-list with a Compliance Operator CustomRule.
+capabilities: [privilege-review]
+intent: how-to-prove
+difficulty: basic
+owner: jdoe
+status: draft

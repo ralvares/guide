@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../../schemas/controls.schema.json
+- key: "RA-5"
+  title: Vulnerability Monitoring and Scanning
+  hub: vulnerability-management
+  relation: equal
+- key: "SI-2"
+  title: Flaw Remediation
+  hub: vulnerability-management
+  relation: equal

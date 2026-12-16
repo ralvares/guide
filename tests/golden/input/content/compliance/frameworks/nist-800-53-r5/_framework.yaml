@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../../schemas/framework.schema.json
+name: NIST SP 800-53 Rev 5
+version: "5.1.1"
+publisher: NIST
+url: https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final
+aliases: [NIST, NIST 800-53, SP 800-53]
+scannable_by: [ocp4-moderate, ocp4-high]
+co_annotation:
+  name: NIST-800-53
+owner: jdoe
+status: draft

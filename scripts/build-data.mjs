@@ -1,0 +1,1462 @@
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import MiniSearch from 'minisearch';
+import { validateRepository } from './validate.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+export const SCHEMA_VERSION = '1.0';
+export const DEFAULT_DATA_BUDGET_BYTES = 15 * 1024 * 1024; // 15 MB
+
+function gitExec(args) {
+  try {
+    return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    return '';
+  }
+}
+
+function getRepoMeta() {
+  const commit = process.env.GITHUB_SHA?.slice(0, 7) || gitExec(['rev-parse', '--short', 'HEAD']) || 'local';
+  const branch = process.env.GITHUB_REF_NAME || gitExec(['rev-parse', '--abbrev-ref', 'HEAD']) || 'main';
+  let repoUrl = '';
+  if (process.env.GITHUB_REPOSITORY) {
+    repoUrl = `https://github.com/${process.env.GITHUB_REPOSITORY}`;
+  } else {
+    const remote = gitExec(['remote', 'get-url', 'origin']);
+    if (remote) {
+      repoUrl = remote
+        .replace(/^git@github\.com:/, 'https://github.com/')
+        .replace(/\.git$/, '');
+    }
+  }
+  return { commit, branch, repoUrl };
+}
+
+function extractXFields(obj) {
+  const out = {};
+  if (!obj || typeof obj !== 'object') return out;
+  for (const [k, v] of Object.entries(obj)) {
+    if (k.startsWith('x-')) out[k] = v;
+  }
+  return out;
+}
+
+function isStale(data, now) {
+  if (data.status !== 'reviewed' || !data.reviewed) return false;
+  const d = new Date(`${data.reviewed}T00:00:00Z`);
+  return (now.getTime() - d.getTime()) / (1000 * 60 * 60 * 24) > 183;
+}
+
+function nodeMeta(rec, now) {
+  const d = rec.data;
+  const out = {
+    id: rec.id,
+    file: rec.file,
+    owner: d.owner,
+    status: d.status,
+    ...extractXFields(d),
+  };
+  if (d.reviewed) out.reviewed = d.reviewed;
+  if (isStale(d, now)) out.stale = true;
+  if (d.tags && d.tags.length > 0) out.tags = d.tags;
+  if (d.links && d.links.length > 0) out.links = d.links;
+  return out;
+}
+
+function escapeXml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function computeWhatChanged(store, contentDir, now) {
+  if (path.resolve(contentDir) !== path.join(ROOT, 'content')) return [];
+  const sinceDate = new Date(now.getTime() - 14 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const logOut = gitExec(['log', `--since=${sinceDate}`, '--name-status', '--format=COMMIT:%cs', '--', 'content/']);
+  if (!logOut) return [];
+
+  const changes = [];
+  const seen = new Set();
+  let currentDate = now.toISOString().slice(0, 10);
+
+  for (const rawLine of logOut.split('\n')) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    if (line.startsWith('COMMIT:')) {
+      currentDate = line.slice('COMMIT:'.length);
+      continue;
+    }
+    const [status, filePath] = line.split(/\t+/);
+    if (!filePath || !filePath.startsWith('content/')) continue;
+
+    if (status === 'A') {
+      const newsRec = [...store.news.values()].find((r) => r.file === filePath);
+      if (newsRec && !seen.has(`news:${newsRec.id}`)) {
+        seen.add(`news:${newsRec.id}`);
+        changes.push({ kind: 'news', title: newsRec.data.title, route: `/news/${newsRec.id}`, date: currentDate });
+        continue;
+      }
+      const qRec = [...store.questions.values()].find((r) => r.file === filePath);
+      if (qRec && !seen.has(`question:${qRec.id}`)) {
+        seen.add(`question:${qRec.id}`);
+        changes.push({ kind: 'question', title: qRec.data.text, route: `/track/${qRec.track}?q=${qRec.slug}`, date: currentDate });
+        continue;
+      }
+      const demoRec = [...store.demos.values()].find((r) => r.file === filePath);
+      if (demoRec && !seen.has(`demo:${demoRec.id}`)) {
+        seen.add(`demo:${demoRec.id}`);
+        changes.push({ kind: 'demo', title: demoRec.data.title, route: `/demo/${demoRec.id}`, date: currentDate });
+        continue;
+      }
+    } else if (status === 'M' && filePath.includes('/features/')) {
+      const fRec = [...store.features.values()].find((r) => r.file === filePath);
+      if (fRec && !seen.has(`maturity:${fRec.id}`)) {
+        const diff = gitExec(['log', '-p', `-n`, '1', `--since=${sinceDate}`, '--', filePath]);
+        if (/^[-+]maturity:/m.test(diff)) {
+          seen.add(`maturity:${fRec.id}`);
+          changes.push({
+            kind: 'maturity',
+            title: fRec.data.name,
+            detail: `Maturity: ${fRec.data.maturity}`,
+            route: `/feature/${fRec.product}/${fRec.slug}`,
+            date: currentDate,
+          });
+        }
+      }
+    }
+  }
+  return changes.slice(0, 20);
+}
+
+export function buildData({
+  contentDir = path.join(ROOT, 'content'),
+  importedDir = path.join(ROOT, 'imported'),
+  outDir = path.join(ROOT, 'site', 'public', 'data'),
+  now = new Date(),
+  fixedMeta = null,
+  checkIssueForm = true,
+  dataBudgetBytes = DEFAULT_DATA_BUDGET_BYTES,
+  quiet = false,
+} = {}) {
+  const val = validateRepository({ contentDir, importedDir, checkIssueForm, now });
+  if (!val.ok) {
+    for (const e of val.errors) {
+      console.error(`ERROR ${e.file}:${e.line} - ${e.message}`);
+    }
+    throw new Error(`Validation failed with ${val.errors.length} error(s).`);
+  }
+
+  const { store } = val;
+  const repoMeta = fixedMeta ?? getRepoMeta();
+  const builtIso = fixedMeta?.built ?? now.toISOString();
+  const builtDate = builtIso.slice(0, 10);
+
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.mkdirSync(outDir, { recursive: true });
+
+  let totalBytes = 0;
+  function writeOutJson(relPath, obj) {
+    const full = path.join(outDir, relPath);
+    fs.mkdirSync(path.dirname(full), { recursive: true });
+    const text = JSON.stringify(obj, null, 2) + '\n';
+    fs.writeFileSync(full, text, 'utf8');
+    totalBytes += Buffer.byteLength(text, 'utf8');
+  }
+  function writeOutText(relPath, text) {
+    const full = path.join(outDir, relPath);
+    fs.mkdirSync(path.dirname(full), { recursive: true });
+    fs.writeFileSync(full, text, 'utf8');
+    totalBytes += Buffer.byteLength(text, 'utf8');
+  }
+
+  // Ordered lookup helpers
+  const stageIndex = new Map(store.vocab.stages.map((s, idx) => [s.key, idx]));
+  const componentMap = new Map(store.vocab.components.map((c) => [c.key, c]));
+
+  // 1. Products & Features
+  const productsWithFeatures = new Set();
+  const builtFeatures = new Map();
+  for (const rec of [...store.features.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+    const prod = store.products.get(rec.product);
+    productsWithFeatures.add(rec.product);
+    const docsTopic = rec.data.docs_ref ? store.docs.get(rec.data.docs_ref) : null;
+    const docsUrl = docsTopic?.url ?? rec.data.docs ?? prod.data.docs;
+    const obj = {
+      ...nodeMeta(rec, now),
+      product: rec.product,
+      product_short: prod.data.short,
+      product_name: prod.data.name,
+      name: rec.data.name,
+      summary: rec.data.summary,
+      stages: rec.data.stages,
+      maturity: rec.data.maturity,
+      docs_url: docsUrl,
+    };
+    if (rec.data.since) obj.since = rec.data.since;
+    if (rec.data.docs_ref) obj.docs_ref = rec.data.docs_ref;
+    if (rec.data.docs) obj.docs = rec.data.docs;
+    if (rec.data.versions) obj.versions = rec.data.versions;
+    if (rec.data.support) obj.support = rec.data.support;
+    if (rec.data.sku) obj.sku = rec.data.sku;
+    builtFeatures.set(rec.id, obj);
+  }
+
+  // 2. Labs & Gaps
+  const builtLabs = new Map();
+  for (const [key, l] of store.labs.entries()) {
+    builtLabs.set(key, { ...l.entry });
+  }
+  const builtGaps = new Map();
+  for (const rec of [...store.gaps.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+    const obj = {
+      ...nodeMeta(rec, now),
+      name: rec.data.name,
+      statement: rec.data.statement,
+      who_does_it: rec.data.who_does_it,
+    };
+    if (rec.data.mitigation) obj.mitigation = rec.data.mitigation;
+    if (rec.data.partners) obj.partners = rec.data.partners;
+    builtGaps.set(rec.id, obj);
+  }
+
+  // 3. Compliance Operator rules & Manual rules -> Control mapping & resolution
+  const manualRuleMap = new Map(store.manual_rules.map((m) => [m.entry.rule, m.entry]));
+  const rulesByControl = new Map(); // controlId -> rule[]
+  const allControls = new Map(); // controlId -> { id, framework, framework_name, key, title, hub, relation, stub? }
+
+  for (const c of store.controls.values()) {
+    const fw = store.frameworks.get(c.framework);
+    allControls.set(c.id, {
+      id: c.id,
+      framework: c.framework,
+      framework_name: fw.data.name,
+      key: c.entry.key,
+      title: c.entry.title,
+      hub: c.entry.hub,
+      relation: c.entry.relation,
+    });
+  }
+
+  // Map Compliance Operator rules to controls using framework co_annotation
+  const fwByAnnotation = new Map();
+  for (const fw of store.frameworks.values()) {
+    if (fw.data.co_annotation?.name) {
+      fwByAnnotation.set(fw.data.co_annotation.name, fw);
+    }
+  }
+  const unmappedCoFrameworks = new Set();
+  for (const rule of store.co_rules.values()) {
+    for (const [annName, values] of Object.entries(rule.controls ?? {})) {
+      const fw = fwByAnnotation.get(annName);
+      if (!fw) {
+        unmappedCoFrameworks.add(annName);
+        continue;
+      }
+      const prefix = fw.data.co_annotation.strip_prefix ?? '';
+      for (const rawVal of values) {
+        const key = prefix && rawVal.startsWith(prefix) ? rawVal.slice(prefix.length) : rawVal;
+        const cid = `${fw.id}:${key}`;
+        if (!allControls.has(cid)) {
+          // Create stub control per section 7
+          const firstHub = [...store.hubs.keys()].sort()[0] ?? 'unmapped';
+          allControls.set(cid, {
+            id: cid,
+            framework: fw.id,
+            framework_name: fw.data.name,
+            key,
+            title: rule.title,
+            hub: firstHub,
+            relation: 'intersects',
+            stub: true,
+          });
+        }
+        if (!rulesByControl.has(cid)) rulesByControl.set(cid, []);
+        rulesByControl.get(cid).push(rule);
+      }
+    }
+  }
+
+  // Capabilities by hub (for resolution calculation and reverse links)
+  const capsByHub = new Map();
+  for (const rec of [...store.capabilities.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+    for (const h of rec.data.hubs ?? []) {
+      if (!capsByHub.has(h.hub)) capsByHub.set(h.hub, []);
+      capsByHub.get(h.hub).push({ id: rec.id, name: rec.data.name, coverage: h.coverage });
+    }
+  }
+
+  // Compute control resolution once per control (section 7)
+  const builtControls = new Map();
+  const controlsByHub = new Map();
+  for (const [cid, c] of [...allControls.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+    const mappedRules = rulesByControl.get(cid) ?? [];
+    const hasAuto = mappedRules.some((r) => !r.manual);
+    const hasManualViaProduct = mappedRules.some(
+      (r) => r.manual && manualRuleMap.get(r.name)?.resolution === 'via-product',
+    );
+    const hubCaps = capsByHub.get(c.hub) ?? [];
+    const hasFullCap = hubCaps.some((hc) => hc.coverage === 'full');
+    const resolution = hasAuto ? 'automatic' : hasManualViaProduct || hasFullCap ? 'via-product' : 'process';
+
+    const ctrl = { ...c, resolution };
+    builtControls.set(cid, ctrl);
+    if (!controlsByHub.has(ctrl.hub)) controlsByHub.set(ctrl.hub, []);
+    controlsByHub.get(ctrl.hub).push(ctrl);
+  }
+
+  // 4. Regulations
+  const builtRegulations = new Map();
+  const regsByHub = new Map();
+  for (const rec of [...store.regulations.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+    const obj = {
+      ...nodeMeta(rec, now),
+      region: rec.region,
+      name: rec.data.name,
+      segments: rec.data.segments,
+      hubs: rec.data.hubs,
+      resolution: rec.data.resolution,
+      url: rec.data.url,
+    };
+    if (rec.data.aliases) obj.aliases = rec.data.aliases;
+    if (rec.data.countries) obj.countries = rec.data.countries;
+    if (rec.data.in_force) obj.in_force = rec.data.in_force;
+    builtRegulations.set(rec.id, obj);
+    for (const h of rec.data.hubs) {
+      if (!regsByHub.has(h)) regsByHub.set(h, []);
+      regsByHub.get(h).push(obj);
+    }
+  }
+
+  // 5. Capabilities summary
+  const builtCapSummaries = new Map();
+  for (const rec of [...store.capabilities.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+    const obj = {
+      ...nodeMeta(rec, now),
+      name: rec.data.name,
+      concept: rec.data.concept,
+      features: rec.data.features,
+    };
+    if (rec.data.hubs) obj.hubs = rec.data.hubs;
+    if (rec.data.outcomes) obj.outcomes = rec.data.outcomes;
+    if (rec.data.gaps) obj.gaps = rec.data.gaps;
+    if (rec.data.mitigates) obj.mitigates = rec.data.mitigates;
+    if (rec.data.labs) obj.labs = rec.data.labs;
+    if (rec.data.not_applicable) obj.not_applicable = rec.data.not_applicable;
+    if (rec.data.not_demonstrable) obj.not_demonstrable = rec.data.not_demonstrable;
+    if (rec.data.sku) obj.sku = rec.data.sku;
+    builtCapSummaries.set(rec.id, obj);
+  }
+
+  // 6. Demos
+  const builtDemos = new Map();
+  const demosByCap = new Map();
+  for (const rec of [...store.demos.values()].sort((a, b) => a.data.title.localeCompare(b.data.title))) {
+    // Earliest stage across capabilities' features
+    let earliestIdx = Infinity;
+    let earliestStage;
+    for (const cid of rec.data.capabilities) {
+      const cap = store.capabilities.get(cid);
+      if (!cap) continue;
+      for (const fid of cap.data.features) {
+        const feat = builtFeatures.get(fid);
+        if (!feat) continue;
+        for (const st of feat.stages) {
+          const idx = stageIndex.get(st) ?? Infinity;
+          if (idx < earliestIdx) {
+            earliestIdx = idx;
+            earliestStage = st;
+          }
+        }
+      }
+    }
+
+    const obj = {
+      ...nodeMeta(rec, now),
+      title: rec.data.title,
+      capabilities: rec.data.capabilities,
+      audiences: rec.data.audiences,
+      environment: rec.data.environment,
+      steps: rec.data.steps,
+      proof: rec.data.proof,
+      is_demo: Boolean(rec.data.rehearsed && rec.data.minutes),
+    };
+    if (rec.data.lab) {
+      obj.lab = rec.data.lab;
+      if (builtLabs.has(rec.data.lab)) obj.lab_info = builtLabs.get(rec.data.lab);
+    }
+    if (rec.data.setup) obj.setup = rec.data.setup;
+    if (rec.data.if_it_fails) obj.if_it_fails = rec.data.if_it_fails;
+    if (rec.data.cleanup) obj.cleanup = rec.data.cleanup;
+    if (rec.data.evidence) obj.evidence = rec.data.evidence;
+    if (rec.data.rehearsed) obj.rehearsed = rec.data.rehearsed;
+    if (rec.data.minutes !== undefined) obj.minutes = rec.data.minutes;
+    if (rec.data.sources) obj.sources = rec.data.sources;
+    if (earliestStage) obj.earliest_stage = earliestStage;
+
+    builtDemos.set(rec.id, obj);
+    for (const cid of rec.data.capabilities) {
+      if (!demosByCap.has(cid)) demosByCap.set(cid, []);
+      demosByCap.get(cid).push(obj);
+    }
+  }
+
+  // 7. Resources
+  const builtResources = [];
+  for (const rec of [...store.resources.values()].sort((a, b) => a.data.title.localeCompare(b.data.title))) {
+    const obj = {
+      ...nodeMeta(rec, now),
+      kind: rec.resKind,
+      title: rec.data.title,
+      url: rec.data.url,
+      read_this_if: rec.data.read_this_if,
+    };
+    if (rec.data.published) obj.published = rec.data.published;
+    if (rec.data.topics) obj.topics = rec.data.topics;
+    if (rec.data.tracks) obj.tracks = rec.data.tracks;
+    if (rec.data.audiences) obj.audiences = rec.data.audiences;
+    builtResources.push(obj);
+  }
+
+  // 8. Questions (joined)
+  const builtQuestions = new Map();
+  const questionsByTrack = new Map();
+  const questionsByCap = new Map();
+  for (const rec of [...store.questions.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+    const trackRec = store.tracks.get(rec.track);
+    const capDetails = rec.data.capabilities.map((cid) => builtCapSummaries.get(cid)).filter(Boolean);
+
+    // Features in capability order, de-duplicated
+    const featSeen = new Set();
+    const qFeatures = [];
+    for (const cap of capDetails) {
+      for (const fid of cap.features) {
+        if (!featSeen.has(fid)) {
+          featSeen.add(fid);
+          const f = builtFeatures.get(fid);
+          if (f) qFeatures.push(f);
+        }
+      }
+    }
+
+    // Stages union ordered by stages.yaml
+    const stSet = new Set();
+    for (const f of qFeatures) for (const st of f.stages) stSet.add(st);
+    const qStages = [...stSet].sort((a, b) => (stageIndex.get(a) ?? 99) - (stageIndex.get(b) ?? 99));
+
+    // Controls from capabilities' hubs, de-duplicated
+    const ctrlSeen = new Set();
+    const qControls = [];
+    for (const cap of capDetails) {
+      for (const h of cap.hubs ?? []) {
+        for (const ctrl of controlsByHub.get(h.hub) ?? []) {
+          if (!ctrlSeen.has(ctrl.id)) {
+            ctrlSeen.add(ctrl.id);
+            qControls.push(ctrl);
+          }
+        }
+      }
+    }
+
+    // Demos: pinned first, then by capability order, then title
+    const demoSeen = new Set();
+    const qDemos = [];
+    if (rec.data.demo && builtDemos.has(rec.data.demo)) {
+      demoSeen.add(rec.data.demo);
+      qDemos.push(builtDemos.get(rec.data.demo));
+    }
+    for (const cid of rec.data.capabilities) {
+      const capDemos = (demosByCap.get(cid) ?? []).slice().sort((a, b) => a.title.localeCompare(b.title));
+      for (const d of capDemos) {
+        if (!demoSeen.has(d.id)) {
+          demoSeen.add(d.id);
+          qDemos.push(d);
+        }
+      }
+    }
+
+    // Labs: from capabilities, demos, and track, de-duplicated
+    const labSeen = new Set();
+    const qLabs = [];
+    const addLab = (k) => {
+      if (k && !labSeen.has(k) && builtLabs.has(k)) {
+        labSeen.add(k);
+        qLabs.push(builtLabs.get(k));
+      }
+    };
+    for (const cap of capDetails) for (const k of cap.labs ?? []) addLab(k);
+    for (const d of qDemos) if (d.lab) addLab(d.lab);
+    for (const k of trackRec?.data.labs ?? []) addLab(k);
+
+    // Gaps from capabilities
+    const gapSeen = new Set();
+    const qGaps = [];
+    for (const cap of capDetails) {
+      for (const gid of cap.gaps ?? []) {
+        if (!gapSeen.has(gid) && builtGaps.has(gid)) {
+          gapSeen.add(gid);
+          qGaps.push(builtGaps.get(gid));
+        }
+      }
+    }
+
+    const qObj = {
+      ...nodeMeta(rec, now),
+      slug: rec.slug,
+      track: rec.track,
+      text: rec.data.text,
+      answer: rec.data.answer,
+      capabilities: rec.data.capabilities,
+      capability_details: capDetails,
+      intent: rec.data.intent,
+      features: qFeatures,
+      stages: qStages,
+      controls: qControls,
+      demos: qDemos,
+      labs: qLabs,
+      gaps: qGaps,
+    };
+    if (rec.data.why_they_ask) qObj.why_they_ask = rec.data.why_they_ask;
+    if (rec.data.say_it_like_this) qObj.say_it_like_this = rec.data.say_it_like_this;
+    if (rec.data.variants) qObj.variants = rec.data.variants;
+    if (rec.data.difficulty) qObj.difficulty = rec.data.difficulty;
+    if (rec.data.audiences) qObj.audiences = rec.data.audiences;
+    if (rec.data.demo) qObj.demo = rec.data.demo;
+    if (rec.data.segments) qObj.segments = rec.data.segments;
+    if (rec.data.segment_notes) qObj.segment_notes = rec.data.segment_notes;
+
+    builtQuestions.set(rec.id, qObj);
+    if (!questionsByTrack.has(rec.track)) questionsByTrack.set(rec.track, []);
+    questionsByTrack.get(rec.track).push(qObj);
+    for (const cid of rec.data.capabilities) {
+      if (!questionsByCap.has(cid)) questionsByCap.set(cid, []);
+      questionsByCap.get(cid).push({ id: rec.id, slug: rec.slug, track: rec.track, text: rec.data.text });
+    }
+  }
+
+  // 9. News & CVE cards
+  const newsByCve = new Map();
+  const newsByCap = new Map();
+  const newsByTopic = new Map();
+  const sortedNews = [...store.news.values()].sort((a, b) => b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id));
+
+  for (const rec of sortedNews) {
+    for (const cveId of rec.data.cves ?? []) {
+      if (!newsByCve.has(cveId)) newsByCve.set(cveId, []);
+      newsByCve.get(cveId).push(rec);
+    }
+    for (const cid of rec.data.answer_with.capabilities ?? []) {
+      if (!newsByCap.has(cid)) newsByCap.set(cid, []);
+      newsByCap.get(cid).push({ id: rec.id, title: rec.data.title, date: rec.data.date });
+    }
+    for (const tid of rec.data.topics ?? []) {
+      if (!newsByTopic.has(tid)) newsByTopic.set(tid, []);
+      newsByTopic.get(tid).push({
+        id: rec.id,
+        title: rec.data.title,
+        date: rec.data.date,
+        heat: rec.data.heat,
+        talk_track_30s: rec.data.talk_track_30s,
+      });
+    }
+  }
+
+  // Helper: match VEX product entry to graph product with >=1 feature
+  function matchVexProduct(vp) {
+    for (const prod of store.products.values()) {
+      if (!productsWithFeatures.has(prod.id)) continue;
+      for (const pat of prod.data.vex_match ?? []) {
+        const pLow = pat.toLowerCase();
+        if (vp.cpe.toLowerCase().includes(pLow) || vp.name.toLowerCase().includes(pLow)) {
+          return prod;
+        }
+      }
+    }
+    return null;
+  }
+
+  const builtCves = new Map();
+  for (const rec of [...store.cves.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+    const comp = componentMap.get(rec.data.component);
+    const vexRec = store.vex.get(rec.id)?.data ?? {
+      cve: rec.id,
+      found: false,
+      updated: builtDate,
+      url: rec.data.sources[0],
+      products: [],
+    };
+
+    const matchedProducts = [];
+    const otherProducts = [];
+    for (const vp of vexRec.products ?? []) {
+      const m = matchVexProduct(vp);
+      if (m) {
+        matchedProducts.push({ ...vp, product_id: m.id, product_short: m.data.short });
+      } else {
+        otherProducts.push({ ...vp });
+      }
+    }
+
+    // Demos: explicit cve.demos, or from news items' answer_with.capabilities
+    const relNews = newsByCve.get(rec.id) ?? [];
+    const cveDemoSeen = new Set();
+    const cveDemos = [];
+    if (rec.data.demos && rec.data.demos.length > 0) {
+      for (const did of rec.data.demos) {
+        if (!cveDemoSeen.has(did) && builtDemos.has(did)) {
+          cveDemoSeen.add(did);
+          cveDemos.push(builtDemos.get(did));
+        }
+      }
+    } else {
+      for (const n of relNews) {
+        for (const cid of n.data.answer_with.capabilities ?? []) {
+          for (const d of demosByCap.get(cid) ?? []) {
+            if (!cveDemoSeen.has(d.id)) {
+              cveDemoSeen.add(d.id);
+              cveDemos.push(d);
+            }
+          }
+        }
+      }
+    }
+
+    const card = {
+      ...nodeMeta(rec, now),
+      summary: rec.data.summary,
+      component: rec.data.component,
+      component_label: comp?.label ?? rec.data.component,
+      component_kind: comp?.kind ?? 'library',
+      affected_versions: rec.data.affected_versions,
+      sources: rec.data.sources,
+      vex: {
+        found: vexRec.found,
+        updated: vexRec.updated,
+        url: vexRec.url,
+        matched_products: matchedProducts,
+        other_products: otherProducts,
+      },
+      demos: cveDemos,
+      news: relNews.map((n) => ({ id: n.id, title: n.data.title, date: n.data.date })),
+    };
+    if (rec.data.name) card.name = rec.data.name;
+    if (rec.data.fixed_versions) card.fixed_versions = rec.data.fixed_versions;
+    if (rec.data.severity) card.severity = rec.data.severity;
+    if (rec.data.known_exploited !== undefined) card.known_exploited = rec.data.known_exploited;
+
+    builtCves.set(rec.id, card);
+    writeOutJson(`cves/${rec.id}.json`, card);
+  }
+
+  // Write news pages & build Today items
+  const todayItems = [];
+  const todayCveSeen = new Set();
+  const todayCves = [];
+  const todayTopicIds = new Set();
+
+  for (const rec of sortedNews) {
+    const nQuestions = (rec.data.answer_with.questions ?? []).map((qid) => builtQuestions.get(qid)).filter(Boolean);
+    const nCaps = (rec.data.answer_with.capabilities ?? []).map((cid) => builtCapSummaries.get(cid)).filter(Boolean);
+
+    // Collect demos for news item: capabilities of answer_with + capabilities of answer_with.questions
+    const capIdList = [...(rec.data.answer_with.capabilities ?? [])];
+    for (const q of nQuestions) {
+      for (const cid of q.capabilities) {
+        if (!capIdList.includes(cid)) capIdList.push(cid);
+      }
+    }
+    const demoSeen = new Set();
+    const nDemos = [];
+    for (const cid of capIdList) {
+      for (const d of demosByCap.get(cid) ?? []) {
+        if (!demoSeen.has(d.id)) {
+          demoSeen.add(d.id);
+          nDemos.push(d);
+        }
+      }
+    }
+
+    // Controls from capabilities
+    const ctrlSeen = new Set();
+    const nControls = [];
+    for (const cid of capIdList) {
+      const cap = builtCapSummaries.get(cid);
+      for (const h of cap?.hubs ?? []) {
+        for (const ctrl of controlsByHub.get(h.hub) ?? []) {
+          if (!ctrlSeen.has(ctrl.id)) {
+            ctrlSeen.add(ctrl.id);
+            nControls.push(ctrl);
+          }
+        }
+      }
+    }
+
+    const nCveCards = (rec.data.cves ?? []).map((cid) => builtCves.get(cid)).filter(Boolean);
+
+    const newsPage = {
+      ...nodeMeta(rec, now),
+      title: rec.data.title,
+      date: rec.data.date,
+      shelf_life_days: rec.data.shelf_life_days,
+      heat: rec.data.heat,
+      what_happened: rec.data.what_happened,
+      why_customers_care: rec.data.why_customers_care,
+      they_will_ask: rec.data.they_will_ask,
+      talk_track_30s: rec.data.talk_track_30s,
+      sources: rec.data.sources,
+      questions: nQuestions,
+      capabilities: nCaps,
+      cve_cards: nCveCards,
+      demos: nDemos,
+      controls: nControls,
+    };
+    if (rec.data.topics) newsPage.topics = rec.data.topics;
+    if (rec.data.cves) newsPage.cves = rec.data.cves;
+    if (rec.data.segments) newsPage.segments = rec.data.segments;
+    if (rec.data.audiences) newsPage.audiences = rec.data.audiences;
+    writeOutJson(`news/${rec.id}.json`, newsPage);
+
+    // Shelf life check: date + shelf_life_days > now
+    const itemDate = new Date(`${rec.data.date}T00:00:00Z`);
+    const expiresAt = itemDate.getTime() + rec.data.shelf_life_days * 24 * 60 * 60 * 1000;
+    if (expiresAt > now.getTime()) {
+      const todayItem = {
+        ...nodeMeta(rec, now),
+        title: rec.data.title,
+        date: rec.data.date,
+        shelf_life_days: rec.data.shelf_life_days,
+        heat: rec.data.heat,
+        what_happened: rec.data.what_happened,
+        why_customers_care: rec.data.why_customers_care,
+        they_will_ask: rec.data.they_will_ask,
+        talk_track_30s: rec.data.talk_track_30s,
+        sources: rec.data.sources,
+        answer_with: rec.data.answer_with,
+      };
+      if (rec.data.topics) {
+        todayItem.topics = rec.data.topics;
+        for (const t of rec.data.topics) todayTopicIds.add(t);
+      }
+      if (rec.data.cves) {
+        todayItem.cves = rec.data.cves;
+        for (const cveId of rec.data.cves) {
+          if (!todayCveSeen.has(cveId) && builtCves.has(cveId)) {
+            todayCveSeen.add(cveId);
+            todayCves.push(builtCves.get(cveId));
+          }
+        }
+      }
+      if (rec.data.segments) todayItem.segments = rec.data.segments;
+      if (rec.data.audiences) todayItem.audiences = rec.data.audiences;
+      if (nDemos.length > 0) {
+        todayItem.first_demo = {
+          id: nDemos[0].id,
+          title: nDemos[0].title,
+          ...(nDemos[0].minutes !== undefined ? { minutes: nDemos[0].minutes } : {}),
+          is_demo: nDemos[0].is_demo,
+        };
+      }
+      todayItems.push(todayItem);
+    }
+  }
+
+  // 10. Tracks (tracks/<track>.json)
+  const sortedTracks = [...store.tracks.values()].sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
+  const allRegulationsList = [...builtRegulations.values()];
+
+  for (const rec of sortedTracks) {
+    const rawQs = questionsByTrack.get(rec.id) ?? [];
+    const orderIdx = new Map((rec.data.question_order ?? []).map((slug, idx) => [slug, idx]));
+    const orderedQs = rawQs.slice().sort((a, b) => {
+      const ia = orderIdx.has(a.slug) ? orderIdx.get(a.slug) : Infinity;
+      const ib = orderIdx.has(b.slug) ? orderIdx.get(b.slug) : Infinity;
+      if (ia !== ib) return ia - ib;
+      return a.slug.localeCompare(b.slug);
+    });
+
+    // Stage strip products per stage
+    const stageProducts = {};
+    for (const s of store.vocab.stages) stageProducts[s.key] = [];
+    for (const q of orderedQs) {
+      for (const f of q.features) {
+        for (const st of f.stages) {
+          if (!stageProducts[st]) stageProducts[st] = [];
+          if (!stageProducts[st].includes(f.product_short)) {
+            stageProducts[st].push(f.product_short);
+          }
+        }
+      }
+    }
+
+    const words = rec.data.primer.trim().split(/\s+/).filter(Boolean).length;
+    const primerMinutes = Math.max(1, Math.ceil(words / 200));
+
+    // Labs & Gaps for track
+    const tLabs = (rec.data.labs ?? []).map((k) => builtLabs.get(k)).filter(Boolean);
+    const tGaps = (rec.data.gaps ?? []).map((g) => builtGaps.get(g)).filter(Boolean);
+    const tResources = builtResources.filter((r) => r.tracks?.includes(rec.id));
+
+    const trackPage = {
+      ...nodeMeta(rec, now),
+      name: rec.data.name,
+      quote: rec.data.quote,
+      primer: rec.data.primer,
+      primer_minutes: primerMinutes,
+      order: rec.data.order,
+      questions: orderedQs,
+      stage_products: stageProducts,
+      gaps: tGaps,
+      labs: tLabs,
+      resources: tResources,
+      regulations: allRegulationsList,
+    };
+    if (rec.data.featured_for) trackPage.featured_for = rec.data.featured_for;
+    if (rec.data.question_order) trackPage.question_order = rec.data.question_order;
+    if (rec.data.segment_notes) trackPage.segment_notes = rec.data.segment_notes;
+    if (rec.data.discovery) trackPage.discovery = rec.data.discovery;
+    if (rec.data.objections) trackPage.objections = rec.data.objections;
+    if (rec.data.story) trackPage.story = rec.data.story;
+
+    writeOutJson(`tracks/${rec.id}.json`, trackPage);
+  }
+
+  // 11. Topics (topics/<id>.json)
+  for (const rec of [...store.topics.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+    const tQuestions = (rec.data.questions ?? [])
+      .map((qid) => builtQuestions.get(qid))
+      .filter(Boolean)
+      .map((q) => ({ id: q.id, slug: q.slug, track: q.track, text: q.text, answer: q.answer }));
+    const tCaps = (rec.data.capabilities ?? []).map((cid) => builtCapSummaries.get(cid)).filter(Boolean);
+    const tNews = newsByTopic.get(rec.id) ?? [];
+    const tRes = builtResources.filter((r) => r.topics?.includes(rec.id));
+    writeOutJson(`topics/${rec.id}.json`, {
+      ...nodeMeta(rec, now),
+      name: rec.data.name,
+      summary: rec.data.summary,
+      questions: tQuestions,
+      capabilities: tCaps,
+      news: tNews,
+      resources: tRes,
+    });
+  }
+
+  // 12. Controls per framework (controls/<framework>.json)
+  for (const fw of [...store.frameworks.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+    const fwControls = [...builtControls.values()]
+      .filter((c) => c.framework === fw.id)
+      .map((c) => {
+        const hubRec = store.hubs.get(c.hub);
+        const otherControls = (controlsByHub.get(c.hub) ?? []).filter((oc) => oc.framework !== fw.id);
+        const hubRegs = regsByHub.get(c.hub) ?? [];
+        const hubCaps = capsByHub.get(c.hub) ?? [];
+        const qSeen = new Set();
+        const ctrlQuestions = [];
+        for (const hc of hubCaps) {
+          for (const q of questionsByCap.get(hc.id) ?? []) {
+            if (!qSeen.has(q.id)) {
+              qSeen.add(q.id);
+              ctrlQuestions.push(q);
+            }
+          }
+        }
+        const mappedRules = (rulesByControl.get(c.id) ?? []).map((r) => {
+          const mr = manualRuleMap.get(r.name);
+          return {
+            name: r.name,
+            title: r.title,
+            severity: r.severity,
+            manual: r.manual,
+            remediation: r.remediation,
+            profiles: r.profiles,
+            ...(mr ? { manual_resolution: { resolution: mr.resolution, ...(mr.capability ? { capability: mr.capability } : {}), note: mr.note } } : {}),
+          };
+        });
+        return {
+          id: c.id,
+          key: c.key,
+          title: c.title,
+          hub: c.hub,
+          hub_name: hubRec?.data.name ?? c.hub,
+          relation: c.relation,
+          resolution: c.resolution,
+          ...(c.stub ? { stub: true } : {}),
+          other_controls: otherControls,
+          regulations: hubRegs,
+          rules: mappedRules,
+          capabilities: hubCaps,
+          questions: ctrlQuestions,
+        };
+      });
+
+    const fwPage = {
+      ...nodeMeta(fw, now),
+      name: fw.data.name,
+      version: fw.data.version,
+      publisher: fw.data.publisher,
+      url: fw.data.url,
+      aliases: fw.data.aliases,
+      controls: fwControls,
+    };
+    if (fw.data.scannable_by) fwPage.scannable_by = fw.data.scannable_by;
+    if (fw.data.license_note) fwPage.license_note = fw.data.license_note;
+    writeOutJson(`controls/${fw.id}.json`, fwPage);
+  }
+
+  // 13. Regulations per region (regulations/<region>.json)
+  const regsByRegion = new Map();
+  for (const reg of builtRegulations.values()) {
+    if (!regsByRegion.has(reg.region)) regsByRegion.set(reg.region, []);
+    regsByRegion.get(reg.region).push(reg);
+  }
+  for (const [region, regs] of [...regsByRegion.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+    const enriched = regs.map((r) => ({
+      ...r,
+      hub_details: r.hubs.map((hid) => {
+        const h = store.hubs.get(hid);
+        return {
+          id: hid,
+          name: h?.data.name ?? hid,
+          summary: h?.data.summary ?? '',
+          controls: controlsByHub.get(hid) ?? [],
+          capabilities: capsByHub.get(hid) ?? [],
+        };
+      }),
+    }));
+    writeOutJson(`regulations/${region}.json`, { region, regulations: enriched });
+  }
+
+  // 14. Products (products/<product>.json)
+  for (const prod of [...store.products.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+    const pFeats = [...builtFeatures.values()].filter((f) => f.product === prod.id);
+    const pFeatIds = new Set(pFeats.map((f) => f.id));
+    const pCaps = [...builtCapSummaries.values()]
+      .filter((c) => c.features.some((fid) => pFeatIds.has(fid)))
+      .map((c) => ({ id: c.id, name: c.name, features: c.features.filter((fid) => pFeatIds.has(fid)) }));
+    const prodPage = {
+      ...nodeMeta(prod, now),
+      name: prod.data.name,
+      short: prod.data.short,
+      summary: prod.data.summary,
+      docs: prod.data.docs,
+      features: pFeats,
+      capabilities: pCaps,
+    };
+    if (prod.data.upstream) prodPage.upstream = prod.data.upstream;
+    if (prod.data.vex_match) prodPage.vex_match = prod.data.vex_match;
+    if (prod.data.sku) prodPage.sku = prod.data.sku;
+    writeOutJson(`products/${prod.id}.json`, prodPage);
+  }
+
+  // 15. Capabilities (capabilities/<id>.json)
+  for (const rec of [...store.capabilities.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+    const cFeats = rec.data.features.map((fid) => builtFeatures.get(fid)).filter(Boolean);
+    const cHubDetails = (rec.data.hubs ?? []).map((h) => ({
+      id: h.hub,
+      name: store.hubs.get(h.hub)?.data.name ?? h.hub,
+      coverage: h.coverage,
+      controls: controlsByHub.get(h.hub) ?? [],
+    }));
+    const cGaps = (rec.data.gaps ?? []).map((g) => builtGaps.get(g)).filter(Boolean);
+    const cLabs = (rec.data.labs ?? []).map((k) => builtLabs.get(k)).filter(Boolean);
+    const cDemos = (demosByCap.get(rec.id) ?? []).slice().sort((a, b) => a.title.localeCompare(b.title));
+    const cQuestions = questionsByCap.get(rec.id) ?? [];
+    const cNews = newsByCap.get(rec.id) ?? [];
+    const cMitigates = (rec.data.mitigates ?? [])
+      .map((tid) => store.mitre.get(tid))
+      .filter(Boolean);
+
+    const capPage = {
+      ...nodeMeta(rec, now),
+      name: rec.data.name,
+      concept: rec.data.concept,
+      features: cFeats,
+      hub_details: cHubDetails,
+      gaps: cGaps,
+      labs: cLabs,
+      demos: cDemos,
+      questions: cQuestions,
+      news: cNews,
+      mitigates_details: cMitigates,
+    };
+    if (rec.data.outcomes) capPage.outcomes = rec.data.outcomes;
+    if (rec.data.not_applicable) capPage.not_applicable = rec.data.not_applicable;
+    if (rec.data.not_demonstrable) capPage.not_demonstrable = rec.data.not_demonstrable;
+    if (rec.data.sku) capPage.sku = rec.data.sku;
+    writeOutJson(`capabilities/${rec.id}.json`, capPage);
+  }
+
+  // 16. Demos (demos/<id>.json)
+  for (const [id, demo] of builtDemos.entries()) {
+    writeOutJson(`demos/${id}.json`, demo);
+  }
+
+  // 17. Glossary & Resources & Markdown pages
+  const builtTerms = [...store.terms.values()]
+    .sort((a, b) => a.data.term.localeCompare(b.data.term))
+    .map((rec) => {
+      const obj = {
+        ...nodeMeta(rec, now),
+        term: rec.data.term,
+        definition: rec.data.definition,
+      };
+      if (rec.data.aliases) obj.aliases = rec.data.aliases;
+      if (rec.data.see_also) obj.see_also = rec.data.see_also;
+      return obj;
+    });
+  writeOutJson('glossary.json', { terms: builtTerms });
+  writeOutJson('resources.json', { resources: builtResources });
+
+  const contributingPath = path.join(ROOT, 'CONTRIBUTING.md');
+  const readmePath = path.join(ROOT, 'README.md');
+  writeOutJson('pages/contribute.json', {
+    title: 'Contribute',
+    file: 'CONTRIBUTING.md',
+    markdown: fs.existsSync(contributingPath)
+      ? fs.readFileSync(contributingPath, 'utf8')
+      : '# Contributing\n\nContribution guide coming in step 8.\n',
+  });
+  writeOutJson('pages/journey.json', {
+    title: 'How the kit works',
+    file: 'README.md',
+    markdown: fs.existsSync(readmePath) ? fs.readFileSync(readmePath, 'utf8') : '# Security Prep Kit\n',
+  });
+
+  // 18. Today (today.json)
+  const oneThing = [
+    ...[...store.terms.values()]
+      .filter((t) => t.data.status === 'reviewed')
+      .map((t) => ({ id: t.id, kind: 'term', title: t.data.term, summary: t.data.definition, route: `/glossary/${t.id}` })),
+    ...[...store.questions.values()]
+      .filter((q) => q.data.status === 'reviewed')
+      .map((q) => ({ id: q.id, kind: 'question', title: q.data.text, summary: q.data.answer, route: `/track/${q.track}?q=${q.slug}` })),
+  ].sort((a, b) => a.id.localeCompare(b.id));
+
+  const allTopicsSummary = [...store.topics.values()]
+    .sort((a, b) => a.data.name.localeCompare(b.data.name))
+    .map((t) => ({ id: t.id, name: t.data.name, summary: t.data.summary }));
+  const todayTopics =
+    todayTopicIds.size > 0
+      ? allTopicsSummary.filter((t) => todayTopicIds.has(t.id))
+      : allTopicsSummary;
+
+  const whatChanged = fixedMeta ? [] : computeWhatChanged(store, contentDir, now);
+  writeOutJson('today.json', {
+    built_date: builtDate,
+    items: todayItems,
+    cves: todayCves,
+    one_thing_a_day: oneThing,
+    topics: todayTopics,
+    what_changed: whatChanged,
+  });
+
+  // 19. Catalog (catalog.json)
+  const catalogSegments = [...store.segments.values()]
+    .sort((a, b) => {
+      if (a.id === 'cross-industry') return 1;
+      if (b.id === 'cross-industry') return -1;
+      return a.data.name.localeCompare(b.data.name);
+    })
+    .map((rec) => ({
+      ...nodeMeta(rec, now),
+      name: rec.data.name,
+      hint: rec.data.hint,
+      ...(rec.data.classification ? { classification: rec.data.classification } : {}),
+    }));
+
+  const groupOrder = { executive: 0, manager: 1, practitioner: 2 };
+  const catalogAudiences = [...store.audiences.values()]
+    .sort((a, b) => (groupOrder[a.data.group] - groupOrder[b.data.group]) || a.data.name.localeCompare(b.data.name))
+    .map((rec) => ({
+      ...nodeMeta(rec, now),
+      name: rec.data.name,
+      group: rec.data.group,
+      cares_about: rec.data.cares_about,
+      speak_in: rec.data.speak_in,
+      avoid: rec.data.avoid,
+      ...(rec.data.first_demo_minutes !== undefined ? { first_demo_minutes: rec.data.first_demo_minutes } : {}),
+    }));
+
+  const catalogTracks = sortedTracks.map((rec) => ({
+    id: rec.id,
+    name: rec.data.name,
+    quote: rec.data.quote,
+    order: rec.data.order,
+    ...(rec.data.featured_for ? { featured_for: rec.data.featured_for } : {}),
+    question_count: (questionsByTrack.get(rec.id) ?? []).length,
+  }));
+
+  const catalogFrameworks = [...store.frameworks.values()]
+    .sort((a, b) => a.data.name.localeCompare(b.data.name))
+    .map((fw) => ({
+      id: fw.id,
+      name: fw.data.name,
+      version: fw.data.version,
+      publisher: fw.data.publisher,
+      url: fw.data.url,
+      aliases: fw.data.aliases,
+      ...(fw.data.scannable_by ? { scannable_by: fw.data.scannable_by } : {}),
+      control_count: [...builtControls.values()].filter((c) => c.framework === fw.id).length,
+    }));
+
+  const catalogRegulations = allRegulationsList.map((r) => ({
+    id: r.id,
+    region: r.region,
+    name: r.name,
+    ...(r.aliases ? { aliases: r.aliases } : {}),
+    ...(r.countries ? { countries: r.countries } : {}),
+    segments: r.segments,
+    resolution: r.resolution,
+    ...(r.in_force ? { in_force: r.in_force } : {}),
+    url: r.url,
+  }));
+
+  writeOutJson('catalog.json', {
+    vocab: store.vocab,
+    segments: catalogSegments,
+    audiences: catalogAudiences,
+    tracks: catalogTracks,
+    frameworks: catalogFrameworks,
+    regulations: catalogRegulations,
+    topics: allTopicsSummary,
+    counts: {
+      today: todayItems.length,
+      tracks: catalogTracks.length,
+      frameworks: catalogFrameworks.length,
+      glossary: builtTerms.length,
+      resources: builtResources.length,
+    },
+  });
+
+  // 20. Prebuilt MiniSearch index (search-index.json)
+  const searchDocs = [];
+  for (const rec of sortedTracks) {
+    searchDocs.push({
+      id: `track:${rec.id}`,
+      type: 'track',
+      title: rec.data.name,
+      text: `${rec.data.quote} ${rec.data.primer}`,
+      aliases: '',
+      tags: (rec.data.tags ?? []).join(' '),
+      route: `/track/${rec.id}`,
+      official_url: '',
+      segments: (rec.data.featured_for ?? []).join(','),
+    });
+  }
+  for (const q of builtQuestions.values()) {
+    searchDocs.push({
+      id: `question:${q.id}`,
+      type: 'question',
+      title: q.text,
+      text: `${q.answer} ${q.why_they_ask ?? ''} ${q.say_it_like_this ?? ''}`,
+      aliases: (q.variants ?? []).join(' | '),
+      tags: (q.tags ?? []).join(' '),
+      route: `/track/${q.track}?q=${q.slug}`,
+      official_url: '',
+      segments: (q.segments ?? []).join(','),
+    });
+  }
+  for (const c of builtCapSummaries.values()) {
+    searchDocs.push({
+      id: `capability:${c.id}`,
+      type: 'capability',
+      title: c.name,
+      text: c.concept,
+      aliases: '',
+      tags: (c.tags ?? []).join(' '),
+      route: `/capability/${c.id}`,
+      official_url: '',
+      segments: '',
+    });
+  }
+  for (const f of builtFeatures.values()) {
+    searchDocs.push({
+      id: `feature:${f.id}`,
+      type: 'feature',
+      title: f.name,
+      text: `${f.product_short} ${f.product_name} ${f.summary} ${f.stages.join(' ')}`,
+      aliases: f.id,
+      tags: (f.tags ?? []).join(' '),
+      route: `/feature/${f.product}/${f.id.split('/')[1]}`,
+      official_url: f.docs_url,
+      segments: '',
+    });
+  }
+  for (const d of builtDemos.values()) {
+    searchDocs.push({
+      id: `demo:${d.id}`,
+      type: 'demo',
+      title: d.title,
+      text: `${d.proof} ${d.environment.needs}`,
+      aliases: '',
+      tags: (d.tags ?? []).join(' '),
+      route: `/demo/${d.id}`,
+      official_url: d.sources?.[0] ?? '',
+      segments: '',
+    });
+  }
+  for (const c of builtControls.values()) {
+    const fw = store.frameworks.get(c.framework);
+    const aliasPairs = (fw?.data.aliases ?? []).map((a) => `${a} ${c.key}`);
+    aliasPairs.push(`${c.framework} ${c.key}`, c.id);
+    searchDocs.push({
+      id: `control:${c.id}`,
+      type: 'control',
+      title: `${c.framework_name} ${c.key} — ${c.title}`,
+      text: `${c.title} ${c.hub} ${c.resolution}`,
+      aliases: aliasPairs.join(' | '),
+      tags: '',
+      route: `/control/${c.framework}/${encodeURIComponent(c.key)}`,
+      official_url: fw?.data.url ?? '',
+      segments: '',
+    });
+  }
+  for (const r of allRegulationsList) {
+    searchDocs.push({
+      id: `regulation:${r.id}`,
+      type: 'regulation',
+      title: r.name,
+      text: `${r.region} ${r.segments.join(' ')} ${r.hubs.join(' ')}`,
+      aliases: (r.aliases ?? []).join(' | '),
+      tags: (r.tags ?? []).join(' '),
+      route: `/regulation/${r.region}/${r.id.split('/')[1]}`,
+      official_url: r.url,
+      segments: r.segments.join(','),
+    });
+  }
+  for (const t of store.topics.values()) {
+    searchDocs.push({
+      id: `topic:${t.id}`,
+      type: 'topic',
+      title: t.data.name,
+      text: t.data.summary,
+      aliases: '',
+      tags: (t.data.tags ?? []).join(' '),
+      route: `/topic/${t.id}`,
+      official_url: '',
+      segments: '',
+    });
+  }
+  for (const n of sortedNews) {
+    searchDocs.push({
+      id: `news:${n.id}`,
+      type: 'news',
+      title: n.data.title,
+      text: `${n.data.what_happened} ${n.data.why_customers_care} ${n.data.talk_track_30s}`,
+      aliases: (n.data.cves ?? []).join(' | '),
+      tags: (n.data.tags ?? []).join(' '),
+      route: `/news/${n.id}`,
+      official_url: n.data.sources[0] ?? '',
+      segments: (n.data.segments ?? []).join(','),
+    });
+  }
+  for (const cve of builtCves.values()) {
+    const aliases = [cve.id, ...(cve.name ? [cve.name] : []), cve.component_label, cve.component];
+    searchDocs.push({
+      id: `cve:${cve.id}`,
+      type: 'cve',
+      title: cve.name ? `${cve.id} (${cve.name})` : cve.id,
+      text: `${cve.summary} ${cve.component_label}`,
+      aliases: aliases.join(' | '),
+      tags: (cve.tags ?? []).join(' '),
+      route: `/cve/${cve.id}`,
+      official_url: cve.sources[0] ?? '',
+      segments: '',
+    });
+  }
+  for (const term of builtTerms) {
+    searchDocs.push({
+      id: `term:${term.id}`,
+      type: 'term',
+      title: term.term,
+      text: term.definition,
+      aliases: (term.aliases ?? []).join(' | '),
+      tags: (term.tags ?? []).join(' '),
+      route: `/glossary/${term.id}`,
+      official_url: '',
+      segments: '',
+    });
+  }
+  for (const res of builtResources) {
+    searchDocs.push({
+      id: `resource:${res.id}`,
+      type: 'resource',
+      title: res.title,
+      text: res.read_this_if,
+      aliases: res.kind,
+      tags: (res.tags ?? []).join(' '),
+      route: `/resources`,
+      official_url: res.url,
+      segments: '',
+    });
+  }
+
+  const miniSearch = new MiniSearch({
+    fields: ['title', 'aliases', 'tags', 'text'],
+    storeFields: ['title', 'type', 'route', 'official_url', 'segments', 'text'],
+  });
+  miniSearch.addAll(searchDocs);
+  writeOutJson('search-index.json', miniSearch.toJSON());
+
+  // 21. RSS feed (rss.xml)
+  const siteBase = repoMeta.repoUrl ? `${repoMeta.repoUrl}` : 'https://localhost';
+  const rssItems = sortedNews
+    .map(
+      (n) => `    <item>
+      <title>${escapeXml(n.data.title)}</title>
+      <link>${escapeXml(`${siteBase}#/news/${n.id}`)}</link>
+      <guid>${escapeXml(n.id)}</guid>
+      <pubDate>${new Date(`${n.data.date}T00:00:00Z`).toUTCString()}</pubDate>
+      <description>${escapeXml(n.data.talk_track_30s)}</description>
+    </item>`,
+    )
+    .join('\n');
+  const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Security Prep Kit Pulse</title>
+    <link>${escapeXml(siteBase)}</link>
+    <description>Security news mapped to Red Hat answers.</description>
+    <lastBuildDate>${new Date(builtIso).toUTCString()}</lastBuildDate>
+${rssItems}
+  </channel>
+</rss>
+`;
+  writeOutText('rss.xml', rssXml);
+
+  // 22. Debug graph.json (build-spec section 8 contract)
+  const mapToObj = (m, fn = (v) => v) => {
+    const out = {};
+    for (const [k, v] of [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+      out[k] = fn(v);
+    }
+    return out;
+  };
+  const graph = {
+    meta: {
+      schema_version: SCHEMA_VERSION,
+      built: builtIso,
+      commit: repoMeta.commit,
+      repo_url: repoMeta.repoUrl,
+      branch: repoMeta.branch,
+    },
+    vocab: store.vocab,
+    segments: mapToObj(store.segments, (r) => ({ ...r.data, file: r.file })),
+    audiences: mapToObj(store.audiences, (r) => ({ ...r.data, file: r.file })),
+    products: mapToObj(store.products, (r) => ({ ...r.data, file: r.file })),
+    features: mapToObj(builtFeatures),
+    labs: mapToObj(builtLabs),
+    hubs: mapToObj(store.hubs, (r) => ({ ...r.data, file: r.file })),
+    frameworks: mapToObj(store.frameworks, (r) => ({ ...r.data, file: r.file })),
+    controls: mapToObj(builtControls),
+    regulations: mapToObj(builtRegulations),
+    capabilities: mapToObj(builtCapSummaries),
+    gaps: mapToObj(builtGaps),
+    demos: mapToObj(builtDemos),
+    manual_rules: Object.fromEntries(store.manual_rules.map((m) => [m.entry.rule, m.entry])),
+    tracks: mapToObj(store.tracks, (r) => {
+      const qs = (questionsByTrack.get(r.id) ?? []).map((q) => q.id);
+      const stSet = new Set();
+      for (const q of questionsByTrack.get(r.id) ?? []) for (const s of q.stages) stSet.add(s);
+      return {
+        ...r.data,
+        questions: qs,
+        stages: [...stSet].sort((a, b) => (stageIndex.get(a) ?? 99) - (stageIndex.get(b) ?? 99)),
+        file: r.file,
+      };
+    }),
+    questions: mapToObj(builtQuestions, (q) => ({
+      text: q.text,
+      answer: q.answer,
+      intent: q.intent,
+      capabilities: q.capabilities,
+      features: q.features.map((f) => f.id),
+      stages: q.stages,
+      controls: q.controls.map((c) => ({ id: c.id, resolution: c.resolution })),
+      demos: q.demos.map((d) => d.id),
+      segments: q.segments ?? [],
+      segment_notes: q.segment_notes ?? {},
+      owner: q.owner,
+      status: q.status,
+      ...(q.reviewed ? { reviewed: q.reviewed } : {}),
+      file: q.file,
+    })),
+    topics: mapToObj(store.topics, (r) => ({ ...r.data, file: r.file })),
+    terms: Object.fromEntries(builtTerms.map((t) => [t.id, t])),
+    resources: Object.fromEntries(builtResources.map((r) => [r.id, r])),
+    cves: mapToObj(builtCves),
+    news: mapToObj(store.news, (r) => ({ ...r.data, file: r.file })),
+    rules: mapToObj(store.co_rules),
+    techniques: mapToObj(store.mitre),
+    vex: mapToObj(store.vex, (v) => v.data),
+  };
+  writeOutJson('graph.json', graph);
+
+  // 23. Meta (meta.json) — written last so data_size_bytes reflects the full release
+  const counts = {
+    segments: store.segments.size,
+    audiences: store.audiences.size,
+    products: store.products.size,
+    features: store.features.size,
+    capabilities: store.capabilities.size,
+    tracks: store.tracks.size,
+    questions: store.questions.size,
+    demos: store.demos.size,
+    frameworks: store.frameworks.size,
+    controls: builtControls.size,
+    regulations: store.regulations.size,
+    topics: store.topics.size,
+    terms: store.terms.size,
+    resources: store.resources.size,
+    news: store.news.size,
+    cves: store.cves.size,
+  };
+  const metaPayload = {
+    schema_version: SCHEMA_VERSION,
+    built: builtIso,
+    commit: repoMeta.commit,
+    repo_url: repoMeta.repoUrl,
+    branch: repoMeta.branch,
+    counts,
+    data_size_bytes: totalBytes,
+  };
+  writeOutJson('meta.json', metaPayload);
+
+  if (totalBytes > dataBudgetBytes) {
+    throw new Error(
+      `Built data size (${totalBytes} bytes) exceeds budget (${dataBudgetBytes} bytes).`,
+    );
+  }
+
+  if (!quiet) {
+    console.log(
+      `Built data release into ${path.relative(ROOT, outDir)} (${(totalBytes / 1024).toFixed(1)} KB, ${Object.values(counts).reduce((a, b) => a + b, 0)} nodes, ${searchDocs.length} search docs).`,
+    );
+  }
+
+  return { totalBytes, counts, unmappedCoFrameworks: [...unmappedCoFrameworks], warnings: val.warnings };
+}
+
+// CLI entry point
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  let contentDir = path.join(ROOT, 'content');
+  let importedDir = path.join(ROOT, 'imported');
+  let outDir = path.join(ROOT, 'site', 'public', 'data');
+  let checkIssueForm = true;
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--content' && args[i + 1]) {
+      contentDir = path.resolve(args[++i]);
+      checkIssueForm = false;
+    } else if (args[i] === '--imported' && args[i + 1]) {
+      importedDir = path.resolve(args[++i]);
+    } else if (args[i] === '--out' && args[i + 1]) {
+      outDir = path.resolve(args[++i]);
+    }
+  }
+  buildData({ contentDir, importedDir, outDir, checkIssueForm });
+}

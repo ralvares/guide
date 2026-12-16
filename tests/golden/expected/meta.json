@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "built": "2026-12-16T00:00:00.000Z",
+  "commit": "golden0",
+  "repo_url": "https://github.com/example/security-prep-kit",
+  "branch": "main",
+  "counts": {
+    "segments": 6,
+    "audiences": 9,
+    "products": 7,
+    "features": 15,
+    "capabilities": 12,
+    "tracks": 12,
+    "questions": 5,
+    "demos": 3,
+    "frameworks": 2,
+    "controls": 4,
+    "regulations": 1,
+    "topics": 2,
+    "terms": 3,
+    "resources": 1,
+    "news": 2,
+    "cves": 1
+  },
+  "data_size_bytes": 407502
+}

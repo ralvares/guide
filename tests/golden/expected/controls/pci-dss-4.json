@@ -1,0 +1,221 @@
+{
+  "id": "pci-dss-4",
+  "file": "tests/golden/input/content/compliance/frameworks/pci-dss-4/_framework.yaml",
+  "owner": "jdoe",
+  "status": "draft",
+  "name": "PCI DSS v4.0.1",
+  "version": "4.0.1",
+  "publisher": "PCI Security Standards Council",
+  "url": "https://www.pcisecuritystandards.org/document_library/",
+  "aliases": [
+    "PCI",
+    "PCI DSS",
+    "PCI DSS 4"
+  ],
+  "controls": [
+    {
+      "id": "pci-dss-4:11.3",
+      "key": "11.3",
+      "title": "External and internal vulnerabilities are regularly identified, prioritized, and addressed",
+      "hub": "vulnerability-management",
+      "hub_name": "Continuous vulnerability management",
+      "relation": "intersects",
+      "resolution": "process",
+      "other_controls": [
+        {
+          "id": "nist-800-53-r5:RA-5",
+          "framework": "nist-800-53-r5",
+          "framework_name": "NIST SP 800-53 Rev 5",
+          "key": "RA-5",
+          "title": "Vulnerability Monitoring and Scanning",
+          "hub": "vulnerability-management",
+          "relation": "equal",
+          "resolution": "automatic"
+        },
+        {
+          "id": "nist-800-53-r5:SI-2",
+          "framework": "nist-800-53-r5",
+          "framework_name": "NIST SP 800-53 Rev 5",
+          "key": "SI-2",
+          "title": "Flaw Remediation",
+          "hub": "vulnerability-management",
+          "relation": "equal",
+          "resolution": "process"
+        }
+      ],
+      "regulations": [
+        {
+          "id": "eu/dora",
+          "file": "tests/golden/input/content/compliance/regulations/eu/dora.yaml",
+          "owner": "jdoe",
+          "status": "draft",
+          "region": "eu",
+          "name": "Digital Operational Resilience Act (DORA)",
+          "segments": [
+            "fsi"
+          ],
+          "hubs": [
+            "vulnerability-management"
+          ],
+          "resolution": "process",
+          "url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
+          "aliases": [
+            "DORA"
+          ]
+        }
+      ],
+      "rules": [],
+      "capabilities": [
+        {
+          "id": "exploitability-analysis",
+          "name": "Exploitability analysis",
+          "coverage": "partial"
+        },
+        {
+          "id": "impact-search",
+          "name": "Impact search",
+          "coverage": "partial"
+        },
+        {
+          "id": "minimal-base-images",
+          "name": "Minimal base images",
+          "coverage": "partial"
+        },
+        {
+          "id": "platform-vulnerability-management",
+          "name": "Platform vulnerability management",
+          "coverage": "partial"
+        },
+        {
+          "id": "risk-based-prioritization",
+          "name": "Risk-based prioritization",
+          "coverage": "partial"
+        }
+      ],
+      "questions": [
+        {
+          "id": "vulnerability-management/what-to-fix-first",
+          "slug": "what-to-fix-first",
+          "track": "vulnerability-management",
+          "text": "We have thousands of CVEs. What do we fix first?"
+        },
+        {
+          "id": "vulnerability-management/new-critical-cve",
+          "slug": "new-critical-cve",
+          "track": "vulnerability-management",
+          "text": "A new critical CVE just dropped. Where are we exposed?"
+        }
+      ]
+    },
+    {
+      "id": "pci-dss-4:6.3",
+      "key": "6.3",
+      "title": "Security vulnerabilities are identified and addressed",
+      "hub": "vulnerability-management",
+      "hub_name": "Continuous vulnerability management",
+      "relation": "intersects",
+      "resolution": "automatic",
+      "other_controls": [
+        {
+          "id": "nist-800-53-r5:RA-5",
+          "framework": "nist-800-53-r5",
+          "framework_name": "NIST SP 800-53 Rev 5",
+          "key": "RA-5",
+          "title": "Vulnerability Monitoring and Scanning",
+          "hub": "vulnerability-management",
+          "relation": "equal",
+          "resolution": "automatic"
+        },
+        {
+          "id": "nist-800-53-r5:SI-2",
+          "framework": "nist-800-53-r5",
+          "framework_name": "NIST SP 800-53 Rev 5",
+          "key": "SI-2",
+          "title": "Flaw Remediation",
+          "hub": "vulnerability-management",
+          "relation": "equal",
+          "resolution": "process"
+        }
+      ],
+      "regulations": [
+        {
+          "id": "eu/dora",
+          "file": "tests/golden/input/content/compliance/regulations/eu/dora.yaml",
+          "owner": "jdoe",
+          "status": "draft",
+          "region": "eu",
+          "name": "Digital Operational Resilience Act (DORA)",
+          "segments": [
+            "fsi"
+          ],
+          "hubs": [
+            "vulnerability-management"
+          ],
+          "resolution": "process",
+          "url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj",
+          "aliases": [
+            "DORA"
+          ]
+        }
+      ],
+      "rules": [
+        {
+          "name": "api-server-api-priority-gate-enabled",
+          "title": "Enable API priority and fairness gate on the API server",
+          "severity": "medium",
+          "manual": false,
+          "remediation": true,
+          "profiles": [
+            "ocp4-pci-dss",
+            "ocp4-moderate"
+          ]
+        }
+      ],
+      "capabilities": [
+        {
+          "id": "exploitability-analysis",
+          "name": "Exploitability analysis",
+          "coverage": "partial"
+        },
+        {
+          "id": "impact-search",
+          "name": "Impact search",
+          "coverage": "partial"
+        },
+        {
+          "id": "minimal-base-images",
+          "name": "Minimal base images",
+          "coverage": "partial"
+        },
+        {
+          "id": "platform-vulnerability-management",
+          "name": "Platform vulnerability management",
+          "coverage": "partial"
+        },
+        {
+          "id": "risk-based-prioritization",
+          "name": "Risk-based prioritization",
+          "coverage": "partial"
+        }
+      ],
+      "questions": [
+        {
+          "id": "vulnerability-management/what-to-fix-first",
+          "slug": "what-to-fix-first",
+          "track": "vulnerability-management",
+          "text": "We have thousands of CVEs. What do we fix first?"
+        },
+        {
+          "id": "vulnerability-management/new-critical-cve",
+          "slug": "new-critical-cve",
+          "track": "vulnerability-management",
+          "text": "A new critical CVE just dropped. Where are we exposed?"
+        }
+      ]
+    }
+  ],
+  "scannable_by": [
+    "ocp4-pci-dss",
+    "ocp4-pci-dss-node"
+  ]
+}

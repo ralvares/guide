@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../schemas/audience.schema.json
+name: Director or head of platform / IT
+group: executive
+cares_about:
+  - Delivery speed
+  - Operational cost and team effort
+  - Vendor consolidation and outages avoided
+speak_in: "[FIXTURE] speak_in"
+avoid: "[FIXTURE] avoid"
+first_demo_minutes: 5
+owner: jdoe
+status: draft
+x-fixture: true

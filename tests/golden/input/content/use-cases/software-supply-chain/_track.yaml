@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schemas/track.schema.json
+order: 3
+name: Software Supply Chain
+quote: I'm afraid of malicious images or libraries.
+primer: "Attackers increasingly go after the factory instead of the product: a poisoned library, a hijacked build, a
+  swapped image in the registry. Supply chain security answers three questions about every artifact: *what is in it*
+  (SBOM), *who built it and how* (provenance, signatures), and *is it allowed to run here* (policy at deploy time)."
+owner: jdoe
+status: draft

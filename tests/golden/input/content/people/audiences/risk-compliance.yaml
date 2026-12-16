@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../schemas/audience.schema.json
+name: Risk, compliance and audit
+group: manager
+cares_about:
+  - Evidence and control coverage
+  - Audit findings
+  - Continuous compliance
+speak_in: "[FIXTURE] speak_in"
+avoid: "[FIXTURE] avoid"
+owner: jdoe
+status: draft
+x-fixture: true

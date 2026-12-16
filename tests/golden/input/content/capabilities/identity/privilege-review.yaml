@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Privilege review
+concept: Inspect effective permissions for users, groups and service accounts across clusters and verify administrative
+  access against an approved allow-list.
+features:
+  - rhacs/privilege-view
+  - compliance-operator/cluster-admin-allow-list
+labs:
+  - rbac-built-in-roles
+owner: jdoe
+status: draft

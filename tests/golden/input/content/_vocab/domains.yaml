@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../schemas/vocab-domains.schema.json
+- key: visibility
+  label: Visibility
+  description: Workload, image, SBOM and network flow visibility.
+- key: vulnerability
+  label: Vulnerability
+  description: Scanning, prioritization, exploitability and remediation.
+- key: supply-chain
+  label: Supply chain
+  description: Signing, provenance, trusted bases and policy gates.
+- key: network
+  label: Network
+  description: Segmentation, egress control and network policies.
+- key: identity
+  label: Identity
+  description: Authentication, RBAC, service accounts and workload identity.
+- key: secrets
+  label: Secrets
+  description: Secret storage, external vault sync and certificate automation.
+- key: detection
+  label: Detection
+  description: Runtime threat detection, baselines and forensics.
+- key: compliance
+  label: Compliance
+  description: Benchmark scanning, continuous compliance and evidence.
+- key: governance
+  label: Governance
+  description: Multi-cluster policy distribution and drift control.
+- key: platform
+  label: Platform
+  description: Host OS, SCCs, profiles, file integrity and TLS hardening.
+- key: data-protection
+  label: Data protection
+  description: Encryption in transit, at rest, post-quantum and confidential computing.
+- key: resilience
+  label: Resilience
+  description: Declarative rebuild, backup and disaster recovery.

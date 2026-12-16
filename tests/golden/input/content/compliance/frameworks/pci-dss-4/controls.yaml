@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../../schemas/controls.schema.json
+- key: "6.3"
+  title: Security vulnerabilities are identified and addressed
+  hub: vulnerability-management
+  relation: intersects
+- key: "11.3"
+  title: External and internal vulnerabilities are regularly identified, prioritized, and addressed
+  hub: vulnerability-management
+  relation: intersects
