@@ -53,12 +53,13 @@ One single skill handles every task in this repository:
      | **Red Hat Security Blog** | `https://www.redhat.com/en/blog/channel/security` | Security Signals, DORA/NIS2/CRA/EU AI Act positioning, PQC, Digital Sovereignty, OpenShell, AI Defense-in-Depth, RHACS/OpenShift deep dives |
      | **Red Hat Developer — Security** | `https://developers.redhat.com/topics/security` | Hands-on guides & announcements for RHDA, Lightwell + Mend Renovate automation, Konflux/RHADS-SSC, OpenShift security patterns |
      | **Red Hat Hardened Images Catalog** | `https://images.redhat.com/` | Minimal, continuously rebuilt Hardened Images catalog & attack-surface reduction |
+     | **Red Hat Trusted Libraries Index** | `https://packages.redhat.com/trusted-libraries` | Curated built-from-source open-source packages (starting with Python `pip`/`uv`, SLSA Level 3 + SBOMs, Tech Preview) |
      | **Red Hat Lightwell** | `https://www.redhat.com/en/lightwell` | Pinned-version SLSA L3 backported open-source remediation, Lightwell Lens SBOM/VEX, Clearinghouse & Renovate presets |
      | **Red Hat CSAF 2.0 VEX Feeds** | `https://security.access.redhat.com/data/csaf/v2/vex/<yyyy>/<cve-lowercase>.json` | Official machine-readable per-product CVE verdicts (NEVER rely on empty SPA CVE HTML pages!) |
      | **Red Hat Product Security & PQC** | `https://access.redhat.com/security/pqc/` & `https://access.redhat.com/security/security-updates/` | Post-quantum cryptography readiness & official security bulletins |
      | **Official Red Hat Upstream/Docs Repos** | `github.com/openshift/openshift-docs`, `github.com/stolostron/rhacm-docs`, `github.com/ComplianceAsCode/content` | Structured `.adoc` release notes & Compliance Operator SCAP/OCP rule catalogs |
 
-   - **Hard-Coded Official Red Hat Product Documentation Registry (All 33 In-Scope Products — OpenShift-Only):**
+   - **Hard-Coded Official Red Hat Product Documentation Registry (All 34 In-Scope Products — OpenShift-Only):**
      - **Core Platform (1):**
        - **Red Hat OpenShift Container Platform (`ocp`)**: `https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index`
      - **Included OpenShift Operators (16 — no extra SKU):**
@@ -78,7 +79,7 @@ One single skill handles every task in this repository:
        - **Red Hat OpenShift Virtualization (`openshift-virtualization`)**: `https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/index`
        - **OpenShift Sandboxed Containers (`sandboxed-containers`)**: `https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/`
        - **Red Hat build of Trustee (`trustee`)**: `https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/`
-     - **OpenShift-Based Add-On Products (16):**
+     - **OpenShift-Based Add-On Products (17):**
        - **Red Hat Advanced Cluster Security (`rhacs`)**: `https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/`
        - **Red Hat Advanced Cluster Management (`acm`)**: `https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0`
        - **Red Hat Quay (`quay`)**: `https://docs.redhat.com/en/documentation/red_hat_quay/`
@@ -89,6 +90,7 @@ One single skill handles every task in this repository:
        - **Red Hat Conforma (`conforma`)**: `https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.8/html/managing_compliance_with_conforma/conforma-for-rhads_conforma-rhads`
        - **Red Hat Developer Hub (`rhdh`)**: `https://docs.redhat.com/en/documentation/red_hat_developer_hub/`
        - **Red Hat Hardened Images (`hardened-images`)**: `https://images.redhat.com/`
+       - **Red Hat Trusted Libraries (`trusted-libraries`)**: `https://packages.redhat.com/trusted-libraries`
        - **Red Hat Lightwell (`lightwell`)**: `https://www.redhat.com/en/lightwell`
        - **Red Hat OpenShift AI (`openshift-ai`)**: `https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest`
        - **Red Hat Connectivity Link / Kuadrant (`connectivity-link`)**: `https://docs.redhat.com/en/documentation/red_hat_connectivity_link/`
@@ -181,7 +183,7 @@ When asked to check latest versions, refresh docs, or generate "What's new" for 
 ## Quality Bar Checklist (Match This Bar on Every Contribution)
 
 Before finishing any track, product, Q&A, lab, or Pulse briefing, verify every item meets this exact quality standard:
-- **Scope:** Strictly OpenShift-based Red Hat security & AI portfolio (OpenShift, 16 Included Operators, RHACS, RHACM, Quay, RHTAS, RHTPA, Red Hat Dependency Analytics [RHDA], Red Hat Advanced Developer Suite — Software Supply Chain [RHADS-SSC / Konflux downstream], Conforma, Red Hat Lightwell + Mend Renovate presets, Red Hat Hardened Images [`https://images.redhat.com/`], OpenShift AI / OpenShell / TrustyAI, Red Hat Connectivity Link / Kuadrant, Keycloak, RHCS, Lightspeed, RHDH). **Do NOT add standalone RHEL or Ansible product entries.**
+- **Scope:** Strictly OpenShift-based Red Hat security & AI portfolio (OpenShift, 16 Included Operators, RHACS, RHACM, Quay, RHTAS, RHTPA, Red Hat Dependency Analytics [RHDA], Red Hat Advanced Developer Suite — Software Supply Chain [RHADS-SSC / Konflux downstream], Conforma, Red Hat Trusted Libraries [`https://packages.redhat.com/trusted-libraries`], Red Hat Lightwell + Mend Renovate presets, Red Hat Hardened Images [`https://images.redhat.com/`], OpenShift AI / OpenShell / TrustyAI, Red Hat Connectivity Link / Kuadrant, Keycloak, RHCS, Lightspeed, RHDH). **Do NOT add standalone RHEL or Ansible product entries.**
 - **Conversation Track (`_track.yaml`) depth:** Every track MUST include a plain-English `primer` with analogy, 3-part `story`, **4–5 sharp `discovery` questions** (`ask`, `listen_for`, valid `leads_to`), **4–5 realistic customer `objections`** (with honest, modular replies — never falsely bundling optional add-ons with built-in OpenShift), industry `segment_notes`, honest `gaps`, and self-contained `labs`.
 - **Modular Per-Product Q&As (`questions/*.yaml`):** Write jargon-free `say_it_like_this` ("In plain English") and `answer` clearly separating **OpenShift built-in / included operators (no extra SKU)** from **optional add-on products**. Customers may use another vendor scanner (not RHACS) and toggle products off in the UI — never write monolithic bundled claims.
 - **Transparent Full Compliance Blueprint (`hubs/*.yaml` & `capabilities/*.yaml`):** Every hub defines `customer_responsibility:` (shared-responsibility boundary), and every capability hub mapping includes a crisp `coverage_note:` stating what this capability contributes inside the combined platform blueprint.

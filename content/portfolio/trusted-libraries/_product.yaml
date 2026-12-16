@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Red Hat Trusted Libraries
+short: Trusted Libraries
+summary: >-
+  Curated, built-from-source open-source package index (starting with Python via pip/uv at
+  packages.redhat.com/trusted-libraries) produced in Red Hat's hardened Konflux build factory with SLSA Level 3
+  provenance, cryptographic signatures, and SBOMs.
+upstream:
+  - Konflux
+  - Sigstore
+docs: https://packages.redhat.com/trusted-libraries
+sku:
+  offerings:
+    - Red Hat Advanced Developer Suite
+    - Red Hat Trusted Libraries
+  notes: Technology Preview starting with curated Python packages (such as NumPy, Pandas, and Flask) built from source with SLSA Level 3 attestations and SBOMs.
+links:
+  - type: docs
+    title: Red Hat Trusted Libraries Index (packages.redhat.com)
+    url: https://packages.redhat.com/trusted-libraries
+  - type: blog
+    title: Red Hat Developer — Security Topics
+    url: https://developers.redhat.com/topics/security
+owner: ralvares
+status: draft
+tier: add-on-product

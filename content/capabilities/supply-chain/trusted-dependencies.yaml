@@ -6,6 +6,7 @@ concept: >-
 features:
   - rhda/ide-and-ci-dependency-analysis
   - tpa/vex-analysis
+  - trusted-libraries/curated-slsa-package-index
   - lightwell/backported-remediation
   - lightwell/lightwell-lens-sbom-vex
   - lightwell/lightwell-clearinghouse

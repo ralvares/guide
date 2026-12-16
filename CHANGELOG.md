@@ -4,7 +4,9 @@ Living record of implemented architecture, content, skills, and UX milestones.
 
 ---
 
-## 2026-12-16 (v1.8) — Track & Prep Builder UX Overhaul (Working Customer Stack Filter, Active-Only Lifecycle Flow & Decluttered Q&A)
+## 2026-12-16 (v1.8) — Track & Prep Builder UX Overhaul + Red Hat Trusted Libraries (`packages.redhat.com/trusted-libraries`)
+
+- **Added Red Hat Trusted Libraries** (`content/portfolio/trusted-libraries/`): Full product entry, `curated-slsa-package-index` feature (`tech-preview` — curated built-from-source Python packages via `pip`/`uv` from Red Hat's hardened Konflux factory with SLSA Level 3 provenance and SBOMs), verbose `releases.yaml`, wired into `trusted-dependencies` capability & `are-open-source-libraries-safe` Q&A, added official resource (`packages.redhat.com/trusted-libraries`), and locked into the hard-coded 34-product registry in [SKILL.md](skills/security-prep-kit/SKILL.md) and [\_sources.yaml](content/pulse/_sources.yaml).
 
 - **Customer Stack Filter Actually Filters Everything Live** ([TrackPage.tsx](site/src/pages/TrackPage.tsx), [PrepBuilderPage.tsx](site/src/pages/PrepBuilderPage.tsx)):
   - Moved the **Customer stack** bar to the top of the Track workspace so switching between `All Red Hat stack` and `OpenShift + Included Operators only` (or toggling any individual product) updates **all tabs live** (`1. Learn the basics`, `3. Customer Q&A`, and `4. Show & prove`) and clearly highlights the active preset button.

@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../schemas/resource.schema.json
+title: Red Hat Trusted Libraries Package Index (packages.redhat.com)
+url: https://packages.redhat.com/trusted-libraries
+read_this_if: >-
+  You want curated, built-from-source open-source packages (starting with Python via pip/uv in Tech Preview)
+  with SLSA Level 3 build attestations and SBOMs from Red Hat's hardened Konflux build factory.
+topics:
+  - software-supply-chain-attacks
+  - ai-found-vulnerabilities
+tracks:
+  - software-supply-chain
+  - ai-and-model-security
+audiences:
+  - developer
+  - devsecops-engineer
+  - security-architect
+owner: ralvares
+status: draft
