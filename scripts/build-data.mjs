@@ -1011,19 +1011,28 @@ export function buildData({
   writeOutJson('glossary.json', { terms: builtTerms });
   writeOutJson('resources.json', { resources: builtResources });
 
-  const contributingPath = path.join(ROOT, 'CONTRIBUTING.md');
-  const readmePath = path.join(ROOT, 'README.md');
+  const localRoot = path.dirname(contentDir);
+  const contributingPath = fs.existsSync(path.join(localRoot, 'CONTRIBUTING.md'))
+    ? path.join(localRoot, 'CONTRIBUTING.md')
+    : fixedMeta
+      ? ''
+      : path.join(ROOT, 'CONTRIBUTING.md');
+  const readmePath = fs.existsSync(path.join(localRoot, 'README.md'))
+    ? path.join(localRoot, 'README.md')
+    : fixedMeta
+      ? ''
+      : path.join(ROOT, 'README.md');
   writeOutJson('pages/contribute.json', {
     title: 'Contribute',
     file: 'CONTRIBUTING.md',
-    markdown: fs.existsSync(contributingPath)
+    markdown: contributingPath && fs.existsSync(contributingPath)
       ? fs.readFileSync(contributingPath, 'utf8')
-      : '# Contributing\n\nContribution guide coming in step 8.\n',
+      : '# Contributing\n',
   });
   writeOutJson('pages/journey.json', {
     title: 'How the kit works',
     file: 'README.md',
-    markdown: fs.existsSync(readmePath) ? fs.readFileSync(readmePath, 'utf8') : '# Security Prep Kit\n',
+    markdown: readmePath && fs.existsSync(readmePath) ? fs.readFileSync(readmePath, 'utf8') : '# Security Prep Kit\n',
   });
 
   // 18. Today (today.json)
