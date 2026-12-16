@@ -4,6 +4,18 @@ Living record of implemented architecture, content, skills, and UX milestones.
 
 ---
 
+## 2026-12-16 (v1.4) — Modular Per-Product Q&A Architecture & Live "Customer Stack" Product Filter
+
+- **Live "Customer Stack" Product Filter (`3. Customer Q&A` & `#/prep`)**: Added interactive per-product toggle chips and quick presets (**All Red Hat stack** vs. **OpenShift + Included Operators only**) inside [TrackPage.tsx](site/src/pages/TrackPage.tsx) and [PrepBuilderPage.tsx](site/src/pages/PrepBuilderPage.tsx) so SAs can exclude any product a customer does not use (e.g. excluding RHACS when the customer uses another scanner) and immediately see active vs. excluded coverage.
+- **Modular Per-Product Breakdown (`ProductBreakdown.tsx`)**: Created [ProductBreakdown.tsx](site/src/components/ProductBreakdown.tsx) so every Q&A shows clean, separate per-product cards grouped by tier (**Core Platform**, **Included Operator**, **Add-on Product**) with dynamic **Partial stack coverage** alerts whenever an optional product is excluded — zero YAML duplication.
+- **Strictly Product-Scoped Q&As on Product Pages (`#/product/:id`)**: Updated [scripts/build-data.mjs](scripts/build-data.mjs), [product-page.schema.json](schemas/built/product-page.schema.json), and [EntityDetailPages.tsx](site/src/pages/EntityDetailPages.tsx) so opening a specific product (such as Network Observability) shows **how that specific product addresses each question** first, keeping companion products cleanly separated as optional chips.
+- **Modular Problem-First Q&A Prose**: Rewrote 12 blended multi-product Q&As (starting with `prove-segmentation-auditor`) to cleanly separate built-in OpenShift / included operators from optional add-ons, and codified the rule into [skills/security-prep-kit/SKILL.md](skills/security-prep-kit/SKILL.md).
+- **Live CSAF 2.0 VEX for `CVE-2026-31431` (Copy Fail) & Cleaner Today Sidebar**:
+  - Pulled the live official Red Hat CSAF 2.0 VEX JSON (`https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-31431.json`) into `imported/vex/2026/CVE-2026-31431.yaml` (**62 live product verdicts**, replacing the old `found: false` stub), upgraded [CveCard.tsx](site/src/components/CveCard.tsx) to automatically display prioritized VEX entries + link directly to the official CSAF 2.0 VEX JSON, and updated [skills/security-prep-kit/SKILL.md](skills/security-prep-kit/SKILL.md) to always use CSAF 2.0 VEX JSON files instead of SPA HTML CVE pages.
+  - Removed **"One thing a day"** and **"CVEs in the news"** from the [TodayPage.tsx](site/src/pages/TodayPage.tsx) sidebar, keeping and expanding **Topics** from 7 → **13 curated security topics**.
+
+---
+
 ## 2026-12-16 (v1.3) — Rebrand to Red Hat Security Field Guide, Supercharged 7-Deck Flashcards, Plain-English Simplification & Transparent Coverage Explanations
 
 - **Brand Refresh (`Red Hat Security Field Guide`) & `"In plain English"`**: Renamed the portal masthead, PWA manifest, and title to **Red Hat Security Field Guide** and replaced `"Say it like this"` with **`In plain English`**, rewriting jargon-heavy callouts across 12 questions into clear everyday language.

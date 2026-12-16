@@ -1,12 +1,16 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: We had an incident. Can we reconstruct what happened?
-answer: ACS captures exact process arguments and parent process trees per violation, OpenShift API audit logs show who
-  changed what and when, and NetObserv preserves network flow history.
+answer: "Incident forensics works in modular layers depending on what you
+  enable: OpenShift API audit logs (built in) record every cluster user action,
+  Network Observability (included with OpenShift) captures flow and packet-drop
+  logs, and Red Hat Advanced Cluster Security (ACS, optional add-on) adds deep
+  container process trees and command arguments."
 capabilities:
   - investigation-trail
 intent: how-to-prove
-say_it_like_this: Even if the attacker deletes the pod, the process tree, user audit trail and network flows are already
-  preserved for your SOC.
+say_it_like_this: OpenShift records every user action and network flow out of
+  the box — and if you add RHACS, you also get the exact process timeline inside
+  every container to replay what happened step by step.
 variants:
   - container forensics incident reconstruction
   - investigate compromised pod

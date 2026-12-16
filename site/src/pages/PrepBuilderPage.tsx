@@ -30,6 +30,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { MarkdownText } from '../components/MarkdownText';
 import { MaturityLabel } from '../components/MaturityLabel';
+import { ProductBreakdown } from '../components/ProductBreakdown';
 import { SolutionLayersCard, type SolutionLayers } from '../components/SolutionLayersCard';
 import { useApp } from '../lib/context';
 import { loadTrackPage } from '../lib/data';
@@ -51,6 +52,7 @@ export function PrepBuilderPage() {
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
   const [setupExpanded, setSetupExpanded] = useState(true);
+  const [excludedProducts, setExcludedProducts] = useState<Set<string>>(() => new Set());
 
   const toggleTrack = (id: string) => {
     setSelectedTracks((prev) => {
@@ -99,6 +101,36 @@ export function PrepBuilderPage() {
 
   const applyPreset = (ids: string[]) => {
     setAudiences(ids.filter((id) => audienceMap.has(id)));
+  };
+
+  // Unique products across selected tracks for live Customer Stack filtering
+  const stackProducts = useMemo(() => {
+    const map = new Map<string, { id: string; short: string; name: string; tier: string }>();
+    for (const tr of loadedTracks) {
+      for (const q of tr.questions) {
+        for (const f of q.features) {
+          if (!map.has(f.product)) {
+            map.set(f.product, {
+              id: f.product,
+              short: f.product_short,
+              name: f.product_name,
+              tier: f.product_tier ?? 'add-on-product',
+            });
+          }
+        }
+      }
+    }
+    const rank: Record<string, number> = { 'core-platform': 0, 'included-operator': 1, 'add-on-product': 2, 'partner-ecosystem': 3 };
+    return [...map.values()].sort((a, b) => (rank[a.tier] ?? 9) - (rank[b.tier] ?? 9) || a.short.localeCompare(b.short));
+  }, [loadedTracks]);
+
+  const toggleExcludedProduct = (prodId: string) => {
+    setExcludedProducts((prev) => {
+      const next = new Set(prev);
+      if (next.has(prodId)) next.delete(prodId);
+      else next.add(prodId);
+      return next;
+    });
   };
 
   // Helper to synthesize rich per-track battlecard data directly from single-source-of-truth BuiltTrackPage
@@ -510,6 +542,81 @@ export function PrepBuilderPage() {
               </StackItem>
             )}
 
+            {loadedTracks.length > 0 && stackProducts.length > 1 && (
+              <StackItem className="spk-no-print">
+                <Card isCompact>
+                  <CardBody>
+                    <Flex
+                      justifyContent={{ default: 'justifyContentSpaceBetween' }}
+                      alignItems={{ default: 'alignItemsCenter' }}
+                      flexWrap={{ default: 'wrap' }}
+                      spaceItems={{ default: 'spaceItemsSm' }}
+                      style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}
+                    >
+                      <FlexItem>
+                        <strong>{strings.trackPage.customerStack.label}:</strong>
+                      </FlexItem>
+                      <FlexItem>
+                        <Flex spaceItems={{ default: 'spaceItemsXs' }} flexWrap={{ default: 'wrap' }}>
+                          <FlexItem>
+                            <Button
+                              size="sm"
+                              variant={excludedProducts.size === 0 ? 'primary' : 'tertiary'}
+                              onClick={() => setExcludedProducts(new Set())}
+                            >
+                              {strings.trackPage.customerStack.allStack}
+                            </Button>
+                          </FlexItem>
+                          {stackProducts.some((p) => p.tier === 'add-on-product') && (
+                            <FlexItem>
+                              <Button
+                                size="sm"
+                                variant="tertiary"
+                                onClick={() =>
+                                  setExcludedProducts(
+                                    new Set(
+                                      stackProducts
+                                        .filter((p) => p.tier === 'add-on-product' || p.tier === 'partner-ecosystem')
+                                        .map((p) => p.id),
+                                    ),
+                                  )
+                                }
+                              >
+                                {strings.trackPage.customerStack.includedOnly}
+                              </Button>
+                            </FlexItem>
+                          )}
+                        </Flex>
+                      </FlexItem>
+                    </Flex>
+                    <LabelGroup numLabels={24}>
+                      {stackProducts.map((p) => {
+                        const ex = excludedProducts.has(p.id);
+                        const color = ex
+                          ? 'grey'
+                          : p.tier === 'core-platform'
+                            ? 'blue'
+                            : p.tier === 'included-operator'
+                              ? 'green'
+                              : 'orange';
+                        return (
+                          <Label
+                            key={p.id}
+                            isCompact
+                            color={color}
+                            variant={ex ? 'outline' : 'filled'}
+                            onClick={() => toggleExcludedProduct(p.id)}
+                          >
+                            {ex ? `✕ ${p.short}` : `✓ ${p.short}`}
+                          </Label>
+                        );
+                      })}
+                    </LabelGroup>
+                  </CardBody>
+                </Card>
+              </StackItem>
+            )}
+
             {loadedTracks.map((t) => {
               const brief = buildTrackBrief(t);
               return (
@@ -749,18 +856,7 @@ export function PrepBuilderPage() {
                                         )}
                                         {q.features.length > 0 && (
                                           <StackItem>
-                                            <LabelGroup numLabels={6}>
-                                              {q.features.map((f) => (
-                                                <Label
-                                                  key={f.id}
-                                                  isCompact
-                                                  variant="outline"
-                                                  onClick={() => navigate(buildHref(`/product/${f.product}`))}
-                                                >
-                                                  {f.product_short}: {f.name}
-                                                </Label>
-                                              ))}
-                                            </LabelGroup>
+                                            <ProductBreakdown features={q.features} excludedProducts={excludedProducts} />
                                           </StackItem>
                                         )}
                                       </Stack>

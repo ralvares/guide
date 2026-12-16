@@ -999,8 +999,19 @@ export function buildData({
       const prodQuestions = [];
       const trackQuestionCounts = new Map();
       for (const q of builtQuestions.values()) {
-        const usesProd = q.features.some((f) => matchProdIds.has(f.product));
-        if (!usesProd) continue;
+        const ownFeatures = q.features.filter((f) => matchProdIds.has(f.product));
+        if (ownFeatures.length === 0) continue;
+        const companionMap = new Map();
+        for (const f of q.features) {
+          if (matchProdIds.has(f.product) || companionMap.has(f.product)) continue;
+          const cp = store.products.get(f.product);
+          companionMap.set(f.product, {
+            id: f.product,
+            short: f.product_short,
+            name: cp?.data.name ?? f.product_name,
+            ...(cp?.data.tier ? { tier: cp.data.tier } : {}),
+          });
+        }
         const tr = store.tracks.get(q.track);
         prodQuestions.push({
           id: q.id,
@@ -1010,6 +1021,14 @@ export function buildData({
           text: q.text,
           answer: q.answer,
           ...(q.say_it_like_this ? { say_it_like_this: q.say_it_like_this } : {}),
+          product_features: ownFeatures.map((f) => ({
+            id: f.id,
+            name: f.name,
+            summary: f.summary,
+            maturity: f.maturity,
+            docs_url: f.docs_url,
+          })),
+          ...(companionMap.size > 0 ? { companion_products: [...companionMap.values()] } : {}),
         });
         trackQuestionCounts.set(q.track, (trackQuestionCounts.get(q.track) ?? 0) + 1);
       }

@@ -339,6 +339,7 @@ const HIGHLIGHT_KIND_COLOR: Record<string, 'blue' | 'green' | 'purple' | 'orange
 export function ProductDetailPage() {
   const { id = '' } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
   const { buildHref } = useApp();
   const [prod, setProd] = useState<BuiltProductPage | null>(null);
   const [loading, setLoading] = useState(true);
@@ -546,6 +547,32 @@ export function ProductDetailPage() {
                             <AccordionContent>
                               {isOpen && (
                                 <Stack hasGutter>
+                                  {q.product_features && q.product_features.length > 0 && (
+                                    <StackItem>
+                                      <Card isCompact>
+                                        <CardTitle>
+                                          {strings.trackPage.customerStack.productSpecificHeading}: {prod.name}
+                                        </CardTitle>
+                                        <CardBody>
+                                          <List isPlain>
+                                            {q.product_features.map((pf) => (
+                                              <ListItem key={pf.id} style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
+                                                <div>
+                                                  <strong>{pf.name}</strong> <MaturityLabel maturityKey={pf.maturity} />
+                                                </div>
+                                                <div>
+                                                  {pf.summary}{' '}
+                                                  <a href={pf.docs_url} target="_blank" rel="noopener noreferrer" aria-label={pf.name}>
+                                                    <ExternalLinkAltIcon />
+                                                  </a>
+                                                </div>
+                                              </ListItem>
+                                            ))}
+                                          </List>
+                                        </CardBody>
+                                      </Card>
+                                    </StackItem>
+                                  )}
                                   {q.say_it_like_this && (
                                     <StackItem>
                                       <div className="spk-callout">
@@ -553,9 +580,32 @@ export function ProductDetailPage() {
                                       </div>
                                     </StackItem>
                                   )}
-                                  <StackItem>
-                                    <MarkdownText text={q.answer} />
-                                  </StackItem>
+                                  {q.companion_products && q.companion_products.length > 0 && (
+                                    <StackItem>
+                                      <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
+                                        <FlexItem>
+                                          <small>
+                                            <strong>{strings.trackPage.customerStack.oftenPairedWith}:</strong>
+                                          </small>
+                                        </FlexItem>
+                                        <FlexItem>
+                                          <LabelGroup numLabels={10}>
+                                            {q.companion_products.map((cp) => (
+                                              <Label
+                                                key={cp.id}
+                                                isCompact
+                                                variant="outline"
+                                                color={cp.tier === 'core-platform' ? 'blue' : cp.tier === 'included-operator' ? 'green' : 'orange'}
+                                                onClick={() => navigate(buildHref(`/product/${cp.id}`))}
+                                              >
+                                                {cp.name} ({cp.short})
+                                              </Label>
+                                            ))}
+                                          </LabelGroup>
+                                        </FlexItem>
+                                      </Flex>
+                                    </StackItem>
+                                  )}
                                   <StackItem>
                                     <Button
                                       variant="link"

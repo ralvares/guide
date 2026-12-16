@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schemas/topic.schema.json
+name: Zero-Trust Network Segmentation & eBPF
+summary: >-
+  Locking down east-west pod traffic and outbound egress with AdminNetworkPolicies, NetworkPolicies,
+  eBPF packet drop logs (Network Observability), and optional RHACS Network Graph automation.
+owner: ralvares
+status: draft

@@ -1,12 +1,16 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Who actually has cluster-admin today?
-answer: ACS shows every user, group and service account with effective cluster permissions, and a Compliance Operator
-  CustomRule continuously checks cluster-admin bindings against an approved allow-list.
+answer: OpenShift lets you enforce an approved cluster-admin allow-list
+  continuously using the included Compliance Operator (no extra license). If you
+  also use Red Hat Advanced Cluster Security (ACS), it adds a visual
+  effective-permission explorer across every user, group, and service account
+  across all clusters.
 capabilities:
   - privilege-review
 intent: how-to-prove
-say_it_like_this: Most teams cannot answer who holds master keys today — this gives you a live list and alerts the
-  moment someone unauthorized gets added.
+say_it_like_this: OpenShift Compliance Operator continuously checks who holds
+  cluster-admin against an approved list — and RHACS optionally adds a single
+  visual permission view across all your clusters.
 variants:
   - audit cluster admin rolebindings
   - cis 5.1.1 cluster admin allow list

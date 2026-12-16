@@ -1,15 +1,18 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do alerts reach our SOC, SIEM and MITRE ATT&CK workflows?
-answer: ACS forwards structured alerts to Splunk, syslog, webhooks and SOAR
-  playbooks (including Event-Driven Ansible), OpenShift Logging ships audit
-  logs, and capabilities map directly to MITRE ATT&CK for Containers.
+answer: "Every security layer integrates cleanly with your existing SIEM without
+  forcing one bundle: OpenShift Logging forwards cluster audit logs, Network
+  Observability exports network flow events (both included with OpenShift), and
+  Red Hat Advanced Cluster Security (ACS, optional add-on) streams MITRE
+  ATT&CK-mapped runtime alerts via webhook, syslog, or Splunk/Sentinel
+  connectors."
 capabilities:
   - investigation-trail
   - runtime-threat-detection
 intent: how-to-roll-out
-say_it_like_this: Your security team keeps its existing monitoring dashboard —
-  OpenShift and Red Hat Advanced Cluster Security (ACS) automatically stream
-  rich container alerts straight into it.
+say_it_like_this: Your SOC keeps its existing SIEM — OpenShift forwards cluster
+  audit and network logs natively, and RHACS optionally streams rich container
+  runtime alerts into the same dashboard.
 variants:
   - send acs alerts to splunk siem
   - mitre attack containers mapping

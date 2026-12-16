@@ -32,9 +32,10 @@ One single skill handles every task in this repository:
    - **Layer 2 · Architecture & Segmentation:** network zones, multi-cluster / air-gapped topology, Hosted Control Planes, workload isolation.
    - **Layer 3 · Built-in Platform & Included Operators:** OpenShift core features & included operators (no extra SKU).
    - **Layer 4 · Add-on Products & Honest Partner Boundaries:** RHACS, RHACM, Quay, RHTAS, RHTPA, Lightwell, OpenShift AI — and say honestly when a partner (HSM, SIEM, PAM, WAF) or Tech Preview applies.
-4. **Plain English & Everyday Analogies:**
-   - Write for any audience from a non-technical salesperson or CISO down to a Kubernetes platform engineer.
-   - Avoid jargon and marketing adjectives. Use `say_it_like_this:` on questions and `analogy:` on glossary terms & labs.
+4. **Plain English, Modular Per-Product Answers & Honest Coverage (Never Mash Unrelated Products Together):**
+   - Write for any audience from a non-technical salesperson or CISO down to a Kubernetes platform engineer. Avoid jargon and marketing adjectives.
+   - **Never falsely bundle optional products into one monolithic claim:** Customers often use a third-party scanner (instead of RHACS) or want OpenShift + included operators only. In `say_it_like_this` ("In plain English") and `answer`, tell the problem-first end-to-end story clearly distinguishing **OpenShift built-in / included operators (no extra SKU)** from **optional add-on products**. Let the UI's modular `<ProductBreakdown />` and Customer Stack filter show each product's specific role cleanly.
+   - **Explain Partial vs. Full coverage explicitly:** Every `partial` hub mapping in `content/capabilities/` MUST include `coverage_note: "Covered: ... Still needed: ..."` so SAs can always answer *"what is covered and what is missing?"* honestly.
 5. **Red Hat Trusted Content First (Validate & Ground Everything) + Clarifying Questions for Non-Red Hat Sources:**
    - **Always search and validate against official Red Hat trusted publications FIRST:**
      - `https://www.redhat.com/en/blog/channel/security` (Security Signals, DORA, NIS2, EU CRA, PQC, Digital Sovereignty, AI Security, RHACS/OpenShift deep dives)
@@ -98,15 +99,17 @@ When asked to check latest versions, refresh docs, or generate "What's new" for 
 
 ---
 
-## Workflow 3: Add Pulse News & Live Red Hat CSAF VEX
+## Workflow 3: Add Pulse News & Live Red Hat CSAF 2.0 VEX
 
-1. Prefer official Red Hat Security Blog / Red Hat Advisory URLs. (Ask clarifying questions first for non-Red Hat sources.)
-2. If a CVE is trending:
-   - Create `content/pulse/cves/<yyyy>/<CVE-ID>.yaml` (component, versions, official sources).
-   - Pull live Red Hat CSAF 2.0 VEX data:
+1. Prefer official Red Hat Security Blog (`https://www.redhat.com/en/blog/channel/security`) & Red Hat Advisory URLs. (Ask clarifying questions first for non-Red Hat sources.)
+2. **ALWAYS use the official Red Hat CSAF 2.0 VEX JSON file** — NEVER rely on scraping the SPA HTML page at `https://access.redhat.com/security/cve/<CVE-ID>` (which can render empty or incomplete!):
+   - Official CSAF 2.0 VEX URL pattern: `https://security.access.redhat.com/data/csaf/v2/vex/<yyyy>/<cve-lowercase>.json`
+   - Create `content/pulse/cves/<yyyy>/<CVE-ID>.yaml` (component, versions, official sources including the CSAF VEX JSON URL).
+   - Pull the real live VEX JSON into `imported/vex/<yyyy>/<CVE-ID>.yaml` using:
      ```bash
      npm run import:vex -- <CVE-ID>
      ```
+   - Verify `found: true` and populated `products:` entries inside `imported/vex/<yyyy>/<CVE-ID>.yaml` (never leave a `found: false` stub when the CSAF 2.0 VEX JSON exists!).
 3. Create `content/pulse/news/<yyyy>/<mm>/<slug>.yaml` linking `answer_with:` to existing tracks/questions/capabilities (never duplicating answers).
    - Note: "Are we affected?" automatically sorts CVEs newest-first.
 

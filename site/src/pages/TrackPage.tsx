@@ -48,6 +48,7 @@ import { FeaturesTable } from '../components/FeaturesTable';
 import { MarkdownText } from '../components/MarkdownText';
 import { MaturityLabel } from '../components/MaturityLabel';
 import { NodeMetaBar } from '../components/NodeMetaBar';
+import { ProductBreakdown } from '../components/ProductBreakdown';
 import { SolutionLayerBadges, SolutionLayersCard, type SolutionLayers } from '../components/SolutionLayersCard';
 import { useApp } from '../lib/context';
 import { loadTrackPage } from '../lib/data';
@@ -76,6 +77,7 @@ export function TrackPage() {
   const [activeTabByQ, setActiveTabByQ] = useState<Record<string, number>>({});
   const [difficultyFilter, setDifficultyFilter] = useState<string>('');
   const [qaFilter, setQaFilter] = useState<string>('');
+  const [excludedProducts, setExcludedProducts] = useState<Set<string>>(() => new Set());
 
   const expandedSlug = searchParams.get('q') ?? '';
   const [mainTab, setMainTab] = useState<number>(() => (expandedSlug ? 2 : 0));
@@ -136,6 +138,38 @@ export function TrackPage() {
   const effectiveSeg = isEffectiveSegment(filters.segment) ? filters.segment : '';
   const segObj = effectiveSeg ? catalog.segments.find((s) => s.id === effectiveSeg) : undefined;
   const visibleQuestions = filterQuestionsForSegment(track.questions, effectiveSeg);
+
+  // Collect all unique products referenced across this track for the modular Customer Stack filter
+  const trackProductsMap = new Map<string, { id: string; short: string; name: string; tier: string }>();
+  for (const q of visibleQuestions) {
+    for (const f of q.features) {
+      if (!trackProductsMap.has(f.product)) {
+        trackProductsMap.set(f.product, {
+          id: f.product,
+          short: f.product_short,
+          name: f.product_name,
+          tier: f.product_tier ?? 'add-on-product',
+        });
+      }
+    }
+  }
+  const tierRank: Record<string, number> = { 'core-platform': 0, 'included-operator': 1, 'add-on-product': 2, 'partner-ecosystem': 3 };
+  const trackProducts = [...trackProductsMap.values()].sort(
+    (a, b) => (tierRank[a.tier] ?? 9) - (tierRank[b.tier] ?? 9) || a.short.localeCompare(b.short),
+  );
+  const toggleExcludedProduct = (prodId: string) => {
+    setExcludedProducts((prev) => {
+      const next = new Set(prev);
+      if (next.has(prodId)) next.delete(prodId);
+      else next.add(prodId);
+      return next;
+    });
+  };
+  const setIncludedOnlyStack = () => {
+    setExcludedProducts(
+      new Set(trackProducts.filter((p) => p.tier === 'add-on-product' || p.tier === 'partner-ecosystem').map((p) => p.id)),
+    );
+  };
   const filteredQuestions = visibleQuestions.filter((q) => {
     if (difficultyFilter && (q.difficulty ?? 'basic') !== difficultyFilter) return false;
     const kw = qaFilter.trim().toLowerCase();
@@ -696,6 +730,64 @@ export function TrackPage() {
                                 ))}
                               </div>
                             </StackItem>
+                            {trackProducts.length > 1 && (
+                              <StackItem>
+                                <Flex
+                                  justifyContent={{ default: 'justifyContentSpaceBetween' }}
+                                  alignItems={{ default: 'alignItemsCenter' }}
+                                  flexWrap={{ default: 'wrap' }}
+                                  spaceItems={{ default: 'spaceItemsSm' }}
+                                  style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}
+                                >
+                                  <FlexItem>
+                                    <strong>{strings.trackPage.customerStack.label}:</strong>
+                                  </FlexItem>
+                                  <FlexItem>
+                                    <Flex spaceItems={{ default: 'spaceItemsXs' }} flexWrap={{ default: 'wrap' }}>
+                                      <FlexItem>
+                                        <Button
+                                          size="sm"
+                                          variant={excludedProducts.size === 0 ? 'primary' : 'tertiary'}
+                                          onClick={() => setExcludedProducts(new Set())}
+                                        >
+                                          {strings.trackPage.customerStack.allStack}
+                                        </Button>
+                                      </FlexItem>
+                                      {trackProducts.some((p) => p.tier === 'add-on-product') && (
+                                        <FlexItem>
+                                          <Button size="sm" variant="tertiary" onClick={setIncludedOnlyStack}>
+                                            {strings.trackPage.customerStack.includedOnly}
+                                          </Button>
+                                        </FlexItem>
+                                      )}
+                                    </Flex>
+                                  </FlexItem>
+                                </Flex>
+                                <LabelGroup numLabels={20}>
+                                  {trackProducts.map((p) => {
+                                    const isExcluded = excludedProducts.has(p.id);
+                                    const color = isExcluded
+                                      ? 'grey'
+                                      : p.tier === 'core-platform'
+                                        ? 'blue'
+                                        : p.tier === 'included-operator'
+                                          ? 'green'
+                                          : 'orange';
+                                    return (
+                                      <Label
+                                        key={p.id}
+                                        isCompact
+                                        color={color}
+                                        variant={isExcluded ? 'outline' : 'filled'}
+                                        onClick={() => toggleExcludedProduct(p.id)}
+                                      >
+                                        {isExcluded ? `✕ ${p.short}` : `✓ ${p.short}`}
+                                      </Label>
+                                    );
+                                  })}
+                                </LabelGroup>
+                              </StackItem>
+                            )}
                           </Stack>
                         </CardBody>
                       </Card>
@@ -723,6 +815,9 @@ export function TrackPage() {
                               }
                             }
 
+                            const qProds = [...new Map(q.features.map((f) => [f.product, f])).values()];
+                            const activeFeatures = q.features.filter((f) => !excludedProducts.has(f.product));
+
                             return (
                               <AccordionItem key={q.id} isExpanded={isExpanded}>
                                 <AccordionToggle
@@ -737,7 +832,33 @@ export function TrackPage() {
                                   >
                                     <FlexItem className="spk-qa-toggle-title">{q.text}</FlexItem>
                                     <FlexItem>
-                                      <SolutionLayerBadges layers={qLayers} />
+                                      <Flex spaceItems={{ default: 'spaceItemsXs' }} flexWrap={{ default: 'wrap' }} alignItems={{ default: 'alignItemsCenter' }}>
+                                        {qProds.map((fp) => {
+                                          const ex = excludedProducts.has(fp.product);
+                                          return (
+                                            <FlexItem key={fp.product}>
+                                              <Label
+                                                isCompact
+                                                variant={ex ? 'outline' : 'filled'}
+                                                color={
+                                                  ex
+                                                    ? 'grey'
+                                                    : fp.product_tier === 'core-platform'
+                                                      ? 'blue'
+                                                      : fp.product_tier === 'included-operator'
+                                                        ? 'green'
+                                                        : 'orange'
+                                                }
+                                              >
+                                                {ex ? `✕ ${fp.product_short}` : fp.product_short}
+                                              </Label>
+                                            </FlexItem>
+                                          );
+                                        })}
+                                        <FlexItem>
+                                          <SolutionLayerBadges layers={qLayers} />
+                                        </FlexItem>
+                                      </Flex>
                                     </FlexItem>
                                   </Flex>
                                 </AccordionToggle>
@@ -768,6 +889,11 @@ export function TrackPage() {
                                               <StackItem>
                                                 <MarkdownText text={q.answer} />
                                               </StackItem>
+                                              {q.features.length > 0 && (
+                                                <StackItem>
+                                                  <ProductBreakdown features={q.features} excludedProducts={excludedProducts} />
+                                                </StackItem>
+                                              )}
                                               {Object.keys(qLayers).length > 0 && (
                                                 <StackItem>
                                                   <SolutionLayersCard layers={qLayers} />
@@ -789,9 +915,9 @@ export function TrackPage() {
                                                   </Alert>
                                                 </StackItem>
                                               )}
-                                              {q.features.length > 0 && (
+                                              {activeFeatures.length > 0 && (
                                                 <StackItem>
-                                                  <FeaturesTable features={q.features} />
+                                                  <FeaturesTable features={activeFeatures} />
                                                 </StackItem>
                                               )}
                                               <StackItem>

@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schemas/topic.schema.json
+name: EU DORA, NIS2 & CRA Readiness
+summary: >-
+  How European regulated organizations map technical platform controls, continuous compliance evidence,
+  SBOM/VEX reporting, and operational resilience drills to DORA, NIS2, and the EU Cyber Resilience Act.
+owner: ralvares
+status: draft

@@ -1,12 +1,17 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Is compliance a one-time snapshot or continuous across workloads and clusters?
-answer: Scheduled ScanSettingBindings run platform scans continuously, ACS enforces workload compliance policies
-  (non-root, privileges), and ACM aggregates compliance across your entire fleet in one view.
+answer: "Continuous checking starts inside OpenShift itself: the included
+  Compliance Operator runs scheduled platform scans automatically. Optional
+  add-ons extend continuous checks further — RHACS watches container posture and
+  CVEs continuously, and RHACM monitors policy drift across your entire cluster
+  fleet."
 capabilities:
   - workload-and-fleet-compliance
   - benchmark-scanning
 intent: why-it-matters
-say_it_like_this: Auditors want to know you stayed compliant every week of the year, not just the morning they arrived.
+say_it_like_this: Instead of once-a-year audit scrambles, OpenShift Compliance
+  Operator checks your cluster on a schedule automatically — and optional RHACS
+  and ACM extend continuous checks to workloads and multi-cluster fleets.
 variants:
   - continuous compliance fleet dashboard
   - workload vs platform compliance

@@ -448,6 +448,35 @@
           },
           "say_it_like_this": {
             "type": "string"
+          },
+          "product_features": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "summary", "maturity", "docs_url"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string" },
+                "summary": { "type": "string" },
+                "maturity": { "type": "string" },
+                "docs_url": { "type": "string" }
+              }
+            }
+          },
+          "companion_products": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "short", "name"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string" },
+                "short": { "type": "string" },
+                "name": { "type": "string" },
+                "tier": { "type": "string" }
+              }
+            }
           }
         }
       }

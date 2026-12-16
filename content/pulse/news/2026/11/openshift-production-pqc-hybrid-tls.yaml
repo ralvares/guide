@@ -5,6 +5,7 @@ shelf_life_days: 150
 heat: high
 topics:
   - post-quantum-readiness
+  - openshift-5-security-upgrade
   - digital-sovereignty
 segments:
   - fsi

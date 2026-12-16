@@ -3976,6 +3976,19 @@ export interface BuiltProductPage {
     text: string;
     answer: string;
     say_it_like_this?: string;
+    product_features?: {
+      id: string;
+      name: string;
+      summary: string;
+      maturity: string;
+      docs_url: string;
+    }[];
+    companion_products?: {
+      id: string;
+      short: string;
+      name: string;
+      tier?: string;
+    }[];
   }[];
   included_operators?: {
     id: string;
@@ -4118,6 +4131,19 @@ export interface BuiltProductPage {
         text: string;
         answer: string;
         say_it_like_this?: string;
+        product_features?: {
+          id: string;
+          name: string;
+          summary: string;
+          maturity: string;
+          docs_url: string;
+        }[];
+        companion_products?: {
+          id: string;
+          short: string;
+          name: string;
+          tier?: string;
+        }[];
       }[]
     | {
         id: string;

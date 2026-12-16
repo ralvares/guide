@@ -6,6 +6,8 @@ heat: high
 topics:
   - ai-found-vulnerabilities
   - software-supply-chain-attacks
+  - dora-nis2-cra-readiness
+  - openshift-5-security-upgrade
 segments:
   - fsi
   - public-sector

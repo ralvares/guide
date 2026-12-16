@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schemas/topic.schema.json
+name: Ransomware Defense & Cyber Resilience
+summary: >-
+  Protecting clusters against ransomware and proving DORA recovery SLAs using immutable RHCOS, declarative
+  GitOps rebuilds, verified signed artifacts, OADP backups, and VolSync cross-site replication.
+owner: ralvares
+status: draft

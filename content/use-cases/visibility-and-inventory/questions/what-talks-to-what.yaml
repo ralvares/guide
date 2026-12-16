@@ -1,12 +1,16 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: What talks to what inside our clusters?
-answer: ACS Network Graph maps observed traffic against allowed security policies, while Network Observability uses eBPF
-  to show live flows and exactly which rule allowed or dropped a packet.
+answer: "Two complementary tools answer this — and you can use either or both:
+  Network Observability (included with OpenShift at no extra cost) captures live
+  eBPF packet flows and policy drops across pods and nodes, while Red Hat
+  Advanced Cluster Security (ACS, optional add-on) maps observed-vs-allowed
+  service graphs and auto-generates least-privilege NetworkPolicies."
 capabilities:
   - network-flow-map
 intent: how-it-works
-say_it_like_this: ACS gives the security team the map of allowed vs unexpected traffic; NetObserv gives the network
-  engineer packet-level proof.
+say_it_like_this: Network Observability (included with OpenShift) shows live
+  traffic flows and dropped packets out of the box; adding RHACS turns those
+  flows into an interactive security map that drafts firewall rules for you.
 variants:
   - cluster network flow map
   - visualize pod to pod traffic

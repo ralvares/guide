@@ -29,7 +29,7 @@ import {
   type LabelProps,
 } from '@patternfly/react-core';
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import { CveCard } from '../components/CveCard';
 import { MarkdownText } from '../components/MarkdownText';
 import { NodeMetaBar } from '../components/NodeMetaBar';
@@ -68,7 +68,6 @@ function compareCveNewestFirst(a: { id: string }, b: { id: string }): number {
 export function TodayPage() {
   const { catalog, filters, buildHref } = useApp();
   const { learnedTracks, masteredCards } = useReadiness();
-  const navigate = useNavigate();
   const [today, setToday] = useState<BuiltToday | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -115,11 +114,7 @@ export function TodayPage() {
 
   const topicMap = new Map(catalog.topics.map((t) => [t.id, t.name]));
   const sortedCves = [...today.cves].sort(compareCveNewestFirst);
-  const dayNumber = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
-  const dailyCard =
-    today.one_thing_a_day.length > 0
-      ? today.one_thing_a_day[dayNumber % today.one_thing_a_day.length]
-      : null;
+  const allTopics = [...catalog.topics].sort((a, b) => a.name.localeCompare(b.name));
 
   return (
     <>
@@ -388,63 +383,19 @@ export function TodayPage() {
               <Stack hasGutter>
                 <StackItem>
                   <Card isCompact>
-                    <CardTitle>{strings.today.oneThingADay}</CardTitle>
+                    <CardTitle>
+                      {strings.today.topics} ({allTopics.length})
+                    </CardTitle>
                     <CardBody>
-                      {dailyCard ? (
-                        <Stack hasGutter>
-                          <StackItem>
-                            <Link to={buildHref(dailyCard.route)}>
-                              <strong>{dailyCard.title}</strong>
+                      <List isPlain isBordered>
+                        {allTopics.map((t) => (
+                          <ListItem key={t.id}>
+                            <Link to={buildHref(`/topic/${t.id}`)}>
+                              <strong>{t.name}</strong>
                             </Link>
-                          </StackItem>
-                          <StackItem>
-                            <MarkdownText text={dailyCard.summary} />
-                          </StackItem>
-                        </Stack>
-                      ) : (
-                        <Content>
-                          <p>{strings.today.noOneThing}</p>
-                        </Content>
-                      )}
-                    </CardBody>
-                  </Card>
-                </StackItem>
-
-                {sortedCves.length > 0 && (
-                  <StackItem>
-                    <Card isCompact>
-                      <CardTitle>{strings.today.cvesInTheNews}</CardTitle>
-                      <CardBody>
-                        <List isPlain>
-                          {sortedCves.map((cve) => (
-                            <ListItem key={cve.id}>
-                              <Link to={buildHref(`/cve/${cve.id}`)}>
-                                {cve.id}
-                                {cve.name ? ` (${cve.name})` : ''}
-                              </Link>
-                            </ListItem>
-                          ))}
-                        </List>
-                      </CardBody>
-                    </Card>
-                  </StackItem>
-                )}
-
-                <StackItem>
-                  <Card isCompact>
-                    <CardTitle>{strings.today.topics}</CardTitle>
-                    <CardBody>
-                      <LabelGroup>
-                        {today.topics.map((t) => (
-                          <Label
-                            key={t.id}
-                            color="blue"
-                            onClick={() => navigate(buildHref(`/topic/${t.id}`))}
-                          >
-                            {t.name}
-                          </Label>
+                          </ListItem>
                         ))}
-                      </LabelGroup>
+                      </List>
                     </CardBody>
                   </Card>
                 </StackItem>

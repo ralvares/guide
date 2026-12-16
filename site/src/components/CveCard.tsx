@@ -42,9 +42,28 @@ export function CveCard({ cve, showMeta = false }: { cve: BuiltCvePage; showMeta
   const { buildHref } = useApp();
   const [showOther, setShowOther] = useState(false);
 
+  const yearMatch = /^CVE-(\d{4})-/i.exec(cve.id);
+  const csafVexUrl = yearMatch
+    ? `https://security.access.redhat.com/data/csaf/v2/vex/${yearMatch[1]}/${cve.id.toLowerCase()}.json`
+    : cve.vex.url;
+
+  const hasMatched = cve.vex.matched_products.length > 0;
+  // If VEX has entries (e.g. RHEL kernel CVEs affecting OpenShift RHCOS) but none matched a tracked OpenShift product CPE,
+  // prioritize OpenShift / RHEL 9 & 10 entries first and show the top 10 automatically instead of hiding them!
+  const prioritizedOther = [...cve.vex.other_products].sort((a, b) => {
+    const score = (n: string) =>
+      /openshift/i.test(n) ? 0 : /enterprise linux (9|10)\b/i.test(n) ? 1 : /enterprise linux 8\b/i.test(n) ? 2 : 3;
+    return score(a.name) - score(b.name) || a.name.localeCompare(b.name);
+  });
+
   const visibleProducts = showOther
-    ? [...cve.vex.matched_products, ...cve.vex.other_products]
-    : cve.vex.matched_products;
+    ? [...cve.vex.matched_products, ...prioritizedOther]
+    : hasMatched
+      ? cve.vex.matched_products
+      : prioritizedOther.slice(0, 10);
+  const hiddenCount = hasMatched
+    ? cve.vex.other_products.length
+    : Math.max(0, prioritizedOther.length - 10);
 
   return (
     <Card>
@@ -91,6 +110,10 @@ export function CveCard({ cve, showMeta = false }: { cve: BuiltCvePage; showMeta
               <FlexItem>
                 <span>
                   {strings.today.vexDate}: {cve.vex.updated} ·{' '}
+                  <a href={csafVexUrl} target="_blank" rel="noopener noreferrer">
+                    CSAF 2.0 VEX JSON <ExternalLinkAltIcon />
+                  </a>
+                  {' · '}
                   <a href={cve.vex.url} target="_blank" rel="noopener noreferrer">
                     {strings.today.redHatCvePage} <ExternalLinkAltIcon />
                   </a>
@@ -144,9 +167,9 @@ export function CveCard({ cve, showMeta = false }: { cve: BuiltCvePage; showMeta
                 )}
               </Tbody>
             </Table>
-            {cve.vex.other_products.length > 0 && (
+            {hiddenCount > 0 && (
               <Button variant="link" isInline onClick={() => setShowOther((s) => !s)}>
-                {showOther ? strings.common.hideOtherProducts : `${strings.common.showAllProducts} (+${cve.vex.other_products.length})`}
+                {showOther ? strings.common.hideOtherProducts : `${strings.common.showAllProducts} (+${hiddenCount})`}
               </Button>
             )}
           </StackItem>
