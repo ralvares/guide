@@ -182,6 +182,12 @@
   min-width: 0;
 }
 
+.pf-v6-c-accordion__toggle-text {
+  white-space: normal;
+  text-align: left;
+  min-width: 0;
+}
+
 .spk-sidebar-panel {
   flex: 0 0 300px;
   min-width: 0;
