@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../schemas/resource.schema.json
+title: Red Hat Developer — Security Topics & Supply Chain Guides
+url: https://developers.redhat.com/topics/security
+read_this_if: >-
+  You want hands-on official Red Hat tutorials covering Red Hat Dependency Analytics (RHDA), Lightwell + Mend
+  Renovate automation, Konflux-powered supply-chain security, and OpenShift security patterns.
+topics:
+  - software-supply-chain-attacks
+  - ai-found-vulnerabilities
+  - zero-trust-workload-identity
+tracks:
+  - software-supply-chain
+  - vulnerability-management
+audiences:
+  - developer
+  - devsecops-engineer
+  - security-architect
+owner: ralvares
+status: draft

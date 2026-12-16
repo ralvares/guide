@@ -4,6 +4,16 @@ Living record of implemented architecture, content, skills, and UX milestones.
 
 ---
 
+## 2026-12-16 (v1.7) — Universal Compliance & Audits 101 Flashcards, RHDA, Konflux Downstream (RHADS-SSC), Mend Renovate + Lightwell, Hardened Images (`images.redhat.com`) & Hard-Coded Red Hat Sources
+
+- **Upgraded `Compliance & Audits 101` Flashcards Deck** ([build-data.mjs](scripts/build-data.mjs), [strings.ts](site/src/strings.ts)): Removed country-specific regional regulation spam (`AE`/`QA`/`SA`/`GB`/`DE` stay searchable on `#/frameworks`) and replaced the deck with **33 globally useful flashcards**: **12 universal Compliance & Audit 101 concepts** (10 new glossary terms with vivid everyday analogies in `content/library/glossary/`, e.g., *Regulation vs. Framework vs. Benchmark*, *Continuous Compliance*, *Objective Audit Evidence*, *Compensating Control*, *GRC*, *Segregation of Duties*, *Remediation SLA*, *Data Residency vs. Sovereignty*, *Control Mapping*, *Management Audits vs. Technical Scans*) + **14 Shared Control Hub Full-Compliance Blueprints** + **7 Global Frameworks**.
+- **Expanded Supply Chain Portfolio (OpenShift-only)**:
+  - Added **Red Hat Dependency Analytics (RHDA)** (`content/portfolio/rhda/`) for IDE & CI software composition analysis backed by RHTPA & Red Hat VEX.
+  - Added **Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC / Konflux downstream)** (`content/portfolio/rhads-ssc/`) with hermetic SLSA Level 3 builds, Renovate automation, and verbose `releases.yaml`.
+  - Added **Automated Lightwell patch pull requests with Mend Renovate** (`content/portfolio/lightwell/features/automated-renovate-updates.yaml`), new Q&A (`automate-secure-builds-and-dependency-updates.yaml`), and Today Pulse briefing citing `https://developers.redhat.com/articles/2026/11/20/automate-lightwell-updates-mend-renovate`.
+  - Updated **Red Hat Hardened Images** to official catalog `https://images.redhat.com/` and added official Red Hat resources for `https://developers.redhat.com/topics/security` and `https://images.redhat.com/`.
+- **Hard-Coded Official Red Hat Source Registry**: Locked all authoritative Red Hat sources (`docs.redhat.com`, `redhat.com/en/blog/channel/security`, `developers.redhat.com/topics/security`, `images.redhat.com`, `redhat.com/en/lightwell`, `security.access.redhat.com/data/csaf/v2/vex/`, `access.redhat.com/security/pqc/`, and official Red Hat GitHub repos) directly into [SKILL.md](skills/security-prep-kit/SKILL.md) and [content/pulse/_sources.yaml](content/pulse/_sources.yaml).
+
 ## 2026-12-16 (v1.6) — Full-Repository 1-by-1 Audit, "How to Achieve Full Compliance" Blueprint UX & Self-Improved Skill
 
 - **Replaced scary `Partial coverage` badges with a positive "How to achieve full compliance" Blueprint** ([ComplianceBlueprint.tsx](site/src/components/ComplianceBlueprint.tsx), [CompliancePages.tsx](site/src/pages/CompliancePages.tsx), [EntityDetailPages.tsx](site/src/pages/EntityDetailPages.tsx), [TrackPage.tsx](site/src/pages/TrackPage.tsx)):

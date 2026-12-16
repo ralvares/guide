@@ -119,7 +119,7 @@ export const strings = {
     subtitle: 'Learn core security ideas and rehearse real customer answers. Tap any card or press Space to flip it over — progress saves automatically offline.',
     decks: {
       fundamentals: 'Security 101',
-      compliance: 'Compliance & Regulations 101',
+      compliance: 'Compliance & Audits 101',
       scenario: 'Which Product Solves It?',
       glossary: 'Platform Glossary',
       objection: 'Customer Objections',
@@ -129,7 +129,7 @@ export const strings = {
     },
     deckDescriptions: {
       fundamentals: 'Risk, threats, Zero Trust, CVE vs KEV, encryption, containers vs VMs & everyday analogies',
-      compliance: 'DORA, NIS2, EU CRA, EU AI Act, SEAL Sovereignty, BSI, ISO 27001 & PCI DSS in 30 seconds',
+      compliance: 'Laws vs frameworks vs benchmarks, continuous compliance, audit evidence, control hubs & global standards',
       scenario: 'Real customer scenario on front → exact 4-layer solution & Red Hat product on back',
       glossary: 'CVEs, VEX, SBOMs, SCCs, HYOK, Confidential Computing & platform concepts',
       objection: 'Real push-back from CISOs, architects & developers — and crisp replies',

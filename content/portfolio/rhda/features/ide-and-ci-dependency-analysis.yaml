@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: IDE and CI software composition analysis (RHDA)
+summary: >-
+  Scans application dependency manifests (Maven, npm, Python, Go) directly inside VS Code, IntelliJ, OpenShift
+  Dev Spaces, and CI pipelines using Trusted Profile Analyzer and Red Hat VEX before vulnerable libraries are
+  even committed.
+stages:
+  - source
+  - build
+maturity: ga
+docs: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/
+links:
+  - type: blog
+    title: Red Hat Developer — Security Topics
+    url: https://developers.redhat.com/topics/security
+owner: ralvares
+status: draft

@@ -5,6 +5,6 @@ stages:
   - build
 maturity: verify
 support: Confirm ACS vulnerability reporting compatibility notes for your target release.
-docs: https://www.redhat.com/en/products/hardened-images
+docs: https://images.redhat.com/
 owner: ralvares
 status: draft

@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../schemas/resource.schema.json
+title: Red Hat Hardened Images Catalog (images.redhat.com)
+url: https://images.redhat.com/
+read_this_if: >-
+  You want to browse the official catalog of minimal, continuously rebuilt Red Hat Hardened Images to shrink
+  container attack surface and reduce baseline CVE counts.
+topics:
+  - software-supply-chain-attacks
+  - ai-found-vulnerabilities
+tracks:
+  - software-supply-chain
+  - vulnerability-management
+audiences:
+  - devsecops-engineer
+  - platform-engineer
+  - security-architect
+owner: ralvares
+status: draft

@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Data Residency vs. Digital Sovereignty
+aliases:
+  - data localization
+  - jurisdictional control
+definition: Data residency only means files sit in a physical datacenter inside a country; digital sovereignty
+  also requires control over encryption keys, operational access, telemetry, legal jurisdiction, and the
+  practical ability to move workloads to another provider.
+analogy: Storing your valuables in a local locker is residency; holding the only key, choosing who enters the
+  room, and being able to walk out to another bank tomorrow is sovereignty.
+category: compliance
+see_also:
+  - digital-sovereignty
+  - byok-hyok
+owner: ralvares
+status: draft

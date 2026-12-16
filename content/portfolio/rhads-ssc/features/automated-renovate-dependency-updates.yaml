@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Automated dependency and base-image updates with Renovate
+summary: >-
+  Continuously tracks container base images, pipeline references, and Red Hat Lightwell security backports via
+  Renovate presets, opening automated pull requests so security fixes move from release to production without
+  manual ticket chasing.
+stages:
+  - source
+  - build
+maturity: ga
+docs: https://developers.redhat.com/articles/2026/11/20/automate-lightwell-updates-mend-renovate
+owner: ralvares
+status: draft

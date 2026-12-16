@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Hermetic SLSA Level 3 software factory (Konflux downstream)
+summary: >-
+  Runs isolated, reproducible container builds on OpenShift that automatically generate SBOMs, cryptographic
+  signatures, SLSA Level 3 build provenance, and Conforma promotion checks from commit to release.
+stages:
+  - build
+  - deploy
+  - evidence
+maturity: ga
+since: "1.6"
+docs: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/
+owner: ralvares
+status: draft

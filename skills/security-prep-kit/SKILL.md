@@ -45,15 +45,21 @@ One single skill handles every task in this repository:
      - **Legacy & architectural limits:** Never claim workloads skip static secrets *entirely* (legacy DBs/SaaS APIs still need Vault + ESO/CSI); never claim pod kill stops RCE recurrence without patching/scaling; never claim VEX equals source-code call-graph reachability; always note Trustee must run inside the customer's own trusted/sovereign zone; always note token lifetime / `kubeadmin` removal for offboarding.
      - **Maturity consistency across every file:** Cross-check `content/portfolio/<product>/features/*.yaml` (`ga | tech-preview | dev-preview | verify`) so `_track.yaml`, `questions/*.yaml` (including `say_it_like_this`!), `releases.yaml`, and Pulse news NEVER contradict each other (e.g., OpenShell = Developer Preview; Connectivity Link MCP Gateway = Tech Preview; Secrets Console Plug-in = Tech Preview).
      - **Vendor-neutral primers & concepts:** Keep `primer:` in `_track.yaml` and `concept:` in `capabilities/*.yaml` 100% vendor-neutral (no Red Hat product or CLI names). Write substantive, domain-specific `solution_layers:` (never copy-paste boilerplate).
-5. **Red Hat Trusted Content First (Validate & Ground Everything) + Clarifying Questions for Non-Red Hat Sources:**
-   - **Always search and validate against official Red Hat trusted publications FIRST:**
-     - `https://www.redhat.com/en/blog/channel/security` (Security Signals, DORA, NIS2, EU CRA, PQC, Digital Sovereignty, AI Security, RHACS/OpenShift deep dives)
-     - `https://docs.redhat.com` (official versioned OpenShift, RHACS, RHACM, Quay, RHTAS, RHTPA, OpenShift AI docs & release notes)
-     - `https://access.redhat.com/security/cve/` & Red Hat CSAF 2.0 VEX feeds
-     - Upstream Red Hat repos (`openshift/openshift-docs`, `stolostron/rhacm-docs`, `ComplianceAsCode/content`)
-   - Use Red Hat's official compliance, regulation, and security blog articles to **cross-check and validate** every regulation page (DORA, NIS2, CRA, EU AI Act, BSI), use-case talk track, and Today Pulse briefing — never guess Red Hat's regulatory positioning when an official Red Hat blog or doc already exists.
-   - **Mandatory human check for non-Red Hat sources:** If the user provides a third-party article, analyst report, vendor claim, or news link that is NOT from Red Hat:
-     1. First check whether an official Red Hat publication, Security Blog post, or CVE/VEX advisory already exists on the topic and prefer it.
+5. **Hard-Coded Official Red Hat Trusted Sources ONLY (Validate & Ground Everything) + Clarifying Questions for Non-Red Hat Sources:**
+   - **ALWAYS harvest, cite, and validate strictly from these hard-coded official Red Hat sources FIRST:**
+     | Source | Official Red Hat URL | What to Harvest |
+     | --- | --- | --- |
+     | **Red Hat Product Docs & Release Notes** | `https://docs.redhat.com/` | Versioned OpenShift 5.0/4.22, RHACS 5.0/4.11, RHACM 5.0/2.17, Quay, RHTAS, RHTPA, RHADS-SSC (Konflux), OpenShift AI, Connectivity Link docs & release notes |
+     | **Red Hat Security Blog** | `https://www.redhat.com/en/blog/channel/security` | Security Signals, DORA/NIS2/CRA/EU AI Act positioning, PQC, Digital Sovereignty, OpenShell, AI Defense-in-Depth, RHACS/OpenShift deep dives |
+     | **Red Hat Developer — Security** | `https://developers.redhat.com/topics/security` | Hands-on guides & announcements for RHDA, Lightwell + Mend Renovate automation, Konflux/RHADS-SSC, OpenShift security patterns |
+     | **Red Hat Hardened Images Catalog** | `https://images.redhat.com/` | Minimal, continuously rebuilt Hardened Images catalog & attack-surface reduction |
+     | **Red Hat Lightwell** | `https://www.redhat.com/en/lightwell` | Pinned-version SLSA L3 backported open-source remediation, Lightwell Lens SBOM/VEX, Clearinghouse & Renovate presets |
+     | **Red Hat CSAF 2.0 VEX Feeds** | `https://security.access.redhat.com/data/csaf/v2/vex/<yyyy>/<cve-lowercase>.json` | Official machine-readable per-product CVE verdicts (NEVER rely on empty SPA CVE HTML pages!) |
+     | **Red Hat Product Security & PQC** | `https://access.redhat.com/security/pqc/` & `https://access.redhat.com/security/security-updates/` | Post-quantum cryptography readiness & official security bulletins |
+     | **Official Red Hat Upstream/Docs Repos** | `github.com/openshift/openshift-docs`, `github.com/stolostron/rhacm-docs`, `github.com/ComplianceAsCode/content` | Structured `.adoc` release notes & Compliance Operator SCAP/OCP rule catalogs |
+   - **Never invent third-party blog citations or personal GitHub `.adoc` links.** Every regulation page, product feature, release note, lab reference, resource, and Today Pulse briefing MUST link to the official Red Hat sources above (plus official EUR-Lex/regulator portals for law text).
+   - **Mandatory human check for non-Red Hat sources:** If the user explicitly provides a non-Red Hat article, analyst report, or vendor link:
+     1. First check whether one of the hard-coded official Red Hat sources above already covers the topic and prefer it.
      2. If no official Red Hat source exists, **STOP before writing any YAML** and ask the user 2–4 concise clarifying questions:
         - What customer pain point, segment, or regional regulation triggered this?
         - Which of the 4 layers solves it (process, architecture, OpenShift built-in, add-on, or partner)?
@@ -136,7 +142,7 @@ When asked to check latest versions, refresh docs, or generate "What's new" for 
 ## Quality Bar Checklist (Match This Bar on Every Contribution)
 
 Before finishing any track, product, Q&A, lab, or Pulse briefing, verify every item meets this exact quality standard:
-- **Scope:** Strictly OpenShift-based Red Hat security & AI portfolio (OpenShift, 16 Included Operators, RHACS, RHACM, Quay, RHTAS, RHTPA, Red Hat Lightwell, Hardened Images, OpenShift AI / OpenShell / TrustyAI, Red Hat Connectivity Link / Kuadrant, Keycloak, RHCS, Lightspeed, RHDH). **Do NOT add standalone RHEL or Ansible product entries.**
+- **Scope:** Strictly OpenShift-based Red Hat security & AI portfolio (OpenShift, 16 Included Operators, RHACS, RHACM, Quay, RHTAS, RHTPA, Red Hat Dependency Analytics [RHDA], Red Hat Advanced Developer Suite — Software Supply Chain [RHADS-SSC / Konflux downstream], Conforma, Red Hat Lightwell + Mend Renovate presets, Red Hat Hardened Images [`https://images.redhat.com/`], OpenShift AI / OpenShell / TrustyAI, Red Hat Connectivity Link / Kuadrant, Keycloak, RHCS, Lightspeed, RHDH). **Do NOT add standalone RHEL or Ansible product entries.**
 - **Conversation Track (`_track.yaml`) depth:** Every track MUST include a plain-English `primer` with analogy, 3-part `story`, **4–5 sharp `discovery` questions** (`ask`, `listen_for`, valid `leads_to`), **4–5 realistic customer `objections`** (with honest, modular replies — never falsely bundling optional add-ons with built-in OpenShift), industry `segment_notes`, honest `gaps`, and self-contained `labs`.
 - **Modular Per-Product Q&As (`questions/*.yaml`):** Write jargon-free `say_it_like_this` ("In plain English") and `answer` clearly separating **OpenShift built-in / included operators (no extra SKU)** from **optional add-on products**. Customers may use another vendor scanner (not RHACS) and toggle products off in the UI — never write monolithic bundled claims.
 - **Transparent Full Compliance Blueprint (`hubs/*.yaml` & `capabilities/*.yaml`):** Every hub defines `customer_responsibility:` (shared-responsibility boundary), and every capability hub mapping includes a crisp `coverage_note:` stating what this capability contributes inside the combined platform blueprint.

@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Compensating Control
+aliases:
+  - mitigating control
+definition: An alternative safeguard put in place when a team cannot implement the primary security
+  requirement directly (such as isolating an unpatchable legacy application behind strict network policies and
+  runtime monitoring while an upgrade is planned).
+analogy: If a historic building cannot replace its antique wooden front door with steel, adding a 24-hour
+  guard, motion sensors, and an inner vault door achieves equivalent protection.
+category: compliance
+see_also:
+  - remediation-sla
+  - defense-in-depth
+owner: ralvares
+status: draft

@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Governance, Risk & Compliance (GRC)
+aliases:
+  - GRC platform
+  - organizational compliance
+definition: The business discipline and systems used to set security policies, track risk registers, collect
+  approvals, manage third-party contracts, and coordinate formal audits. Platforms provide technical
+  enforcement and evidence; GRC teams own policy sign-off and certification.
+analogy: Your car dashboard and brakes keep you safe on the road, while the licensing authority, insurance
+  paperwork, and company fleet policy are the GRC layer.
+category: compliance
+see_also:
+  - shared-responsibility
+  - audit-evidence
+owner: ralvares
+status: draft

@@ -6,7 +6,14 @@ summary: >-
   CVE counts.
 upstream:
   - Project Hummingbird
-docs: https://www.redhat.com/en/products/hardened-images
+docs: https://images.redhat.com/
+links:
+  - type: docs
+    title: Red Hat Hardened Images Catalog (images.redhat.com)
+    url: https://images.redhat.com/
+  - type: blog
+    title: Red Hat Hardened Images Overview
+    url: https://www.redhat.com/en/products/hardened-images
 sku:
   offerings:
     - Red Hat Hardened Images

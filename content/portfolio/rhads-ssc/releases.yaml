@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../schemas/releases.schema.json
+product: rhads-ssc
+updated: "2026-12-16"
+releases:
+  - version: "1.8"
+    status: current
+    released: "2026"
+    headline: Konflux-powered trusted software factory with Conforma, Renovate automation, and unified RHTPA/RHTAS guardrails
+    summary: >-
+      Red Hat Advanced Developer Suite — Software Supply Chain (evolving Red Hat Trusted Application Pipeline
+      from v1.6 onward and powered downstream by Konflux) unifies hermetic SLSA Level 3 container builds,
+      automated CycloneDX/SPDX SBOM generation, keyless Sigstore signing (RHTAS), policy-as-code release gates
+      (Conforma), and automated dependency pull requests (Renovate) directly on OpenShift.
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/
+    highlights:
+      - title: Konflux-Backed Hermetic Builds & SLSA Level 3 Provenance
+        kind: new
+        what_changed: >-
+          Brings upstream Konflux secure software factory patterns into Red Hat Advanced Developer Suite on
+          OpenShift — isolating builds, generating signed Tekton Chains attestations, and automating SBOM and
+          vulnerability checks before images ever reach production registries.
+        why_it_matters: >-
+          Gives regulated organizations a repeatable, auditable build factory instead of hand-stitched Jenkins
+          scripts that fail SLSA and EU Cyber Resilience Act (CRA) evidence audits.
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/
+      - title: Automated Dependency & Lightwell Patch Updates with Renovate
+        kind: enhanced
+        what_changed: >-
+          Integrates Renovate dependency automation with shareable Red Hat presets (handling container digest
+          pinning and Red Hat Lightwell `.rhlw-*` backported security suffixes) to open clean pull/merge requests
+          automatically as soon as patched dependencies or base images publish.
+        why_it_matters: >-
+          Shrinks patch-to-production time from weeks of manual developer tickets to automated, tested pull
+          requests that flow straight through signed CI/CD gates.
+        source: https://developers.redhat.com/articles/2026/11/20/automate-lightwell-updates-mend-renovate
+      - title: Red Hat Conforma Policy Gates & RHTPA/RHDA Shift-Left Integration
+        kind: security
+        what_changed: >-
+          Transitions Enterprise Contract to Red Hat Conforma for promotion policy gates and integrates Red Hat
+          Dependency Analytics (RHDA) and Trusted Profile Analyzer (RHTPA) so IDE findings, CI SBOMs, and release
+          gates share one consistent Red Hat VEX truth source.
+        why_it_matters: >-
+          Developers catch vulnerable libraries in VS Code or IntelliJ before committing, and release gates verify
+          the exact same provenance and vulnerability standards before deployment.
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/
+    deprecations:
+      - item: Red Hat Trusted Application Pipeline (RHTAP) standalone branding & Enterprise Contract naming
+        impact: Customers migrating from RHTAP 1.5 and earlier transition to Red Hat Advanced Developer Suite — Software Supply Chain (1.6+) and Red Hat Conforma CLI/policy naming.
+        replacement: Adopt Red Hat Advanced Developer Suite — Software Supply Chain (Konflux-backed) and Red Hat Conforma policy references.

@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Segregation of Duties (SoD)
+aliases:
+  - separation of duties
+  - four-eyes principle
+definition: Splitting sensitive tasks across more than one person or role so no single individual can write
+  code, approve their own change, deploy it to production, and erase the audit trail without oversight.
+analogy: A bank vault that requires two different employees turning two separate keys — or a restaurant where
+  the person taking cash is not the only one auditing the register.
+category: compliance
+see_also:
+  - least-privilege
+  - break-glass-pam
+owner: ralvares
+status: draft

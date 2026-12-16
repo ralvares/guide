@@ -2,3 +2,18 @@
 - name: Red Hat Security Blog
   url: https://www.redhat.com/en/blog/channel/security
   kind: page
+- name: Red Hat Developer — Security Topics
+  url: https://developers.redhat.com/topics/security
+  kind: page
+- name: Red Hat CSAF 2.0 VEX Advisory Feed
+  url: https://security.access.redhat.com/data/csaf/v2/vex/
+  kind: page
+- name: Red Hat Lightwell
+  url: https://www.redhat.com/en/lightwell
+  kind: page
+- name: Red Hat Hardened Images Catalog
+  url: https://images.redhat.com/
+  kind: page
+- name: Red Hat Product Documentation
+  url: https://docs.redhat.com/
+  kind: page

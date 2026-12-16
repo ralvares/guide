@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Remediation SLA & Risk Acceptance
+aliases:
+  - patching SLA
+  - risk exception
+definition: Written deadlines for fixing security findings by severity (for example, critical exploitable
+  flaws in days, moderate flaws in weeks), paired with a documented, time-bound approval workflow when a
+  business team needs a temporary exception.
+analogy: "An airline maintenance schedule: a cracked windshield grounds the plane immediately, a broken
+  reading light gets fixed at the next scheduled service, and any deferral requires a signed engineer waiver
+  with an expiration date."
+category: compliance
+see_also:
+  - compensating-control
+  - cve-vs-cvss-vs-kev
+owner: ralvares
+status: draft

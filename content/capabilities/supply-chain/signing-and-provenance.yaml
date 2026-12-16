@@ -4,9 +4,10 @@ concept: >-
   Cryptographically sign container images and build attestations using pipeline identity (keyless Sigstore) so
   tampering or rogue builds are provably detected.
 features:
+  - openshift-pipelines/tekton-chains
+  - rhads-ssc/hermetic-slsa-software-factory
   - tas/keyless-sigstore-signing
   - tas/private-sigstore
-  - openshift-pipelines/tekton-chains
 hubs:
   - hub: supply-chain-integrity
     coverage: full

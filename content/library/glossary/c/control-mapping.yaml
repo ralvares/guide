@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Control Mapping ("Map Once, Comply Many")
+aliases:
+  - crosswalk
+  - control hub
+definition: Linking equivalent technical controls across multiple standards (such as NIST 800-53, ISO 27001,
+  PCI DSS, and regional laws) to one shared security capability so teams implement and prove each safeguard
+  once instead of repeating the same audit work.
+analogy: Using one universal passport to clear border control in dozens of countries instead of printing a
+  separate identity book for every destination.
+category: compliance
+see_also:
+  - regulation-vs-framework-vs-benchmark
+  - audit-evidence
+owner: ralvares
+status: draft

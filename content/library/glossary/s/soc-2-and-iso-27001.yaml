@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Management System Audits vs. Technical Scans
+aliases:
+  - ISO 27001 vs CIS
+  - SOC 2 audit
+definition: Broad management standards (such as ISO 27001 or SOC 2) evaluate people, training, vendor
+  contracts, and incident processes alongside technology — so automated platform scans supply strong technical
+  proof, while people and accredited auditors complete certification.
+analogy: An automated food-temperature sensor proves the fridge stayed cold, but earning a restaurant health
+  certificate also inspects staff training, supplier invoices, and cleaning logs.
+category: compliance
+see_also:
+  - regulation-vs-framework-vs-benchmark
+  - grc
+  - shared-responsibility
+owner: ralvares
+status: draft

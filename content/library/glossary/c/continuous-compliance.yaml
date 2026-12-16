@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Continuous Compliance
+aliases:
+  - continuous monitoring
+  - point-in-time audit
+definition: Checking technical security baselines automatically on a recurring schedule instead of scrambling
+  once a year before an auditor visits, so configuration drift is caught and fixed in hours rather than
+  months.
+analogy: The difference between a continuous smoke detector running 24/7 and hiring a fire inspector once a
+  year to glance around for an afternoon.
+category: compliance
+see_also:
+  - configuration-drift
+  - audit-evidence
+owner: ralvares
+status: draft

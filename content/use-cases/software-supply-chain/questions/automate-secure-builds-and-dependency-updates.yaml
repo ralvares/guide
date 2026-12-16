@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do we catch bad libraries in the IDE and automate trusted builds and dependency updates?
+answer: >-
+  Start with included OpenShift Pipelines (Tekton Chains) for automated build provenance and free minimal Red Hat
+  UBI bases (no extra SKU). Then layer modular optional Red Hat add-ons depending on what you need: Red Hat
+  Dependency Analytics (RHDA) flags vulnerable libraries directly inside VS Code, IntelliJ, or OpenShift Dev
+  Spaces backed by Trusted Profile Analyzer (RHTPA) and Red Hat VEX; Red Hat Advanced Developer Suite — Software
+  Supply Chain (powered downstream by Konflux) runs hermetic SLSA Level 3 builds with Conforma promotion gates;
+  and Mend Renovate presets automatically open pull requests for base images and pinned Red Hat Lightwell
+  (`.rhlw-*`) security backports so patches reach production without manual ticket chasing. Dedicated source-code
+  SAST/DAST scanners remain complementary.
+capabilities:
+  - shift-left-scanning
+  - trusted-dependencies
+  - signing-and-provenance
+  - golden-paths
+intent: how-it-works
+why_they_ask: >-
+  Security alerts that arrive weeks after deployment create massive developer friction, and manually chasing
+  nested library patches across hundreds of repositories stalls remediation SLAs.
+say_it_like_this: >-
+  Included OpenShift Pipelines handles CI provenance out of the box — and optionally adding RHDA catches bad
+  libraries right in the developer's editor, Konflux-powered RHADS runs hermetic SLSA Level 3 builds, and
+  Renovate opens automated pull requests the moment a Lightwell security backport lands.
+variants:
+  - red hat dependency analytics rhda ide scanning
+  - konflux downstream red hat software factory
+  - automate lightwell updates mend renovate pull requests
+  - shift left supply chain automation openshift
+difficulty: intermediate
+audiences:
+  developer: >-
+    Install the free Red Hat Dependency Analytics extension in VS Code or IntelliJ to see vulnerable packages
+    and safe upgrade recommendations as you edit `pom.xml` or `package.json`, and let Renovate open clean pull
+    requests for Lightwell backports automatically.
+  ciso: >-
+    Moves vulnerability remediation from slow manual spreadsheets to an auditable software factory — catching
+    risky libraries before commit, producing SLSA Level 3 build evidence, and shrinking mean time to patch via
+    automated pull requests.
+owner: ralvares
+status: draft

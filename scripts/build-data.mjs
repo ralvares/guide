@@ -1786,7 +1786,8 @@ ${rssItems}
   const flashcards = [];
   // Deck 1: Security 101 Fundamentals (common concepts: Risk, Threat vs Vulnerability, Zero Trust, etc.)
   const fundamentalTerms = builtTerms.filter((t) => t.category === 'fundamentals');
-  const otherTerms = builtTerms.filter((t) => t.category !== 'fundamentals');
+  const complianceTerms = builtTerms.filter((t) => t.category === 'compliance');
+  const otherTerms = builtTerms.filter((t) => t.category !== 'fundamentals' && t.category !== 'compliance');
   // Put "Risk" first if present so beginners start right at the core concept
   fundamentalTerms.sort((a, b) => {
     if (a.id === 'risk') return -1;
@@ -1805,22 +1806,43 @@ ${rssItems}
       route: `/glossary/${t.id}`,
     });
   }
-  // Deck 2: Compliance & Regulations 101 (auto-generated from regulations + frameworks)
-  for (const reg of allRegulationsList) {
-    const hubNames = (reg.hubs ?? [])
-      .map((hid) => store.hubs.get(hid)?.data.name ?? hid)
-      .slice(0, 6);
-    const segNames = (reg.segments ?? [])
-      .map((sid) => store.segments.get(sid)?.data.name ?? sid);
+  // Deck 2: Compliance & Audits 101 (universal compliance concepts + 14 shared control-hub blueprints + global frameworks — no country-specific spam!)
+  complianceTerms.sort((a, b) => {
+    if (a.id === 'regulation-vs-framework-vs-benchmark') return -1;
+    if (b.id === 'regulation-vs-framework-vs-benchmark') return 1;
+    return a.term.localeCompare(b.term);
+  });
+  for (const t of complianceTerms) {
     flashcards.push({
-      id: `comp:reg:${reg.id}`,
+      id: `comp:term:${t.id}`,
       deck: 'compliance',
-      prompt: `What does ${reg.name} (${reg.region.toUpperCase()}) require from a platform?`,
-      answer: `Applies to ${segNames.join(', ') || 'regulated enterprises'}${reg.in_force ? ` (in force: ${reg.in_force})` : ''}. Core security domains mapped on OpenShift: ${hubNames.join(', ')}.`,
-      talk_track: `OpenShift, Compliance Operator, RHACS, and RHACM provide continuous technical controls and audit proof across ${hubNames.slice(0, 3).join(', ')} — while legal governance and formal sign-off stay with your GRC team.`,
-      hint: `${reg.region.toUpperCase()} regulation${reg.aliases?.length ? ` · ${reg.aliases.join(', ')}` : ''}`,
+      prompt: `What is ${t.term}?`,
+      answer: t.definition,
+      ...(t.analogy ? { analogy: t.analogy } : {}),
+      ...(t.aliases?.length ? { hint: `Compliance concept · Also called: ${t.aliases.join(', ')}` } : { hint: 'Compliance & audit fundamental' }),
       difficulty: 'basic',
-      route: `/regulation/${reg.region}/${reg.id.split('/')[1]}`,
+      route: `/glossary/${t.id}`,
+    });
+  }
+  for (const hub of [...store.hubs.values()].sort((a, b) => a.data.name.localeCompare(b.data.name))) {
+    const bp = buildHubBlueprint(hub.id);
+    const platNames = [...new Set(bp.platform_capabilities.flatMap((c) => c.products))].slice(0, 6);
+    const addonNames = [...new Set(bp.addon_capabilities.flatMap((c) => c.products))].slice(0, 5);
+    const parts = [hub.data.summary];
+    if (platNames.length > 0) parts.push(`Included with OpenShift: ${platNames.join(', ')}.`);
+    if (addonNames.length > 0) parts.push(`Optional add-ons: ${addonNames.join(', ')}.`);
+    const customerPart = hub.data.customer_responsibility
+      ? `Customer & external responsibility: ${hub.data.customer_responsibility}`
+      : 'Organizational policies, approvals, and formal audit sign-off stay with your GRC team.';
+    flashcards.push({
+      id: `comp:hub:${hub.id}`,
+      deck: 'compliance',
+      prompt: `How do you achieve full compliance for: ${hub.data.name}?`,
+      answer: parts.join(' '),
+      talk_track: customerPart,
+      hint: `Shared control hub · NIST pivot: ${(hub.data.nist_pivot ?? []).join(', ')}`,
+      difficulty: 'intermediate',
+      route: '/frameworks',
     });
   }
   for (const fw of [...store.frameworks.values()].sort((a, b) => a.id.localeCompare(b.id))) {
@@ -1828,12 +1850,12 @@ ${rssItems}
     flashcards.push({
       id: `comp:fw:${fw.id}`,
       deck: 'compliance',
-      prompt: `What is ${fw.data.name} (v${fw.data.version}) and how does OpenShift scan it?`,
-      answer: `Published by ${fw.data.publisher}. ${profs.length > 0 ? `OpenShift Compliance Operator scans it automatically using built-in profiles (${profs.join(', ')}).` : 'Mapped across shared control hubs in OpenShift and RHACS so one technical control satisfies multiple audits.'}`,
+      prompt: `What is ${fw.data.name} (v${fw.data.version}) and how does OpenShift help prove it?`,
+      answer: `Published by ${fw.data.publisher}. ${profs.length > 0 ? `Included OpenShift Compliance Operator scans technical platform rules automatically using built-in profiles (${profs.join(', ')}), while manual and organizational controls stay with process and GRC.` : 'Mapped across shared technical control hubs on OpenShift so built-in platform controls (and optional add-ons where chosen) supply objective technical evidence while people and GRC complete formal certification.'}`,
       talk_track: profs.length > 0
-        ? `Instead of manual checklists, OpenShift Compliance Operator runs ${profs[0]} continuously and exports audit-ready results.`
-        : `Because controls map into shared hubs, proving a technical control once on OpenShift covers ${fw.data.name} alongside CIS, NIST, and PCI.`,
-      hint: `Framework · ${fw.data.publisher}`,
+        ? `Instead of annual manual checklists, included OpenShift Compliance Operator runs ${profs[0]} continuously and exports audit-ready technical evidence.`
+        : `Because equivalent controls map into shared hubs, proving a technical safeguard once on OpenShift feeds ${fw.data.name} alongside CIS, NIST, and PCI.`,
+      hint: `Global framework · ${fw.data.publisher}`,
       difficulty: 'basic',
       route: `/framework/${fw.id}`,
     });

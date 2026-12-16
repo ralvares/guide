@@ -4,10 +4,13 @@ concept: >-
   Analyze declared open source libraries with SBOM/VEX context and consume
   signed, backported fixes when direct upgrades are blocked.
 features:
+  - rhda/ide-and-ci-dependency-analysis
   - tpa/vex-analysis
   - lightwell/backported-remediation
   - lightwell/lightwell-lens-sbom-vex
   - lightwell/lightwell-clearinghouse
+  - lightwell/automated-renovate-updates
+  - rhads-ssc/automated-renovate-dependency-updates
 hubs:
   - hub: supply-chain-integrity
     coverage: partial

@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../../../../../schemas/news.schema.json
+title: Automate Red Hat Lightwell security backports and dependency updates with Mend Renovate
+date: '2026-11-20'
+shelf_life_days: 120
+heat: medium
+what_happened: >-
+  Red Hat Developer published a practical guide showing how engineering teams automate consumption of Red Hat
+  Lightwell security backports using Mend Renovate presets. Because Lightwell publishes signed, backported
+  remediations with distinct release suffixes (such as `.rhlw-00001`), shareable Renovate presets (`java-remediated`
+  and `java-upgrade`) let dependency bots treat Lightwell builds as preferred security upgrades and automatically
+  open pull or merge requests without triggering disruptive major framework jumps. Paired with Konflux-powered
+  Red Hat Advanced Developer Suite builds and Red Hat Dependency Analytics (RHDA) in the IDE, teams automate
+  the entire loop from vulnerability detection to signed OpenShift deployment.
+why_customers_care: >-
+  Even when backported patches exist, manually opening Jira tickets across hundreds of repositories slows
+  remediation SLAs. Automated Renovate pull requests turn pinned open-source patching into routine, tested CI/CD
+  merges.
+they_will_ask:
+  - How do we stop standard dependency bots from skipping or misreading Lightwell `.rhlw-*` backport versions?
+  - How does Mend Renovate fit alongside Red Hat Dependency Analytics (RHDA) and Konflux-powered pipelines on OpenShift?
+  - Does this work for pinned Java/Maven and Python apps without forcing risky major version rewrites?
+answer_with:
+  questions:
+    - software-supply-chain/automate-secure-builds-and-dependency-updates
+    - software-supply-chain/high-leverage-open-source-remediation
+    - vulnerability-management/cannot-upgrade-library
+  capabilities:
+    - backported-remediation
+    - trusted-dependencies
+    - shift-left-scanning
+    - signing-and-provenance
+talk_track_30s: >-
+  Included OpenShift Pipelines already automates CI builds and provenance — and when you add optional Red Hat
+  Lightwell for pinned Java and Python security backports, shareable Mend Renovate presets automatically open
+  pull requests as soon as a `.rhlw-*` patch lands, feeding straight into Konflux-powered signed builds without
+  forcing breaking major upgrades.
+sources:
+  - https://developers.redhat.com/articles/2026/11/20/automate-lightwell-updates-mend-renovate
+  - https://developers.redhat.com/topics/security
+  - https://www.redhat.com/en/lightwell
+topics:
+  - software-supply-chain-attacks
+  - ai-found-vulnerabilities
+audiences:
+  developer: >-
+    Drop the Red Hat Lightwell Mend Renovate preset into your repo so Renovate understands `.rhlw-*` suffixes
+    and opens clean PRs automatically, while RHDA catches risky dependencies right inside VS Code or IntelliJ.
+  ciso: >-
+    Automating Lightwell patch pull requests with Renovate removes the manual ticket bottleneck between a CVE
+    disclosure and a signed, tested OpenShift deployment — measurably cutting mean time to remediate across
+    pinned enterprise apps.
+owner: ralvares
+status: draft

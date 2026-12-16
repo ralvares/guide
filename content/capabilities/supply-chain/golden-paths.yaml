@@ -5,6 +5,7 @@ concept: >-
   generation and policy checks pre-wired so secure delivery is the fastest path.
 features:
   - rhdh/security-golden-paths
+  - rhads-ssc/hermetic-slsa-software-factory
 hubs:
   - hub: supply-chain-integrity
     coverage: partial
