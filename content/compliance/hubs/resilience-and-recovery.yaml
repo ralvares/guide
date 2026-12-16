@@ -2,8 +2,9 @@
 name: Operational resilience, backup and recovery
 summary: Reconstruct clusters declaratively from Git, back up control-plane and workload state and test
   recovery procedures.
-customer_responsibility: Immutable off-site (WORM/Object-Lock) backup storage, pre-staged recovery
-  infrastructure, RPO/RTO business targets, and regularly rehearsed DR/clean-room restore drills.
+customer_responsibility: Immutable off-site (WORM/Object-Lock) backup storage, application-consistent
+  database quiescing hooks alongside OADP PV snapshots, pre-staged recovery infrastructure, RPO/RTO business
+  targets, and regularly rehearsed DR/clean-room restore drills.
 nist_pivot:
   - CP-9
   - CP-10

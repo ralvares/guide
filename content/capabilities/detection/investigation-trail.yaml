@@ -11,10 +11,11 @@ features:
   - rhacs/siem-notifiers
 hubs:
   - hub: audit-and-logging
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Correlates Kubernetes API audit logs, container process trees, and eBPF network flow records and
-      forwards them directly to enterprise SIEM and SOAR tools.
+      Covered: correlating Kubernetes API audit logs, container process trees, and eBPF network flows and
+      forwarding events to enterprise SIEM/SOAR tools. Still needed: immutable WORM log retention, non-cluster
+      enterprise log sources, and full packet or host memory forensics.
   - hub: runtime-threat-detection
     coverage: partial
     coverage_note: "Covered: process trees, API audit logs, and forensics reconstruction

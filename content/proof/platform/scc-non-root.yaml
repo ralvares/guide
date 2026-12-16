@@ -5,7 +5,7 @@ lab: scc-non-root
 minutes: 5
 audiences: [platform-engineer, developer, security-architect, ciso]
 environment:
-  needs: Any OpenShift 4 cluster; project admin. Cluster-admin only if you show the anyuid exception.
+  needs: Any OpenShift 4.x / 5.0 cluster; project admin. Cluster-admin only if you show the anyuid exception.
 setup:
   - oc new-project scc-demo
 steps:
@@ -19,6 +19,7 @@ steps:
   - say: Even asking for root explicitly is refused.
     do: |
       oc patch deployment vendor-app --type=json -p='[{"op":"add","path":"/spec/template/spec/securityContext","value":{"runAsUser":0}}]'
+      sleep 3
       oc get events --sort-by=.lastTimestamp | grep vendor-app | tail -n 5
     show: The restricted policy rejects UID 0.
     expect: invalid UID range / runAsUser error
@@ -26,7 +27,7 @@ steps:
     do: |
       oc annotate namespace scc-demo security.example.com/risk-accepted.vendor-app="Requires anyuid for privileged port" security.example.com/risk-accepted-approved-by.vendor-app="InfoSec Team" --overwrite
       oc get ns scc-demo -o yaml | grep risk-accepted
-    show: Who accepted what, recorded on the platform using your organization's custom annotation prefix (never the reserved `openshift.io/` prefix).
+    show: Who accepted what, recorded on the platform using your organization's custom annotation prefix (never the reserved openshift.io/ prefix).
     expect: the two annotations
 proof: Containers run without root by default; any exception is a visible, approved decision.
 if_it_fails:

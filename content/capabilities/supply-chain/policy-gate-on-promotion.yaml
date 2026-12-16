@@ -7,10 +7,11 @@ features:
   - conforma/supply-chain-policy-gate
 hubs:
   - hub: supply-chain-integrity
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Evaluates signed build attestations, SBOMs, and SLSA-aligned OPA/Rego policies automatically before
-      artifacts can promote between environments.
+      Covered: automated CI/CD promotion gates evaluating signed build attestations, SBOMs, and SLSA-aligned
+      OPA/Rego policies via Conforma. Still needed: build-time cryptographic signing, cluster admission signature
+      verification, trusted registry allow-lists, and ongoing VEX/CVE tracking.
 outcomes:
   risk: Enforces consistent, auditable release gates for regulated software delivery.
   metric: Percentage of releases verified against OPA/Rego supply-chain policies.

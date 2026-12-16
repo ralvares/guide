@@ -5,11 +5,15 @@ answer: First, built-in OpenShift non-root SCCs, opt-in read-only root filesyste
   curated runtime policies that detect cryptomining, reverse shells, unexpected network tools, and package managers
   running inside containers out of the box.
 capabilities:
+  - workload-privilege-guardrails
   - runtime-threat-detection
 intent: how-it-works
-say_it_like_this: Built-in OpenShift non-root SCCs, opt-in read-only root filesystems, and minimal images stop most attacker
-  tools from installing at all — and optional RHACS immediately flags any cryptominer, reverse shell, or package manager
-  that still tries to run.
+say_it_like_this: >-
+  Built-in OpenShift non-root SCCs, opt-in read-only root filesystems, and
+  minimal images stop most attacker tools from installing at all — and optional
+  RHACS flags unexpected child processes, package managers, and known
+  cryptominer or reverse-shell indicators (paired with network-flow monitoring
+  for in-memory attacks that never spawn a new binary).
 variants:
   - detect container cryptominer reverse shell
   - acs runtime security policies

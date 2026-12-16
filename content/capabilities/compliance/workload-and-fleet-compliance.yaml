@@ -9,15 +9,17 @@ features:
   - acm/governance-policy-distribution
 hubs:
   - hub: platform-compliance
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Combines cluster/node benchmark scans with workload-level compliance checks into unified multi-cluster
-      audit reports; formal audit certification remains with GRC teams.
+      Covered: combining cluster/node benchmark scans with workload-level compliance checks into unified
+      multi-cluster audit reports. Still needed: custom organizational controls, automated remediation workflows,
+      and formal GRC/auditor certification.
   - hub: multi-cluster-governance
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Aggregates platform and workload compliance status across the entire cluster fleet from one central
-      governance hub.
+      Covered: aggregating platform and workload compliance posture across the cluster fleet from a central
+      governance hub. Still needed: declarative policy distribution, fleet-wide admission enforcement, and
+      day-1 GitOps cluster onboarding.
 outcomes:
   risk: Closes the gap between hardened nodes and non-compliant application deployments across dozens of clusters.
   metric: Unified fleet compliance score across platform and workload controls.
@@ -33,8 +35,9 @@ status: draft
 delivery_mode: hybrid
 solution_layers:
   process: >-
-    Remember that DORA, NIS2, PCI DSS and SAMA include non-technical obligations (24h/72h incident reporting,
-    third-party ICT contracts, board oversight) that tools cannot automate alone.
+    Remember that DORA, NIS2, PCI DSS and SAMA include non-technical obligations (regulator incident reporting
+    timelines such as NIS2 24h/72h and DORA 4h-from-classification/72h, third-party ICT contracts, board
+    oversight) that tools cannot automate alone.
   platform: Compliance Operator continuously checks host OS and OpenShift cluster benchmarks (CIS, NIST, PCI, STIG).
   products: >-
     RHACS evaluates workload-level compliance across clusters while ACM aggregates fleet-wide policy

@@ -9,9 +9,10 @@ capabilities:
   - application-backup
 intent: how-it-works
 say_it_like_this: >-
-  Git rebuilds the app blueprints while OpenShift's included OADP restores your application data from external
-  storage — paired with your immutable WORM object-lock storage and regular restore drills so attackers cannot
-  wipe or corrupt recovery.
+  Git rebuilds the app blueprints while OpenShift's included OADP (once
+  installed and scheduled) restores your application data from external storage
+  — paired with your immutable WORM object-lock storage and regular restore
+  drills to protect recovery copies from tampering or deletion.
 variants:
   - oadp velero backup persistent volumes
   - kubernetes application backup

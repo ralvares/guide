@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/hub.schema.json
 name: Continuous benchmark compliance assessment
 summary: Automate security benchmark scanning, custom control verification and continuous audit evidence collection.
-customer_responsibility: Organizational policies, staff security training, formal GRC risk sign-off, and
-  accredited external auditor certification.
+customer_responsibility: Organizational policies, staff security training, formal GRC risk sign-off,
+  independent penetration testing, physical facility security, and accredited external auditor certification.
 nist_pivot:
   - CA-2
   - CA-7

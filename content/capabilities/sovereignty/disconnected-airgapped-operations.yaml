@@ -31,12 +31,12 @@ features:
   - tas/private-sigstore
 hubs:
   - hub: digital-sovereignty
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Operates OpenShift upgrades, private Quay registries, offline RHACS scanning, and private Sigstore
-      signing completely air-gapped with zero outbound internet dependencies; physical datacenter security,
-      national operator clearance, and legal jurisdiction guarantees remain the customer's and hosting
-      provider's responsibility.
+      Covered: operating OpenShift upgrades, private Quay registries, offline RHACS scanning, and private
+      Sigstore signing completely air-gapped with zero outbound internet dependencies. Still needed:
+      customer-held HSM/HYOK keys, in-jurisdiction logging/backups, physical datacenter security, national
+      operator clearance, and legal jurisdiction governance.
   - hub: resilience-and-recovery
     coverage: partial
     coverage_note: "Covered: keeping clusters, updates, registries, and security feeds

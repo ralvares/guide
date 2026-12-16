@@ -25,12 +25,12 @@ hubs:
   - vulnerability-management
   - runtime-threat-detection
   - resilience-and-recovery
-  - digital-sovereignty
   - audit-and-logging
   - network-segmentation
   - supply-chain-integrity
   - secrets-and-cryptography
   - configuration-hardening
+  - platform-compliance
 resolution: process
 url: https://www.ncsc.gov.uk/collection/caf
 owner: ralvares

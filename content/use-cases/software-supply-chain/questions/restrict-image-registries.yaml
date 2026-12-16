@@ -12,7 +12,7 @@ capabilities:
 intent: how-it-works
 say_it_like_this: >-
   Built-in OpenShift blocks unapproved registries right at the platform level
-  via configured cluster-wide `allowedRegistries` and `ValidatingAdmissionPolicy`
+  via configured cluster-wide allowedRegistries and ValidatingAdmissionPolicy
   (CEL) with zero extra add-ons (keeping core Red Hat registries or your
   disconnected mirror intact) — and optional RHACS adds centralized
   multi-cluster registry policies and CI alerts.

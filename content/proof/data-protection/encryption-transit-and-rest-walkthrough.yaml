@@ -15,12 +15,12 @@ environment:
 steps:
   - say: Let's verify that data stored inside Kubernetes etcd — including all Secrets and ConfigMaps — is encrypted at rest.
     do: oc get apiserver cluster -o jsonpath='{.spec.encryption.type}'; echo ""
-    show: Output displays `aesgcm` or `aescbc` (external KMS/HSM applies to cloud-encrypted volumes or External Secrets Operator / Secrets Store CSI).
+    show: Output displays aesgcm or aescbc (external KMS/HSM applies to cloud-encrypted volumes or External Secrets Operator / Secrets Store CSI).
     expect: Encryption type returned immediately (non-empty when etcd encryption is enabled).
   - say: Next, check cluster-wide TLS policies protecting data moving into and across the cluster.
     do: oc get ingresscontroller default -n openshift-ingress-operator -o jsonpath='{.spec.tlsSecurityProfile.type}'; echo ""
-    show: Displays `Intermediate` or `Modern` TLS profile (empty output means the secure default `Intermediate` profile is active — weak legacy TLS 1.0/1.1 ciphers are rejected automatically).
-    expect: Enforced TLS profile (TLS 1.2+ / TLS 1.3; empty = default `Intermediate`).
+    show: Displays Intermediate or Modern TLS profile (empty output means the secure default Intermediate profile is active — weak legacy TLS 1.0/1.1 ciphers are rejected automatically).
+    expect: Enforced TLS profile (TLS 1.2+ / TLS 1.3; empty = default Intermediate).
   - say: For node-to-node traffic and physical disk protection, OpenShift combines OVN-Kubernetes IPsec (or Service Mesh mTLS) with RHCOS LUKS disk encryption tied to TPM2 or NBDE Tang.
     do: |
       oc get network.operator.openshift.io cluster -o jsonpath='{.spec.defaultNetwork.ovnKubernetesConfig.ipsecConfig}'; echo ""

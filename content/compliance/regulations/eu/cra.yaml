@@ -23,6 +23,9 @@ hubs:
   - configuration-hardening
   - secrets-and-cryptography
   - audit-and-logging
+  - identity-and-access-control
+  - resilience-and-recovery
+  - runtime-threat-detection
 resolution: process
 in_force: '2026-09-11'
 url: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32024R2847

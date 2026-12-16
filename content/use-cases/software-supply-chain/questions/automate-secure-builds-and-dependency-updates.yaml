@@ -6,8 +6,10 @@ answer: >-
   Dependency Analytics (RHDA) flags vulnerable libraries directly inside VS Code, IntelliJ, or OpenShift Dev
   Spaces backed by Trusted Profile Analyzer (RHTPA) and Red Hat VEX; Red Hat Advanced Developer Suite — Software
   Supply Chain (powered downstream by Konflux) runs hermetic SLSA Level 3 builds with Conforma promotion gates;
-  and Mend Renovate presets automatically open pull requests for base images and pinned Red Hat Lightwell
-  (`.rhlw-*`) security backports so patches reach production without manual ticket chasing. Dedicated source-code
+  and Mend Renovate (a third-party/open-source tool configured with Red Hat
+  Lightwell / RHADS-SSC presets, or MintMaker inside RHADS-SSC) automatically
+  opens pull requests for base images and pinned Red Hat Lightwell (`.rhlw-*`)
+  security backports so patches reach production without manual ticket chasing. Dedicated source-code
   SAST/DAST scanners remain complementary.
 capabilities:
   - shift-left-scanning
@@ -32,7 +34,7 @@ difficulty: intermediate
 audiences:
   developer: >-
     Install the free Red Hat Dependency Analytics extension in VS Code or IntelliJ to see vulnerable packages
-    and safe upgrade recommendations as you edit `pom.xml` or `package.json`, and let Renovate open clean pull
+    and safe upgrade recommendations as you edit pom.xml or package.json, and let Renovate open clean pull
     requests for optional Lightwell backports automatically.
   ciso: >-
     Moves vulnerability remediation from slow manual spreadsheets to an auditable software factory — catching

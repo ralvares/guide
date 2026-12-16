@@ -7,10 +7,11 @@ features:
   - compliance-operator/benchmark-profiles
 hubs:
   - hub: platform-compliance
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Automates scheduled platform and host OS benchmark checks (CIS, NIST, PCI DSS, STIG, BSI) and exports
-      machine-readable audit evidence; organizational GRC sign-off stays with auditors.
+      Covered: scheduled platform and RHCOS host benchmark checks (CIS, NIST, PCI DSS, STIG, BSI) with
+      machine-readable audit evidence export. Still needed: automated drift remediation, workload-level
+      compliance checks, custom waivers, and formal GRC/auditor certification.
 outcomes:
   risk: Replaces error-prone manual hardening checklists with repeatable automated benchmark scans.
   metric: Percentage of cluster platform and node controls verified automatically.

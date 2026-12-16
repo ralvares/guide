@@ -4440,111 +4440,8 @@ export interface BuiltResources {
 // Source: schemas/built/today.schema.json
 export interface BuiltToday {
   built_date: string;
-  items: {
-    id: string;
-    file: string;
-    owner: string;
-    status: 'draft' | 'reviewed';
-    reviewed?: string;
-    stale?: boolean;
-    tags?: string[];
-    links?: {
-      type: string;
-      title: string;
-      url: string;
-    }[];
-    title: string;
-    date: string;
-    shelf_life_days: number;
-    heat: 'high' | 'medium' | 'low';
-    what_happened: string;
-    why_customers_care: string;
-    they_will_ask: string[];
-    talk_track_30s: string;
-    sources: string[];
-    topics?: string[];
-    cves?: string[];
-    segments?: string[];
-    audiences?: {
-      [k: string]: string;
-    };
-    answer_with: {
-      questions?: string[];
-      capabilities?: string[];
-    };
-    first_demo?: {
-      id: string;
-      title: string;
-      minutes?: number;
-      is_demo: boolean;
-    };
-    products?: {
-      id: string;
-      short: string;
-      name: string;
-      tier?: string;
-    }[];
-    tracks?: {
-      id: string;
-      name: string;
-    }[];
-    quick_questions?: {
-      id: string;
-      track: string;
-      slug: string;
-      text: string;
-    }[];
-    /**
-     * This interface was referenced by `undefined`'s JSON-Schema definition
-     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
-     */
-    [k: string]:
-      | string
-      | number
-      | boolean
-      | (string | number | boolean)[]
-      | 'draft'
-      | 'reviewed'
-      | string[]
-      | {
-          type: string;
-          title: string;
-          url: string;
-        }[]
-      | 'high'
-      | 'medium'
-      | 'low'
-      | {
-          [k: string]: string;
-        }
-      | {
-          questions?: string[];
-          capabilities?: string[];
-        }
-      | {
-          id: string;
-          title: string;
-          minutes?: number;
-          is_demo: boolean;
-        }
-      | {
-          id: string;
-          short: string;
-          name: string;
-          tier?: string;
-        }[]
-      | {
-          id: string;
-          name: string;
-        }[]
-      | {
-          id: string;
-          track: string;
-          slug: string;
-          text: string;
-        }[]
-      | undefined;
-  }[];
+  items: TodayNewsItem[];
+  archived_items?: TodayNewsItem[];
   cves: {
     id: string;
     file: string;
@@ -4837,6 +4734,111 @@ export interface BuiltToday {
     route: string;
     date: string;
   }[];
+}
+export interface TodayNewsItem {
+  id: string;
+  file: string;
+  owner: string;
+  status: 'draft' | 'reviewed';
+  reviewed?: string;
+  stale?: boolean;
+  tags?: string[];
+  links?: {
+    type: string;
+    title: string;
+    url: string;
+  }[];
+  title: string;
+  date: string;
+  shelf_life_days: number;
+  heat: 'high' | 'medium' | 'low';
+  what_happened: string;
+  why_customers_care: string;
+  they_will_ask: string[];
+  talk_track_30s: string;
+  sources: string[];
+  topics?: string[];
+  cves?: string[];
+  segments?: string[];
+  audiences?: {
+    [k: string]: string;
+  };
+  answer_with: {
+    questions?: string[];
+    capabilities?: string[];
+  };
+  first_demo?: {
+    id: string;
+    title: string;
+    minutes?: number;
+    is_demo: boolean;
+  };
+  products?: {
+    id: string;
+    short: string;
+    name: string;
+    tier?: string;
+  }[];
+  tracks?: {
+    id: string;
+    name: string;
+  }[];
+  quick_questions?: {
+    id: string;
+    track: string;
+    slug: string;
+    text: string;
+  }[];
+  /**
+   * This interface was referenced by `TodayNewsItem`'s JSON-Schema definition
+   * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+   */
+  [k: string]:
+    | string
+    | number
+    | boolean
+    | (string | number | boolean)[]
+    | 'draft'
+    | 'reviewed'
+    | string[]
+    | {
+        type: string;
+        title: string;
+        url: string;
+      }[]
+    | 'high'
+    | 'medium'
+    | 'low'
+    | {
+        [k: string]: string;
+      }
+    | {
+        questions?: string[];
+        capabilities?: string[];
+      }
+    | {
+        id: string;
+        title: string;
+        minutes?: number;
+        is_demo: boolean;
+      }
+    | {
+        id: string;
+        short: string;
+        name: string;
+        tier?: string;
+      }[]
+    | {
+        id: string;
+        name: string;
+      }[]
+    | {
+        id: string;
+        track: string;
+        slug: string;
+        text: string;
+      }[]
+    | undefined;
 }
 
 // Source: schemas/built/topic-page.schema.json

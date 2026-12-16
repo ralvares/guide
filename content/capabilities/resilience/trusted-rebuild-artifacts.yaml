@@ -35,7 +35,7 @@ solution_layers:
     Require disaster recovery runbooks to pull only verified, signed image digests rather than mutable tags so
     attackers cannot re-enter during clean-room rebuilds.
   platform: >-
-    Built-in OpenShift `allowed-registries` and native `ClusterImagePolicy` / `ImagePolicy` restrict recovery
+    Built-in OpenShift allowed-registries and native ClusterImagePolicy / ImagePolicy restrict recovery
     clusters to trusted internal registries and verify OCI manifest signatures directly in CRI-O with zero
     extra add-ons.
   products: >-

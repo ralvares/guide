@@ -178,8 +178,19 @@
   height: 100%;
 }
 
+.pf-v6-c-sidebar__content {
+  min-width: 0;
+}
+
 .spk-sidebar-panel {
-  flex-basis: 320px;
+  flex: 0 0 300px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.spk-sidebar-panel a {
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .spk-hero-card {

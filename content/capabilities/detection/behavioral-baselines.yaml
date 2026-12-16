@@ -7,10 +7,11 @@ features:
   - rhacs/process-baselines
 hubs:
   - hub: runtime-threat-detection
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Learns normal container process execution and flags unexpected binaries, shells, or privilege escalations
-      to catch novel and zero-day runtime attacks.
+      Covered: learned per-container process baselines that alert on unexpected binaries, shells, or privilege
+      escalations. Still needed: Kubernetes API audit anomaly detection, host file integrity checks, network
+      intrusion detection, and SOC triage workflows.
 outcomes:
   risk: Detects novel attacks and zero-day exploits without waiting for threat signatures.
   metric: Alert signal-to-noise ratio on locked production workloads.

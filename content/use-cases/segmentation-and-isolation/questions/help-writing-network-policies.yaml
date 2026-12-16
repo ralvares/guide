@@ -4,11 +4,12 @@ answer: Start with built-in OpenShift `AdminNetworkPolicy` guardrails and the in
   to watch real live traffic flows before blocking anything; optional RHACS Network Graph then watches live pod-to-pod
   traffic and drafts and simulates least-privilege Kubernetes `NetworkPolicies` for review before enforcing.
 capabilities:
+  - cluster-wide-network-guardrails
   - network-flow-map
   - policy-generation-from-traffic
 intent: how-to-roll-out
 say_it_like_this: Instead of guessing port numbers and breaking apps, start by watching real flows with the included
-  Network Observability Operator and built-in `AdminNetworkPolicy` — and add optional RHACS Network Graph if you want
+  Network Observability Operator and built-in AdminNetworkPolicy — and add optional RHACS Network Graph if you want
   policies drafted and simulated for you.
 variants:
   - generate kubernetes network policies automatically

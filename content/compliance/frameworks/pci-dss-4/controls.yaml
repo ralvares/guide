@@ -15,14 +15,19 @@
   title: Secure baseline hardening for platform components
   hub: configuration-hardening
   relation: intersects
+  resolution_note: "Automated Compliance Operator rules verify select OpenShift configuration baselines; enterprise system hardening across non-OpenShift servers, network devices, and databases remains customer-owned."
 - key: "3.5"
   title: Encryption and protection of stored payment data
   hub: secrets-and-cryptography
   relation: subset
+  resolution: process
+  resolution_note: "Protecting stored Primary Account Numbers (PAN) via truncation, tokenization, or payment-database encryption is application/database-owned; OpenShift opt-in etcd encryption covers Kubernetes Secrets at rest only."
 - key: "3.6"
   title: Cryptographic key lifecycle and KMS/HSM protection
   hub: secrets-and-cryptography
   relation: subset
+  resolution: process
+  resolution_note: "PCI cryptographic key-custodian ceremonies, split knowledge, dual control, and physical HSM management are customer-owned governance and infrastructure responsibilities."
 - key: "4.2"
   title: Strong TLS encryption for data in transit
   hub: secrets-and-cryptography
@@ -31,10 +36,14 @@
   title: Malware and unauthorized runtime execution protection
   hub: runtime-threat-detection
   relation: intersects
+  resolution: process
+  resolution_note: "Endpoint anti-malware/AV and PCI 5.2 Targeted Risk Analysis are customer-owned; RHCOS immutability, restricted SCCs, and optional RHACS behavioral runtime policies act as compensating container defenses."
 - key: "6.2"
   title: Secure software development and code verification
   hub: supply-chain-integrity
   relation: intersects
+  resolution: process
+  resolution_note: "Bespoke custom-code secure coding standards, peer code reviews, and SAST/DAST testing are customer engineering processes complemented by OpenShift Pipelines, Conforma, and RHTAS."
 - key: "6.3"
   title: Software vulnerability tracking and timely patching
   hub: vulnerability-management
@@ -49,6 +58,8 @@
   title: Controlled change management across platform components
   hub: multi-cluster-governance
   relation: intersects
+  resolution: process
+  resolution_note: "CAB/ITSM change-management approvals, impact assessments, and testing governance are customer-owned; OpenShift GitOps and optional RHACM enforce approved declarative configuration."
 - key: "7.2"
   title: Least-privilege role definition and assignment
   hub: identity-and-access-control
@@ -57,14 +68,20 @@
   title: Unique user identities and account lifecycle control
   hub: identity-and-access-control
   relation: subset
+  resolution: process
+  resolution_note: "Enterprise user provisioning, unique ID governance, and account lifecycle management live in corporate IdP/IAM or optional Keycloak; OpenShift federates via OAuth/OIDC."
 - key: "8.3"
   title: Strong user and administrator authentication
   hub: identity-and-access-control
   relation: subset
+  resolution: process
+  resolution_note: "Enterprise password complexity, rotation, and account lockout policies live in corporate IdP/IAM or optional Keycloak; OpenShift federates interactive logins via OAuth/OIDC."
 - key: "8.4"
   title: Multi-factor authentication for CDE and admin access
   hub: identity-and-access-control
   relation: subset
+  resolution: process
+  resolution_note: "Multi-factor authentication enforcement for CDE and administrative logins lives in corporate IdP/IAM or optional Keycloak; OpenShift federates authentication via OAuth/OIDC."
 - key: "8.6"
   title: Non-human service account credential hygiene and rotation
   hub: identity-and-access-control
@@ -97,6 +114,8 @@
   title: Recurring internal and external vulnerability scanning
   hub: vulnerability-management
   relation: intersects
+  resolution: process
+  resolution_note: "Quarterly external vulnerability scans must be performed by a PCI SSC Approved Scanning Vendor (ASV); optional RHACS and Quay cover internal container and node CVE scanning only."
 - key: "11.4"
   title: Periodic external and internal penetration testing
   hub: platform-compliance
@@ -107,6 +126,8 @@
   title: Intrusion detection and file integrity monitoring
   hub: runtime-threat-detection
   relation: intersects
+  resolution: via-product
+  resolution_note: "Included File Integrity Operator (AIDE) checks RHCOS host files periodically, while network IDS/IPS (11.5.1) and payment-page HTTP header/script monitoring (11.5.2) require external tooling."
 - key: "12.1"
   title: Organizational information security policy governance
   hub: platform-compliance

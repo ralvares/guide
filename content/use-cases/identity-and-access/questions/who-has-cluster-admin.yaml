@@ -1,10 +1,15 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Who actually has cluster-admin today?
-answer: OpenShift lets you enforce an approved cluster-admin allow-list
-  continuously using the included Compliance Operator (no extra license). If you
-  also use optional Red Hat Advanced Cluster Security (RHACS), it adds a visual
-  effective-permission explorer across every user, group, and service account
-  across all clusters.
+answer: >-
+  Once installed and scheduled, the included Compliance Operator (no extra
+  license) continuously **audits** (rather than enforces or blocks) direct
+  `cluster-admin` bindings against your approved allow-list — pair it with
+  native `ValidatingAdmissionPolicy` or included OpenShift GitOps to block
+  unapproved bindings, and also review indirect privilege-escalation paths (such
+  as wildcard RBAC, impersonation, or secret/webhook modification rights). If
+  you also use optional Red Hat Advanced Cluster Security (RHACS), it adds a
+  visual effective-permission explorer across every user, group, and service
+  account across all clusters.
 capabilities:
   - privilege-review
 intent: how-to-prove

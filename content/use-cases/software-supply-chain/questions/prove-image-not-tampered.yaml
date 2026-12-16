@@ -1,16 +1,23 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we prove an image was built by our pipeline and not tampered with?
 answer: >-
-  Two clean layers work together: included OpenShift Pipelines (Tekton Chains) captures build provenance
-  attestations automatically during CI, while optional Red Hat Trusted Artifact Signer (private enterprise Sigstore)
-  adds keyless cryptographic signing and transparency logs with zero long-lived laptop keys — verified natively by
-  OpenShift `ClusterImagePolicy` or centrally by optional RHACS.
+  Two clean layers work together: once installed and configured with Tekton
+  Chains enabled alongside signing keys or Sigstore, included OpenShift
+  Pipelines captures build provenance attestations during CI, while optional Red
+  Hat Trusted Artifact Signer (private enterprise Sigstore) adds keyless
+  cryptographic signing and transparency logs with zero long-lived laptop keys —
+  verified natively in CRI-O by built-in OpenShift `ClusterImagePolicy` (once
+  configured for your application registry scopes) or centrally at API admission
+  by optional RHACS.
 capabilities:
   - signing-and-provenance
+  - signature-verification-at-admission
 intent: how-to-prove
-say_it_like_this: Included OpenShift Pipelines (Tekton Chains) records the build provenance, optional Red Hat Trusted
-  Artifact Signer applies a keyless tamper-evident factory seal, and built-in OpenShift `ClusterImagePolicy` (or
-  optional RHACS) checks that seal before anything runs.
+say_it_like_this: Included OpenShift Pipelines (once installed with Tekton
+  Chains enabled) records the build provenance, optional Red Hat Trusted
+  Artifact Signer applies a keyless tamper-evident factory seal, and configured
+  built-in OpenShift ClusterImagePolicy (or optional RHACS) checks that seal
+  before anything runs.
 variants:
   - sigstore keyless container signing
   - prove build provenance

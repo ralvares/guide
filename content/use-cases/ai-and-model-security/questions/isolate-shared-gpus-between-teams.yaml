@@ -2,10 +2,12 @@
 text: How do we safely share expensive GPU clusters across different business units or sensitivity tiers?
 answer: >-
   Start with built-in OpenShift isolation controls (GA, no extra SKU): enforce RBAC, restricted SCCs, and
-  User-Defined Networks (UDN) between namespaces, and separate higher-sensitivity workloads onto dedicated GPU
-  node pools or Hosted Control Planes. Where hardware memory isolation is mandatory, Confidential GPUs in
-  optional OpenShift AI are currently Technology Preview and require supported TEE CPUs (Intel TDX / AMD
-  SEV-SNP) and NVIDIA Hopper/Blackwell Confidential GPUs.
+  User-Defined Networks (UDN) between namespaces, and separate higher-sensitivity workloads using **NVIDIA MIG**
+  hardware partitioning (on supported GPUs) or **dedicated GPU node pools** (and Hosted Control Planes or separate
+  clusters where needed) — note that software GPU time-slicing does not provide hardware memory isolation between
+  tenants. Where hardware-enforced in-memory confidentiality is mandatory, Confidential GPUs in optional OpenShift
+  AI are currently Technology Preview and require supported TEE CPUs (Intel TDX / AMD SEV-SNP) and NVIDIA
+  Hopper/Blackwell Confidential GPUs.
 capabilities:
   - dedicated-compute-pools
   - network-multi-tenancy

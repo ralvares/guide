@@ -1,11 +1,12 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we know when a cluster drifts — and fix it?
 answer: >-
-  Included OpenShift GitOps (no extra SKU) continuously spots and reconciles configuration drift whenever a
-  cluster diverges from Git. For multi-cluster visibility, optional RHACM runs policies in `inform` mode to
-  record exact non-compliant drift history across the fleet and supports opt-in `enforce` mode to self-heal
-  changes — paired with clear change-control and break-glass governance so automated enforcement does not
-  clobber approved emergency fixes.
+  Once installed and configured with `automated.selfHeal`, included OpenShift GitOps (no extra SKU) continuously
+  spots and reconciles configuration drift for Git-managed resources whenever a cluster diverges from Git — note
+  that untracked manual objects outside Git still require admission guardrails or policy audits. For
+  multi-cluster visibility, optional RHACM runs policies in `inform` mode to record exact non-compliant drift
+  history across the fleet and supports opt-in `enforce` mode to self-heal changes — paired with clear
+  change-control and break-glass governance so automated enforcement does not clobber approved emergency fixes.
 capabilities:
   - declarative-rebuild
   - policy-distribution

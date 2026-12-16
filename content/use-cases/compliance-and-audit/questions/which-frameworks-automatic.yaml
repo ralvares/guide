@@ -1,11 +1,12 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Which compliance frameworks can you check automatically?
 answer: >-
-  The Compliance Operator (included with OpenShift at no extra SKU) ships ready-to-run platform and node
-  profiles for CIS OpenShift (plus VM extension), NIST 800-53 Moderate/High, PCI DSS 3.2.1/4.0, DISA STIG,
-  NERC CIP, ACSC Essential Eight, and BSI IT-Grundschutz. These profiles automate technical platform and node
-  checks, still include manual rules that need product or process evidence, and do not auto-certify management
-  frameworks like ISO 27001, DORA, or NIS2.
+  Once installed and scheduled, the Compliance Operator (included with OpenShift at no extra SKU) ships
+  ready-to-run platform and node profiles for CIS OpenShift (plus VM extension), NIST 800-53 Moderate/High,
+  PCI DSS 3.2.1/4.0.1, DISA STIG, NERC CIP, ACSC Essential Eight, and BSI IT-Grundschutz
+  (`ocp4-bsi` / `rhcos4-bsi`). These profiles automate technical platform and node checks, still include manual
+  rules that need product or process evidence, and do not auto-certify management frameworks like ISO 27001,
+  DORA, or NIS2.
 capabilities:
   - benchmark-scanning
 intent: compliance

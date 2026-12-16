@@ -1,8 +1,12 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we enforce a default-deny network rule that app teams cannot override?
-answer: Built directly into OpenShift (OVN-Kubernetes, no extra add-on needed), `AdminNetworkPolicy` enforces
-  cluster-wide perimeter guardrails that namespace owners cannot override, while `BaselineAdminNetworkPolicy` sets a
-  cluster-wide default-deny floor beneath application-team `NetworkPolicies`.
+answer: >-
+  Built directly into OpenShift (OVN-Kubernetes, no extra add-on needed) as
+  opt-in day-2 configurations, `AdminNetworkPolicy` enforces cluster-wide
+  perimeter guardrails that namespace owners cannot override, while the
+  singleton `BaselineAdminNetworkPolicy` sets a cluster-wide default-deny floor
+  beneath application-team `NetworkPolicies` (note: standard pod network
+  policies operate at L3/L4 and do not govern `hostNetwork` pods).
 capabilities:
   - cluster-wide-network-guardrails
 intent: how-it-works

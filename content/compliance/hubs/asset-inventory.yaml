@@ -3,7 +3,8 @@ name: Asset and software inventory
 summary: Maintain a continuous, trustworthy inventory of running workloads, container images, SBOM components
   and network flows.
 customer_responsibility: Enterprise CMDB and cloud CSPM for non-Kubernetes IT assets (external VMs, endpoints,
-  SaaS, cloud IAM), plus formal asset ownership and decommissioning processes.
+  SaaS, cloud IAM), formal asset ownership and decommissioning processes, plus sensitive-data classification
+  and PII/CDE data-location mapping.
 nist_pivot:
   - CM-8
 owner: ralvares

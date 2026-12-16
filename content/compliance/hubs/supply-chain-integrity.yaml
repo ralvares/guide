@@ -2,8 +2,9 @@
 name: Software supply chain integrity
 summary: Verify artifact provenance, cryptographic signatures, trusted registries and SBOM/VEX integrity
   before promotion and deployment.
-customer_responsibility: Source-code SAST/DAST and Git pre-commit secret scanning, vendor/supplier SBOM
-  procurement requirements, and CI/CD signing-key governance.
+customer_responsibility: Source-code SAST/DAST and Git pre-commit secret scanning, third-party vendor
+  contracts, risk assessments, and supplier SBOM procurement requirements, hardware/OEM anti-counterfeit
+  controls, and CI/CD signing-key governance.
 nist_pivot:
   - SR-3
   - SR-4

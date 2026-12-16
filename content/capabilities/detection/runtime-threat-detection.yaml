@@ -7,10 +7,11 @@ features:
   - rhacs/runtime-policies
 hubs:
   - hub: runtime-threat-detection
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Detects active container compromise behaviors—such as cryptominers, reverse shells, and runtime package
-      installations—using curated kernel-level runtime policies.
+      Covered: curated kernel-level runtime policies detecting container compromise behaviors such as
+      cryptominers, reverse shells, and runtime package installs. Still needed: locked process baselines, host
+      file integrity monitoring, API audit alerts, and SOC incident response.
 outcomes:
   risk: Surfaces active container compromise in seconds rather than waiting for post-breach discovery.
   metric: Mean time to detect active runtime compromise in containers.

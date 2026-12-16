@@ -39,6 +39,14 @@ import type { BuiltFrameworkPage, BuiltRegulationRegionPage } from '../types/gen
 
 const regKindMap: Record<string, string> = strings.enums.regulationKind;
 
+function formatFwVersionLabel(version: string): string {
+  return /^(v|\d{4}$)/i.test(version) ? version : `v${version}`;
+}
+
+function formatFwHeading(name: string, version: string): string {
+  return name.includes(version) ? name : `${name} (${version})`;
+}
+
 export function FrameworksPage() {
   const { catalog, buildHref } = useApp();
   const navigate = useNavigate();
@@ -312,7 +320,7 @@ export function FrameworksPage() {
                             <Stack hasGutter>
                               <StackItem>
                                 <Content>
-                                  <p>{fw.publisher} · {/^v/i.test(fw.version) ? fw.version : `v${fw.version}`}</p>
+                                  <p>{fw.publisher} · {formatFwVersionLabel(fw.version)}</p>
                                 </Content>
                               </StackItem>
                               {fw.scannable_by && fw.scannable_by.length > 0 && (
@@ -691,7 +699,7 @@ export function FrameworkDetailPage() {
             </StackItem>
             <StackItem>
               <Title headingLevel="h1" size="2xl">
-                {fw.name} ({fw.version})
+                {formatFwHeading(fw.name, fw.version)}
               </Title>
               <Content>
                 <p>
@@ -828,7 +836,7 @@ export function ControlDetailPage() {
 
             <StackItem>
               <Title headingLevel="h1" size="2xl">
-                {fw.name} ({fw.version}) · {control.key}
+                {formatFwHeading(fw.name, fw.version)} · {control.key}
               </Title>
               <Content>
                 <p>{control.title}</p>

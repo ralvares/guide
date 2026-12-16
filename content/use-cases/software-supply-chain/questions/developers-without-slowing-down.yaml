@@ -6,6 +6,7 @@ answer: Start with included OpenShift Pipelines and OpenShift GitOps templates t
 capabilities:
   - golden-paths
   - signing-and-provenance
+  - declarative-rebuild
 intent: how-to-roll-out
 say_it_like_this: Included OpenShift Pipelines and OpenShift GitOps automate the security checks behind the scenes,
   and optional Red Hat Developer Hub wraps them in self-service templates — far faster than waiting two weeks for a manual

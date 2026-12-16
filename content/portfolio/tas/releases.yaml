@@ -54,6 +54,6 @@ releases:
         source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/html/release_notes/index
     deprecations:
       - item: "Legacy Rekor Search UI & tuftool CLI"
-        impact: "Superseded by the new GA RHTAS Console and native Go `tufcli`."
-        replacement: "RHTAS Console & `tufcli`"
+        impact: "Superseded by the new GA RHTAS Console and native Go tufcli."
+        replacement: "RHTAS Console & tufcli"
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/html/release_notes/index

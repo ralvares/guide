@@ -40,7 +40,7 @@ story:
     A poisoned dependency or swapped image can reach production undetected and
     fail EU CRA or supply-chain audits.
   after: >-
-    Built-in OpenShift (`allowedRegistries`, native `ClusterImagePolicy`, and
+    Built-in OpenShift (allowedRegistries, native ClusterImagePolicy, and
     free UBI Minimal/Micro bases) plus included OpenShift Pipelines (Tekton
     Chains) establish approved registries, cleaner bases, build provenance, and
     signature enforcement at no extra SKU; modular optional add-ons then layer

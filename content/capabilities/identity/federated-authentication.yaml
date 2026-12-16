@@ -8,10 +8,11 @@ features:
   - keycloak/enterprise-sso-oidc
 hubs:
   - hub: identity-and-access-control
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Federates human cluster authentication to enterprise OIDC, SAML, or LDAP identity providers with MFA and
-      centralized offboarding; just-in-time session recording stays with enterprise PAM.
+      Covered: federating human cluster logins to corporate OIDC, SAML, or LDAP identity providers with MFA and
+      centralized offboarding (after removing kubeadmin). Still needed: RBAC privilege reviews, workload
+      least-privilege controls, and enterprise PAM for just-in-time session recording.
 outcomes:
   risk: >-
     Eliminates local cluster passwords once the bootstrap kubeadmin user is removed and enforces enterprise

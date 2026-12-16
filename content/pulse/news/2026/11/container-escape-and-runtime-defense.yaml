@@ -29,7 +29,7 @@ answer_with:
     - behavioral-baselines
     - platform-vulnerability-management
 talk_track_30s: First, Red Hat VEX gives transparent per-product fixed advisories — no guessing. Second, OpenShift
-  layers SELinux, non-root SCCs, immutable RHCOS and optional Kata VM sandboxing so a single runtime bug does not hand
+  layers SELinux, non-root SCCs, immutable RHCOS and opt-in included Sandboxed Containers (Kata) VM isolation so a single runtime bug does not hand
   over the host.
 sources:
   - https://access.redhat.com/security/cve/CVE-2024-21626

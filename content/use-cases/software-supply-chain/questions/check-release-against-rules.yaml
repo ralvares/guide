@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Can we check a release against our own supply-chain rules before promoting it?
-answer: Included OpenShift Pipelines (with Tekton Chains) captures build provenance automatically during CI, while
-  optional Red Hat Conforma verifies image signatures, build origin, and customizable policy-as-code rules (including
-  SLSA checks) as an automated gate before promoting a release.
+answer: Once installed and configured with Tekton Chains enabled, included OpenShift Pipelines captures build
+  provenance during CI, while optional Red Hat Conforma verifies image signatures, build origin, and customizable
+  policy-as-code rules (including SLSA checks) as an automated gate before promoting a release.
 capabilities:
   - policy-gate-on-promotion
   - signing-and-provenance

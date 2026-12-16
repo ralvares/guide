@@ -8,11 +8,14 @@ primer: >-
   locked safe), and **actively processed in memory** (in use — the hardest one).
 
 
-  A modern container platform covers all three: **mTLS, IPsec and hybrid
-  post-quantum TLS 1.3** protect data on the wire; **hardware-backed disk
-  encryption and encrypted cluster state** lock data on disk; and **Confidential Containers
-  with remote attestation** act like a hardware-locked envelope so even the
-  cloud provider or server admin cannot peek into your app's memory.
+  A modern container platform covers all three: **hybrid post-quantum TLS 1.3**
+  plus **opt-in mTLS and IPsec** protect data on the wire; **opt-in
+  hardware-backed disk encryption and opt-in encrypted cluster state (etcd)**
+  lock data on disk; and **Confidential Containers with remote attestation** act
+  like a hardware-locked envelope so the cloud provider or host admin cannot
+  peek into your app's memory — though they require a key broker in your own
+  trusted zone and do not remove availability, metadata, or external-storage
+  encryption considerations.
 featured_for:
   - fsi
   - public-sector
@@ -89,11 +92,12 @@ objections:
     reply: >-
       Attackers already record encrypted traffic today to decrypt later once
       quantum computers mature ("harvest now, decrypt later"). OpenShift 4.22+
-      and 5.0 already negotiate hybrid post-quantum TLS 1.3 (`X25519MLKEM768`)
-      out of the box, and optional RHTPA 3.2 flags quantum-vulnerable
-      cryptography across your SBOMs — while maintaining a full cryptographic
-      bill of materials (CBOM) across custom apps and databases remains a
-      customer architecture and GRC process.
+      and 5.0 already negotiate hybrid post-quantum TLS 1.3 (X25519MLKEM768)
+      out of the box when both peers support TLS 1.3 and X25519MLKEM768
+      (subject to FIPS constraints on FIPS-mode clusters), and optional RHTPA
+      3.2 flags quantum-vulnerable cryptography across your SBOMs — while
+      maintaining a full cryptographic bill of materials (CBOM) across custom
+      apps and databases remains a customer architecture and GRC process.
   - they_say: Confidential Computing sounds slow and only works on exotic hardware.
     audiences:
       - platform-engineer

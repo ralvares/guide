@@ -9,15 +9,11 @@ features:
   - tpa/sbom-package-search
 hubs:
   - hub: asset-inventory
-    coverage: full
-    coverage_note: >-
-      Stores and indexes SPDX and CycloneDX Software Bills of Materials across applications and images,
-      linking declared packages directly to CVE and VEX advisories.
-  - hub: supply-chain-integrity
     coverage: partial
-    coverage_note: "Covered: storing and searching SPDX/CycloneDX software ingredient lists
-      across apps. Still needed: cryptographic artifact signing (RHTAS) and
-      admission enforcement."
+    coverage_note: >-
+      Covered: storing and indexing SPDX and CycloneDX Software Bills of Materials across applications and
+      images, linked to CVE and VEX advisories. Still needed: live runtime workload and image discovery across
+      clusters plus enterprise CMDB/CSPM coverage for non-cluster assets.
 outcomes:
   risk: >-
     Turns opaque container images into searchable bills of materials ready for

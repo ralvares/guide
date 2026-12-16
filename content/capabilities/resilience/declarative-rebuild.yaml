@@ -8,10 +8,11 @@ features:
   - acm/multi-site-placement
 hubs:
   - hub: resilience-and-recovery
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Reconstructs entire clusters, security baselines, and application deployments declaratively from Git
-      across DR sites to cut recovery time after outages or ransomware.
+      Covered: declarative GitOps reconstruction of cluster configuration, security baselines, and stateless
+      workloads across DR sites. Still needed: stateful PV/application backups (OADP), etcd snapshots,
+      verified signed rebuild images, and periodic clean-room DR exercises.
 outcomes:
   risk: Cuts ransomware recovery from weeks of manual rebuilding to predictable GitOps reconstruction.
   metric: Measured recovery time objective (RTO) in periodic rebuild drills.

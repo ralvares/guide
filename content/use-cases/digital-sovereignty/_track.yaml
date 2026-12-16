@@ -45,7 +45,7 @@ labs:
   - security-compliance-addons-layered-defense
 segment_notes:
   public-sector: >-
-    Lead with Operational Sovereignty, air-gapped DDIL readiness (`oc-mirror` v2
+    Lead with Operational Sovereignty, air-gapped DDIL readiness (oc-mirror v2
     into any local OCI registry plus included OpenShift operators), optional
     self-hosted RHACS/Quay/RHTAS, and open-source transparency.
   fsi: >-
@@ -97,7 +97,8 @@ discovery:
   - ask: Do any defense, banking, or critical-infrastructure environments need to
       run 100% air-gapped — including registries, updates, vulnerability feeds,
       and artifact signing?
-    listen_for: Disconnected/DDIL clusters where SaaS security tools break completely
+    listen_for: Disconnected or Denied, Disrupted, Intermittent, and Limited
+      (DDIL) clusters where SaaS security tools break completely
     leads_to:
       - digital-sovereignty/run-completely-air-gapped
       - digital-sovereignty/hold-our-own-encryption-keys-hyok
@@ -126,7 +127,7 @@ objections:
       - security-architect
       - platform-engineer
     reply: >-
-      Not with OpenShift: `oc-mirror` v2 mirrors the entire platform and
+      Not with OpenShift: oc-mirror v2 mirrors the entire platform and
       included operator catalog offline into any private OCI registry even
       without extra add-ons — and optional self-hosted Red Hat Quay (for
       containers and AI ModelCars), RHACS, RHTAS, RHTPA, and Red Hat build of
@@ -136,10 +137,14 @@ objections:
       - risk-compliance
       - security-architect
     reply: >-
-      No — disconnected networks block external calls and removing the
-      cloud.openshift.com pull-secret entry disables Telemetry and Insights
-      cleanly on any cluster, keeping logs in included OpenShift Logging (or
-      your local SIEM) and metrics in built-in cluster monitoring.
+      On a connected cluster with a standard Red Hat pull secret, Telemetry and
+      Insights Operator are enabled by default to report anonymized cluster
+      health to Red Hat — so for sovereign environments, you must explicitly
+      disable them by removing the cloud.openshift.com entry from the cluster
+      pull secret (and blocking outbound egress or running disconnected). Also
+      audit third-party operators and apps separately, keeping logs in included
+      OpenShift Logging (forwarded to your local SIEM) and metrics in built-in
+      cluster monitoring.
 owner: ralvares
 status: draft
 category: sovereignty-resilience-ai

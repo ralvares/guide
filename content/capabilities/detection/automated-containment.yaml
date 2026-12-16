@@ -7,10 +7,11 @@ features:
   - rhacs/runtime-policies
 hubs:
   - hub: runtime-threat-detection
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Automatically terminates or scales down compromised pods matching high-confidence runtime policies and
-      blocks unsafe redeployments at admission.
+      Covered: automated pod termination or deployment scaling on high-confidence runtime policy violations.
+      Still needed: broad runtime behavioral detection, host integrity monitoring, vulnerability patching to
+      prevent RCE recurrence, and SOC incident response playbooks.
 outcomes:
   risk: >-
     Contains active container intrusions automatically in seconds while Kubernetes replaces the pod cleanly,

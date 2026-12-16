@@ -21,6 +21,8 @@
   title: Electronic Security Perimeter and remote access controls
   hub: network-segmentation
   relation: intersects
+  resolution: process
+  resolution_note: "NERC Electronic Security Perimeter, Electronic Access Points, and Interactive Remote Access jump hosts are utility network infrastructure; OpenShift NetworkPolicies govern intra-cluster pod traffic only."
 - key: "CIP-006-6"
   title: Physical security perimeters for BES Cyber Systems
   hub: platform-compliance
@@ -31,6 +33,8 @@
   title: System Security Management (Ports, Patches, Monitoring)
   hub: vulnerability-management
   relation: intersects
+  resolution: process
+  resolution_note: "Formal 35-day BES security patch assessment, mitigation plan tracking, and port-justification workflows are utility compliance processes supported by RHCOS and optional RHACS vulnerability data."
 - key: "CIP-008-6"
   title: Cyber security incident response planning and E-ISAC reporting
   hub: runtime-threat-detection
@@ -47,6 +51,8 @@
   title: Configuration Change Management and Vulnerability Assessments
   hub: configuration-hardening
   relation: intersects
+  resolution: process
+  resolution_note: "NERC CIP-010-4 spans configuration change testing, transient cyber assets, and 15-month vulnerability assessments; automated Compliance Operator checks verify one OpenShift API baseline slice only."
 - key: "CIP-011-3"
   title: BES Cyber System Information (BCSI) protection and disposal
   hub: secrets-and-cryptography
@@ -57,6 +63,8 @@
   title: Cryptographic protection of Control Center communications
   hub: secrets-and-cryptography
   relation: intersects
+  resolution: process
+  resolution_note: "Cryptographic protection of inter-Control-Center SCADA/EMS WAN communications is utility WAN infrastructure; OpenShift TLS and opt-in IPsec protect cluster traffic only."
 - key: "CIP-013-2"
   title: Supply Chain Risk Management
   hub: supply-chain-integrity
@@ -67,3 +75,4 @@
   title: Internal Network Security Monitoring (INSM) for east-west traffic
   hub: runtime-threat-detection
   relation: intersects
+  resolution_note: "Included Network Observability and optional RHACS monitor intra-cluster east-west flows; physical ESP LAN TAP/NIDS sensors and SOC correlation remain utility responsibilities."

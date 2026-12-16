@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=../../../schemas/hub.schema.json
 name: Audit logging and accountability
-summary: Record immutable API and security events with user attribution and forward them reliably to central SIEMs.
+summary: Record structured Kubernetes API and security audit events with user attribution and forward them reliably to immutable external SIEM storage.
 customer_responsibility: External enterprise SIEM/SOAR for immutable long-term log retention (1–7 years),
-  cross-domain correlation, 24x7 SOC analyst review, and regulatory incident reporting timelines.
+  cross-domain correlation, 24x7 SOC analyst review, regulatory incident reporting timelines, authoritative
+  NTP/PTP time servers, and application or database sensitive-data access logging.
 nist_pivot:
   - AU-2
   - AU-3

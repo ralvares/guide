@@ -2,15 +2,17 @@
 text: What if an attacker targets our AI guardrails, Model-as-a-Service (MaaS) gateway, or training
   operators directly?
 answer: >-
-  Start with built-in OpenShift defense-in-depth (no extra SKU): apply default-deny egress NetworkPolicies and
-  AdminNetworkPolicies to block server-side request forgery (SSRF) to internal networks or cloud metadata, enforce restricted non-root SCCs,
-  least-privilege RBAC, and corporate OIDC authentication on training and serving namespaces. Layer optional
-  OpenShift AI (TrustyAI Guardrails) for inline prompt/response checks and optional RHACS to detect runtime
-  anomalies if anyone targets the AI servers directly.
+  Start with built-in OpenShift defense-in-depth (no extra SKU): configure opt-in default-deny egress
+  `NetworkPolicy` and `AdminNetworkPolicy` rules (L3/L4 IP, CIDR, and port controls) paired with `EgressFirewall`
+  or an egress proxy for L7/URL filtering to block server-side request forgery (SSRF) to internal networks or cloud
+  metadata, alongside default restricted non-root SCCs, least-privilege RBAC, and corporate OIDC authentication on
+  training and serving namespaces. Layer optional OpenShift AI (TrustyAI Guardrails) for inline prompt/response
+  checks and optional RHACS to detect runtime anomalies if anyone targets the AI servers directly.
 capabilities:
   - cluster-wide-network-guardrails
   - egress-control
   - workload-privilege-guardrails
+  - federated-authentication
   - ai-inference-guardrails-and-rag
   - runtime-threat-detection
 intent: limits

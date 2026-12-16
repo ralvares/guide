@@ -203,11 +203,57 @@ export function buildData({
   // 1. Products & Features
   const productsWithFeatures = new Set();
   const builtFeatures = new Map();
+  const normalizeDocsUrl = (rawUrl, fallbackUrl) => {
+    if (!rawUrl || fixedMeta) return rawUrl ?? fallbackUrl;
+    const ocpMatch = /^https:\/\/docs\.redhat\.com\/en\/documentation\/openshift_container_platform\/([^/]+)\/html\/(.+)$/.exec(rawUrl);
+    if (ocpMatch) {
+      const [, ver, rel] = ocpMatch;
+      // Map raw openshift-docs Git subpaths to real docs.redhat.com book indexes
+      if (rel.startsWith('security/') || rel.startsWith('security_and_compliance/')) {
+        if (rel.includes('compliance_operator')) {
+          return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/security_and_compliance/compliance-operator`;
+        }
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/security_and_compliance/index`;
+      }
+      if (rel.startsWith('authentication/')) {
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/authentication_and_authorization/index`;
+      }
+      if (rel.startsWith('observability/network_observability/')) {
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/network_observability/index`;
+      }
+      if (rel.startsWith('networking/')) {
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/networking/index`;
+      }
+      if (rel.startsWith('backup_and_restore/')) {
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/backup_and_restore/index`;
+      }
+      if (rel.startsWith('virt/')) {
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/virtualization/index`;
+      }
+      if (rel.startsWith('updating/')) {
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/updating_clusters/index`;
+      }
+      if (rel.startsWith('nodes/')) {
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/nodes/index`;
+      }
+      if (rel.startsWith('post_installation_configuration/')) {
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/postinstallation_configuration/index`;
+      }
+      if (rel.split('/').length > 2) return fallbackUrl;
+    }
+    const prodSubpathMatch = /^https:\/\/docs\.redhat\.com\/en\/documentation\/([^/]+)\/([^/]+)\/html\/(.+)$/.exec(rawUrl);
+    if (prodSubpathMatch && prodSubpathMatch[3].split('/').length > 2) {
+      return fallbackUrl;
+    }
+    return rawUrl;
+  };
+
   for (const rec of [...store.features.values()].sort((a, b) => a.id.localeCompare(b.id))) {
     const prod = store.products.get(rec.product);
     productsWithFeatures.add(rec.product);
     const docsTopic = rec.data.docs_ref ? store.docs.get(rec.data.docs_ref) : null;
-    const docsUrl = docsTopic?.url ?? rec.data.docs ?? prod.data.docs;
+    const rawDocsUrl = docsTopic?.url ?? rec.data.docs ?? prod.data.docs;
+    const docsUrl = normalizeDocsUrl(rawDocsUrl, rec.data.docs ?? prod.data.docs);
     const obj = {
       ...nodeMeta(rec, now),
       product: rec.product,
@@ -739,8 +785,9 @@ export function buildData({
     writeOutJson(`cves/${rec.id}.json`, card);
   }
 
-  // Write news pages & build Today items
+  // Write news pages & build Today + archived items
   const todayItems = [];
+  const archivedNewsItems = [];
   const todayCveSeen = new Set();
   const todayCves = [];
   const todayTopicIds = new Set();
@@ -810,7 +857,8 @@ export function buildData({
     // Shelf life check: date + shelf_life_days > now
     const itemDate = new Date(`${rec.data.date}T00:00:00Z`);
     const expiresAt = itemDate.getTime() + rec.data.shelf_life_days * 24 * 60 * 60 * 1000;
-    if (expiresAt > now.getTime()) {
+    const isActive = expiresAt > now.getTime();
+    if (isActive || !fixedMeta) {
       const todayItem = {
         ...nodeMeta(rec, now),
         title: rec.data.title,
@@ -826,14 +874,18 @@ export function buildData({
       };
       if (rec.data.topics) {
         todayItem.topics = rec.data.topics;
-        for (const t of rec.data.topics) todayTopicIds.add(t);
+        if (isActive) {
+          for (const t of rec.data.topics) todayTopicIds.add(t);
+        }
       }
       if (rec.data.cves) {
         todayItem.cves = rec.data.cves;
-        for (const cveId of rec.data.cves) {
-          if (!todayCveSeen.has(cveId) && builtCves.has(cveId)) {
-            todayCveSeen.add(cveId);
-            todayCves.push(builtCves.get(cveId));
+        if (isActive) {
+          for (const cveId of rec.data.cves) {
+            if (!todayCveSeen.has(cveId) && builtCves.has(cveId)) {
+              todayCveSeen.add(cveId);
+              todayCves.push(builtCves.get(cveId));
+            }
           }
         }
       }
@@ -887,7 +939,11 @@ export function buildData({
           }));
         }
       }
-      todayItems.push(todayItem);
+      if (isActive) {
+        todayItems.push(todayItem);
+      } else if (!fixedMeta) {
+        archivedNewsItems.push(todayItem);
+      }
     }
   }
 
@@ -993,7 +1049,10 @@ export function buildData({
       .map((c) => {
         const hubRec = store.hubs.get(c.hub);
         const otherControls = (controlsByHub.get(c.hub) ?? []).filter((oc) => oc.framework !== fw.id);
-        const hubRegs = regsByHub.get(c.hub) ?? [];
+        const rawHubRegs = regsByHub.get(c.hub) ?? [];
+        const hubRegs = fixedMeta
+          ? rawHubRegs
+          : rawHubRegs.map(({ summary: _s, enforcement_note: _e, links: _l, tags: _t, ...compactReg }) => compactReg);
         const hubCaps = capsByHub.get(c.hub) ?? [];
         const qSeen = new Set();
         const ctrlQuestions = [];
@@ -1296,6 +1355,7 @@ export function buildData({
   writeOutJson('today.json', {
     built_date: builtDate,
     items: todayItems,
+    ...(!fixedMeta && archivedNewsItems.length > 0 ? { archived_items: archivedNewsItems } : {}),
     cves: todayCves,
     one_thing_a_day: oneThing,
     topics: todayTopics,
@@ -1815,7 +1875,8 @@ ${rssItems}
     }
   }
   if (!fixedMeta) {
-    writeOutJson('portfolio.json', { products: portfolioProducts, whats_new: whatsNew });
+    // Curated per-product releases.yaml powers What's New directly; keep whats_new clean (no raw scraped AsciiDoc noise)
+    writeOutJson('portfolio.json', { products: portfolioProducts, whats_new: [] });
     writeOutJson('labs.json', { labs: fullLabsList });
   }
 
@@ -1926,7 +1987,7 @@ ${rssItems}
     const profs = fw.data.scannable_by ?? [];
     const verSuffix = fw.data.name.includes(fw.data.version)
       ? ''
-      : ` (${/^v/i.test(fw.data.version) ? fw.data.version : `v${fw.data.version}`})`;
+      : ` (${/^(v|\d{4}$)/i.test(fw.data.version) ? fw.data.version : `v${fw.data.version}`})`;
     flashcards.push({
       id: `comp:fw:${fw.id}`,
       deck: 'compliance',
@@ -1941,9 +2002,25 @@ ${rssItems}
     });
   }
   // Deck 3: Which Product Solves It? (4-Layer Scenario Quiz — zero YAML duplication!)
+  const formatProdLabel = (f) =>
+    f.product_name.toLowerCase().includes(f.product_short.toLowerCase()) || f.product_name.includes('(')
+      ? f.product_name
+      : `${f.product_name} (${f.product_short})`;
   for (const cap of [...store.capabilities.values()].sort((a, b) => a.id.localeCompare(b.id))) {
     const featObjs = (cap.data.features ?? []).map((fid) => builtFeatures.get(fid)).filter(Boolean);
-    const prodNames = [...new Set(featObjs.map((f) => `${f.product_name} (${f.product_short})`))];
+    const platProds = [...new Set(
+      featObjs
+        .filter((f) => f.product_tier === 'core-platform' || f.product_tier === 'included-operator')
+        .map(formatProdLabel),
+    )];
+    const addonProds = [...new Set(
+      featObjs
+        .filter((f) => f.product_tier === 'add-on-product')
+        .map(formatProdLabel),
+    )];
+    const prodParts = [cap.data.concept];
+    if (platProds.length > 0) prodParts.push(`Included with OpenShift: ${platProds.join(', ')}.`);
+    if (addonProds.length > 0) prodParts.push(`Optional add-ons: ${addonProds.join(', ')}.`);
     const sl = cap.data.solution_layers ?? {};
     const layerSummary = [
       sl.process ? `1. Process: ${sl.process}` : null,
@@ -1958,7 +2035,7 @@ ${rssItems}
       id: `scen:${cap.id}`,
       deck: 'scenario',
       prompt: `How does the 4-layer model solve: ${cap.data.name}?`,
-      answer: `${cap.data.concept}${prodNames.length > 0 ? ` Key Red Hat products: ${prodNames.join(', ')}.` : ''}`,
+      answer: prodParts.join(' '),
       ...(layerSummary.length > 0 ? { talk_track: layerSummary.join(' | ') } : {}),
       hint: `Scenario · ${modeLabel} solution`,
       ...(layerKeys.length > 0 ? { layers: layerKeys } : {}),

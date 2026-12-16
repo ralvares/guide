@@ -7,8 +7,9 @@ answer: Built right into OpenShift, dedicated worker node pools (configured with
 capabilities:
   - dedicated-compute-pools
   - cluster-wide-network-guardrails
+  - network-multi-tenancy
 intent: compliance
-say_it_like_this: Built-in OpenShift dedicated worker node pools paired with `AdminNetworkPolicy` or UDN keep
+say_it_like_this: Built-in OpenShift dedicated worker node pools paired with AdminNetworkPolicy or UDN keep
   regulated apps on their own floor so your audit scope stays small — and Hosted Control Planes or dedicated clusters
   isolate the control plane when required.
 variants:

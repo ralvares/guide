@@ -2,8 +2,8 @@
 name: Vertical Pod Autoscaler (VPA), ResourceQuotas & LimitRanges
 summary: >-
   Protects cluster availability (the "A" in CIA triad) by right-sizing container CPU/memory automatically via
-  VPA and capping namespace consumption via ResourceQuotas/LimitRanges so one runaway or malicious pod cannot
-  starve other workloads.
+  the included Vertical Pod Autoscaler (VPA) Operator alongside built-in ResourceQuotas and LimitRanges so one
+  runaway or malicious pod cannot starve other workloads.
 stages:
   - deploy
   - runtime

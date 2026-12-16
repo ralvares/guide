@@ -15,7 +15,7 @@ environment:
 steps:
   - say: List the official compliance benchmarks available out of the box.
     do: oc get profiles.compliance -n openshift-compliance
-    show: CIS OpenShift, NIST 800-53, PCI DSS, DISA STIG, and NERC CIP profiles (custom or regional benchmarks like BSI are created via TailoredProfile).
+    show: CIS OpenShift, NIST 800-53, PCI DSS, DISA STIG, NERC CIP, Essential Eight, and BSI profiles (organization-specific overrides are created via TailoredProfile).
     expect: List of platform and node compliance profiles.
   - say: Show continuous scheduled scan results and mapped framework controls.
     do: oc get compliancesuites,compliancecheckresults -n openshift-compliance | head -n 20

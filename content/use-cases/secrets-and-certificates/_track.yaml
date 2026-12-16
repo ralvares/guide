@@ -95,8 +95,8 @@ objections:
       - platform-engineer
       - it-director
     reply: No — the cert-manager Operator is included with OpenShift at no extra SKU
-      and automates issuance and renewal from ACME, Venafi, Vault, or Red Hat
-      Certificate System.
+      and, once installed and configured, automates issuance and renewal from
+      ACME, Venafi, Vault, or optional Red Hat Certificate System.
   - they_say: Best way to protect a secret is not having a static secret at all —
       can OpenShift do that?
     audiences:

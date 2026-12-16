@@ -106,7 +106,7 @@ export function NewsPage() {
         <div className="spk-container">
           <Stack hasGutter>
             <StackItem>
-              <BackNavBar parentPath="/" parentLabel={strings.nav.today} currentLabel={news.title} />
+              <BackNavBar parentPath="/news" parentLabel={strings.today.allNewsHeading} currentLabel={news.title} />
             </StackItem>
             <StackItem>
               <Title headingLevel="h1" size="2xl">

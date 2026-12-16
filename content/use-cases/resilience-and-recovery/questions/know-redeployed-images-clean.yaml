@@ -1,19 +1,26 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we know the images we redeploy during recovery are clean?
 answer: >-
-  Start with OpenShift's built-in controls (no extra SKU): `allowedRegistries` restricts pulls to approved
-  registries and native `ClusterImagePolicy` (Sigstore/public-key manifest signature verification) verifies image signatures right on the node before
-  anything starts. Optional add-ons deepen this modularly — RHTAS provides keyless enterprise signing, Conforma
-  validates build attestations against policy, and RHACS enforces deploy-time CVE and signature gates — while
-  keeping CI pipelines and signing keys clean remains a critical customer governance process.
+  Start with OpenShift's built-in opt-in controls (no extra SKU), configured in
+  CRI-O at image pull time: `allowedRegistries` restricts pulls to approved
+  registries and native `ClusterImagePolicy` (Sigstore/public-key manifest
+  signature verification) verifies image signatures right on the node before
+  anything starts. Optional add-ons deepen this modularly — RHTAS provides
+  keyless enterprise signing, Conforma validates build attestations against
+  policy, and RHACS enforces deploy-time CVE and signature gates — while keeping
+  CI pipelines and signing keys clean remains a critical customer governance
+  process.
 capabilities:
   - trusted-sources
+  - signature-verification-at-admission
   - trusted-rebuild-artifacts
 intent: how-to-prove
 say_it_like_this: >-
-  Built-in OpenShift registry allow-lists and native `ClusterImagePolicy` signature checks stop tampered or
-  untrusted images from sneaking back in during recovery — optional RHTAS, Conforma, and RHACS add enterprise
-  signing and attestation checks, backed by your own clean CI and signing-key governance.
+  Once configured, built-in OpenShift registry allow-lists and native
+  ClusterImagePolicy signature checks verify images in CRI-O at pull time so
+  tampered or untrusted images do not sneak back in during recovery — optional
+  RHTAS, Conforma, and RHACS add enterprise signing and attestation checks,
+  backed by your own clean CI and signing-key governance.
 variants:
   - verify clean images after ransomware
   - signed rebuild artifacts

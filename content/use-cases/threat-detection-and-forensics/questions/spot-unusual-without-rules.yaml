@@ -1,8 +1,13 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do you spot unusual behavior without writing custom rules for everything?
-answer: Optional Red Hat Advanced Cluster Security (RHACS) learns the exact small set of processes each container runs
-  normally as a behavioral baseline; once locked, any unexpected command raises a violation automatically without
-  needing a custom signature or rule.
+answer: >-
+  Optional Red Hat Advanced Cluster Security (RHACS) learns the exact small set
+  of spawned process executions (`execve`) each container runs normally as a
+  behavioral baseline; once locked, any unexpected child process raises a
+  violation without needing a custom signature or rule. Honest limits: baselines
+  monitor spawned process executions rather than in-process memory exploits, and
+  baselines must be refreshed when applications intentionally update their
+  process behavior.
 capabilities:
   - behavioral-baselines
 intent: why-it-matters

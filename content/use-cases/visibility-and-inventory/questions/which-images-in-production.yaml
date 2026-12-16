@@ -1,14 +1,19 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Which images are in production, and where do they come from?
-answer: Built-in OpenShift tracks every running container's exact image digest per cluster and enforces approved sources
-  with `allowedRegistries`; optional RHACS maps live deployments to image origins across clusters, and optional Red Hat
-  Quay governs stored repositories and tags so shadow registries stand out immediately.
+answer: >-
+  Built-in OpenShift tracks every running container's exact image digest per
+  cluster and supports opt-in `allowedRegistries` configuration to restrict
+  pulls to approved sources; optional RHACS maps live deployments to image
+  origins across clusters, and optional Red Hat Quay governs stored repositories
+  and tags so shadow registries stand out immediately.
 capabilities:
   - image-inventory
   - trusted-sources
 intent: how-it-works
-say_it_like_this: Built-in OpenShift already shows running image digests and restricts approved registries per cluster,
-  while optional RHACS and optional Quay give fleet-wide visibility into image origins and shadow registries.
+say_it_like_this: >-
+  Built-in OpenShift already shows running image digests per cluster and lets
+  you configure opt-in registry allow-lists, while optional RHACS and optional
+  Quay give fleet-wide visibility into image origins and shadow registries.
 variants:
   - track container images in prod
   - find shadow registries

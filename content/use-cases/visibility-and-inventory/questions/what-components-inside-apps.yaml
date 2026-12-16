@@ -6,9 +6,11 @@ answer: Every build can produce a Software Bill of Materials (SBOM — an automa
 capabilities:
   - sbom-inventory
 intent: how-it-works
-say_it_like_this: A Software Bill of Materials (SBOM — an automated ingredients list) is generated automatically in CI by
-  included OpenShift Pipelines, and optional Red Hat Trusted Profile Analyzer lets you search every library across your
-  whole company in seconds.
+say_it_like_this: >-
+  Once configured in CI, included OpenShift Pipelines (or your existing CI)
+  generates a Software Bill of Materials (SBOM — an automated ingredients list)
+  during every build, and optional Red Hat Trusted Profile Analyzer lets you
+  search every library across your whole company in seconds.
 variants:
   - software bill of materials inventory
   - list open source libraries inside containers

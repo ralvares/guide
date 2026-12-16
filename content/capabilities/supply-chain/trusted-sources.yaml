@@ -6,17 +6,16 @@ concept: >-
 features:
   - ocp/allowed-registries
   - ocp/validating-admission-policy
-  - rhacs/admission-controller
 hubs:
   - hub: supply-chain-integrity
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Restricts cluster nodes and Kubernetes admission controllers so workloads can only pull container images
-      from approved enterprise registries.
+      Covered: restricting cluster nodes and native Kubernetes admission to approved enterprise registries.
+      Still needed: cryptographic image signature verification, SBOM/VEX tracking, and CI/CD build provenance.
 outcomes:
   risk: Stops developers or attackers from pulling arbitrary public images from untrusted internet registries.
   metric: Zero deployments pulling from unapproved registries.
-  effort: Cluster-wide Image configuration plus ACS registry policy.
+  effort: Cluster-wide Image configuration and native CEL ValidatingAdmissionPolicy, with optional ACS registry policies across clusters.
   money: Enforced natively without third-party proxy appliances.
 mitigates:
   - T1525
@@ -24,7 +23,7 @@ labs:
   - trusted-sources-allowed-registries
 owner: ralvares
 status: draft
-delivery_mode: hybrid
+delivery_mode: platform
 solution_layers:
   process: >-
     Maintain an approved enterprise registry allow-list and require third-party vendor images to be mirrored
@@ -33,5 +32,5 @@ solution_layers:
     OpenShift enforces cluster-wide allowed-registries at the node runtime level and supports native
     ValidatingAdmissionPolicy (CEL) rules to block unapproved image sources at the API server.
   products: >-
-    RHACS Admission Controller adds namespace-scoped registry policies, audit reporting, and continuous
+    Optional RHACS Admission Controller adds namespace-scoped registry policies, audit reporting, and continuous
     drift detection across clusters.

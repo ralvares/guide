@@ -42,7 +42,7 @@ One single skill handles every task in this repository:
      - **Compliance Framework & Regulation Hygiene (`content/compliance/`):**
        - Set `resolution: process` (and an optional `resolution_note:`) on any framework control that is organizational, HR/training, physical/facility, legal/vendor-contract, or non-container enterprise IT (e.g., email/MDM/browser controls) so it NEVER falsely displays `Resolution: Via product`.
        - Never copy verbatim copyrighted text from ISO/IEC 27001, PCI DSS, or CIS — use short, accurate paraphrased titles and include `license_note` in `_framework.yaml`.
-       - Verify every Compliance Operator profile name (`ocp4-cis`, `ocp4-cis-node`, `ocp4-cis-vm-extension`, `ocp4-moderate`, `rhcos4-moderate`, `ocp4-high`, `rhcos4-high`, `ocp4-stig`, `rhcos4-stig`, `ocp4-pci-dss`, `ocp4-nerc-cip`) and DISA STIG ID against official Red Hat / ComplianceAsCode definitions — never invent profile or STIG IDs.
+       - Verify every Compliance Operator profile name (`ocp4-cis`, `ocp4-cis-node`, `ocp4-cis-vm-extension`, `ocp4-moderate`, `rhcos4-moderate`, `ocp4-high`, `rhcos4-high`, `ocp4-stig`, `rhcos4-stig`, `ocp4-pci-dss`, `ocp4-nerc-cip`, `ocp4-bsi`, `ocp4-bsi-node`, `rhcos4-bsi`, `ocp4-e8`, `rhcos4-e8`) and DISA STIG ID against official Red Hat / ComplianceAsCode definitions — never invent profile or STIG IDs.
        - Every regulation (`content/compliance/regulations/<region>/*.yaml`) MUST set `resolution: process`, `kind:` (`binding-regulation | directive | national-standard | assessment-framework | procurement-framework`), `summary:`, and `enforcement_note:` (with exact staggered milestones, e.g., CRA Sept 2026 vs Dec 2027, EU AI Act phased dates).
    - **Zero Over-Promises & Exact Technical Honesty (Learned Audit Guardrails):**
      - **Opt-in ≠ automatic:** Built-in OVN-Kubernetes IPsec, Service Mesh mTLS, and etcd encryption are included with OpenShift, but **opt-in** — never call them "automatic."
@@ -197,6 +197,33 @@ Before finishing any track, product, Q&A, lab, or Pulse briefing, verify every i
 - **Verbose Product "What's New" (`portfolio/<product>/releases.yaml`):** Full plain-English `headline`, `summary`, per-feature `what_changed` + `why_it_matters` + official `source`, and concrete `deprecations` (`item`, `impact`, `replacement`) — never raw doc links.
 - **Actionable Pulse News (`pulse/news/.../*.yaml`):** Always link `answer_with.questions` and `answer_with.capabilities` + `topics` + `cves` so the build automatically derives clickable **Product tags**, **Track chips**, **Quick Q&A jumps**, and **Demo buttons** with zero YAML duplication.
 - **Live CSAF 2.0 VEX JSON (never empty CVE HTML pages):** Always pull CVEs via `npm run import:vex -- <CVE-ID>` from `https://security.access.redhat.com/data/csaf/v2/vex/<yyyy>/<cve-lowercase>.json` and confirm `found: true` with populated product verdicts.
+
+---
+
+## Mandatory Adversarial Red-Team & Multi-Agent Scrutiny Gate (Never Ship Unchallenged Content)
+
+Before finalizing ANY new or modified content (tracks, Q&As, capabilities, products, release notes, frameworks, controls, regulations, walkthroughs, labs, Pulse news, or glossary terms), **actively challenge every claim and every mapping** — never rubber-stamp your own edits. For broad updates or full-section edits, **spin up independent read-only review/challenger subagents** (who did NOT author the edits) to scrutinize the compiled output in `site/public/data/`.
+
+Every piece of content MUST pass these **6 adversarial challenges** with zero room for misinterpretation:
+1. **Challenge Absolutes & Legal Overclaims (QSA / Regulator Lens):**
+   - Hunt down and eliminate words like `"achieves full compliance"`, `"guarantees"`, `"eliminates all"`, `"prevents every"`, `"certifies"`, `"tamper-evident"` (on local unforwarded logs), or `"automatic"` / `"out of the box"` on anything requiring installation or opt-in config.
+   - Always clarify shared responsibility: platform capabilities provide technical enforcement and objective evidence; customer policies, external enterprise systems (IdP, SIEM/WORM, HSM, WAF, DLP), and accredited auditor sign-off remain customer-owned.
+2. **Challenge Every Default vs. Opt-In & Operator Boundary (OpenShift Core Engineer Lens):**
+   - Verify whether each cited feature is genuinely **on by default** (e.g., RHCOS immutability, `restricted-v2` SCC non-root, bound ServiceAccount tokens, hybrid PQC TLS 1.3 in 4.22+/5.0) vs. **opt-in / install-time / configurable** (e.g., etcd encryption, OVN-Kubernetes IPsec, Service Mesh mTLS, install-time FIPS, LUKS/NBDE, `readOnlyRootFilesystem`, `allowedRegistries`, `ClusterImagePolicy` for app images) vs. **included operator requiring install & config** (Compliance Operator, NetObserv, FIO, SPO, OADP, GitOps, OpenShift Logging, ZTWIM, ESO, Secrets Store CSI, cert-manager, Sandboxed Containers, Trustee).
+3. **Challenge Every Included vs. Add-On & Maturity Boundary (Skeptical Competitor Lens):**
+   - Cross-check every prose mention against `content/portfolio/<product>/_product.yaml` (`tier`) and `features/*.yaml` (`maturity`).
+   - NEVER frame an `add-on-product` as included, NEVER let an add-on leak into `Included with the platform` in a blueprint or flashcard, and NEVER describe a `tech-preview`, `dev-preview`, or `verify` feature as GA without an explicit maturity caveat.
+4. **Challenge Every Graph Mapping (`Question → Capability → Feature → Product` & `Control → Hub → Resolution`):**
+   - Ask on EVERY Q&A: *"Does the answer mention any product/capability NOT in its `capabilities:` list, or attach an irrelevant capability?"*
+   - Ask on EVERY Capability: *"Is `concept:` 100% vendor-neutral? Are core-platform/included-operator features listed BEFORE add-ons? Does `delivery_mode` match the actual `features:` tiers? Does this capability genuinely belong in each mapped `hub`?"*
+   - Ask on EVERY Compliance Control: *"If an auditor clicks this control and sees `Resolution: Via product`, is that truly defensible — or is it organizational, physical, HR/training, legal, endpoint/MDM, email, WAF, or custom app code (`resolution: process` + `resolution_note:`)? Is the same requirement mapped consistently across NIST, CIS, PCI, ISO, STIG, and NERC?"*
+   - Ask on EVERY Regulation: *"Are `kind`, `summary`, staggered `enforcement_note` dates (e.g., DORA 4h-from-classification vs. NIS2 24h/72h; CRA Sept 2026 vs. Dec 2027), `segments`, and `hubs` 100% legally accurate?"*
+5. **Challenge Every Technical Detail & CLI Command:**
+   - Verify exact mechanics (e.g., `ClusterImagePolicy` verifies OCI manifest/digest signatures, not "per-layer"; `crun` is written in C, not "memory-safe C"; File Integrity Operator runs periodic AIDE scans, not real-time immediate blocking; RHACS Vulnerability Reports export CSV while Compliance Reports export PDF/CSV; Trustee KBS runs in a separate customer-trusted zone in production; OpenShift Logging handles logs while Cluster Monitoring handles metrics).
+   - Verify every CLI command in `proof/` and `learn/labs.yaml` against multi-master clusters, exact namespaces, env vars, and expected empty/default outputs.
+6. **Challenge Built Output & Visual Rendering (End-User Lens):**
+   - Inspect compiled `site/public/data/*.json` (especially `flashcards.json`, `controls/*.json`, `tracks/*.json`, `catalog.json`) for raw backticks in plain-text fields, duplicate version strings (`vV2R6`), glossary alias collisions, or missing `sources:`.
+   - Fix every verified challenge, re-run the full verification suite, and confirm zero regressions before committing.
 
 ## Finish: Always Validate, Test & Build
 

@@ -20,9 +20,9 @@ solution_layers:
     Separate agent execution sandboxes from production data zones and route all AI tool calls through a
     central authenticated MCP gateway with default-deny outbound internet access.
   platform: >-
-    OpenShift enforces non-root restricted-v2 SCCs, default-deny AdminNetworkPolicies, and EgressFirewall/EgressIP
-    controls out of the box, while OpenShift Sandboxed Containers (included operator) runs untrusted AI-generated
-    code inside dedicated Kata VM kernels.
+    OpenShift enforces non-root restricted-v2 SCCs out of the box and supports configurable default-deny
+    AdminNetworkPolicies alongside EgressFirewall/EgressIP controls, while OpenShift Sandboxed Containers
+    (included operator) runs untrusted AI-generated code inside dedicated Kata VM kernels.
   products: >-
     Red Hat OpenShift AI 3.5 adds OpenShell kernel-level agent sandboxing (Developer Preview — Landlock LSM,
     seccomp, and default-deny proxies), and Red Hat Connectivity Link (Kuadrant) adds OIDC authentication and

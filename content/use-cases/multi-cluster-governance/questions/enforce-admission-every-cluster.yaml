@@ -9,6 +9,7 @@ answer: >-
 capabilities:
   - native-admission-guardrails
   - workload-privilege-guardrails
+  - declarative-rebuild
   - fleet-admission-control
 intent: how-it-works
 say_it_like_this: >-

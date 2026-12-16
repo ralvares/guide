@@ -7,10 +7,11 @@ features:
   - ocp/egress-controls
 hubs:
   - hub: network-segmentation
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Controls outbound destinations per namespace and assigns deterministic outbound source IPs so external
-      enterprise firewalls can enforce tenant-level egress rules.
+      Covered: per-namespace outbound destination restrictions (EgressFirewall) and deterministic tenant source
+      IPs (EgressIP) for perimeter firewall integration. Still needed: east-west pod/namespace default-deny
+      policies, L2/L3 tenant isolation, and external perimeter firewall/SWG inspection.
 outcomes:
   risk: Blocks data exfiltration and command-and-control callbacks to unauthorized external hosts.
   metric: Percentage of namespaces with enforced egress policies and mapped EgressIPs.

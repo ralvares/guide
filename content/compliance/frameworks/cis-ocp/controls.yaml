@@ -145,7 +145,7 @@
   relation: subset
 - key: "1.2.16"
   title: Serve API server traffic on configured TLS secure port
-  hub: configuration-hardening
+  hub: secrets-and-cryptography
   relation: subset
 - key: "1.2.17"
   title: Require RBAC authorization for API server health endpoints
@@ -445,7 +445,7 @@
   relation: subset
 - key: "5.7.1"
   title: Separate tenant workloads using dedicated Kubernetes namespaces
-  hub: identity-and-access-control
+  hub: configuration-hardening
   relation: subset
 - key: "5.7.2"
   title: Enforce RuntimeDefault or custom seccomp profile on pods

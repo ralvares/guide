@@ -6,10 +6,12 @@ features:
   - rhacs/signature-verification
 hubs:
   - hub: supply-chain-integrity
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Blocks unsigned or tampered container images automatically at the Kubernetes admission boundary before
-      pods can schedule in production.
+      Covered: blocking unsigned or tampered application container images once ClusterImagePolicy/ImagePolicy
+      (or optional RHACS deploy policy) is configured for target application registries (not automatic on app
+      images by default). Still needed: CI/CD signing and SLSA provenance generation, SBOM/VEX tracking, and
+      trusted registry allow-lists.
 outcomes:
   risk: Prevents unauthorized or tampered images from ever running in production clusters.
   metric: Zero unsigned images admitted to production namespaces.

@@ -6,17 +6,17 @@ concept: >-
 features:
   - ocp/bound-sa-tokens
   - ocp/scc-restricted
-  - rhacs/privilege-view
 hubs:
   - hub: identity-and-access-control
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Enforces non-root execution, short-lived bound service account tokens, and continuous visibility into
-      over-privileged service accounts and token automounts across deployments.
+      Covered: default non-root restricted-v2 SCCs and short-lived audience-bound service account tokens on
+      OpenShift. Still needed: federated human SSO/MFA, recurring RBAC access reviews, and optional multi-cluster
+      privilege auditing.
 outcomes:
   risk: Limits blast radius if an application container is compromised.
   metric: Reduction in workloads running with automounted or privileged service accounts.
-  effort: Built-in projected tokens plus ACS deploy-time policies.
+  effort: Built-in projected tokens and restricted-v2 SCCs, optionally paired with ACS deploy-time policies.
   money: Prevents lateral cluster takeover without extra agents.
 mitigates:
   - T1552
@@ -25,7 +25,7 @@ labs:
   - rbac-built-in-roles
 owner: ralvares
 status: draft
-delivery_mode: hybrid
+delivery_mode: platform
 solution_layers:
   process: >-
     Require one dedicated service account per workload with automountServiceAccountToken disabled unless the
@@ -34,5 +34,5 @@ solution_layers:
     OpenShift enforces non-root restricted-v2 SCCs and projects short-lived, audience-bound service account
     tokens automatically instead of static forever tokens.
   products: >-
-    RHACS flags deployments mounting unnecessary service account tokens or bound to over-privileged ClusterRoles
-    at deploy time.
+    Optional RHACS flags deployments mounting unnecessary service account tokens or bound to over-privileged
+    ClusterRoles at deploy time.

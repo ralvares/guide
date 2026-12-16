@@ -7,10 +7,11 @@ features:
   - ocp/admin-network-policy
 hubs:
   - hub: network-segmentation
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Enforces non-overridable cluster-wide allow/deny rules and a default-deny baseline posture across all
-      namespaces; north-south WAF and IDS/IPS remain at the perimeter firewall.
+      Covered: non-overridable cluster-wide allow/deny rules and a default-deny east-west baseline across
+      namespaces via AdminNetworkPolicy. Still needed: outbound egress controls, L2/L3 multi-tenant network
+      isolation, and perimeter WAF/IDS/IPS firewalls.
 outcomes:
   risk: Enforces default-deny isolation across tenants even when application teams forget namespace policies.
   metric: Percentage of cluster namespaces covered by baseline default-deny guardrails.

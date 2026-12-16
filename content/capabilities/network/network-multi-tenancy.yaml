@@ -9,10 +9,11 @@ features:
   - ocp/hosted-control-planes
 hubs:
   - hub: network-segmentation
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Delivers hard L2/L3 tenant network isolation across both containers and virtual machines, with optional
-      dedicated control planes per regulated tenant.
+      Covered: hard L2/L3 tenant network isolation across containers and VMs (UDN) plus optional dedicated
+      Hosted Control Planes per regulated tenant. Still needed: cluster-wide east-west default-deny policies,
+      outbound egress filtering, and perimeter WAF/IDS/IPS controls.
 outcomes:
   risk: Isolates sensitive tenants and migrated VMs cleanly on shared infrastructure.
   metric: Unified network policy and CIS compliance posture across VMs and containers.

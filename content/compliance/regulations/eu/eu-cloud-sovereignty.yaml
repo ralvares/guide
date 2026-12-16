@@ -25,6 +25,7 @@ hubs:
   - supply-chain-integrity
   - audit-and-logging
   - identity-and-access-control
+  - network-segmentation
 resolution: process
 in_force: '2025-10-01'
 url: https://commission.europa.eu/publications/cloud-sovereignty-framework_en

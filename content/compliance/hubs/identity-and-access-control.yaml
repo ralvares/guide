@@ -2,8 +2,9 @@
 name: Identity, authentication and least privilege
 summary: Integrate enterprise IdP/MFA, enforce least-privilege RBAC and issue short-lived attested workload
   identities.
-customer_responsibility: Corporate identity provider (IdP) and MFA governance, HR joiner/mover/leaver access
-  recertification, and external Privileged Access Management (PAM) for break-glass session recording.
+customer_responsibility: Corporate identity provider (IdP), MFA, and password complexity/lockout governance,
+  HR joiner/mover/leaver access recertification, manual bootstrap kubeadmin removal, OAuth token lifetime
+  governance, and external Privileged Access Management (PAM) for break-glass session recording.
 nist_pivot:
   - AC-2
   - AC-6

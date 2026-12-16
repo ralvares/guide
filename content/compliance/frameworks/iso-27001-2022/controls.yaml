@@ -15,6 +15,8 @@
   title: Asset and software inventory tracking
   hub: asset-inventory
   relation: intersects
+  resolution: process
+  resolution_note: "Organization-wide hardware, SaaS, and information asset inventory is owned by customer CMDB/ITAM; OpenShift, optional RHACS, and optional RHACM inventory clusters and workloads only."
 - key: "A.5.15"
   title: Role-based access control enforcement
   hub: identity-and-access-control
@@ -50,7 +52,7 @@
 - key: "A.5.36"
   title: Continuous compliance checking against security policies
   hub: platform-compliance
-  relation: equal
+  relation: intersects
 - key: "A.8.1"
   title: Endpoint and operator workstation security
   hub: configuration-hardening
@@ -65,10 +67,14 @@
   title: Strong authentication and MFA enforcement
   hub: identity-and-access-control
   relation: subset
+  resolution: process
+  resolution_note: "Enterprise MFA and authentication lifecycle policies live in corporate IdP/IAM or optional Keycloak; OpenShift federates interactive authentication via OAuth/OIDC."
 - key: "A.8.7"
   title: Malware and unauthorized runtime execution defense
   hub: runtime-threat-detection
   relation: intersects
+  resolution: process
+  resolution_note: "Enterprise endpoint anti-malware/AV is customer-owned; RHCOS immutability, restricted SCCs, and optional RHACS behavioral runtime detection serve as compensating container defenses."
 - key: "A.8.8"
   title: Technical vulnerability discovery and patching
   hub: vulnerability-management
@@ -87,6 +93,7 @@
   title: Control-plane and workload data backups
   hub: resilience-and-recovery
   relation: subset
+  resolution_note: "Included OADP and etcd snapshots provide technical cluster/PV backups; immutable off-site WORM storage and periodic restore-verification drills remain customer operational responsibilities."
 - key: "A.8.15"
   title: Audit and security event logging
   hub: audit-and-logging
@@ -111,6 +118,8 @@
   title: Secure build and release lifecycle
   hub: supply-chain-integrity
   relation: intersects
+  resolution: process
+  resolution_note: "Enterprise secure development life cycle governance is customer-owned, complemented by OpenShift Pipelines, Conforma, and RHTAS."
 - key: "A.8.28"
   title: Secure coding and pipeline policy checks
   hub: supply-chain-integrity
@@ -125,3 +134,5 @@
   title: Controlled configuration and release change management
   hub: multi-cluster-governance
   relation: intersects
+  resolution: process
+  resolution_note: "CAB/ITSM change-management approval workflows are customer-owned, enforced declaratively by OpenShift GitOps and optional RHACM."

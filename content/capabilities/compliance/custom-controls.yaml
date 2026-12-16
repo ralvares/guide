@@ -7,10 +7,11 @@ features:
   - compliance-operator/tailored-and-custom-rules
 hubs:
   - hub: platform-compliance
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Extends standard industry benchmarks with tailored waivers and organization-specific Kubernetes policy
-      checks that survive platform upgrades.
+      Covered: tailored benchmark profiles, documented waivers, and CEL-based custom Kubernetes compliance
+      checks that survive platform upgrades. Still needed: baseline benchmark scanning, automated remediation,
+      workload compliance reporting, and formal GRC sign-off.
 outcomes:
   risk: Enforces internal security standards alongside industry benchmarks without losing upgradeability.
   metric: Custom organizational controls automated via CEL CustomRules.

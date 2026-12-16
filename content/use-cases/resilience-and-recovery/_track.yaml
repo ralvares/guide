@@ -37,7 +37,7 @@ story:
     downtime and regulatory penalties.
   after: >-
     Included OpenShift controls (OpenShift GitOps, OADP, built-in etcd snapshots,
-    and native `ClusterImagePolicy` signature checks) deliver repeatable recovery
+    and native ClusterImagePolicy signature checks) deliver repeatable recovery
     with no extra SKU, while optional RHACM, RHTAS, and RHACS add multi-site
     orchestration, keyless signing, and deploy-time policy enforcement.
 discovery:
@@ -95,7 +95,7 @@ objections:
       backup vaults belong to your storage and architecture layer. Included
       OpenShift controls — built-in etcd snapshots, OADP writing encrypted
       backups into your immutable object-lock target, OpenShift GitOps, and
-      native `ClusterImagePolicy` signature checks — handle clean rebuilds,
+      native ClusterImagePolicy signature checks — handle clean rebuilds,
       while optional RHTAS, RHACS, and RHACM extend signing, deploy-time gating,
       and multi-site orchestration.
   - they_say: Availability feels like an operations topic — why is it in a security
@@ -103,10 +103,13 @@ objections:
     audiences:
       - security-architect
       - ciso
-    reply: Availability is one-third of the CIA triad and central to EU DORA and
-      NIS2. Built-in OpenShift ResourceQuotas, LimitRanges, and Vertical Pod
-      Autoscaler (VPA) stop noisy-neighbor denial-of-service before it takes
-      down critical apps.
+    reply: >-
+      Availability is one-third of the CIA triad and central to EU DORA and
+      NIS2. Built-in OpenShift ResourceQuotas and LimitRanges (configured per
+      namespace) plus the included Vertical Pod Autoscaler (VPA) Operator (once
+      installed) help contain CPU and memory noisy-neighbor exhaustion before it
+      disrupts critical apps — pair with dedicated node pools or storage/network
+      QoS where disk I/O or bandwidth isolation is needed.
 owner: ralvares
 status: draft
 question_order:

@@ -43,6 +43,7 @@ import { PrepSheetPage } from './pages/PrepSheetPage';
 import { FlashcardsPage } from './pages/FlashcardsPage';
 import { LabDetailPage, LabsIndexPage } from './pages/LabDetailPage';
 import { PortfolioPage } from './pages/PortfolioPage';
+import { AllNewsPage } from './pages/AllNewsPage';
 import { CvePage, NewsPage, TopicPage } from './pages/PulseDetailPages';
 import { SearchPage } from './pages/SearchPage';
 import { TodayPage } from './pages/TodayPage';
@@ -66,7 +67,7 @@ const navItems = [
 ] as const;
 
 function isNavItemActive(itemPath: string, currentPath: string): boolean {
-  if (itemPath === '/') return currentPath === '/';
+  if (itemPath === '/') return currentPath === '/' || currentPath === '/news' || currentPath.startsWith('/news/');
   if (itemPath === '/tracks') {
     return currentPath === '/tracks' || currentPath.startsWith('/track/') || currentPath.startsWith('/prep');
   }
@@ -92,7 +93,6 @@ function AppMasthead() {
 
   const badgeCount = (path: string): number | undefined => {
     if (!catalog) return undefined;
-    if (path === '/') return catalog.counts.today;
     if (path === '/tracks') return catalog.counts.tracks;
     if (path === '/frameworks') return catalog.counts.frameworks;
     if (path === '/glossary') return catalog.counts.glossary;
@@ -210,6 +210,7 @@ function AppShell() {
           <Route path="/prep" element={<PrepBuilderPage />} />
           <Route path="/prep/:trackId" element={<PrepSheetPage />} />
           <Route path="/search" element={<SearchPage />} />
+          <Route path="/news" element={<AllNewsPage />} />
           <Route path="/news/:id" element={<NewsPage />} />
           <Route path="/cve/:cveId" element={<CvePage />} />
           <Route path="/topic/:id" element={<TopicPage />} />

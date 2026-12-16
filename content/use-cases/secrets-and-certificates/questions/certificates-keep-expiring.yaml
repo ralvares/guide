@@ -7,9 +7,12 @@ answer: Built-in OpenShift automatically rotates internal cluster and service-CA
 capabilities:
   - certificate-lifecycle-automation
 intent: why-it-matters
-say_it_like_this: Built-in OpenShift already renews internal service-CA certs automatically, and the included
-  cert-manager Operator puts your application and external TLS certificates on autopilot too — so nobody gets paged at
-  2 a.m. for an expired cert again.
+say_it_like_this: >-
+  Built-in OpenShift already renews internal service-CA certs automatically, and
+  once installed and configured, the included cert-manager Operator automates
+  application and external TLS certificate renewals — dramatically cutting
+  expiry outages when paired with expiry alerting and apps that reload renewed
+  certs.
 variants:
   - cert manager auto renew tls certificates
   - prevent certificate expiry outages

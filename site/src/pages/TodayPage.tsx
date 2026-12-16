@@ -19,7 +19,6 @@ import {
   List,
   ListItem,
   PageSection,
-  SearchInput,
   Sidebar,
   SidebarContent,
   SidebarPanel,
@@ -30,21 +29,16 @@ import {
   type LabelProps,
 } from '@patternfly/react-core';
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import { CveCard } from '../components/CveCard';
-import { MarkdownText } from '../components/MarkdownText';
-import { NodeMetaBar } from '../components/NodeMetaBar';
+import { NewsAccordionList } from '../components/NewsAccordionList';
 import { useApp } from '../lib/context';
 import { loadToday } from '../lib/data';
 import { useReadiness } from '../lib/readiness';
 import { strings } from '../strings';
 import type { BuiltToday } from '../types/generated';
 
-function heatColor(heat: 'high' | 'medium' | 'low'): LabelProps['color'] {
-  if (heat === 'high') return 'red';
-  if (heat === 'medium') return 'orange';
-  return 'grey';
-}
+const HOT_NEWS_LIMIT = 3;
 
 function severityColor(sev?: string): LabelProps['color'] {
   if (sev === 'critical') return 'red';
@@ -67,17 +61,13 @@ function compareCveNewestFirst(a: { id: string }, b: { id: string }): number {
 }
 
 export function TodayPage() {
-  const { catalog, filters, buildHref } = useApp();
+  const { catalog, buildHref } = useApp();
   const { learnedTracks, masteredCards } = useReadiness();
-  const navigate = useNavigate();
   const [today, setToday] = useState<BuiltToday | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [expandedNews, setExpandedNews] = useState<string>('');
   const [expandedCve, setExpandedCve] = useState<string>('');
-  const [newsFilter, setNewsFilter] = useState<string>('');
-  const [heatFilter, setHeatFilter] = useState<string>('');
-  const [productFilter, setProductFilter] = useState<string>('');
 
   useEffect(() => {
     let active = true;
@@ -99,33 +89,14 @@ export function TodayPage() {
     };
   }, []);
 
-  const newsProducts = useMemo(() => {
-    const map = new Map<string, { id: string; short: string; name: string; tier?: string }>();
-    for (const item of today?.items ?? []) {
-      for (const p of item.products ?? []) {
-        if (!map.has(p.id)) map.set(p.id, p);
-      }
-    }
-    const rank: Record<string, number> = { 'core-platform': 0, 'included-operator': 1, 'add-on-product': 2 };
-    return [...map.values()].sort((a, b) => (rank[a.tier ?? ''] ?? 9) - (rank[b.tier ?? ''] ?? 9) || a.short.localeCompare(b.short));
+  const hotNewsEntries = useMemo(() => {
+    const items = [...(today?.items ?? [])].sort((a, b) => b.date.localeCompare(a.date));
+    const highHeat = items.filter((item) => item.heat === 'high');
+    const selected = (highHeat.length > 0 ? highHeat : items).slice(0, HOT_NEWS_LIMIT);
+    return selected.map((item) => ({ item, archived: false }));
   }, [today]);
 
-  const filteredNews = useMemo(() => {
-    const kw = newsFilter.trim().toLowerCase();
-    return (today?.items ?? []).filter((item) => {
-      if (heatFilter && item.heat !== heatFilter) return false;
-      if (productFilter && !(item.products ?? []).some((p) => p.id === productFilter)) return false;
-      if (!kw) return true;
-      return (
-        item.title.toLowerCase().includes(kw) ||
-        item.what_happened.toLowerCase().includes(kw) ||
-        item.talk_track_30s.toLowerCase().includes(kw) ||
-        (item.cves ?? []).some((c) => c.toLowerCase().includes(kw)) ||
-        (item.products ?? []).some((p) => p.short.toLowerCase().includes(kw) || p.name.toLowerCase().includes(kw)) ||
-        (item.topics ?? []).some((t) => t.toLowerCase().includes(kw))
-      );
-    });
-  }, [today, newsFilter, heatFilter, productFilter]);
+  const totalNewsCount = (today?.items?.length ?? 0) + (today?.archived_items?.length ?? 0);
 
   if (loading) {
     return (
@@ -148,6 +119,9 @@ export function TodayPage() {
   const topicMap = new Map(catalog.topics.map((t) => [t.id, t.name]));
   const sortedCves = [...today.cves].sort(compareCveNewestFirst);
   const allTopics = [...catalog.topics].sort((a, b) => a.name.localeCompare(b.name));
+  const learnedSet = new Set(learnedTracks);
+  const orderedTracks = [...catalog.tracks].sort((a, b) => a.order - b.order);
+  const nextTrack = orderedTracks.find((t) => !learnedSet.has(t.id));
 
   return (
     <>
@@ -173,22 +147,51 @@ export function TodayPage() {
             </StackItem>
 
             <StackItem>
-              <Gallery hasGutter minWidths={{ default: '280px' }}>
+              <Gallery hasGutter minWidths={{ default: '240px' }}>
                 <GalleryItem>
                   <Card isCompact isFullHeight className="spk-hero-card">
                     <CardTitle>{strings.home.learnCardTitle}</CardTitle>
                     <CardBody>
                       <Content>
                         <p>{strings.home.learnCardBody}</p>
+                        {nextTrack && (
+                          <p style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
+                            <strong>{strings.home.learnNextUpLabel}:</strong> {nextTrack.name}
+                          </p>
+                        )}
                       </Content>
-                      <Label color="blue" isCompact>
-                        {learnedTracks.length} / {catalog.tracks.length} {strings.home.tracksReadyProgress}
+                      <Label color={nextTrack ? 'blue' : 'green'} isCompact>
+                        {nextTrack
+                          ? `${learnedTracks.length} / ${catalog.tracks.length} ${strings.home.tracksReadyProgress}`
+                          : strings.home.learnAllDone}
                       </Label>
                     </CardBody>
                     <CardFooter>
-                      <Button variant="primary" component={(props) => <Link {...props} to={buildHref('/tracks')} />}>
-                        {strings.home.learnCardCta}
-                      </Button>
+                      <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsMd' }} flexWrap={{ default: 'wrap' }}>
+                        <FlexItem>
+                          <Button
+                            variant="primary"
+                            component={(props) => (
+                              <Link {...props} to={buildHref(nextTrack ? `/track/${nextTrack.id}` : '/tracks')} />
+                            )}
+                          >
+                            {nextTrack
+                              ? `${learnedTracks.length > 0 ? strings.home.learnContinuePrefix : strings.home.learnStartPrefix} ${nextTrack.name}`
+                              : strings.home.learnCardCta}
+                          </Button>
+                        </FlexItem>
+                        {nextTrack && (
+                          <FlexItem>
+                            <Button
+                              variant="link"
+                              isInline
+                              component={(props) => <Link {...props} to={buildHref('/tracks')} />}
+                            >
+                              {strings.home.learnBrowseAll} ({catalog.tracks.length})
+                            </Button>
+                          </FlexItem>
+                        )}
+                      </Flex>
                     </CardFooter>
                   </Card>
                 </GalleryItem>
@@ -229,6 +232,22 @@ export function TodayPage() {
                     </CardFooter>
                   </Card>
                 </GalleryItem>
+
+                <GalleryItem>
+                  <Card isCompact isFullHeight className="spk-hero-card">
+                    <CardTitle>{strings.home.labsCardTitle}</CardTitle>
+                    <CardBody>
+                      <Content>
+                        <p>{strings.home.labsCardBody}</p>
+                      </Content>
+                    </CardBody>
+                    <CardFooter>
+                      <Button variant="secondary" component={(props) => <Link {...props} to={buildHref('/labs')} />}>
+                        {strings.home.labsCardCta}
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                </GalleryItem>
               </Gallery>
             </StackItem>
           </Stack>
@@ -242,263 +261,36 @@ export function TodayPage() {
               <Stack hasGutter>
                 <StackItem>
                   <Title headingLevel="h2" size="xl">
-                    {strings.today.pulseHeading} ({filteredNews.length})
+                    {strings.today.pulseHeading}
                   </Title>
                 </StackItem>
 
-                {today.items.length > 0 && (
-                  <StackItem>
-                    <Card isCompact>
-                      <CardBody>
-                        <Stack hasGutter>
-                          <StackItem>
-                            <Flex
-                              spaceItems={{ default: 'spaceItemsMd' }}
-                              alignItems={{ default: 'alignItemsCenter' }}
-                              flexWrap={{ default: 'wrap' }}
-                            >
-                              <FlexItem style={{ flex: '1 1 260px' }}>
-                                <SearchInput
-                                  aria-label={strings.today.filterNewsPlaceholder}
-                                  placeholder={strings.today.filterNewsPlaceholder}
-                                  value={newsFilter}
-                                  onChange={(_e, v) => setNewsFilter(v)}
-                                  onClear={() => setNewsFilter('')}
-                                />
-                              </FlexItem>
-                              <FlexItem>
-                                <LabelGroup numLabels={6}>
-                                  {(['', 'high', 'medium'] as const).map((h) => (
-                                    <Label
-                                      key={h || 'all'}
-                                      isCompact
-                                      color={heatFilter === h ? (h === 'high' ? 'red' : h === 'medium' ? 'orange' : 'blue') : 'grey'}
-                                      onClick={() => setHeatFilter(h)}
-                                    >
-                                      {h ? strings.enums.heat[h] : strings.common.all}
-                                    </Label>
-                                  ))}
-                                </LabelGroup>
-                              </FlexItem>
-                            </Flex>
-                          </StackItem>
-                          {newsProducts.length > 0 && (
-                            <StackItem>
-                              <LabelGroup numLabels={16}>
-                                <Label
-                                  isCompact
-                                  color={!productFilter ? 'blue' : 'grey'}
-                                  onClick={() => setProductFilter('')}
-                                >
-                                  {strings.today.allProductsFilter}
-                                </Label>
-                                {newsProducts.map((p) => (
-                                  <Label
-                                    key={p.id}
-                                    isCompact
-                                    color={
-                                      productFilter === p.id
-                                        ? p.tier === 'core-platform'
-                                          ? 'blue'
-                                          : p.tier === 'included-operator'
-                                            ? 'green'
-                                            : 'orange'
-                                        : 'grey'
-                                    }
-                                    onClick={() => setProductFilter(productFilter === p.id ? '' : p.id)}
-                                  >
-                                    {p.short}
-                                  </Label>
-                                ))}
-                              </LabelGroup>
-                            </StackItem>
-                          )}
-                        </Stack>
-                      </CardBody>
-                    </Card>
-                  </StackItem>
-                )}
-
-                {today.items.length === 0 ? (
+                {hotNewsEntries.length === 0 ? (
                   <StackItem>
                     <Alert isInline variant="info" title={strings.today.noCurrentNews} />
                   </StackItem>
-                ) : filteredNews.length === 0 ? (
-                  <StackItem>
-                    <Alert isInline variant="info" title={strings.today.noMatchingNews} />
-                  </StackItem>
                 ) : (
-                  <StackItem>
-                    <Accordion asDefinitionList={false} isBordered displaySize="lg">
-                      {filteredNews.map((item) => {
-                        const isOpen = expandedNews === item.id;
-                        const firstAud = filters.audiences.find((a) => item.audiences?.[a]);
-                        const talkTrack = firstAud && item.audiences?.[firstAud] ? item.audiences[firstAud] : item.talk_track_30s;
-                        const firstTopicId = item.topics?.[0];
-
-                        return (
-                          <AccordionItem key={item.id} isExpanded={isOpen}>
-                            <AccordionToggle
-                              id={`news-toggle-${item.id}`}
-                              onClick={() => setExpandedNews(isOpen ? '' : item.id)}
-                            >
-                              <Stack hasGutter={false}>
-                                <StackItem>
-                                  <LabelGroup numLabels={10}>
-                                    <Label color={heatColor(item.heat)} isCompact>
-                                      {strings.enums.heat[item.heat]}
-                                    </Label>
-                                    {firstTopicId && (
-                                      <Label color="blue" isCompact>
-                                        {topicMap.get(firstTopicId) ?? firstTopicId}
-                                      </Label>
-                                    )}
-                                    {(item.products ?? []).slice(0, 4).map((p) => (
-                                      <Label
-                                        key={p.id}
-                                        isCompact
-                                        variant="outline"
-                                        color={p.tier === 'core-platform' ? 'blue' : p.tier === 'included-operator' ? 'green' : 'orange'}
-                                      >
-                                        {p.short}
-                                      </Label>
-                                    ))}
-                                    {(item.cves ?? []).map((cid) => (
-                                      <Label key={cid} color="red" isCompact variant="outline">
-                                        {cid}
-                                      </Label>
-                                    ))}
-                                    <Label variant="outline" isCompact>
-                                      {item.date}
-                                    </Label>
-                                  </LabelGroup>
-                                </StackItem>
-                                <StackItem style={{ marginTop: 'var(--pf-t--global--spacer--xs)' }}>
-                                  <strong>{item.title}</strong>
-                                </StackItem>
-                              </Stack>
-                            </AccordionToggle>
-                            <AccordionContent id={`news-content-${item.id}`}>
-                              {isOpen && (
-                                <Stack hasGutter>
-                                  <StackItem>
-                                    <div className="spk-callout">
-                                      <strong>{strings.trackPage.sayItLikeThis}:</strong> {talkTrack}
-                                    </div>
-                                  </StackItem>
-                                  <StackItem>
-                                    <MarkdownText text={item.what_happened} />
-                                  </StackItem>
-                                  <StackItem>
-                                    <Title headingLevel="h3" size="md">
-                                      {strings.today.theyWillAsk}
-                                    </Title>
-                                    <List>
-                                      {item.they_will_ask.map((q, idx) => (
-                                        <ListItem key={idx}>{q}</ListItem>
-                                      ))}
-                                    </List>
-                                  </StackItem>
-                                  {item.products && item.products.length > 0 && (
-                                    <StackItem>
-                                      <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
-                                        <FlexItem>
-                                          <strong>{strings.today.productsInvolved}:</strong>
-                                        </FlexItem>
-                                        <FlexItem>
-                                          <LabelGroup numLabels={12}>
-                                            {item.products.map((p) => (
-                                              <Label
-                                                key={p.id}
-                                                isCompact
-                                                color={p.tier === 'core-platform' ? 'blue' : p.tier === 'included-operator' ? 'green' : 'orange'}
-                                                onClick={() => navigate(buildHref(`/product/${p.id}`))}
-                                              >
-                                                {p.name} ({p.short})
-                                              </Label>
-                                            ))}
-                                          </LabelGroup>
-                                        </FlexItem>
-                                      </Flex>
-                                    </StackItem>
-                                  )}
-                                  {((item.tracks && item.tracks.length > 0) || (item.quick_questions && item.quick_questions.length > 0)) && (
-                                    <StackItem>
-                                      <Title headingLevel="h3" size="md" style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
-                                        {strings.today.relatedTracksAndQa}
-                                      </Title>
-                                      {item.tracks && item.tracks.length > 0 && (
-                                        <div style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
-                                          <LabelGroup numLabels={8}>
-                                            {item.tracks.map((tr) => (
-                                              <Label
-                                                key={tr.id}
-                                                isCompact
-                                                color="blue"
-                                                onClick={() => navigate(buildHref(`/track/${tr.id}`))}
-                                              >
-                                                {tr.name} →
-                                              </Label>
-                                            ))}
-                                          </LabelGroup>
-                                        </div>
-                                      )}
-                                      {item.quick_questions && item.quick_questions.length > 0 && (
-                                        <List isPlain>
-                                          {item.quick_questions.map((qq) => (
-                                            <ListItem key={qq.id}>
-                                              <Link to={buildHref(`/track/${qq.track}`, { q: qq.slug })}>
-                                                {qq.text} →
-                                              </Link>
-                                            </ListItem>
-                                          ))}
-                                        </List>
-                                      )}
-                                    </StackItem>
-                                  )}
-                                  <StackItem>
-                                    <Flex spaceItems={{ default: 'spaceItemsMd' }} flexWrap={{ default: 'wrap' }}>
-                                      <FlexItem>
-                                        <Button
-                                          variant="primary"
-                                          component={(props) => <Link {...props} to={buildHref(`/news/${item.id}`)} />}
-                                        >
-                                          {strings.common.openFullAnswer}
-                                        </Button>
-                                      </FlexItem>
-                                      {item.first_demo && (
-                                        <FlexItem>
-                                          <Button
-                                            variant="secondary"
-                                            component={(props) => (
-                                              <Link {...props} to={buildHref(`/demo/${item.first_demo!.id}`)} />
-                                            )}
-                                          >
-                                            {strings.common.showIt}
-                                            {item.first_demo.minutes !== undefined
-                                              ? ` (${item.first_demo.minutes} ${strings.common.minutesShort})`
-                                              : ''}
-                                          </Button>
-                                        </FlexItem>
-                                      )}
-                                    </Flex>
-                                  </StackItem>
-                                  <StackItem>
-                                    <NodeMetaBar
-                                      file={item.file}
-                                      status={item.status}
-                                      reviewed={item.reviewed}
-                                      stale={item.stale}
-                                    />
-                                  </StackItem>
-                                </Stack>
-                              )}
-                            </AccordionContent>
-                          </AccordionItem>
-                        );
-                      })}
-                    </Accordion>
-                  </StackItem>
+                  <>
+                    <StackItem>
+                      <NewsAccordionList
+                        entries={hotNewsEntries}
+                        expandedNews={expandedNews}
+                        onToggle={setExpandedNews}
+                        topicMap={topicMap}
+                      />
+                    </StackItem>
+                    {totalNewsCount > hotNewsEntries.length && (
+                      <StackItem>
+                        <Button
+                          variant="link"
+                          isInline
+                          component={(props) => <Link {...props} to={buildHref('/news')} />}
+                        >
+                          {strings.today.moreNewsBtn} →
+                        </Button>
+                      </StackItem>
+                    )}
+                  </>
                 )}
 
                 {sortedCves.length > 0 && (

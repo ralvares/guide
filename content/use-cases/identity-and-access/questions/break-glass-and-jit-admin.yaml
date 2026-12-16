@@ -8,6 +8,7 @@ capabilities:
   - federated-authentication
   - privilege-review
   - api-audit-policy
+  - api-activity-detection
 intent: limits
 say_it_like_this: >-
   OpenShift locks the doors and logs every badge swipe; your PAM or Entra PIM tool decides who gets a temporary

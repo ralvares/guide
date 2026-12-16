@@ -10,7 +10,7 @@ capabilities:
 intent: whats-new
 say_it_like_this: >-
   Optional OpenShift Lightspeed with optional RHACS AI workflows is currently
-  **Technology Preview** (evaluate today; do not commit for production SLAs
+  Technology Preview (evaluate today; do not commit for production SLAs
   until GA) — it acts as a plain-English triage helper, while deterministic
   OpenShift and RHACS dashboards stay your system of record.
 variants:

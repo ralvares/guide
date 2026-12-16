@@ -10,10 +10,10 @@ capabilities:
   - agent-sandboxing-and-mcp-security
 intent: whats-new
 say_it_like_this: >-
-  Prompt filters are polite reminders that a clever prompt can talk around — included OpenShift Sandboxed
-  Containers (Kata) and OpenShell (Dev Preview in optional OpenShift AI 3.5) put a locked steel exoskeleton
-  around autonomous AI agents at the operating system level so they cannot talk their way out of the sandbox or
-  quietly steal secrets.
+  Prompt filters are polite reminders that a clever prompt can talk around — once configured, built-in OpenShift
+  network guardrails, included OpenShift Sandboxed Containers (Kata), and OpenShell (Developer Preview in optional
+  OpenShift AI 3.5) add OS-level containment so a tricked agent's blast radius is sharply restricted, while
+  least-privilege tool scopes and human approvals protect the secrets and actions it can legitimately reach.
 variants:
   - openshell ai agent sandbox openshift ai 3.5
   - indirect prompt injection autonomous coding agents

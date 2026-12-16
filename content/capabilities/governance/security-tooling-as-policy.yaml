@@ -8,10 +8,11 @@ features:
   - acm/opp-policyset
 hubs:
   - hub: multi-cluster-governance
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Ensures every newly provisioned cluster automatically inherits the full baseline security stack and
-      configuration policies via GitOps and central fleet policy bundles.
+      Covered: onboarding newly provisioned clusters with baseline security operators and GitOps configuration
+      using curated PolicySets. Still needed: ongoing workload admission guardrails, fleet compliance reporting,
+      and organizational change-approval workflows.
 outcomes:
   risk: Ensures every newly provisioned cluster ships with the full security stack from day one.
   metric: Time to onboard a new cluster to full security baseline.
@@ -31,4 +32,4 @@ solution_layers:
     security configurations from version-controlled Git repositories.
   products: >-
     ACM applies the OpenShift Platform Plus PolicySet automatically to onboard new clusters with RHACS, Quay,
-    and Compliance Operator baselines out of the box.
+    and Compliance Operator baselines using curated PolicySets.

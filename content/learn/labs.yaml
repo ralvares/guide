@@ -118,9 +118,13 @@
       command: oc create quota team-cap --hard=cpu=2,memory=2Gi,pods=10
       expect: ResourceQuota `team-cap` is active immediately.
     - title: Inspect namespace LimitRanges
-      why: Ensures every pod gets sane default CPU/memory limits even if a developer forgets to set them.
+      why: >-
+        Ensures every pod gets sane default CPU/memory limits even if a developer forgets to set them (fresh
+        projects have no LimitRange by default unless stamped by a project template).
       command: oc describe limitrange
-      expect: Displays default CPU/memory requests and limits inherited by new pods.
+      expect: >-
+        Displays default CPU/memory requests and limits inherited by new pods (if `No resources found`, create a
+        LimitRange first — fresh projects have no LimitRange by default unless stamped by a project template).
     - title: Inspect live quota usage
       why: Confirm how much of the tenant resource budget is used versus the hard cap.
       command: oc describe quota team-cap
@@ -240,7 +244,10 @@
     - title: Inspect recent audit entries on control-plane nodes
       why: Verify every API call records username, source IP, timestamp and HTTP status.
       command: oc adm node-logs --role=master --path=kube-apiserver/audit.log | tail -n 5
-      expect: Structured JSON audit events showing user, verb, resource and response code.
+      expect: >-
+        Structured JSON audit events showing user, verb, resource and response code (note: `--role=master`
+        prefixes lines with `<node-name>` across multi-master nodes — use the per-node loop in
+        `advanced-audit-logs-threat-detection` for `jq` parsing).
     - title: Forward logs to a central SIEM via OpenShift Logging
       why: Off-cluster forwarding ensures an attacker cannot erase local tracks.
       command: oc get clusterlogforwarder -A
@@ -327,8 +334,10 @@
       expect: Plain HTTP requests automatically redirect to HTTPS.
     - title: Verify TLS version and certificate
       why: Confirm weak protocols (TLS 1.0/1.1) are rejected.
-      command: oc get route secure-app -o jsonpath='{.spec.tls.termination}'; echo ""
-      expect: Outputs `reencrypt`.
+      command: >-
+        HOST=$(oc get route secure-app -o jsonpath='{.spec.host}') && openssl s_client -connect "$HOST:443"
+        -servername "$HOST" </dev/null 2>/dev/null | grep -E 'Protocol|Cipher'
+      expect: Outputs TLSv1.2 or TLSv1.3 `Protocol` and a strong negotiated `Cipher` matching the cluster TLS Security Profile.
 - key: threat-modeling-control-mapping
   title: See the Attack Surface – Threat Modeling & Control Mapping
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
@@ -411,7 +420,10 @@
     - title: Verify readOnlyRootFilesystem
       why: Stops attackers from dropping malware binaries onto the container filesystem.
       command: oc get pod <pod-name> -o jsonpath='{.spec.containers[0].securityContext.readOnlyRootFilesystem}'; echo ""
-      expect: Outputs `true`.
+      expect: >-
+        Outputs true on workloads configured with readOnlyRootFilesystem: true (empty by default under
+        restricted-v2 unless explicitly set in the container securityContext or enforced via custom SCC/admission
+        policy).
 - key: outbound-identity-egress-ip
   title: Who Am I on the Outside? – Controlling Outbound Identity with EgressIP
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/index
@@ -647,7 +659,9 @@
     - title: Verify alert routing to SOC / SIEM
       why: Alerts nobody sees do not reduce response time (MTTR).
       command: oc get alertmanagerconfig -A
-      expect: Shows configured webhook/SIEM receivers.
+      expect: >-
+        Shows configured webhook/SIEM receivers (empty unless custom/user-workload AlertmanagerConfig CRs are
+        configured; cluster-wide routing lives in openshift-monitoring/alertmanager-main).
 - key: anomaly-and-alerting-rules
   title: Catch the Oddities – Anomaly & Alerting Rules
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/operating/index
@@ -667,12 +681,12 @@
     window at 3 AM.
   steps:
     - title: Review active runtime policies in RHACS
-      why: RHACS ships 80+ ready-to-use runtime policies mapped to MITRE ATT&CK (requires `ROX_ENDPOINT` and `ROX_API_TOKEN` environment variables).
+      why: RHACS ships 80+ ready-to-use system policies (including ~30 runtime policies) mapped to MITRE ATT&CK (requires `ROX_ENDPOINT` and `ROX_API_TOKEN` environment variables).
       command: roxctl central whoami -e "$ROX_ENDPOINT"
       expect: Authenticated to RHACS Central.
     - title: Inspect a deployment’s learned process baseline
       why: Baselines record normal processes so unexpected commands stand out immediately.
-      expect: RHACS → Violations / Risk shows the deployment’s approved process baseline.
+      expect: RHACS → Risk → select deployment → Process Discovery shows the deployment's approved process baseline.
     - title: Trigger a safe shell-exec test in a sandbox pod
       why: Verify real-time detection and optional pod isolation/SIEM alert.
       command: oc exec safe-app -- /bin/sh -c "whoami"
@@ -695,7 +709,7 @@
     the inspector.
   steps:
     - title: List available out-of-the-box compliance profiles
-      why: Compliance Operator ships CIS, NIST 800-53, PCI DSS, STIG and E8 profiles.
+      why: Compliance Operator ships CIS, NIST 800-53, PCI DSS, STIG, NERC CIP, E8 and BSI profiles.
       command: oc get profiles.compliance -n openshift-compliance
       expect: Lists available platform and node compliance profiles.
     - title: Inspect or create a TailoredProfile
@@ -708,7 +722,7 @@
       expect: Lists `PASS`, `FAIL` and `MANUAL` results clearly.
 - key: sandboxed-workloads-kata
   title: Not All Pods Are Equal – Running Sandboxed Workloads (Kata)
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+  url: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/
   level: intermediate
   audiences:
     - platform-engineer
@@ -735,7 +749,7 @@
       expect: Pod starts inside its own lightweight micro-VM.
     - title: Compare pod kernel vs host kernel
       why: Proves the workload has a separate kernel boundary.
-      command: oc exec kata-demo -- uname -r
+      command: oc wait --for=condition=Ready pod/kata-demo --timeout=90s && oc exec kata-demo -- uname -r
       expect: Displays the isolated Kata guest kernel version.
 - key: seccomp-selinux-security-profiles-operator
   title: Safer by Default – Seccomp & SELinux With Security Profiles Operator (SPO)
@@ -938,7 +952,7 @@
       expect: VPA recommender, updater and admission controller pods are `Running`.
     - title: Inspect VPA recommendations in Off mode
       why: Lets platform and app teams review right-sizing recommendations safely before enabling auto-updates.
-      command: oc get vpa -A
+      command: oc get vpa -A && oc describe vpa <vpa-name> -n <namespace>
       expect: Shows `Lower Bound`, `Target` and `Upper Bound` CPU/memory recommendations.
     - title: Inspect namespace ResourceQuotas and LimitRanges
       why: Guarantees that even a compromised or buggy workload cannot starve neighboring apps on the cluster.

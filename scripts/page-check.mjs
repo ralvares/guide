@@ -120,6 +120,7 @@ async function runPageChecks() {
       { hash: '#/search?q=acs', expect: 'Red Hat Advanced Cluster Security', a11y: false },
       { hash: '#/search?q=copy+fail', expect: 'CVE-2026-31431', a11y: false },
       { hash: '#/prep/vulnerability-management?segment=fsi&aud=ciso', expect: 'Meeting prep sheet', a11y: true },
+      { hash: '#/news', expect: 'All news & history', a11y: true },
       { hash: '#/news/copy-fail', expect: 'Copy Fail', a11y: false },
       { hash: '#/cve/CVE-2026-31431', expect: 'CVE-2026-31431', a11y: false },
       { hash: '#/cve/CVE-2024-21626', expect: 'Red Hat OpenShift Container Platform', a11y: false },

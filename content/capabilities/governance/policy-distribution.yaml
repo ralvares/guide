@@ -8,10 +8,11 @@ features:
   - acm/multi-site-placement
 hubs:
   - hub: multi-cluster-governance
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Distributes declarative security and configuration policies from one central hub to all managed
-      clusters with continuous drift detection and automated remediation.
+      Covered: declarative multi-cluster security policy distribution, drift detection, and automated
+      remediation from a central hub. Still needed: fleet-wide admission enforcement, workload compliance
+      aggregation, and cloud-account CSPM outside Kubernetes.
 outcomes:
   risk: Prevents clusters across clouds, datacenters and edge sites from drifting out of security baseline.
   metric: Percentage of managed clusters compliant with central PolicySets.

@@ -10,10 +10,11 @@ features:
   - tas/private-sigstore
 hubs:
   - hub: supply-chain-integrity
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Cryptographically signs container images and generates SLSA build provenance attestations via keyless
-      Sigstore, deployable in connected or fully private air-gapped environments.
+      Covered: keyless Sigstore artifact signing and SLSA build provenance generation in connected or private
+      air-gapped environments. Still needed: cluster-side admission signature verification, trusted registry
+      allow-lists, promotion policy gates, and SBOM/VEX lifecycle tracking.
 outcomes:
   risk: >-
     Proves every artifact came from an authorized CI pipeline without managing long-lived signing keys on

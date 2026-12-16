@@ -26,17 +26,13 @@ features:
   - acm/governance-policy-distribution
 hubs:
   - hub: digital-sovereignty
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Keeps cluster telemetry, API and application logs, SSO authentication, fleet management, and OADP
-      backups inside the customer's chosen network boundary with external Insights disabled; ensuring
-      downstream external SIEM, IdP, and backup storage targets are physically hosted and legally governed
-      within the required jurisdiction remains the customer's responsibility.
-  - hub: audit-and-logging
-    coverage: full
-    coverage_note: >-
-      Captures immutable Kubernetes API audit logs and forwards cluster and workload logs directly to
-      in-country SIEM storage.
+      Covered: keeping cluster telemetry, structured Kubernetes API audit logs forwarded to immutable
+      in-jurisdiction SIEM storage, local SSO authentication, fleet management, and OADP backups inside the
+      chosen network boundary with external Insights disabled. Still needed: air-gapped registry mirroring,
+      customer-held HSM/HYOK keys, and ensuring downstream SIEM, IdP, and backup storage targets are physically
+      hosted and legally governed within the required jurisdiction.
 outcomes:
   risk: Closes hidden compliance leaks where logs, identity tokens or cluster telemetry cross national borders.
   metric: Verified egress firewall and log-forwarding configuration showing zero unapproved outbound SaaS flows.

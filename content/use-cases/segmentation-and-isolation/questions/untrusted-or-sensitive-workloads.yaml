@@ -12,7 +12,7 @@ capabilities:
 intent: limits
 say_it_like_this: Every workload starts with built-in OpenShift non-root SCCs, SELinux, and seccomp; for riskier code,
   included Sandboxed Containers (Kata) move that pod into its own VM house with a separate kernel, and Confidential
-  Containers with Trustee add hardware-encrypted memory on supported TEE servers.
+  Containers with Trustee (verify target cloud/bare-metal support matrix) add hardware-encrypted memory on supported TEE servers.
 variants:
   - kata containers sandboxed pods
   - vm level isolation per pod

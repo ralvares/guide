@@ -5,10 +5,11 @@ features:
   - ocp/etcd-backup-restore
 hubs:
   - hub: resilience-and-recovery
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Snapshots and restores cluster control-plane etcd state using supported disaster recovery runbooks so
-      cluster metadata survives control-plane corruption or outage.
+      Covered: control-plane etcd snapshot and documented restore runbooks for cluster state recovery. Still
+      needed: application/PV backups (OADP), declarative GitOps cluster rebuilds, immutable off-cluster
+      snapshot storage, and periodic DR drills.
 outcomes:
   risk: Enables full cluster state recovery after control-plane corruption or catastrophic outage.
   metric: Scheduled etcd snapshot cadence and verified restore test results.

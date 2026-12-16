@@ -2,10 +2,12 @@
 text: How do we run enterprise AI without sending sensitive customer or citizen data to public AI providers?
 answer: >-
   Start with governance and architecture: set an AI acceptable-use policy, enforce egress firewalls that block
-  shadow public LLM APIs, and host clusters inside your chosen national boundary. Built-in OpenShift
-  disconnected operations, Telemetry opt-out, and included OpenShift Logging keep all traffic and logs local
-  (no extra SKU), while optional OpenShift AI and a private OCI registry (such as optional Red Hat Quay) let
-  teams host and fine-tune open models so prompts, RAG documents, and weights never leave your jurisdiction.
+  shadow public LLM APIs, and host clusters and log sinks inside your chosen national boundary. Built-in OpenShift
+  disconnected operations, explicit Telemetry opt-out (removing cloud.openshift.com from the cluster pull secret),
+  and the included OpenShift Logging operator (once installed and configured to forward to an in-jurisdiction
+  SIEM) keep cluster traffic and logs local with no extra SKU, while optional OpenShift AI and a private OCI
+  registry (such as optional Red Hat Quay) let teams host and fine-tune open models so prompts, RAG documents,
+  and weights remain inside your jurisdiction when backed by those egress and hosting controls.
 capabilities:
   - sovereign-governance-and-portability
   - disconnected-airgapped-operations
@@ -16,9 +18,10 @@ why_they_ask: >-
   Shadow usage of public LLM APIs is the #1 immediate AI risk CISOs want to replace with a safe internal
   platform.
 say_it_like_this: >-
-  Block shadow public AI APIs at your firewall, anchor your in-country hosting on OpenShift's built-in
-  disconnected and local-logging controls, and optionally run OpenShift AI with a private container/model registry
-  (such as optional Red Hat Quay) so private prompts and models never cross your border.
+  Block shadow public AI APIs at your egress firewall, host clusters and log sinks inside your country, explicitly
+  opt out of OpenShift Telemetry, and install and configure included OpenShift Logging for local log forwarding —
+  then optionally run OpenShift AI with a private container/model registry (such as optional Red Hat Quay) so
+  private prompts and models stay within your jurisdiction.
 variants:
   - sovereign AI on OpenShift
   - private LLM hosting without data leaving country

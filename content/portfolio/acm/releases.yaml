@@ -92,6 +92,6 @@ releases:
         impact: "Being phased out across 2.16–5.0 in favor of declarative GitOps."
         replacement: "OpenShift GitOps (Argo CD ApplicationSets with ACM pull model)"
       - item: "Unscoped MulticlusterRoleAssignment CRDs (pre-2.16)"
-        impact: "Upgrades from 2.15 to 2.16+ require recreating CRs missing `clusterSelection.placements`."
-        replacement: "MulticlusterRoleAssignment with explicit `clusterSelection.placements`"
+        impact: "Upgrades from 2.15 to 2.16+ require recreating CRs missing clusterSelection.placements."
+        replacement: "MulticlusterRoleAssignment with explicit clusterSelection.placements"
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/index

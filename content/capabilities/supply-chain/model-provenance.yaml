@@ -4,13 +4,14 @@ concept: >-
   Cryptographically sign and verify AI models packaged as immutable OCI artifacts using the same enterprise
   keyless signing and transparency-log workflow used for container images.
 features:
+  - ocp/cluster-image-policy
   - tas/keyless-sigstore-signing
 hubs:
   - hub: supply-chain-integrity
     coverage: partial
-    coverage_note: "Covered: cryptographic signing and verification of AI model OCI artifacts
-      (ModelCars). Still needed: container/application build signing, SBOM/VEX
-      tracking, and trusted base images."
+    coverage_note: "Covered: cryptographic signing and native ClusterImagePolicy verification
+      of AI model OCI artifacts (ModelCars). Still needed: container/application
+      build signing, SBOM/VEX tracking, and trusted base images."
   - hub: ai-governance
     coverage: partial
     coverage_note: "Covered: verifiable provenance and tamper detection for packaged AI model
@@ -20,18 +21,21 @@ outcomes:
   risk: Protects AI inference workloads against model poisoning and unverified
     weights.
   metric: Percentage of deployed OCI AI models cryptographically signed and verified.
-  effort: Uses existing Trusted Artifact Signer keyless signing workflow.
+  effort: Uses built-in OpenShift ClusterImagePolicy verification paired with Trusted Artifact Signer keyless signing.
   money: Reuses container supply-chain tooling for AI governance.
 tags:
   - ai-workloads
   - supply-chain
 owner: ralvares
 status: draft
-delivery_mode: product
+delivery_mode: hybrid
 solution_layers:
   process: >-
     Require every fine-tuned or third-party AI model to be packaged as an immutable OCI artifact and signed
     by an approved build pipeline before promotion to inference clusters.
+  platform: >-
+    OpenShift enforces native Sigstore and public-key OCI manifest signature verification on ModelCar pulls
+    via ClusterImagePolicy and ImagePolicy with zero extra add-on licenses.
   products: >-
-    Red Hat Trusted Artifact Signer (RHTAS) cryptographically signs and verifies AI model OCI artifacts using
-    the same keyless Sigstore infrastructure already securing container images.
+    Red Hat Trusted Artifact Signer (RHTAS) cryptographically signs AI model OCI artifacts using the same
+    keyless Sigstore infrastructure already securing container images.

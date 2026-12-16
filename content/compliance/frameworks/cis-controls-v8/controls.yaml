@@ -45,6 +45,8 @@
   title: Remove or formally approve unapproved software installations
   hub: configuration-hardening
   relation: intersects
+  resolution: process
+  resolution_note: "Enterprise OS software approval, removal, and endpoint allow-listing across corporate servers and workstations are customer endpoint/OS governance outside container image controls."
 - key: "2.4"
   title: Automate software discovery across hosts and cluster workloads
   hub: asset-inventory
@@ -53,10 +55,14 @@
   title: Restrict software execution to an approved application allow-list
   hub: configuration-hardening
   relation: intersects
+  resolution: process
+  resolution_note: "Enterprise OS binary and application runtime allow-listing across servers and endpoints is customer endpoint/OS governance outside container image controls."
 - key: "2.6"
   title: Limit loaded shared libraries to trusted and vetted components
   hub: supply-chain-integrity
   relation: intersects
+  resolution: process
+  resolution_note: "Enterprise OS shared-library runtime allow-listing across servers and endpoints is customer endpoint/OS governance outside container image controls."
 - key: "2.7"
   title: Restrict script interpreter execution to approved and signed scripts
   hub: configuration-hardening
@@ -137,6 +143,8 @@
   title: Record audit events for access to sensitive data repositories
   hub: audit-and-logging
   relation: intersects
+  resolution: process
+  resolution_note: "Application and database sensitive-data read/query logging is owned by applications, databases, and external DAM/SIEM tools rather than Kubernetes API audit logs."
 - key: "4.1"
   title: Define hardened configuration standards and review processes for systems
   hub: configuration-hardening
@@ -159,6 +167,8 @@
   title: Run host-level firewall traffic filtering on server workloads
   hub: network-segmentation
   relation: intersects
+  resolution: process
+  resolution_note: "Enterprise server host-level firewalls across general IT servers are customer-managed; OpenShift enforces OVN-Kubernetes pod NetworkPolicies for cluster workloads."
 - key: "4.5"
   title: Enforce host-based firewall rules on corporate user endpoints
   hub: network-segmentation
@@ -167,7 +177,7 @@
   resolution_note: Host firewall policies on corporate laptops and end-user devices managed via MDM or EDR.
 - key: "4.6"
   title: Administer systems and platforms exclusively over encrypted management channels
-  hub: configuration-hardening
+  hub: secrets-and-cryptography
   relation: intersects
 - key: "4.7"
   title: Disable, rename, or harden vendor default platform accounts
@@ -223,14 +233,20 @@
   title: Separate privileged admin duties into dedicated administrative accounts
   hub: identity-and-access-control
   relation: intersects
+  resolution: process
+  resolution_note: "Enterprise privileged-account separation and dedicated admin account governance live in customer IAM/PAM systems federated to OpenShift."
 - key: "5.5"
   title: Catalog non-human service accounts along with owners and purpose
   hub: identity-and-access-control
   relation: intersects
+  resolution: process
+  resolution_note: "Enterprise directory inventory and ownership tracking of non-human service accounts across corporate IT live in customer IAM/PAM governance."
 - key: "5.6"
   title: Consolidate user identity lifecycle in a central directory service
   hub: identity-and-access-control
   relation: intersects
+  resolution: process
+  resolution_note: "Centralized AD/IdP directory governance and enterprise federation strategy live in customer IAM/PAM; OpenShift integrates via OAuth/OIDC."
 - key: "6.1"
   title: Formalize request and approval workflows for granting system access
   hub: identity-and-access-control
@@ -323,6 +339,8 @@
   title: Provision sufficient storage capacity to prevent audit log loss
   hub: audit-and-logging
   relation: intersects
+  resolution: process
+  resolution_note: "Enterprise SIEM audit log storage capacity sizing and retention provisioning are customer SIEM infrastructure responsibilities fed by OpenShift Logging."
 - key: "8.4"
   title: Synchronize system clocks across hosts using trusted time sources
   hub: audit-and-logging
@@ -335,14 +353,20 @@
   title: Record DNS resolution query logs for security investigation
   hub: audit-and-logging
   relation: intersects
+  resolution: process
+  resolution_note: "Enterprise DNS query logging across corporate resolvers and networks is a customer SIEM and network-infrastructure responsibility."
 - key: "8.7"
   title: Capture HTTP and URL access request logs for analysis
   hub: audit-and-logging
   relation: intersects
+  resolution: process
+  resolution_note: "Enterprise web-proxy URL and HTTP access logging across corporate egress gateways is a customer SIEM and network-security responsibility."
 - key: "8.8"
   title: Record command-line and shell execution audit trails on hosts
   hub: audit-and-logging
   relation: intersects
+  resolution: process
+  resolution_note: "Enterprise workstation and general server command-line audit logging is a customer endpoint/OS and SIEM responsibility outside container clusters."
 - key: "8.9"
   title: Forward and aggregate audit logs into a centralized repository
   hub: audit-and-logging
@@ -727,6 +751,8 @@
   title: Reuse vetted platform modules for standard application security functions
   hub: supply-chain-integrity
   relation: intersects
+  resolution: process
+  resolution_note: "Application-developer reuse of vetted custom code modules is an engineering SDLC process complemented by optional Red Hat Trusted Libraries and Conforma."
 - key: "16.12"
   title: Run automated static and dynamic code security checks in CI/CD
   hub: supply-chain-integrity

@@ -44,7 +44,7 @@ story:
     A single vulnerable web container can turn into a full-cluster breach and
     expand PCI audit scope to every server.
   after: >-
-    Built-in and included OpenShift isolation (`AdminNetworkPolicy`, `EgressIP`,
+    Built-in and included OpenShift isolation (AdminNetworkPolicy, EgressIP,
     User-Defined Networks, Network Observability, and Sandboxed Containers)
     separates workloads and generates auditor-ready flow proof with no extra SKU
     once configured, while optional RHACS Network Graph helps draft and simulate
@@ -90,10 +90,12 @@ objections:
     audiences:
       - network-engineer
       - security-architect
-    reply: Yes — OpenShift includes OVN-Kubernetes AdminNetworkPolicies,
-      User-Defined Networks, Network Observability (eBPF allow/drop logs), and
-      Compliance Operator checks out of the box, completely independent of
-      RHACS.
+    reply: >-
+      Yes — OpenShift includes OVN-Kubernetes AdminNetworkPolicies and
+      User-Defined Networks (built in, configured as day-2 policies) plus the
+      included Network Observability (eBPF allow/drop logs once installed and
+      enabled) and Compliance Operator (once installed and scheduled) at no
+      extra SKU, completely independent of RHACS.
   - they_say: Our auditors insist regulated PCI or sovereign tenants cannot share
       worker nodes with other apps.
     audiences:

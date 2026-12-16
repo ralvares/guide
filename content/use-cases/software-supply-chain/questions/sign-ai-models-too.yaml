@@ -7,9 +7,10 @@ answer: >-
   and tamper-evidence, not training-data safety or model output behavior.
 capabilities:
   - model-provenance
+  - signature-verification-at-admission
 intent: whats-new
 say_it_like_this: Packaging AI models like container images (OCI / ModelCar) lets optional Trusted Artifact Signer
-  apply the exact same tamper-evident seal and built-in `ClusterImagePolicy` (or optional RHACS) verify it — proving
+  apply the exact same tamper-evident seal and configured built-in ClusterImagePolicy (or optional RHACS) verify it — proving
   origin and integrity, though you still need separate AI guardrails for training data and output safety.
 variants:
   - ai model signing oci sigstore

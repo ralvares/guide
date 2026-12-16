@@ -5,11 +5,11 @@ concept: Query cluster vulnerability and security posture data in plain language
 features:
   - lightspeed/acs-natural-language-query
 hubs:
-  - hub: asset-inventory
+  - hub: vulnerability-management
     coverage: partial
-    coverage_note: "Covered: fast plain-English exploration of cluster and vulnerability
-      posture (OpenShift Lightspeed). Still needed: deterministic fleet
-      inventory, SBOM storage, and official audit exports."
+    coverage_note: >-
+      Covered: optional natural-language triage helper (Tech Preview) over existing RHACS findings. Still needed:
+      deterministic vulnerability scanning, VEX governance, and remediation SLAs.
 outcomes:
   risk: Shortens investigation time for operators who do not memorize complex
     query syntax.

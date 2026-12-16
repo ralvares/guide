@@ -1,11 +1,16 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we prove network segmentation to an auditor?
 answer: >-
-  Auditors want proof that isolation rules exist in every namespace and that blocked traffic is actually stopped.
-  You can prove this modularly depending on which tools you run: Compliance Operator checks that every namespace
-  has NetworkPolicies (included with OpenShift), Network Observability records exact allow/drop packet logs
-  (included with OpenShift), and Red Hat Advanced Cluster Security (ACS) optionally maps live observed-vs-allowed
-  traffic across clusters.
+  Auditors want proof that isolation rules exist in every namespace and that
+  blocked traffic is actually stopped. You can prove this modularly depending on
+  which tools you run: the included Compliance Operator (once installed and
+  scheduled) runs CIS checks verifying that namespaces have a `NetworkPolicy`
+  present, the included Network Observability Operator (once installed and
+  configured with Loki retention and PacketDrop eBPF enabled) records exact
+  allow/drop packet logs, and optional Red Hat Advanced Cluster Security (ACS)
+  maps live observed-vs-allowed traffic across clusters. Honest limit:
+  Compliance Operator CIS checks verify policy presence and do not replace
+  formal PCI DSS Req 11.4.5 segmentation penetration testing.
 capabilities:
   - segmentation-evidence
 intent: how-to-prove

@@ -25,10 +25,11 @@ features:
   - ocp/pod-security-admission
 hubs:
   - hub: configuration-hardening
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Enforces organization-wide Kubernetes deployment guardrails and Pod Security Admission directly inside
-      the API server using CEL expressions with zero external webhook overhead.
+      Covered: in-process Kubernetes deployment guardrails via CEL ValidatingAdmissionPolicy and Pod Security
+      Admission at the API server. Still needed: host OS immutability, SCC and seccomp/SELinux workload
+      profiles, and host file integrity monitoring.
   - hub: platform-compliance
     coverage: partial
     coverage_note: "Covered: enforcing custom organization-wide Kubernetes deployment rules

@@ -7,10 +7,15 @@ features:
   - file-integrity-operator/aide-host-integrity
 hubs:
   - hub: configuration-hardening
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Continuously checks critical host operating system binaries and configuration files for unauthorized
-      changes required by PCI DSS and DISA STIG.
+      Covered: periodic AIDE host-file integrity monitoring on RHCOS nodes for PCI DSS and DISA STIG host checks.
+      Still needed: baseline SCCs, RBAC, admission guardrails, and full CIS/STIG benchmark scanning.
+  - hub: runtime-threat-detection
+    coverage: partial
+    coverage_note: >-
+      Covered: periodic AIDE host-file integrity monitoring on RHCOS nodes (PCI DSS 11.5 host slice).
+      Still needed: container runtime behavioral detection, network IDS/IPS, and SOC triage.
 outcomes:
   risk: Detects unauthorized modifications to host files required by PCI DSS and DISA STIG.
   metric: Continuous AIDE integrity pass rate across all cluster nodes.

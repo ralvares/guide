@@ -4,8 +4,8 @@ answer: "Every security layer integrates cleanly with your existing SIEM without
   forcing one bundle: OpenShift Logging forwards cluster audit logs, Network
   Observability exports network flow events (both included with OpenShift), and
   Red Hat Advanced Cluster Security (ACS, optional add-on) streams MITRE
-  ATT&CK-mapped runtime alerts via webhook, syslog, or Splunk/Sentinel
-  connectors."
+  ATT&CK-mapped runtime alerts via Splunk, syslog, or generic webhook
+  connectors (including Microsoft Sentinel and QRadar)."
 capabilities:
   - investigation-trail
   - runtime-threat-detection

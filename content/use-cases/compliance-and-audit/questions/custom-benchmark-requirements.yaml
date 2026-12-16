@@ -2,9 +2,9 @@
 text: We have internal requirements no standard benchmark covers. Can we check those?
 answer: >-
   Yes — the Compliance Operator (included with OpenShift at no extra SKU) lets you tune standard benchmarks
-  with TailoredProfiles and add organization-specific technical checks (like cluster-admin allow-lists) using
-  CustomRules written as lightweight expression rules (CEL). Non-technical organizational and human process
-  checks remain governed by your GRC team.
+  with TailoredProfiles and add organization-specific Kubernetes API checks (like cluster-admin allow-lists)
+  using `CustomRules` written as lightweight expression rules (CEL); custom host-OS checks require custom
+  OpenSCAP/OVAL content. Non-technical organizational and human process checks remain governed by your GRC team.
 capabilities:
   - custom-controls
 intent: how-it-works

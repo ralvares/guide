@@ -18,19 +18,20 @@
 - key: "CNTR-OS-000090"
   title: Enforce least-privilege RBAC and limit cluster-admin
   hub: identity-and-access-control
-  relation: equal
+  relation: subset
 - key: "CNTR-OS-000100"
   title: Enforce namespace NetworkPolicies for pod traffic isolation
   hub: network-segmentation
-  relation: equal
+  relation: subset
 - key: "CNTR-OS-000110"
   title: Enforce namespace isolation and authorized information flow
   hub: configuration-hardening
   relation: intersects
+  resolution_note: "Automated Compliance Operator SCC checks verify container capability/privilege isolation; network information flow is enforced separately via configured NetworkPolicies and AdminNetworkPolicies (CNTR-OS-000100)."
 - key: "CNTR-OS-000150"
   title: Generate Kubernetes API and platform audit logs
   hub: audit-and-logging
-  relation: equal
+  relation: subset
 - key: "CNTR-OS-000220"
   title: Forward audit logs to a central enterprise repository
   hub: audit-and-logging
@@ -75,6 +76,8 @@
   title: Apply runtime and image updates within mandated timelines
   hub: vulnerability-management
   relation: intersects
+  resolution: process
+  resolution_note: "Meeting mandated DoD IAVA/CAT I patching timelines is a customer operational SLA supported by OpenShift update channels and RHACS/Quay vulnerability alerts."
 - key: "CNTR-OS-000910"
   title: Configure Compliance Operator for continuous monitoring
   hub: platform-compliance

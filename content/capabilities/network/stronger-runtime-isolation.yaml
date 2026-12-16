@@ -14,11 +14,6 @@ hubs:
     coverage_note: "Covered: hardware VM-level kernel isolation (Kata/Sandboxed
       Containers) for untrusted pods. Still needed: baseline SCCs, RBAC, host OS
       hardening, and admission guardrails."
-  - hub: secrets-and-cryptography
-    coverage: partial
-    coverage_note: "Covered: stronger runtime isolation protecting secrets in memory from
-      neighbor pods. Still needed: vault/KMS secret lifecycle, encryption at
-      rest, and TLS in transit."
 outcomes:
   risk: >-
     Contains kernel escape attempts inside a dedicated per-pod VM and protects

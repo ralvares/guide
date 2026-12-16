@@ -2,8 +2,9 @@
 text: We also run EKS, AKS or GKE. Can you secure those too?
 answer: >-
   Yes — optional Red Hat Advanced Cluster Security (RHACS) secures supported EKS, AKS, and GKE workloads from
-  one Central console, and optional Red Hat Advanced Cluster Management (RHACM) independently manages their
-  lifecycle and Kubernetes policies alongside OpenShift. Stay honest about the boundary: OpenShift-native
+  one Central console, and optional Red Hat Advanced Cluster Management (RHACM) **imports** EKS, AKS, and GKE
+  clusters to govern Kubernetes policies, applications, and fleet visibility alongside OpenShift while AWS,
+  Azure, and Google retain managed control-plane lifecycle. Stay honest about the boundary: OpenShift-native
   platform controls (RHCOS, SCCs, Compliance Operator) do not run on EKS, AKS, or GKE, so host OS hardening and
   cloud-account IAM/VPC posture remain with the cloud provider and your CSPM tool.
 capabilities:

@@ -28,16 +28,12 @@ features:
   - secrets-store-csi/ephemeral-mounted-secrets
 hubs:
   - hub: digital-sovereignty
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Combines disk and etcd encryption, external/ephemeral vault key custody, and hardware-attested
-      Confidential Containers so infrastructure providers cannot read sensitive data; physical HSM hardware
-      stays customer-owned.
-  - hub: secrets-and-cryptography
-    coverage: full
-    coverage_note: >-
-      Protects secrets and regulated data across rest and active memory with customer-held keys and remote
-      hardware attestation before key release.
+      Covered: opt-in disk and etcd encryption, external/ephemeral vault key custody, and hardware-attested
+      Confidential Containers with Trustee so infrastructure providers cannot read sensitive data. Still needed:
+      customer-owned physical HSM/HYOK hardware, air-gapped operations, in-jurisdiction logging/backups, and
+      legal sovereignty governance.
 gaps:
   - hsm-hyok-hardware
   - confidential-tee-hardware-limits

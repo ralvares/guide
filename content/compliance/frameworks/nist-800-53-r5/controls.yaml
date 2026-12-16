@@ -9,10 +9,14 @@
   title: Account Management
   hub: identity-and-access-control
   relation: intersects
+  resolution: process
+  resolution_note: "Enterprise user lifecycle management (provisioning, periodic reviews, and deprovisioning) lives in corporate IdP/IAM or optional Keycloak; OpenShift synchronizes groups and enforces cluster RBAC."
 - key: "AC-2(1)"
   title: "Account Management | Automated System Account Management"
   hub: identity-and-access-control
   relation: subset
+  resolution: process
+  resolution_note: "Automated enterprise user account lifecycle workflows run in corporate IdP/IAM or optional Keycloak integrated with OpenShift via OAuth/OIDC and group synchronization."
 - key: "AC-2(3)"
   title: "Account Management | Disable Accounts"
   hub: identity-and-access-control
@@ -75,6 +79,8 @@
   title: Unsuccessful Logon Attempts
   hub: identity-and-access-control
   relation: subset
+  resolution: process
+  resolution_note: "Account lockout thresholds and failed-login throttling live in corporate IdP/IAM or optional Keycloak; OpenShift delegates interactive authentication via OAuth/OIDC."
 - key: "AC-11"
   title: Device Lock
   hub: identity-and-access-control
@@ -101,6 +107,8 @@
   title: "Remote Access | Monitoring and Control"
   hub: runtime-threat-detection
   relation: intersects
+  resolution: process
+  resolution_note: "Automated monitoring and session control for corporate remote access run in external VPN, ZTNA, and bastion infrastructure; cluster node mTLS and workload SPIFFE cover in-cluster paths only."
 - key: "AC-17(2)"
   title: "Remote Access | Protection of Confidentiality and Integrity Using Encryption"
   hub: secrets-and-cryptography
@@ -109,6 +117,8 @@
   title: "Remote Access | Managed Access Control Points"
   hub: network-segmentation
   relation: subset
+  resolution: process
+  resolution_note: "Routing remote access through managed perimeter gateways is handled by corporate VPN/ZTNA and network firewall infrastructure outside OpenShift."
 - key: "AC-18"
   title: Wireless Access
   hub: network-segmentation
@@ -215,10 +225,14 @@
   title: Audit Log Storage Capacity
   hub: audit-and-logging
   relation: subset
+  resolution: process
+  resolution_note: "Enterprise audit log storage capacity sizing and retention provisioning run in customer SIEM infrastructure fed by OpenShift Logging."
 - key: "AU-5"
   title: Response to Audit Logging Process Failures
   hub: audit-and-logging
   relation: subset
+  resolution: process
+  resolution_note: "Alerting and operational response for enterprise-wide audit logging failures run in customer SIEM and monitoring workflows fed by OpenShift Logging."
 - key: "AU-6"
   title: "Audit Record Review, Analysis, and Reporting"
   hub: audit-and-logging
@@ -241,10 +255,14 @@
   title: Audit Record Reduction and Report Generation
   hub: audit-and-logging
   relation: subset
+  resolution: process
+  resolution_note: "Enterprise audit log reduction, search filtering, and report generation run in customer SIEM infrastructure fed by OpenShift Logging."
 - key: "AU-7(1)"
   title: "Audit Record Reduction and Report Generation | Automatic Processing"
   hub: audit-and-logging
   relation: subset
+  resolution: process
+  resolution_note: "Automated audit record reduction and scheduled compliance report generation run in customer SIEM/SOAR infrastructure fed by OpenShift Logging."
 - key: "AU-8"
   title: Time Stamps
   hub: audit-and-logging
@@ -271,6 +289,8 @@
   title: Control Assessments
   hub: platform-compliance
   relation: superset
+  resolution: process
+  resolution_note: "Formal security assessment plans, independent assessor reviews, and ATO packages are customer GRC responsibilities fed by Compliance Operator and optional RHACS technical evidence under CA-7."
 - key: "CA-5"
   title: Plan of Action and Milestones
   hub: platform-compliance
@@ -301,6 +321,8 @@
   title: Configuration Change Control
   hub: multi-cluster-governance
   relation: intersects
+  resolution: process
+  resolution_note: "CAB/ITSM change-approval governance and release authorization are customer-owned; OpenShift GitOps and optional RHACM enforce approved declarative state and detect drift."
 - key: "CM-5"
   title: Access Restrictions for Change
   hub: multi-cluster-governance
@@ -355,6 +377,8 @@
   title: User-installed Software
   hub: configuration-hardening
   relation: intersects
+  resolution: process
+  resolution_note: "End-user workstation software installation governance and endpoint application restrictions sit outside OpenShift."
 - key: "CM-12"
   title: Information Location
   hub: asset-inventory
@@ -429,14 +453,20 @@
   title: "Identification and Authentication (Organizational Users) | Multi-factor Authentication to Privileged Accounts"
   hub: identity-and-access-control
   relation: subset
+  resolution: process
+  resolution_note: "Multi-factor authentication for privileged accounts lives in the corporate IdP or optional Keycloak; OpenShift federates interactive logins via OAuth/OIDC."
 - key: "IA-2(2)"
   title: "Identification and Authentication (Organizational Users) | Multi-factor Authentication to Non-privileged Accounts"
   hub: identity-and-access-control
   relation: subset
+  resolution: process
+  resolution_note: "Multi-factor authentication for non-privileged accounts lives in the corporate IdP or optional Keycloak; OpenShift federates interactive logins via OAuth/OIDC."
 - key: "IA-3"
   title: Device Identification and Authentication
   hub: identity-and-access-control
   relation: subset
+  resolution: process
+  resolution_note: "Corporate endpoint device authentication and NAC infrastructure live outside OpenShift; cluster node mTLS and workload SPIFFE identities cover in-cluster paths only."
 - key: "IA-4"
   title: Identifier Management
   hub: identity-and-access-control
@@ -451,6 +481,8 @@
   title: "Authenticator Management | Password-based Authentication"
   hub: identity-and-access-control
   relation: subset
+  resolution: process
+  resolution_note: "Enterprise password complexity, rotation, and reuse rules live in the corporate IdP/IAM or optional Keycloak; OpenShift federates authentication via OAuth/OIDC."
 - key: "IA-5(2)"
   title: "Authenticator Management | Public Key-based Authentication"
   hub: identity-and-access-control
@@ -459,10 +491,14 @@
   title: Identification and Authentication (Non-organizational Users)
   hub: identity-and-access-control
   relation: subset
+  resolution: process
+  resolution_note: "External and non-organizational user authentication governance lives in corporate IdP/IAM or optional Keycloak federated to OpenShift via OAuth/OIDC."
 - key: "IA-8(2)"
   title: "Identification and Authentication (Non-organizational Users) | Acceptance of External Authenticators"
   hub: identity-and-access-control
   relation: subset
+  resolution: process
+  resolution_note: "Acceptance and vetting of external third-party authenticators are governed in corporate IdP/IAM or optional Keycloak federation policies."
 - key: "IR-1"
   title: Policy and Procedures
   hub: runtime-threat-detection
@@ -479,6 +515,8 @@
   title: Incident Handling
   hub: runtime-threat-detection
   relation: intersects
+  resolution: process
+  resolution_note: "Enterprise incident handling lifecycle, containment coordination, and recovery governance are customer SOC processes supported by cluster telemetry and optional RHACS alerts."
 - key: "IR-4(1)"
   title: "Incident Handling | Automated Incident Handling Processes"
   hub: runtime-threat-detection
@@ -487,6 +525,8 @@
   title: Incident Monitoring
   hub: runtime-threat-detection
   relation: intersects
+  resolution: process
+  resolution_note: "Enterprise incident tracking, SIEM/SOAR case management, and documentation are customer SOC processes."
 - key: "IR-6"
   title: Incident Reporting
   hub: runtime-threat-detection
@@ -497,6 +537,8 @@
   title: "Incident Reporting | Automated Reporting"
   hub: runtime-threat-detection
   relation: subset
+  resolution: process
+  resolution_note: "Automated incident reporting to regulators, CSIRTs, and executive stakeholders runs in customer SIEM/SOAR tooling."
 - key: "IR-6(3)"
   title: "Incident Reporting | Supply Chain Coordination"
   hub: runtime-threat-detection
@@ -541,7 +583,7 @@
   resolution_note: Physical media transport protection and chain-of-custody; owned by customer logistics and facilities teams.
 - key: "MP-6"
   title: Media Sanitization
-  hub: platform-compliance
+  hub: secrets-and-cryptography
   relation: intersects
   resolution: process
   resolution_note: "Physical media sanitization, degaussing, and destruction procedures; owned by customer IT asset disposal teams."
@@ -665,6 +707,8 @@
   title: Developer Configuration Management
   hub: supply-chain-integrity
   relation: intersects
+  resolution: process
+  resolution_note: "Developer source-code SCM, branching controls, and release engineering are customer processes complemented by OpenShift Pipelines, Conforma, and RHTAS."
 - key: "SA-11"
   title: Developer Testing and Evaluation
   hub: supply-chain-integrity
@@ -681,6 +725,8 @@
   title: Unsupported System Components
   hub: vulnerability-management
   relation: intersects
+  resolution: process
+  resolution_note: "Enterprise unsupported and end-of-life (EOL) component governance across IT systems is customer-owned; OpenShift update channels manage cluster and RHCOS lifecycle only."
 - key: "SC-2"
   title: Separation of System and User Functionality
   hub: configuration-hardening
@@ -697,6 +743,8 @@
   title: Denial-of-service Protection
   hub: network-segmentation
   relation: subset
+  resolution: process
+  resolution_note: "Volumetric L3/L4/L7 DDoS scrubbing is provided by customer ISP, CDN, or external WAF services; OpenShift provides internal API Priority & Fairness and ResourceQuotas only."
 - key: "SC-7"
   title: Boundary Protection
   hub: network-segmentation
@@ -719,6 +767,8 @@
   title: "Boundary Protection | Route Traffic to Authenticated Proxy Servers"
   hub: network-segmentation
   relation: subset
+  resolution: process
+  resolution_note: "Corporate authenticated proxy infrastructure and enterprise egress routing are external to OpenShift; clusters can be configured to forward egress through customer proxies."
 - key: "SC-8"
   title: Transmission Confidentiality and Integrity
   hub: secrets-and-cryptography
@@ -731,6 +781,8 @@
   title: Network Disconnect
   hub: network-segmentation
   relation: subset
+  resolution: process
+  resolution_note: "Corporate VPN, ZTNA, and network perimeter idle-session disconnect enforcement lives in external customer network infrastructure; OpenShift handles cluster API/console timeouts separately."
 - key: "SC-12"
   title: Cryptographic Key Establishment and Management
   hub: secrets-and-cryptography
@@ -795,6 +847,8 @@
   title: Malicious Code Protection
   hub: runtime-threat-detection
   relation: subset
+  resolution: process
+  resolution_note: "Endpoint antivirus and anti-malware protection is customer-owned; RHCOS immutability, restricted SCCs, and optional RHACS behavioral runtime policies serve as compensating container defenses."
 - key: "SI-4"
   title: System Monitoring
   hub: runtime-threat-detection
@@ -819,6 +873,8 @@
   title: "Software, Firmware, and Information Integrity"
   hub: supply-chain-integrity
   relation: superset
+  resolution: via-product
+  resolution_note: "File Integrity Operator (AIDE) automates host-file integrity checks on RHCOS nodes while ClusterImagePolicy and RHTAS verify container artifact provenance; firmware integrity and broader software governance remain customer responsibilities."
 - key: "SI-7(1)"
   title: "Software, Firmware, and Information Integrity | Integrity Checks"
   hub: supply-chain-integrity
@@ -855,6 +911,8 @@
   title: Supply Chain Controls and Processes
   hub: supply-chain-integrity
   relation: superset
+  resolution: process
+  resolution_note: "Enterprise supply chain risk management (SCRM) governance and supplier controls are customer procurement and risk duties."
 - key: "SR-4"
   title: Provenance
   hub: supply-chain-integrity
@@ -875,6 +933,8 @@
   title: Component Authenticity
   hub: supply-chain-integrity
   relation: intersects
+  resolution: process
+  resolution_note: "Hardware and OEM anti-counterfeit programs and physical component authenticity verification are customer procurement and hardware-ops responsibilities."
 - key: "SR-12"
   title: Component Disposal
   hub: supply-chain-integrity

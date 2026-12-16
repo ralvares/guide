@@ -1,17 +1,18 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Would we notice if someone changed files on a node?
 answer: >-
-  The File Integrity Operator (included with OpenShift at no extra SKU) runs periodic AIDE scans across every
-  node (every 15 minutes by default, configurable) and raises alerts when protected host OS files change
-  unexpectedly. Route those alerts via Alertmanager or included OpenShift Logging into your existing SIEM and
-  incident-response process so security teams investigate tampering quickly.
+  Once installed and configured, the File Integrity Operator (included with OpenShift at no extra SKU) runs
+  periodic AIDE scans across every node (every 15 minutes by default, configurable) and raises alerts when
+  protected host OS files change unexpectedly. Route those alerts via Alertmanager or included OpenShift Logging
+  into your existing SIEM and incident-response process so security teams investigate tampering quickly.
 capabilities:
   - host-file-integrity
 intent: compliance
 say_it_like_this: >-
-  OpenShift's included File Integrity Operator puts a tamper-evident seal on your node files for PCI DSS and
-  DISA STIG with periodic AIDE scans, routing alerts via Alertmanager or OpenShift Logging into your existing
-  SIEM and incident-response workflow.
+  Once installed and configured, OpenShift's included File Integrity Operator runs periodic AIDE hash checks on
+  node files for PCI DSS and DISA STIG — detecting unexpected changes periodically rather than blocking them
+  inline — and routes alerts via Alertmanager or OpenShift Logging into your existing SIEM and incident-response
+  workflow.
 variants:
   - file integrity monitoring aide openshift
   - pci fim requirement nodes

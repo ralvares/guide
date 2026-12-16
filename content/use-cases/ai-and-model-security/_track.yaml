@@ -8,8 +8,8 @@ primer: >-
   check **where the ingredients came from** (model weights & training data),
   keep **secret recipes locked while cooking** (Confidential GPUs & private
   hosting), **taste-test every dish before serving** (runtime guardrails
-  blocking PII leaks or prompt injection), and **limit what the kitchen robots
-  can touch** (least-privilege identities for RAG pipelines and AI agents).
+  blocking Personally Identifiable Information (PII) leaks or prompt injection), and **limit what the kitchen robots
+  can touch** (least-privilege identities for Retrieval-Augmented Generation (RAG) pipelines and AI agents).
 
 
   Standard firewalls and container scanners are necessary, but not enough on
@@ -45,8 +45,8 @@ segment_notes:
     Emphasize private in-country Sovereign AI (no customer financial data sent
     to public LLM APIs), PII guardrails and EU AI Act audit trails.
   healthcare: >-
-    Lead with patient privacy in RAG pipelines, Confidential GPUs for sensitive
-    clinical models and model provenance.
+    Lead with patient privacy in RAG pipelines, Confidential GPUs (Tech Preview)
+    for sensitive clinical models and model provenance.
   public-sector: >-
     Highlight air-gapped Sovereign AI hosting where citizen data and
     national-language models never leave sovereign infrastructure.
@@ -83,7 +83,7 @@ discovery:
     leads_to:
       - ai-and-model-security/verify-ai-models-not-poisoned
   - ask: Are your developers deploying autonomous AI coding or workflow agents that
-      can run shell commands or call internal MCP tools?
+      can run shell commands or call internal Model Context Protocol (MCP) tools?
     listen_for: Uncontrolled MCP servers, relying only on prompt instructions to
       stop data exfiltration
     leads_to:
@@ -106,7 +106,7 @@ objections:
       but clever indirect prompt injections can still trick an autonomous agent.
       Layer OS-enforced isolation: OpenShift non-root SCCs and NetworkPolicies
       (built in), Kata Sandboxed Containers (included), and OpenShell
-      kernel-level sandboxing (Dev Preview in OpenShift AI 3.5)."
+      kernel-level sandboxing (Dev Preview in optional OpenShift AI 3.5)."
   - they_say: Does OpenShift AI make us EU AI Act compliant out of the box?
     audiences:
       - risk-compliance
@@ -125,18 +125,19 @@ objections:
       - security-architect
       - developer
     reply: >-
-      Enforce user-scoped identity via your existing corporate OIDC IdP (or
-      optional Red Hat build of Keycloak) and least-privilege RBAC across your
-      RAG vector stores, plus optional Red Hat Connectivity Link / Kuadrant MCP
-      Gateway (Tech Preview), so the AI agent only ever retrieves data the
-      logged-in human is authorized to see.
+      Propagate user-scoped identity from your corporate OIDC IdP (or optional
+      Red Hat build of Keycloak), gate tool access with optional Red Hat
+      Connectivity Link (Kuadrant) MCP Gateway (Tech Preview), and enforce
+      document-level ACL filtering inside your RAG application and vector
+      database so retrieval is scoped to what the logged-in user is authorized
+      to see.
   - they_say: Running private sovereign AI models sounds impossible in an air-gapped
       environment.
     audiences:
       - it-director
       - platform-engineer
     reply: >-
-      OpenShift's built-in `oc-mirror` v2 and disconnected foundation let you
+      OpenShift's built-in oc-mirror v2 and disconnected foundation let you
       mirror the platform and OCI ModelCar artifacts into any local OCI registry
       with zero external internet access — and optional OpenShift AI, private
       Red Hat Quay, and RHTAS layer on model serving, registry management, and

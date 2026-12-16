@@ -98,7 +98,9 @@ objections:
     reply: Managed clusters continue enforcing all admission, network, and runtime
       policies locally even if the hub goes offline — and RHACM uses scoped
       Placement rules and mandatory MulticlusterRoleAssignment selectors to
-      contain administrative scope.
+      contain administrative scope. Still treat the RHACM hub itself as a Tier-0
+      asset with MFA/PAM break-glass access, separation of duties, and hub audit
+      logs forwarded to an immutable SIEM.
 owner: ralvares
 status: draft
 category: detect-and-govern

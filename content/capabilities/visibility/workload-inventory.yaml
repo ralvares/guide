@@ -8,10 +8,11 @@ features:
   - acm/fleet-search
 hubs:
   - hub: asset-inventory
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Maintains a continuous live inventory of running deployments, pods, images, privileges, and network
-      exposure across the Kubernetes fleet; non-cluster assets stay in enterprise CMDB/CSPM tools.
+      Covered: continuous live inventory of running Kubernetes deployments, pods, privileges, and network
+      exposure across the fleet. Still needed: software package/SBOM inventory, registry image cataloging, and
+      enterprise CMDB/CSPM tracking for non-cluster assets.
 outcomes:
   risk: Eliminates blind spots where unmanaged or shadow workloads run without security controls.
   metric: Percentage of clusters and deployments inventoried continuously.

@@ -20,13 +20,14 @@ segments:
   - energy-and-utilities
 hubs:
   - ai-governance
-  - digital-sovereignty
   - supply-chain-integrity
   - audit-and-logging
   - identity-and-access-control
   - configuration-hardening
   - runtime-threat-detection
   - resilience-and-recovery
+  - secrets-and-cryptography
+  - vulnerability-management
 resolution: process
 in_force: '2026-08-02'
 url: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32024R1689

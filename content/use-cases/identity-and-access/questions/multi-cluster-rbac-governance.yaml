@@ -14,7 +14,7 @@ capabilities:
   - privilege-review
 intent: how-to-roll-out
 say_it_like_this: >-
-  Remove `kubeadmin`, grant access to corporate IdP groups with short token
+  Remove kubeadmin, grant access to corporate IdP groups with short token
   lifetimes or External OIDC so offboarding ends access promptly, use included
   OpenShift GitOps to enforce RoleBindings declaratively, and add optional RHACM
   for centralized fleet-wide RBAC governance.

@@ -8,10 +8,11 @@ features:
   - security-profiles-operator/seccomp-selinux-profiles
 hubs:
   - hub: configuration-hardening
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Restricts container system calls and mandatory access controls using recorded, cluster-managed seccomp
-      and SELinux profiles for high-assurance workloads.
+      Covered: recorded, cluster-managed custom seccomp and SELinux workload profiles via Security Profiles
+      Operator alongside Pod Security Admission. Still needed: baseline SCCs, host OS hardening, CEL admission
+      guardrails, and scheduled benchmark scans.
 outcomes:
   risk: Shrinks kernel attack surface for high-assurance or exposed workloads.
   metric: High-risk workloads running custom minimal seccomp and SELinux profiles.

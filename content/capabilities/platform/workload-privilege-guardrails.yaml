@@ -8,10 +8,11 @@ features:
   - ocp/pod-security-admission
 hubs:
   - hub: configuration-hardening
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Enforces non-root execution, dropped Linux capabilities, and restricted Pod Security Admission by
-      default across every namespace while requiring explicit approval for exceptions.
+      Covered: default non-root execution, dropped Linux capabilities, and restricted Pod Security Admission
+      across namespaces via restricted-v2 SCCs. Still needed: custom seccomp/SELinux profiles, CEL admission
+      guardrails, host OS hardening, and formal exception governance.
 outcomes:
   risk: Blocks container breakout paths that rely on UID 0 or host capabilities.
   metric: Percentage of workloads running under restricted non-root SCC.

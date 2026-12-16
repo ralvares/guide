@@ -9,7 +9,10 @@ audiences:
   - ciso
 minutes: 5
 environment:
-  needs: OpenShift AI with Model Registry, RHTAS, RHACS and TrustyAI Guardrails
+  needs: >-
+    OpenShift AI with Model Registry, RHTAS, RHACS and TrustyAI Guardrails Orchestrator (verify TrustyAI Guardrails
+    Orchestrator and Llama Stack integration maturity for your target OpenShift AI release — Llama Stack integration
+    is Tech Preview).
 proof: >-
   Shows an unsigned AI model blocked at deploy time while an approved signed model serves prompts protected by
   live PII filtering.
@@ -22,10 +25,13 @@ steps:
     do: oc create deployment signed-model --image=quay.io/<org>/llm-modelcar@sha256:<digest> -n ai-prod
     show: The pod starts cleanly; inspect OpenShift AI Console → Model Registry → approved model version to confirm its verified provenance trail.
     expect: Auditors and security teams have end-to-end lineage for every running model.
-  - say: Finally, send a test prompt containing sample sensitive PII to the inference endpoint.
+  - say: >-
+      Finally, send a test prompt containing sample sensitive PII to the Guardrails Orchestrator inference endpoint
+      (verify TrustyAI Guardrails Orchestrator and Llama Stack integration maturity for your target OpenShift AI
+      release — Llama Stack integration is Tech Preview).
     do: >-
       curl -sS -X POST https://<guardrails-route>/api/v2/chat/completions-detection -H "Content-Type: application/json"
-      -d '{"model":"<model>","messages":[{"role":"user","content":"My SSN is 123-45-6789"}]}'
+      -d '{"model":"<model>","messages":[{"role":"user","content":"My SSN is 123-45-6789"}],"detectors":{"input":{"regex":{"regex":["us-ssn"]}}}}'
     show: The guardrail intercepts and redacts/blocks the PII before the response is returned.
     expect: Demonstrates inline runtime safety layered on top of sovereign hosting.
 if_it_fails:

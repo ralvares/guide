@@ -26,7 +26,6 @@ hubs:
   - configuration-hardening
   - platform-compliance
   - supply-chain-integrity
-  - multi-cluster-governance
 resolution: process
 in_force: '2017-05-01'
 url: https://rulebook.sama.gov.sa/

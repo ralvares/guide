@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Platform API audit policy and sovereign log forwarding
 concept: >-
-  Record every Kubernetes API call with who did what and when, and forward those immutable audit trails
-  directly to your local SIEM before they can be altered.
+  Record every Kubernetes API call with who did what and when, and forward those structured audit trails
+  directly to immutable SIEM storage before they can be altered.
 delivery_mode: platform
 solution_layers:
   process: >-
@@ -22,14 +22,15 @@ features:
   - openshift-logging/log-forwarding
 hubs:
   - hub: audit-and-logging
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Records every Kubernetes control-plane API call with full actor and timestamp metadata and forwards
-      audit trails over mTLS to enterprise SIEM storage.
+      Covered: recording structured Kubernetes control-plane API audit logs and forwarding them over mTLS via
+      OpenShift Logging to enterprise SIEM storage. Still needed: container runtime process/network telemetry,
+      immutable WORM log retention, and SOC correlation/alerting.
 outcomes:
   risk: Eliminates blind spots on who changed cluster permissions, secrets or workloads.
   metric: 100% of control-plane API events captured with tamper-resistant forwarding to the SOC SIEM.
-  effort: Enabled out of the box with OpenShift audit profiles and declarative ClusterLogForwarder.
+  effort: API audit logging is enabled out of the box; off-cluster forwarding requires installing and configuring the included OpenShift Logging operator (ClusterLogForwarder).
   money: Included with OpenShift — no separate host-agent license needed for Kubernetes API audit trails.
 owner: ralvares
 status: draft

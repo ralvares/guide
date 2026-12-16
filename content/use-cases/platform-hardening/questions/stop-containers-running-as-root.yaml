@@ -1,7 +1,10 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: What stops a container from becoming root on the node?
-answer: OpenShift enforces Security Context Constraints (SCCs) and restricted Pod Security Admission by default,
-  refusing root containers unless an explicit, auditable exception is granted.
+answer: >-
+  OpenShift enforces the `restricted-v2` Security Context Constraint (SCC) by default for user workloads —
+  assigning a random non-root UID, dropping Linux capabilities, and blocking host mounts unless an explicit,
+  auditable SCC exception is granted — while built-in Pod Security Admission automatically sets warn/audit
+  labels (and supports opt-in `enforce=restricted` per namespace).
 capabilities:
   - workload-privilege-guardrails
 intent: how-it-works

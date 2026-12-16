@@ -25,7 +25,10 @@ hubs:
   - resilience-and-recovery
   - runtime-threat-detection
   - vulnerability-management
+  - asset-inventory
+  - platform-compliance
 resolution: process
+in_force: '2005-04-20'
 url: https://www.hhs.gov/hipaa/for-professionals/security/index.html
 owner: ralvares
 status: draft

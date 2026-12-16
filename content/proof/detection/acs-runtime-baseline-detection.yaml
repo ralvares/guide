@@ -17,7 +17,7 @@ environment:
   needs: OpenShift cluster with ACS Secured Cluster runtime collector enabled and a sample web deployment.
 steps:
   - say: Containers run a tiny, predictable set of processes. Lock the learned baseline for this deployment.
-    do: ACS console → Violations / Risk → select deployment → Process Discovery → Lock process baseline
+    do: ACS console → Risk → select deployment → Process Discovery → Lock process baseline
     show: Only the expected application binary is approved.
     expect: Baseline status changes to Locked.
   - say: Now simulate an attacker opening an interactive shell and running an unexpected binary inside the pod.

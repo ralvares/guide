@@ -46,10 +46,10 @@ story:
     integrity on demand.
 discovery:
   - ask: In your current Kubernetes clusters, can a developer deploy a container
-      running as Linux `root` or mount host filesystems without anyone stopping
+      running as Linux root or mount host filesystems without anyone stopping
       it?
     listen_for: "Permissive upstream defaults, manual PR reviews, frequent
-      `privileged: true` exceptions"
+      privileged: true exceptions"
     leads_to:
       - platform-hardening/stop-containers-running-as-root
       - platform-hardening/native-admission-policies-without-webhooks
@@ -66,7 +66,7 @@ discovery:
     leads_to:
       - platform-hardening/native-admission-policies-without-webhooks
   - ask: Are you planning an upgrade toward OpenShift 5.0 — and have you checked
-      whether any legacy clusters still use `runC` or old SQLite catalogs?
+      whether any legacy clusters still use runC or old SQLite catalogs?
     listen_for: Unaware of OpenShift 5.0 crun shift or OLM v1 operator least privilege
     leads_to:
       - platform-hardening/runc-to-crun-and-openshift-5-security
@@ -78,7 +78,8 @@ objections:
       - platform-engineer
     reply: You can assemble upstream pieces yourself, but you own integrating,
       testing, and maintaining SELinux, non-root SCCs, immutable OS updates,
-      FIPS validation, and 16 security operators across every upgrade. OpenShift
+      FIPS validation, and over a dozen included security and platform operators
+      across every upgrade. OpenShift
       ships all of it hardened, crash-tested, and supported as one platform.
   - they_say: OpenShift non-root SCCs break third-party vendor containers that
       expect root.

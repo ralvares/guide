@@ -1,9 +1,11 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How is data protected in transit and on node disks?
 answer: >-
-  OpenShift includes encryption in transit and on node disks with no extra SKU: opt-in Service Mesh mTLS and
-  OVN-Kubernetes IPsec protect network traffic, while opt-in built-in etcd encryption and install-time opt-in
-  RHCOS LUKS disk encryption (with TPM or NBDE Tang) protect cluster secrets and node storage. Storage-layer
+  OpenShift secures control-plane communication with TLS by default, while pod-to-pod traffic is plaintext by
+  default unless you opt into included OVN-Kubernetes IPsec (for inter-node traffic) or included Service Mesh
+  mTLS (`STRICT` mode) — both with no extra SKU. For data at rest on nodes, opt-in built-in etcd encryption
+  protects Kubernetes Secrets, ConfigMaps, Routes, and OAuth tokens (not Pod `env` values or arbitrary CRDs),
+  and install-time opt-in RHCOS LUKS disk encryption (with TPM or NBDE Tang) encrypts node disks. Storage-layer
   persistent volume (PV) encryption, database encryption/DLP controls, and external HSM master keys remain part
   of your storage and data-security layers.
 capabilities:
@@ -12,9 +14,11 @@ capabilities:
   - encryption-at-rest-for-secrets
 intent: how-it-works
 say_it_like_this: >-
-  OpenShift's built-in and included controls scramble traffic on the wire and add opt-in etcd encryption plus
-  install-time opt-in RHCOS LUKS/NBDE node disk encryption — while persistent storage encryption, database DLP,
-  and physical HSM master keys stay in your storage and data-security stack.
+  OpenShift encrypts control-plane traffic by default while pod-to-pod traffic stays plaintext until you opt into
+  included OVN-Kubernetes IPsec (between nodes) or Service Mesh strict mTLS, and adds opt-in etcd encryption (for
+  Secrets, ConfigMaps, Routes, and OAuth tokens — not Pod env values or custom CRDs) plus install-time opt-in
+  RHCOS LUKS/NBDE node disk encryption — while persistent storage encryption, database DLP, and physical HSM
+  master keys stay in your storage and data-security stack.
 variants:
   - nbde tang disk encryption openshift
   - mtls ipsec etcd encryption

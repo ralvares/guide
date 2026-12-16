@@ -7,10 +7,11 @@ features:
   - oadp/velero-app-backup
 hubs:
   - hub: resilience-and-recovery
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Schedules automated backup and restore of application namespaces, Kubernetes manifests, and persistent
-      volumes; immutable WORM or air-gapped storage targets remain with enterprise storage vendors.
+      Covered: scheduled backup and restore of application namespaces, Kubernetes manifests, and persistent
+      volumes via OADP. Still needed: control-plane etcd snapshots, declarative GitOps rebuild pipelines,
+      immutable WORM/air-gapped storage targets, and regular DR restore drills.
 outcomes:
   risk: Protects stateful application data that cannot be reconstructed from Git alone.
   metric: Verified backup success rate and tested restore point objective (RPO).

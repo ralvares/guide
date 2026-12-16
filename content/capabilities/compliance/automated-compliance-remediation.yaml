@@ -7,10 +7,11 @@ features:
   - compliance-operator/automated-remediation
 hubs:
   - hub: platform-compliance
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Automatically applies declarative platform and node benchmark fixes within approved maintenance windows
-      to close detected compliance drift.
+      Covered: declarative platform and RHCOS node benchmark remediations applied safely via Compliance
+      Operator within approved maintenance windows. Still needed: scheduled benchmark scanning, custom
+      organizational controls, workload compliance checks, and formal GRC/auditor sign-off.
   - hub: configuration-hardening
     coverage: partial
     coverage_note: >-

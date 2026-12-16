@@ -1,11 +1,16 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Can it stop an active container attack automatically?
 answer: >-
-  Yes, for immediate containment — optional RHACS runtime enforcement kills the compromised pod on the spot to
-  break the attacker's shell, while Kubernetes restarts a fresh clean pod from the immutable image. Honest limit: if the
-  attacker exploited a vulnerability inside a valid, signed application image, killing the pod breaks the active session
-  but does not fix the bug — stopping recurrence requires patching the app flaw, tightening NetworkPolicies/SCCs, or
-  quarantining/scaling down the deployment.
+  Yes, for rapid containment — optional RHACS runtime enforcement uses
+  **asynchronous detect-and-terminate** (eBPF detection triggers pod deletion or
+  deployment scale-down, not synchronous pre-execution kernel syscall blocking,
+  so a fast payload can briefly execute before termination), breaking the
+  attacker's shell while Kubernetes restarts a fresh clean pod from the
+  immutable image. Honest limit: if the attacker exploited a vulnerability
+  inside a valid, signed application image, killing the pod breaks the active
+  session but does not fix the bug — stopping recurrence requires patching the
+  app flaw, tightening NetworkPolicies/SCCs, or quarantining/scaling down the
+  deployment.
 capabilities:
   - automated-containment
 intent: how-it-works

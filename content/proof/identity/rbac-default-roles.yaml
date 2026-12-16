@@ -5,7 +5,7 @@ lab: rbac-built-in-roles
 minutes: 5
 audiences: [ciso, platform-engineer, security-architect, risk-compliance]
 environment:
-  needs: Any OpenShift 4 cluster; a user who can create projects and role bindings in them.
+  needs: Any OpenShift 4.x / 5.0 cluster; a user who can create projects and role bindings in them.
 setup:
   - oc new-project rbac-demo
 steps:

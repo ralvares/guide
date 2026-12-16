@@ -11,7 +11,7 @@ capabilities:
 intent: compliance
 say_it_like_this: Included with OpenShift, the Secrets Store CSI Driver pulls
   passwords straight from your corporate vault into running pod memory with
-  `secretObjects` mirroring off so nothing lands in etcd — just make sure apps
+  secretObjects mirroring off so nothing lands in etcd — just make sure apps
   reload mounted files on rotation since environment variables cannot hot-reload.
 variants:
   - secrets store csi driver no etcd

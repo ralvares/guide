@@ -8,10 +8,11 @@ features:
   - ocp/update-channels
 hubs:
   - hub: configuration-hardening
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Eliminates host OS configuration drift by running nodes on an immutable, read-only container OS updated
-      declaratively; physical datacenter and hypervisor security stay with the infrastructure provider.
+      Covered: eliminating host OS configuration drift via immutable, read-only RHCOS nodes updated atomically
+      through managed channels. Still needed: workload privilege/admission guardrails (SCCs, CEL, seccomp),
+      host file integrity monitoring, and infrastructure/hypervisor hardening.
 outcomes:
   risk: Prevents host configuration drift and persistent unauthorized tampering on cluster nodes.
   metric: Zero manual SSH host configuration drift across cluster nodes.
