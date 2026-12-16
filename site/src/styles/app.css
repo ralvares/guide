@@ -16,7 +16,8 @@
 }
 
 .spk-stage-unlit {
-  opacity: 0.55;
+  background-color: var(--pf-t--global--background--color--secondary--default);
+  color: var(--pf-t--global--text--color--subtle);
 }
 
 .spk-rehearse-say {

@@ -7,9 +7,10 @@
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "build": "npm run build:data && tsc -p site && tsc -p site/tsconfig.node.json && vite build site",
+    "build": "npm run build:data && tsc -p site && tsc -p site/tsconfig.node.json && vite build site && node scripts/page-check.mjs",
     "build:data": "node scripts/build-data.mjs",
-    "build:offline": "node scripts/not-yet.mjs build:offline 7",
+    "build:offline": "node scripts/build-offline.mjs",
+    "page-check": "node scripts/page-check.mjs",
     "validate": "node scripts/validate.mjs",
     "test": "node scripts/test.mjs",
     "new": "node scripts/not-yet.mjs new 8",

@@ -1,0 +1,241 @@
+import fs from 'node:fs';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import AxeBuilder from '@axe-core/playwright';
+import JSZip from 'jszip';
+import { chromium } from 'playwright';
+import { buildData } from './build-data.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const DIST_DIR = path.join(ROOT, 'site', 'dist');
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
+  '.xml': 'application/xml; charset=utf-8',
+  '.webmanifest': 'application/manifest+json',
+  '.png': 'image/png',
+};
+
+function startStaticServer(rootDir) {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const urlPath = (req.url || '/').split('?')[0];
+      const safeRel = path.normalize(urlPath).replace(/^(\.\.[/\\])+/, '');
+      let filePath = path.join(rootDir, safeRel === '/' ? 'index.html' : safeRel);
+      if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+        filePath = path.join(filePath, 'index.html');
+      }
+      if (!fs.existsSync(filePath)) {
+        res.writeHead(404);
+        res.end('Not found');
+        return;
+      }
+      const ext = path.extname(filePath);
+      res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+      fs.createReadStream(filePath).pipe(res);
+    });
+    server.listen(0, '127.0.0.1', () => {
+      const addr = server.address();
+      resolve({ server, url: `http://127.0.0.1:${addr.port}` });
+    });
+  });
+}
+
+async function visitAndAssert(page, url, expectedSubstring, { checkA11y = false } = {}) {
+  const errors = [];
+  const onConsole = (msg) => {
+    if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`);
+  };
+  const onPageError = (err) => errors.push(`pageerror: ${err.message}`);
+
+  page.on('console', onConsole);
+  page.on('pageerror', onPageError);
+  try {
+    await page.goto(url, { waitUntil: 'networkidle' });
+    await page.waitForSelector('h1', { timeout: 10000 });
+    const h1Text = (await page.locator('h1').first().textContent())?.trim() || '';
+    if (!h1Text) throw new Error(`Empty <h1> on ${url}`);
+    if (expectedSubstring) {
+      await page.waitForFunction(
+        (sub) => document.body.innerText.includes(sub),
+        expectedSubstring,
+        { timeout: 10000 },
+      );
+    }
+    if (checkA11y) {
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze();
+      const serious = results.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
+      if (serious.length > 0) {
+        const summary = serious
+          .map((v) => `${v.id} (${v.impact}): ${v.help} [${v.nodes.length} node(s)]`)
+          .join('\n  ');
+        throw new Error(`Accessibility violations on ${url}:\n  ${summary}`);
+      }
+    }
+    if (errors.length > 0) {
+      throw new Error(`Runtime errors on ${url}:\n  ${errors.join('\n  ')}`);
+    }
+  } finally {
+    page.off('console', onConsole);
+    page.off('pageerror', onPageError);
+  }
+}
+
+async function runPageChecks() {
+  if (!fs.existsSync(path.join(DIST_DIR, 'index.html'))) {
+    throw new Error('site/dist/index.html missing; run npm run build first');
+  }
+
+  const { server, url } = await startStaticServer(DIST_DIR);
+  const browser = await chromium.launch();
+
+  try {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+
+    // 1. Check every primary route + WCAG 2.1 AA on core screens
+    const routes = [
+      { hash: '#/', expect: 'Today', a11y: true },
+      { hash: '#/tracks', expect: 'Vulnerability Management', a11y: true },
+      { hash: '#/track/vulnerability-management?segment=fsi&q=what-to-fix-first', expect: 'We have thousands of CVEs', a11y: true },
+      { hash: '#/search?q=PCI+6.3', expect: 'PCI DSS v4.0.1 6.3', a11y: true },
+      { hash: '#/search?q=copy+fail', expect: 'CVE-2026-31431', a11y: false },
+      { hash: '#/prep/vulnerability-management?segment=fsi&aud=ciso', expect: 'Meeting prep sheet', a11y: true },
+      { hash: '#/news/copy-fail', expect: 'Copy Fail', a11y: false },
+      { hash: '#/cve/CVE-2026-31431', expect: 'CVE-2026-31431', a11y: false },
+      { hash: '#/topic/post-quantum-readiness', expect: 'Post-quantum readiness', a11y: false },
+      { hash: '#/frameworks', expect: 'PCI DSS v4.0.1', a11y: false },
+      { hash: '#/framework/pci-dss-4', expect: '6.3', a11y: false },
+      { hash: '#/control/pci-dss-4/6.3', expect: 'The same requirement elsewhere', a11y: false },
+      { hash: '#/regulation/eu/dora', expect: 'Digital Operational Resilience Act', a11y: false },
+      { hash: '#/capability/risk-based-prioritization', expect: 'Risk-based prioritization', a11y: false },
+      { hash: '#/product/rhacs', expect: 'Red Hat Advanced Cluster Security', a11y: false },
+      { hash: '#/feature/rhacs/risk-ranking', expect: 'Risk ranking across deployments', a11y: false },
+      { hash: '#/demo/rbac-default-roles', expect: 'Step 1 of 4', a11y: false },
+      { hash: '#/glossary', expect: 'VEX', a11y: false },
+      { hash: '#/glossary/vex', expect: 'VEX', a11y: false },
+      { hash: '#/resources', expect: 'NIST SP 800-190', a11y: false },
+      { hash: '#/contribute', expect: 'Contribute', a11y: false },
+      { hash: '#/journey', expect: 'Security Prep Kit', a11y: false },
+    ];
+
+    for (const r of routes) {
+      await visitAndAssert(page, `${url}/${r.hash}`, r.expect, { checkA11y: r.a11y });
+    }
+    console.log(`PASS page check + WCAG 2.1 AA (${routes.length} routes verified with zero console/page errors).`);
+
+    // 2. Interactive checks: two clicks FSI -> Vulnerability Management, toggle CISO, print media check
+    const cleanCtx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const cleanPage = await cleanCtx.newPage();
+    await cleanPage.goto(`${url}/#/tracks`, { waitUntil: 'networkidle' });
+    await cleanPage.locator('label[for="seg-fsi"]').click();
+    await cleanPage.locator('#track-vulnerability-management').click();
+    await cleanPage.waitForFunction(() => document.body.innerText.includes('FSI customers usually ask'), null, { timeout: 10000 });
+    await cleanPage.locator('#q-toggle-what-to-fix-first').click();
+    // Switch to "For your audience" tab, toggle CISO on and confirm CISO framing appears
+    await cleanPage.getByRole('tab', { name: 'For your audience' }).click();
+    await cleanPage.locator('#aud-ciso').click();
+    await cleanPage.waitForFunction(
+      () => document.body.innerText.includes('You get a short, ranked list instead of thousands of findings'),
+      null,
+      { timeout: 10000 },
+    );
+    // Toggle CISO off
+    await cleanPage.locator('#aud-ciso').click();
+    await cleanPage.waitForFunction(
+      () => document.body.innerText.includes('Select one or more audiences above'),
+      null,
+      { timeout: 10000 },
+    );
+    await cleanCtx.close();
+    console.log('PASS interactive two-click segment/track + CISO audience toggle check.');
+
+    // 3. Print media check on prep sheet (masthead hidden)
+    await page.goto(`${url}/#/prep/vulnerability-management?segment=fsi&aud=ciso`, { waitUntil: 'networkidle' });
+    await page.emulateMedia({ media: 'print' });
+    const mastheadHidden = await page.evaluate(() => {
+      const m = document.querySelector('.pf-v6-c-masthead');
+      return m ? window.getComputedStyle(m).display === 'none' : true;
+    });
+    if (!mastheadHidden) throw new Error('Masthead was not hidden in print media on prep sheet');
+    await page.emulateMedia({ media: 'screen' });
+    console.log('PASS prep sheet print stylesheet hides masthead.');
+
+    // 4. Mobile 375px responsiveness check (no crash, renders cleanly)
+    await page.setViewportSize({ width: 375, height: 812 });
+    await visitAndAssert(page, `${url}/#/track/vulnerability-management?segment=fsi`, 'Vulnerability Management');
+    console.log('PASS 375px mobile viewport check.');
+
+    // 5. Offline portable zip test (unzip to temp folder and open directly via file://)
+    const zipPath = path.join(DIST_DIR, 'offline', 'security-kit-offline.zip');
+    if (fs.existsSync(zipPath)) {
+      const tmpUnzip = fs.mkdtempSync(path.join(os.tmpdir(), 'spk-offline-test-'));
+      try {
+        const zip = await JSZip.loadAsync(fs.readFileSync(zipPath));
+        for (const [rel, entry] of Object.entries(zip.files)) {
+          if (entry.dir) continue;
+          const outFile = path.join(tmpUnzip, rel);
+          fs.mkdirSync(path.dirname(outFile), { recursive: true });
+          fs.writeFileSync(outFile, await entry.async('nodebuffer'));
+        }
+        const fileUrl = `file://${path.join(tmpUnzip, 'index.html')}`;
+        const offlinePage = await context.newPage();
+        await offlinePage.setViewportSize({ width: 1280, height: 900 });
+        await visitAndAssert(offlinePage, `${fileUrl}#/`, 'Today');
+        await visitAndAssert(offlinePage, `${fileUrl}#/search?q=PCI+6.3`, 'PCI DSS v4.0.1 6.3');
+        await offlinePage.close();
+        console.log('PASS portable offline zip opens and searches cleanly from file://.');
+      } finally {
+        fs.rmSync(tmpUnzip, { recursive: true, force: true });
+      }
+    }
+
+    // 6. Browser Swap Test (section 1a): serve same dist JS with swapped fixture data, verify zero primary leakage
+    const tmpSwapDist = fs.mkdtempSync(path.join(os.tmpdir(), 'spk-swap-dist-'));
+    try {
+      fs.cpSync(DIST_DIR, tmpSwapDist, { recursive: true });
+      buildData({
+        contentDir: path.join(ROOT, 'tests', 'swap-fixtures', 'content'),
+        importedDir: path.join(ROOT, 'tests', 'swap-fixtures', 'imported'),
+        outDir: path.join(tmpSwapDist, 'data'),
+        checkIssueForm: false,
+        quiet: true,
+      });
+      const swapSrv = await startStaticServer(tmpSwapDist);
+      try {
+        const swapPage = await context.newPage();
+        await swapPage.setViewportSize({ width: 1280, height: 900 });
+        await visitAndAssert(swapPage, `${swapSrv.url}/#/tracks`, 'Alt Vulnerability Management');
+        await visitAndAssert(swapPage, `${swapSrv.url}/#/`, 'Alt Copy Fail');
+        const bodyText = await swapPage.evaluate(() => document.body.innerText);
+        if (bodyText.includes('CVE-2026-31431')) {
+          throw new Error('Browser swap test failed: primary CVE-2026-31431 leaked onto screen');
+        }
+        await swapPage.close();
+        console.log('PASS browser swap test (second fixture set renders cleanly with zero first-set leakage).');
+      } finally {
+        swapSrv.server.close();
+      }
+    } finally {
+      fs.rmSync(tmpSwapDist, { recursive: true, force: true });
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+}
+
+runPageChecks().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

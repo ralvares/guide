@@ -121,22 +121,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const updateFilters = useCallback(
     (updater: (prev: FilterState) => FilterState) => {
-      setFilters((prev) => {
-        const next = updater(prev);
-        writeStoredFilters(next);
-        const qs = new URLSearchParams(location.search);
-        if (next.segment && next.segment !== 'cross-industry') qs.set('segment', next.segment);
-        else qs.delete('segment');
-        if (next.region) qs.set('region', next.region);
-        else qs.delete('region');
-        if (next.audiences.length > 0) qs.set('aud', next.audiences.join(','));
-        else qs.delete('aud');
-        const searchStr = qs.toString();
-        navigate(`${location.pathname}${searchStr ? `?${searchStr}` : ''}`, { replace: true });
-        return next;
-      });
+      const next = updater(filters);
+      setFilters(next);
+      writeStoredFilters(next);
+      const qs = new URLSearchParams(location.search);
+      if (next.segment && next.segment !== 'cross-industry') qs.set('segment', next.segment);
+      else qs.delete('segment');
+      if (next.region) qs.set('region', next.region);
+      else qs.delete('region');
+      if (next.audiences.length > 0) qs.set('aud', next.audiences.join(','));
+      else qs.delete('aud');
+      const searchStr = qs.toString();
+      navigate(`${location.pathname}${searchStr ? `?${searchStr}` : ''}`, { replace: true });
     },
-    [location.pathname, location.search, navigate],
+    [filters, location.pathname, location.search, navigate],
   );
 
   const setSegment = useCallback(
