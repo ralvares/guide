@@ -442,6 +442,9 @@
                           "full",
                           "partial"
                         ]
+                      },
+                      "coverage_note": {
+                        "type": "string"
                       }
                     }
                   }
@@ -1454,6 +1457,9 @@
                     "full",
                     "partial"
                   ]
+                },
+                "coverage_note": {
+                  "type": "string"
                 }
               }
             }

@@ -1,16 +1,22 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Cryptographic inventory readiness
 concept: >-
-  Before migrating to post-quantum cryptography, you must know which applications, databases and keys hold
-  long-lived sensitive data that attackers could harvest today and decrypt later.
+  Before migrating to post-quantum cryptography, you must know which
+  applications, databases and keys hold long-lived sensitive data that attackers
+  could harvest today and decrypt later.
 features: []
 hubs:
   - hub: secrets-and-cryptography
     coverage: partial
+    coverage_note: "Covered: automated discovery of algorithms across container SBOMs (RHTPA
+      PQC assessment). Still needed: active remediation of weak algorithms, TLS
+      enforcement, and HSM rotation."
 outcomes:
-  risk: Pinpoints legacy TLS paths and long-lived secrets that still require migration.
+  risk: Pinpoints legacy TLS paths and long-lived secrets that still require
+    migration.
   metric: Share of ingress and client paths upgraded from TLS 1.2 to TLS 1.3.
-  effort: Combine platform TLS profile audits with application-level partner crypto discovery.
+  effort: Combine platform TLS profile audits with application-level partner
+    crypto discovery.
   money: Focuses migration budget on long-lived regulated data first.
 gaps:
   - application-crypto-inventory
@@ -21,14 +27,15 @@ status: draft
 delivery_mode: process
 solution_layers:
   process: >-
-    Run a data shelf-life and cryptographic inventory program (CBOM) across business owners, PKI teams and
-    vendors to rank systems holding 10+ year secrets.
+    Run a data shelf-life and cryptographic inventory program (CBOM) across
+    business owners, PKI teams and vendors to rank systems holding 10+ year
+    secrets.
   architecture: >-
-    Separate high-value long-lived data stores and ingress gateways so they migrate to hybrid post-quantum TLS
-    first.
+    Separate high-value long-lived data stores and ingress gateways so they
+    migrate to hybrid post-quantum TLS first.
   platform: >-
-    OpenShift TLS Security Profiles standardize cluster-side cipher suites once your inventory identifies what
-    can safely upgrade.
+    OpenShift TLS Security Profiles standardize cluster-side cipher suites once
+    your inventory identifies what can safely upgrade.
   partners: >-
-    Specialized cryptographic discovery scanners inspect legacy app code, databases and network traffic
-    outside OpenShift.
+    Specialized cryptographic discovery scanners inspect legacy app code,
+    databases and network traffic outside OpenShift.

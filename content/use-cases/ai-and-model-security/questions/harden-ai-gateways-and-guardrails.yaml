@@ -1,19 +1,21 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
-text: What if an attacker targets our AI guardrails, MaaS gateway, or training operators directly?
+text: What if an attacker targets our AI guardrails, MaaS gateway, or training
+  operators directly?
 answer: >-
-  Treat AI serving components as high-value workloads inside OpenShift defense-in-depth: apply default-deny
-  egress NetworkPolicies and AdminNetworkPolicies to block SSRF to internal networks or cloud metadata, enforce
-  strict OIDC/Keycloak tenant isolation and least-privilege RBAC on training and serving namespaces, and monitor
-  runtime anomalies with RHACS.
+  Treat AI serving components as high-value workloads inside OpenShift
+  defense-in-depth: apply default-deny egress NetworkPolicies and
+  AdminNetworkPolicies to block SSRF to internal networks or cloud metadata,
+  enforce strict OIDC/Keycloak tenant isolation and least-privilege RBAC on
+  training and serving namespaces, and monitor runtime anomalies with RHACS.
 capabilities:
   - ai-inference-guardrails-and-rag
   - cluster-wide-network-guardrails
   - workload-privilege-guardrails
 intent: limits
 say_it_like_this: >-
-  TrustyAI Guardrails filter bad prompts, while OpenShift NetworkPolicies, non-root SCCs, least-privilege RBAC,
-  and RHACS runtime defense contain the blast radius if an attacker ever targets the AI gateway or detector
-  containers themselves.
+  TrustyAI Guardrails block unsafe AI prompts, while OpenShift network
+  firewalls, strict permissions, and Red Hat Advanced Cluster Security (ACS)
+  contain the blast radius if anyone attacks the AI servers themselves.
 variants:
   - ai guardrails ssrf maas gateway security
   - secure openshift ai training operators rbac

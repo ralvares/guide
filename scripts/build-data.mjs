@@ -293,7 +293,12 @@ export function buildData({
   for (const rec of [...store.capabilities.values()].sort((a, b) => a.id.localeCompare(b.id))) {
     for (const h of rec.data.hubs ?? []) {
       if (!capsByHub.has(h.hub)) capsByHub.set(h.hub, []);
-      capsByHub.get(h.hub).push({ id: rec.id, name: rec.data.name, coverage: h.coverage });
+      capsByHub.get(h.hub).push({
+        id: rec.id,
+        name: rec.data.name,
+        coverage: h.coverage,
+        ...(h.coverage_note ? { coverage_note: h.coverage_note } : {}),
+      });
     }
   }
 
@@ -1032,6 +1037,7 @@ export function buildData({
       id: h.hub,
       name: store.hubs.get(h.hub)?.data.name ?? h.hub,
       coverage: h.coverage,
+      ...(h.coverage_note ? { coverage_note: h.coverage_note } : {}),
       controls: controlsByHub.get(h.hub) ?? [],
     }));
     const cGaps = (rec.data.gaps ?? []).map((g) => builtGaps.get(g)).filter(Boolean);
@@ -1679,7 +1685,65 @@ ${rssItems}
       route: `/glossary/${t.id}`,
     });
   }
-  // Deck 2: Plain-English Glossary & Platform Terms
+  // Deck 2: Compliance & Regulations 101 (auto-generated from regulations + frameworks)
+  for (const reg of allRegulationsList) {
+    const hubNames = (reg.hubs ?? [])
+      .map((hid) => store.hubs.get(hid)?.data.name ?? hid)
+      .slice(0, 6);
+    const segNames = (reg.segments ?? [])
+      .map((sid) => store.segments.get(sid)?.data.name ?? sid);
+    flashcards.push({
+      id: `comp:reg:${reg.id}`,
+      deck: 'compliance',
+      prompt: `What does ${reg.name} (${reg.region.toUpperCase()}) require from a platform?`,
+      answer: `Applies to ${segNames.join(', ') || 'regulated enterprises'}${reg.in_force ? ` (in force: ${reg.in_force})` : ''}. Core security domains mapped on OpenShift: ${hubNames.join(', ')}.`,
+      talk_track: `OpenShift, Compliance Operator, RHACS, and RHACM provide continuous technical controls and audit proof across ${hubNames.slice(0, 3).join(', ')} — while legal governance and formal sign-off stay with your GRC team.`,
+      hint: `${reg.region.toUpperCase()} regulation${reg.aliases?.length ? ` · ${reg.aliases.join(', ')}` : ''}`,
+      difficulty: 'basic',
+      route: `/regulation/${reg.region}/${reg.id.split('/')[1]}`,
+    });
+  }
+  for (const fw of [...store.frameworks.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+    const profs = fw.data.scannable_by ?? [];
+    flashcards.push({
+      id: `comp:fw:${fw.id}`,
+      deck: 'compliance',
+      prompt: `What is ${fw.data.name} (v${fw.data.version}) and how does OpenShift scan it?`,
+      answer: `Published by ${fw.data.publisher}. ${profs.length > 0 ? `OpenShift Compliance Operator scans it automatically using built-in profiles (${profs.join(', ')}).` : 'Mapped across shared control hubs in OpenShift and RHACS so one technical control satisfies multiple audits.'}`,
+      talk_track: profs.length > 0
+        ? `Instead of manual checklists, OpenShift Compliance Operator runs ${profs[0]} continuously and exports audit-ready results.`
+        : `Because controls map into shared hubs, proving a technical control once on OpenShift covers ${fw.data.name} alongside CIS, NIST, and PCI.`,
+      hint: `Framework · ${fw.data.publisher}`,
+      difficulty: 'basic',
+      route: `/framework/${fw.id}`,
+    });
+  }
+  // Deck 3: Which Product Solves It? (4-Layer Scenario Quiz — zero YAML duplication!)
+  for (const cap of [...store.capabilities.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+    const featObjs = (cap.data.features ?? []).map((fid) => builtFeatures.get(fid)).filter(Boolean);
+    const prodNames = [...new Set(featObjs.map((f) => `${f.product_name} (${f.product_short})`))];
+    const sl = cap.data.solution_layers ?? {};
+    const layerSummary = [
+      sl.process ? `1. Process: ${sl.process}` : null,
+      sl.architecture ? `2. Architecture: ${sl.architecture}` : null,
+      sl.platform ? `3. OpenShift Built-in: ${sl.platform}` : null,
+      sl.products ? `4. Add-on Products: ${sl.products}` : null,
+      sl.partners ? `Partners: ${sl.partners}` : null,
+    ].filter(Boolean);
+    const layerKeys = ['process', 'architecture', 'platform', 'products', 'partners'].filter((k) => Boolean(sl[k]));
+    flashcards.push({
+      id: `scen:${cap.id}`,
+      deck: 'scenario',
+      prompt: `Which layer and Red Hat product solves: ${cap.data.name}?`,
+      answer: `${cap.data.concept}${prodNames.length > 0 ? ` Key Red Hat products: ${prodNames.join(', ')}.` : ''}`,
+      ...(layerSummary.length > 0 ? { talk_track: layerSummary.join(' | ') } : {}),
+      hint: `Scenario · ${cap.data.delivery_mode ?? 'platform'} solution`,
+      ...(layerKeys.length > 0 ? { layers: layerKeys } : {}),
+      difficulty: 'intermediate',
+      route: `/capability/${cap.id}`,
+    });
+  }
+  // Deck 4: Plain-English Glossary & Platform Terms
   for (const t of otherTerms) {
     flashcards.push({
       id: `term:${t.id}`,

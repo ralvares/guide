@@ -242,6 +242,9 @@
                       },
                       "coverage": {
                         "type": "string"
+                      },
+                      "coverage_note": {
+                        "type": "string"
                       }
                     }
                   }

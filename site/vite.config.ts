@@ -19,9 +19,9 @@ export default defineConfig({
               maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
             },
             manifest: {
-              name: 'Security Prep Kit',
-              short_name: 'Prep Kit',
-              description: 'Static PatternFly 6 Security Prep Kit',
+              name: 'Red Hat Security Field Guide',
+              short_name: 'Security Field Guide',
+              description: 'Red Hat Security Field Guide — knowledge base, learning platform, and sales readiness hub',
               start_url: './',
               display: 'standalone',
             },

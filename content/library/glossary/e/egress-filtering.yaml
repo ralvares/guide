@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Egress Filtering (Outbound Traffic Control)
+definition: Controlling what destinations your running applications are allowed
+  to connect out to on the internet or corporate network — blocking stolen data
+  exfiltration, cryptominers, and unauthorized external API calls.
+analogy: A high-security office that not only checks visitors coming in, but
+  also checks every package leaving the loading dock so confidential files
+  cannot walk out the back door.
+category: fundamentals
+aliases:
+  - Egress Control
+  - Outbound Firewall
+see_also:
+  - microsegmentation
+  - air-gapped
+owner: ralvares
+status: draft

@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Zero-Day Vulnerability
+definition: A newly discovered software flaw that has no official patch yet —
+  giving defenders zero days of advance warning. Because you cannot patch it
+  immediately, you rely on defense-in-depth (non-root containers, segmentation,
+  runtime detection) and fast SBOM/VEX impact search.
+analogy: Discovering a brand-new lockpicking trick before the lock company makes
+  a replacement cylinder — until the new lock arrives, alarms, guards, and
+  interior locked doors keep the vault safe.
+category: fundamentals
+aliases:
+  - 0-day
+  - Zero-day exploit
+see_also:
+  - defense-in-depth
+  - vex
+  - sbom
+owner: ralvares
+status: draft

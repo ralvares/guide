@@ -1,15 +1,20 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Crypto agility
 concept: >-
-  Control TLS protocol profiles and system-wide cryptographic policies centrally so platforms can tighten
-  algorithms and migrate to NIST post-quantum standards without rebuilding apps.
+  Control TLS protocol profiles and system-wide cryptographic policies centrally
+  so platforms can tighten algorithms and migrate to NIST post-quantum standards
+  without rebuilding apps.
 features:
   - ocp/tls-security-profiles
 hubs:
   - hub: secrets-and-cryptography
     coverage: partial
+    coverage_note: "Covered: centralized TLS security profiles and system-wide crypto policy
+      switches. Still needed: certificate lifecycle automation, external
+      vault/HSM storage, and application-level encryption."
 outcomes:
-  risk: Enables rapid response to regulatory PQC deadlines and deprecated cipher advisories.
+  risk: Enables rapid response to regulatory PQC deadlines and deprecated cipher
+    advisories.
   metric: Time to rotate cluster-wide TLS or OS crypto policy across the fleet.
   effort: Declarative TLS profiles on OpenShift and crypto-policies on RHEL.
   money: Avoids per-application cryptographic re-engineering.
@@ -19,4 +24,5 @@ owner: ralvares
 status: draft
 delivery_mode: platform
 solution_layers:
-  platform: Delivered natively with OpenShift TLS security profiles and RHCOS crypto policies.
+  platform: Delivered natively with OpenShift TLS security profiles and RHCOS
+    crypto policies.

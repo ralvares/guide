@@ -1,20 +1,26 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Stronger runtime isolation (Sandboxed and Confidential Containers)
 concept: >-
-  Isolate untrusted or ultra-sensitive pods inside lightweight VM-level Kata sandboxes or hardware TEE
-  confidential containers with remote attestation.
+  Isolate untrusted or ultra-sensitive pods inside lightweight VM-level Kata
+  sandboxes or hardware TEE confidential containers with remote attestation.
 features:
   - sandboxed-containers/kata-vm-isolation
   - sandboxed-containers/confidential-containers-trustee
 hubs:
   - hub: configuration-hardening
     coverage: partial
+    coverage_note: "Covered: hardware VM-level kernel isolation (Kata/Sandboxed
+      Containers) for untrusted pods. Still needed: baseline SCCs, RBAC, host OS
+      hardening, and admission guardrails."
   - hub: secrets-and-cryptography
     coverage: partial
+    coverage_note: "Covered: stronger runtime isolation protecting secrets in memory from
+      neighbor pods. Still needed: vault/KMS secret lifecycle, encryption at
+      rest, and TLS in transit."
 outcomes:
   risk: >-
-    Contains kernel escape attempts inside a dedicated per-pod VM and protects data in use from infrastructure
-    admins.
+    Contains kernel escape attempts inside a dedicated per-pod VM and protects
+    data in use from infrastructure admins.
   metric: High-risk workloads isolated via Kata or hardware TEEs.
   effort: Selected per pod via Kubernetes RuntimeClass.
   money: Runs untrusted and sensitive workloads safely on shared clusters.
@@ -26,4 +32,5 @@ owner: ralvares
 status: draft
 delivery_mode: platform
 solution_layers:
-  platform: Delivered natively with OpenShift and included operators (Sandboxed Containers).
+  platform: Delivered natively with OpenShift and included operators (Sandboxed
+    Containers).

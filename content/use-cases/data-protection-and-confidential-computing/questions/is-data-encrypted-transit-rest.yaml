@@ -7,8 +7,7 @@ capabilities:
   - disk-encryption
   - encryption-at-rest-for-secrets
 intent: how-it-works
-say_it_like_this: With NBDE Tang, a node disk unlocks automatically on your trusted network — if someone steals the
-  physical drive, it stays locked.
+say_it_like_this: OpenShift scrambles data both while it travels over the network and while it sits on server hard drives — if someone steals a physical disk from the data center, it stays completely unreadable.
 variants:
   - nbde tang disk encryption openshift
   - mtls ipsec etcd encryption

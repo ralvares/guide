@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Role-Based Access Control (RBAC)
+definition: A way of managing permissions by assigning users and apps to job
+  roles (like Viewer, Editor, or Project Admin) instead of giving each person
+  custom one-off access rules. It makes audits and employee offboarding
+  predictable.
+analogy: "Like hospital badges: instead of programming every door lock for Dr.
+  Smith by hand, you assign her the Surgeon role and she automatically gets
+  access to operating rooms — and loses it if she switches roles."
+category: fundamentals
+aliases:
+  - RBAC
+  - Role-Based Access
+see_also:
+  - least-privilege
+  - authn-vs-authz
+owner: ralvares
+status: draft

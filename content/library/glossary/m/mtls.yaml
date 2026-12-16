@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Mutual TLS (mTLS)
+definition: Encrypted network communication where BOTH sides — the caller and
+  the receiver — prove their cryptographic identity with certificates before
+  sharing data. Standard HTTPS only checks the server; mTLS checks both ends.
+analogy: Normal TLS is checking the bank teller badge before handing over cash;
+  mTLS is both the teller and the customer showing verified government IDs
+  before speaking.
+category: fundamentals
+aliases:
+  - Mutual TLS
+  - Zero Trust Networking
+see_also:
+  - zero-trust
+  - encryption-states
+owner: ralvares
+status: draft

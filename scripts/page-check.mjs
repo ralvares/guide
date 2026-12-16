@@ -136,7 +136,7 @@ async function runPageChecks() {
       { hash: '#/glossary/vex', expect: 'VEX', a11y: false },
       { hash: '#/resources', expect: 'NIST SP 800-190', a11y: false },
       { hash: '#/contribute', expect: 'security-prep-kit', a11y: false },
-      { hash: '#/journey', expect: 'Security Prep Kit', a11y: false },
+      { hash: '#/journey', expect: 'Security Field Guide', a11y: false },
     ];
 
     for (const r of routes) {

@@ -97,6 +97,7 @@ export interface BuiltCapabilityPage {
     id: string;
     name: string;
     coverage: 'full' | 'partial';
+    coverage_note?: string;
     controls: {
       id: string;
       framework: string;
@@ -377,6 +378,7 @@ export interface BuiltCapabilityPage {
         id: string;
         name: string;
         coverage: 'full' | 'partial';
+        coverage_note?: string;
         controls: {
           id: string;
           framework: string;
@@ -1095,7 +1097,7 @@ export interface BuiltDemoPage {
 export interface BuiltFlashcards {
   cards: {
     id: string;
-    deck: 'fundamentals' | 'glossary' | 'objection' | 'question' | 'limit';
+    deck: 'fundamentals' | 'compliance' | 'scenario' | 'glossary' | 'objection' | 'question' | 'limit';
     prompt: string;
     answer: string;
     analogy?: string;
@@ -1208,6 +1210,7 @@ export interface BuiltFrameworkPage {
       id: string;
       name: string;
       coverage: 'full' | 'partial';
+      coverage_note?: string;
     }[];
     questions: {
       id: string;
@@ -1311,6 +1314,7 @@ export interface BuiltFrameworkPage {
           id: string;
           name: string;
           coverage: 'full' | 'partial';
+          coverage_note?: string;
         }[];
         questions: {
           id: string;
@@ -1520,6 +1524,7 @@ export interface BuiltNewsPage {
       hubs?: {
         hub: string;
         coverage: 'full' | 'partial';
+        coverage_note?: string;
       }[];
       outcomes?: {
         risk: string;
@@ -1568,6 +1573,7 @@ export interface BuiltNewsPage {
         | {
             hub: string;
             coverage: 'full' | 'partial';
+            coverage_note?: string;
           }[]
         | {
             risk: string;
@@ -1865,6 +1871,7 @@ export interface BuiltNewsPage {
           hubs?: {
             hub: string;
             coverage: 'full' | 'partial';
+            coverage_note?: string;
           }[];
           outcomes?: {
             risk: string;
@@ -1913,6 +1920,7 @@ export interface BuiltNewsPage {
             | {
                 hub: string;
                 coverage: 'full' | 'partial';
+                coverage_note?: string;
               }[]
             | {
                 risk: string;
@@ -2187,6 +2195,7 @@ export interface BuiltNewsPage {
     hubs?: {
       hub: string;
       coverage: 'full' | 'partial';
+      coverage_note?: string;
     }[];
     outcomes?: {
       risk: string;
@@ -2235,6 +2244,7 @@ export interface BuiltNewsPage {
       | {
           hub: string;
           coverage: 'full' | 'partial';
+          coverage_note?: string;
         }[]
       | {
           risk: string;
@@ -2691,6 +2701,7 @@ export interface BuiltNewsPage {
           hubs?: {
             hub: string;
             coverage: 'full' | 'partial';
+            coverage_note?: string;
           }[];
           outcomes?: {
             risk: string;
@@ -2739,6 +2750,7 @@ export interface BuiltNewsPage {
             | {
                 hub: string;
                 coverage: 'full' | 'partial';
+                coverage_note?: string;
               }[]
             | {
                 risk: string;
@@ -3036,6 +3048,7 @@ export interface BuiltNewsPage {
               hubs?: {
                 hub: string;
                 coverage: 'full' | 'partial';
+                coverage_note?: string;
               }[];
               outcomes?: {
                 risk: string;
@@ -3084,6 +3097,7 @@ export interface BuiltNewsPage {
                 | {
                     hub: string;
                     coverage: 'full' | 'partial';
+                    coverage_note?: string;
                   }[]
                 | {
                     risk: string;
@@ -3358,6 +3372,7 @@ export interface BuiltNewsPage {
         hubs?: {
           hub: string;
           coverage: 'full' | 'partial';
+          coverage_note?: string;
         }[];
         outcomes?: {
           risk: string;
@@ -3406,6 +3421,7 @@ export interface BuiltNewsPage {
           | {
               hub: string;
               coverage: 'full' | 'partial';
+              coverage_note?: string;
             }[]
           | {
               risk: string;
@@ -4174,6 +4190,7 @@ export interface BuiltRegulationRegionPage {
         id: string;
         name: string;
         coverage: string;
+        coverage_note?: string;
       }[];
     }[];
     resolution: string;
@@ -4215,6 +4232,7 @@ export interface BuiltRegulationRegionPage {
             id: string;
             name: string;
             coverage: string;
+            coverage_note?: string;
           }[];
         }[]
       | undefined;
@@ -4677,6 +4695,7 @@ export interface BuiltTopicPage {
     hubs?: {
       hub: string;
       coverage: 'full' | 'partial';
+      coverage_note?: string;
     }[];
     outcomes?: {
       risk: string;
@@ -4725,6 +4744,7 @@ export interface BuiltTopicPage {
       | {
           hub: string;
           coverage: 'full' | 'partial';
+          coverage_note?: string;
         }[]
       | {
           risk: string;
@@ -4845,6 +4865,7 @@ export interface BuiltTopicPage {
         hubs?: {
           hub: string;
           coverage: 'full' | 'partial';
+          coverage_note?: string;
         }[];
         outcomes?: {
           risk: string;
@@ -4893,6 +4914,7 @@ export interface BuiltTopicPage {
           | {
               hub: string;
               coverage: 'full' | 'partial';
+              coverage_note?: string;
             }[]
           | {
               risk: string;
@@ -5050,6 +5072,7 @@ export interface BuiltTrackPage {
       hubs?: {
         hub: string;
         coverage: 'full' | 'partial';
+        coverage_note?: string;
       }[];
       outcomes?: {
         risk: string;
@@ -5098,6 +5121,7 @@ export interface BuiltTrackPage {
         | {
             hub: string;
             coverage: 'full' | 'partial';
+            coverage_note?: string;
           }[]
         | {
             risk: string;
@@ -5395,6 +5419,7 @@ export interface BuiltTrackPage {
           hubs?: {
             hub: string;
             coverage: 'full' | 'partial';
+            coverage_note?: string;
           }[];
           outcomes?: {
             risk: string;
@@ -5443,6 +5468,7 @@ export interface BuiltTrackPage {
             | {
                 hub: string;
                 coverage: 'full' | 'partial';
+                coverage_note?: string;
               }[]
             | {
                 risk: string;
@@ -5910,6 +5936,7 @@ export interface BuiltTrackPage {
           hubs?: {
             hub: string;
             coverage: 'full' | 'partial';
+            coverage_note?: string;
           }[];
           outcomes?: {
             risk: string;
@@ -5958,6 +5985,7 @@ export interface BuiltTrackPage {
             | {
                 hub: string;
                 coverage: 'full' | 'partial';
+                coverage_note?: string;
               }[]
             | {
                 risk: string;
@@ -6255,6 +6283,7 @@ export interface BuiltTrackPage {
               hubs?: {
                 hub: string;
                 coverage: 'full' | 'partial';
+                coverage_note?: string;
               }[];
               outcomes?: {
                 risk: string;
@@ -6303,6 +6332,7 @@ export interface BuiltTrackPage {
                 | {
                     hub: string;
                     coverage: 'full' | 'partial';
+                    coverage_note?: string;
                   }[]
                 | {
                     risk: string;

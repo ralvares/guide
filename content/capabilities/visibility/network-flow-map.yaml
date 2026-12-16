@@ -1,18 +1,25 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Network flow map
 concept: >-
-  Visualize observed service-to-service communication against allowed policies and inspect eBPF packet flows
-  and policy drops in real time.
+  Visualize observed service-to-service communication against allowed policies
+  and inspect eBPF packet flows and policy drops in real time.
 features:
   - rhacs/network-graph
   - netobserv/ebpf-flow-and-drops
 hubs:
   - hub: network-segmentation
     coverage: partial
+    coverage_note: "Covered: visualizing live pod-to-pod and external traffic flows.
+      Still needed: enforcing Kubernetes NetworkPolicies, AdminNetworkPolicies,
+      and egress rules to block unwanted paths."
   - hub: asset-inventory
     coverage: partial
+    coverage_note: "Covered: discovering active communication paths between running services.
+      Still needed: full container image inventory, SBOM package lists, and
+      cluster asset registries."
 outcomes:
-  risk: Exposes unexpected east-west connections and misconfigured policies before attackers exploit them.
+  risk: Exposes unexpected east-west connections and misconfigured policies before
+    attackers exploit them.
   metric: Percentage of anomalous network flows identified and classified.
   effort: Collected automatically via eBPF without instrumenting application code.
   money: Unifies security segmentation visibility and network troubleshooting.

@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Privileged Container vs. Rootless Container
+definition: A privileged container runs with root-like power over the host
+  server, turning a simple app bug into a full server takeover. OpenShift blocks
+  privileged and root containers by default using Security Context Constraints
+  (SCCs).
+analogy: Giving a guest a standard hotel room key (rootless) versus handing them
+  the building superintendent master ring that opens the boiler room and
+  security office (privileged).
+category: fundamentals
+aliases:
+  - Rootless Container
+  - Run as Non-Root
+see_also:
+  - scc
+  - least-privilege
+  - blast-radius
+owner: ralvares
+status: draft

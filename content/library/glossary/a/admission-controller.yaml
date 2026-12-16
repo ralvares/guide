@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Admission Controller (Cluster Front Door)
+definition: A security gatekeeper built into Kubernetes and OpenShift that
+  inspects every deployment request before a pod is allowed to start — blocking
+  unsigned images, root containers, or missing labels automatically.
+analogy: "Airport security before the boarding gate: if a bag breaks the rules,
+  it is stopped at the scanner instead of discovering it mid-flight."
+category: fundamentals
+aliases:
+  - ValidatingAdmissionPolicy
+  - Admission Control
+see_also:
+  - shift-left
+  - scc
+owner: ralvares
+status: draft

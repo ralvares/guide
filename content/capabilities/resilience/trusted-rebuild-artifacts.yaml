@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Trusted rebuild artifacts
 concept: >-
-  Verify that every container image redeployed during disaster recovery is cryptographically signed and passes
-  admission policy so attackers cannot persist inside restored workloads.
+  Verify that every container image redeployed during disaster recovery is
+  cryptographically signed and passes admission policy so attackers cannot
+  persist inside restored workloads.
 features:
   - tas/keyless-sigstore-signing
   - rhacs/admission-controller
@@ -10,10 +11,14 @@ features:
 hubs:
   - hub: resilience-and-recovery
     coverage: partial
+    coverage_note: "Covered: verifying container images redeployed during recovery are
+      cryptographically signed. Still needed: automated etcd/PV backups (OADP),
+      cross-site replication, and regular DR drills."
   - hub: supply-chain-integrity
     coverage: full
 outcomes:
-  risk: Prevents re-infection during recovery by blocking unsigned or tampered images.
+  risk: Prevents re-infection during recovery by blocking unsigned or tampered
+    images.
   metric: 100% of redeployed recovery workloads signature-verified.
   effort: Enforced automatically by ACS admission and Conforma policies.
   money: Protects recovery investment from immediate re-compromise.

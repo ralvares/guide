@@ -25,6 +25,8 @@
             "type": "string",
             "enum": [
               "fundamentals",
+              "compliance",
+              "scenario",
               "glossary",
               "objection",
               "question",

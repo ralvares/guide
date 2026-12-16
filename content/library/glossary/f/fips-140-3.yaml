@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: FIPS 140-3 Validated Cryptography
+definition: A strict government standard (U.S. NIST / widely adopted across
+  Europe & global FSI) certifying that cryptographic algorithms and modules have
+  been independently lab-tested and approved for regulated data.
+analogy: Like buying UL-certified fire doors instead of homemade wooden doors —
+  independent lab testing proves the locks meet government strength
+  requirements.
+category: fundamentals
+aliases:
+  - FIPS
+  - FIPS Mode
+see_also:
+  - encryption-states
+  - compliance-vs-security
+owner: ralvares
+status: draft

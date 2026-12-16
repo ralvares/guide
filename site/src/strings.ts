@@ -1,7 +1,7 @@
 // Interface chrome and fixed value-set labels only (docs/build-spec.md, section 1a).
 // Portfolio content (tracks, questions, demos, segments, products, news, CVEs) never lives here.
 export const strings = {
-  appName: 'Security Prep Kit',
+  appName: 'Security Field Guide',
   nav: {
     label: 'Main navigation',
     today: 'Today',
@@ -13,7 +13,7 @@ export const strings = {
     contribute: 'Contribute',
   },
   search: {
-    label: 'Search the kit',
+    label: 'Search the field guide',
     placeholder: 'Search questions, controls (e.g. PCI 6.3), CVEs, terms...',
     title: 'Search',
     button: 'Search',
@@ -119,6 +119,8 @@ export const strings = {
     subtitle: 'Learn core security ideas and rehearse real customer answers. Tap any card or press Space to flip it over — progress saves automatically offline.',
     decks: {
       fundamentals: 'Security 101',
+      compliance: 'Compliance & Regulations 101',
+      scenario: 'Which Product Solves It?',
       glossary: 'Platform Glossary',
       objection: 'Customer Objections',
       question: 'Customer Q&A',
@@ -126,8 +128,10 @@ export const strings = {
       all: 'All cards',
     },
     deckDescriptions: {
-      fundamentals: 'Risk, threats, Zero Trust, blast radius, CIA triad & everyday analogies',
-      glossary: 'CVEs, VEX, SBOMs, SCCs, HYOK, Confidential Computing & more',
+      fundamentals: 'Risk, threats, Zero Trust, CVE vs KEV, encryption, containers vs VMs & everyday analogies',
+      compliance: 'DORA, NIS2, EU CRA, EU AI Act, SEAL Sovereignty, BSI, ISO 27001 & PCI DSS in 30 seconds',
+      scenario: 'Real customer scenario on front → exact 4-layer solution & Red Hat product on back',
+      glossary: 'CVEs, VEX, SBOMs, SCCs, HYOK, Confidential Computing & platform concepts',
       objection: 'Real push-back from CISOs, architects & developers — and crisp replies',
       question: 'Practice answering real customer questions across all 14 tracks',
       limit: 'Know when to say no, explain Tech Preview, or bring in a partner',
@@ -143,7 +147,7 @@ export const strings = {
     frontLabel: 'Question / Concept',
     backLabel: 'Plain-English Answer',
     analogyLabel: 'Everyday analogy',
-    talkTrackLabel: 'Say it like this',
+    talkTrackLabel: 'In plain English',
     gotIt: 'Got it!',
     reviewAgain: 'Still learning',
     openTopic: 'Open full page',
@@ -261,7 +265,7 @@ export const strings = {
       frameworks: 'Frameworks',
     },
     whyTheyAsk: 'Why they ask',
-    sayItLikeThis: 'Say it like this',
+    sayItLikeThis: 'In plain English',
     noAudienceSelected: 'Select one or more audiences above to see audience-tailored framing.',
     caresAbout: 'Cares about',
     outcomes: {
@@ -435,6 +439,17 @@ export const strings = {
     coverage: {
       full: 'Full coverage',
       partial: 'Partial coverage',
+    },
+    coverageExplainer: {
+      heading: 'What does coverage mean?',
+      fullTitle: 'Full technical coverage',
+      fullBody: 'This capability directly enforces the technical requirement and produces objective evidence on OpenShift. Organizational policies, human sign-off, and final auditor certification always remain with your team.',
+      partialTitle: 'Partial technical coverage (click for details)',
+      partialBody: 'This capability solves one important piece of the requirement, while other parts depend on another capability, customer process, architecture design, or an external partner tool.',
+      whatsCoveredLabel: 'What this covers & what is still needed',
+      defaultPartialFallback: 'Covers a specific technical slice of this control hub; combine with complementary capabilities, organizational processes, or external tools (e.g. SIEM, HSM, PAM, GRC) for end-to-end compliance.',
+      resolutionHeading: 'How controls are verified',
+      resolutionNote: 'Automatic = checked on schedule by OpenShift Compliance Operator · Via product = enforced/evidenced by RHACS, RHACM, Quay, or RHTPA · Process = organizational/legal governance handled by people, not software alone.',
     },
     relation: {
       equal: 'Equal',

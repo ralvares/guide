@@ -363,6 +363,9 @@
               "partial"
             ]
           },
+          "coverage_note": {
+            "type": "string"
+          },
           "controls": {
             "type": "array",
             "items": {

@@ -41,16 +41,18 @@ import { useReadiness } from '../lib/readiness';
 import { strings } from '../strings';
 import type { BuiltFlashcards } from '../types/generated';
 
-type DeckFilter = 'fundamentals' | 'glossary' | 'objection' | 'question' | 'limit' | 'all';
+type DeckFilter = 'fundamentals' | 'compliance' | 'scenario' | 'glossary' | 'objection' | 'question' | 'limit' | 'all';
 
-const DECK_LIST: DeckFilter[] = ['fundamentals', 'glossary', 'objection', 'question', 'limit', 'all'];
+const DECK_LIST: DeckFilter[] = ['fundamentals', 'compliance', 'scenario', 'glossary', 'objection', 'question', 'limit', 'all'];
 
 const DECK_COLOR: Record<Exclude<DeckFilter, 'all'>, LabelProps['color']> = {
   fundamentals: 'teal',
+  compliance: 'purple',
+  scenario: 'green',
   glossary: 'blue',
   objection: 'orange',
   question: 'blue',
-  limit: 'purple',
+  limit: 'red',
 };
 
 export function FlashcardsPage() {
@@ -96,6 +98,8 @@ export function FlashcardsPage() {
     const cards = data?.cards ?? [];
     return {
       fundamentals: cards.filter((c) => c.deck === 'fundamentals').length,
+      compliance: cards.filter((c) => c.deck === 'compliance').length,
+      scenario: cards.filter((c) => c.deck === 'scenario').length,
       glossary: cards.filter((c) => c.deck === 'glossary').length,
       objection: cards.filter((c) => c.deck === 'objection').length,
       question: cards.filter((c) => c.deck === 'question').length,

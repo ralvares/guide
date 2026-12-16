@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Configuration Drift
+definition: What happens over time when manual hotfixes, emergency tweaks, or
+  inconsistent setups cause production clusters to silently stray away from
+  their approved secure baseline — creating hidden gaps between audits.
+analogy: When twenty franchise restaurants start with the exact same kitchen
+  safety checklist, and six months later every store has quietly propped open a
+  different back door.
+category: fundamentals
+aliases:
+  - Security Drift
+  - Policy Drift
+see_also:
+  - gitops-security
+  - compliance-vs-security
+owner: ralvares
+status: draft

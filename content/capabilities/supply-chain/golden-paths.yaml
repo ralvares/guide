@@ -1,15 +1,19 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Security golden paths for developers
 concept: >-
-  Give developers self-service software templates with scanning, signing, SBOM generation and policy checks
-  pre-wired so secure delivery is the fastest path.
+  Give developers self-service software templates with scanning, signing, SBOM
+  generation and policy checks pre-wired so secure delivery is the fastest path.
 features:
   - rhdh/security-golden-paths
 hubs:
   - hub: supply-chain-integrity
     coverage: partial
+    coverage_note: "Covered: self-service developer templates embedding scanning, SBOM, and
+      signing by default. Still needed: mandatory admission enforcement blocking
+      unsigned or bypassed builds."
 outcomes:
-  risk: Embeds security controls from day one instead of relying on manual review tickets.
+  risk: Embeds security controls from day one instead of relying on manual review
+    tickets.
   metric: Share of new services onboarded through approved security templates.
   effort: Maintained centrally in Developer Hub templates.
   money: Accelerates developer onboarding while standardizing compliance.
@@ -20,4 +24,5 @@ status: draft
 delivery_mode: product
 solution_layers:
   products: Delivered via Red Hat add-on security products (Developer Hub).
-  partners: Check the honest limits below for areas handled by customer processes or ecosystem partners.
+  partners: Check the honest limits below for areas handled by customer processes
+    or ecosystem partners.

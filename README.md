@@ -1,6 +1,6 @@
-# Security Prep Kit
+# Red Hat Security Field Guide
 
-A static, read-only web app that helps a Red Hat SA prepare for a security conversation in two clicks, backed by a community-maintained knowledge base of YAML files in this repository.
+A static, read-only knowledge base, learning platform, and sales readiness hub built with PatternFly 6 and backed by a validated YAML knowledge graph.
 
 YAML files under `content/` are validated and compiled to JSON at build time. There is no database, no server, and no runtime call to external services.
 

@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Immutable Operating System (RHEL CoreOS)
+definition: A host operating system managed as an image-based, atomic unit where
+  admins do not SSH in to manually edit packages or config files. Every server
+  matches the exact declared version and updates cleanly with rollback.
+analogy: Instead of hand-painting every brick on a building site, you snap in
+  factory-inspected sealed wall panels — every floor is identical and
+  tamper-evident.
+category: fundamentals
+aliases:
+  - RHCOS
+  - Immutable OS
+see_also:
+  - immutable-infrastructure
+  - configuration-drift
+owner: ralvares
+status: draft

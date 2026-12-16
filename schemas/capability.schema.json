@@ -115,6 +115,10 @@
               "full",
               "partial"
             ]
+          },
+          "coverage_note": {
+            "type": "string",
+            "minLength": 10
           }
         }
       }

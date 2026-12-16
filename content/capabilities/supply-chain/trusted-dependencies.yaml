@@ -1,16 +1,22 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Trusted open source dependencies
 concept: >-
-  Analyze declared open source libraries with SBOM/VEX context and consume signed, backported fixes when
-  direct upgrades are blocked.
+  Analyze declared open source libraries with SBOM/VEX context and consume
+  signed, backported fixes when direct upgrades are blocked.
 features:
   - tpa/vex-analysis
   - lightwell/backported-remediation
 hubs:
   - hub: supply-chain-integrity
     coverage: partial
+    coverage_note: "Covered: vetted, backported open-source language libraries with
+      VEX advisories (Lightwell/TPA). Still needed: container image signing,
+      admission policy gates, and CI/CD pipeline integrity."
   - hub: vulnerability-management
     coverage: partial
+    coverage_note: "Covered: remediating deep transitive open-source library CVEs without
+      breaking apps. Still needed: continuous runtime image/node scanning and
+      deploy-time CVE blocking (RHACS)."
 outcomes:
   risk: Reduces exposure to poisoned or unpatched open source dependencies.
   metric: Percentage of critical dependency CVEs tracked and remediated within SLA.
@@ -23,4 +29,5 @@ status: draft
 delivery_mode: product
 solution_layers:
   products: Delivered via Red Hat add-on security products (TPA, Lightwell).
-  partners: Check the honest limits below for areas handled by customer processes or ecosystem partners.
+  partners: Check the honest limits below for areas handled by customer processes
+    or ecosystem partners.

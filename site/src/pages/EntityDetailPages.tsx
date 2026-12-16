@@ -40,6 +40,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Table, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table';
 import { OptionalBlocks } from '../blocks';
 import { BackNavBar } from '../components/BackNavBar';
+import { CoverageBadge, CoverageLegend } from '../components/CoverageBadge';
 import { DemoViewer } from '../components/DemoViewer';
 import { FeaturesTable } from '../components/FeaturesTable';
 import { MarkdownText } from '../components/MarkdownText';
@@ -179,22 +180,41 @@ export function CapabilityDetailPage() {
             <Card isCompact>
               <CardTitle>{strings.trackPage.tabs.frameworks}</CardTitle>
               <CardBody>
-                {cap.hub_details.map((h) => (
-                  <div key={h.id}>
-                    <strong>{h.name}</strong> ({strings.enums.coverage[h.coverage]}):{' '}
-                    <LabelGroup>
-                      {h.controls.map((c) => (
-                        <Label
-                          key={c.id}
-                          variant="outline"
-                          onClick={() => navigate(buildHref(`/control/${c.framework}/${encodeURIComponent(c.key)}`))}
-                        >
-                          {c.framework_name} {c.key}
-                        </Label>
-                      ))}
-                    </LabelGroup>
-                  </div>
-                ))}
+                <Stack hasGutter>
+                  <StackItem>
+                    <CoverageLegend />
+                  </StackItem>
+                  {cap.hub_details.map((h) => (
+                    <StackItem key={h.id}>
+                      <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
+                        <FlexItem>
+                          <strong>{h.name}</strong>
+                        </FlexItem>
+                        <FlexItem>
+                          <CoverageBadge coverage={h.coverage} coverageNote={h.coverage_note} />
+                        </FlexItem>
+                      </Flex>
+                      {h.coverage_note && (
+                        <div className="spk-analogy-box" style={{ marginBlock: 'var(--pf-t--global--spacer--xs)' }}>
+                          <small>{h.coverage_note}</small>
+                        </div>
+                      )}
+                      <div style={{ marginTop: 'var(--pf-t--global--spacer--xs)' }}>
+                        <LabelGroup numLabels={10}>
+                          {h.controls.map((c) => (
+                            <Label
+                              key={c.id}
+                              variant="outline"
+                              onClick={() => navigate(buildHref(`/control/${c.framework}/${encodeURIComponent(c.key)}`))}
+                            >
+                              {c.framework_name} {c.key}
+                            </Label>
+                          ))}
+                        </LabelGroup>
+                      </div>
+                    </StackItem>
+                  ))}
+                </Stack>
               </CardBody>
             </Card>
           </StackItem>

@@ -1,12 +1,14 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Can sensitive secrets avoid etcd completely?
-answer: Yes — Secrets Store CSI Driver mounts secrets directly from your external vault into pod memory volumes and
-  rotates them automatically without ever storing values in etcd.
+answer: Yes — Secrets Store CSI Driver mounts secrets directly from your
+  external vault into pod memory volumes and rotates them automatically without
+  ever storing values in etcd.
 capabilities:
   - mounted-secrets
 intent: compliance
-say_it_like_this: When security policy says a key can never touch cluster storage, CSI delivers it straight into the
-  running app memory and wipes it when the pod stops.
+say_it_like_this: When your security policy says passwords can never sit in
+  cluster storage, OpenShift pulls them straight from your corporate vault into
+  the running app memory and wipes them the moment the app stops.
 variants:
   - secrets store csi driver no etcd
   - mount vault secrets ephemeral volume

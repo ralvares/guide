@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Microsegmentation (NetworkPolicies)
+definition: Dividing a cluster network into tiny isolated zones so applications
+  can only talk to the exact databases and services they need — stopping an
+  attacker who breaks into one web app from roaming across the whole cluster.
+analogy: "Watertight compartments inside a ship hull: if one compartment floods,
+  sealed bulkheads keep the rest of the ship afloat."
+category: fundamentals
+aliases:
+  - Network Segmentation
+  - East-West Isolation
+see_also:
+  - lateral-movement
+  - blast-radius
+owner: ralvares
+status: draft

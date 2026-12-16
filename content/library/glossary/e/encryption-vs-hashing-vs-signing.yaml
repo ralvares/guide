@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Encryption vs. Hashing vs. Digital Signing
+definition: Encryption scrambles data so only someone with the key can read it
+  (confidentiality). Hashing turns data into a unique one-way fingerprint to
+  spot tampering (integrity). Digital signing locks that fingerprint with a
+  private key so anyone can verify who created it (provenance).
+analogy: Encryption puts your letter in a locked safe, hashing weighs it to the
+  milligram, and digital signing puts your wax seal on the envelope so everyone
+  knows it came from you.
+category: fundamentals
+aliases:
+  - Cryptographic Signing
+  - Hashing
+  - Digital Signature
+see_also:
+  - encryption-states
+owner: ralvares
+status: draft

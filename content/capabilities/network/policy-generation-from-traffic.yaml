@@ -1,15 +1,19 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Network policy generation from real traffic
 concept: >-
-  Observe live east-west cluster communication and generate simulated Kubernetes NetworkPolicies per
-  deployment before enforcing them.
+  Observe live east-west cluster communication and generate simulated Kubernetes
+  NetworkPolicies per deployment before enforcing them.
 features:
   - rhacs/network-graph
 hubs:
   - hub: network-segmentation
     coverage: partial
+    coverage_note: "Covered: auto-generating least-privilege pod NetworkPolicies from
+      observed traffic. Still needed: cluster-wide AdminNetworkPolicies, egress
+      IP controls, and perimeter firewalls."
 outcomes:
-  risk: Accelerates rollout of least-privilege network policies without breaking live application flows.
+  risk: Accelerates rollout of least-privilege network policies without breaking
+    live application flows.
   metric: Time to move namespaces from open networking to enforced NetworkPolicies.
   effort: Automated policy drafting and simulation in ACS Network Graph.
   money: Cuts months of manual firewall-rule discovery.

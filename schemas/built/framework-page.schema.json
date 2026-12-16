@@ -463,6 +463,9 @@
                     "full",
                     "partial"
                   ]
+                },
+                "coverage_note": {
+                  "type": "string"
                 }
               }
             }

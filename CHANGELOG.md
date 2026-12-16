@@ -4,6 +4,19 @@ Living record of implemented architecture, content, skills, and UX milestones.
 
 ---
 
+## 2026-12-16 (v1.3) — Rebrand to Red Hat Security Field Guide, Supercharged 7-Deck Flashcards, Plain-English Simplification & Transparent Coverage Explanations
+
+- **Brand Refresh (`Red Hat Security Field Guide`) & `"In plain English"`**: Renamed the portal masthead, PWA manifest, and title to **Red Hat Security Field Guide** and replaced `"Say it like this"` with **`In plain English`**, rewriting jargon-heavy callouts across 12 questions into clear everyday language.
+- **Supercharged Practice Flashcards (`#/practice` — 7 Decks, 280+ Cards)**:
+  - Expanded **Security 101** from 18 → **36 everyday concepts + analogies** (adding CVE vs. CVSS vs. CISA KEV, Encryption vs. Hashing vs. Signing, Container vs. VM, RBAC, mTLS, Admission Controller, Zero-Day, Break-Glass/PAM, Microsegmentation, Egress Filtering, Static vs. Runtime, Backporting, Immutable OS, FIPS 140-3, GitOps Security, Configuration Drift, Privileged vs. Rootless, OpenShift vs. DIY Kubernetes).
+  - Added **Compliance & Regulations 101** deck (17 cards covering DORA, NIS2, EU CRA, EU AI Act, SEAL, BSI, UK CAF, UAE IA, SAMA, CIS, NIST, PCI, ISO 27001, STIG, NERC CIP — zero YAML duplication).
+  - Added **Which Product Solves It?** 4-layer scenario quiz deck (55+ cards auto-generated directly from capabilities & products — zero YAML duplication).
+- **Transparent Coverage Explanations (`Full coverage` vs. `Partial coverage`)**:
+  - Added `coverage_note` to `schemas/capability.schema.json` and authored explicit **"Covered: ... Still needed: ..."** notes on all **44 partial hub mappings**.
+  - Added interactive [CoverageBadge.tsx](site/src/components/CoverageBadge.tsx) popovers and `<CoverageLegend />` cards on `CapabilityDetailPage`, `ControlDetailPage`, and `TrackPage` Frameworks tabs explaining Full vs. Partial coverage and Automatic vs. Via product vs. Process resolution.
+
+---
+
 ## 2026-12-16 (v1.2) — True 3D Flashcards, Security 101, OpenShift VAP/VPA/PSA, In-App Labs, Search Precision & Skill Governance
 
 ### Learning & Flashcards

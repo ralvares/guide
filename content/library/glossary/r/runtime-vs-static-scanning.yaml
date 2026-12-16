@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Static Image Scanning vs. Runtime Detection
+definition: Static scanning checks a container image before it runs to find
+  known bugs and bad settings. Runtime detection watches the live running
+  container for suspicious behavior like unexpected shells, crypto-mining, or
+  unauthorized secret reads.
+analogy: Static scanning is inspecting a delivery truck manifest at the
+  warehouse gate; runtime detection is the security camera inside the building
+  watching what the driver actually does.
+category: fundamentals
+aliases:
+  - Runtime Security
+  - Build-time vs Runtime
+see_also:
+  - shift-left
+  - mttd-mttr
+owner: ralvares
+status: draft

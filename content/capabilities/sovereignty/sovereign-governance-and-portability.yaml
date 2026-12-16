@@ -1,36 +1,45 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Sovereign data classification, legal jurisdiction & exit portability
 concept: >-
-  Digital sovereignty starts with legal and business decisions — not buying software. Classify which workloads
-  require sovereign hosting, confirm who can legally compel data access, and prove you can exit any cloud
-  provider without rewriting your apps.
+  Digital sovereignty starts with legal and business decisions — not buying
+  software. Classify which workloads require sovereign hosting, confirm who can
+  legally compel data access, and prove you can exit any cloud provider without
+  rewriting your apps.
 delivery_mode: process
 solution_layers:
   process: >-
-    Classify workloads (public, confidential, strict sovereign), verify extraterritorial legal exposure (e.g.
-    CLOUD Act), staff national/in-country operators, and run periodic cloud exit tests (DORA exit plans).
+    Classify workloads (public, confidential, strict sovereign), verify
+    extraterritorial legal exposure (e.g. CLOUD Act), staff national/in-country
+    operators, and run periodic cloud exit tests (DORA exit plans).
   architecture: >-
-    Standardize applications on open Kubernetes/OCI containers so the exact same workload runs on-prem, in a
-    local sovereign cloud, or in a hyperscaler with zero proprietary lock-in.
+    Standardize applications on open Kubernetes/OCI containers so the exact same
+    workload runs on-prem, in a local sovereign cloud, or in a hyperscaler with
+    zero proprietary lock-in.
   platform: >-
-    Red Hat OpenShift gives one consistent open-source platform across bare metal, private cloud, local
-    sovereign clouds and hyperscalers.
+    Red Hat OpenShift gives one consistent open-source platform across bare
+    metal, private cloud, local sovereign clouds and hyperscalers.
   partners: >-
-    Sovereign cloud operators and legal/GRC advisors provide local data centers, national legal entities and
-    jurisdictional attestations.
+    Sovereign cloud operators and legal/GRC advisors provide local data centers,
+    national legal entities and jurisdictional attestations.
 features: []
 hubs:
   - hub: digital-sovereignty
     coverage: partial
+    coverage_note: "Covered: open-source portability, GitOps cloud-exit readiness, and
+      architecture guidance. Still needed: sovereign data center hosting,
+      national legal review, and customer-owned HSM keys."
 gaps:
   - sovereign-cloud-hosting
 outcomes:
-  risk: Prevents vendor lock-in and avoids accidental legal exposure to extraterritorial data demands.
+  risk: Prevents vendor lock-in and avoids accidental legal exposure to
+    extraterritorial data demands.
   metric: >-
-    Documented data-tier map plus a tested cloud-exit runbook proving workload portability across
-    environments.
-  effort: Requires cross-functional alignment between Legal, CISO, Cloud Architecture and Platform teams.
-  money: Protects long-term negotiating leverage and avoids costly re-platforming when regulations tighten.
+    Documented data-tier map plus a tested cloud-exit runbook proving workload
+    portability across environments.
+  effort: Requires cross-functional alignment between Legal, CISO, Cloud
+    Architecture and Platform teams.
+  money: Protects long-term negotiating leverage and avoids costly re-platforming
+    when regulations tighten.
 tags:
   - sovereignty
   - compliance

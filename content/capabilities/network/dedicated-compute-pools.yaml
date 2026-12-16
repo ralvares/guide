@@ -1,21 +1,30 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Dedicated compute pools
 concept: >-
-  Schedule regulated workloads onto isolated node pools using dedicated MachineSets, taints, tolerations and
-  node selectors to shrink compliance audit scope.
+  Schedule regulated workloads onto isolated node pools using dedicated
+  MachineSets, taints, tolerations and node selectors to shrink compliance audit
+  scope.
 features:
   - ocp/dedicated-compute-pools
   - ocp/hosted-control-planes
 hubs:
   - hub: network-segmentation
     coverage: partial
+    coverage_note: "Covered: physical/node-level workload separation using dedicated
+      worker pools. Still needed: pod-to-pod Kubernetes NetworkPolicies,
+      AdminNetworkPolicies, and egress firewalls."
   - hub: configuration-hardening
     coverage: partial
+    coverage_note: "Covered: isolating sensitive workloads onto dedicated hardened nodes.
+      Still needed: container SCCs, seccomp/SELinux profiles, immutable host OS
+      patching, and CIS/STIG checks."
 outcomes:
-  risk: Prevents regulated cardholder or classified workloads from sharing host kernels with general applications.
+  risk: Prevents regulated cardholder or classified workloads from sharing host
+    kernels with general applications.
   metric: Reduction in number of cluster nodes inside PCI or regulatory audit scope.
   effort: Declarative MachineConfigPool and taint configuration.
-  money: Lowers compliance audit and licensing scope without building separate physical clusters.
+  money: Lowers compliance audit and licensing scope without building separate
+    physical clusters.
 labs:
   - vlan-dedicated-nodes-multus
 owner: ralvares
@@ -23,12 +32,15 @@ status: draft
 delivery_mode: architecture
 solution_layers:
   process: >-
-    Validate compliance scope boundaries early with your PCI QSA or regulator — architecture alone does not
-    reduce audit scope without documented evidence and sign-off.
+    Validate compliance scope boundaries early with your PCI QSA or regulator —
+    architecture alone does not reduce audit scope without documented evidence
+    and sign-off.
   architecture: >-
-    Remember that shared etcd, control-plane APIs, ingress and cluster-wide operators can still bring a whole
-    cluster into PCI connected-to scope. Use Hosted Control Planes or dedicated clusters when hard audit
-    boundaries are required; use dedicated node pools for workload-level separation.
+    Remember that shared etcd, control-plane APIs, ingress and cluster-wide
+    operators can still bring a whole cluster into PCI connected-to scope. Use
+    Hosted Control Planes or dedicated clusters when hard audit boundaries are
+    required; use dedicated node pools for workload-level separation.
   platform: >-
-    OpenShift MachineSets with taints/tolerations pin regulated pods to dedicated nodes, while Hosted Control
-    Planes isolate the control plane itself.
+    OpenShift MachineSets with taints/tolerations pin regulated pods to
+    dedicated nodes, while Hosted Control Planes isolate the control plane
+    itself.

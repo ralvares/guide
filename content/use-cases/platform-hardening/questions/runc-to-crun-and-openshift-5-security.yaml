@@ -10,10 +10,7 @@ capabilities:
   - tls-policy
   - workload-privilege-guardrails
 intent: whats-new
-say_it_like_this: >-
-  OpenShift 5.0 raises your default security baseline with `crun`, hybrid post-quantum TLS 1.3, and tighter OLM
-  v1 operator least privilege — just check before upgrading that no legacy cluster still pins `runC` or SQLite
-  catalogs.
+say_it_like_this: OpenShift 5.0 makes your cluster safer by default with a faster, lighter container engine, quantum-resistant traffic encryption, and tighter limits on background tools — just check for a few older settings before upgrading.
 variants:
   - openshift 5.0 security changes deprecations
   - runc deprecated crun migration openshift 5

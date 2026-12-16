@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Security Backporting
+definition: Red Hat engineering practice of taking a security fix from a newer
+  upstream version and carefully grafting it onto a stable enterprise version —
+  fixing the vulnerability without forcing disruptive major upgrades that break
+  applications.
+analogy: Replacing a faulty brake caliper on your reliable car without forcing
+  you to buy a brand-new engine and relearn the dashboard.
+category: fundamentals
+aliases:
+  - Backported Patches
+see_also:
+  - vex
+  - cve
+owner: ralvares
+status: draft
