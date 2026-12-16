@@ -6,3 +6,5 @@ site/public/data/
 .DS_Store
 .env*
 .claude/
+report.md
+exports/

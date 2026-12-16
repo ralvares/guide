@@ -1,0 +1,49 @@
+name: Add a customer question
+description: A customer asked something the Prep Kit does not answer yet.
+labels:
+  - content:new-question
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: The question, in the customer's words
+    validations:
+      required: true
+  - type: dropdown
+    id: segment
+    attributes:
+      label: Segment
+      options:
+        - Cross-industry
+        - Energy & Utilities
+        - Financial Services
+        - Healthcare
+        - Public Sector
+        - Telco
+    validations:
+      required: true
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track
+      options:
+        - Visibility & Inventory
+        - Vulnerability Management
+        - Software Supply Chain
+        - Segmentation & Isolation
+        - Identity & Access
+        - Threat Detection & Forensics
+        - Compliance & Audit
+        - Multi-cluster Governance
+        - Platform Hardening
+        - Resilience & Recovery
+        - Secrets & Certificates
+        - Data Protection & Confidential Computing
+  - type: textarea
+    id: context
+    attributes:
+      label: Context (no customer names)
+  - type: textarea
+    id: answer
+    attributes:
+      label: Suggested answer (optional)

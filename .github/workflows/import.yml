@@ -1,0 +1,42 @@
+name: Weekly imported data refresh
+
+on:
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run import:mitre
+        continue-on-error: true
+      - run: npm run import:crosswalks
+        continue-on-error: true
+      - run: npm run import:docs
+        continue-on-error: true
+      - run: npm run validate
+      - name: Open pull request if imported data changed
+        run: |
+          if [ -n "$(git status --porcelain imported/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            BRANCH="import/refresh-$(date -u +%Y-%m-%d)"
+            git checkout -b "$BRANCH"
+            git add imported/
+            git commit -m "chore: refresh imported data"
+            git push -u origin "$BRANCH"
+            gh pr create --title "Refresh imported data ($(date -u +%Y-%m-%d))" --body "Automated weekly import refresh. Review diff before merging."
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,22 @@
+name: Suggest a news item or CVE
+description: A security headline or trending CVE that customers will ask about.
+labels: ["content:pulse"]
+body:
+  - type: input
+    id: source_url
+    attributes:
+      label: Primary source URL
+      placeholder: https://access.redhat.com/security/cve/CVE-2026-00000
+    validations:
+      required: true
+  - type: textarea
+    id: why_customers_ask
+    attributes:
+      label: One line on why customers will ask about this
+    validations:
+      required: true
+  - type: input
+    id: cves
+    attributes:
+      label: Related CVE IDs (optional, comma-separated)
+      placeholder: CVE-2026-31431

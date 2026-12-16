@@ -1,0 +1,44 @@
+name: Weekly Pulse digest
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  digest:
+    if: ${{ secrets.DIGEST_WEBHOOK_URL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:data
+      - name: Post last 7 days of Pulse items
+        env:
+          DIGEST_WEBHOOK_URL: ${{ secrets.DIGEST_WEBHOOK_URL }}
+        run: |
+          node -e '
+          import fs from "node:fs";
+          const today = JSON.parse(fs.readFileSync("site/public/data/today.json", "utf8"));
+          const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
+          const recent = today.items.filter((i) => new Date(`${i.date}T00:00:00Z`).getTime() >= cutoff);
+          if (recent.length === 0) {
+            console.log("No new Pulse items in the last 7 days.");
+            process.exit(0);
+          }
+          const lines = ["*Security Prep Kit — Weekly Pulse*", ...recent.map((i) => `• *${i.title}* (${i.date}): ${i.talk_track_30s}`)];
+          const res = await fetch(process.env.DIGEST_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: lines.join("\n") }),
+          });
+          if (!res.ok) throw new Error(`Webhook returned ${res.status}`);
+          console.log(`Posted ${recent.length} item(s).`);
+          '
