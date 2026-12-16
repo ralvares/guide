@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do we run enterprise AI without sending sensitive customer or citizen data to public AI providers?
+answer: >-
+  Host and fine-tune open models inside your own OpenShift AI clusters — on-premises, in a local sovereign
+  cloud, or completely air-gapped — with models stored in your private Quay registry so prompts, RAG documents
+  and weights never leave your legal jurisdiction.
+capabilities:
+  - sovereign-model-supply-chain
+  - disconnected-airgapped-operations
+intent: what-is-it
+why_they_ask: >-
+  Shadow usage of public LLM APIs is the #1 immediate AI risk CISOs want to replace with a safe internal
+  platform.
+say_it_like_this: >-
+  Instead of sending your private data to someone else’s AI cloud, bring the open model into your own
+  sovereign OpenShift AI environment.
+variants:
+  - sovereign AI on OpenShift
+  - private LLM hosting without data leaving country
+  - stop shadow AI data leaks
+difficulty: basic
+owner: ralvares
+status: draft

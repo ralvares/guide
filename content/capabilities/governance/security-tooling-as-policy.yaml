@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Security stack rollout as declarative policy
-concept: Deploy ACS, Quay, Compliance Operator and GitOps policies consistently to every new cluster using declarative
-  PolicySets and GitOps.
+concept: >-
+  Deploy ACS, Quay, Compliance Operator and GitOps policies consistently to every new cluster using
+  declarative PolicySets and GitOps.
 features:
   - acm/opp-policyset
   - gitops/declarative-cluster-rebuild
@@ -17,3 +18,7 @@ tags:
   - multi-cluster
 owner: ralvares
 status: draft
+delivery_mode: hybrid
+solution_layers:
+  platform: Delivered natively with OpenShift and included operators (OpenShift GitOps).
+  products: Delivered via Red Hat add-on security products (ACM).

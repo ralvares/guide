@@ -1,9 +1,10 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Automated runtime containment
-concept: Automatically terminate compromised pods matching high-confidence runtime policies and block redeployment at admission.
+concept: >-
+  Automatically terminate compromised pods matching high-confidence runtime policies and block redeployment at
+  admission.
 features:
   - rhacs/runtime-policies
-  - rhacs/admission-controller
 hubs:
   - hub: runtime-threat-detection
     coverage: full
@@ -17,3 +18,14 @@ mitigates:
   - T1610
 owner: ralvares
 status: draft
+delivery_mode: hybrid
+solution_layers:
+  process: >-
+    Decide upfront in your Incident Response playbook when to auto-kill a pod versus network-quarantine it —
+    deleting a compromised pod immediately destroys volatile memory and forensic evidence.
+  architecture: >-
+    Design stateless workloads so terminating a compromised pod does not take down critical customer
+    operations.
+  products: >-
+    RHACS runtime policies detect anomalous process execution and can alert, isolate via network policy, or
+    kill the offending pod automatically.

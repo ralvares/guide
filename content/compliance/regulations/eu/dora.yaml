@@ -12,8 +12,9 @@ hubs:
   - resilience-and-recovery
   - network-segmentation
   - platform-compliance
+  - digital-sovereignty
 resolution: process
-in_force: 2025-01-17
+in_force: '2025-01-17'
 url: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32022R2554
 owner: ralvares
 status: draft

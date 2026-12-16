@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Tailored profiles and custom compliance rules
-concept: Tailor out-of-the-box benchmarks to match internal policies and write CEL-based CustomRules for
+concept: >-
+  Tailor out-of-the-box benchmarks to match internal policies and write CEL-based CustomRules for
   organization-specific compliance requirements.
 features:
   - compliance-operator/tailored-and-custom-rules
@@ -16,3 +17,6 @@ labs:
   - compliance-operator-tailoring-profile
 owner: ralvares
 status: draft
+delivery_mode: platform
+solution_layers:
+  platform: Delivered natively with OpenShift and included operators (Compliance Operator).

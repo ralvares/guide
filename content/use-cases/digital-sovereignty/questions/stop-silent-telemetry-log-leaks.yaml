@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do we stop logs, monitoring or authentication from silently leaking outside our borders?
+answer: >-
+  Audit every day-2 integration first, then keep the entire control plane local: disable external Insights
+  telemetry, route all API and app logs via OpenShift Logging to your in-country SIEM, host SSO/MFA locally
+  with Keycloak, and manage clusters from an in-jurisdiction ACM hub.
+capabilities:
+  - sovereign-telemetry-and-logging
+intent: how-to-roll-out
+why_they_ask: >-
+  Many organizations fail sovereignty audits not because of their app database, but because SaaS monitoring,
+  logs or IdP tokens crossed borders.
+say_it_like_this: >-
+  Most sovereignty leaks happen in the plumbing — logs, metrics, SSO and registries. Keeping OpenShift
+  Logging, Quay, Keycloak and ACM inside your border closes every silent leak.
+variants:
+  - telemetry opt out OpenShift
+  - keep logs and monitoring in country
+  - prevent cross border metadata leaks
+difficulty: basic
+owner: ralvares
+status: draft

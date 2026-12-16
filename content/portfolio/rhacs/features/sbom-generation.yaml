@@ -3,9 +3,9 @@ name: ACS SBOM generation from scanned images
 summary: Generates SPDX SBOMs from scanned container images directly inside ACS.
 stages:
   - build
+  - at-rest
 maturity: verify
 support: Confirm current GA vs Tech Preview status for your target ACS release.
-docs: https://docs.redhat.com/ko/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.7/html/operating/scanner-generate-sbom
 owner: ralvares
 status: draft
 docs_ref: rhacs-5.0:operating/manage-vulnerabilities/scanner-generate-sbom

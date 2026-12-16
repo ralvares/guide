@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Runtime threat detection
-concept: Detect cryptominers, reverse shells, package managers and suspicious container runtime behavior out of the box.
+concept: >-
+  Detect cryptominers, reverse shells, package managers and suspicious container runtime behavior out of the
+  box.
 features:
   - rhacs/runtime-policies
 hubs:
@@ -21,3 +23,6 @@ tags:
   - runtime
 owner: ralvares
 status: draft
+delivery_mode: product
+solution_layers:
+  products: Delivered via Red Hat add-on security products (ACS).

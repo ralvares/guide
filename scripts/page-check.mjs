@@ -107,6 +107,11 @@ async function runPageChecks() {
     const routes = [
       { hash: '#/', expect: 'Today', a11y: true },
       { hash: '#/tracks', expect: 'Vulnerability Management', a11y: true },
+      { hash: '#/practice', expect: 'Practice flashcards', a11y: true },
+      { hash: '#/portfolio', expect: 'Portfolio cheat sheet', a11y: true },
+      { hash: '#/prep', expect: '5-Minute Meeting Prep Builder', a11y: true },
+      { hash: '#/track/digital-sovereignty', expect: 'Digital Sovereignty', a11y: true },
+      { hash: '#/track/ai-and-model-security', expect: 'AI & Model Security', a11y: false },
       { hash: '#/track/vulnerability-management?segment=fsi&q=what-to-fix-first', expect: 'We have thousands of CVEs', a11y: true },
       { hash: '#/search?q=PCI+6.3', expect: 'PCI DSS v4.0.1 6.3', a11y: true },
       { hash: '#/search?q=copy+fail', expect: 'CVE-2026-31431', a11y: false },
@@ -147,8 +152,9 @@ async function runPageChecks() {
     await cleanPage.locator('label[for="seg-fsi"]').click();
     await cleanPage.locator('#track-vulnerability-management').click();
     await cleanPage.waitForFunction(() => document.body.innerText.includes('FSI regulators'), null, { timeout: 10000 });
+    // Switch to 3. Customer Q&A tab, expand question, and toggle CISO framing
+    await cleanPage.getByRole('tab', { name: /Customer Q&A/ }).click();
     await cleanPage.locator('#q-toggle-what-to-fix-first').click();
-    // Switch to "For your audience" tab, toggle CISO on and confirm CISO framing appears
     await cleanPage.getByRole('tab', { name: 'For your audience' }).click();
     await cleanPage.locator('#aud-ciso').click();
     await cleanPage.waitForFunction(
@@ -163,12 +169,16 @@ async function runPageChecks() {
       null,
       { timeout: 10000 },
     );
+    // Check Flashcards interactive flip
+    await cleanPage.goto(`${url}/#/practice`, { waitUntil: 'networkidle' });
+    await cleanPage.locator('#btn-flip-card').click();
+    await cleanPage.waitForFunction(() => document.body.innerText.includes('How to answer'), null, { timeout: 10000 });
     // Check Frameworks Cross-framework overlap tab
     await cleanPage.goto(`${url}/#/frameworks`, { waitUntil: 'networkidle' });
     await cleanPage.getByRole('tab', { name: 'Cross-framework overlap' }).click();
     await cleanPage.waitForFunction(() => document.body.innerText.includes('Continuous vulnerability management'), null, { timeout: 10000 });
     await cleanCtx.close();
-    console.log('PASS interactive Red Hat logo + two-click segment/track + CISO toggle + frameworks overlap check.');
+    console.log('PASS interactive Red Hat logo + 4-tab track + CISO toggle + flashcards flip + frameworks overlap check.');
 
     // 3. Print media check on prep sheet (masthead hidden)
     await page.goto(`${url}/#/prep/vulnerability-management?segment=fsi&aud=ciso`, { waitUntil: 'networkidle' });

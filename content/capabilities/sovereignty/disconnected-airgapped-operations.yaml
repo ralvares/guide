@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Disconnected & air-gapped platform operations (DDIL)
+concept: >-
+  Run your entire container platform, registry, vulnerability scanning and artifact signing completely offline
+  — with zero outbound internet access and full operational autonomy for local teams.
+delivery_mode: architecture
+solution_layers:
+  process: >-
+    Define controlled media-transfer or one-way data-diode procedures for bringing verified OS updates,
+    container images and CVE feeds into the air-gapped enclave.
+  architecture: >-
+    Eliminate all public registry, GitHub, SaaS control-plane and public Sigstore dependencies; mirror every
+    artifact inside the sovereign network boundary.
+  platform: >-
+    OpenShift installs and upgrades offline via oc-mirror and local OLM catalogs with external Insights
+    telemetry disabled.
+  products: >-
+    Red Hat Quay mirrors all images locally, RHACS runs in offline mode using signed CVE bundles, and RHTAS
+    runs a private Fulcio/Rekor/TSA inside the enclave.
+  partners: >-
+    Physical network diodes, local storage appliances and vetted national operators handle air-gapped transfer
+    facilities.
+features:
+  - ocp/disconnected-oc-mirror
+  - quay/disconnected-mirroring
+  - rhacs/offline-mode
+  - tas/private-sigstore
+hubs:
+  - hub: digital-sovereignty
+    coverage: full
+  - hub: resilience-and-recovery
+    coverage: partial
+outcomes:
+  risk: >-
+    Guarantees mission-critical systems keep operating, patching and enforcing security even if external
+    internet links are severed.
+  metric: >-
+    Zero outbound internet connections required for cluster upgrades, image pulls, CVE scans or signature
+    checks.
+  effort: Higher initial mirroring setup via oc-mirror, followed by repeatable scheduled sync bundles.
+  money: Avoids building bespoke offline tooling from scratch by using Red Hat supported disconnected workflows.
+tags:
+  - sovereignty
+  - air-gapped
+owner: ralvares
+status: draft

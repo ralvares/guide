@@ -8,3 +8,4 @@ sku:
     - Red Hat OpenShift Lightspeed
 owner: ralvares
 status: draft
+tier: add-on-product

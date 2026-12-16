@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Hardware TEE remote attestation & Key Broker Service
+summary: >-
+  Cryptographically verifies CPU/GPU hardware measurements and signed container identity before releasing
+  secrets or model-weight decryption keys to a workload.
+stages:
+  - deploy
+  - runtime
+maturity: ga
+since: '0.4'
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/sandboxed_containers/index
+owner: ralvares
+status: draft

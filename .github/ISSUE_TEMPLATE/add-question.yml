@@ -39,6 +39,8 @@ body:
         - Platform Hardening
         - Resilience & Recovery
         - Data Protection & Confidential Computing
+        - Digital Sovereignty & Air-Gapped Operations
+        - AI & Model Security (Sovereign AI)
   - type: textarea
     id: context
     attributes:

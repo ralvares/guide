@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=../../../schemas/product.schema.json
 name: Red Hat Trusted Profile Analyzer
 short: TPA
-summary: Ingests, stores and analyzes SPDX and CycloneDX SBOMs, cross-referencing packages against CVEs, advisories and
-  VEX statements.
+summary: >-
+  Ingests, stores and analyzes SPDX and CycloneDX SBOMs, cross-referencing packages against CVEs, advisories
+  and VEX statements.
 upstream:
   - Trustification
   - GUAC
@@ -12,3 +13,4 @@ sku:
     - Red Hat Advanced Developer Suite
 owner: ralvares
 status: draft
+tier: add-on-product

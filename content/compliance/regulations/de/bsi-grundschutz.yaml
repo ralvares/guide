@@ -16,6 +16,7 @@ hubs:
   - secrets-and-cryptography
   - network-segmentation
   - audit-and-logging
+  - digital-sovereignty
 resolution: via-product
 url: https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/IT-Grundschutz/it-grundschutz_node.html
 owner: ralvares

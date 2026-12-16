@@ -1,4 +1,5 @@
 import {
+  Button,
   Card,
   CardBody,
   CardFooter,
@@ -10,20 +11,24 @@ import {
   Gallery,
   GalleryItem,
   Label,
+  LabelGroup,
   PageSection,
   SearchInput,
   Stack,
   StackItem,
   Title,
 } from '@patternfly/react-core';
+import { CheckCircleIcon } from '@patternfly/react-icons';
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useApp } from '../lib/context';
+import { useReadiness } from '../lib/readiness';
 import { isEffectiveSegment, orderTracksForSegment } from '../lib/resolution';
 import { strings } from '../strings';
 
 export function TracksPage() {
   const { catalog, filters, setSegment, buildHref } = useApp();
+  const { learnedTracks } = useReadiness();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
 
@@ -47,18 +52,32 @@ export function TracksPage() {
                 <p>{strings.tracks.heroSubtitle}</p>
               </Content>
             </StackItem>
-            <StackItem className="spk-hero-search">
-              <SearchInput
-                aria-label={strings.search.label}
-                placeholder={strings.search.placeholder}
-                value={query}
-                onChange={(_e, val) => setQuery(val)}
-                onClear={() => setQuery('')}
-                onSearch={(_e, val) => {
-                  const trimmed = val.trim();
-                  if (trimmed) navigate(buildHref('/search', { q: trimmed }));
-                }}
-              />
+            <StackItem>
+              <Flex spaceItems={{ default: 'spaceItemsMd' }} alignItems={{ default: 'alignItemsCenter' }} flexWrap={{ default: 'wrap' }}>
+                <FlexItem className="spk-hero-search" style={{ flex: '1 1 360px' }}>
+                  <SearchInput
+                    aria-label={strings.search.label}
+                    placeholder={strings.search.placeholder}
+                    value={query}
+                    onChange={(_e, val) => setQuery(val)}
+                    onClear={() => setQuery('')}
+                    onSearch={(_e, val) => {
+                      const trimmed = val.trim();
+                      if (trimmed) navigate(buildHref('/search', { q: trimmed }));
+                    }}
+                  />
+                </FlexItem>
+                <FlexItem>
+                  <Button variant="primary" component={(props) => <Link {...props} to={buildHref('/prep')} />}>
+                    {strings.home.prepCardCta}
+                  </Button>
+                </FlexItem>
+                <FlexItem>
+                  <Button variant="secondary" component={(props) => <Link {...props} to={buildHref('/practice')} />}>
+                    {strings.home.practiceCardCta}
+                  </Button>
+                </FlexItem>
+              </Flex>
             </StackItem>
           </Stack>
         </div>
@@ -117,6 +136,7 @@ export function TracksPage() {
               <Gallery hasGutter minWidths={{ default: '310px' }}>
                 {orderedTracks.map((track) => {
                   const isFeatured = Boolean(effSeg && track.featured_for?.includes(effSeg));
+                  const isReady = learnedTracks.includes(track.id);
                   return (
                     <GalleryItem key={track.id}>
                       <Card
@@ -141,17 +161,24 @@ export function TracksPage() {
                               <strong>{track.name}</strong>
                             </FlexItem>
                             <FlexItem>
-                              {isFeatured && (
-                                <Label isCompact color="blue" style={{ marginRight: 'var(--pf-t--global--spacer--xs)' }}>
-                                  {strings.tracks.featuredBadge}
+                              <LabelGroup>
+                                {isReady && (
+                                  <Label isCompact color="green" icon={<CheckCircleIcon />}>
+                                    {strings.common.markedReady}
+                                  </Label>
+                                )}
+                                {isFeatured && (
+                                  <Label isCompact color="blue">
+                                    {strings.tracks.featuredBadge}
+                                  </Label>
+                                )}
+                                <Label isCompact variant="outline">
+                                  {track.question_count}{' '}
+                                  {track.question_count === 1
+                                    ? strings.tracks.questionCountSingular
+                                    : strings.tracks.questionsCountSuffix}
                                 </Label>
-                              )}
-                              <Label isCompact variant="outline">
-                                {track.question_count}{' '}
-                                {track.question_count === 1
-                                  ? strings.tracks.questionCountSingular
-                                  : strings.tracks.questionsCountSuffix}
-                              </Label>
+                              </LabelGroup>
                             </FlexItem>
                           </Flex>
                         </CardFooter>

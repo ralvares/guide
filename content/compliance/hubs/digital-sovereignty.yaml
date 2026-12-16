@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../../schemas/hub.schema.json
+name: Digital sovereignty, jurisdictional control & portability
+summary: >-
+  Guarantee legal, operational, cryptographic and technological control over data, keys, operations, telemetry
+  and workload exit portability across sovereign and air-gapped environments.
+nist_pivot:
+  - SC-7
+  - SC-12
+  - CP-2
+owner: ralvares
+status: draft

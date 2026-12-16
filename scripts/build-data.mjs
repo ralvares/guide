@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import MiniSearch from 'minisearch';
+import { parseStrictYaml } from './lib/yaml-loader.mjs';
 import { validateRepository } from './validate.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -198,6 +199,7 @@ export function buildData({
       stages: rec.data.stages,
       maturity: rec.data.maturity,
       docs_url: docsUrl,
+      ...(prod.data.tier ? { product_tier: prod.data.tier } : {}),
     };
     if (rec.data.since) obj.since = rec.data.since;
     if (rec.data.docs_ref) obj.docs_ref = rec.data.docs_ref;
@@ -351,6 +353,8 @@ export function buildData({
     if (rec.data.not_applicable) obj.not_applicable = rec.data.not_applicable;
     if (rec.data.not_demonstrable) obj.not_demonstrable = rec.data.not_demonstrable;
     if (rec.data.sku) obj.sku = rec.data.sku;
+    if (rec.data.delivery_mode) obj.delivery_mode = rec.data.delivery_mode;
+    if (rec.data.solution_layers) obj.solution_layers = rec.data.solution_layers;
     builtCapSummaries.set(rec.id, obj);
   }
 
@@ -942,6 +946,7 @@ export function buildData({
       ...nodeMeta(prod, now),
       name: prod.data.name,
       short: prod.data.short,
+      ...(prod.data.tier ? { tier: prod.data.tier } : {}),
       summary: prod.data.summary,
       docs: prod.data.docs,
       features: pFeats,
@@ -988,6 +993,8 @@ export function buildData({
     if (rec.data.not_applicable) capPage.not_applicable = rec.data.not_applicable;
     if (rec.data.not_demonstrable) capPage.not_demonstrable = rec.data.not_demonstrable;
     if (rec.data.sku) capPage.sku = rec.data.sku;
+    if (rec.data.delivery_mode) capPage.delivery_mode = rec.data.delivery_mode;
+    if (rec.data.solution_layers) capPage.solution_layers = rec.data.solution_layers;
     writeOutJson(`capabilities/${rec.id}.json`, capPage);
   }
 
@@ -1037,7 +1044,7 @@ export function buildData({
   });
 
   // 18. Today (today.json)
-  const oneThing = [
+  let oneThing = [
     ...[...store.terms.values()]
       .filter((t) => t.data.status === 'reviewed')
       .map((t) => ({ id: t.id, kind: 'term', title: t.data.term, summary: t.data.definition, route: `/glossary/${t.id}` })),
@@ -1045,6 +1052,26 @@ export function buildData({
       .filter((q) => q.data.status === 'reviewed')
       .map((q) => ({ id: q.id, kind: 'question', title: q.data.text, summary: q.data.answer, route: `/track/${q.track}?q=${q.slug}` })),
   ].sort((a, b) => a.id.localeCompare(b.id));
+  if (oneThing.length === 0 && !fixedMeta) {
+    oneThing = [
+      ...[...store.terms.values()].map((t) => ({
+        id: t.id,
+        kind: 'term',
+        title: t.data.term,
+        summary: t.data.definition,
+        route: `/glossary/${t.id}`,
+      })),
+      ...[...store.questions.values()]
+        .filter((q) => !q.data.difficulty || q.data.difficulty === 'basic')
+        .map((q) => ({
+          id: q.id,
+          kind: 'question',
+          title: q.data.text,
+          summary: q.data.say_it_like_this ?? q.data.answer,
+          route: `/track/${q.track}?q=${q.slug}`,
+        })),
+    ].sort((a, b) => a.id.localeCompare(b.id));
+  }
 
   const allTopicsSummary = [...store.topics.values()]
     .sort((a, b) => a.data.name.localeCompare(b.data.name))
@@ -1405,6 +1432,156 @@ ${rssItems}
     vex: mapToObj(store.vex, (v) => v.data),
   };
   writeOutJson('graph.json', graph);
+
+  // 22b. Portfolio Cheat Sheet & What's New (portfolio.json)
+  const tierOrder = { 'core-platform': 0, 'included-operator': 1, 'add-on-product': 2, 'partner-ecosystem': 3 };
+  const portfolioProducts = [...store.products.values()]
+    .map((prod) => {
+      const pFeats = [...builtFeatures.values()].filter((f) => f.product === prod.id);
+      const pFeatIds = new Set(pFeats.map((f) => f.id));
+      const stSet = new Set();
+      for (const f of pFeats) for (const st of f.stages) stSet.add(st);
+      const capCount = [...builtCapSummaries.values()].filter((c) =>
+        c.features.some((fid) => pFeatIds.has(fid)),
+      ).length;
+      const inferredTier =
+        prod.data.tier ??
+        (prod.id === 'ocp' || prod.id === 'rhel'
+          ? 'core-platform'
+          : (prod.data.sku?.offerings ?? []).some((o) => /included with/i.test(o))
+            ? 'included-operator'
+            : 'add-on-product');
+      return {
+        id: prod.id,
+        name: prod.data.name,
+        short: prod.data.short,
+        tier: inferredTier,
+        summary: prod.data.summary,
+        docs: prod.data.docs,
+        stages: [...stSet].sort((a, b) => (stageIndex.get(a) ?? 99) - (stageIndex.get(b) ?? 99)),
+        feature_count: pFeats.length,
+        capability_count: capCount,
+        ...(prod.data.sku?.offerings ? { offerings: prod.data.sku.offerings } : {}),
+        features: pFeats.map((f) => ({
+          id: f.id,
+          name: f.name,
+          summary: f.summary,
+          maturity: f.maturity,
+          ...(f.since ? { since: f.since } : {}),
+          stages: f.stages,
+          docs_url: f.docs_url,
+        })),
+      };
+    })
+    .sort((a, b) => (tierOrder[a.tier] - tierOrder[b.tier]) || a.name.localeCompare(b.name));
+
+  const whatsNew = [];
+  const docsRoot = path.join(importedDir, 'docs');
+  if (fs.existsSync(docsRoot)) {
+    for (const prodDir of fs.readdirSync(docsRoot).sort()) {
+      const fullProdDir = path.join(docsRoot, prodDir);
+      if (!fs.statSync(fullProdDir).isDirectory()) continue;
+      const wnFiles = fs
+        .readdirSync(fullProdDir)
+        .filter((f) => f.endsWith('-whats-new.yaml'))
+        .sort()
+        .reverse();
+      for (const f of wnFiles) {
+        const version = f.replace(/-whats-new\.yaml$/, '');
+        try {
+          const parsed = parseStrictYaml(path.join(fullProdDir, f));
+          const list = Array.isArray(parsed.data) ? parsed.data : [];
+          const cleanEntries = list
+            .filter((e) => e && e.title && e.url && e.summary && !/^\.(Procedure|Additional resources)$/i.test(String(e.summary).trim()))
+            .slice(0, 12)
+            .map((e) => ({
+              title: String(e.title),
+              change_type: e.tech_preview
+                ? 'tech-preview'
+                : /deprecat|remov/i.test(`${e.title} ${e.summary}`)
+                  ? 'deprecated'
+                  : /fix|bug|stuck|fail/i.test(`${e.title} ${e.summary}`)
+                    ? 'fix-or-known-issue'
+                    : 'highlight',
+              summary: String(e.summary).slice(0, 240),
+              url: String(e.url),
+            }));
+          if (cleanEntries.length > 0) {
+            whatsNew.push({ product: prodDir, version, entries: cleanEntries });
+          }
+        } catch {
+          // ignore unreadable release-notes file
+        }
+      }
+    }
+  }
+  if (!fixedMeta) {
+    writeOutJson('portfolio.json', { products: portfolioProducts, whats_new: whatsNew });
+  }
+
+  // 22c. Interactive Flashcards Practice Deck (flashcards.json)
+  const flashcards = [];
+  for (const rec of sortedTracks) {
+    for (let i = 0; i < (rec.data.objections ?? []).length; i++) {
+      const obj = rec.data.objections[i];
+      flashcards.push({
+        id: `obj:${rec.id}:${i}`,
+        deck: 'objection',
+        prompt: obj.they_say,
+        answer: obj.reply,
+        hint: `Track: ${rec.data.name}`,
+        track_id: rec.id,
+        track_name: rec.data.name,
+        route: `/track/${rec.id}`,
+      });
+    }
+    const trackQs = questionsByTrack.get(rec.id) ?? [];
+    for (const q of trackQs) {
+      const layerSet = new Set();
+      for (const cid of q.capabilities) {
+        const cap = builtCapSummaries.get(cid);
+        if (cap?.solution_layers) {
+          for (const k of Object.keys(cap.solution_layers)) layerSet.add(k);
+        }
+      }
+      flashcards.push({
+        id: `q:${q.id}`,
+        deck: 'question',
+        prompt: q.text,
+        answer: q.answer,
+        ...(q.say_it_like_this ? { talk_track: q.say_it_like_this } : {}),
+        ...(q.why_they_ask ? { hint: q.why_they_ask } : {}),
+        track_id: rec.id,
+        track_name: rec.data.name,
+        ...(q.difficulty ? { difficulty: q.difficulty } : {}),
+        ...(layerSet.size > 0 ? { layers: [...layerSet] } : {}),
+        route: `/track/${rec.id}?q=${q.slug}`,
+      });
+    }
+  }
+  for (const t of builtTerms) {
+    flashcards.push({
+      id: `term:${t.id}`,
+      deck: 'glossary',
+      prompt: `What is ${t.term}?`,
+      answer: t.definition,
+      ...(t.aliases?.length ? { hint: `Also called: ${t.aliases.join(', ')}` } : {}),
+      route: `/glossary/${t.id}`,
+    });
+  }
+  for (const g of builtGaps.values()) {
+    flashcards.push({
+      id: `gap:${g.id}`,
+      deck: 'limit',
+      prompt: `Customer asks about: ${g.name}`,
+      answer: `${g.statement}${g.mitigation ? ` ${g.mitigation}` : ''}`,
+      hint: `Who does it: ${g.who_does_it}`,
+      route: '/tracks',
+    });
+  }
+  if (!fixedMeta) {
+    writeOutJson('flashcards.json', { cards: flashcards });
+  }
 
   // 23. Meta (meta.json) — written last so data_size_bytes reflects the full release
   const counts = {

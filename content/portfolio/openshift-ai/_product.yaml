@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Red Hat OpenShift AI
+short: OpenShift AI
+tier: add-on-product
+summary: >-
+  Enterprise AI/ML platform on OpenShift for sovereign model hosting, fine-tuning, Model Registry governance,
+  Confidential GPUs and TrustyAI safety guardrails.
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest
+sku:
+  offerings:
+    - Red Hat OpenShift AI
+owner: ralvares
+status: draft

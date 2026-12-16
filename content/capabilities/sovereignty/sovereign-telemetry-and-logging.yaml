@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: In-jurisdiction telemetry, logs, backups & local identity
+concept: >-
+  One of the most common sovereignty audit failures is "silent data leakage": workloads sit in-country, while
+  logs, metrics, SSO logins or backups quietly stream to overseas SaaS tools.
+delivery_mode: architecture
+solution_layers:
+  process: >-
+    Audit every SaaS integration (APM, logging, SIEM, IdP, backup targets) during architecture review to
+    confirm zero cross-border metadata transfers.
+  architecture: >-
+    Terminate authentication, log aggregation, monitoring and backup storage strictly inside the sovereign
+    network boundary.
+  platform: >-
+    OpenShift disables external Insights telemetry in sovereign/disconnected mode and routes API/app logs
+    locally via OpenShift Logging.
+  products: >-
+    Red Hat build of Keycloak delivers sovereign on-prem SSO/MFA, while ACM manages the cluster fleet from an
+    in-country hub.
+features:
+  - ocp/disconnected-oc-mirror
+  - openshift-logging/log-forwarding
+  - keycloak/enterprise-sso-oidc
+  - acm/governance-policy-distribution
+hubs:
+  - hub: digital-sovereignty
+    coverage: full
+  - hub: audit-and-logging
+    coverage: full
+outcomes:
+  risk: Closes hidden compliance leaks where logs, identity tokens or cluster telemetry cross national borders.
+  metric: Verified egress firewall and log-forwarding configuration showing zero unapproved outbound SaaS flows.
+  effort: Straightforward architectural checklist during cluster bootstrap and day-2 onboarding.
+  money: Eliminates surprise cross-border data-egress fees and emergency post-audit re-architecture.
+tags:
+  - sovereignty
+  - compliance
+owner: ralvares
+status: draft

@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Cluster-wide network guardrails
-concept: Layer AdminNetworkPolicy perimeter rules that app teams cannot override on top of namespace NetworkPolicies and
-  a BaselineAdminNetworkPolicy default-deny posture.
+concept: >-
+  Layer AdminNetworkPolicy perimeter rules that app teams cannot override on top of namespace NetworkPolicies
+  and a BaselineAdminNetworkPolicy default-deny posture.
 features:
   - ocp/admin-network-policy
 hubs:
@@ -24,3 +25,7 @@ tags:
   - zero-trust
 owner: ralvares
 status: draft
+delivery_mode: platform
+solution_layers:
+  platform: Delivered natively with OpenShift and included operators (OpenShift).
+  partners: Check the honest limits below for areas handled by customer processes or ecosystem partners.

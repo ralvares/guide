@@ -368,6 +368,37 @@
                 "minLength": 1
               }
             }
+          },
+          "delivery_mode": {
+            "type": "string",
+            "enum": [
+              "process",
+              "architecture",
+              "platform",
+              "product",
+              "hybrid"
+            ]
+          },
+          "solution_layers": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "process": {
+                "type": "string"
+              },
+              "architecture": {
+                "type": "string"
+              },
+              "platform": {
+                "type": "string"
+              },
+              "products": {
+                "type": "string"
+              },
+              "partners": {
+                "type": "string"
+              }
+            }
           }
         }
       }

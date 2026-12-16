@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Kubernetes API and secret access detection
-concept: Detect interactive pod exec, attach, port-forward, oc debug node, secret reads and RBAC modifications via
+concept: >-
+  Detect interactive pod exec, attach, port-forward, oc debug node, secret reads and RBAC modifications via
   runtime policies and Kubernetes API audit logs.
 features:
   - rhacs/runtime-policies
@@ -23,3 +24,7 @@ labs:
   - advanced-audit-logs-threat-detection
 owner: ralvares
 status: draft
+delivery_mode: hybrid
+solution_layers:
+  platform: Delivered natively with OpenShift and included operators (OpenShift).
+  products: Delivered via Red Hat add-on security products (ACS).

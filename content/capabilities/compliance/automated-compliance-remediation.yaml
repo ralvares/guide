@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Automated compliance remediation
-concept: Apply Compliance Operator platform and MachineConfig node remediations on demand or automatically within
+concept: >-
+  Apply Compliance Operator platform and MachineConfig node remediations on demand or automatically within
   planned maintenance windows.
 features:
   - compliance-operator/automated-remediation
@@ -18,3 +19,6 @@ labs:
   - compliance-operator-tailoring-profile
 owner: ralvares
 status: draft
+delivery_mode: platform
+solution_layers:
+  platform: Delivered natively with OpenShift and included operators (Compliance Operator).

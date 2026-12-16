@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Red Hat OpenShift Virtualization
+short: OpenShift Virt
+tier: included-operator
+summary: >-
+  Runs traditional virtual machines alongside containers on OpenShift with shared RBAC, User-Defined Networks,
+  encrypted VM disks and unified backup.
+upstream:
+  - KubeVirt
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/index
+sku:
+  offerings:
+    - Included with Red Hat OpenShift Container Platform
+owner: ralvares
+status: draft

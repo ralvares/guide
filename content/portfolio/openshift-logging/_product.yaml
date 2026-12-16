@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Red Hat OpenShift Logging
+short: OpenShift Logging
+tier: included-operator
+summary: >-
+  Collects, filters and forwards OpenShift API audit, infrastructure and application logs reliably to
+  in-jurisdiction SIEMs and local log stores.
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/logging/index
+sku:
+  offerings:
+    - Included with Red Hat OpenShift Container Platform
+owner: ralvares
+status: draft

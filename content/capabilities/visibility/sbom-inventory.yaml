@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: SBOM inventory
-concept: Store and index SPDX and CycloneDX Software Bills of Materials for every application and image, linking
+concept: >-
+  Store and index SPDX and CycloneDX Software Bills of Materials for every application and image, linking
   declared packages directly to CVEs and vendor advisories.
 features:
   - tpa/vex-analysis
@@ -11,7 +12,9 @@ hubs:
   - hub: supply-chain-integrity
     coverage: partial
 outcomes:
-  risk: Turns opaque container images into searchable bills of materials ready for zero-day triage and EU CRA audits.
+  risk: >-
+    Turns opaque container images into searchable bills of materials ready for zero-day triage and EU CRA
+    audits.
   metric: Time to answer whether an organization uses a newly vulnerable library.
   effort: Ingests SBOMs directly from CI pipelines.
   money: Avoids emergency manual audits across hundreds of development teams.
@@ -21,3 +24,6 @@ labs:
   - shift-left-cicd-scanning-signing
 owner: ralvares
 status: draft
+delivery_mode: product
+solution_layers:
+  products: Delivered via Red Hat add-on security products (TPA).

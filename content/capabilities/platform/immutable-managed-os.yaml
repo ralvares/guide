@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Immutable, managed host OS
-concept: Run cluster nodes on read-only, container-optimized Red Hat Enterprise Linux CoreOS updated atomically through
-  cluster update channels.
+concept: >-
+  Run cluster nodes on read-only, container-optimized Red Hat Enterprise Linux CoreOS updated atomically
+  through cluster update channels.
 features:
   - ocp/rhcos-immutable-os
   - ocp/update-channels
@@ -19,3 +20,7 @@ mitigates:
   - T1611
 owner: ralvares
 status: draft
+delivery_mode: platform
+solution_layers:
+  platform: Delivered natively with OpenShift and included operators (OpenShift).
+  partners: Check the honest limits below for areas handled by customer processes or ecosystem partners.

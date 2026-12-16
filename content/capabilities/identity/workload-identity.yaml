@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Workload identity (SPIFFE/SPIRE)
-concept: Issue short-lived, cryptographically attested SPIFFE identities to workloads and AI agents at runtime so
+concept: >-
+  Issue short-lived, cryptographically attested SPIFFE identities to workloads and AI agents at runtime so
   services authenticate without static secrets.
 features:
   - ztwim/spiffe-workload-identity
@@ -23,3 +24,6 @@ tags:
   - secrets
 owner: ralvares
 status: draft
+delivery_mode: platform
+solution_layers:
+  platform: Delivered natively with OpenShift and included operators (ZTWIM).

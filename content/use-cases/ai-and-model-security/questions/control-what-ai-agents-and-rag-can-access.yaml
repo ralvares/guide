@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do we stop an AI agent or RAG pipeline from accessing data or APIs it should not touch?
+answer: >-
+  Never give AI agents blanket admin keys. Assign each agent a short-lived cryptographic identity via ZTWIM
+  (SPIFFE), restrict which downstream APIs it may call using Service Mesh L7 AuthorizationPolicies, enforce
+  document-level permissions in your RAG store, and require human approval for high-impact actions.
+capabilities:
+  - ai-inference-guardrails-and-rag
+  - workload-identity
+intent: how-to-roll-out
+why_they_ask: >-
+  Agentic AI workflows with MCP tools can execute real actions across enterprise APIs if permissions are too
+  broad.
+say_it_like_this: >-
+  Treat every AI agent like a junior contractor: give it a short-lived badge, restrict which doors it can open
+  at Layer 7, and require a human sign-off for risky actions.
+variants:
+  - agentic AI security least privilege
+  - MCP tool security OpenShift
+  - RAG authorization security
+difficulty: intermediate
+owner: ralvares
+status: draft

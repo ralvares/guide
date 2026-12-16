@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Sovereign enterprise OIDC/SAML SSO & MFA
+summary: >-
+  Provides on-premises or in-country identity brokering, MFA and group claims for OpenShift, RHACS, ACM and
+  Developer Hub with zero dependency on foreign cloud IdPs.
+stages:
+  - platform
+  - runtime
+maturity: ga
+since: '24.0'
+docs: https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/latest
+owner: ralvares
+status: draft

@@ -339,6 +339,15 @@
                 "minLength": 1
               }
             }
+          },
+          "product_tier": {
+            "type": "string",
+            "enum": [
+              "core-platform",
+              "included-operator",
+              "add-on-product",
+              "partner-ecosystem"
+            ]
           }
         }
       }
@@ -368,6 +377,15 @@
           }
         }
       }
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "core-platform",
+        "included-operator",
+        "add-on-product",
+        "partner-ecosystem"
+      ]
     }
   }
 }

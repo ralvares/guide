@@ -8,6 +8,8 @@ import {
   Content,
   Flex,
   FlexItem,
+  Gallery,
+  GalleryItem,
   Label,
   LabelGroup,
   List,
@@ -29,6 +31,7 @@ import { MarkdownText } from '../components/MarkdownText';
 import { NodeMetaBar } from '../components/NodeMetaBar';
 import { useApp } from '../lib/context';
 import { buildSuggestIssueUrl, loadToday } from '../lib/data';
+import { useReadiness } from '../lib/readiness';
 import { strings } from '../strings';
 import type { BuiltToday } from '../types/generated';
 
@@ -40,6 +43,7 @@ function heatColor(heat: 'high' | 'medium' | 'low'): LabelProps['color'] {
 
 export function TodayPage() {
   const { meta, catalog, filters, buildHref } = useApp();
+  const { learnedTracks, masteredCards } = useReadiness();
   const navigate = useNavigate();
   const [today, setToday] = useState<BuiltToday | null>(null);
   const [loading, setLoading] = useState(true);
@@ -96,18 +100,85 @@ export function TodayPage() {
     <>
       <PageSection className="spk-page-header">
         <div className="spk-container">
-          <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsCenter' }} flexWrap={{ default: 'wrap' }}>
-            <FlexItem>
-              <Title headingLevel="h1" size="2xl">
-                {strings.today.heading}
-              </Title>
-            </FlexItem>
-            <FlexItem>
-              <Label variant="outline">
-                {strings.common.built}: {today.built_date}
-              </Label>
-            </FlexItem>
-          </Flex>
+          <Stack hasGutter>
+            <StackItem>
+              <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsFlexStart' }} flexWrap={{ default: 'wrap' }}>
+                <FlexItem>
+                  <Title headingLevel="h1" size="2xl">
+                    {strings.today.heading}
+                  </Title>
+                  <Content>
+                    <p>{strings.home.heroSubtitle}</p>
+                  </Content>
+                </FlexItem>
+                <FlexItem>
+                  <Label variant="outline">
+                    {strings.common.built}: {today.built_date}
+                  </Label>
+                </FlexItem>
+              </Flex>
+            </StackItem>
+
+            <StackItem>
+              <Gallery hasGutter minWidths={{ default: '280px' }}>
+                <GalleryItem>
+                  <Card isCompact isFullHeight className="spk-hero-card">
+                    <CardTitle>{strings.home.learnCardTitle}</CardTitle>
+                    <CardBody>
+                      <Content>
+                        <p>{strings.home.learnCardBody}</p>
+                      </Content>
+                      <Label color="blue" isCompact>
+                        {learnedTracks.length} / {catalog.tracks.length} {strings.home.tracksReadyProgress}
+                      </Label>
+                    </CardBody>
+                    <CardFooter>
+                      <Button variant="primary" component={(props) => <Link {...props} to={buildHref('/tracks')} />}>
+                        {strings.home.learnCardCta}
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                </GalleryItem>
+
+                <GalleryItem>
+                  <Card isCompact isFullHeight className="spk-hero-card">
+                    <CardTitle>{strings.home.prepCardTitle}</CardTitle>
+                    <CardBody>
+                      <Content>
+                        <p>{strings.home.prepCardBody}</p>
+                      </Content>
+                    </CardBody>
+                    <CardFooter>
+                      <Button variant="secondary" component={(props) => <Link {...props} to={buildHref('/prep')} />}>
+                        {strings.home.prepCardCta}
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                </GalleryItem>
+
+                <GalleryItem>
+                  <Card isCompact isFullHeight className="spk-hero-card">
+                    <CardTitle>{strings.home.practiceCardTitle}</CardTitle>
+                    <CardBody>
+                      <Content>
+                        <p>{strings.home.practiceCardBody}</p>
+                      </Content>
+                      {masteredCards.length > 0 && (
+                        <Label color="green" isCompact>
+                          {masteredCards.length} {strings.home.cardsMasteredProgress}
+                        </Label>
+                      )}
+                    </CardBody>
+                    <CardFooter>
+                      <Button variant="secondary" component={(props) => <Link {...props} to={buildHref('/practice')} />}>
+                        {strings.home.practiceCardCta}
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                </GalleryItem>
+              </Gallery>
+            </StackItem>
+          </Stack>
         </div>
       </PageSection>
 

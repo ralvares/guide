@@ -1,13 +1,16 @@
 # yaml-language-server: $schema=../../../schemas/product.schema.json
 name: Compliance Operator for Red Hat OpenShift
 short: Compliance Operator
-summary: Automates platform and node compliance benchmark scanning, tailoring, custom CEL rules and MachineConfig remediations.
+summary: >-
+  Automates platform and node compliance benchmark scanning, tailoring, custom CEL rules and MachineConfig
+  remediations.
 upstream:
   - ComplianceAsCode
   - OpenSCAP
-docs: https://docs.okd.io/4.20/security/compliance_operator/co-scans/compliance-operator-supported-profiles.html
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/compliance-operator
 sku:
   offerings:
     - Included with Red Hat OpenShift Container Platform
 owner: ralvares
 status: draft
+tier: included-operator

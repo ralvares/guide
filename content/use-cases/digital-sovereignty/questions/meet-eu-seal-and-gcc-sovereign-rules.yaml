@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How does this map to EU Cloud Sovereignty (SEAL), UAE National Cloud Policy, Saudi SAMA/CST and Qatar NIA?
+answer: >-
+  Every one of those frameworks asks for tiered data classification, local residency for workloads and logs,
+  customer-controlled encryption keys and operational autonomy. Our sovereignty capabilities map cleanly to
+  those shared controls while keeping legal classification and local hosting transparent.
+capabilities:
+  - sovereign-governance-and-portability
+  - disconnected-airgapped-operations
+  - sovereign-key-and-data-control
+intent: compliance
+why_they_ask: EMEA and GCC customers face overlapping sovereign cloud regulations with strict classification tiers.
+say_it_like_this: >-
+  Whether your auditor cites EU SEAL, UAE National Cloud Policy v2.0, SAMA/CST or Qatar CRA, the architecture
+  checklist is the same: classify data first, keep keys and telemetry local, and avoid proprietary lock-in.
+variants:
+  - UAE sovereign cloud OpenShift
+  - SAMA SDAIA CST Kubernetes sovereignty
+  - EU SEAL compliance OpenShift
+difficulty: intermediate
+owner: ralvares
+status: draft

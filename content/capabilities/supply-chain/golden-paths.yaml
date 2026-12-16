@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Security golden paths for developers
-concept: Give developers self-service software templates with scanning, signing, SBOM generation and policy checks
+concept: >-
+  Give developers self-service software templates with scanning, signing, SBOM generation and policy checks
   pre-wired so secure delivery is the fastest path.
 features:
   - rhdh/security-golden-paths
@@ -16,3 +17,7 @@ gaps:
   - app-code-sast-dast
 owner: ralvares
 status: draft
+delivery_mode: product
+solution_layers:
+  products: Delivered via Red Hat add-on security products (Developer Hub).
+  partners: Check the honest limits below for areas handled by customer processes or ecosystem partners.

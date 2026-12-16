@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do we safely share expensive GPU clusters across different business units or sensitivity tiers?
+answer: >-
+  Start with architectural segmentation: separate high-classification workloads onto dedicated GPU node pools
+  or Hosted Control Planes, enforce strict RBAC, SCC and User-Defined Networks between namespaces, and add
+  Confidential GPUs where hardware memory isolation is mandatory.
+capabilities:
+  - network-multi-tenancy
+  - confidential-ai-gpu-protection
+intent: how-to-roll-out
+why_they_ask: GPUs are expensive, so organizations want multi-tenant sharing without cross-team data exposure.
+say_it_like_this: >-
+  Match isolation to data sensitivity: namespaces and UDN for internal teams, dedicated GPU node pools or
+  Hosted Control Planes for regulated boundaries, and Confidential GPUs for crown-jewel workloads.
+variants:
+  - multi-tenant GPU security OpenShift
+  - isolate AI workloads between teams
+difficulty: intermediate
+owner: ralvares
+status: draft

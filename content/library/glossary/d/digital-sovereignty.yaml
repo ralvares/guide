@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Digital Sovereignty
+aliases:
+  - Sovereign Cloud
+  - Operational Sovereignty
+definition: >-
+  Maintaining verifiable control over your data and encryption keys (Data), day-2 running and offline
+  resilience (Operational), freedom from proprietary vendor lock-in (Technological), and software supply-chain
+  trust (Assurance) — far more than just putting servers inside a country.
+see_also:
+  - byok-hyok
+  - air-gapped
+  - confidential-computing
+owner: ralvares
+status: draft

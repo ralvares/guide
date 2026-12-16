@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: AI model provenance, signing & vetted Model Registry
+concept: >-
+  Treat AI models like production software — never let teams pull unvetted weights off the internet. Track
+  model origin and datasets in a Model Registry, package as signed OCI ModelCars, and block unsigned models at
+  deploy time.
+delivery_mode: hybrid
+solution_layers:
+  process: >-
+    Establish an AI model approval gate reviewing model license, training data provenance, bias evaluations
+    and safe serialization formats (avoiding untrusted pickle files).
+  architecture: >-
+    Mirror approved models as OCI ModelCar images inside your private Quay registry instead of downloading
+    directly from public hubs at runtime.
+  products: >-
+    OpenShift AI Model Registry tracks approved versions, RHTAS cryptographically signs model artifacts, and
+    RHACS blocks unsigned models at admission.
+features:
+  - openshift-ai/model-registry-provenance
+  - tas/keyless-sigstore-signing
+  - rhacs/signature-verification
+  - quay/disconnected-mirroring
+hubs:
+  - hub: ai-governance
+    coverage: full
+  - hub: supply-chain-integrity
+    coverage: full
+outcomes:
+  risk: Stops poisoned, backdoored or legally non-compliant AI models from reaching production.
+  metric: >-
+    100% of deployed AI models traced to an approved Model Registry entry with verified cryptographic
+    signatures.
+  effort: Reuses the exact same Sigstore/OCI signing workflow your DevSecOps team already runs for containers.
+  money: Avoids buying a disconnected point tool by unifying container and AI model supply-chain security.
+tags:
+  - ai-workloads
+  - supply-chain
+owner: ralvares
+status: draft

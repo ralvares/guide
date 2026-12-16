@@ -1,14 +1,18 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Signing and provenance
-concept: Cryptographically sign container images and build attestations using pipeline identity (keyless Sigstore) so
+concept: >-
+  Cryptographically sign container images and build attestations using pipeline identity (keyless Sigstore) so
   tampering or rogue builds are provably detected.
 features:
   - tas/keyless-sigstore-signing
+  - openshift-pipelines/tekton-chains
 hubs:
   - hub: supply-chain-integrity
     coverage: full
 outcomes:
-  risk: Proves every artifact came from an authorized CI pipeline without managing long-lived signing keys on laptops.
+  risk: >-
+    Proves every artifact came from an authorized CI pipeline without managing long-lived signing keys on
+    laptops.
   metric: Share of production images signed with verified build provenance.
   effort: Keyless OIDC signing integrated into CI pipelines.
   money: Eliminates manual signing key rotation and HSM key-management overhead.
@@ -21,3 +25,12 @@ tags:
   - supply-chain
 owner: ralvares
 status: draft
+delivery_mode: hybrid
+solution_layers:
+  process: >-
+    Mandate that production artifacts can only be built by hardened CI pipelines — never from a developer
+    laptop.
+  platform: OpenShift Pipelines with Tekton Chains automatically generates SLSA provenance attestations during build.
+  products: >-
+    Red Hat Trusted Artifact Signer (Sigstore) signs artifacts keylessly with short-lived OIDC identities and
+    logs them in an immutable Rekor transparency log.

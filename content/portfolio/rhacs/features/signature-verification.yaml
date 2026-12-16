@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Deploy-time Cosign/Sigstore signature verification
+summary: >-
+  Verifies cryptographic container image signatures against trusted public keys or private RHTAS/Sigstore
+  authorities at deploy time and blocks unsigned or tampered workloads.
+stages:
+  - deploy
+maturity: ga
+since: '4.0'
+docs_ref: rhacs-5.0:operating/verify-image-signatures
+owner: ralvares
+status: draft

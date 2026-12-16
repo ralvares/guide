@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Everyone talks about "digital sovereignty" — what does it actually mean in plain English?
+answer: >-
+  Digital sovereignty means you stay in full control of four things: your data and keys (Data), how you run
+  and patch systems (Operational), your freedom to move without lock-in (Technological), and your ability to
+  verify the software you trust (Assurance). It starts with legal and architectural choices, then uses an open
+  platform like OpenShift to execute them anywhere.
+capabilities:
+  - sovereign-governance-and-portability
+  - sovereign-key-and-data-control
+intent: what-is-it
+why_they_ask: >-
+  Customers hear "sovereignty" from every vendor and want a clear, jargon-free framework they can explain to
+  their board.
+say_it_like_this: >-
+  Think of sovereignty as four controls: where data and keys live, who runs the systems, freedom to move
+  without lock-in, and proof the software has not been tampered with.
+variants:
+  - explain digital sovereignty simply
+  - what are the 4 pillars of sovereignty
+  - difference between data residency and sovereignty
+difficulty: basic
+audiences:
+  ciso: >-
+    Frame sovereignty as verifiable control across Data, Operations, Technology and Assurance — reducing both
+    geopolitical and vendor concentration risk.
+  risk-compliance: >-
+    Map directly to EU Cloud Sovereignty (SEAL), DORA exit requirements, UAE National Cloud Security Policy
+    and SAMA/CST data tiers.
+owner: ralvares
+status: draft

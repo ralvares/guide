@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Virtual machine isolation, encrypted disks & UDN
+summary: >-
+  Isolates legacy VMs on OpenShift with hardware virtualization, User-Defined Networks, encrypted persistent
+  volumes and RBAC without needing a separate hypervisor silo.
+stages:
+  - platform
+  - runtime
+maturity: ga
+since: '4.14'
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/index
+owner: ralvares
+status: draft

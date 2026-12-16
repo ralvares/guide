@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Air-Gapped / Disconnected (DDIL)
+aliases:
+  - Air-gap
+  - Disconnected
+  - DDIL
+definition: >-
+  An environment completely cut off from the public internet (or operating with Disconnected, Intermittent,
+  Low-bandwidth links). Updates, container images and CVE feeds enter only through controlled local mirrors
+  such as oc-mirror and private Red Hat Quay.
+see_also:
+  - digital-sovereignty
+owner: ralvares
+status: draft

@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: TrustyAI & FMS safety guardrails
+summary: >-
+  Inspects LLM prompts and responses in the inference path for PII leakage, toxicity, bias and policy
+  violations before answers reach users.
+stages:
+  - runtime
+  - evidence
+maturity: ga
+since: '2.16'
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest
+owner: ralvares
+status: draft

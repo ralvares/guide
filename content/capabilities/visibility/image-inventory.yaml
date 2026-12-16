@@ -1,10 +1,11 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Image inventory
-concept: Track every container image in production and every repository tag stored in enterprise registries so shadow
+concept: >-
+  Track every container image in production and every repository tag stored in enterprise registries so shadow
   registries and stale images are immediately visible.
 features:
   - rhacs/deployment-image-inventory
-  - quay/clair-registry-scanning
+  - quay/disconnected-mirroring
 hubs:
   - hub: asset-inventory
     coverage: full
@@ -19,3 +20,11 @@ labs:
   - trusted-sources-allowed-registries
 owner: ralvares
 status: draft
+delivery_mode: product
+solution_layers:
+  process: >-
+    Maintain an approved registry list so teams cannot pull unvetted images directly from public internet
+    registries.
+  products: >-
+    Red Hat Quay provides your authoritative private/mirrored registry inventory while RHACS tracks every
+    image digest actually deployed across running clusters.

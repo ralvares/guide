@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/product.schema.json
 name: Red Hat Advanced Cluster Management for Kubernetes
 short: ACM
-summary: Multi-cluster governance, policy distribution, drift detection, fleet search and application lifecycle
+summary: >-
+  Multi-cluster governance, policy distribution, drift detection, fleet search and application lifecycle
   management across hybrid clouds.
 upstream:
   - Open Cluster Management
@@ -16,3 +17,4 @@ sku:
     - Red Hat OpenShift Platform Plus
 owner: ralvares
 status: draft
+tier: add-on-product

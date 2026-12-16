@@ -2,8 +2,7 @@
 name: Signature verification at admission
 concept: Block unsigned or tampered container images automatically at Kubernetes admission before pods can schedule.
 features:
-  - rhacs/admission-controller
-  - rhacs/roxctl-ci-scan
+  - rhacs/signature-verification
 hubs:
   - hub: supply-chain-integrity
     coverage: full
@@ -19,3 +18,11 @@ labs:
   - shift-left-cicd-scanning-signing
 owner: ralvares
 status: draft
+delivery_mode: product
+solution_layers:
+  process: >-
+    Require every production release pipeline to sign images and maintain a formal exception process for
+    third-party vendor images.
+  products: >-
+    RHACS Admission Controller verifies Cosign/Sigstore signatures at deploy time and blocks unsigned or
+    tampered images before pods start.

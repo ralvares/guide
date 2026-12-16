@@ -35,3 +35,9 @@
 - key: resilience
   label: Resilience
   description: Declarative rebuild, backup and disaster recovery.
+- key: sovereignty
+  label: Digital sovereignty
+  description: Data, operational, technological and assurance sovereignty plus air-gapped operations.
+- key: ai-security
+  label: AI & model security
+  description: Sovereign AI hosting, model supply-chain provenance, Confidential GPUs and inference guardrails.

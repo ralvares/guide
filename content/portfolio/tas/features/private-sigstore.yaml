@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Private in-cluster Sigstore (Fulcio, Rekor & TSA)
+summary: >-
+  Deploys your own private certificate authority, transparency log and timestamp authority inside your
+  sovereign or air-gapped environment with zero calls to public Sigstore.
+stages:
+  - build
+  - deploy
+  - evidence
+maturity: ga
+since: '1.0'
+docs: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/latest
+owner: ralvares
+status: draft

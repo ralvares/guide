@@ -19,6 +19,7 @@ hubs:
   - audit-and-logging
   - secrets-and-cryptography
   - resilience-and-recovery
+  - digital-sovereignty
 resolution: process
 url: https://csc.gov.ae/
 owner: ralvares

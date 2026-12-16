@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How can we protect proprietary model weights and sensitive prompts while they are loaded in GPU memory?
+answer: >-
+  Use Confidential AI: run inference pods inside OpenShift Confidential Containers on TEE-enabled CPUs and
+  NVIDIA Confidential Computing GPUs, where Trustee verifies both CPU and GPU hardware attestation before
+  releasing the decryption keys for your model weights.
+capabilities:
+  - confidential-ai-gpu-protection
+intent: how-it-works
+why_they_ask: >-
+  High-value fine-tuned models and regulated healthcare/finance inference need data-in-use protection on
+  shared or cloud GPU servers.
+say_it_like_this: >-
+  Standard encryption stops at the disk. Confidential GPUs plus Trustee keep your model weights and live
+  prompts encrypted even inside server and GPU memory.
+variants:
+  - Confidential GPUs OpenShift AI
+  - NVIDIA Confidential Computing Trustee
+  - encrypt AI weights in memory
+difficulty: advanced
+owner: ralvares
+status: draft

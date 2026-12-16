@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Host file integrity monitoring
-concept: Continuously verify critical OS files and binaries across cluster nodes using AIDE-based file integrity scanning.
+concept: >-
+  Continuously verify critical OS files and binaries across cluster nodes using AIDE-based file integrity
+  scanning.
 features:
   - file-integrity-operator/aide-host-integrity
 hubs:
@@ -15,3 +17,6 @@ tags:
   - compliance
 owner: ralvares
 status: draft
+delivery_mode: platform
+solution_layers:
+  platform: Delivered natively with OpenShift and included operators (File Integrity).

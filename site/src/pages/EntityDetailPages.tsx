@@ -32,6 +32,7 @@ import { FeaturesTable } from '../components/FeaturesTable';
 import { MarkdownText } from '../components/MarkdownText';
 import { MaturityLabel } from '../components/MaturityLabel';
 import { NodeMetaBar } from '../components/NodeMetaBar';
+import { SolutionLayersCard } from '../components/SolutionLayersCard';
 import { useApp } from '../lib/context';
 import {
   buildSuggestIssueUrl,
@@ -118,9 +119,17 @@ export function CapabilityDetailPage() {
             </Card>
           </StackItem>
 
-        <StackItem>
-          <FeaturesTable features={cap.features} />
-        </StackItem>
+          {cap.solution_layers && (
+            <StackItem>
+              <SolutionLayersCard layers={cap.solution_layers} deliveryMode={cap.delivery_mode} compact={false} />
+            </StackItem>
+          )}
+
+          {cap.features.length > 0 && (
+            <StackItem>
+              <FeaturesTable features={cap.features} />
+            </StackItem>
+          )}
 
         {cap.outcomes && (
           <StackItem>

@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=../../../schemas/track.schema.json
+order: 13
+name: Digital Sovereignty & Air-Gapped Operations
+quote: We need full control over our data, keys and operations — even completely offline.
+primer: >-
+  Many people think digital sovereignty just means "put our servers in a local data center." In reality,
+  **sovereignty equals control** — like owning the house, holding the only copy of the keys, and being able to
+  run the generator yourself if the grid goes down.
+
+
+  Red Hat breaks digital sovereignty into **four plain-English pillars**: **Data Sovereignty** (you control
+  where data and encryption keys live, even from foreign subpoenas), **Operational Sovereignty** (your local
+  team can run, patch and recover systems — even 100% disconnected from the internet), **Technological
+  Sovereignty** (open-source portability so you are never trapped by one vendor), and **Assurance
+  Sovereignty** (you can inspect and verify every piece of software you run). It is solved across **four
+  layers**: legal & governance process first, sovereign architecture second, built-in OpenShift controls
+  third, and add-on products & local HSM/cloud partners fourth.
+featured_for:
+  - public-sector
+  - fsi
+  - telco
+  - energy-and-utilities
+  - healthcare
+question_order:
+  - what-is-digital-sovereignty-actually
+  - hyperscaler-local-region-enough
+  - run-completely-air-gapped
+  - hold-our-own-encryption-keys-hyok
+  - stop-silent-telemetry-log-leaks
+  - prove-cloud-exit-portability
+  - sovereignty-what-red-hat-does-not-do
+  - meet-eu-seal-and-gcc-sovereign-rules
+gaps:
+  - sovereign-cloud-hosting
+  - hsm-hyok-hardware
+  - confidential-tee-hardware-limits
+labs:
+  - trusted-sources-allowed-registries
+  - audit-forensics-who-did-what
+  - security-compliance-addons-layered-defense
+segment_notes:
+  public-sector: >-
+    Lead with Operational Sovereignty, air-gapped DDIL readiness (oc-mirror + offline ACS/Quay/TAS) and
+    open-source transparency.
+  fsi: >-
+    Connect Technological Sovereignty directly to DORA cloud-exit plans, SAMA/CBUAE sovereign financial cloud
+    rules and HYOK key custody.
+  telco: Highlight disconnected edge/5G core autonomy and zero dependency on external SaaS control planes.
+  energy-and-utilities: >-
+    Emphasize OT/IT air-gapped operation where plants and grids must keep running safely with zero public
+    internet connectivity.
+story:
+  headline: Sovereignty is not a zip code — it is verifiable control over your data, keys, operations and exit path.
+  today: >-
+    Organizations host workloads in a local public cloud region yet still rely on foreign SaaS control planes,
+    cloud-managed KMS keys and proprietary APIs they cannot exit.
+  if_nothing_changes: >-
+    A regulatory audit (EU SEAL, DORA, UAE National Cloud Policy, SAMA) or geopolitical disruption exposes
+    hidden cross-border log leaks, key-custody gaps and impossible cloud lock-in.
+  after: >-
+    OpenShift anchors a consistent open-source platform that runs identically on-prem, in a local sovereign
+    cloud or completely air-gapped — with customer-held keys (HYOK), local Quay/ACS/TAS and zero hidden
+    telemetry.
+discovery:
+  - ask: >-
+      If a regulator asked you to move a critical workload out of your current cloud provider in 90 days,
+      could you actually do it?
+    listen_for: Proprietary PaaS dependencies, hardcoded cloud KMS/IAM, "we have never tested an exit plan"
+    leads_to:
+      - digital-sovereignty/prove-cloud-exit-portability
+  - ask: Where do your cluster logs, vulnerability scans, container registries and SSO logins actually go today?
+    listen_for: Overseas SaaS monitoring, public Docker Hub pulls, foreign cloud IdP dependencies
+    leads_to:
+      - digital-sovereignty/stop-silent-telemetry-log-leaks
+  - ask: >-
+      Do your most sensitive workloads need to operate completely disconnected from the public internet or
+      protect data in use from the hosting provider?
+    listen_for: Defense/critical infrastructure air-gap mandates, HYOK/HSM requirements, Confidential Computing
+    leads_to:
+      - digital-sovereignty/run-completely-air-gapped
+objections:
+  - they_say: Our hyperscaler already has a data center in our country, so we are sovereign.
+    audiences:
+      - ciso
+      - it-director
+      - risk-compliance
+    reply: >-
+      Local servers only solve physical residency. Regulators now ask three harder questions: can a foreign
+      law compel the provider to hand over keys or logs, can you run offline if links drop, and can you move
+      your apps out without rewriting them? That takes architecture, HYOK keys and an open platform.
+  - they_say: OpenShift is just software — how can software give us digital sovereignty?
+    audiences:
+      - ciso
+      - security-architect
+    reply: >-
+      You are right — software alone cannot provide sovereignty. You still need legal classification, local
+      data centers and your own HSMs. What OpenShift gives you is the open, verifiable platform layer that
+      runs identically on-prem, on a local sovereign cloud or completely air-gapped with zero vendor lock-in.
+  - they_say: Running air-gapped means giving up modern security scanning and signing.
+    audiences:
+      - platform-engineer
+      - devsecops-engineer
+    reply: >-
+      Not on OpenShift. You mirror OS updates and operators via oc-mirror into a local Quay registry, run
+      RHACS in offline mode with signed CVE bundles, and host private Sigstore (RHTAS) inside the enclave —
+      zero internet required.
+owner: ralvares
+status: draft

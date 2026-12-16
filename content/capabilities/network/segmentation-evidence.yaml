@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Segmentation evidence
-concept: "Prove network isolation to auditors using three independent signals: ACS observed-vs-allowed graph, NetObserv
-  eBPF policy allow/drop telemetry and Compliance Operator checks."
+concept: >-
+  Prove network isolation to auditors using three independent signals: ACS observed-vs-allowed graph,
+  NetObserv eBPF policy allow/drop telemetry and Compliance Operator checks.
 features:
   - rhacs/network-graph
   - netobserv/ebpf-flow-and-drops
@@ -20,3 +21,7 @@ labs:
   - openshift-networking-demo-flow
 owner: ralvares
 status: draft
+delivery_mode: hybrid
+solution_layers:
+  platform: Delivered natively with OpenShift and included operators (NetObserv, Compliance Operator).
+  products: Delivered via Red Hat add-on security products (ACS).

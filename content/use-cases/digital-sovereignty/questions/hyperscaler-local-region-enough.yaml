@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: We already use a hyperscaler region inside our country — why is that not enough for sovereignty?
+answer: >-
+  A local region only addresses where disks physically sit. Under frameworks like the EU Cloud Sovereignty
+  Framework (SEAL), UAE National Cloud Policy v2.0 and SAMA, auditors also check extraterritorial legal
+  access, who holds encryption keys, whether SaaS control planes or logs leave the country, and whether you
+  can exit the cloud without rewriting apps.
+capabilities:
+  - sovereign-governance-and-portability
+  - sovereign-telemetry-and-logging
+intent: comparison
+why_they_ask: Teams assume choosing an in-country hyperscaler region automatically checks the sovereignty box.
+say_it_like_this: >-
+  Putting servers in-country is step one, not the finish line — if your keys, control plane, logs or exit path
+  still depend on one foreign provider, regulators will flag it.
+variants:
+  - is local AWS or Azure region sovereign
+  - why not just use local cloud region
+  - CLOUD Act risk in local region
+difficulty: basic
+owner: ralvares
+status: draft

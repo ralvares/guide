@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Local air-gapped registry mirroring & repository inventory
+summary: >-
+  Hosts all mirrored OS, operator, container and AI model OCI artifacts strictly inside national or air-gapped
+  networks with immutable tags and geo-replication.
+stages:
+  - at-rest
+  - deploy
+maturity: ga
+since: '3.6'
+docs: https://docs.redhat.com/en/documentation/red_hat_quay/latest
+owner: ralvares
+status: draft

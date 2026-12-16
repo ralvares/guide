@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Network policy generation from real traffic
-concept: Observe live east-west cluster communication and generate simulated Kubernetes NetworkPolicies per deployment
-  before enforcing them.
+concept: >-
+  Observe live east-west cluster communication and generate simulated Kubernetes NetworkPolicies per
+  deployment before enforcing them.
 features:
   - rhacs/network-graph
 hubs:
@@ -18,3 +19,6 @@ labs:
   - network-policies-pod-segmentation
 owner: ralvares
 status: draft
+delivery_mode: product
+solution_layers:
+  products: Delivered via Red Hat add-on security products (ACS).

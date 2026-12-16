@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/product.schema.json
 name: Red Hat Quay
 short: Quay
-summary: Enterprise container and OCI artifact registry with continuous Clair vulnerability scanning, geo-replication
+summary: >-
+  Enterprise container and OCI artifact registry with continuous Clair vulnerability scanning, geo-replication
   and repository mirroring.
 upstream:
   - Project Quay
@@ -16,3 +17,4 @@ sku:
     - Red Hat OpenShift Platform Plus
 owner: ralvares
 status: draft
+tier: add-on-product

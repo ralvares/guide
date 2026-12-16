@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../../schemas/news.schema.json
+title: 'EU Cloud Sovereignty Framework & GCC Sovereign Mandates: why "local cloud region" is no longer enough'
+date: '2026-12-10'
+shelf_life_days: 120
+heat: high
+topics:
+  - digital-sovereignty
+segments:
+  - public-sector
+  - fsi
+  - telco
+  - energy-and-utilities
+what_happened: >-
+  European (EU Cloud Sovereignty Framework / SEAL, DORA) and GCC regulators (UAE National Cloud Security
+  Policy v2.0, CBUAE Sovereign Financial Cloud, Saudi SAMA/CST, Qatar CRA) have tightened sovereignty criteria
+  beyond simple in-country server hosting to demand verifiable legal, cryptographic and operational autonomy.
+why_customers_care: >-
+  Customers who assumed a local hyperscaler region made them compliant are now being asked by auditors to
+  prove HYOK key control, zero silent cross-border log/telemetry leakage, disconnected continuity and real
+  cloud-exit portability.
+they_will_ask:
+  - Our hyperscaler has a local region in our country — why is that not enough?
+  - How do we prevent logs, SSO or vulnerability feeds from leaking outside our borders?
+  - Can we run OpenShift and AI models completely offline or move them out of a cloud if required?
+answer_with:
+  questions:
+    - digital-sovereignty/what-is-digital-sovereignty-actually
+    - digital-sovereignty/hyperscaler-local-region-enough
+    - digital-sovereignty/run-completely-air-gapped
+  capabilities:
+    - sovereign-governance-and-portability
+    - disconnected-airgapped-operations
+    - sovereign-key-and-data-control
+talk_track_30s: >-
+  Sovereignty is no longer a zip code — it is verifiable control over your data, keys, operations and exit
+  path. OpenShift gives you one open platform that runs identically on-prem, in a local sovereign cloud or
+  100% air-gapped, with customer-held keys and zero vendor lock-in.
+audiences:
+  ciso: >-
+    Lead with the four sovereignty pillars (Data, Operational, Technological, Assurance) and be transparent
+    about what Process, Architecture, OpenShift and Partners each solve.
+  security-architect: >-
+    Focus on eliminating silent SaaS leaks (logs, telemetry, IdP, registries), integrating local HSM/HYOK and
+    Confidential Containers with Trustee, and testing GitOps exit portability.
+sources:
+  - https://www.redhat.com/en/topics/cloud-computing/what-is-digital-sovereignty
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/disconnected_environments/index
+owner: ralvares
+status: draft

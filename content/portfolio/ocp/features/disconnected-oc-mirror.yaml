@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Disconnected install, oc-mirror and telemetry opt-out
+summary: >-
+  Installs and upgrades OpenShift completely air-gapped using oc-mirror to stage release images and Operator
+  catalogs locally, with external Insights telemetry disabled.
+stages:
+  - platform
+  - deploy
+maturity: ga
+since: '4.10'
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/disconnected_environments/index
+owner: ralvares
+status: draft

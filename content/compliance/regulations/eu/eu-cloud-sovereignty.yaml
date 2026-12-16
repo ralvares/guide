@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../../schemas/regulation.schema.json
+name: EU Cloud Sovereignty Framework (SEAL)
+aliases:
+  - EU Cloud Sovereignty
+  - SEAL
+  - Sovereignty Effective Assurance Level
+segments:
+  - public-sector
+  - fsi
+  - telco
+  - energy-and-utilities
+  - healthcare
+hubs:
+  - digital-sovereignty
+  - secrets-and-cryptography
+  - resilience-and-recovery
+  - supply-chain-integrity
+  - audit-and-logging
+resolution: process
+in_force: '2025-10-01'
+url: https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/europe-fit-digital-age_en
+owner: ralvares
+status: draft

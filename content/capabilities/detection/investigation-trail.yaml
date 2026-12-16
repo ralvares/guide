@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Forensic investigation trail and SIEM integration
-concept: Reconstruct incidents with ACS process argument and ancestor trees, OpenShift API audit logs and NetObserv flow
-  history, forwarded directly to enterprise SIEM and SOAR platforms.
+concept: >-
+  Reconstruct incidents with ACS process argument and ancestor trees, OpenShift API audit logs and NetObserv
+  flow history, forwarded directly to enterprise SIEM and SOAR platforms.
 features:
   - rhacs/siem-notifiers
   - ocp/api-audit-logs
@@ -25,3 +26,8 @@ labs:
   - advanced-audit-logs-threat-detection
 owner: ralvares
 status: draft
+delivery_mode: hybrid
+solution_layers:
+  platform: Delivered natively with OpenShift and included operators (OpenShift, NetObserv).
+  products: Delivered via Red Hat add-on security products (ACS).
+  partners: Check the honest limits below for areas handled by customer processes or ecosystem partners.

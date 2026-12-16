@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: ClusterLogForwarder to sovereign SIEMs
+summary: >-
+  Routes immutable API audit, security and application logs via mTLS to local SIEMs and in-country archives
+  without streaming regulated logs to external SaaS.
+stages:
+  - platform
+  - evidence
+maturity: ga
+since: '5.0'
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/logging/index
+owner: ralvares
+status: draft

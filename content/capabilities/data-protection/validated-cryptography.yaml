@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: FIPS-validated cryptography
-concept: Operate clusters and supported operators exclusively on FIPS-validated cryptographic modules selected at install time.
+concept: >-
+  Operate clusters and supported operators exclusively on FIPS-validated cryptographic modules selected at
+  install time.
 features:
   - ocp/fips-mode
 hubs:
@@ -15,3 +17,6 @@ tags:
   - compliance
 owner: ralvares
 status: draft
+delivery_mode: platform
+solution_layers:
+  platform: Delivered natively with OpenShift and included operators (OpenShift).

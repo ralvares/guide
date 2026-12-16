@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Model Registry & ModelCar OCI packaging
+summary: >-
+  Tracks approved AI model versions, datasets, owners and OCI ModelCar artifacts so unvetted open-weight
+  models cannot silently enter production.
+stages:
+  - source
+  - at-rest
+  - deploy
+maturity: ga
+since: '2.13'
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest
+owner: ralvares
+status: draft

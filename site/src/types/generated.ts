@@ -53,6 +53,7 @@ export interface BuiltCapabilityPage {
       sku_ids?: string[];
       notes?: string;
     };
+    product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
     /**
      * This interface was referenced by `undefined`'s JSON-Schema definition
      * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -80,6 +81,10 @@ export interface BuiltCapabilityPage {
           sku_ids?: string[];
           notes?: string;
         }
+      | 'core-platform'
+      | 'included-operator'
+      | 'add-on-product'
+      | 'partner-ecosystem'
       | undefined;
   }[];
   outcomes?: {
@@ -268,6 +273,14 @@ export interface BuiltCapabilityPage {
     sku_ids?: string[];
     notes?: string;
   };
+  delivery_mode?: 'process' | 'architecture' | 'platform' | 'product' | 'hybrid';
+  solution_layers?: {
+    process?: string;
+    architecture?: string;
+    platform?: string;
+    products?: string;
+    partners?: string;
+  };
   /**
    * This interface was referenced by `BuiltCapabilityPage`'s JSON-Schema definition
    * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -320,6 +333,7 @@ export interface BuiltCapabilityPage {
           sku_ids?: string[];
           notes?: string;
         };
+        product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
         /**
          * This interface was referenced by `undefined`'s JSON-Schema definition
          * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -347,6 +361,10 @@ export interface BuiltCapabilityPage {
               sku_ids?: string[];
               notes?: string;
             }
+          | 'core-platform'
+          | 'included-operator'
+          | 'add-on-product'
+          | 'partner-ecosystem'
           | undefined;
       }[]
     | {
@@ -533,6 +551,18 @@ export interface BuiltCapabilityPage {
         offerings?: string[];
         sku_ids?: string[];
         notes?: string;
+      }
+    | 'process'
+    | 'architecture'
+    | 'platform'
+    | 'product'
+    | 'hybrid'
+    | {
+        process?: string;
+        architecture?: string;
+        platform?: string;
+        products?: string;
+        partners?: string;
       }
     | undefined;
 }
@@ -1060,6 +1090,23 @@ export interface BuiltDemoPage {
     | undefined;
 }
 
+// Source: schemas/built/flashcards.schema.json
+export interface BuiltFlashcards {
+  cards: {
+    id: string;
+    deck: 'objection' | 'question' | 'glossary' | 'limit';
+    prompt: string;
+    answer: string;
+    talk_track?: string;
+    hint?: string;
+    track_id?: string;
+    track_name?: string;
+    difficulty?: 'basic' | 'intermediate' | 'advanced';
+    layers?: string[];
+    route: string;
+  }[];
+}
+
 // Source: schemas/built/framework-page.schema.json
 export interface BuiltFrameworkPage {
   id: string;
@@ -1463,6 +1510,14 @@ export interface BuiltNewsPage {
         sku_ids?: string[];
         notes?: string;
       };
+      delivery_mode?: 'process' | 'architecture' | 'platform' | 'product' | 'hybrid';
+      solution_layers?: {
+        process?: string;
+        architecture?: string;
+        platform?: string;
+        products?: string;
+        partners?: string;
+      };
       /**
        * This interface was referenced by `undefined`'s JSON-Schema definition
        * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -1498,6 +1553,18 @@ export interface BuiltNewsPage {
             offerings?: string[];
             sku_ids?: string[];
             notes?: string;
+          }
+        | 'process'
+        | 'architecture'
+        | 'platform'
+        | 'product'
+        | 'hybrid'
+        | {
+            process?: string;
+            architecture?: string;
+            platform?: string;
+            products?: string;
+            partners?: string;
           }
         | undefined;
     }[];
@@ -1549,6 +1616,7 @@ export interface BuiltNewsPage {
         sku_ids?: string[];
         notes?: string;
       };
+      product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
       /**
        * This interface was referenced by `undefined`'s JSON-Schema definition
        * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -1576,6 +1644,10 @@ export interface BuiltNewsPage {
             sku_ids?: string[];
             notes?: string;
           }
+        | 'core-platform'
+        | 'included-operator'
+        | 'add-on-product'
+        | 'partner-ecosystem'
         | undefined;
     }[];
     stages: string[];
@@ -1783,6 +1855,14 @@ export interface BuiltNewsPage {
             sku_ids?: string[];
             notes?: string;
           };
+          delivery_mode?: 'process' | 'architecture' | 'platform' | 'product' | 'hybrid';
+          solution_layers?: {
+            process?: string;
+            architecture?: string;
+            platform?: string;
+            products?: string;
+            partners?: string;
+          };
           /**
            * This interface was referenced by `undefined`'s JSON-Schema definition
            * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -1818,6 +1898,18 @@ export interface BuiltNewsPage {
                 offerings?: string[];
                 sku_ids?: string[];
                 notes?: string;
+              }
+            | 'process'
+            | 'architecture'
+            | 'platform'
+            | 'product'
+            | 'hybrid'
+            | {
+                process?: string;
+                architecture?: string;
+                platform?: string;
+                products?: string;
+                partners?: string;
               }
             | undefined;
         }[]
@@ -1862,6 +1954,7 @@ export interface BuiltNewsPage {
             sku_ids?: string[];
             notes?: string;
           };
+          product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
           /**
            * This interface was referenced by `undefined`'s JSON-Schema definition
            * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -1889,6 +1982,10 @@ export interface BuiltNewsPage {
                 sku_ids?: string[];
                 notes?: string;
               }
+            | 'core-platform'
+            | 'included-operator'
+            | 'add-on-product'
+            | 'partner-ecosystem'
             | undefined;
         }[]
       | {
@@ -2080,6 +2177,14 @@ export interface BuiltNewsPage {
       sku_ids?: string[];
       notes?: string;
     };
+    delivery_mode?: 'process' | 'architecture' | 'platform' | 'product' | 'hybrid';
+    solution_layers?: {
+      process?: string;
+      architecture?: string;
+      platform?: string;
+      products?: string;
+      partners?: string;
+    };
     /**
      * This interface was referenced by `undefined`'s JSON-Schema definition
      * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -2115,6 +2220,18 @@ export interface BuiltNewsPage {
           offerings?: string[];
           sku_ids?: string[];
           notes?: string;
+        }
+      | 'process'
+      | 'architecture'
+      | 'platform'
+      | 'product'
+      | 'hybrid'
+      | {
+          process?: string;
+          architecture?: string;
+          platform?: string;
+          products?: string;
+          partners?: string;
         }
       | undefined;
   }[];
@@ -2564,6 +2681,14 @@ export interface BuiltNewsPage {
             sku_ids?: string[];
             notes?: string;
           };
+          delivery_mode?: 'process' | 'architecture' | 'platform' | 'product' | 'hybrid';
+          solution_layers?: {
+            process?: string;
+            architecture?: string;
+            platform?: string;
+            products?: string;
+            partners?: string;
+          };
           /**
            * This interface was referenced by `undefined`'s JSON-Schema definition
            * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -2599,6 +2724,18 @@ export interface BuiltNewsPage {
                 offerings?: string[];
                 sku_ids?: string[];
                 notes?: string;
+              }
+            | 'process'
+            | 'architecture'
+            | 'platform'
+            | 'product'
+            | 'hybrid'
+            | {
+                process?: string;
+                architecture?: string;
+                platform?: string;
+                products?: string;
+                partners?: string;
               }
             | undefined;
         }[];
@@ -2650,6 +2787,7 @@ export interface BuiltNewsPage {
             sku_ids?: string[];
             notes?: string;
           };
+          product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
           /**
            * This interface was referenced by `undefined`'s JSON-Schema definition
            * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -2677,6 +2815,10 @@ export interface BuiltNewsPage {
                 sku_ids?: string[];
                 notes?: string;
               }
+            | 'core-platform'
+            | 'included-operator'
+            | 'add-on-product'
+            | 'partner-ecosystem'
             | undefined;
         }[];
         stages: string[];
@@ -2884,6 +3026,14 @@ export interface BuiltNewsPage {
                 sku_ids?: string[];
                 notes?: string;
               };
+              delivery_mode?: 'process' | 'architecture' | 'platform' | 'product' | 'hybrid';
+              solution_layers?: {
+                process?: string;
+                architecture?: string;
+                platform?: string;
+                products?: string;
+                partners?: string;
+              };
               /**
                * This interface was referenced by `undefined`'s JSON-Schema definition
                * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -2919,6 +3069,18 @@ export interface BuiltNewsPage {
                     offerings?: string[];
                     sku_ids?: string[];
                     notes?: string;
+                  }
+                | 'process'
+                | 'architecture'
+                | 'platform'
+                | 'product'
+                | 'hybrid'
+                | {
+                    process?: string;
+                    architecture?: string;
+                    platform?: string;
+                    products?: string;
+                    partners?: string;
                   }
                 | undefined;
             }[]
@@ -2963,6 +3125,7 @@ export interface BuiltNewsPage {
                 sku_ids?: string[];
                 notes?: string;
               };
+              product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
               /**
                * This interface was referenced by `undefined`'s JSON-Schema definition
                * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -2990,6 +3153,10 @@ export interface BuiltNewsPage {
                     sku_ids?: string[];
                     notes?: string;
                   }
+                | 'core-platform'
+                | 'included-operator'
+                | 'add-on-product'
+                | 'partner-ecosystem'
                 | undefined;
             }[]
           | {
@@ -3181,6 +3348,14 @@ export interface BuiltNewsPage {
           sku_ids?: string[];
           notes?: string;
         };
+        delivery_mode?: 'process' | 'architecture' | 'platform' | 'product' | 'hybrid';
+        solution_layers?: {
+          process?: string;
+          architecture?: string;
+          platform?: string;
+          products?: string;
+          partners?: string;
+        };
         /**
          * This interface was referenced by `undefined`'s JSON-Schema definition
          * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -3216,6 +3391,18 @@ export interface BuiltNewsPage {
               offerings?: string[];
               sku_ids?: string[];
               notes?: string;
+            }
+          | 'process'
+          | 'architecture'
+          | 'platform'
+          | 'product'
+          | 'hybrid'
+          | {
+              process?: string;
+              architecture?: string;
+              platform?: string;
+              products?: string;
+              partners?: string;
             }
           | undefined;
       }[]
@@ -3588,6 +3775,41 @@ export interface BuiltNewsPage {
     | undefined;
 }
 
+// Source: schemas/built/portfolio.schema.json
+export interface BuiltPortfolio {
+  products: {
+    id: string;
+    name: string;
+    short: string;
+    tier: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+    summary: string;
+    docs: string;
+    stages: string[];
+    feature_count: number;
+    capability_count: number;
+    offerings?: string[];
+    features?: {
+      id: string;
+      name: string;
+      summary: string;
+      maturity: string;
+      since?: string;
+      stages: string[];
+      docs_url: string;
+    }[];
+  }[];
+  whats_new: {
+    product: string;
+    version: string;
+    entries: {
+      title: string;
+      change_type: string;
+      summary: string;
+      url: string;
+    }[];
+  }[];
+}
+
 // Source: schemas/built/product-page.schema.json
 export interface BuiltProductPage {
   id: string;
@@ -3648,6 +3870,7 @@ export interface BuiltProductPage {
       sku_ids?: string[];
       notes?: string;
     };
+    product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
     /**
      * This interface was referenced by `undefined`'s JSON-Schema definition
      * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -3675,6 +3898,10 @@ export interface BuiltProductPage {
           sku_ids?: string[];
           notes?: string;
         }
+      | 'core-platform'
+      | 'included-operator'
+      | 'add-on-product'
+      | 'partner-ecosystem'
       | undefined;
   }[];
   capabilities: {
@@ -3682,6 +3909,7 @@ export interface BuiltProductPage {
     name: string;
     features: string[];
   }[];
+  tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
   /**
    * This interface was referenced by `BuiltProductPage`'s JSON-Schema definition
    * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -3739,6 +3967,7 @@ export interface BuiltProductPage {
           sku_ids?: string[];
           notes?: string;
         };
+        product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
         /**
          * This interface was referenced by `undefined`'s JSON-Schema definition
          * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -3766,6 +3995,10 @@ export interface BuiltProductPage {
               sku_ids?: string[];
               notes?: string;
             }
+          | 'core-platform'
+          | 'included-operator'
+          | 'add-on-product'
+          | 'partner-ecosystem'
           | undefined;
       }[]
     | {
@@ -3773,6 +4006,10 @@ export interface BuiltProductPage {
         name: string;
         features: string[];
       }[]
+    | 'core-platform'
+    | 'included-operator'
+    | 'add-on-product'
+    | 'partner-ecosystem'
     | undefined;
 }
 
@@ -4340,6 +4577,14 @@ export interface BuiltTopicPage {
       sku_ids?: string[];
       notes?: string;
     };
+    delivery_mode?: 'process' | 'architecture' | 'platform' | 'product' | 'hybrid';
+    solution_layers?: {
+      process?: string;
+      architecture?: string;
+      platform?: string;
+      products?: string;
+      partners?: string;
+    };
     /**
      * This interface was referenced by `undefined`'s JSON-Schema definition
      * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -4375,6 +4620,18 @@ export interface BuiltTopicPage {
           offerings?: string[];
           sku_ids?: string[];
           notes?: string;
+        }
+      | 'process'
+      | 'architecture'
+      | 'platform'
+      | 'product'
+      | 'hybrid'
+      | {
+          process?: string;
+          architecture?: string;
+          platform?: string;
+          products?: string;
+          partners?: string;
         }
       | undefined;
   }[];
@@ -4488,6 +4745,14 @@ export interface BuiltTopicPage {
           sku_ids?: string[];
           notes?: string;
         };
+        delivery_mode?: 'process' | 'architecture' | 'platform' | 'product' | 'hybrid';
+        solution_layers?: {
+          process?: string;
+          architecture?: string;
+          platform?: string;
+          products?: string;
+          partners?: string;
+        };
         /**
          * This interface was referenced by `undefined`'s JSON-Schema definition
          * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -4523,6 +4788,18 @@ export interface BuiltTopicPage {
               offerings?: string[];
               sku_ids?: string[];
               notes?: string;
+            }
+          | 'process'
+          | 'architecture'
+          | 'platform'
+          | 'product'
+          | 'hybrid'
+          | {
+              process?: string;
+              architecture?: string;
+              platform?: string;
+              products?: string;
+              partners?: string;
             }
           | undefined;
       }[]
@@ -4673,6 +4950,14 @@ export interface BuiltTrackPage {
         sku_ids?: string[];
         notes?: string;
       };
+      delivery_mode?: 'process' | 'architecture' | 'platform' | 'product' | 'hybrid';
+      solution_layers?: {
+        process?: string;
+        architecture?: string;
+        platform?: string;
+        products?: string;
+        partners?: string;
+      };
       /**
        * This interface was referenced by `undefined`'s JSON-Schema definition
        * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -4708,6 +4993,18 @@ export interface BuiltTrackPage {
             offerings?: string[];
             sku_ids?: string[];
             notes?: string;
+          }
+        | 'process'
+        | 'architecture'
+        | 'platform'
+        | 'product'
+        | 'hybrid'
+        | {
+            process?: string;
+            architecture?: string;
+            platform?: string;
+            products?: string;
+            partners?: string;
           }
         | undefined;
     }[];
@@ -4759,6 +5056,7 @@ export interface BuiltTrackPage {
         sku_ids?: string[];
         notes?: string;
       };
+      product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
       /**
        * This interface was referenced by `undefined`'s JSON-Schema definition
        * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -4786,6 +5084,10 @@ export interface BuiltTrackPage {
             sku_ids?: string[];
             notes?: string;
           }
+        | 'core-platform'
+        | 'included-operator'
+        | 'add-on-product'
+        | 'partner-ecosystem'
         | undefined;
     }[];
     stages: string[];
@@ -4993,6 +5295,14 @@ export interface BuiltTrackPage {
             sku_ids?: string[];
             notes?: string;
           };
+          delivery_mode?: 'process' | 'architecture' | 'platform' | 'product' | 'hybrid';
+          solution_layers?: {
+            process?: string;
+            architecture?: string;
+            platform?: string;
+            products?: string;
+            partners?: string;
+          };
           /**
            * This interface was referenced by `undefined`'s JSON-Schema definition
            * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -5028,6 +5338,18 @@ export interface BuiltTrackPage {
                 offerings?: string[];
                 sku_ids?: string[];
                 notes?: string;
+              }
+            | 'process'
+            | 'architecture'
+            | 'platform'
+            | 'product'
+            | 'hybrid'
+            | {
+                process?: string;
+                architecture?: string;
+                platform?: string;
+                products?: string;
+                partners?: string;
               }
             | undefined;
         }[]
@@ -5072,6 +5394,7 @@ export interface BuiltTrackPage {
             sku_ids?: string[];
             notes?: string;
           };
+          product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
           /**
            * This interface was referenced by `undefined`'s JSON-Schema definition
            * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -5099,6 +5422,10 @@ export interface BuiltTrackPage {
                 sku_ids?: string[];
                 notes?: string;
               }
+            | 'core-platform'
+            | 'included-operator'
+            | 'add-on-product'
+            | 'partner-ecosystem'
             | undefined;
         }[]
       | {
@@ -5483,6 +5810,14 @@ export interface BuiltTrackPage {
             sku_ids?: string[];
             notes?: string;
           };
+          delivery_mode?: 'process' | 'architecture' | 'platform' | 'product' | 'hybrid';
+          solution_layers?: {
+            process?: string;
+            architecture?: string;
+            platform?: string;
+            products?: string;
+            partners?: string;
+          };
           /**
            * This interface was referenced by `undefined`'s JSON-Schema definition
            * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -5518,6 +5853,18 @@ export interface BuiltTrackPage {
                 offerings?: string[];
                 sku_ids?: string[];
                 notes?: string;
+              }
+            | 'process'
+            | 'architecture'
+            | 'platform'
+            | 'product'
+            | 'hybrid'
+            | {
+                process?: string;
+                architecture?: string;
+                platform?: string;
+                products?: string;
+                partners?: string;
               }
             | undefined;
         }[];
@@ -5569,6 +5916,7 @@ export interface BuiltTrackPage {
             sku_ids?: string[];
             notes?: string;
           };
+          product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
           /**
            * This interface was referenced by `undefined`'s JSON-Schema definition
            * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -5596,6 +5944,10 @@ export interface BuiltTrackPage {
                 sku_ids?: string[];
                 notes?: string;
               }
+            | 'core-platform'
+            | 'included-operator'
+            | 'add-on-product'
+            | 'partner-ecosystem'
             | undefined;
         }[];
         stages: string[];
@@ -5803,6 +6155,14 @@ export interface BuiltTrackPage {
                 sku_ids?: string[];
                 notes?: string;
               };
+              delivery_mode?: 'process' | 'architecture' | 'platform' | 'product' | 'hybrid';
+              solution_layers?: {
+                process?: string;
+                architecture?: string;
+                platform?: string;
+                products?: string;
+                partners?: string;
+              };
               /**
                * This interface was referenced by `undefined`'s JSON-Schema definition
                * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -5838,6 +6198,18 @@ export interface BuiltTrackPage {
                     offerings?: string[];
                     sku_ids?: string[];
                     notes?: string;
+                  }
+                | 'process'
+                | 'architecture'
+                | 'platform'
+                | 'product'
+                | 'hybrid'
+                | {
+                    process?: string;
+                    architecture?: string;
+                    platform?: string;
+                    products?: string;
+                    partners?: string;
                   }
                 | undefined;
             }[]
@@ -5882,6 +6254,7 @@ export interface BuiltTrackPage {
                 sku_ids?: string[];
                 notes?: string;
               };
+              product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
               /**
                * This interface was referenced by `undefined`'s JSON-Schema definition
                * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -5909,6 +6282,10 @@ export interface BuiltTrackPage {
                     sku_ids?: string[];
                     notes?: string;
                   }
+                | 'core-platform'
+                | 'included-operator'
+                | 'add-on-product'
+                | 'partner-ecosystem'
                 | undefined;
             }[]
           | {

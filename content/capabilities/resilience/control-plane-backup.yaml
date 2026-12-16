@@ -15,3 +15,12 @@ mitigates:
   - T1490
 owner: ralvares
 status: draft
+delivery_mode: architecture
+solution_layers:
+  process: >-
+    Test etcd restore runbooks periodically in a non-production cluster — an untested backup is not a recovery
+    plan.
+  architecture: >-
+    Store encrypted etcd snapshots and cluster encryption keys off-cluster in immutable, access-separated
+    storage.
+  platform: OpenShift provides supported etcd snapshot and control-plane recovery procedures.

@@ -40,6 +40,8 @@ function schemaForBuiltJson(rel) {
   if (rel === 'today.json') return 'today.schema.json';
   if (rel === 'glossary.json') return 'glossary-page.schema.json';
   if (rel === 'resources.json') return 'resources-page.schema.json';
+  if (rel === 'portfolio.json') return 'portfolio.schema.json';
+  if (rel === 'flashcards.json') return 'flashcards.schema.json';
   if (rel === 'graph.json') return 'graph.schema.json';
   if (rel === 'search-index.json') return null; // MiniSearch serialized index
   if (rel.startsWith('tracks/')) return 'track-page.schema.json';

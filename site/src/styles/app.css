@@ -158,6 +158,65 @@
   flex-basis: 320px;
 }
 
+.spk-hero-card {
+  border-top: 3px solid var(--pf-t--global--color--brand--default);
+}
+
+.spk-meta-disclosure {
+  margin-top: var(--pf-t--global--spacer--xs);
+}
+
+.spk-layers-card {
+  border-left: 4px solid var(--pf-t--global--color--nonstatus--purple--default, var(--pf-t--global--color--brand--default));
+}
+
+.spk-flashcard-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.spk-flashcard {
+  border-top: 4px solid var(--pf-t--global--color--brand--default);
+}
+
+.spk-flashcard-back {
+  border-top: 4px solid var(--pf-t--global--color--status--success--default);
+}
+
+.spk-flashcard-surface {
+  min-height: 240px;
+  padding: var(--pf-t--global--spacer--lg);
+  border-radius: var(--pf-t--global--border--radius--small);
+  background-color: var(--pf-t--global--background--color--secondary--default);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.spk-flashcard-prompt {
+  line-height: 1.35;
+}
+
+.spk-role-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--pf-t--global--spacer--sm);
+}
+
+@media (max-width: 900px) {
+  .spk-role-groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+.spk-role-bucket {
+  padding: var(--pf-t--global--spacer--sm);
+  border: 1px solid var(--pf-t--global--border--color--default);
+  border-radius: var(--pf-t--global--border--radius--small);
+  background-color: var(--pf-t--global--background--color--secondary--default);
+}
+
 @media print {
   .pf-v6-c-masthead,
   .spk-no-print {

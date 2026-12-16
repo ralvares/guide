@@ -1,10 +1,11 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Privilege review
-concept: Inspect effective permissions for users, groups and service accounts across clusters and continuously verify
+concept: >-
+  Inspect effective permissions for users, groups and service accounts across clusters and continuously verify
   cluster-admin grants against an approved allow-list.
 features:
   - rhacs/privilege-view
-  - compliance-operator/cluster-admin-allow-list
+  - compliance-operator/tailored-and-custom-rules
 hubs:
   - hub: identity-and-access-control
     coverage: full
@@ -23,3 +24,12 @@ tags:
   - zero-trust
 owner: ralvares
 status: draft
+delivery_mode: hybrid
+solution_layers:
+  process: >-
+    Tools only show who has access today; true least privilege depends on quarterly access recertification,
+    separation of duties, break-glass elevation and fast offboarding.
+  platform: >-
+    OpenShift RBAC and Compliance Operator custom rules flag unauthorized cluster-admin bindings
+    automatically.
+  products: RHACS surfaces effective cluster and namespace privileges across every deployment and user.

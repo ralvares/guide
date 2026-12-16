@@ -16,6 +16,7 @@ hubs:
   - vulnerability-management
   - runtime-threat-detection
   - resilience-and-recovery
+  - digital-sovereignty
 resolution: process
 url: https://www.ncsc.gov.uk/collection/caf
 owner: ralvares

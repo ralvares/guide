@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Red Hat build of Keycloak
+short: Keycloak
+tier: add-on-product
+summary: >-
+  Enterprise single sign-on (OIDC/SAML), MFA, identity brokering and fine-grained user federation that can run
+  fully on-premises or in sovereign clouds.
+upstream:
+  - Keycloak
+docs: https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/latest
+sku:
+  offerings:
+    - Red Hat build of Keycloak (Red Hat Application Foundations)
+owner: ralvares
+status: draft

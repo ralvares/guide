@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: AI model provenance and signing
-concept: Sign and verify AI models packaged as OCI artifacts using the same enterprise Sigstore infrastructure used for
-  container images.
+concept: >-
+  Sign and verify AI models packaged as OCI artifacts using the same enterprise Sigstore infrastructure used
+  for container images.
 features:
   - tas/keyless-sigstore-signing
 hubs:
@@ -17,3 +18,6 @@ tags:
   - supply-chain
 owner: ralvares
 status: draft
+delivery_mode: product
+solution_layers:
+  products: Delivered via Red Hat add-on security products (TAS).

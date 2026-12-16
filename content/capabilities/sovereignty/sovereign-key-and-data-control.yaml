@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Sovereign key control (BYOK/HYOK) & hardware-verified data privacy
+concept: >-
+  Encrypting data is not enough if someone else holds the keys or can read server memory. Hold root keys
+  inside your own in-country HSM and require hardware cryptographic proof before releasing keys to a workload.
+delivery_mode: hybrid
+solution_layers:
+  process: >-
+    Establish cryptographic key-custody policies separating cloud infrastructure admins from key custodians
+    (dual control).
+  architecture: >-
+    Keep master keys in an in-country HSM/HYOK service and run ultra-sensitive workloads inside hardware
+    Trusted Execution Environments (TEEs).
+  platform: >-
+    OpenShift encrypts etcd and node disks (NBDE + Tang), syncs vault secrets cleanly via ESO, and pairs
+    Confidential Containers with Red Hat build of Trustee for attested key release.
+  partners: >-
+    Customer-owned HSMs and HYOK KMS appliances (e.g. Thales, Fortanix, Entrust, Utimaco) hold the root keys
+    outside cloud provider reach.
+features:
+  - ocp/etcd-encryption
+  - ocp/nbde-disk-encryption
+  - trustee/remote-attestation
+  - external-secrets/vault-secret-sync
+hubs:
+  - hub: digital-sovereignty
+    coverage: full
+  - hub: secrets-and-cryptography
+    coverage: full
+gaps:
+  - hsm-hyok-hardware
+  - confidential-tee-hardware-limits
+outcomes:
+  risk: >-
+    Even if a hosting provider is compromised or legally compelled, they do not hold the keys or plaintext
+    memory to read your sensitive data.
+  metric: >-
+    100% of regulated encryption keys generated and held under customer jurisdiction with attested key
+    release.
+  effort: >-
+    Requires HSM/KMS integration planning and scoping Confidential Containers to the highest-sensitivity
+    workloads.
+  money: Reuses your existing enterprise HSM investment across OpenShift clusters without cloud-specific lock-in.
+tags:
+  - sovereignty
+  - secrets
+owner: ralvares
+status: draft

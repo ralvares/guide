@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Trusted open source dependencies
-concept: Analyze declared open source libraries with SBOM/VEX context and consume signed, backported fixes when direct
-  upgrades are blocked.
+concept: >-
+  Analyze declared open source libraries with SBOM/VEX context and consume signed, backported fixes when
+  direct upgrades are blocked.
 features:
   - tpa/vex-analysis
   - lightwell/backported-remediation
@@ -19,3 +20,7 @@ gaps:
   - git-secret-scanning
 owner: ralvares
 status: draft
+delivery_mode: product
+solution_layers:
+  products: Delivered via Red Hat add-on security products (TPA, Lightwell).
+  partners: Check the honest limits below for areas handled by customer processes or ecosystem partners.

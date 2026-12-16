@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../schemas/regulation.schema.json
+name: EU Artificial Intelligence Act (EU AI Act)
+aliases:
+  - EU AI Act
+  - AI Act
+segments:
+  - fsi
+  - healthcare
+  - public-sector
+  - telco
+  - energy-and-utilities
+hubs:
+  - ai-governance
+  - digital-sovereignty
+  - supply-chain-integrity
+  - audit-and-logging
+resolution: process
+in_force: '2026-08-02'
+url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+owner: ralvares
+status: draft

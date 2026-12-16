@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Be honest — what parts of digital sovereignty does Red Hat NOT provide?
+answer: >-
+  Red Hat provides the open-source platform and security stack, not physical data centers, national legal
+  hosting, physical HSM appliances, or legal/data-classification sign-off. A true sovereign architecture
+  combines your legal governance, a local data center or vetted national sovereign cloud, your own HSM/HYOK
+  hardware, and OpenShift on top.
+capabilities:
+  - sovereign-governance-and-portability
+  - sovereign-key-and-data-control
+intent: limits
+why_they_ask: >-
+  Sophisticated CISOs and architects immediately distrust any vendor claiming one product "gives you
+  sovereignty."
+say_it_like_this: >-
+  We do not sell data centers, HSM hardware or legal opinions — we give you the open, verifiable platform that
+  runs anywhere you choose to host and integrates cleanly with your own HSMs.
+variants:
+  - limits of Red Hat sovereignty
+  - does Red Hat provide sovereign cloud hosting or HSM
+  - what do we still need partners for in sovereignty
+difficulty: basic
+owner: ralvares
+status: draft

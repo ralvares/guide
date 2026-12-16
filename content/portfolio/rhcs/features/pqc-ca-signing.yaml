@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Enterprise sovereign PKI & PQC CA readiness
+summary: >-
+  Operates an in-house Hardware Security Module-backed Certificate Authority supporting internal enterprise
+  PKI governance and post-quantum algorithm transitions.
+stages:
+  - platform
+maturity: ga
+since: '11.0'
+docs: https://docs.redhat.com/en/documentation/red_hat_certificate_system/latest
+owner: ralvares
+status: draft

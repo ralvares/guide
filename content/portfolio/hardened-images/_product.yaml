@@ -1,7 +1,9 @@
 # yaml-language-server: $schema=../../../schemas/product.schema.json
 name: Red Hat Hardened Images
 short: Hardened Images
-summary: Catalog of minimal, frequently rebuilt base container images that shrink attack surface and reduce baseline CVE counts.
+summary: >-
+  Catalog of minimal, frequently rebuilt base container images that shrink attack surface and reduce baseline
+  CVE counts.
 upstream:
   - Project Hummingbird
 docs: https://www.redhat.com/en/products/hardened-images
@@ -10,3 +12,4 @@ sku:
     - Red Hat Hardened Images
 owner: ralvares
 status: draft
+tier: add-on-product

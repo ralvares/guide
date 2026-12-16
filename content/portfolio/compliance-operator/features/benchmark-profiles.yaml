@@ -7,7 +7,6 @@ stages:
   - platform
   - evidence
 maturity: ga
-docs: https://docs.okd.io/4.20/security/compliance_operator/co-scans/compliance-operator-supported-profiles.html
 owner: ralvares
 status: draft
 docs_ref: ocp-5.0:security/compliance_operator/co-scans/compliance-operator-supported-profiles

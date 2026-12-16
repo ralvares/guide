@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Multi-cluster policy distribution and drift detection
-concept: Define security and configuration policies once on a central hub, distribute them via PolicySets, detect drift
-  in inform mode and enforce remediation automatically.
+concept: >-
+  Define security and configuration policies once on a central hub, distribute them via PolicySets, detect
+  drift in inform mode and enforce remediation automatically.
 features:
   - acm/governance-policy-distribution
   - acm/multi-site-placement
@@ -19,3 +20,7 @@ tags:
   - multi-cluster
 owner: ralvares
 status: draft
+delivery_mode: product
+solution_layers:
+  products: Delivered via Red Hat add-on security products (ACM).
+  partners: Check the honest limits below for areas handled by customer processes or ecosystem partners.

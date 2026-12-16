@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=../../../schemas/product.schema.json
 name: Zero Trust Workload Identity Manager
 short: ZTWIM
-summary: Issues short-lived, cryptographically attested SPIFFE/SPIRE identities to workloads, eliminating static service
-  credentials.
+summary: >-
+  Issues short-lived, cryptographically attested SPIFFE/SPIRE identities to workloads, eliminating static
+  service credentials.
 upstream:
   - SPIFFE
   - SPIRE
@@ -12,3 +13,4 @@ sku:
     - Included with Red Hat OpenShift Container Platform
 owner: ralvares
 status: draft
+tier: included-operator

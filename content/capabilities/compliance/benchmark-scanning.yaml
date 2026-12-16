@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Automated benchmark scanning
-concept: Scan OpenShift platform and node configurations continuously against CIS, NIST 800-53, PCI DSS, DISA STIG, NERC
-  CIP, Essential Eight and BSI profiles.
+concept: >-
+  Scan OpenShift platform and node configurations continuously against CIS, NIST 800-53, PCI DSS, DISA STIG,
+  NERC CIP, Essential Eight and BSI profiles.
 features:
   - compliance-operator/benchmark-profiles
 hubs:
@@ -20,3 +21,7 @@ tags:
   - compliance
 owner: ralvares
 status: draft
+delivery_mode: platform
+solution_layers:
+  platform: Delivered natively with OpenShift and included operators (Compliance Operator).
+  partners: Check the honest limits below for areas handled by customer processes or ecosystem partners.

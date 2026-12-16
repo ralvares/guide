@@ -1,10 +1,11 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Is cluster API traffic using strong TLS, and do we log enough?
-answer: OpenShift provides cluster-wide TLS security profiles (including Modern TLS 1.3-only) and configurable API audit
-  log profiles forwarded directly to your SIEM.
+answer: >-
+  OpenShift provides cluster-wide TLS security profiles (including Modern TLS 1.3-only) and configurable API
+  audit log profiles forwarded directly to your SIEM.
 capabilities:
   - tls-policy
-  - api-activity-detection
+  - api-audit-policy
 intent: how-to-prove
 say_it_like_this: Strong TLS and detailed API audit trails are built-in platform dials — no custom proxy hacks needed.
 variants:

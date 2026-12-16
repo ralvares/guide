@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/product.schema.json
 name: Red Hat Lightwell
 short: Lightwell
-summary: Delivers signed, backported vulnerability fixes for eligible open source libraries via secured repositories
+summary: >-
+  Delivers signed, backported vulnerability fixes for eligible open source libraries via secured repositories
   without forcing breaking major upgrades.
 docs: https://www.redhat.com/en/lightwell
 sku:
@@ -9,3 +10,4 @@ sku:
     - Red Hat Lightwell
 owner: ralvares
 status: draft
+tier: add-on-product

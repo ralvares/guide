@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../schemas/gap.schema.json
+name: Zero-day prompt injection & AI red-teaming assurance
+statement: >-
+  No single guardrail filter can mathematically guarantee 100% immunity against novel LLM prompt-injection or
+  jailbreak attacks.
+who_does_it: customer-and-partner
+mitigation: >-
+  Combine TrustyAI guardrails with strict least-privilege RAG document access, bounded agent tool permissions,
+  human-in-the-loop approvals for risky actions, and continuous AI red-teaming.
+owner: ralvares
+status: draft

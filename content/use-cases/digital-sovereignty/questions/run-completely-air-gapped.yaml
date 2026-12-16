@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Can we run OpenShift and its security stack completely disconnected from the internet?
+answer: >-
+  Yes. OpenShift supports full disconnected installs and upgrades via oc-mirror into a local Red Hat Quay
+  registry, disables external telemetry, runs RHACS in offline mode using signed vulnerability bundles, and
+  runs private Sigstore (RHTAS) inside your enclave.
+capabilities:
+  - disconnected-airgapped-operations
+intent: how-it-works
+why_they_ask: Defense, government, energy and core banking enclaves forbid any outbound internet connection.
+say_it_like_this: >-
+  Every layer — OpenShift, Quay, ACS scanning, Compliance Operator and artifact signing — works 100% offline
+  using repeatable mirror bundles.
+variants:
+  - air-gapped OpenShift security
+  - disconnected RHACS and Quay
+  - DDIL environments OpenShift
+difficulty: intermediate
+audiences:
+  platform-engineer: >-
+    Use oc-mirror to bundle release images and OLM catalogs into local Quay, disable Insights telemetry, and
+    import signed offline scanner bundles into RHACS Central.
+owner: ralvares
+status: draft

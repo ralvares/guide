@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Workload inventory
-concept: Maintain a live inventory of every running deployment, pod and resource across clusters with security context
-  such as privileges and network exposure.
+concept: >-
+  Maintain a live inventory of every running deployment, pod and resource across clusters with security
+  context such as privileges and network exposure.
 features:
   - rhacs/deployment-image-inventory
   - acm/fleet-search
@@ -21,3 +22,7 @@ labs:
   - threat-modeling-control-mapping
 owner: ralvares
 status: draft
+delivery_mode: product
+solution_layers:
+  products: Delivered via Red Hat add-on security products (ACS, ACM).
+  partners: Check the honest limits below for areas handled by customer processes or ecosystem partners.

@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: Hosted Control Planes (HyperShift)
+aliases:
+  - HCP
+  - HyperShift
+definition: >-
+  An OpenShift architecture that runs each tenant’s Kubernetes API server and etcd database as isolated pods
+  on a management cluster, giving regulated workloads hard control-plane separation at a fraction of full
+  dedicated-cluster cost.
+see_also:
+  - digital-sovereignty
+owner: ralvares
+status: draft

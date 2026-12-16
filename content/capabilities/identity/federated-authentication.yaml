@@ -1,9 +1,11 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Federated authentication
-concept: Connect cluster login to corporate OIDC or LDAP identity providers so centralized lifecycle management and MFA
-  policies govern every human login.
+concept: >-
+  Connect cluster login to corporate OIDC or LDAP identity providers so centralized lifecycle management and
+  MFA policies govern every human login.
 features:
   - ocp/federated-oauth
+  - keycloak/enterprise-sso-oidc
 hubs:
   - hub: identity-and-access-control
     coverage: full
@@ -18,3 +20,12 @@ mitigates:
   - T1078
 owner: ralvares
 status: draft
+delivery_mode: hybrid
+solution_layers:
+  process: Enforce MFA, disable shared admin logins and tie cluster roles to central HR-driven identity groups.
+  platform: >-
+    OpenShift OAuth integrates natively with OIDC, SAML, LDAP and Active Directory and removes the bootstrap
+    kubeadmin user.
+  products: >-
+    Red Hat build of Keycloak provides sovereign, on-premises SSO, MFA and identity brokering when cloud IdPs
+    cannot be used.

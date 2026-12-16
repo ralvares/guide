@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do we know an AI model we deploy has not been tampered with or poisoned?
+answer: >-
+  Combine governance and cryptographic proof: review and register approved models in OpenShift AI Model
+  Registry, package them as OCI ModelCars in Quay, sign them with RHTAS (Sigstore), and enforce signature
+  verification at deploy time with RHACS.
+capabilities:
+  - sovereign-model-supply-chain
+intent: how-it-works
+why_they_ask: Open-weight models and pickle files can carry hidden malicious code or unauthorized licenses.
+say_it_like_this: >-
+  Treat every AI model like a production container image: approve it in Model Registry, seal it with a
+  Sigstore signature, and block unsigned models at the cluster door.
+variants:
+  - AI model supply chain security
+  - sign AI models Sigstore
+  - ModelCar provenance OpenShift AI
+difficulty: basic
+owner: ralvares
+status: draft

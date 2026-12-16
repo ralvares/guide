@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/product.schema.json
 name: External Secrets Operator for Red Hat OpenShift
 short: ESO
-summary: Synchronizes and refreshes secrets declaratively from external vaults (HashiCorp Vault, AWS Secrets Manager,
+summary: >-
+  Synchronizes and refreshes secrets declaratively from external vaults (HashiCorp Vault, AWS Secrets Manager,
   Azure Key Vault) into Kubernetes Secrets.
 upstream:
   - external-secrets
@@ -11,3 +12,4 @@ sku:
     - Included with Red Hat OpenShift Container Platform
 owner: ralvares
 status: draft
+tier: included-operator

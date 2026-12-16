@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Confidential AI with hardware-isolated GPUs
+summary: >-
+  Pairs OpenShift AI inference runtimes with Confidential Containers, CPU TEEs and NVIDIA Confidential
+  Computing GPUs so model weights and prompts stay encrypted in RAM and GPU memory.
+stages:
+  - runtime
+  - platform
+maturity: tech-preview
+since: '2.19'
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest
+owner: ralvares
+status: draft

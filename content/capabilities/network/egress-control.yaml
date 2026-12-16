@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Egress control and stable outbound identity
-concept: Restrict which external destinations workloads can reach and assign deterministic EgressIP addresses per tenant
-  so perimeter firewalls can enforce policy cleanly.
+concept: >-
+  Restrict which external destinations workloads can reach and assign deterministic EgressIP addresses per
+  tenant so perimeter firewalls can enforce policy cleanly.
 features:
   - ocp/egress-controls
 hubs:
@@ -17,3 +18,6 @@ labs:
   - network-policy-egress-verification
 owner: ralvares
 status: draft
+delivery_mode: platform
+solution_layers:
+  platform: Delivered natively with OpenShift and included operators (OpenShift).

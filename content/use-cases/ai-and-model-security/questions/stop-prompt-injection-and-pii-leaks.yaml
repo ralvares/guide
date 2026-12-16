@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do we stop users from tricking an LLM into leaking PII or generating unsafe outputs?
+answer: >-
+  Place TrustyAI & FMS Guardrails inline in the OpenShift AI serving path to detect and filter PII, toxicity
+  and policy violations on both prompts and responses, and pair them with least-privilege data access and
+  human-in-the-loop reviews since no single filter stops every novel jailbreak.
+capabilities:
+  - ai-inference-guardrails-and-rag
+intent: how-it-works
+why_they_ask: >-
+  Security teams worry about prompt injection, accidental PII exposure and reputational damage from live
+  chatbots.
+say_it_like_this: >-
+  Guardrails act like a real-time safety checkpoint on every prompt and answer — catching PII and unsafe text
+  before it ever leaves the model.
+variants:
+  - LLM guardrails OpenShift AI
+  - TrustyAI PII detection
+  - prevent prompt injection
+difficulty: basic
+owner: ralvares
+status: draft

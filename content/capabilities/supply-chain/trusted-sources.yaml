@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Trusted image sources
-concept: Restrict cluster nodes and admission policies so workloads may pull images only from approved enterprise registries.
+concept: >-
+  Restrict cluster nodes and admission policies so workloads may pull images only from approved enterprise
+  registries.
 features:
   - ocp/allowed-registries
   - rhacs/admission-controller
@@ -18,3 +20,7 @@ labs:
   - trusted-sources-allowed-registries
 owner: ralvares
 status: draft
+delivery_mode: hybrid
+solution_layers:
+  platform: Delivered natively with OpenShift and included operators (OpenShift).
+  products: Delivered via Red Hat add-on security products (ACS).

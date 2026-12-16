@@ -15,8 +15,9 @@ hubs:
   - runtime-threat-detection
   - resilience-and-recovery
   - secrets-and-cryptography
+  - digital-sovereignty
 resolution: process
-in_force: 2024-10-17
+in_force: '2024-10-17'
 url: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32022L2555
 owner: ralvares
 status: draft

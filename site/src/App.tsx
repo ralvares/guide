@@ -38,7 +38,10 @@ import {
   ProductDetailPage,
   ResourcesPage,
 } from './pages/EntityDetailPages';
+import { PrepBuilderPage } from './pages/PrepBuilderPage';
 import { PrepSheetPage } from './pages/PrepSheetPage';
+import { FlashcardsPage } from './pages/FlashcardsPage';
+import { PortfolioPage } from './pages/PortfolioPage';
 import { CvePage, NewsPage, TopicPage } from './pages/PulseDetailPages';
 import { SearchPage } from './pages/SearchPage';
 import { TodayPage } from './pages/TodayPage';
@@ -51,6 +54,8 @@ const mainId = 'main-content';
 const navItems = [
   { path: '/', label: strings.nav.today },
   { path: '/tracks', label: strings.nav.tracks },
+  { path: '/practice', label: strings.nav.practice },
+  { path: '/portfolio', label: strings.nav.portfolio },
   { path: '/frameworks', label: strings.nav.frameworks },
   { path: '/glossary', label: strings.nav.glossary },
   { path: '/contribute', label: strings.nav.contribute },
@@ -59,7 +64,10 @@ const navItems = [
 function isNavItemActive(itemPath: string, currentPath: string): boolean {
   if (itemPath === '/') return currentPath === '/';
   if (itemPath === '/tracks') {
-    return currentPath === '/tracks' || currentPath.startsWith('/track/') || currentPath.startsWith('/prep/');
+    return currentPath === '/tracks' || currentPath.startsWith('/track/') || currentPath.startsWith('/prep');
+  }
+  if (itemPath === '/portfolio') {
+    return currentPath === '/portfolio' || currentPath.startsWith('/product/') || currentPath.startsWith('/feature/');
   }
   if (itemPath === '/frameworks') {
     return (
@@ -191,6 +199,9 @@ function AppShell() {
           <Route path="/" element={<TodayPage />} />
           <Route path="/tracks" element={<TracksPage />} />
           <Route path="/track/:trackId" element={<TrackPage />} />
+          <Route path="/practice" element={<FlashcardsPage />} />
+          <Route path="/portfolio" element={<PortfolioPage />} />
+          <Route path="/prep" element={<PrepBuilderPage />} />
           <Route path="/prep/:trackId" element={<PrepSheetPage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="/news/:id" element={<NewsPage />} />

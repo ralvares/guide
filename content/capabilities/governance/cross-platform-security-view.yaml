@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Cross-platform Kubernetes security view
-concept: Secure OpenShift alongside supported EKS, AKS and GKE clusters from one ACS Central console and manage them from ACM.
+concept: >-
+  Secure OpenShift alongside supported EKS, AKS and GKE clusters from one ACS Central console and manage them
+  from ACM.
 features:
   - rhacs/workload-compliance-policies
   - acm/fleet-search
@@ -18,3 +20,7 @@ tags:
   - multi-cluster
 owner: ralvares
 status: draft
+delivery_mode: product
+solution_layers:
+  products: Delivered via Red Hat add-on security products (ACS, ACM).
+  partners: Check the honest limits below for areas handled by customer processes or ecosystem partners.

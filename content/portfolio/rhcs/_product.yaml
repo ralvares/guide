@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Red Hat Certificate System
+short: RHCS
+tier: add-on-product
+summary: >-
+  Enterprise Public Key Infrastructure (PKI) and Certificate Authority with HSM integration and post-quantum
+  (ML-DSA) readiness for sovereign internal certificate issuance.
+upstream:
+  - Dogtag PKI
+docs: https://docs.redhat.com/en/documentation/red_hat_certificate_system/latest
+sku:
+  offerings:
+    - Red Hat Certificate System
+owner: ralvares
+status: draft

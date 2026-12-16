@@ -23,3 +23,7 @@
   label: Secrets
 - key: virtualization
   label: Virtualization
+- key: sovereignty
+  label: Digital sovereignty
+- key: air-gapped
+  label: Air-gapped / Disconnected

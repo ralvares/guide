@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Crypto agility
-concept: Control TLS protocol profiles and system-wide cryptographic policies centrally so platforms can tighten
+concept: >-
+  Control TLS protocol profiles and system-wide cryptographic policies centrally so platforms can tighten
   algorithms and migrate to NIST post-quantum standards without rebuilding apps.
 features:
   - ocp/tls-security-profiles
@@ -17,3 +18,6 @@ tags:
   - pqc
 owner: ralvares
 status: draft
+delivery_mode: platform
+solution_layers:
+  platform: Delivered natively with OpenShift and included operators (OpenShift, RHEL).

@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Network flow map
-concept: Visualize observed service-to-service communication against allowed policies and inspect eBPF packet flows and
-  policy drops in real time.
+concept: >-
+  Visualize observed service-to-service communication against allowed policies and inspect eBPF packet flows
+  and policy drops in real time.
 features:
   - rhacs/network-graph
   - netobserv/ebpf-flow-and-drops
@@ -21,3 +22,7 @@ labs:
   - openshift-networking-demo-flow
 owner: ralvares
 status: draft
+delivery_mode: hybrid
+solution_layers:
+  platform: Delivered natively with OpenShift and included operators (NetObserv).
+  products: Delivered via Red Hat add-on security products (ACS).

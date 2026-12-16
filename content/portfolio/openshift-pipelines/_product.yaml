@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Red Hat OpenShift Pipelines
+short: OpenShift Pipelines
+tier: included-operator
+summary: >-
+  Cloud-native CI/CD based on Tekton with Tekton Chains to automatically generate SLSA build provenance and
+  sign container images in-cluster.
+upstream:
+  - Tekton
+  - Tekton Chains
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/latest
+sku:
+  offerings:
+    - Included with Red Hat OpenShift Container Platform
+owner: ralvares
+status: draft

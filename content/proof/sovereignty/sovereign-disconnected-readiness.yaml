@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+title: 'Verify sovereign & disconnected readiness: local registry, telemetry opt-out and offline policy'
+capabilities:
+  - disconnected-airgapped-operations
+  - sovereign-telemetry-and-logging
+audiences:
+  - security-architect
+  - platform-engineer
+  - ciso
+environment:
+  needs: OpenShift 4.22+ / 5.0 cluster with local Quay mirror and RHACS
+proof: >-
+  Proves the cluster pulls images strictly from the in-jurisdiction registry with zero unapproved public pulls
+  and external telemetry disabled.
+steps:
+  - say: >-
+      First, let us check that the cluster is locked to our approved local mirror rather than pulling from
+      public internet registries.
+    do: Run `oc get image.config.openshift.io/cluster -o yaml` and inspect `registrySources.allowedRegistries`.
+    show: Only the local sovereign Quay hostname appears in the allowed list.
+    expect: >-
+      Any pod attempting to pull directly from public Docker Hub or external registries is blocked at the
+      platform level.
+  - say: >-
+      Second, let us verify that external telemetry is disabled and API audit logs forward only to our local
+      SIEM.
+    do: Inspect the Insights operator pull-secret configuration and `ClusterLogForwarder` output targets.
+    show: >-
+      Telemetry upload is disabled and all audit/security log outputs point to internal in-country SIEM
+      endpoints.
+    expect: Auditors can verify zero silent cross-border log or metadata leakage.
+  - say: Third, confirm RHACS runs in offline mode with locally imported vulnerability definitions.
+    do: Open RHACS Central → Platform Configuration → System Configuration → Offline Mode.
+    show: Offline Mode is enabled with the timestamp of the latest locally imported Red Hat CVE bundle.
+    expect: Full vulnerability and runtime policy enforcement works with zero outbound internet connectivity.
+sources:
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/disconnected_environments/index
+  - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/configuration/enable-offline-mode
+owner: ralvares
+status: draft

@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/product.schema.json
 name: Red Hat OpenShift Container Platform
 short: OpenShift
-summary: Enterprise Kubernetes platform with immutable RHCOS, secure-by-default pod guardrails, OVN-Kubernetes
+summary: >-
+  Enterprise Kubernetes platform with immutable RHCOS, secure-by-default pod guardrails, OVN-Kubernetes
   networking, audit logging and managed updates.
 upstream:
   - Kubernetes
@@ -18,3 +19,4 @@ sku:
     - Red Hat OpenShift Platform Plus
 owner: ralvares
 status: draft
+tier: core-platform

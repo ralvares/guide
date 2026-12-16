@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Node disk encryption (TPM / NBDE)
-concept: Encrypt RHCOS node disks at rest using TPM2 or Network-Bound Disk Encryption (NBDE Tang Server Operator) so
+concept: >-
+  Encrypt RHCOS node disks at rest using TPM2 or Network-Bound Disk Encryption (NBDE Tang Server Operator) so
   stolen physical disks stay locked outside the trusted network.
 features:
   - ocp/nbde-disk-encryption
@@ -14,3 +15,6 @@ outcomes:
   money: Avoids manual passphrase entry during node reboots.
 owner: ralvares
 status: draft
+delivery_mode: platform
+solution_layers:
+  platform: Delivered natively with OpenShift and included operators (OpenShift).

@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Cryptographic inventory readiness
-concept: Audit cluster TLS profile configurations and ingress endpoints to identify legacy TLS 1.2 paths and long-lived
-  secrets requiring post-quantum migration planning.
-features:
-  - ocp/tls-security-profiles
+concept: >-
+  Before migrating to post-quantum cryptography, you must know which applications, databases and keys hold
+  long-lived sensitive data that attackers could harvest today and decrypt later.
+features: []
 hubs:
   - hub: secrets-and-cryptography
     coverage: partial
@@ -13,8 +13,22 @@ outcomes:
   effort: Combine platform TLS profile audits with application-level partner crypto discovery.
   money: Focuses migration budget on long-lived regulated data first.
 gaps:
-  - data-classification-dlp
+  - application-crypto-inventory
 tags:
   - pqc
 owner: ralvares
 status: draft
+delivery_mode: process
+solution_layers:
+  process: >-
+    Run a data shelf-life and cryptographic inventory program (CBOM) across business owners, PKI teams and
+    vendors to rank systems holding 10+ year secrets.
+  architecture: >-
+    Separate high-value long-lived data stores and ingress gateways so they migrate to hybrid post-quantum TLS
+    first.
+  platform: >-
+    OpenShift TLS Security Profiles standardize cluster-side cipher suites once your inventory identifies what
+    can safely upgrade.
+  partners: >-
+    Specialized cryptographic discovery scanners inspect legacy app code, databases and network traffic
+    outside OpenShift.

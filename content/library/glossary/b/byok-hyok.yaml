@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: BYOK / HYOK (Bring / Hold Your Own Key)
+aliases:
+  - BYOK
+  - HYOK
+  - Hold Your Own Key
+definition: >-
+  Two levels of encryption key control. With BYOK you generate keys on-premises and upload them to a cloud
+  KMS; with HYOK the root keys never leave your own in-country HSM, so a cloud provider mathematically cannot
+  decrypt your data even if legally compelled.
+see_also:
+  - digital-sovereignty
+  - confidential-computing
+owner: ralvares
+status: draft

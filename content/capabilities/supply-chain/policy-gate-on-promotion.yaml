@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Policy gate on promotion
-concept: Evaluate signed artifacts, attestations and SLSA-aligned OPA/Rego release policies before promoting builds
+concept: >-
+  Evaluate signed artifacts, attestations and SLSA-aligned OPA/Rego release policies before promoting builds
   across environments.
 features:
   - conforma/supply-chain-policy-gate
@@ -19,3 +20,6 @@ tags:
   - compliance
 owner: ralvares
 status: draft
+delivery_mode: product
+solution_layers:
+  products: Delivered via Red Hat add-on security products (Conforma).

@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+term: AI Model Provenance (ModelCar)
+aliases:
+  - ModelCar
+  - Model Signing
+definition: >-
+  Cryptographic proof of where an AI model came from, which version was approved, and that its weights were
+  not altered — achieved by packaging models as OCI container artifacts (ModelCars) and signing them with
+  Sigstore/RHTAS.
+see_also:
+  - sbom
+  - digital-sovereignty
+owner: ralvares
+status: draft

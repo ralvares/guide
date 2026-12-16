@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Tekton Chains automated SLSA provenance
+summary: >-
+  Automatically observes pipeline builds, generates SLSA provenance attestations and signs container images
+  via RHTAS without developers handling signing keys.
+stages:
+  - build
+  - evidence
+maturity: ga
+since: '1.12'
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/latest
+owner: ralvares
+status: draft

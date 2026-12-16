@@ -533,6 +533,37 @@
                       "minLength": 1
                     }
                   }
+                },
+                "delivery_mode": {
+                  "type": "string",
+                  "enum": [
+                    "process",
+                    "architecture",
+                    "platform",
+                    "product",
+                    "hybrid"
+                  ]
+                },
+                "solution_layers": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "process": {
+                      "type": "string"
+                    },
+                    "architecture": {
+                      "type": "string"
+                    },
+                    "platform": {
+                      "type": "string"
+                    },
+                    "products": {
+                      "type": "string"
+                    },
+                    "partners": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -767,6 +798,15 @@
                       "minLength": 1
                     }
                   }
+                },
+                "product_tier": {
+                  "type": "string",
+                  "enum": [
+                    "core-platform",
+                    "included-operator",
+                    "add-on-product",
+                    "partner-ecosystem"
+                  ]
                 }
               }
             }
@@ -1503,6 +1543,37 @@
               "notes": {
                 "type": "string",
                 "minLength": 1
+              }
+            }
+          },
+          "delivery_mode": {
+            "type": "string",
+            "enum": [
+              "process",
+              "architecture",
+              "platform",
+              "product",
+              "hybrid"
+            ]
+          },
+          "solution_layers": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "process": {
+                "type": "string"
+              },
+              "architecture": {
+                "type": "string"
+              },
+              "platform": {
+                "type": "string"
+              },
+              "products": {
+                "type": "string"
+              },
+              "partners": {
+                "type": "string"
               }
             }
           }

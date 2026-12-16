@@ -1,10 +1,11 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Confidential containers and remote attestation
-concept: Run sensitive workloads inside hardware Trusted Execution Environments (Intel TDX, AMD SEV-SNP) and verify
+concept: >-
+  Run sensitive workloads inside hardware Trusted Execution Environments (Intel TDX, AMD SEV-SNP) and verify
   attestation with Red Hat build of Trustee before releasing secrets or keys.
 features:
   - sandboxed-containers/confidential-containers-trustee
-  - ztwim/spiffe-workload-identity
+  - trustee/remote-attestation
 hubs:
   - hub: secrets-and-cryptography
     coverage: partial
@@ -14,6 +15,21 @@ outcomes:
   effort: RuntimeClass selection paired with Trustee attestation policy.
   money: Unlocks public cloud deployment for sovereign and regulated workloads.
 gaps:
-  - data-classification-dlp
+  - confidential-tee-hardware-limits
+  - hsm-hyok-hardware
 owner: ralvares
 status: draft
+delivery_mode: hybrid
+solution_layers:
+  process: >-
+    Classify which sensitive workloads (keys, regulated citizen/patient data, proprietary AI weights) truly
+    require hardware memory encryption.
+  architecture: >-
+    Run confidential pods inside hardware-encrypted CPU enclaves (Intel TDX / AMD SEV-SNP) with remote
+    attestation hosted inside your own trusted sovereign boundary.
+  platform: >-
+    OpenShift Sandboxed Containers (Confidential Containers) isolates workloads in encrypted VMs while Red Hat
+    build of Trustee verifies hardware measurements before releasing decryption keys.
+  partners: >-
+    Requires TEE-capable server hardware or sovereign cloud instances and integrates with customer-owned HSMs
+    for root key storage.

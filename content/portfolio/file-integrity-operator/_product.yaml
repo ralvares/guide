@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/product.schema.json
 name: File Integrity Operator
 short: File Integrity
-summary: Runs continuous AIDE-based file integrity checks across OpenShift cluster nodes to detect unauthorized host
+summary: >-
+  Runs continuous AIDE-based file integrity checks across OpenShift cluster nodes to detect unauthorized host
   file modifications.
 upstream:
   - AIDE
@@ -11,3 +12,4 @@ sku:
     - Included with Red Hat OpenShift Container Platform
 owner: ralvares
 status: draft
+tier: included-operator

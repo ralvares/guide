@@ -1,11 +1,12 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Workload and fleet-wide compliance
-concept: Combine platform benchmark checks with ACS workload compliance policies and ACM hub aggregation so one view
+concept: >-
+  Combine platform benchmark checks with ACS workload compliance policies and ACM hub aggregation so one view
   covers every cluster and application.
 features:
+  - compliance-operator/benchmark-profiles
   - rhacs/workload-compliance-policies
   - acm/governance-policy-distribution
-  - rhacs/vulnerability-reports
 hubs:
   - hub: platform-compliance
     coverage: full
@@ -23,3 +24,12 @@ tags:
   - multi-cluster
 owner: ralvares
 status: draft
+delivery_mode: hybrid
+solution_layers:
+  process: >-
+    Remember that DORA, NIS2, PCI DSS and SAMA include non-technical obligations (24h/72h incident reporting,
+    third-party ICT contracts, board oversight) that tools cannot automate alone.
+  platform: Compliance Operator continuously checks host OS and OpenShift cluster benchmarks (CIS, NIST, PCI, STIG).
+  products: >-
+    RHACS evaluates workload-level compliance across clusters while ACM aggregates fleet-wide policy
+    compliance into one governance dashboard.

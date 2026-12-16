@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Red Hat build of Trustee
+short: Trustee
+tier: included-operator
+summary: >-
+  Remote attestation and Key Broker Service (KBS) that verifies hardware Trusted Execution Environments (Intel
+  TDX, AMD SEV-SNP, Confidential GPUs) before releasing decryption keys.
+upstream:
+  - Confidential Containers Trustee / KBS
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/sandboxed_containers/index
+sku:
+  offerings:
+    - Included with Red Hat OpenShift Container Platform (Confidential Compute Attestation Operator)
+owner: ralvares
+status: draft

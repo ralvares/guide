@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Declarative cluster and workload rebuild
-concept: Treat a compromised cluster as replaceable by recreating cluster configuration, security policies and
+concept: >-
+  Treat a compromised cluster as replaceable by recreating cluster configuration, security policies and
   applications declaratively from Git using OpenShift GitOps and ACM.
 features:
   - gitops/declarative-cluster-rebuild
@@ -18,3 +19,15 @@ mitigates:
   - T1490
 owner: ralvares
 status: draft
+delivery_mode: architecture
+solution_layers:
+  process: >-
+    Practice clean-room rebuild drills regularly and protect Git/backup credentials in a separate identity
+    domain so ransomware cannot wipe both production and backups.
+  architecture: >-
+    Keep cluster definitions, security policies and application manifests declaratively in Git with multi-site
+    failover topology and defined RPO/RTO targets.
+  platform: OpenShift GitOps (Argo CD) continuously reconciles cluster and app configuration from Git.
+  products: >-
+    ACM coordinates multi-cluster placement and fleet-wide policy re-application across replacement or DR
+    clusters.

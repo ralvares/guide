@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Fleet admission control
-concept: Distribute OPA Gatekeeper configuration constraints via ACM and push unified security policies from ACS Central
-  across every secured cluster.
+concept: >-
+  Distribute OPA Gatekeeper configuration constraints via ACM and push unified security policies from ACS
+  Central across every secured cluster.
 features:
   - acm/gatekeeper-fleet
   - rhacs/admission-controller
@@ -17,3 +18,6 @@ labs:
   - admission-governance-gatekeeper
 owner: ralvares
 status: draft
+delivery_mode: product
+solution_layers:
+  products: Delivered via Red Hat add-on security products (ACM, ACS).

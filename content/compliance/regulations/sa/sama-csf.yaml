@@ -15,6 +15,7 @@ hubs:
   - audit-and-logging
   - secrets-and-cryptography
   - resilience-and-recovery
+  - digital-sovereignty
 resolution: process
 url: https://rulebook.sama.gov.sa/
 owner: ralvares

@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../../../schemas/topic.schema.json
+name: Digital Sovereignty & Sovereign AI
+summary: >-
+  How enterprises and governments achieve Data, Operational, Technological and Assurance sovereignty across
+  on-prem, sovereign cloud and air-gapped OpenShift.
+owner: ralvares
+status: draft

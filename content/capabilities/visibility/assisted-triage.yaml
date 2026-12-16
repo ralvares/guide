@@ -13,3 +13,6 @@ outcomes:
   money: Improves analyst productivity without replacing core security engines.
 owner: ralvares
 status: draft
+delivery_mode: product
+solution_layers:
+  products: Delivered via Red Hat add-on security products (Lightspeed).

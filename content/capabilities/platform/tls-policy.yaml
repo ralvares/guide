@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Cluster-wide TLS policy
-concept: Enforce approved TLS protocol versions and cipher suites centrally across the API server, ingress controllers
-  and kubelets.
+concept: >-
+  Enforce approved TLS protocol versions and cipher suites centrally across the API server, ingress
+  controllers and kubelets.
 features:
   - ocp/tls-security-profiles
 hubs:
@@ -16,3 +17,6 @@ labs:
   - enforcing-tls-end-to-end
 owner: ralvares
 status: draft
+delivery_mode: platform
+solution_layers:
+  platform: Delivered natively with OpenShift and included operators (OpenShift).

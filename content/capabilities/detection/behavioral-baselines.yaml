@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Behavioral baselines
-concept: Learn each container normal process set automatically and lock the baseline so any unexpected binary, shell or
-  privilege transition triggers an alert.
+concept: >-
+  Learn each container normal process set automatically and lock the baseline so any unexpected binary, shell
+  or privilege transition triggers an alert.
 features:
   - rhacs/process-baselines
 hubs:
@@ -22,3 +23,6 @@ tags:
   - kernel
 owner: ralvares
 status: draft
+delivery_mode: product
+solution_layers:
+  products: Delivered via Red Hat add-on security products (ACS).
