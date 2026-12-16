@@ -7,13 +7,12 @@ import { strings } from '../strings';
 
 export function NodeMetaBar({
   file,
-  owner,
   status,
   reviewed,
   stale,
 }: {
   file: string;
-  owner: string;
+  owner?: string;
   status: 'draft' | 'reviewed';
   reviewed?: string;
   stale?: boolean;
@@ -21,6 +20,8 @@ export function NodeMetaBar({
   const { meta } = useApp();
   const [open, setOpen] = useState(false);
   const editUrl = buildGitHubEditUrl(meta, file);
+
+  if (!reviewed && !stale && !editUrl && status === 'reviewed') return null;
 
   return (
     <div className="spk-meta-disclosure spk-no-print">
@@ -46,11 +47,6 @@ export function NodeMetaBar({
               </Label>
             </FlexItem>
           )}
-          <FlexItem>
-            <small>
-              {strings.common.owner}: {owner}
-            </small>
-          </FlexItem>
           {reviewed && (
             <FlexItem>
               <small>
