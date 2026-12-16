@@ -10,6 +10,9 @@ features:
 hubs:
   - hub: asset-inventory
     coverage: full
+    coverage_note: >-
+      Stores and indexes SPDX and CycloneDX Software Bills of Materials across applications and images,
+      linking declared packages directly to CVE and VEX advisories.
   - hub: supply-chain-integrity
     coverage: partial
     coverage_note: "Covered: storing and searching SPDX/CycloneDX software ingredient lists
@@ -30,4 +33,9 @@ owner: ralvares
 status: draft
 delivery_mode: product
 solution_layers:
-  products: Delivered via Red Hat add-on security products (TPA).
+  process: >-
+    Require every CI/CD release pipeline to generate and publish an SPDX or CycloneDX SBOM so zero-day
+    library impact queries run in minutes instead of manual team surveys.
+  products: >-
+    Red Hat Trusted Profile Analyzer (TPA) stores, indexes, and searches SBOMs continuously against live
+    CSAF VEX and CVE feeds for EU CRA and zero-day response.

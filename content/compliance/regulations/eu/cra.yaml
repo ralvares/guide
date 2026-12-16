@@ -16,7 +16,7 @@ hubs:
   - configuration-hardening
   - secrets-and-cryptography
 resolution: process
-in_force: 2026-09-11
+in_force: '2026-09-11'
 url: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32024R2847
 links:
   - type: blog

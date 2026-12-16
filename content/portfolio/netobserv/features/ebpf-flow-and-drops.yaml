@@ -7,7 +7,6 @@ stages:
   - runtime
   - evidence
 maturity: ga
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/observability/network_observability/index
 owner: ralvares
 status: draft
 docs_ref: ocp-5.0:observability/network_observability/configuring-operator

@@ -7,6 +7,7 @@ audiences:
   - security-architect
   - platform-engineer
   - ciso
+minutes: 5
 environment:
   needs: OpenShift 4.22+ / 5.0 cluster with local Quay mirror and RHACS
 proof: >-
@@ -16,7 +17,7 @@ steps:
   - say: >-
       First, let us check that the cluster is locked to our approved local mirror rather than pulling from
       public internet registries.
-    do: Run `oc get image.config.openshift.io/cluster -o yaml` and inspect `registrySources.allowedRegistries`.
+    do: oc get image.config.openshift.io/cluster -o jsonpath='{.spec.registrySources}'; echo ""
     show: Only the local sovereign Quay hostname appears in the allowed list.
     expect: >-
       Any pod attempting to pull directly from public Docker Hub or external registries is blocked at the
@@ -24,15 +25,20 @@ steps:
   - say: >-
       Second, let us verify that external telemetry is disabled and API audit logs forward only to our local
       SIEM.
-    do: Inspect the Insights operator pull-secret configuration and `ClusterLogForwarder` output targets.
+    do: |
+      oc get clusteroperator insights -o jsonpath='{.status.conditions[?(@.type=="Disabled")]}'; echo ""
+      oc get clusterlogforwarder -A -o yaml | grep -A5 outputs:
     show: >-
       Telemetry upload is disabled and all audit/security log outputs point to internal in-country SIEM
       endpoints.
     expect: Auditors can verify zero silent cross-border log or metadata leakage.
   - say: Third, confirm RHACS runs in offline mode with locally imported vulnerability definitions.
-    do: Open RHACS Central → Platform Configuration → System Configuration → Offline Mode.
+    do: RHACS Central → Platform Configuration → System Configuration → Offline Mode
     show: Offline Mode is enabled with the timestamp of the latest locally imported Red Hat CVE bundle.
     expect: Full vulnerability and runtime policy enforcement works with zero outbound internet connectivity.
+if_it_fails:
+  - "`registrySources` is empty on a connected lab cluster: walk through the `Image` cluster config YAML to show how `allowedRegistries` locks pulls to the local mirror."
+  - "`ClusterLogForwarder` not found: verify the Red Hat OpenShift Logging Operator is installed and configured."
 sources:
   - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/disconnected_environments/index
   - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/configuration/enable-offline-mode

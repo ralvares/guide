@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../../schemas/news.schema.json
 title: 'The "Log4Shell test": answering zero-day library exposure in minutes with SBOMs and VEX'
-date: 2026-11-20
+date: '2026-11-20'
 shelf_life_days: 60
 topics:
   - software-supply-chain-attacks
@@ -24,8 +24,11 @@ answer_with:
     - impact-search
     - sbom-inventory
     - exploitability-analysis
-talk_track_30s: Log4Shell took weeks because nobody had an ingredients label for their apps. With ACS CVE search and TPA
-  SBOM + VEX analysis, you answer "where are we exposed?" in under two minutes.
+talk_track_30s: >-
+  Log4Shell took weeks because nobody had an ingredients label for their apps. When container images and
+  SBOMs are ingested ahead of time, optional add-ons Red Hat Advanced Cluster Security (RHACS) CVE search
+  and Red Hat Trusted Profile Analyzer (RHTPA) SBOM + VEX analysis let you answer "where are we exposed?"
+  in minutes instead of weeks.
 sources:
   - https://access.redhat.com/security/cve/CVE-2021-44228
   - https://digital-strategy.ec.europa.eu/en/policies/cra-reporting

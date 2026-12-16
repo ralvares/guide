@@ -7,6 +7,7 @@ answer: >-
 capabilities:
   - federated-authentication
   - privilege-review
+  - api-audit-policy
 intent: limits
 say_it_like_this: >-
   OpenShift locks the doors and logs every badge swipe; your PAM or Entra PIM tool decides who gets a temporary
@@ -19,7 +20,8 @@ difficulty: intermediate
 audiences:
   ciso: >-
     Position OpenShift as a clean partner to your existing PAM investment: remove permanent cluster-admin
-    bindings, map a dedicated break-glass IdP group governed by Entra PIM or CyberArk, and alert SOC via ACS
+    bindings, map a dedicated break-glass IdP group governed by Entra PIM or CyberArk, alert natively by
+    forwarding built-in API audit logs to your SIEM, and optionally add RHACS for real-time cluster alerts
     the second that group is used.
 owner: ralvares
 status: draft

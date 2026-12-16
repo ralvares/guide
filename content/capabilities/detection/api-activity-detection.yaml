@@ -1,16 +1,22 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Kubernetes API and secret access detection
 concept: >-
-  Detect interactive pod exec, attach, port-forward, oc debug node, secret reads and RBAC modifications via
-  runtime policies and Kubernetes API audit logs.
+  Detect interactive pod exec, attach, port-forward, node debugging sessions, secret reads, and RBAC
+  modifications via runtime policies and Kubernetes API audit logs.
 features:
   - rhacs/runtime-policies
   - ocp/api-audit-logs
 hubs:
   - hub: runtime-threat-detection
     coverage: full
+    coverage_note: >-
+      Detects suspicious Kubernetes control-plane activity such as interactive pod exec, port-forwarding, and
+      unauthorized RBAC or secret access in real time.
   - hub: audit-and-logging
     coverage: full
+    coverage_note: >-
+      Captures full Kubernetes API audit trails for interactive exec, secret access, and RBAC changes so
+      security teams can trace every administrative action.
 outcomes:
   risk: Catches insider misuse and post-compromise credential theft or privilege escalation immediately.
   metric: 100% visibility into production exec, debug-node and RBAC mutation events.
@@ -26,5 +32,12 @@ owner: ralvares
 status: draft
 delivery_mode: hybrid
 solution_layers:
-  platform: Delivered natively with OpenShift and included operators (OpenShift).
-  products: Delivered via Red Hat add-on security products (ACS).
+  process: >-
+    Treat interactive production shell access (exec, debug-node, port-forward) as break-glass only with ticket
+    justification and SOC review.
+  platform: >-
+    OpenShift API Audit Log Policy records every control-plane call, exec session, secret read, and RBAC
+    change natively without extra agents.
+  products: >-
+    RHACS evaluates Kubernetes audit events in real time against built-in runtime policies to alert on
+    unauthorized exec, port-forward, or privilege changes.

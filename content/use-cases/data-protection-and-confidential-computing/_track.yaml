@@ -8,17 +8,20 @@ primer: >-
   locked safe), and **actively processed in memory** (in use — the hardest one).
 
 
-  OpenShift covers all three: **mTLS, IPsec and hybrid post-quantum TLS 1.3**
-  protect data on the wire; **NBDE disk encryption and etcd encryption** lock
-  data on disk; and **Confidential Containers with remote attestation** act like
-  a hardware-locked envelope so even the cloud provider or server admin cannot
-  peek into your app's memory.
+  A modern container platform covers all three: **mTLS, IPsec and hybrid
+  post-quantum TLS 1.3** protect data on the wire; **automated disk encryption
+  and encrypted cluster state** lock data on disk; and **Confidential Containers
+  with remote attestation** act like a hardware-locked envelope so even the
+  cloud provider or server admin cannot peek into your app's memory.
 featured_for:
   - fsi
   - public-sector
   - healthcare
 gaps:
   - data-classification-dlp
+  - confidential-tee-hardware-limits
+  - hsm-hyok-hardware
+  - application-crypto-inventory
 labs:
   - enforcing-tls-end-to-end
   - sandboxed-workloads-kata
@@ -81,19 +84,27 @@ objections:
     audiences:
       - ciso
       - it-director
-    reply: Attackers already record encrypted traffic today to decrypt later once
-      quantum computers mature ("harvest now, decrypt later"). OpenShift already
-      negotiates hybrid post-quantum TLS 1.3 (X25519MLKEM768) out of the box,
-      and RHTPA 3.2 audits weak cryptography across your SBOMs now.
+    reply: >-
+      Attackers already record encrypted traffic today to decrypt later once
+      quantum computers mature ("harvest now, decrypt later"). OpenShift 4.22+
+      and 5.0 already negotiate hybrid post-quantum TLS 1.3 (`X25519MLKEM768`)
+      out of the box, and optional RHTPA 3.2 flags quantum-vulnerable
+      cryptography across your SBOMs — while maintaining a full cryptographic
+      bill of materials (CBOM) across custom apps and databases remains a
+      customer architecture and GRC process.
   - they_say: Confidential Computing sounds slow and only works on exotic hardware.
     audiences:
       - platform-engineer
       - security-architect
-    reply: Modern Intel TDX, AMD SEV-SNP, and NVIDIA Confidential GPUs run
-      Confidential Containers natively on OpenShift (via included OpenShift
-      Sandboxed Containers + Red Hat build of Trustee) with minimal overhead —
-      and you only enable it on the specific sensitive pods that need in-memory
-      protection.
+    reply: >-
+      Selective protection is the key: only enable Confidential Containers
+      (via included OpenShift Sandboxed Containers + Red Hat build of Trustee)
+      on the specific sensitive pods that truly need in-memory isolation. Be
+      honest about boundaries — it requires supported Intel TDX or AMD SEV-SNP
+      CPUs (confirm your target cloud or bare-metal TEE support matrix) and
+      adds performance and encrypted-storage trade-offs; Confidential GPUs in
+      OpenShift AI remain Technology Preview and require NVIDIA Hopper/Blackwell
+      Confidential GPUs alongside TEE CPUs.
   - they_say: Does Red Hat sell the physical HSM hardware where we keep our master keys?
     audiences:
       - ciso

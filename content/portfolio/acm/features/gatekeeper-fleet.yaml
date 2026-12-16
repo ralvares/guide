@@ -4,7 +4,6 @@ summary: Deploys and enforces OPA Gatekeeper admission constraints consistently 
 stages:
   - deploy
 maturity: ga
-docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.15/html-single/governance/index
 owner: ralvares
 status: draft
 docs_ref: acm-5.0:governance/gatekeeper_operator/gk_operator_overview

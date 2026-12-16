@@ -1,13 +1,12 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: SPIFFE/SPIRE attested workload identity
 summary: >-
-  Issues short-lived, cryptographically attested workload identities at runtime with SPIFFE Helper,
-  Vault/cert-manager upstream CA and Service Mesh mTLS.
+  Issues short-lived, cryptographically verified identities to workloads automatically—backed by Vault
+  or cert-manager and Service Mesh mTLS—so services authenticate without static passwords or API keys.
 stages:
   - runtime
 maturity: ga
 since: '1.1'
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/security_and_compliance/index
 owner: ralvares
 status: draft
 docs_ref: ocp-5.0:security/zero_trust_workload_identity_manager/zero-trust-manager-components

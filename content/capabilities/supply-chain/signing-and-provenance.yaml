@@ -5,10 +5,14 @@ concept: >-
   tampering or rogue builds are provably detected.
 features:
   - tas/keyless-sigstore-signing
+  - tas/private-sigstore
   - openshift-pipelines/tekton-chains
 hubs:
   - hub: supply-chain-integrity
     coverage: full
+    coverage_note: >-
+      Cryptographically signs container images and generates SLSA build provenance attestations via keyless
+      Sigstore, deployable in connected or fully private air-gapped environments.
 outcomes:
   risk: >-
     Proves every artifact came from an authorized CI pipeline without managing long-lived signing keys on
@@ -33,4 +37,4 @@ solution_layers:
   platform: OpenShift Pipelines with Tekton Chains automatically generates SLSA provenance attestations during build.
   products: >-
     Red Hat Trusted Artifact Signer (Sigstore) signs artifacts keylessly with short-lived OIDC identities and
-    logs them in an immutable Rekor transparency log.
+    logs them in a private, enterprise-hosted Rekor transparency log for connected or air-gapped clusters.

@@ -1,14 +1,18 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Network multi-tenancy and converged VM isolation
 concept: >-
-  Provide hard L2/L3 network separation for tenants with User-Defined Networks (UDN) and VLAN/localnet
-  attachments applying consistently to both containers and OpenShift Virtualization VMs.
+  Provide hard L2/L3 network separation for tenants with isolated user-defined networks and VLAN attachments
+  applying consistently across both containers and virtual machines.
 features:
   - ocp/user-defined-networks
+  - openshift-virtualization/vm-security-isolation
   - ocp/hosted-control-planes
 hubs:
   - hub: network-segmentation
     coverage: full
+    coverage_note: >-
+      Delivers hard L2/L3 tenant network isolation across both containers and virtual machines, with optional
+      dedicated control planes per regulated tenant.
 outcomes:
   risk: Isolates sensitive tenants and migrated VMs cleanly on shared infrastructure.
   metric: Unified network policy and CIS compliance posture across VMs and containers.
@@ -31,5 +35,6 @@ solution_layers:
     network/node tenancy (UDN + dedicated nodes), or Hosted Control Planes (dedicated etcd & API server per
     tenant).
   platform: >-
-    OpenShift User-Defined Networks isolate tenant pod/VM networks natively; Hosted Control Planes give
+    OpenShift User-Defined Networks isolate tenant pod and VM networks natively, OpenShift Virtualization
+    applies consistent Kubernetes RBAC, SCC, and network policies to VMs, and Hosted Control Planes give
     regulated tenants their own control plane.

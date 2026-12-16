@@ -34,8 +34,11 @@ story:
   if_nothing_changes: Every new zero-day or regulator audit triggers days of
     manual war-room discovery.
   after: >-
-    ACS, ACM, Quay, TPA and NetObserv give one live view of every workload,
-    image, software ingredient and network flow across the fleet.
+    Built-in OpenShift Web Console and the included Network Observability
+    Operator give live per-cluster workload and traffic visibility out of the
+    box, while optional add-ons add fleet-wide search (RHACM), centralized
+    security and risk inventory (RHACS), registry governance (Quay), and
+    company-wide SBOM indexing (RHTPA).
 discovery:
   - ask: If a critical zero-day hit a popular Java or Python library tonight, how
       many minutes would it take to list every affected app running across all
@@ -92,9 +95,10 @@ objections:
     audiences:
       - developer
       - devsecops-engineer
-    reply: Developers never write SBOMs by hand — OpenShift Pipelines generates
-      CycloneDX or SPDX SBOMs automatically during builds, and optional Red Hat
-      Trusted Profile Analyzer indexes them centrally.
+    reply: Developers never write SBOMs by hand — included OpenShift Pipelines
+      build tasks generate CycloneDX or SPDX SBOMs automatically in CI during
+      every build, and optional Red Hat Trusted Profile Analyzer indexes them
+      centrally.
 owner: ralvares
 status: draft
 category: see-and-prevent

@@ -10,7 +10,7 @@ primer: >-
 
 
   Multi-cluster governance works like a **franchise headquarters**: define your
-  security recipe once on the ACM hub, ship it automatically to every cluster,
+  security recipe once in version control, ship it automatically to every cluster,
   watch a single dashboard for any location that drifts off recipe, and let
   automation gently bring it back in line.
 featured_for:
@@ -34,8 +34,9 @@ story:
     policies and blind spots.
   if_nothing_changes: Security headcount has to scale linearly with every new cluster.
   after: >-
-    ACM PolicySets, GitOps and ACS Central govern OpenShift and hybrid
-    Kubernetes clusters from one consistent control plane.
+    Included OpenShift GitOps applies declarative security baselines from Git, while optional RHACM adds
+    centralized fleet PolicySets and drift tracking and optional RHACS adds a unified workload security view
+    across OpenShift and hybrid Kubernetes clusters.
 discovery:
   - ask: How many Kubernetes or OpenShift clusters do you run today across on-prem,
       edge, and public cloud — and how do you keep security baselines identical

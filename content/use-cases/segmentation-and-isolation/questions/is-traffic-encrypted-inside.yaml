@@ -1,14 +1,17 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Is traffic between services encrypted?
-answer: OpenShift Service Mesh provides mutual TLS between services,
-  OVN-Kubernetes IPsec encrypts node-to-node traffic transparently, and Network
-  Observability verifies which flows are encrypted.
+answer: Both built-in OVN-Kubernetes IPsec (node-to-node encryption) and the
+  included OpenShift Service Mesh mutual TLS (pod-to-pod encryption) are opt-in
+  capabilities included with OpenShift at no extra SKU once enabled, and the
+  included Network Observability Operator verifies which live flows are
+  encrypted.
 capabilities:
   - encryption-in-transit
 intent: how-it-works
-say_it_like_this: OpenShift locks both the highway between servers and the
-  private conversation between every app automatically, so nobody eavesdropping
-  on the network can read your data.
+say_it_like_this: Once you enable them, built-in OVN-Kubernetes IPsec locks
+  the highway between servers and included OpenShift Service Mesh mTLS locks the
+  private conversation between apps — both included at no extra SKU, with
+  included Network Observability proving flows are encrypted.
 variants:
   - east west encryption mtls ipsec
   - encrypt pod to pod traffic

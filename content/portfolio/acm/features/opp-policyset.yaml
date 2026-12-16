@@ -4,7 +4,6 @@ summary: Rolls out ACS, Quay and Compliance Operator consistently across managed
 stages:
   - platform
 maturity: ga
-docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.15/html-single/governance/index
 owner: ralvares
 status: draft
 docs_ref: acm-5.0:governance/compliance_operator_policy

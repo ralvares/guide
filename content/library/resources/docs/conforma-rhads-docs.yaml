@@ -6,6 +6,7 @@ tracks:
   - software-supply-chain
 topics:
   - software-supply-chain-attacks
+  - dora-nis2-cra-readiness
 audiences:
   - devsecops-engineer
   - security-architect

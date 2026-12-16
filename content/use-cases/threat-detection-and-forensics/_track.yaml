@@ -28,8 +28,9 @@ labs:
 segment_notes:
   fsi: >-
     DORA requires rapid incident detection, classification and forensic
-    reporting within strict hours — highlight ACS process lineage + SIEM
-    forwarding.
+    reporting within strict hours — lead with built-in OpenShift API audit logs
+    and included OpenShift Logging SIEM forwarding, plus optional RHACS process
+    lineage.
 story:
   headline: Spot container intrusions in seconds and hand your SOC the full movie,
     not just a blurry alert.
@@ -39,9 +40,11 @@ story:
   if_nothing_changes: Attackers live inside clusters undetected and incident
     responders cannot reconstruct what happened.
   after: >-
-    ACS behavioral baselines, runtime containment, OpenShift API audit logs and
-    NetObserv feed high-fidelity, MITRE-mapped alerts directly into your
-    existing SIEM.
+    Built-in OpenShift hardening (immutable RHCOS, non-root SCCs, and API audit
+    logs) plus included OpenShift Logging and Network Observability give
+    tamper-evident telemetry out of the box — while optional RHACS adds
+    container process baselines, runtime containment, and MITRE-mapped alerts
+    into your existing SIEM.
 discovery:
   - ask: If someone opened an interactive shell inside a production container or
       launched a cryptominer right now, how many seconds before your SOC would
@@ -77,31 +80,35 @@ objections:
       - security-engineer
       - ciso
     reply: Host EDR tools rarely understand Kubernetes namespaces, pod labels, image
-      digests, or user RBAC context. OpenShift provides built-in API audit logs
-      and eBPF Network Observability flows out of the box, and optional RHACS
-      adds Kubernetes-native eBPF process baselines mapped to MITRE ATT&CK.
+      digests, or user RBAC context. Built-in OpenShift already reduces
+      post-exploit risk with immutable RHCOS, non-root SCCs, and API audit logs
+      plus included OpenShift Logging and eBPF Network Observability flows — and
+      optional RHACS adds Kubernetes-native eBPF process baselines mapped to
+      MITRE ATT&CK.
   - they_say: Our SOC does not want yet another console to stare at.
     audiences:
       - security-engineer
       - it-director
-    reply: They do not have to — OpenShift Logging, Network Observability, and
-      optional RHACS stream structured alerts directly into Splunk, Sentinel,
-      QRadar, or any webhook/syslog SIEM.
+    reply: They do not have to — included OpenShift Logging and Network
+      Observability stream audit and flow logs natively, and optional RHACS
+      streams structured runtime alerts directly into Splunk, Sentinel, QRadar,
+      or any webhook/syslog SIEM.
   - they_say: Auto-killing pods on runtime alerts could cause a production outage
       from a false positive.
     audiences:
       - platform-engineer
       - it-director
-    reply: Enforcement is always opt-in per policy. Teams start in audit/alert mode,
-      lock known-good process baselines per deployment, and enable automated
-      kill/scale-down only for zero-ambiguity threats like package managers or
-      cryptominers in immutable production pods.
+    reply: Runtime enforcement in optional RHACS is always opt-in per policy.
+      Teams start in alert-only mode, lock known-good process baselines per
+      deployment, and enable automated pod kill only for zero-ambiguity threats
+      like package managers or cryptominers in immutable production pods.
   - they_say: Can RHACS or OpenShift replace our corporate SIEM or 24/7 SOC?
     audiences:
       - ciso
       - risk-compliance
-    reply: No — OpenShift and RHACS are high-signal Kubernetes telemetry and
-      containment engines that feed your SIEM and SOC team; long-term
+    reply: No — built-in OpenShift telemetry (API audit logs, included OpenShift
+      Logging, and Network Observability) and optional RHACS runtime detection
+      are high-signal Kubernetes feeds for your SIEM and SOC; long-term
       cross-enterprise log retention and 24/7 human incident response remain
       with your SOC/SIEM.
 owner: ralvares

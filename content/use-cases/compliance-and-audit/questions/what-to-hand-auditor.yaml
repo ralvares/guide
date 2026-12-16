@@ -1,17 +1,21 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: What exactly do I hand the auditor?
-answer: "Start with what is included in OpenShift: the Compliance Operator
-  exports scheduled CIS, NIST, PCI, and STIG scan results automatically. If you
-  also run Red Hat Advanced Cluster Security (ACS) or Red Hat Advanced Cluster
-  Management (ACM), they add exportable container CVE trend reports and
-  multi-cluster fleet compliance summaries."
+answer: >-
+  Start with what is included in OpenShift: API audit logs and the included Compliance Operator (no extra SKU)
+  export scheduled CIS, NIST, PCI, and STIG scan results automatically. If you also run optional Red Hat
+  Advanced Cluster Security (RHACS) or Red Hat Advanced Cluster Management (RHACM), they add exportable
+  container CVE trend reports and multi-cluster fleet compliance summaries. Organizational policies, change
+  approvals, and formal certification still stay with your GRC team and auditor.
 capabilities:
+  - benchmark-scanning
+  - api-audit-policy
   - workload-and-fleet-compliance
   - vulnerability-evidence
 intent: how-to-prove
-say_it_like_this: Even with OpenShift alone, Compliance Operator hands auditors
-  scheduled benchmark proof — and RHACS or ACM optionally layer on container CVE
-  trends and multi-cluster fleet rollups.
+say_it_like_this: >-
+  Even with OpenShift alone, built-in audit logs and the included Compliance Operator hand auditors scheduled
+  benchmark proof — optional RHACS or RHACM layer on container CVE trends and fleet rollups, while your GRC
+  team and auditor handle organizational policies, change approvals, and sign-off.
 variants:
   - audit evidence package openshift
   - compliance reports for auditor

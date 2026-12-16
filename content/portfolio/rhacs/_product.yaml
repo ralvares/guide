@@ -9,7 +9,7 @@ upstream:
   - Claircore
 docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
 vex_match:
-  - cpe:/a:redhat:advanced_cluster_security:4
+  - "cpe:/a:redhat:advanced_cluster_security:"
   - Advanced Cluster Security
 sku:
   offerings:

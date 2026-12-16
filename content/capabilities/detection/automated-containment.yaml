@@ -8,6 +8,9 @@ features:
 hubs:
   - hub: runtime-threat-detection
     coverage: full
+    coverage_note: >-
+      Automatically terminates or scales down compromised pods matching high-confidence runtime policies and
+      blocks unsafe redeployments at admission.
 outcomes:
   risk: Contains active container intrusions automatically in seconds while Kubernetes replaces the pod cleanly.
   metric: Mean time to contain compromised container instances.

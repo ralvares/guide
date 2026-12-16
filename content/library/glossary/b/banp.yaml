@@ -4,6 +4,10 @@ aliases:
   - BANP
 definition: A cluster-wide fallback network rule (typically default-deny) that protects any namespace when no app-team
   NetworkPolicy matches.
+analogy: >-
+  Like automatic hotel door closers — if a guest forgets to set their own lock rules, the door swings shut
+  behind them by default.
+category: platform
 see_also:
   - anp
 owner: ralvares

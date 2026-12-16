@@ -1,11 +1,13 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Stronger runtime isolation (Sandboxed and Confidential Containers)
 concept: >-
-  Isolate untrusted or ultra-sensitive pods inside lightweight VM-level Kata
-  sandboxes or hardware TEE confidential containers with remote attestation.
+  Isolate untrusted or ultra-sensitive workloads inside lightweight per-pod
+  virtual machine sandboxes or hardware Trusted Execution Environment
+  confidential containers with remote attestation.
 features:
   - sandboxed-containers/kata-vm-isolation
   - sandboxed-containers/confidential-containers-trustee
+  - trustee/remote-attestation
 hubs:
   - hub: configuration-hardening
     coverage: partial
@@ -32,5 +34,12 @@ owner: ralvares
 status: draft
 delivery_mode: platform
 solution_layers:
-  platform: Delivered natively with OpenShift and included operators (Sandboxed
-    Containers).
+  process: >-
+    Classify untrusted, multi-tenant, or regulated workloads that justify per-pod VM or confidential-enclave
+    overhead versus standard hardened containers.
+  architecture: >-
+    Assign high-risk pods to dedicated RuntimeClasses backed by lightweight per-pod VMs or TEE-enabled worker
+    nodes with remote attestation hosted in a trusted zone.
+  platform: >-
+    OpenShift Sandboxed Containers (included operator) isolates pods in dedicated Kata VMs or Confidential
+    Containers, while Red Hat build of Trustee verifies hardware attestation before releasing secrets.

@@ -8,6 +8,9 @@ features:
 hubs:
   - hub: configuration-hardening
     coverage: full
+    coverage_note: >-
+      Continuously checks critical host operating system binaries and configuration files for unauthorized
+      changes required by PCI DSS and DISA STIG.
 outcomes:
   risk: Detects unauthorized modifications to host files required by PCI DSS and DISA STIG.
   metric: Continuous AIDE integrity pass rate across all cluster nodes.
@@ -19,4 +22,9 @@ owner: ralvares
 status: draft
 delivery_mode: platform
 solution_layers:
-  platform: Delivered natively with OpenShift and included operators (File Integrity).
+  process: >-
+    Route file-integrity failure alerts to platform security and SOC teams with a documented triage procedure
+    to distinguish approved node updates from tampering.
+  platform: >-
+    OpenShift File Integrity Operator (included operator) runs automated AIDE integrity scans across RHCOS
+    nodes and re-initializes baselines cleanly after authorized upgrades.

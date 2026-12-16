@@ -23,6 +23,9 @@ features:
 hubs:
   - hub: audit-and-logging
     coverage: full
+    coverage_note: >-
+      Records every Kubernetes control-plane API call with full actor and timestamp metadata and forwards
+      audit trails over mTLS to enterprise SIEM storage.
 outcomes:
   risk: Eliminates blind spots on who changed cluster permissions, secrets or workloads.
   metric: 100% of control-plane API events captured with tamper-resistant forwarding to the SOC SIEM.

@@ -1,12 +1,14 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we control traffic leaving the cluster?
-answer: Use EgressFirewall and AdminNetworkPolicy egress rules to restrict outbound destinations, and EgressIP to assign
-  each tenant a fixed outbound IP address that corporate firewalls recognize.
+answer: Built directly into OpenShift (OVN-Kubernetes, no extra add-on needed), `EgressFirewall` and
+  `AdminNetworkPolicy` egress rules restrict which external destinations pods can reach, while `EgressIP` assigns each
+  tenant a fixed outbound IP address that corporate firewalls recognize.
 capabilities:
   - egress-control
 intent: how-it-works
-say_it_like_this: Firewall teams love EgressIP — every tenant leaves the cluster through one predictable front door
-  instead of random node IPs.
+say_it_like_this: Built right into OpenShift with no extra add-on, EgressIP lets every tenant leave the cluster through
+  one predictable front door instead of random node IPs, while EgressFirewall and AdminNetworkPolicy restrict where they
+  can go.
 variants:
   - outbound traffic control egressip
   - restrict pod internet access

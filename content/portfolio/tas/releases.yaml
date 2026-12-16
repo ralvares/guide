@@ -5,12 +5,12 @@ releases:
   - version: "1.5"
     status: current
     released: "2026"
-    headline: "New visual RHTAS Console (GA), Go-based PQC-ready tufcli with HSM/KMS backends, Cosign v3 verification, and RHEL host deployment."
+    headline: "New visual RHTAS Console (GA), Go-based PQC-ready tufcli with HSM/KMS backends, and Cosign v3 bundle verification."
     summary: >
       Red Hat Trusted Artifact Signer (RHTAS) 1.5 makes enterprise cryptographic signing far easier
-      to operate and audit: a brand-new visual RHTAS Console replaces the legacy Rekor Search UI,
-      `tufcli` replaces `tuftool` with enterprise signing backends ready for post-quantum crypto,
-      and full RHTAS stacks can now run on RHEL hosts as well as OpenShift.
+      to operate and audit on OpenShift: a brand-new visual RHTAS Console replaces the legacy Rekor
+      Search UI, `tufcli` replaces `tuftool` with enterprise signing backends ready for post-quantum
+      crypto, and the policy controller adds Cosign v3 bundle verification for Kubernetes admission.
     highlights:
       - title: "Red Hat Trusted Artifact Signer Console (GA)"
         kind: new
@@ -32,15 +32,15 @@ releases:
           Meets strict European financial and government key-protection policies where root trust
           material must never sit as flat files on disk.
         source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/html/release_notes/index
-      - title: "Cosign v3 Bundle Verification & RHEL Host Deployment"
+      - title: "Cosign v3 Bundle Verification in Policy Controllers"
         kind: enhanced
         what_changed: >
-          Adds Cosign v3 bundle-format verification in the policy controller and enables deploying
-          the full Fulcio, Rekor, TUF, and Timestamp Authority stack directly onto RHEL hosts
-          managed via Cockpit in addition to OpenShift.
+          Adds Cosign v3 bundle-format verification in the Sigstore policy controller on OpenShift
+          and Kubernetes, verifying signed bundles, transparency log inclusion proofs, and trusted
+          timestamps in a single self-contained artifact format.
         why_it_matters: >
-          Lets sovereign or hybrid customers run a shared corporate signing authority even outside
-          OpenShift clusters while enforcing modern Cosign v3 attestations inside OpenShift.
+          Simplifies enterprise admission enforcement for container images and AI model artifacts
+          while aligning OpenShift policy checks with modern Sigstore v3 attestation bundles.
         source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/html/release_notes/index
       - title: "AI Agent Card Signing & PKCS#11 HSM Support"
         kind: tech-preview

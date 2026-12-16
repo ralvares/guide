@@ -4,6 +4,10 @@ aliases:
   - Supply-chain Levels for Software Artifacts
 definition: A step-by-step security checklist for proving software was built cleanly by a trusted pipeline and not
   tampered with along the way.
+analogy: >-
+  Like a food-safety certification grade for a commercial kitchen—Level 1 logs the recipe, while Level 3
+  proves the factory line was sealed and tamper-proof from raw ingredients to final package.
+category: compliance
 see_also:
   - sbom
 owner: ralvares

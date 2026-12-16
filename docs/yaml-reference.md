@@ -397,6 +397,7 @@ A hub is a common control: the one idea that equivalent controls in many framewo
 | --- | --- | --- | --- |
 | `name` | text | yes | "Continuous vulnerability management" |
 | `summary` | text | yes | One sentence |
+| `customer_responsibility` | text | no | What stays on the customer's organization / external systems to complete full compliance (shown in the Full Compliance Blueprint) |
 | `nist_pivot` | list of text | yes | NIST SP 800-53 Rev 5 control IDs that anchor the hub: `[RA-5, SI-2]` |
 
 ### Framework · `content/compliance/frameworks/<framework>/_framework.yaml`

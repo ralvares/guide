@@ -2,7 +2,7 @@
 title: Who really has access? Least privilege with built-in roles
 capabilities: [privilege-review]
 lab: rbac-built-in-roles
-minutes: 6
+minutes: 5
 audiences: [ciso, platform-engineer, security-architect, risk-compliance]
 environment:
   needs: Any OpenShift 4 cluster; a user who can create projects and role bindings in them.
@@ -38,5 +38,5 @@ if_it_fails:
 cleanup:
   - oc delete project rbac-demo --wait=false
 evidence: "'oc auth can-i' shows view read-only, edit mutates without RBAC changes, admin adds RoleBinding and secret management."
-owner: jdoe
+owner: ralvares
 status: draft

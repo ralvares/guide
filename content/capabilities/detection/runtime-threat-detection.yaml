@@ -8,6 +8,9 @@ features:
 hubs:
   - hub: runtime-threat-detection
     coverage: full
+    coverage_note: >-
+      Detects active container compromise behaviors—such as cryptominers, reverse shells, and runtime package
+      installations—using curated kernel-level runtime policies.
 outcomes:
   risk: Surfaces active container compromise in seconds rather than waiting for post-breach discovery.
   metric: Mean time to detect active runtime compromise in containers.
@@ -25,4 +28,12 @@ owner: ralvares
 status: draft
 delivery_mode: product
 solution_layers:
-  products: Delivered via Red Hat add-on security products (ACS).
+  process: >-
+    Tune default runtime policies in inform mode per environment, define severity-based SOC escalation paths,
+    and review alert fidelity regularly with platform teams.
+  platform: >-
+    OpenShift non-root SCCs and read-only root filesystems reduce runtime noise so true container anomalies
+    stand out clearly.
+  products: >-
+    RHACS monitors container processes and network activity continuously via eBPF against curated out-of-the-box
+    runtime policies for shells, cryptominers, and suspicious tool execution.

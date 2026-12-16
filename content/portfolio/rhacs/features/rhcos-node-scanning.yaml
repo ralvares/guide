@@ -4,7 +4,6 @@ summary: Scans OpenShift RHCOS cluster nodes for host operating system CVEs usin
 stages:
   - platform
 maturity: ga
-docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
 owner: ralvares
 status: draft
 docs_ref: rhacs-5.0:operating/manage-vulnerabilities/scan-rhcos-node-host

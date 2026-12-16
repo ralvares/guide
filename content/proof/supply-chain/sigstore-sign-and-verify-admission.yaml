@@ -3,9 +3,7 @@ title: Block an unsigned image at admission, then admit it once signed
 capabilities:
   - signing-and-provenance
   - signature-verification-at-admission
-  - policy-gate-on-promotion
   - trusted-sources
-  - model-provenance
 lab: shift-left-cicd-scanning-signing
 audiences:
   - devsecops-engineer
@@ -24,7 +22,7 @@ steps:
   - say: Now sign the exact digest keylessly with Trusted Artifact Signer (Sigstore) and verify.
     do: |-
       cosign sign quay.io/<org>/demo-app@sha256:<digest>
-      cosign verify quay.io/<org>/demo-app@sha256:<digest>
+      cosign verify --certificate-identity=<signer-email-or-ci-uri> --certificate-oidc-issuer=<oidc-issuer-url> quay.io/<org>/demo-app@sha256:<digest>
     show: Short-lived OIDC certificate recorded in the Rekor transparency log.
     expect: Verified OK with pipeline identity.
   - say: Redeploy the signed digest — admission checks the signature against the policy and allows it.
@@ -32,6 +30,9 @@ steps:
     show: Signed workload admitted without manual tickets.
     expect: deployment.apps/signed-app created
 proof: Only cryptographically signed artifacts from trusted pipelines can run on your clusters.
+if_it_fails:
+  - "cosign sign/verify fails to reach Fulcio/Rekor: verify TUF initialization (`cosign initialize`) and `COSIGN_FULCIO_URL` / `COSIGN_REKOR_URL` point to your RHTAS endpoints."
+  - "Unsigned image is admitted: verify the RHACS image signature policy is in Enforce mode and scoped to the target namespace."
 evidence: ACS admission denial event plus Rekor transparency log entry.
 owner: ralvares
 status: draft

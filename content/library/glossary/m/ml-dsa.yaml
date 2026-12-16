@@ -3,6 +3,10 @@ term: ML-DSA
 aliases:
   - Dilithium
 definition: The NIST-standardized post-quantum digital signature algorithm used to sign certificates and software artifacts.
+analogy: >-
+  Like upgrading from an ink wax seal to a quantum-resistant notary stamp that future quantum computers still
+  cannot forge.
+category: fundamentals
 see_also:
   - ml-kem
 owner: ralvares

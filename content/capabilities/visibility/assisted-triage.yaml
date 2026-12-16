@@ -20,4 +20,9 @@ owner: ralvares
 status: draft
 delivery_mode: product
 solution_layers:
-  products: Delivered via Red Hat add-on security products (Lightspeed).
+  process: >-
+    Use natural-language triage to accelerate initial incident exploration, while relying on deterministic
+    policy reports and exported audit views for formal compliance evidence.
+  products: >-
+    OpenShift Lightspeed for RHACS lets operators query cluster vulnerabilities, deployments, and security
+    posture in plain English on top of live RHACS telemetry.

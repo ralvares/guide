@@ -6,6 +6,7 @@ audiences:
   - ciso
   - security-architect
   - platform-engineer
+minutes: 5
 environment:
   needs: OpenShift cluster with OpenShift Sandboxed Containers (Confidential Containers enabled on SEV-SNP / TDX nodes) and Red Hat build of Trustee deployed.
 setup:
@@ -15,7 +16,7 @@ steps:
     do: oc get pods -n trustee-operator-system && oc get kbsconfig -n trustee-operator-system
     show: Trustee Key Broker Service and Attestation Service are running under your control (never owned by the cloud hoster).
     expect: Running Trustee pods and active `KbsConfig` resource.
-  - say: Launch a confidential pod using the `kata-remote` runtime class so memory is hardware-encrypted and inaccessible even to the hypervisor or cloud administrator.
+  - say: Verify that the `kata-remote` RuntimeClass is registered on the cluster so confidential pods can run with hardware-encrypted memory inaccessible even to the hypervisor or cloud administrator.
     do: oc get runtimeclass | grep kata
     show: Shows `kata-remote` RuntimeClass registered for Confidential Containers.
     expect: "`kata-remote` listed and ready."

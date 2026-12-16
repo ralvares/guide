@@ -1,8 +1,10 @@
 # yaml-language-server: $schema=../../../schemas/hub.schema.json
 name: AI model provenance, data-in-use privacy & safety guardrails
-summary: >-
-  Verify AI model supply-chain lineage, protect sensitive prompts and weights in use, enforce least-privilege
-  access for RAG/agents and apply runtime safety guardrails.
+summary: Verify AI model supply-chain lineage, protect sensitive prompts and weights in use, enforce
+  least-privilege access for RAG/agents and apply runtime safety guardrails.
+customer_responsibility: EU AI Act risk classification and legal sign-off, training-data copyright/bias
+  governance, human-in-the-loop approvals for agent actions, continuous AI red-teaming, and TEE-capable
+  hardware.
 nist_pivot:
   - SR-3
   - SI-7

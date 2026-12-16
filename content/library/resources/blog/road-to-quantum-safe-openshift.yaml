@@ -1,11 +1,12 @@
 # yaml-language-server: $schema=../../../../schemas/resource.schema.json
 title: Road to quantum-safe cryptography on Red Hat OpenShift
 url: https://www.redhat.com/en/blog/road-to-quantum-safe-cryptography-red-hat-openshift
-read_this_if: Read this before any customer conversation about post-quantum TLS on OpenShift 4.22.
+read_this_if: Read this before any customer conversation about post-quantum TLS on OpenShift 4.22+ and 5.0.
 tracks:
   - data-protection-and-confidential-computing
 topics:
   - post-quantum-readiness
+  - openshift-5-security-upgrade
 audiences:
   - ciso
   - security-architect

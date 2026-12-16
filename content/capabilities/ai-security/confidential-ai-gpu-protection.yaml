@@ -26,7 +26,11 @@ features:
   - sandboxed-containers/confidential-containers-trustee
 hubs:
   - hub: ai-governance
-    coverage: full
+    coverage: partial
+    coverage_note: >-
+      Protects AI model weights and inference prompts in hardware-encrypted CPU and GPU memory with remote
+      attestation; pair with model provenance, runtime guardrails, and organizational AI risk governance for
+      full coverage.
   - hub: digital-sovereignty
     coverage: partial
     coverage_note: "Covered: hardware memory encryption and remote attestation for AI

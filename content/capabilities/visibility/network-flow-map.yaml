@@ -31,5 +31,12 @@ owner: ralvares
 status: draft
 delivery_mode: hybrid
 solution_layers:
-  platform: Delivered natively with OpenShift and included operators (NetObserv).
-  products: Delivered via Red Hat add-on security products (ACS).
+  process: >-
+    Review unexpected east-west and external flows regularly with application owners to classify legitimate
+    service dependencies and tighten overly permissive namespaces.
+  platform: >-
+    NetObserv (included operator) captures real-time eBPF network flows and policy drop events across pods,
+    VMs, and nodes without modifying application code.
+  products: >-
+    RHACS Network Graph maps observed service-to-service communication against allowed NetworkPolicies to
+    surface anomalous connections across clusters.

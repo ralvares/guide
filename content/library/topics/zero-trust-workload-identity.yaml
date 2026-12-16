@@ -4,10 +4,15 @@ summary: Eliminating static credentials and flat networks across microservices a
   identity, mTLS and default-deny segmentation.
 questions:
   - identity-and-access/authenticate-without-static-secrets
+  - identity-and-access/service-accounts-too-much-power
   - segmentation-and-isolation/enforce-default-deny
+  - ai-and-model-security/control-what-ai-agents-and-rag-can-access
+  - ai-and-model-security/secure-mcp-servers-and-gateways
 capabilities:
   - workload-identity
+  - workload-least-privilege
   - encryption-in-transit
   - cluster-wide-network-guardrails
+  - agent-sandboxing-and-mcp-security
 owner: ralvares
 status: draft

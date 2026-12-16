@@ -4,6 +4,10 @@ aliases:
   - Common Security Advisory Framework
 definition: The open machine-readable JSON format Red Hat uses to publish authoritative security advisories and VEX
   product verdicts.
+analogy: >-
+  Like a standardized airline safety bulletin format that every airport computer can read automatically instead
+  of staff re-typing emails by hand.
+category: compliance
 see_also:
   - vex
   - cve

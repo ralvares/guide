@@ -16,6 +16,7 @@ hubs:
   - audit-and-logging
   - resilience-and-recovery
   - digital-sovereignty
+  - vulnerability-management
 resolution: process
 url: https://ncsa.gov.qa/
 owner: ralvares

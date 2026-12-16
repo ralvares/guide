@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../../schemas/news.schema.json
+# yaml-language-server: $schema=../../../../../schemas/news.schema.json
 title: "Beyond container boundaries: OpenShell kernel-level AI agent sandboxing in Red Hat OpenShift AI 3.5"
 date: '2026-12-14'
 shelf_life_days: 150
@@ -24,7 +24,7 @@ why_customers_care: >-
   prompt filters alone can be bypassed; CISOs need hard operating-system boundaries an LLM cannot negotiate with.
 they_will_ask:
   - Why aren't LLM prompt guardrails enough to secure autonomous AI coding or ops agents?
-  - How do OpenShell and OpenShift Sandboxed Containers (Kata) work together with under 5% latency overhead?
+  - How do OpenShell and OpenShift Sandboxed Containers (Kata) work together with minimal latency overhead?
   - How do we lock down Model Context Protocol (MCP) servers so agents cannot call unauthorized tools?
 answer_with:
   questions:
@@ -37,9 +37,10 @@ answer_with:
     - stronger-runtime-isolation
 talk_track_30s: >-
   An autonomous AI agent has the exact capability profile of a developer terminal — so prompt filters alone are
-  not enough. OpenShift isolates untrusted agent code in dedicated Kata VM kernels today, and OpenShift AI 3.5
-  adds OpenShell (Dev Preview) as a kernel-enforced exoskeleton blocking unauthorized files, network calls, and
-  secret leaks.
+  not enough. Built-in OpenShift Sandboxed Containers (included Kata operator) isolate untrusted agent code
+  in dedicated VM kernels today with minimal latency overhead, while the optional Red Hat OpenShift AI 3.5
+  add-on introduces OpenShell (Dev Preview) as a kernel-enforced exoskeleton blocking unauthorized files,
+  network calls, and secret leaks.
 audiences:
   ciso: >-
     Emphasize honest defense-in-depth for agentic AI: OpenShift SCCs, NetworkPolicies, and Kata Sandboxed

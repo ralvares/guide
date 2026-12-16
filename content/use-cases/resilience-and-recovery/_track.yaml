@@ -8,11 +8,12 @@ primer: >-
   clusters like disposable coffee cups, not priceless antiques**.
 
 
-  Everything that defines the platform, policies and apps lives cleanly in **Git
-  (OpenShift GitOps + ACM)** so you can stamp out a fresh, clean cluster
-  rapidly; the stateful data that cannot be rebuilt lives safely in **backups
-  (OADP + etcd snapshots)** outside the attacker's reach; and **image signature
-  checks** guarantee only clean software starts during recovery.
+  Everything that defines the platform, policies and apps lives cleanly in
+  **version control with GitOps automation** so you can stamp out a fresh, clean
+  cluster rapidly; the stateful data that cannot be rebuilt lives safely in
+  **off-cluster application backups and control-plane snapshots** outside the
+  attacker's reach; and **cryptographic image signature checks** guarantee only
+  clean software starts during recovery.
 featured_for:
   - fsi
   - healthcare
@@ -35,8 +36,10 @@ story:
   if_nothing_changes: A ransomware event or datacenter outage causes prolonged
     downtime and regulatory penalties.
   after: >-
-    OpenShift GitOps, ACM, OADP, etcd backups and signature-verified rebuild
-    artifacts deliver repeatable, auditor-tested recovery.
+    Included OpenShift controls (OpenShift GitOps, OADP, built-in etcd snapshots,
+    and native `ClusterImagePolicy` signature checks) deliver repeatable recovery
+    with no extra SKU, while optional RHACM, RHTAS, and RHACS add multi-site
+    orchestration, keyless signing, and deploy-time policy enforcement.
 discovery:
   - ask: If ransomware wiped a primary cluster or data center tonight, how long
       would it take to rebuild clean clusters and verify every redeployed
@@ -87,10 +90,14 @@ objections:
     audiences:
       - ciso
       - risk-compliance
-    reply: "Be honest: immutable WORM object-lock storage and air-gapped off-site
-      backup vaults belong to your storage/architecture layer. OpenShift OADP
-      writes encrypted backups into your immutable S3/object-lock target, and
-      GitOps + RHTAS verify clean rebuilds."
+    reply: >-
+      Be honest: immutable WORM object-lock storage and air-gapped off-site
+      backup vaults belong to your storage and architecture layer. Included
+      OpenShift controls — built-in etcd snapshots, OADP writing encrypted
+      backups into your immutable object-lock target, OpenShift GitOps, and
+      native `ClusterImagePolicy` signature checks — handle clean rebuilds,
+      while optional RHTAS, RHACS, and RHACM extend signing, deploy-time gating,
+      and multi-site orchestration.
   - they_say: Availability feels like an operations topic — why is it in a security
       review?
     audiences:

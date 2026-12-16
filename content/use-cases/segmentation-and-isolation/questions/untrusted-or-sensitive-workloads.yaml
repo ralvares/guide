@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Some workloads run untrusted or highly sensitive code. Can we isolate them stronger than normal containers?
-answer: OpenShift Sandboxed Containers run pods inside lightweight VM-level Kata isolation with their own kernel, and
-  Confidential Containers add hardware-encrypted memory with Trustee remote attestation.
+answer: Start with built-in OpenShift pod hardening (non-root SCCs, SELinux, and seccomp) for every workload; step up to
+  the included OpenShift Sandboxed Containers (Kata) to run sensitive or untrusted pods inside lightweight per-pod VM
+  kernels (apply selectively due to modest memory/CPU overhead); and where hardware-encrypted memory is required, add
+  Confidential Containers with Trustee remote attestation on supported TEE hardware (AMD SEV-SNP or Intel TDX — confirm
+  your target release support matrix).
 capabilities:
+  - workload-privilege-guardrails
   - stronger-runtime-isolation
+  - confidential-containers
 intent: limits
-say_it_like_this: Normal containers share an apartment hallway; Kata puts a risky workload in its own standalone house
-  with separate walls and plumbing.
+say_it_like_this: Every workload starts with built-in OpenShift non-root SCCs, SELinux, and seccomp; for riskier code,
+  included Sandboxed Containers (Kata) move that pod into its own VM house with a separate kernel, and Confidential
+  Containers with Trustee add hardware-encrypted memory on supported TEE servers.
 variants:
   - kata containers sandboxed pods
   - vm level isolation per pod

@@ -3,16 +3,17 @@ order: 10
 name: Platform Hardening
 quote: Is the platform itself secure?
 primer: >-
-  Think of OpenShift like a modern house built to hurricane code before you even
-  move furniture in. Instead of handing you a bare Linux server and a 200-page
-  hardening manual, OpenShift ships **secure by default**: a read-only,
-  immutable host OS (RHCOS), containers blocked from running as root out of the
-  box (SCCs), strict SELinux separation, and managed updates.
+  Think of a hardened container platform like a modern house built to hurricane
+  code before you even move furniture in. Instead of handing you a bare Linux
+  server and a 200-page hardening manual, the platform starts **secure by
+  default**: a read-only, immutable host OS, containers blocked from running as
+  root out of the box, strict mandatory access control separation, and managed
+  atomic updates.
 
 
-  When customers ask "why did my laptop container fail on OpenShift?", that is
-  actually a **feature, not a bug** — the platform refused to let an app demand
-  root master privileges silently.
+  When developers ask "why did my laptop container fail on the hardened
+  cluster?", that is actually a **feature, not a bug** — the platform refused to
+  let an app demand root master privileges silently.
 featured_for:
   - public-sector
   - fsi
@@ -104,5 +105,8 @@ objections:
 owner: ralvares
 status: draft
 question_order:
+  - how-host-os-protected
+  - stop-containers-running-as-root
+  - strong-tls-and-audit-logs
   - native-admission-policies-without-webhooks
 category: protect-and-isolate

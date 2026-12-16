@@ -1,11 +1,14 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Can we start from cleaner base images?
-answer: Red Hat Hardened Images provide a catalog of minimal, frequently rebuilt base images with far fewer packages and
-  a much smaller attack surface.
+answer: Start right away with free, built-in Red Hat Universal Base Images — especially UBI Minimal and UBI Micro —
+  which strip out unneeded packages; for teams wanting an even smaller attack surface, optional Red Hat Hardened Images
+  add ultra-minimal, frequently rebuilt bases (confirm scanner and catalog coverage for your target release).
 capabilities:
   - minimal-base-images
 intent: how-to-roll-out
-say_it_like_this: Cleaner building blocks mean fewer security alerts from day one.
+say_it_like_this: Cleaner building blocks mean fewer security alerts from day one — start with free Red Hat UBI
+  Minimal or UBI Micro bases, and add optional Red Hat Hardened Images where you want the tightest possible package
+  footprint.
 variants:
   - hardened minimal base containers
 difficulty: basic

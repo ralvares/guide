@@ -2,10 +2,7 @@
 title: Generate and verify least-privilege NetworkPolicies from observed traffic
 capabilities:
   - policy-generation-from-traffic
-  - cluster-wide-network-guardrails
   - segmentation-evidence
-  - egress-control
-  - network-multi-tenancy
 lab: network-policies-pod-segmentation
 audiences:
   - network-engineer
@@ -14,7 +11,7 @@ audiences:
   - risk-compliance
 minutes: 5
 environment:
-  needs: OpenShift cluster with ACS Network Graph and a multi-tier sample namespace.
+  needs: OpenShift cluster with ACS Network Graph, Network Observability Operator (NetObserv), and a multi-tier sample namespace.
 steps:
   - say: By default any pod can talk to any pod. Here is the live traffic map ACS observes in the namespace.
     do: ACS console → Network Graph → select cluster and demo namespace
@@ -29,6 +26,9 @@ steps:
     show: Exact flow records showing which NetworkPolicy allowed or dropped packets.
     expect: Live eBPF flow telemetry confirming segmentation.
 proof: You move from open pod networking to enforced, auditor-provable micro-segmentation without guessing firewall rules.
+if_it_fails:
+  - "No traffic edges appear in ACS Network Graph: send a couple of live requests between pods in the demo namespace and wait 30 seconds for Collector flow aggregation."
+  - "Observe → Network Traffic tab missing: confirm the Network Observability Operator and `FlowCollector` CR are installed."
 evidence: ACS Network Graph baseline export and NetObserv policy drop telemetry.
 owner: ralvares
 status: draft

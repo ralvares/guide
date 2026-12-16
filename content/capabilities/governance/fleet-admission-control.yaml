@@ -1,14 +1,18 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Fleet admission control
 concept: >-
-  Distribute OPA Gatekeeper configuration constraints via ACM and push unified security policies from ACS
-  Central across every secured cluster.
+  Enforce uniform admission guardrails across every cluster in the fleet by combining native in-process
+  Kubernetes validation policies with centrally distributed configuration and security policies.
 features:
+  - ocp/validating-admission-policy
   - acm/gatekeeper-fleet
   - rhacs/admission-controller
 hubs:
   - hub: multi-cluster-governance
     coverage: full
+    coverage_note: >-
+      Standardizes admission enforcement across every cluster in the fleet using native Kubernetes validation
+      policies alongside centrally managed Gatekeeper constraints and RHACS admission rules.
 outcomes:
   risk: Guarantees uniform admission guardrails across every cluster in the fleet.
   metric: 100% of production clusters enforcing central admission constraints.
@@ -18,6 +22,14 @@ labs:
   - admission-governance-gatekeeper
 owner: ralvares
 status: draft
-delivery_mode: product
+delivery_mode: hybrid
 solution_layers:
-  products: Delivered via Red Hat add-on security products (ACM, ACS).
+  process: >-
+    Promote new admission guardrails from audit/inform mode to enforce mode across environments with clear
+    exception tracking so deployment rules never cause surprise outages.
+  platform: >-
+    OpenShift enforces native Kubernetes ValidatingAdmissionPolicy (CEL) in-process at the API server with
+    zero external webhook dependencies.
+  products: >-
+    ACM distributes Gatekeeper and native admission policies across managed clusters, while RHACS Central
+    pushes unified CVE, signature, and deployment admission gates fleet-wide.

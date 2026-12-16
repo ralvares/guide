@@ -9,6 +9,9 @@ features:
 hubs:
   - hub: identity-and-access-control
     coverage: full
+    coverage_note: >-
+      Surfaces effective user, group, and service-account permissions across clusters and flags unauthorized
+      cluster-admin grants automatically for recurring access reviews.
 outcomes:
   risk: Stops silent privilege creep and over-permissioned administrative bindings.
   metric: Number of unauthorized cluster-admin bindings detected and removed.

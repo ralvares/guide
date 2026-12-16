@@ -14,17 +14,20 @@ solution_layers:
     Enforce document-level authorization in RAG pipelines and place guardrails
     inline between users, models and downstream tool APIs.
   platform: >-
-    ZTWIM (SPIFFE) gives AI agents short-lived identities and Service Mesh L7
-    AuthorizationPolicies restrict exactly which APIs an agent can call.
+    OpenShift issues short-lived bound service account tokens by default, ZTWIM (SPIFFE) provides
+    cryptographically attested agent identities, and Service Mesh L7 AuthorizationPolicies restrict exactly
+    which APIs an agent can call.
   products: >-
-    OpenShift AI TrustyAI & FMS Guardrails detect PII, toxicity and policy
-    violations in prompts and responses.
+    OpenShift AI TrustyAI & FMS Guardrails detect PII, toxicity and policy violations in prompts and responses,
+    while Red Hat Connectivity Link (Kuadrant) enforces OIDC auth and rate limiting on MCP tool gateways.
   partners: Specialized AI firewall and red-teaming partners add deeper
     adversarial prompt-injection defenses.
 features:
   - openshift-ai/trustyai-guardrails
+  - ocp/bound-sa-tokens
   - service-mesh/l7-authorization-policy
   - ztwim/spiffe-workload-identity
+  - connectivity-link/mcp-gateway-auth-and-rate-limiting
 hubs:
   - hub: ai-governance
     coverage: partial

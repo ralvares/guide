@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../../schemas/news.schema.json
+# yaml-language-server: $schema=../../../../../schemas/news.schema.json
 title: 'EU Cloud Sovereignty Framework & GCC Sovereign Mandates: why "local cloud region" is no longer enough'
 date: '2026-12-10'
 shelf_life_days: 120
@@ -32,10 +32,12 @@ answer_with:
     - sovereign-governance-and-portability
     - disconnected-airgapped-operations
     - sovereign-key-and-data-control
+    - sovereign-telemetry-and-logging
 talk_track_30s: >-
   Sovereignty is no longer a zip code — it is verifiable control over your data, keys, operations and exit
-  path. OpenShift gives you one open platform that runs identically on-prem, in a local sovereign cloud or
-  100% air-gapped, with customer-held keys and zero vendor lock-in.
+  path. OpenShift gives you one open platform that runs consistently on-prem, in a local sovereign cloud, or
+  100% air-gapped, with customer-held keys and portable across clouds and on-premises using open Kubernetes
+  APIs.
 audiences:
   ciso: >-
     Lead with the four sovereignty pillars (Data, Operational, Technological, Assurance) and be transparent

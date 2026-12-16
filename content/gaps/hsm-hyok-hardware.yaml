@@ -3,7 +3,7 @@ name: Physical HSMs and Hold-Your-Own-Key (HYOK) appliances
 statement: >-
   Red Hat does not sell physical Hardware Security Modules (HSMs) or sovereign cloud KMS appliances; OpenShift
   integrates with customer-owned HSMs and KMS platforms.
-who_does_it: partner
+who_does_it: Customer-owned HSM and sovereign KMS hardware partners.
 mitigation: >-
   Keep root encryption keys inside your own in-country HSM or HYOK KMS (for example Thales, Fortanix, Entrust
   or Utimaco) and integrate via KMIP/PKCS#11, External Secrets Operator and Trustee.

@@ -2,9 +2,7 @@
 title: Authenticate workloads without static API keys using SPIFFE/SPIRE
 capabilities:
   - workload-identity
-  - federated-authentication
   - workload-least-privilege
-  - cloud-credential-hygiene
 lab: least-privilege-in-action
 audiences:
   - security-architect
@@ -16,7 +14,9 @@ environment:
   needs: OpenShift cluster with Zero Trust Workload Identity Manager (SPIFFE/SPIRE) installed.
 steps:
   - say: Instead of distributing static passwords or API keys, workloads receive short-lived attested SPIFFE identities.
-    do: oc get clusterspiffeids,pods -n zero-trust-workload-identity-manager
+    do: |
+      oc get clusterspiffeids
+      oc get pods -n zero-trust-workload-identity-manager
     show: SPIRE server and node agents issuing short-lived X.509 SVIDs.
     expect: Active SPIFFE IDs bound to workload namespaces and service accounts.
   - say: Inspect the short-lived attested certificate automatically rotated inside a workload.
@@ -25,6 +25,8 @@ steps:
     expect: Valid short-lived X.509 SVID without any static Kubernetes Secret.
 proof: Workloads and AI agents authenticate with short-lived, cryptographically attested SPIFFE identities — zero static
   secrets to leak or rotate.
+if_it_fails:
+  - "SPIRE agent socket missing in pod: verify the workload pod spec mounts the CSI SPIRE volume (`csi.spiffe.io`) and matches a `ClusterSPIFFEID` selector."
 evidence: ClusterSPIFFEID definitions and attested SVID expiry configuration.
 owner: ralvares
 status: draft

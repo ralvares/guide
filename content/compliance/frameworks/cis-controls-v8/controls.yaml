@@ -53,11 +53,11 @@
   relation: superset
 - key: "3.2"
   title: Establish and Maintain a Data Inventory
-  hub: secrets-and-cryptography
+  hub: asset-inventory
   relation: superset
 - key: "3.3"
   title: Configure Data Access Control Lists
-  hub: secrets-and-cryptography
+  hub: identity-and-access-control
   relation: subset
 - key: "3.4"
   title: Enforce Data Retention
@@ -93,7 +93,7 @@
   relation: superset
 - key: "3.12"
   title: Segment Data Processing and Storage Based on Sensitivity
-  hub: secrets-and-cryptography
+  hub: network-segmentation
   relation: intersects
 - key: "3.13"
   title: Deploy a Data Loss Prevention Solution
@@ -101,7 +101,7 @@
   relation: subset
 - key: "3.14"
   title: Log Sensitive Data Access
-  hub: secrets-and-cryptography
+  hub: audit-and-logging
   relation: subset
 - key: "4.1"
   title: Establish and Maintain a Secure Configuration Process
@@ -117,7 +117,7 @@
   relation: subset
 - key: "4.4"
   title: Implement and Manage a Firewall on Servers
-  hub: configuration-hardening
+  hub: network-segmentation
   relation: subset
 - key: "4.5"
   title: Implement and Manage a Firewall on End-User Devices
@@ -285,8 +285,8 @@
   relation: subset
 - key: "9.1"
   title: Ensure Use of Only Fully Supported Browsers and Email Clients
-  hub: network-segmentation
-  relation: subset
+  hub: configuration-hardening
+  relation: intersects
 - key: "9.2"
   title: Use DNS Filtering Services
   hub: network-segmentation
@@ -297,8 +297,8 @@
   relation: subset
 - key: "9.4"
   title: Restrict Unnecessary or Unauthorized Browser and Email Client Extensions
-  hub: network-segmentation
-  relation: subset
+  hub: configuration-hardening
+  relation: intersects
 - key: "9.5"
   title: Implement DMARC
   hub: network-segmentation
@@ -309,8 +309,8 @@
   relation: subset
 - key: "9.7"
   title: Deploy and Maintain Email Server Anti-Malware Protections
-  hub: network-segmentation
-  relation: subset
+  hub: runtime-threat-detection
+  relation: intersects
 - key: "10.1"
   title: Deploy and Maintain Anti-Malware Software
   hub: runtime-threat-detection
@@ -377,7 +377,7 @@
   relation: subset
 - key: "12.5"
   title: Centralize Network Authentication, Authorization, and Auditing (AAA)
-  hub: network-segmentation
+  hub: identity-and-access-control
   relation: subset
 - key: "12.6"
   title: Use of Secure Network Management and Communication Protocols
@@ -405,7 +405,7 @@
   relation: subset
 - key: "13.4"
   title: Perform Traffic Filtering Between Network Segments
-  hub: runtime-threat-detection
+  hub: network-segmentation
   relation: subset
 - key: "13.5"
   title: Manage Access Control for Remote Assets
@@ -413,7 +413,7 @@
   relation: subset
 - key: "13.6"
   title: Collect Network Traffic Flow Logs
-  hub: runtime-threat-detection
+  hub: audit-and-logging
   relation: subset
 - key: "13.7"
   title: Deploy a Host-Based Intrusion Prevention Solution
@@ -425,7 +425,7 @@
   relation: subset
 - key: "13.9"
   title: Deploy Port-Level Access Control
-  hub: runtime-threat-detection
+  hub: network-segmentation
   relation: subset
 - key: "13.10"
   title: Perform Application Layer Filtering
@@ -500,12 +500,12 @@
   hub: supply-chain-integrity
   relation: intersects
 - key: "16.1"
-  title: Establish and Maintain a Secure Application Development Process
+  title: Establish and Maintain a Secure Application Development Process
   hub: supply-chain-integrity
   relation: subset
 - key: "16.2"
   title: Establish and Maintain a Process to Accept and Address Software Vulnerabilities
-  hub: supply-chain-integrity
+  hub: vulnerability-management
   relation: superset
 - key: "16.3"
   title: Perform Root Cause Analysis on Security Vulnerabilities
@@ -521,15 +521,15 @@
   relation: subset
 - key: "16.6"
   title: Establish and Maintain a Severity Rating System and Process for Application Vulnerabilities
-  hub: supply-chain-integrity
+  hub: vulnerability-management
   relation: subset
 - key: "16.7"
   title: Use Standard Hardening Configuration Templates for Application Infrastructure
-  hub: supply-chain-integrity
+  hub: configuration-hardening
   relation: subset
 - key: "16.8"
   title: Separate Production and Non-Production Systems
-  hub: supply-chain-integrity
+  hub: network-segmentation
   relation: intersects
 - key: "16.9"
   title: Train Developers in Application Security Concepts and Secure Coding

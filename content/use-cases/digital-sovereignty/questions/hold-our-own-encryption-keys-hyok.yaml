@@ -1,9 +1,13 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we make sure not even our cloud or infrastructure provider can read our data?
 answer: >-
-  Combine three layers: keep your root keys in your own in-country HSM (HYOK/BYOK) rather than the cloud
-  provider KMS, encrypt etcd and node disks locally (NBDE + Tang), and run your most sensitive workloads
-  inside Confidential Containers where Trustee only releases keys after verifying hardware CPU enclaves.
+  Combine customer-owned key hardware with OpenShift's built-in and included operators (no extra SKU): keep
+  root keys in your own in-country physical HSM (HYOK/BYOK — Red Hat does not sell physical HSMs), connect
+  secrets cleanly via the included External Secrets Operator (ESO), encrypt etcd and node disks locally
+  (built-in etcd encryption + NBDE with Tang), and run your most sensitive pods inside Confidential Containers
+  using included OpenShift Sandboxed Containers and Red Hat build of Trustee. Host Trustee inside your own
+  trusted sovereign zone so keys are released only after hardware attestation succeeds, and confirm the target
+  TEE CPU and cloud support matrix.
 capabilities:
   - sovereign-key-and-data-control
   - confidential-containers
@@ -12,8 +16,9 @@ why_they_ask: >-
   Regulators and CISOs worry about foreign subpoenas or insider cloud admins accessing sensitive citizen or
   financial records.
 say_it_like_this: >-
-  Encrypting disks is only half the story — you hold the keys in your own HSM, and Confidential Containers
-  with Trustee lock the server memory too.
+  You keep root keys in your own physical HSM, OpenShift's built-in encryption and included ESO/NBDE/Tang lock
+  down cluster secrets and disks, and included Sandboxed Containers + Trustee (hosted in your own trusted
+  sovereign zone) protect server memory on supported TEE hardware.
 variants:
   - BYOK vs HYOK on OpenShift
   - protect data from cloud provider admin

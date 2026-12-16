@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: If a cluster is compromised by ransomware, how fast can we rebuild it?
-answer: OpenShift GitOps (Argo CD) and ACM recreate cluster configuration, policies and applications declaratively from
-  Git so you replace a compromised cluster cleanly instead of trying to scrub it.
+answer: >-
+  Included OpenShift GitOps (Argo CD, no extra SKU) recreates cluster configuration, security policies, and
+  applications declaratively from Git so you replace a compromised cluster cleanly instead of trying to scrub
+  it, and optional RHACM orchestrates multi-site cluster placement across regions. Be realistic about timelines:
+  actual RTO depends on pre-staged compute and networking, the volume of persistent data being restored, and
+  how regularly your team rehearses DR drills.
 capabilities:
   - declarative-rebuild
 intent: why-it-matters
-say_it_like_this: Treat a compromised cluster like a disposable container, not a pet server — stamp out a clean
-  replacement straight from Git.
+say_it_like_this: >-
+  Treat a compromised cluster like a disposable cup, not a pet server — included OpenShift GitOps stamps out a
+  clean replacement from Git (and optional RHACM coordinates multi-site placement), with real RTO determined by
+  your pre-staged capacity, data restore size, and rehearsed DR drills.
 variants:
   - ransomware cluster rebuild gitops
   - declarative disaster recovery openshift

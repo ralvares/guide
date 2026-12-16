@@ -1,16 +1,18 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Is cluster API traffic using strong TLS, and do we log enough?
 answer: >-
-  OpenShift provides cluster-wide TLS security profiles (including Modern TLS
-  1.3-only) and configurable API audit log profiles forwarded directly to your
-  SIEM.
+  OpenShift provides built-in cluster-wide TLS security profiles (including `Modern` TLS 1.3-only) and
+  configurable Kubernetes API audit log profiles. Test legacy clients before switching to `Modern` so older TLS
+  1.2 integrations do not break, and forward audit logs via included OpenShift Logging to your existing SIEM
+  for long-term tamper-resistant retention.
 capabilities:
   - tls-policy
   - api-audit-policy
 intent: how-to-prove
-say_it_like_this: Modern traffic encryption and detailed "who did what" audit
-  trails are built-in OpenShift switches — no brittle custom proxy workarounds
-  needed.
+say_it_like_this: >-
+  Modern TLS encryption and detailed "who did what" API audit trails are built-in OpenShift switches — just
+  test legacy clients before turning on TLS 1.3-only and ship logs via included OpenShift Logging to your SIEM
+  for long-term retention.
 variants:
   - openshift tls 1.3 modern profile
   - kubernetes api audit policy

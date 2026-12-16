@@ -12,7 +12,8 @@ primer: >-
   Good identity security works like a modern hotel: **check IDs at the front desk** (corporate IdP + MFA),
   **hand out room-only keycards instead of master keys** (built-in RBAC roles scoped to namespaces), and give
   apps and AI agents **self-expiring digital badges** (short-lived bound tokens and SPIFFE/SPIRE workload
-  identity) so nothing static can ever be stolen or reused.
+  identity) wherever target services support modern token auth — while keeping any remaining static keys for
+  legacy databases or third-party SaaS APIs safely in your enterprise vault.
 featured_for:
   - fsi
   - public-sector
@@ -27,18 +28,22 @@ labs:
 segment_notes:
   fsi: >-
     European and global FSI regulators (DORA Art. 9, PCI DSS 4.0.1 Req. 7–8, SAMA) mandate quarterly
-    privilege reviews, MFA on every administrative action, and immediate offboarding — lead with corporate
-    OIDC/Entra ID federation, ACS live cluster-admin inventory, and Compliance Operator allow-lists.
+    privilege reviews, MFA on every administrative action, and prompt offboarding — lead with built-in
+    corporate External OIDC/OAuth federation, API audit logs, and included Compliance Operator allow-lists,
+    adding optional RHACS for fleet-wide cluster-admin inventory and alerts.
   public-sector: >-
     National sovereignty and Zero Trust mandates (EU NIS2, BSI Grundschutz, UAE IA) require sovereign
-    on-premises identity brokering (Red Hat build of Keycloak when cloud IdPs are forbidden) plus
-    cryptographically attested workload identities via Zero Trust Workload Identity Manager (SPIFFE/SPIRE).
+    on-premises identity brokering (optional Red Hat build of Keycloak when cloud IdPs are forbidden) plus
+    cryptographically attested workload identities via the included Zero Trust Workload Identity Manager
+    (SPIFFE/SPIRE).
   healthcare: >-
     Clinical and research teams share clusters with strict patient-data isolation requirements — combine
-    namespace-scoped built-in RBAC (view/edit/admin) with real-time ACS alerts on secret reads and pod exec.
+    built-in namespace-scoped RBAC (view/edit/admin) and API audit logs with optional RHACS real-time alerts
+    on secret reads and pod exec.
   telco: >-
-    Multi-site 5G core and edge clusters cannot rely on local kubeadmin accounts — standardize fleet-wide
-    group-based RBAC via RHACM MulticlusterRoleAssignment and remove bootstrap admin credentials on day one.
+    Multi-site 5G core and edge clusters cannot rely on local kubeadmin accounts — remove bootstrap admin
+    credentials on day one, standardize group-based RBAC with included OpenShift GitOps, and add optional
+    RHACM MulticlusterRoleAssignment for centralized fleet governance.
   energy-and-utilities: >-
     Critical infrastructure operators under NIS2 and NERC CIP must separate IT developers from OT production
     clusters and prove exact user attribution in immutable API audit trails for every change.
@@ -51,9 +56,11 @@ story:
     One phished developer laptop or leaked service token gives an attacker full control over production
     workloads, customer secrets, and audit logs — failing DORA, NIS2, and ISO 27001 audits.
   after: >-
-    Corporate IdP + MFA (or sovereign Red Hat build of Keycloak) controls every human login, built-in RBAC
-    and RHACM lock down fleet permissions, ACS continuously audits effective privilege and flags secret reads
-    or shells in real time, and Zero Trust Workload Identity Manager eliminates static machine secrets.
+    Built-in and included OpenShift controls (External OIDC/OAuth, RBAC, API audit logs, Bound ServiceAccount
+    Tokens, Compliance Operator, OpenShift GitOps, and Zero Trust Workload Identity Manager) govern human and
+    workload identity out of the box — while optional add-ons add sovereign brokering (Keycloak), centralized
+    fleet RBAC (RHACM), and real-time privilege/exec alerts (RHACS); any legacy databases or SaaS APIs that
+    still require static credentials pull them from your vault rather than storing them in code.
 discovery:
   - ask: >-
       Can you pull up a single list right now showing every human and service account that effectively has
@@ -118,15 +125,18 @@ objections:
       - it-director
     reply: >-
       Bind cluster roles to corporate IdP groups rather than individual users, and enforce RoleBindings
-      declaratively across your fleet using RHACM MulticlusterRoleAssignment and GitOps so drift self-heals.
+      declaratively with included OpenShift GitOps so drift self-heals — adding optional RHACM
+      MulticlusterRoleAssignment when you want centralized fleet RBAC governance from one hub.
   - they_say: Moving away from static service passwords and API keys sounds like a massive app rewrite.
     audiences:
       - developer
       - devsecops-engineer
     reply: >-
-      Start with zero app changes: OpenShift already issues short-lived projected ServiceAccount tokens and
-      Cloud Credential Operator STS tokens by default, and Zero Trust Workload Identity Manager (SPIFFE/SPIRE)
-      hands short-lived cryptographic SVIDs to Service Mesh, Vault, and workloads transparently.
+      Start with zero app changes: built-in OpenShift already issues short-lived Bound ServiceAccount OIDC
+      tokens and Cloud Credential Operator STS tokens, and the included Zero Trust Workload Identity Manager
+      (SPIFFE/SPIRE) hands short-lived cryptographic SVIDs to Service Mesh, Vault, and workloads
+      transparently. For legacy databases or third-party SaaS APIs that still require static keys, pull those
+      from your enterprise vault via included External Secrets Operator or Secrets Store CSI.
 owner: ralvares
 status: draft
 category: protect-and-isolate

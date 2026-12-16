@@ -3,5 +3,20 @@ name: Sovereign AI & LLM Guardrails
 summary: >-
   Running private AI models securely inside sovereign boundaries using signed OCI ModelCars, TrustyAI
   Guardrails, Confidential GPUs with Trustee, and OpenShift defense-in-depth against SSRF and data leaks.
+questions:
+  - ai-and-model-security/how-to-keep-ai-data-sovereign
+  - ai-and-model-security/protect-model-weights-and-prompts-in-gpu
+  - ai-and-model-security/verify-ai-models-not-poisoned
+  - ai-and-model-security/stop-prompt-injection-and-pii-leaks
+  - ai-and-model-security/harden-ai-gateways-and-guardrails
+  - ai-and-model-security/sandbox-autonomous-ai-agents-openshell
+  - ai-and-model-security/prepare-for-eu-ai-act-and-ai-limits
+capabilities:
+  - sovereign-model-supply-chain
+  - confidential-ai-gpu-protection
+  - ai-inference-guardrails-and-rag
+  - agent-sandboxing-and-mcp-security
+  - model-provenance
+  - cluster-wide-network-guardrails
 owner: ralvares
 status: draft

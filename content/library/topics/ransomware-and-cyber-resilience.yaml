@@ -3,5 +3,18 @@ name: Ransomware Defense & Cyber Resilience
 summary: >-
   Protecting clusters against ransomware and proving DORA recovery SLAs using immutable RHCOS, declarative
   GitOps rebuilds, verified signed artifacts, OADP backups, and VolSync cross-site replication.
+questions:
+  - resilience-and-recovery/how-fast-rebuild
+  - resilience-and-recovery/backup-restore-apps-data
+  - resilience-and-recovery/protect-control-plane-state
+  - resilience-and-recovery/know-redeployed-images-clean
+  - resilience-and-recovery/prove-resilience-regulator
+capabilities:
+  - immutable-managed-os
+  - declarative-rebuild
+  - application-backup
+  - control-plane-backup
+  - trusted-rebuild-artifacts
+  - workload-availability-and-quotas
 owner: ralvares
 status: draft

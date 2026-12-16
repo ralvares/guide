@@ -8,6 +8,6 @@ stages:
   - runtime
 maturity: ga
 since: '0.4'
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/sandboxed_containers/index
+docs: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/
 owner: ralvares
 status: draft

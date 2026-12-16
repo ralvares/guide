@@ -1,6 +1,9 @@
 # yaml-language-server: $schema=../../../schemas/hub.schema.json
 name: Fleet policy governance and drift control
-summary: Distribute consistent security policies across clusters, detect configuration drift and automate remediation at scale.
+summary: Distribute consistent security policies across clusters, detect configuration drift and automate
+  remediation at scale.
+customer_responsibility: Change-control approvals before moving policies from inform to enforce, break-glass
+  exception governance, and cloud-account CSPM for IAM/VPC/storage outside Kubernetes.
 nist_pivot:
   - CM-3
   - PM-9

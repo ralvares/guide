@@ -5,6 +5,6 @@ summary: Signs container images, attestations and OCI-packaged AI models using p
 stages:
   - build
 maturity: ga
-docs: https://www.redhat.com/en/products/advanced-developer-suite
+docs: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/
 owner: ralvares
 status: draft

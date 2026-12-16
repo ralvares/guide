@@ -8,6 +8,7 @@ stages:
   - runtime
   - deploy
 maturity: tech-preview
+support: Core Red Hat Connectivity Link (Kuadrant) auth and rate limiting is GA; MCP Gateway integration is Technology Preview.
 docs: https://docs.redhat.com/en/documentation/red_hat_connectivity_link/
 owner: ralvares
 status: draft

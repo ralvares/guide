@@ -6,6 +6,10 @@ tracks:
   - vulnerability-management
   - platform-hardening
   - compliance-and-audit
+topics:
+  - container-escape-mitigation
+  - software-supply-chain-attacks
+  - regulation-deadlines
 audiences:
   - security-architect
   - risk-compliance

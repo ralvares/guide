@@ -1,11 +1,12 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: ACM multi-site placement and Ansible remediation
-summary: Orchestrates application placement across sites and integrates with Event-Driven Ansible for automated
-  remediation and audit collection.
+name: ACM multi-site placement and disaster recovery orchestration
+summary: >-
+  Orchestrates multi-site application placement, GitOps pull-model delivery, and PolicySet/VolSync
+  disaster recovery workflows across managed OpenShift clusters.
 stages:
   - platform
   - evidence
 maturity: ga
-docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.15/html-single/governance/index
+docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/index
 owner: ralvares
 status: draft

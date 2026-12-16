@@ -9,6 +9,9 @@ features:
 hubs:
   - hub: asset-inventory
     coverage: full
+    coverage_note: >-
+      Tracks every container image digest deployed across running clusters alongside authoritative mirrored
+      repository tags stored in private enterprise registries.
 outcomes:
   risk: Reveals untrusted or outdated container images running in production.
   metric: Share of running images traceable to approved enterprise registries.

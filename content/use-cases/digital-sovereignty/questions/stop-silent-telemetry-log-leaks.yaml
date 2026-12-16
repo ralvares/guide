@@ -1,18 +1,24 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we stop logs, monitoring or authentication from silently leaking outside our borders?
 answer: >-
-  Audit every day-2 integration first, then keep the entire control plane local: disable external Insights
-  telemetry, route all API and app logs via OpenShift Logging to your in-country SIEM, host SSO/MFA locally
-  with Keycloak, and manage clusters from an in-jurisdiction ACM hub.
+  Start with process: audit every day-2 SaaS integration, webhook, and identity provider to find silent outbound
+  paths. Then use built-in OpenShift controls (no extra SKU): disable external Telemetry/Insights, restrict
+  outbound traffic with egress controls, route API and app logs via included OpenShift Logging to your
+  in-country SIEM, and connect your local identity provider via OAuth/OIDC. If you also deploy optional
+  self-hosted add-ons like Red Hat build of Keycloak, private Quay, or an in-jurisdiction RHACM hub, every piece
+  of control-plane metadata stays strictly inside your border.
 capabilities:
   - sovereign-telemetry-and-logging
+  - api-audit-policy
+  - egress-control
 intent: how-to-roll-out
 why_they_ask: >-
   Many organizations fail sovereignty audits not because of their app database, but because SaaS monitoring,
   logs or IdP tokens crossed borders.
 say_it_like_this: >-
-  Most sovereignty leaks happen in the plumbing — logs, metrics, SSO and registries. Keeping OpenShift
-  Logging, Quay, Keycloak and ACM inside your border closes every silent leak.
+  Most sovereignty leaks happen in the plumbing — SaaS monitoring, logs, and logins. Audit those integrations
+  first, then use OpenShift's built-in telemetry opt-out, egress controls, local OIDC, and included OpenShift
+  Logging to your in-country SIEM — with optional self-hosted Keycloak, Quay, or RHACM staying local too.
 variants:
   - telemetry opt out OpenShift
   - keep logs and monitoring in country

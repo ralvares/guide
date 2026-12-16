@@ -1,16 +1,19 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Segmentation evidence
 concept: >-
-  Prove network isolation to auditors using three independent signals: ACS
-  observed-vs-allowed graph, NetObserv eBPF policy allow/drop telemetry and
-  Compliance Operator checks.
+  Prove network isolation to auditors using three independent signals:
+  observed-versus-allowed traffic graphs, real-time eBPF policy allow/drop
+  telemetry, and automated configuration compliance checks.
 features:
   - rhacs/network-graph
   - netobserv/ebpf-flow-and-drops
   - compliance-operator/benchmark-profiles
 hubs:
   - hub: network-segmentation
-    coverage: full
+    coverage: partial
+    coverage_note: >-
+      Provides auditable evidence that network segmentation rules exist and actively block unauthorized flows;
+      pair with enforced NetworkPolicies, AdminNetworkPolicies, and egress controls for complete segmentation.
   - hub: platform-compliance
     coverage: partial
     coverage_note: "Covered: auditable proof of network isolation across namespaces and pods.
@@ -28,6 +31,12 @@ owner: ralvares
 status: draft
 delivery_mode: hybrid
 solution_layers:
-  platform: Delivered natively with OpenShift and included operators (NetObserv,
-    Compliance Operator).
-  products: Delivered via Red Hat add-on security products (ACS).
+  process: >-
+    Define recurring segmentation audit packages with internal auditors and PCI QSAs combining live flow drops,
+    policy configurations, and compliance scan outputs.
+  platform: >-
+    NetObserv (included operator) records real-time eBPF allow/drop flow telemetry and Compliance Operator
+    verifies cluster network hardening rules continuously.
+  products: >-
+    RHACS Network Graph visualizes observed versus allowed east-west connections and exports policy-coverage
+    evidence across namespaces and clusters.

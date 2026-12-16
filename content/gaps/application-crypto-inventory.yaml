@@ -3,7 +3,7 @@ name: Application-level cryptographic discovery (CBOM)
 statement: >-
   OpenShift controls platform TLS profiles, but it cannot automatically scan proprietary application source
   code, databases or mainframe protocols to build a full enterprise Cryptographic Bill of Materials (CBOM).
-who_does_it: customer-and-partner
+who_does_it: Customer security/application teams and specialized cryptographic discovery (CBOM) partners.
 mitigation: >-
   Start with a data shelf-life inventory process for long-lived regulated records and pair OpenShift TLS
   profiles with specialized crypto-discovery tools.

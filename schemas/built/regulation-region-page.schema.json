@@ -248,6 +248,58 @@
                       }
                     }
                   }
+                },
+                "compliance_blueprint": {
+                  "type": "object",
+                  "required": [
+                    "platform_capabilities",
+                    "addon_capabilities",
+                    "process_capabilities"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "platform_capabilities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["id", "name", "products"],
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": { "type": "string" },
+                          "name": { "type": "string" },
+                          "products": { "type": "array", "items": { "type": "string" } }
+                        }
+                      }
+                    },
+                    "addon_capabilities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["id", "name", "products"],
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": { "type": "string" },
+                          "name": { "type": "string" },
+                          "products": { "type": "array", "items": { "type": "string" } }
+                        }
+                      }
+                    },
+                    "process_capabilities": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["id", "name"],
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": { "type": "string" },
+                          "name": { "type": "string" }
+                        }
+                      }
+                    },
+                    "customer_responsibility": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }

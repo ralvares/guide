@@ -2,9 +2,7 @@
 title: Distribute a security PolicySet across clusters and catch drift automatically
 capabilities:
   - policy-distribution
-  - fleet-admission-control
   - security-tooling-as-policy
-  - cross-platform-security-view
 lab: admission-governance-gatekeeper
 audiences:
   - platform-engineer
@@ -29,6 +27,8 @@ steps:
     expect: Cluster status transitions to Compliant.
 proof: One policy definition governs every cluster in the fleet with continuous drift visibility and optional automated
   enforcement.
+if_it_fails:
+  - "Live `oc patch` reverts back to `inform`: if policies are managed via OpenShift GitOps (Argo CD), commit the `remediationAction: enforce` change in Git instead of patching directly so GitOps does not overwrite it."
 evidence: ACM Governance compliance history export annotated by standard and control.
 owner: ralvares
 status: draft

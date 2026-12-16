@@ -38,8 +38,11 @@ story:
   if_nothing_changes: Teams waste hours rotating credentials manually and risk
     credential exposure during audits or incidents.
   after: >-
-    etcd encryption, External Secrets, Secrets Store CSI, cert-manager and
-    SPIFFE workload identity eliminate static secret sprawl and expiry outages.
+    Built-in opt-in etcd encryption, included External Secrets Operator, Secrets
+    Store CSI, cert-manager, and Zero Trust Workload Identity Manager
+    (SPIFFE/SPIRE) eliminate static secret sprawl and expiry outages for modern
+    services — while any legacy databases or third-party SaaS APIs that still
+    require static keys pull them safely from your enterprise vault.
 discovery:
   - ask: When was the last time an expired TLS certificate caused an unplanned
       outage or a 2 a.m. incident page?
@@ -72,11 +75,12 @@ objections:
     audiences:
       - ciso
       - security-architect
-    reply: Base64 is only encoding, not encryption — which is why OpenShift encrypts
-      etcd at rest (AES-GCM or external KMS), and included operators (External
-      Secrets Operator & Secrets Store CSI) let you keep master secrets in your
-      corporate vault or mount them straight into pod memory without touching
-      etcd at all.
+    reply: Base64 is only encoding, not encryption — which is why OpenShift
+      supports opt-in etcd encryption at rest (AES-GCM or AES-CBC natively, plus
+      external KMS where supported such as Hosted Control Planes), and included
+      operators (External Secrets Operator & Secrets Store CSI) let you keep
+      master secrets in your corporate vault or mount them straight into pod
+      memory without touching etcd at all.
   - they_say: We already pay for HashiCorp Vault / Azure Key Vault / CyberArk — we
       do not want another secret store.
     audiences:
@@ -98,10 +102,15 @@ objections:
     audiences:
       - security-architect
       - devsecops-engineer
-    reply: Yes — OpenShift uses short-lived projected ServiceAccount tokens by
-      default, Cloud Credential Operator STS tokens for cloud APIs, and the
-      included Zero Trust Workload Identity Manager (SPIFFE/SPIRE) for
-      secretless workload authentication.
+    reply: >-
+      For modern cloud, Kubernetes, mesh, and Vault authentication, yes —
+      built-in OpenShift uses short-lived Bound ServiceAccount OIDC tokens and
+      Cloud Credential Operator STS tokens, and the included Zero Trust Workload
+      Identity Manager (SPIFFE/SPIRE) extends short-lived attested identities
+      across clusters and AI agents. Honest limit: legacy databases or
+      third-party SaaS APIs that only accept static passwords or API keys still
+      need those credentials stored in your vault and delivered via included ESO
+      or Secrets Store CSI.
 owner: ralvares
 status: draft
 category: protect-and-isolate

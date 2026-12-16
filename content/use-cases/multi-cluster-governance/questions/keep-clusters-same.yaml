@@ -1,11 +1,17 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we keep dozens of clusters configured the same way?
-answer: ACM Governance lets you define security and configuration policies once on a hub cluster grouped in PolicySets
-  and distribute them consistently across every managed cluster.
+answer: >-
+  Start with a single Git baseline reconciled by included OpenShift GitOps (no extra SKU), which is often all a
+  small fleet needs to keep cluster configurations identical. Once you grow to dozens of clusters and need
+  central compliance rollups and targeted cluster placement, optional RHACM Governance distributes PolicySets
+  consistently from a hub cluster across the entire fleet.
 capabilities:
+  - declarative-rebuild
   - policy-distribution
 intent: how-it-works
-say_it_like_this: Define your security baseline once at headquarters and stamp it cleanly onto every cluster.
+say_it_like_this: >-
+  Define your security baseline once in Git and let included OpenShift GitOps apply it — then optionally add
+  RHACM PolicySets when you need central fleet rollups and governance across dozens of clusters.
 variants:
   - acm governance policysets
   - consistent multi cluster security config

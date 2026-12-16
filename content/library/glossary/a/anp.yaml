@@ -3,6 +3,10 @@ term: AdminNetworkPolicy
 aliases:
   - ANP
 definition: A cluster-wide network firewall rule set by security admins that application teams cannot override.
+analogy: >-
+  Like city building fire-code walls between apartments — tenants can decorate their own rooms, but nobody can
+  knock down the firewall separating neighbors.
+category: platform
 see_also:
   - banp
   - udn

@@ -1,15 +1,19 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Encryption in transit
 concept: >-
-  Encrypt cluster traffic end to end using Service Mesh mTLS between services,
-  OVN-Kubernetes IPsec between cluster nodes and enforced TLS on ingress routes.
+  Encrypt cluster traffic end to end using mutual TLS between services,
+  cluster-wide IPsec between nodes, and enforced TLS profiles on ingress routes.
 features:
-  - service-mesh/mtls-in-transit
+  - ocp/tls-security-profiles
   - ocp/ovn-ipsec
+  - service-mesh/mtls-in-transit
   - service-mesh/l7-authorization-policy
 hubs:
   - hub: secrets-and-cryptography
     coverage: full
+    coverage_note: >-
+      Enforces approved TLS profiles on ingress and control planes, transparent node-to-node IPsec, and
+      service-to-service mutual TLS across east-west and north-south flows.
   - hub: network-segmentation
     coverage: partial
     coverage_note: "Covered: encrypted traffic between nodes and pods (IPsec / Service Mesh
@@ -36,6 +40,6 @@ solution_layers:
     pod/VM traffic) or identity-aware service-to-service mTLS + L7 Zero Trust
     authorization.
   platform: >-
-    OpenShift OVN-Kubernetes IPsec encrypts all east-west node traffic
-    transparently; OpenShift Service Mesh adds automatic mTLS and L7
+    OpenShift enforces cluster-wide TLS Security Profiles on ingress and API servers, OVN-Kubernetes IPsec
+    encrypts all east-west node traffic transparently, and OpenShift Service Mesh adds automatic mTLS and L7
     AuthorizationPolicies.

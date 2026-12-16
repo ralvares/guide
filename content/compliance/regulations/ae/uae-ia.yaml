@@ -20,6 +20,8 @@ hubs:
   - secrets-and-cryptography
   - resilience-and-recovery
   - digital-sovereignty
+  - runtime-threat-detection
+  - configuration-hardening
 resolution: process
 url: https://csc.gov.ae/
 owner: ralvares

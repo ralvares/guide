@@ -29,7 +29,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { OptionalBlocks } from '../blocks';
 import { BackNavBar } from '../components/BackNavBar';
-import { CoverageBadge, CoverageLegend } from '../components/CoverageBadge';
+import { ComplianceBlueprint } from '../components/ComplianceBlueprint';
 import { NodeMetaBar } from '../components/NodeMetaBar';
 import { useApp } from '../lib/context';
 import { loadFrameworkPage, loadRegulationRegion } from '../lib/data';
@@ -829,17 +829,18 @@ export function ControlDetailPage() {
               <CardTitle>{strings.frameworksPage.capabilitiesHeading}</CardTitle>
               <CardBody>
                 <Stack hasGutter>
-                  <StackItem>
-                    <CoverageLegend />
-                  </StackItem>
+                  {control.compliance_blueprint && (
+                    <StackItem>
+                      <ComplianceBlueprint blueprint={control.compliance_blueprint} mode="full" />
+                    </StackItem>
+                  )}
                   <StackItem>
                     <List>
                       {control.capabilities.map((cap) => (
                         <ListItem key={cap.id}>
                           <Link to={buildHref(`/capability/${cap.id}`)}>
                             <strong>{cap.name}</strong>
-                          </Link>{' '}
-                          <CoverageBadge coverage={cap.coverage} coverageNote={cap.coverage_note} />
+                          </Link>
                           {cap.coverage_note && (
                             <div style={{ marginTop: 'var(--pf-t--global--spacer--xs)', color: 'var(--pf-t--global--text--color--subtle)' }}>
                               <small>{cap.coverage_note}</small>
@@ -977,6 +978,11 @@ export function RegulationDetailPage() {
                 <Content>
                   <p>{h.summary}</p>
                 </Content>
+                {h.compliance_blueprint && (
+                  <div style={{ marginBlock: 'var(--pf-t--global--spacer--sm)' }}>
+                    <ComplianceBlueprint blueprint={h.compliance_blueprint} mode="full" />
+                  </div>
+                )}
                 {h.controls.length > 0 && (
                   <LabelGroup>
                     {h.controls.map((c) => (
@@ -989,15 +995,6 @@ export function RegulationDetailPage() {
                       </Label>
                     ))}
                   </LabelGroup>
-                )}
-                {h.capabilities.length > 0 && (
-                  <List>
-                    {h.capabilities.map((cap) => (
-                      <ListItem key={cap.id}>
-                        <Link to={buildHref(`/capability/${cap.id}`)}>{cap.name}</Link>
-                      </ListItem>
-                    ))}
-                  </List>
                 )}
               </CardBody>
             </Card>

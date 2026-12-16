@@ -32,6 +32,9 @@ features:
 hubs:
   - hub: digital-sovereignty
     coverage: full
+    coverage_note: >-
+      Operates OpenShift upgrades, private Quay registries, offline RHACS scanning, and private Sigstore
+      signing completely air-gapped with zero outbound internet dependencies.
   - hub: resilience-and-recovery
     coverage: partial
     coverage_note: "Covered: keeping clusters, updates, registries, and security feeds

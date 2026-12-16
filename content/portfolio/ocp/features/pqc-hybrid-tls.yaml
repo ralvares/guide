@@ -1,8 +1,11 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Hybrid post-quantum TLS key exchange (X25519MLKEM768)
-summary: Negotiates hybrid classical + post-quantum key exchange (X25519MLKEM768) over TLS 1.3 by default on OpenShift 4.22.
+summary: >-
+  Negotiates hybrid classical + post-quantum key exchange (X25519MLKEM768) starting in OpenShift 4.22
+  (and OpenShift 5.0) for TLS 1.3 traffic, protecting against harvest-now-decrypt-later attacks.
 stages:
   - platform
+  - runtime
 maturity: ga
 since: "4.22"
 docs: https://access.redhat.com/security/pqc/openshift

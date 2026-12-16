@@ -1,13 +1,16 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Node disk encryption (TPM / NBDE)
 concept: >-
-  Encrypt RHCOS node disks at rest using TPM2 or Network-Bound Disk Encryption (NBDE Tang Server Operator) so
-  stolen physical disks stay locked outside the trusted network.
+  Encrypt cluster node disks at rest using hardware TPM2 or network-bound disk encryption so stolen physical
+  disks stay locked outside the trusted network.
 features:
   - ocp/nbde-disk-encryption
 hubs:
   - hub: secrets-and-cryptography
-    coverage: full
+    coverage: partial
+    coverage_note: >-
+      Encrypts host node root and ephemeral storage at rest using LUKS with TPM2 or unattended network-bound
+      unlock; pair with etcd secret encryption, TLS in transit, and external key management for full coverage.
 outcomes:
   risk: Protects cluster node storage at rest in edge, datacenter and regulated environments.
   metric: 100% of bare-metal and edge nodes using LUKS disk encryption.
@@ -17,4 +20,12 @@ owner: ralvares
 status: draft
 delivery_mode: platform
 solution_layers:
-  platform: Delivered natively with OpenShift and included operators (OpenShift).
+  process: >-
+    Define physical-host decommissioning, key-escrow, and Tang server availability procedures for datacenter
+    and edge sites.
+  architecture: >-
+    Deploy redundant Tang key-binding servers on a protected management network segment so encrypted edge or
+    bare-metal nodes unlock automatically only inside trusted sites.
+  platform: >-
+    OpenShift enables LUKS disk encryption on RHCOS nodes at install time with hardware TPM2 or Network-Bound
+    Disk Encryption via the Tang Server Operator.

@@ -26,6 +26,9 @@ features:
 hubs:
   - hub: configuration-hardening
     coverage: full
+    coverage_note: >-
+      Enforces organization-wide Kubernetes deployment guardrails and Pod Security Admission directly inside
+      the API server using CEL expressions with zero external webhook overhead.
   - hub: platform-compliance
     coverage: partial
     coverage_note: "Covered: enforcing custom organization-wide Kubernetes deployment rules

@@ -1,7 +1,9 @@
 # yaml-language-server: $schema=../../../schemas/hub.schema.json
 name: Runtime threat detection and response
-summary: Detect anomalous process, API and network activity in real time, contain compromised workloads and preserve
-  forensic trails.
+summary: Detect anomalous process, API and network activity in real time, contain compromised workloads and
+  preserve forensic trails.
+customer_responsibility: 24x7 SOC triage and escalation SLAs, enterprise SIEM/SOAR correlation,
+  incident-response playbooks, and legal/regulator breach notification.
 nist_pivot:
   - SI-4
   - IR-4

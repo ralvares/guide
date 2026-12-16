@@ -5,8 +5,13 @@ aliases:
   - Known Exploited Vulnerabilities
 definition: The US CISA catalog of vulnerabilities actively exploited by real attackers in the wild — the
   highest-urgency fixes to prioritize first.
+analogy: >-
+  Like a hospital triage board that separates theoretical health warnings from injuries that are actively
+  bleeding right now.
+category: fundamentals
 see_also:
   - cve
   - vex
+  - cve-vs-cvss-vs-kev
 owner: ralvares
 status: draft

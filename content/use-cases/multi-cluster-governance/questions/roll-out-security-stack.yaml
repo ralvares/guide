@@ -1,11 +1,16 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we roll out the security stack itself consistently to every new cluster?
-answer: Use the OpenShift Platform Plus PolicySet with OpenShift GitOps (Policy Generator) so every new cluster
-  automatically receives ACS, Quay and Compliance Operator from Git.
+answer: >-
+  Included OpenShift GitOps (no extra SKU) automatically bootstraps OpenShift's included security operators
+  (such as Compliance Operator, File Integrity Operator, and Logging) from Git on every new cluster. When you
+  manage a larger fleet or optional add-ons, optional RHACM PolicySets (such as the OpenShift Platform Plus
+  PolicySet) roll out optional products like RHACS and Quay consistently alongside those baselines.
 capabilities:
   - security-tooling-as-policy
 intent: how-to-roll-out
-say_it_like_this: Day-1 security in a box — every new cluster wakes up protected the exact same way.
+say_it_like_this: >-
+  Included OpenShift GitOps gives every new cluster the same built-in security operators on day one — and
+  optional RHACM PolicySets layer on optional add-ons like RHACS and Quay across the fleet automatically.
 variants:
   - deploy acs quay compliance operator automatically
   - policy as code gitops acm

@@ -1,11 +1,17 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: We have internal requirements no standard benchmark covers. Can we check those?
-answer: Yes — use TailoredProfiles to tune existing benchmarks and CEL-based CustomRules to automate
-  organization-specific checks like cluster-admin allow-lists.
+answer: >-
+  Yes — the Compliance Operator (included with OpenShift at no extra SKU) lets you tune standard benchmarks
+  with TailoredProfiles and add organization-specific technical checks (like cluster-admin allow-lists) using
+  CustomRules written as lightweight expression rules (CEL). Non-technical organizational and human process
+  checks remain governed by your GRC team.
 capabilities:
   - custom-controls
 intent: how-it-works
-say_it_like_this: Need a check that isn't in a standard checklist? With OpenShift Compliance Operator, you can turn off rules that do not apply to you and add simple custom rules for your company's own security policies.
+say_it_like_this: >-
+  Need a technical check that isn't in a standard checklist? With OpenShift's included Compliance Operator,
+  you can turn off rules that do not apply and add lightweight custom expression rules for your company's own
+  policies, while your GRC team tracks human and process controls.
 variants:
   - tailored profile customrule cel
   - custom compliance checks openshift

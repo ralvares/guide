@@ -1,12 +1,17 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Are the open source libraries we pull in safe?
-answer: TPA analyzes declared dependencies with SBOM and VEX context, while Red Hat Lightwell supplies signed,
-  backported fixes for eligible open source libraries when upgrading is risky.
+answer: >-
+  Optional Red Hat Trusted Profile Analyzer (RHTPA) evaluates Software Bills of Materials (SBOMs) with
+  Vulnerability Exploitability eXchange (VEX) verdicts to highlight genuinely risky open-source dependencies, while
+  optional Red Hat Lightwell supplies signed, backported fixes for curated, eligible ecosystems such as Java (Maven) and
+  Python (PyPI) when major upgrades are risky. Honest boundary: keep dedicated SAST and code-scanning tools to inspect
+  your own custom source code.
 capabilities:
   - trusted-dependencies
 intent: why-it-matters
-say_it_like_this: TPA shows you which libraries are actually risky, and Lightwell fixes eligible ones safely when you
-  cannot rewrite the app.
+say_it_like_this: Optional RHTPA uses SBOMs and vendor VEX advisories to show which open-source libraries truly carry
+  risk, optional Red Hat Lightwell fixes eligible Java and Python libraries safely without rewrites, and your dedicated
+  SAST scanner stays complementary for custom code.
 variants:
   - open source dependency security
   - trusted content libraries

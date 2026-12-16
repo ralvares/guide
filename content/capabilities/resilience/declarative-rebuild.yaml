@@ -1,14 +1,17 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Declarative cluster and workload rebuild
 concept: >-
-  Treat a compromised cluster as replaceable by recreating cluster configuration, security policies and
-  applications declaratively from Git using OpenShift GitOps and ACM.
+  Treat a compromised cluster as replaceable by recreating cluster configuration, security policies, and
+  applications declaratively from version-controlled Git repositories across sites.
 features:
   - gitops/declarative-cluster-rebuild
   - acm/multi-site-placement
 hubs:
   - hub: resilience-and-recovery
     coverage: full
+    coverage_note: >-
+      Reconstructs entire clusters, security baselines, and application deployments declaratively from Git
+      across DR sites to cut recovery time after outages or ransomware.
 outcomes:
   risk: Cuts ransomware recovery from weeks of manual rebuilding to predictable GitOps reconstruction.
   metric: Measured recovery time objective (RTO) in periodic rebuild drills.

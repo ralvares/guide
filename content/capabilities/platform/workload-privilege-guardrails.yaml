@@ -5,9 +5,13 @@ concept: >-
   Pod Security Admission, recording any exception explicitly.
 features:
   - ocp/scc-restricted
+  - ocp/pod-security-admission
 hubs:
   - hub: configuration-hardening
     coverage: full
+    coverage_note: >-
+      Enforces non-root execution, dropped Linux capabilities, and restricted Pod Security Admission by
+      default across every namespace while requiring explicit approval for exceptions.
 outcomes:
   risk: Blocks container breakout paths that rely on UID 0 or host capabilities.
   metric: Percentage of workloads running under restricted non-root SCC.
@@ -25,4 +29,9 @@ owner: ralvares
 status: draft
 delivery_mode: platform
 solution_layers:
-  platform: Delivered natively with OpenShift and included operators (OpenShift).
+  process: >-
+    Require application teams to build non-root container images by default and govern any elevated Security
+    Context Constraint exception through formal security sign-off.
+  platform: >-
+    OpenShift enforces the restricted-v2 Security Context Constraint and Kubernetes Pod Security Admission
+    out of the box, assigning randomized UIDs and blocking privilege escalation natively.

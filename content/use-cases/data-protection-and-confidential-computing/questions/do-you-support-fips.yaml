@@ -1,13 +1,17 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Do you support FIPS-validated cryptography?
-answer: Yes — OpenShift and supported operators run on FIPS-validated
-  cryptographic modules when FIPS mode is selected at cluster installation time.
+answer: >-
+  Yes — built-in OpenShift platform components and supported Red Hat operators run on FIPS-validated
+  cryptographic modules when FIPS mode is selected at cluster installation time. FIPS mode covers the OpenShift
+  platform and supported Red Hat operators — custom applications and third-party operators must also be built
+  with FIPS-validated cryptographic libraries.
 capabilities:
   - validated-cryptography
 intent: compliance
-say_it_like_this: "OpenShift uses government-validated encryption across the
-  whole platform — just remember to turn FIPS mode on during initial
-  installation, because it cannot be flipped on later."
+say_it_like_this: >-
+  OpenShift runs the platform and supported Red Hat operators on government-validated encryption when FIPS mode
+  is enabled at install time — just remember it cannot be flipped on later, and your own apps and third-party
+  operators must also use FIPS-validated crypto libraries.
 variants:
   - openshift fips 140 mode
   - fips validated crypto

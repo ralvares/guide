@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Dedicated compute pools
 concept: >-
-  Schedule regulated workloads onto isolated node pools using dedicated
-  MachineSets, taints, tolerations and node selectors to shrink compliance audit
-  scope.
+  Schedule regulated workloads onto isolated worker node pools using dedicated
+  compute pools, taints, tolerations, and node selectors to shrink compliance
+  audit scope.
 features:
   - ocp/dedicated-compute-pools
   - ocp/hosted-control-planes

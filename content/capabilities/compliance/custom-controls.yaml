@@ -1,13 +1,16 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Tailored profiles and custom compliance rules
 concept: >-
-  Tailor out-of-the-box benchmarks to match internal policies and write CEL-based CustomRules for
+  Tailor out-of-the-box security benchmarks to match internal policies and define declarative custom checks for
   organization-specific compliance requirements.
 features:
   - compliance-operator/tailored-and-custom-rules
 hubs:
   - hub: platform-compliance
     coverage: full
+    coverage_note: >-
+      Extends standard industry benchmarks with tailored waivers and organization-specific Kubernetes policy
+      checks that survive platform upgrades.
 outcomes:
   risk: Enforces internal security standards alongside industry benchmarks without losing upgradeability.
   metric: Custom organizational controls automated via CEL CustomRules.
@@ -19,4 +22,9 @@ owner: ralvares
 status: draft
 delivery_mode: platform
 solution_layers:
-  platform: Delivered natively with OpenShift and included operators (Compliance Operator).
+  process: >-
+    Document business justifications for any tailored benchmark exclusions and version-control custom internal
+    security standards in Git for audit review.
+  platform: >-
+    OpenShift Compliance Operator (included operator) supports declarative TailoredProfiles and CEL-based
+    CustomRules to verify internal Kubernetes policies alongside standard benchmarks.

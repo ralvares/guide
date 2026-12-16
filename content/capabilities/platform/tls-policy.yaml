@@ -7,7 +7,11 @@ features:
   - ocp/tls-security-profiles
 hubs:
   - hub: secrets-and-cryptography
-    coverage: full
+    coverage: partial
+    coverage_note: >-
+      Enforces approved TLS protocol versions and cipher suites centrally across the API server, ingress
+      controllers, and kubelets; pair with certificate automation, etcd encryption, and external vaults for
+      full cryptographic coverage.
 outcomes:
   risk: Eliminates weak ciphers and deprecated TLS 1.0/1.1 protocols across platform endpoints.
   metric: 100% of control-plane and ingress endpoints enforcing Intermediate or Modern TLS.
@@ -19,4 +23,9 @@ owner: ralvares
 status: draft
 delivery_mode: platform
 solution_layers:
-  platform: Delivered natively with OpenShift and included operators (OpenShift).
+  process: >-
+    Standardize on Intermediate or Modern TLS profiles across environments and validate legacy client
+    compatibility before retiring TLS 1.2 ciphers.
+  platform: >-
+    OpenShift enforces cluster-wide TLS Security Profiles natively across the Kubernetes API server, ingress
+    controllers, and kubelets from one declarative setting.

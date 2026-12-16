@@ -1,12 +1,16 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we prove an image was built by our pipeline and not tampered with?
-answer: Trusted Artifact Signer (enterprise Sigstore) cryptographically signs images and build attestations using
-  short-lived pipeline identity — like a tamper-evident factory seal with zero laptop keys to manage.
+answer: >-
+  Two clean layers work together: included OpenShift Pipelines (Tekton Chains) captures build provenance
+  attestations automatically during CI, while optional Red Hat Trusted Artifact Signer (private enterprise Sigstore)
+  adds keyless cryptographic signing and transparency logs with zero long-lived laptop keys — verified natively by
+  OpenShift `ClusterImagePolicy` or centrally by optional RHACS.
 capabilities:
   - signing-and-provenance
 intent: how-to-prove
-say_it_like_this: Keyless signing ties every image directly to the CI pipeline that built it, without anyone juggling
-  secret signing keys.
+say_it_like_this: Included OpenShift Pipelines (Tekton Chains) records the build provenance, optional Red Hat Trusted
+  Artifact Signer applies a keyless tamper-evident factory seal, and built-in OpenShift `ClusterImagePolicy` (or
+  optional RHACS) checks that seal before anything runs.
 variants:
   - sigstore keyless container signing
   - prove build provenance

@@ -6,6 +6,7 @@ concept: >-
   persist inside restored workloads.
 features:
   - tas/keyless-sigstore-signing
+  - rhacs/signature-verification
   - rhacs/admission-controller
   - conforma/supply-chain-policy-gate
 hubs:
@@ -16,6 +17,9 @@ hubs:
       cross-site replication, and regular DR drills."
   - hub: supply-chain-integrity
     coverage: full
+    coverage_note: >-
+      Verifies cryptographic image signatures and supply-chain release policies before any workload is
+      redeployed into clean recovery clusters.
 outcomes:
   risk: Prevents re-infection during recovery by blocking unsigned or tampered
     images.
@@ -26,4 +30,9 @@ owner: ralvares
 status: draft
 delivery_mode: product
 solution_layers:
-  products: Delivered via Red Hat add-on security products (TAS, ACS, Conforma).
+  process: >-
+    Require disaster recovery runbooks to pull only verified, signed image digests rather than mutable tags so
+    attackers cannot re-enter during clean-room rebuilds.
+  products: >-
+    RHTAS signs approved release artifacts, Conforma verifies build attestations prior to promotion, and RHACS
+    Admission Controller enforces signature verification before any recovered pod schedules.

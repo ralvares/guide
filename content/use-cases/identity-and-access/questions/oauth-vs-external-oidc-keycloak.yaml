@@ -1,15 +1,20 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Should we use OpenShift built-in OAuth, External OIDC with Entra ID/Okta, or Red Hat Build of Keycloak?
 answer: >-
-  Use OpenShift's built-in OAuth or native External OIDC directly with your corporate Entra ID, Okta, or LDAP
-  whenever a corporate cloud/enterprise IdP is allowed. Add Red Hat build of Keycloak when you need sovereign
-  on-premises identity brokering, air-gapped SSO, or unified authentication for your own applications.
+  Both OpenShift OAuth and External OIDC are built directly into OpenShift (no
+  extra add-on): pick built-in External OIDC for direct modern OIDC integration
+  with short-lived tokens from Entra ID or Okta, or built-in OAuth when you need
+  LDAP or multiple simultaneous identity providers. Optional Red Hat build of
+  Keycloak is an add-on for sovereign on-premises identity brokering, air-gapped
+  SSO, or unified authentication for your own applications.
 capabilities:
   - federated-authentication
 intent: comparison
 say_it_like_this: >-
-  Already have Entra ID or Okta? Plug OpenShift straight into it. Need fully sovereign, on-premises or
-  air-gapped SSO without cloud dependencies? Put Red Hat build of Keycloak in front.
+  Use built-in External OIDC for direct modern OIDC with short-lived tokens, or
+  built-in OpenShift OAuth for LDAP and multi-IdP setups — and only add optional
+  Red Hat build of Keycloak when you need sovereign on-premises brokering,
+  air-gapped SSO, or app-level identity.
 variants:
   - openshift oauth vs external oidc vs keycloak
   - when do we need red hat build of keycloak

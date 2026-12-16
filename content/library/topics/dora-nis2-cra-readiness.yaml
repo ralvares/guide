@@ -3,5 +3,21 @@ name: EU DORA, NIS2 & CRA Readiness
 summary: >-
   How European regulated organizations map technical platform controls, continuous compliance evidence,
   SBOM/VEX reporting, and operational resilience drills to DORA, NIS2, and the EU Cyber Resilience Act.
+questions:
+  - compliance-and-audit/help-with-dora-nis2-local
+  - compliance-and-audit/what-to-hand-auditor
+  - vulnerability-management/produce-and-manage-sboms
+  - vulnerability-management/what-to-show-auditor
+  - identity-and-access/dora-nis2-access-audit-evidence
+  - resilience-and-recovery/prove-resilience-regulator
+capabilities:
+  - benchmark-scanning
+  - workload-and-fleet-compliance
+  - sbom-management
+  - exploitability-analysis
+  - vulnerability-evidence
+  - api-audit-policy
+  - declarative-rebuild
+  - application-backup
 owner: ralvares
 status: draft

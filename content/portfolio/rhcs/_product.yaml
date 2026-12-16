@@ -4,7 +4,8 @@ short: RHCS
 tier: add-on-product
 summary: >-
   Enterprise Public Key Infrastructure (PKI) and Certificate Authority with HSM integration and post-quantum
-  (ML-DSA) readiness for sovereign internal certificate issuance.
+  (ML-DSA) readiness for sovereign internal certificate issuance; integrates with OpenShift as an enterprise
+  root or subordinate CA backing cert-manager.
 upstream:
   - Dogtag PKI
 docs: https://docs.redhat.com/en/documentation/red_hat_certificate_system/latest

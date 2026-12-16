@@ -12,6 +12,8 @@ definition: >-
 see_also:
   - digital-sovereignty
   - byok-hyok
+  - tee
+  - attestation
 owner: ralvares
 status: draft
 category: architecture

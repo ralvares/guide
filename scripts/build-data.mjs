@@ -309,7 +309,18 @@ export function buildData({
 
   // Capabilities by hub (for resolution calculation and reverse links)
   const capsByHub = new Map();
+  const capTierInfo = new Map();
   for (const rec of [...store.capabilities.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+    const feats = (rec.data.features ?? []).map((fid) => builtFeatures.get(fid)).filter(Boolean);
+    const platformProducts = [...new Set(feats.filter((f) => f.product_tier === 'core-platform' || f.product_tier === 'included-operator').map((f) => f.product_short))];
+    const addonProducts = [...new Set(feats.filter((f) => f.product_tier === 'add-on-product').map((f) => f.product_short))];
+    capTierInfo.set(rec.id, {
+      id: rec.id,
+      name: rec.data.name,
+      hasFeatures: feats.length > 0,
+      platformProducts,
+      addonProducts,
+    });
     for (const h of rec.data.hubs ?? []) {
       if (!capsByHub.has(h.hub)) capsByHub.set(h.hub, []);
       capsByHub.get(h.hub).push({
@@ -319,6 +330,33 @@ export function buildData({
         ...(h.coverage_note ? { coverage_note: h.coverage_note } : {}),
       });
     }
+  }
+
+  function buildHubBlueprint(hubId, excludeCapId = null) {
+    const hubRec = store.hubs.get(hubId);
+    const hubCaps = capsByHub.get(hubId) ?? [];
+    const platform_capabilities = [];
+    const addon_capabilities = [];
+    const process_capabilities = [];
+    for (const hc of hubCaps) {
+      if (excludeCapId && hc.id === excludeCapId) continue;
+      const info = capTierInfo.get(hc.id);
+      if (!info) continue;
+      if (info.platformProducts.length > 0) {
+        platform_capabilities.push({ id: info.id, name: info.name, products: info.platformProducts });
+      }
+      if (info.addonProducts.length > 0) {
+        addon_capabilities.push({ id: info.id, name: info.name, products: info.addonProducts });
+      }
+      if (!info.hasFeatures) {
+        process_capabilities.push({ id: info.id, name: info.name });
+      }
+    }
+    const bp = { platform_capabilities, addon_capabilities, process_capabilities };
+    if (hubRec?.data.customer_responsibility) {
+      bp.customer_responsibility = hubRec.data.customer_responsibility;
+    }
+    return bp;
   }
 
   // Compute control resolution once per control (section 7)
@@ -332,7 +370,8 @@ export function buildData({
     );
     const hubCaps = capsByHub.get(c.hub) ?? [];
     const hasFullCap = hubCaps.some((hc) => hc.coverage === 'full');
-    const resolution = hasAuto ? 'automatic' : hasManualViaProduct || hasFullCap ? 'via-product' : 'process';
+    const hasCombinedTechnicalCaps = !fixedMeta && hubCaps.some((hc) => capTierInfo.get(hc.id)?.hasFeatures);
+    const resolution = hasAuto ? 'automatic' : hasManualViaProduct || hasFullCap || hasCombinedTechnicalCaps ? 'via-product' : 'process';
 
     const ctrl = { ...c, resolution };
     builtControls.set(cid, ctrl);
@@ -976,6 +1015,7 @@ export function buildData({
           regulations: hubRegs,
           rules: mappedRules,
           capabilities: hubCaps,
+          ...(!fixedMeta ? { compliance_blueprint: buildHubBlueprint(c.hub) } : {}),
           questions: ctrlQuestions,
         };
       });
@@ -1011,6 +1051,7 @@ export function buildData({
           summary: h?.data.summary ?? '',
           controls: controlsByHub.get(hid) ?? [],
           capabilities: capsByHub.get(hid) ?? [],
+          ...(!fixedMeta ? { compliance_blueprint: buildHubBlueprint(hid) } : {}),
         };
       }),
     }));
@@ -1116,6 +1157,7 @@ export function buildData({
       name: store.hubs.get(h.hub)?.data.name ?? h.hub,
       coverage: h.coverage,
       ...(h.coverage_note ? { coverage_note: h.coverage_note } : {}),
+      ...(!fixedMeta ? { compliance_blueprint: buildHubBlueprint(h.hub, rec.id) } : {}),
       controls: controlsByHub.get(h.hub) ?? [],
     }));
     const cGaps = (rec.data.gaps ?? []).map((g) => builtGaps.get(g)).filter(Boolean);

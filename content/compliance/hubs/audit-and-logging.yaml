@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/hub.schema.json
 name: Audit logging and accountability
 summary: Record immutable API and security events with user attribution and forward them reliably to central SIEMs.
+customer_responsibility: External enterprise SIEM/SOAR for immutable long-term log retention (1–7 years),
+  cross-domain correlation, 24x7 SOC analyst review, and regulatory incident reporting timelines.
 nist_pivot:
   - AU-2
   - AU-3

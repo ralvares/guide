@@ -1,9 +1,12 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How can we protect proprietary model weights and sensitive prompts while they are loaded in GPU memory?
 answer: >-
-  Use Confidential AI: run inference pods inside OpenShift Confidential Containers on TEE-enabled CPUs and
-  NVIDIA Confidential Computing GPUs, where Trustee verifies both CPU and GPU hardware attestation before
-  releasing the decryption keys for your model weights.
+  Confidential AI combines included OpenShift Sandboxed Containers and Red Hat build of Trustee (no extra SKU)
+  with optional OpenShift AI (Confidential GPU inference is currently Technology Preview — verify the target
+  release and bare-metal/cloud hardware matrix). Trustee must be hosted inside your own trusted zone paired
+  with your customer HSM so it verifies both CPU (Intel TDX or AMD SEV-SNP) and GPU (NVIDIA Hopper/Blackwell
+  Confidential GPUs) hardware attestation before releasing model decryption keys; plan for TEE hardware
+  availability, throughput overhead, and encrypted-storage trade-offs.
 capabilities:
   - confidential-ai-gpu-protection
 intent: how-it-works
@@ -11,8 +14,10 @@ why_they_ask: >-
   High-value fine-tuned models and regulated healthcare/finance inference need data-in-use protection on
   shared or cloud GPU servers.
 say_it_like_this: >-
-  Standard encryption stops at the disk. Confidential GPUs plus Trustee keep your model weights and live
-  prompts encrypted even inside server and GPU memory.
+  Standard encryption stops at the disk. Included OpenShift Sandboxed Containers and Trustee (hosted in your
+  own trusted zone with your HSM) plus optional OpenShift AI Confidential GPUs (Tech Preview on supported
+  Intel TDX/AMD SEV-SNP + NVIDIA Confidential GPU hardware) keep weights and live prompts encrypted in memory —
+  just verify the hardware matrix and performance trade-offs first.
 variants:
   - Confidential GPUs OpenShift AI
   - NVIDIA Confidential Computing Trustee

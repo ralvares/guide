@@ -1,16 +1,19 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Can we run OpenShift and its security stack completely disconnected from the internet?
 answer: >-
-  Yes. OpenShift supports full disconnected installs and upgrades via oc-mirror into a local Red Hat Quay
-  registry, disables external telemetry, runs RHACS in offline mode using signed vulnerability bundles, and
-  runs private Sigstore (RHTAS) inside your enclave.
+  Yes. Built-in OpenShift supports full disconnected installs and upgrades via `oc-mirror` v2 into any private
+  OCI registry, disables external telemetry completely, and runs included Compliance Operator, OpenShift GitOps,
+  and OpenShift Logging fully offline (no extra SKU). Optional self-hosted add-ons — such as private Red Hat
+  Quay, RHACS in offline mode using signed vulnerability bundles, and private RHTAS — run inside the same
+  enclave, backed by your team's repeatable offline bundle-refresh process.
 capabilities:
   - disconnected-airgapped-operations
 intent: how-it-works
 why_they_ask: Defense, government, energy and core banking enclaves forbid any outbound internet connection.
 say_it_like_this: >-
-  Every layer — OpenShift, Quay, ACS scanning, Compliance Operator and artifact signing — works 100% offline
-  using repeatable mirror bundles.
+  OpenShift itself runs 100% air-gapped with `oc-mirror` v2, any local registry, and its included security
+  operators — and optional self-hosted Quay, RHACS offline feeds, and private RHTAS run cleanly inside the same
+  perimeter using your repeatable offline refresh process.
 variants:
   - air-gapped OpenShift security
   - disconnected RHACS and Quay
@@ -18,7 +21,8 @@ variants:
 difficulty: intermediate
 audiences:
   platform-engineer: >-
-    Use oc-mirror to bundle release images and OLM catalogs into local Quay, disable Insights telemetry, and
-    import signed offline scanner bundles into RHACS Central.
+    Use `oc-mirror` v2 to mirror release images and OLM catalogs into your private OCI registry (such as
+    optional Quay), disable Telemetry/Insights, schedule repeatable offline bundle refreshes, and import signed
+    offline scanner bundles if running optional RHACS Central.
 owner: ralvares
 status: draft

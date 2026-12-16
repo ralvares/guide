@@ -9,6 +9,9 @@ features:
 hubs:
   - hub: asset-inventory
     coverage: full
+    coverage_note: >-
+      Maintains a continuous live inventory of running deployments, pods, images, privileges, and network
+      exposure across the Kubernetes fleet; non-cluster assets stay in enterprise CMDB/CSPM tools.
 outcomes:
   risk: Eliminates blind spots where unmanaged or shadow workloads run without security controls.
   metric: Percentage of clusters and deployments inventoried continuously.
@@ -24,5 +27,12 @@ owner: ralvares
 status: draft
 delivery_mode: product
 solution_layers:
-  products: Delivered via Red Hat add-on security products (ACS, ACM).
-  partners: Check the honest limits below for areas handled by customer processes or ecosystem partners.
+  process: >-
+    Enforce mandatory owner and cost-center labels on namespaces and deployments so every inventoried
+    workload maps clearly to an accountable team.
+  products: >-
+    RHACS continuously inventories running workloads with privilege and exposure context, while ACM Fleet
+    Search indexes Kubernetes resources across every managed cluster.
+  partners: >-
+    Enterprise CMDB and CSPM platforms track assets outside Kubernetes clusters (external VMs, SaaS, and
+    cloud account resources).

@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: OpenShell kernel-level AI agent sandboxing (Agent Sandbox)
 summary: >-
-  Wraps autonomous AI agents in an OS-enforced "exoskeleton" using Linux Landlock LSM, seccomp filters,
-  network namespace isolation, and default-deny outbound proxies — paired with OpenShift Sandboxed Containers
-  (Kata) so indirect prompt injections cannot steal secrets or escape the host kernel.
+  Runs autonomous AI agents inside an OS-enforced sandbox that restricts filesystem access, system calls,
+  and outbound network traffic—paired with OpenShift Sandboxed Containers (Kata) so prompt injection
+  attacks cannot steal credentials or escape to the host.
 stages:
   - runtime
 maturity: dev-preview

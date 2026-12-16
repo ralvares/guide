@@ -7,7 +7,7 @@ summary: >-
   TDX, AMD SEV-SNP, Confidential GPUs) before releasing decryption keys.
 upstream:
   - Confidential Containers Trustee / KBS
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/sandboxed_containers/index
+docs: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/
 sku:
   offerings:
     - Included with Red Hat OpenShift Container Platform (Confidential Compute Attestation Operator)

@@ -6,6 +6,9 @@ features:
 hubs:
   - hub: supply-chain-integrity
     coverage: full
+    coverage_note: >-
+      Blocks unsigned or tampered container images automatically at the Kubernetes admission boundary before
+      pods can schedule in production.
 outcomes:
   risk: Prevents unauthorized or tampered images from ever running in production clusters.
   metric: Zero unsigned images admitted to production namespaces.

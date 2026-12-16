@@ -6,6 +6,6 @@ stages:
   - platform
   - runtime
 maturity: ga
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/observability/network_security/index
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/index
 owner: ralvares
 status: draft

@@ -1,17 +1,21 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Regulators like DORA require a real cloud-exit plan — how does OpenShift help us prove portability?
 answer: >-
-  Because OpenShift runs the exact same Kubernetes APIs, GitOps manifests, security policies and container
-  images on bare metal, local sovereign clouds and hyperscalers, you can test redeploying a workload to a
-  secondary sovereign environment without rewriting application code.
+  Because OpenShift runs the exact same Kubernetes APIs, GitOps manifests, security policies, and container
+  images on bare metal, local sovereign clouds, and hyperscalers, you can redeploy workloads to a secondary
+  sovereign environment without rewriting application code. To make exit truly real, avoid proprietary
+  hyperscaler PaaS lock-in, pair included OpenShift GitOps with stateful data migration or backup (such as
+  included OADP or portable databases), and rehearse exit drills periodically.
 capabilities:
   - sovereign-governance-and-portability
   - declarative-rebuild
+  - application-backup
 intent: how-to-prove
 why_they_ask: Paper exit plans are no longer accepted by financial and public-sector auditors.
 say_it_like_this: >-
-  Paper exit plans fail audits. Standardizing on OpenShift + GitOps lets you actually rehearse moving a live
-  app from a hyperscaler to a local sovereign cloud.
+  Paper exit plans fail audits. Standardizing on OpenShift, included GitOps, and included OADP — while avoiding
+  proprietary cloud PaaS lock-in — lets you actually rehearse moving live apps and data from a hyperscaler to a
+  local sovereign cloud.
 variants:
   - DORA exit strategy OpenShift
   - avoid cloud vendor lock-in

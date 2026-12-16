@@ -9,7 +9,7 @@ upstream:
   - cosign
   - Fulcio
   - Rekor
-docs: https://www.redhat.com/en/products/advanced-developer-suite
+docs: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/
 sku:
   offerings:
     - Red Hat Advanced Developer Suite

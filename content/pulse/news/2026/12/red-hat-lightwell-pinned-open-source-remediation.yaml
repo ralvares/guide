@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../../schemas/news.schema.json
+# yaml-language-server: $schema=../../../../../schemas/news.schema.json
 title: "Red Hat Lightwell: SLSA Level 3 pinned-version backports, CycloneDX SBOMs & VEX for open-source dependencies"
 date: '2026-12-13'
 shelf_life_days: 150
@@ -35,13 +35,15 @@ answer_with:
     - trusted-dependencies
     - sbom-management
 talk_track_30s: >-
-  Red Hat Lightwell ends the tug-of-war between security and developers: instead of forcing breaking upstream
-  library upgrades, Lightwell delivers SLSA Level 3 signed backported fixes right at your pinned Java and Python
-  versions — complete with CycloneDX SBOMs and VEX advisories ready for EU CRA and DORA audits.
+  Red Hat Lightwell (an optional supply-chain add-on, separate from RHTPA and RHACS) ends the tug-of-war
+  between security and developers: instead of forcing breaking upstream library upgrades, Lightwell delivers
+  SLSA Level 3 signed backported fixes for pinned Java (Maven) and Python (PyPI) dependencies—complete with
+  CycloneDX SBOMs and VEX advisories ready for EU CRA and DORA audits.
 audiences:
   ciso: >-
-    Position Lightwell alongside RHTPA and RHACS to cut open-source remediation risk without blowing up
-    application release schedules or failing EU CRA / DORA deadlines.
+    Position optional add-ons modularly: Red Hat Lightwell for pinned Java/Python backports, RHTPA for
+    SBOM/VEX governance, and RHACS for cluster CVE prioritization—cutting open-source risk without blowing
+    up release schedules or EU CRA / DORA deadlines.
   devsecops-engineer: >-
     Point Maven and PyPI builds to secured Lightwell Network repositories, inspect dependency exposure in
     Lightwell Lens, and ingest Lightwell Pulp manifests directly into RHTPA 3.2 for unified SBOM/VEX tracking.

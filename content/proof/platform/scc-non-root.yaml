@@ -2,7 +2,7 @@
 title: Secure by default - why this third-party app will not run as root
 capabilities: [workload-privilege-guardrails]
 lab: scc-non-root
-minutes: 7
+minutes: 5
 audiences: [platform-engineer, developer, security-architect, ciso]
 environment:
   needs: Any OpenShift 4 cluster; project admin. Cluster-admin only if you show the anyuid exception.
@@ -32,6 +32,6 @@ if_it_fails:
   - "The pod starts: the cluster or project already grants anyuid; check with 'oc get scc' and use a fresh project."
 cleanup:
   - oc delete project scc-demo --wait=false
-evidence: "Port 80 start and runAsUser=0 fail under restricted; after anyuid grant pod runs as UID 0 illustrating risky exception."
-owner: jdoe
+evidence: "Port 80 bind and runAsUser=0 fail under the default restricted-v2 SCC, and any approved risk acceptance is recorded transparently on the namespace via auditable annotations."
+owner: ralvares
 status: draft

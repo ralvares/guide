@@ -1,12 +1,16 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Can we block images that are not signed?
-answer: Yes — ACS verifies image signatures at Kubernetes admission (and in CI via roxctl) and blocks any unsigned or
-  tampered image before a pod can start.
+answer: Yes — built-in OpenShift `ClusterImagePolicy` and `ImagePolicy` verify Sigstore image signatures natively in
+  CRI-O (including per-layer verification in OpenShift 4.22+/5.0) with zero extra add-ons, blocking unsigned or tampered
+  images before a container starts. Optional RHACS then adds centralized multi-cluster signature policies, CI checks via
+  `roxctl`, and fleet-wide compliance dashboards.
 capabilities:
+  - trusted-sources
   - signature-verification-at-admission
 intent: how-it-works
-say_it_like_this: Signing without verification is like putting a lock on a door and never checking the key — ACS checks
-  the signature at the door every time.
+say_it_like_this: Signing without verification is like locking a door and never checking the key — built-in OpenShift
+  `ClusterImagePolicy` checks the signature natively on every pull with no extra add-ons, and optional RHACS adds
+  centralized multi-cluster policy dashboards and CI checks.
 variants:
   - enforce signed containers admission
   - block unsigned deployments

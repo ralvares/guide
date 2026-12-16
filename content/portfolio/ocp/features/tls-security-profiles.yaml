@@ -6,7 +6,6 @@ summary: >-
 stages:
   - platform
 maturity: ga
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/security_and_compliance/index
 owner: ralvares
 status: draft
 docs_ref: ocp-5.0:security/tls-security-profiles

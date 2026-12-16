@@ -1,7 +1,21 @@
 # yaml-language-server: $schema=../../../schemas/topic.schema.json
-name: Digital Sovereignty & Sovereign AI
+name: Digital Sovereignty & Air-Gapped Operations
 summary: >-
-  How enterprises and governments achieve Data, Operational, Technological and Assurance sovereignty across
-  on-prem, sovereign cloud and air-gapped OpenShift.
+  How enterprises and governments achieve Data, Operational, Technological, and Assurance sovereignty across
+  on-premises, local sovereign cloud, and fully air-gapped OpenShift clusters.
+questions:
+  - digital-sovereignty/what-is-digital-sovereignty-actually
+  - digital-sovereignty/hyperscaler-local-region-enough
+  - digital-sovereignty/run-completely-air-gapped
+  - digital-sovereignty/hold-our-own-encryption-keys-hyok
+  - digital-sovereignty/stop-silent-telemetry-log-leaks
+  - digital-sovereignty/prove-cloud-exit-portability
+  - digital-sovereignty/meet-eu-seal-and-gcc-sovereign-rules
+capabilities:
+  - sovereign-governance-and-portability
+  - disconnected-airgapped-operations
+  - sovereign-key-and-data-control
+  - sovereign-telemetry-and-logging
+  - confidential-containers
 owner: ralvares
 status: draft

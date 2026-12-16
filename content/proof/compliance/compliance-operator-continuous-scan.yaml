@@ -3,8 +3,6 @@ title: Run an automated CIS / PCI compliance scan and inspect remediations
 capabilities:
   - benchmark-scanning
   - automated-compliance-remediation
-  - custom-controls
-  - workload-and-fleet-compliance
 lab: compliance-operator-tailoring-profile
 audiences:
   - risk-compliance
@@ -17,7 +15,7 @@ environment:
 steps:
   - say: List the official compliance benchmarks available out of the box.
     do: oc get profiles.compliance -n openshift-compliance
-    show: CIS OpenShift, NIST 800-53, PCI DSS, DISA STIG, NERC CIP and BSI profiles.
+    show: CIS OpenShift, NIST 800-53, PCI DSS, DISA STIG, and NERC CIP profiles (custom or regional benchmarks like BSI are created via TailoredProfile).
     expect: List of platform and node compliance profiles.
   - say: Show continuous scheduled scan results and mapped framework controls.
     do: oc get compliancesuites,compliancecheckresults -n openshift-compliance | head -n 20
@@ -29,6 +27,9 @@ steps:
     expect: List of remediations that can be reviewed and applied declaratively.
 proof: Platform and node benchmark compliance runs continuously inside the cluster with automated evidence and
   declarative remediations.
+if_it_fails:
+  - "No profiles appear: verify the Compliance Operator `ProfileBundle` pods (`ocp4` and `rhcos4`) are Ready in `openshift-compliance`."
+  - "No ComplianceSuite results yet: trigger a scan with a `ScanSettingBinding` or wait 2–3 minutes for the initial scan pod to complete."
 evidence: ComplianceSuite results and raw ARF/OpenSCAP scan reports.
 owner: ralvares
 status: draft

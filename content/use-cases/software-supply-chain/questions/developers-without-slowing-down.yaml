@@ -1,11 +1,14 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do developers get all this without slowing down?
-answer: Red Hat Developer Hub ships self-service golden-path templates with scanning, signing and policy checks already
-  wired in, so the fastest path for developers is automatically the secure path.
+answer: Start with included OpenShift Pipelines and OpenShift GitOps templates that wire scanning, SBOM generation, and
+  deployment guardrails into CI/CD automatically; optional Red Hat Developer Hub adds a self-service portal of
+  golden-path templates so the fastest path for developers is automatically the secure path.
 capabilities:
   - golden-paths
 intent: how-to-roll-out
-say_it_like_this: Security by default inside a template beats waiting two weeks for a manual security ticket.
+say_it_like_this: Included OpenShift Pipelines and OpenShift GitOps automate the security checks behind the scenes,
+  and optional Red Hat Developer Hub wraps them in self-service templates — far faster than waiting two weeks for a manual
+  security ticket.
 variants:
   - developer hub golden paths security
   - devsecops without friction

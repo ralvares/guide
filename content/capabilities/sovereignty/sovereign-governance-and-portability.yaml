@@ -25,9 +25,11 @@ features: []
 hubs:
   - hub: digital-sovereignty
     coverage: partial
-    coverage_note: "Covered: open-source portability, GitOps cloud-exit readiness, and
-      architecture guidance. Still needed: sovereign data center hosting,
-      national legal review, and customer-owned HSM keys."
+    coverage_note: >-
+      Provides sovereign data-classification governance, legal-jurisdiction assessment, and open-Kubernetes
+      cloud-exit architecture guidance (paired with declarative GitOps rebuild and OADP backup/restore for
+      actual workload and data migration); sovereign hosting facilities and legal sign-off remain with
+      customer and sovereign cloud partners.
 gaps:
   - sovereign-cloud-hosting
 outcomes:

@@ -2,12 +2,15 @@
 text: How does this map to EU Cloud Sovereignty (SEAL), UAE National Cloud Policy, Saudi SAMA/CST and Qatar NIA?
 answer: >-
   Every one of those frameworks asks for tiered data classification, local residency for workloads and logs,
-  customer-controlled encryption keys and operational autonomy. Our sovereignty capabilities map cleanly to
-  those shared controls while keeping legal classification and local hosting transparent.
+  customer-controlled encryption keys, and operational autonomy. OpenShift's built-in sovereign controls and
+  optional self-hosted add-ons map cleanly to those shared technical controls, while legal data classification,
+  national hosting contracts, physical HSMs, and formal regulator sign-off stay with your organization and
+  sovereign hosting partner.
 capabilities:
   - sovereign-governance-and-portability
-  - disconnected-airgapped-operations
   - sovereign-key-and-data-control
+  - sovereign-telemetry-and-logging
+  - disconnected-airgapped-operations
 intent: compliance
 why_they_ask: EMEA and GCC customers face overlapping sovereign cloud regulations with strict classification tiers.
 say_it_like_this: >-

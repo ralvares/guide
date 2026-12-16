@@ -1,16 +1,23 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we know an AI model we deploy has not been tampered with or poisoned?
 answer: >-
-  Combine governance and cryptographic proof: review and register approved models in OpenShift AI Model
-  Registry, package them as OCI ModelCars in Quay, sign them with RHTAS (Sigstore), and enforce signature
-  verification at deploy time with RHACS.
+  Start with governance and built-in OpenShift controls (no extra SKU): vet approved models before admission,
+  package them as OCI ModelCars in an approved private registry, and enforce built-in `allowedRegistries` plus
+  native per-layer `ClusterImagePolicy` signature verification on every node. Layer optional add-ons modularly
+  — OpenShift AI Model Registry for catalog lineage, private Red Hat Quay for storage/scanning, RHTAS
+  (Sigstore) for keyless signing, and RHACS for deploy-time policy gates — while remembering that signatures
+  prove provenance and integrity, not training-data safety, so model evaluation and red-teaming remain your
+  team's process.
 capabilities:
+  - trusted-sources
   - sovereign-model-supply-chain
 intent: how-it-works
 why_they_ask: Open-weight models and pickle files can carry hidden malicious code or unauthorized licenses.
 say_it_like_this: >-
-  Treat every AI model like a production container image: approve it in Model Registry, seal it with a
-  Sigstore signature, and block unsigned models at the cluster door.
+  Treat every AI model like a production container image: enforce built-in OpenShift registry allow-lists and
+  native `ClusterImagePolicy` signature checks at the door, layer optional OpenShift AI Model Registry, Quay,
+  RHTAS, and RHACS as needed, and keep human vetting and red-teaming in place to catch training-data bias or
+  backdoors.
 variants:
   - AI model supply chain security
   - sign AI models Sigstore

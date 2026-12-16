@@ -14,9 +14,10 @@ primer: >-
 
   Standard firewalls and container scanners are necessary, but not enough on
   their own. Securing enterprise AI takes all four layers: AI governance &
-  red-teaming processes, sovereign hosting architecture, OpenShift Zero Trust &
-  Confidential Containers, plus OpenShift AI Model Registry, RHTAS signing,
-  RHACS admission gates and TrustyAI guardrails.
+  red-teaming processes, sovereign hosting architecture, built-in Zero Trust
+  platform controls & hardware-isolated containers, plus optional AI model
+  registries, cryptographic signing, deploy-time admission gates, and runtime
+  guardrails.
 featured_for:
   - fsi
   - healthcare
@@ -28,6 +29,9 @@ question_order:
   - protect-model-weights-and-prompts-in-gpu
   - stop-prompt-injection-and-pii-leaks
   - control-what-ai-agents-and-rag-can-access
+  - sandbox-autonomous-ai-agents-openshell
+  - secure-mcp-servers-and-gateways
+  - harden-ai-gateways-and-guardrails
   - isolate-shared-gpus-between-teams
   - prepare-for-eu-ai-act-and-ai-limits
 gaps:
@@ -59,9 +63,10 @@ story:
     model introduces a backdoor, or an over-privileged AI agent accesses
     restricted internal systems.
   after: >-
-    OpenShift AI runs models privately inside your sovereign boundary with
-    signed ModelCar provenance, hardware-attested Confidential GPUs, inline
-    TrustyAI guardrails and Zero Trust agent identities.
+    OpenShift's built-in air-gap, Zero Trust, and included operator foundation
+    keeps AI workloads and logs inside your sovereign boundary, while optional
+    OpenShift AI, RHTAS, Quay, and RHACS add signed ModelCar provenance, inline
+    TrustyAI guardrails, and Confidential GPUs (Tech Preview).
 discovery:
   - ask: Where are your teams running LLMs and AI agents today — and how do you
       guarantee proprietary European customer data and prompts never leave your
@@ -106,28 +111,36 @@ objections:
     audiences:
       - risk-compliance
       - ciso
-    reply: "Stay honest: EU AI Act compliance requires legal risk classification,
-      data governance, and human oversight processes. OpenShift AI provides the
-      auditable technical controls — signed ModelCars, TrustyAI Guardrails,
-      OIDC/RBAC boundaries, and GA Confidential GPUs — that back up your
-      governance."
+    reply: >-
+      Stay honest: EU AI Act compliance requires legal risk classification,
+      data governance, and human oversight processes. Built-in OpenShift audit
+      logs and OIDC/RBAC boundaries plus optional OpenShift AI and supply-chain
+      add-ons provide auditable technical controls — signed ModelCars, TrustyAI
+      Guardrails, and Confidential GPUs (Technology Preview; verify target
+      release/hardware matrix — requires NVIDIA Hopper/Blackwell Confidential
+      GPUs plus Intel TDX or AMD SEV-SNP CPUs) — that back up your governance.
   - they_say: How do we stop an AI model or agent from accidentally leaking another
       department's RAG documents?
     audiences:
       - security-architect
       - developer
-    reply: Enforce user-scoped OIDC/Keycloak identity and least-privilege RBAC
-      across your RAG vector stores and MCP Gateways (Red Hat Connectivity Link
-      / Kuadrant) so the AI agent only ever retrieves data the logged-in human
-      is authorized to see.
+    reply: >-
+      Enforce user-scoped identity via your existing corporate OIDC IdP (or
+      optional Red Hat build of Keycloak) and least-privilege RBAC across your
+      RAG vector stores, plus optional Red Hat Connectivity Link / Kuadrant MCP
+      Gateway (Tech Preview), so the AI agent only ever retrieves data the
+      logged-in human is authorized to see.
   - they_say: Running private sovereign AI models sounds impossible in an air-gapped
       environment.
     audiences:
       - it-director
       - platform-engineer
-    reply: Packaging models as OCI ModelCar artifacts lets you scan, sign (RHTAS),
-      mirror, and serve approved LLMs straight from a private air-gapped Red Hat
-      Quay registry on OpenShift AI with zero external internet access.
+    reply: >-
+      OpenShift's built-in `oc-mirror` v2 and disconnected foundation let you
+      mirror the platform and OCI ModelCar artifacts into any local OCI registry
+      with zero external internet access — and optional OpenShift AI, private
+      Red Hat Quay, and RHTAS layer on model serving, registry management, and
+      offline signing inside that air-gapped perimeter.
 owner: ralvares
 status: draft
 category: sovereignty-resilience-ai

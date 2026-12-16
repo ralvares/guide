@@ -23,6 +23,11 @@ owner: ralvares
 status: draft
 delivery_mode: product
 solution_layers:
-  products: Delivered via Red Hat add-on security products (Developer Hub).
-  partners: Check the honest limits below for areas handled by customer processes
-    or ecosystem partners.
+  process: >-
+    Standardize new service creation on platform-vetted software templates so security gates (scanning, SBOM,
+    signing) are automatic rather than ad-hoc tickets.
+  products: >-
+    Red Hat Developer Hub delivers self-service golden path templates pre-wired with CI scanning, SBOM
+    generation, Sigstore signing, and supply-chain policy checks.
+  partners: >-
+    Existing enterprise SAST/DAST AppSec scanners plug directly into Developer Hub templates and scorecards.

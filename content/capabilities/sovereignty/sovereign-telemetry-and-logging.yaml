@@ -12,21 +12,29 @@ solution_layers:
     Terminate authentication, log aggregation, monitoring and backup storage strictly inside the sovereign
     network boundary.
   platform: >-
-    OpenShift disables external Insights telemetry in sovereign/disconnected mode and routes API/app logs
-    locally via OpenShift Logging.
+    OpenShift disables external Insights telemetry in sovereign/disconnected mode, captures Kubernetes API
+    audit logs, routes logs locally via OpenShift Logging, and stores application backups in-country via OADP.
   products: >-
     Red Hat build of Keycloak delivers sovereign on-prem SSO/MFA, while ACM manages the cluster fleet from an
     in-country hub.
 features:
   - ocp/disconnected-oc-mirror
+  - ocp/api-audit-logs
   - openshift-logging/log-forwarding
+  - oadp/velero-app-backup
   - keycloak/enterprise-sso-oidc
   - acm/governance-policy-distribution
 hubs:
   - hub: digital-sovereignty
     coverage: full
+    coverage_note: >-
+      Keeps cluster telemetry, API and application logs, SSO authentication, fleet management, and OADP
+      backups strictly inside national jurisdiction with zero overseas SaaS leakage.
   - hub: audit-and-logging
     coverage: full
+    coverage_note: >-
+      Captures immutable Kubernetes API audit logs and forwards cluster and workload logs directly to
+      in-country SIEM storage.
 outcomes:
   risk: Closes hidden compliance leaks where logs, identity tokens or cluster telemetry cross national borders.
   metric: Verified egress firewall and log-forwarding configuration showing zero unapproved outbound SaaS flows.

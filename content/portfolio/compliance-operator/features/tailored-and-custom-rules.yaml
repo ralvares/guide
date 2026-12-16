@@ -1,12 +1,12 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: TailoredProfiles and CEL CustomRules
 summary: >-
-  Tunes benchmark rules via TailoredProfiles and defines organization-specific checks (such as cluster-admin
-  allow-lists) with CEL CustomRules.
+  Customizes compliance benchmarks to match internal policies and adds organization-specific automated
+  checks—such as approved cluster-admin lists—using Kubernetes-native CEL rules.
 stages:
   - platform
+  - evidence
 maturity: ga
-docs: https://docs.redhat.com/en/documentation/red_hat_openshift/4.21/secure-compliance_crd_rule
 owner: ralvares
 status: draft
 docs_ref: ocp-5.0:security/compliance_operator/co-scans/compliance-operator-tailor

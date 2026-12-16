@@ -1,13 +1,16 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Application and persistent volume backup
 concept: >-
-  Back up and restore namespaces, Kubernetes resources and persistent volumes on a schedule using OADP
-  (Velero).
+  Back up and restore namespaces, Kubernetes resources, and persistent volumes on a recurring schedule so
+  stateful applications recover cleanly after outages or ransomware.
 features:
   - oadp/velero-app-backup
 hubs:
   - hub: resilience-and-recovery
     coverage: full
+    coverage_note: >-
+      Schedules automated backup and restore of application namespaces, Kubernetes manifests, and persistent
+      volumes; immutable WORM or air-gapped storage targets remain with enterprise storage vendors.
 outcomes:
   risk: Protects stateful application data that cannot be reconstructed from Git alone.
   metric: Verified backup success rate and tested restore point objective (RPO).
@@ -22,5 +25,14 @@ owner: ralvares
 status: draft
 delivery_mode: platform
 solution_layers:
-  platform: Delivered natively with OpenShift and included operators (OADP).
-  partners: Check the honest limits below for areas handled by customer processes or ecosystem partners.
+  process: >-
+    Define RPO/RTO targets per application tier and run periodic restore drills into an isolated recovery
+    namespace to verify backup integrity.
+  architecture: >-
+    Write backups to off-cluster, access-separated object storage with WORM/Object-Lock enabled so compromised
+    cluster credentials cannot delete recovery points.
+  platform: >-
+    OpenShift API for Data Protection (OADP, included operator) schedules Velero-based backups and restores of
+    namespaces, Kubernetes objects, and persistent volumes natively.
+  partners: >-
+    Enterprise storage arrays and backup platforms supply immutable Object-Lock or air-gapped vault targets.

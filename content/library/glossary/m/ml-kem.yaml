@@ -5,6 +5,10 @@ aliases:
   - X25519MLKEM768
 definition: The NIST-standardized post-quantum algorithm used to establish encrypted session keys safely even against
   future quantum computers.
+analogy: >-
+  Like exchanging a shared padlock combination inside a quantum-proof puzzle box so eavesdroppers recording the
+  call can never reconstruct the key later.
+category: fundamentals
 see_also:
   - ml-dsa
   - harvest-now-decrypt-later

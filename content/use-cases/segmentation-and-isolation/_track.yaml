@@ -44,9 +44,11 @@ story:
     A single vulnerable web container can turn into a full-cluster breach and
     expand PCI audit scope to every server.
   after: >-
-    AdminNetworkPolicy, ACS Network Graph, NetObserv, EgressIP, UDN and
-    Sandboxed Containers isolate workloads cleanly and generate auditor-ready
-    proof.
+    Built-in and included OpenShift isolation (`AdminNetworkPolicy`, `EgressIP`,
+    User-Defined Networks, Network Observability, and Sandboxed Containers)
+    separates workloads and generates auditor-ready flow proof out of the box,
+    while optional RHACS Network Graph helps draft and simulate least-privilege
+    NetworkPolicies across clusters.
 discovery:
   - ask: If a single internet-facing web pod is compromised today, can it open a
       direct network connection to your internal databases or payment

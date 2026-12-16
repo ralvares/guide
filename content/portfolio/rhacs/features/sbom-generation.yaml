@@ -4,8 +4,8 @@ summary: Generates SPDX SBOMs from scanned container images directly inside ACS.
 stages:
   - build
   - at-rest
-maturity: verify
-support: Confirm current GA vs Tech Preview status for your target ACS release.
+maturity: ga
+since: "4.8"
 owner: ralvares
 status: draft
 docs_ref: rhacs-5.0:operating/manage-vulnerabilities/scanner-generate-sbom

@@ -9,6 +9,9 @@ features:
 hubs:
   - hub: configuration-hardening
     coverage: full
+    coverage_note: >-
+      Restricts container system calls and mandatory access controls using recorded, cluster-managed seccomp
+      and SELinux profiles for high-assurance workloads.
 outcomes:
   risk: Shrinks kernel attack surface for high-assurance or exposed workloads.
   metric: High-risk workloads running custom minimal seccomp and SELinux profiles.
@@ -25,4 +28,9 @@ owner: ralvares
 status: draft
 delivery_mode: platform
 solution_layers:
-  platform: Delivered natively with OpenShift and included operators (SPO).
+  process: >-
+    Target internet-facing and regulated workloads first—record normal syscall and file-access behavior in
+    staging, review generated profiles, and promote them into production via GitOps.
+  platform: >-
+    OpenShift Security Profiles Operator (included operator) records, validates, and distributes custom
+    seccomp and SELinux profiles alongside native Pod Security Admission enforcement.

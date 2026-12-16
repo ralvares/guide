@@ -1,12 +1,17 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Can it stop an active container attack automatically?
-answer: Yes — ACS runtime enforcement terminates compromised pods immediately while Kubernetes spawns a clean
-  replacement, and admission enforcement prevents the bad workload from returning.
+answer: >-
+  Yes, for immediate containment — optional RHACS runtime enforcement kills the compromised pod on the spot to
+  break the attacker's shell, while Kubernetes restarts a fresh clean pod from the immutable image. Honest limit: if the
+  attacker exploited a vulnerability inside a valid, signed application image, killing the pod breaks the active session
+  but does not fix the bug — stopping recurrence requires patching the app flaw, tightening NetworkPolicies/SCCs, or
+  quarantining/scaling down the deployment.
 capabilities:
   - automated-containment
 intent: how-it-works
-say_it_like_this: Start in inform mode while tuning, then turn on auto-kill for high-confidence alerts so attacks stop
-  in seconds even at 3 a.m.
+say_it_like_this: Start in alert-only mode while tuning, then enable optional RHACS auto-kill for high-confidence
+  threats so an attacker's shell is severed in seconds even at 3 a.m. — while your team patches the underlying app flaw
+  or tightens NetworkPolicies to stop it coming back.
 variants:
   - auto kill compromised pod acs
   - automated container containment

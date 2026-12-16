@@ -2,10 +2,11 @@
 text: How do we stop one buggy or compromised app from eating all cluster
   CPU/memory and crashing other apps?
 answer: >-
-  Combine OpenShift ResourceQuotas and LimitRanges (hard caps per namespace and
-  pod) with the Vertical Pod Autoscaler (VPA) to automatically right-size
-  container requests. That protects the Availability pillar of the CIA triad so
-  a memory leak or cryptominer spike stays trapped inside one small budget.
+  Combine built-in OpenShift ResourceQuotas and LimitRanges (hard caps per namespace and pod) with the Vertical
+  Pod Autoscaler (VPA) Operator (included with OpenShift at no extra SKU) to right-size container requests.
+  Start VPA in recommendation (`Off`) mode first to validate sizing before enabling automated pod restarts on
+  critical applications — protecting the Availability pillar so a memory leak or cryptominer spike stays
+  trapped inside one small budget.
 capabilities:
   - workload-availability-and-quotas
 intent: how-it-works
@@ -13,9 +14,9 @@ why_they_ask: >-
   Multi-tenant teams worry that one runaway pod or resource-exhaustion attack
   can take down neighboring business apps.
 say_it_like_this: >-
-  OpenShift sets strict CPU and memory budgets for every team and right-sizes
-  apps automatically — so one runaway app can never starve or crash everyone
-  else on the cluster.
+  Built-in OpenShift budgets and the included VPA Operator keep every team inside strict CPU and memory limits —
+  start VPA in recommendation mode first before turning on automated restarts on critical apps so one runaway
+  workload never starves the cluster.
 variants:
   - Vertical Pod Autoscaler VPA OpenShift security
   - prevent noisy neighbor denial of service

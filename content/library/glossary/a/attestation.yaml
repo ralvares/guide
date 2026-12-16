@@ -4,6 +4,10 @@ aliases:
   - Trustee attestation
 definition: Cryptographic proof from hardware confirming a confidential environment is genuine and untampered before any
   secrets or decryption keys are released to it.
+analogy: >-
+  Like an armored-car courier inspecting the bank vault's tamper-evident seal and verifying the manager's signed
+  credentials before handing over the cash.
+category: architecture
 see_also:
   - tee
 owner: ralvares

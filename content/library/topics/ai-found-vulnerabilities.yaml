@@ -5,9 +5,15 @@ summary: Responding calmly and rapidly to high-profile kernel and runtime flaws 
 questions:
   - vulnerability-management/new-critical-cve
   - vulnerability-management/nodes-and-os-under-cluster
+  - vulnerability-management/ai-speed-cves-and-deep-dependencies
+  - vulnerability-management/what-to-fix-first
+  - software-supply-chain/high-leverage-open-source-remediation
 capabilities:
   - behavioral-baselines
   - platform-vulnerability-management
   - policy-distribution
+  - risk-based-prioritization
+  - exploitability-analysis
+  - backported-remediation
 owner: ralvares
 status: draft

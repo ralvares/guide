@@ -5,7 +5,13 @@ tier: included-operator
 summary: >-
   Collects, filters and forwards OpenShift API audit, infrastructure and application logs reliably to
   in-jurisdiction SIEMs and local log stores.
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/logging/index
+upstream:
+  - Vector
+  - Loki
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_logging/
+vex_match:
+  - "cpe:/a:redhat:logging:"
+  - OpenShift Logging
 sku:
   offerings:
     - Included with Red Hat OpenShift Container Platform

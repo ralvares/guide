@@ -8,6 +8,9 @@ summary: >-
 upstream:
   - KubeVirt
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/index
+vex_match:
+  - "cpe:/a:redhat:container_native_virtualization:"
+  - OpenShift Virtualization
 sku:
   offerings:
     - Included with Red Hat OpenShift Container Platform

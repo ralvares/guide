@@ -8,6 +8,9 @@ features:
 hubs:
   - hub: runtime-threat-detection
     coverage: full
+    coverage_note: >-
+      Learns normal container process execution and flags unexpected binaries, shells, or privilege escalations
+      to catch novel and zero-day runtime attacks.
 outcomes:
   risk: Detects novel attacks and zero-day exploits without waiting for threat signatures.
   metric: Alert signal-to-noise ratio on locked production workloads.
@@ -25,4 +28,9 @@ owner: ralvares
 status: draft
 delivery_mode: product
 solution_layers:
-  products: Delivered via Red Hat add-on security products (ACS).
+  process: >-
+    Allow each new application release to complete its learning period in staging or production, then lock
+    baselines for critical services and triage deviations through your SOC workflow.
+  products: >-
+    RHACS automatically observes every process executed inside running containers, locks approved baselines,
+    and alerts on any unexpected binary or shell launch.

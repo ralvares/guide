@@ -8,6 +8,6 @@ stages:
   - platform
 maturity: ga
 since: '4.12'
-docs_ref: ocp-5.0:authentication/managing-security-context-constraints
+docs_ref: ocp-5.0:authentication/understanding-and-managing-pod-security-admission
 owner: ralvares
 status: draft

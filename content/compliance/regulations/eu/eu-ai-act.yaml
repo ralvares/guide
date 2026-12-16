@@ -3,6 +3,7 @@ name: EU Artificial Intelligence Act (EU AI Act)
 aliases:
   - EU AI Act
   - AI Act
+  - Regulation (EU) 2024/1689
 segments:
   - fsi
   - healthcare
@@ -14,8 +15,9 @@ hubs:
   - digital-sovereignty
   - supply-chain-integrity
   - audit-and-logging
+  - identity-and-access-control
 resolution: process
 in_force: '2026-08-02'
-url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+url: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32024R1689
 owner: ralvares
 status: draft

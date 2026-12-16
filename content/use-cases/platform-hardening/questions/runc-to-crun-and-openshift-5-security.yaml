@@ -1,16 +1,22 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: What security changes in OpenShift 5.0 do we need to plan for before upgrading from 4.x?
 answer: >-
-  OpenShift 5.0 (Kubernetes 1.36 / CRI-O 1.36) brings production hybrid post-quantum TLS 1.3, per-layer
-  ClusterImagePolicy verification, and stricter OLM v1 dedicated operator service accounts — and deprecates the
-  legacy `runC` runtime in favor of `crun`, SQLite operator catalogs in favor of File-Based Catalogs (FBC), and
-  DeploymentConfigs.
+  OpenShift 5.0 builds on 4.22's hybrid post-quantum TLS 1.3 and per-layer `ClusterImagePolicy` signature
+  verification, and adds Kubernetes 1.36 / CRI-O 1.36 plus stricter OLM v1 dedicated operator service accounts.
+  It also formally deprecates the legacy `runC` runtime (clusters still on `runC` cannot update RHCOS nodes on
+  5.0 until switched to `crun`), SQLite operator catalogs (use File-Based Catalogs), and `DeploymentConfig`s —
+  so teams should run a pre-upgrade readiness audit before moving to 5.0.
 capabilities:
   - immutable-managed-os
+  - post-quantum-key-exchange
   - tls-policy
   - workload-privilege-guardrails
+  - trusted-sources
 intent: whats-new
-say_it_like_this: OpenShift 5.0 makes your cluster safer by default with a faster, lighter container engine, quantum-resistant traffic encryption, and tighter limits on background tools — just check for a few older settings before upgrading.
+say_it_like_this: >-
+  OpenShift 5.0 builds on 4.22's quantum-resistant TLS and image-signature checks while adding Kubernetes 1.36
+  and tighter OLM v1 operator least privilege — just run a pre-upgrade readiness check first because clusters
+  still using legacy `runC`, SQLite catalogs, or `DeploymentConfig`s must migrate before updating to 5.0.
 variants:
   - openshift 5.0 security changes deprecations
   - runc deprecated crun migration openshift 5

@@ -16,7 +16,7 @@ outcomes:
   risk: Enables rapid response to regulatory PQC deadlines and deprecated cipher
     advisories.
   metric: Time to rotate cluster-wide TLS or OS crypto policy across the fleet.
-  effort: Declarative TLS profiles on OpenShift and crypto-policies on RHEL.
+  effort: Declarative TLS security profiles on OpenShift and RHCOS node crypto policies.
   money: Avoids per-application cryptographic re-engineering.
 tags:
   - pqc
@@ -24,5 +24,12 @@ owner: ralvares
 status: draft
 delivery_mode: platform
 solution_layers:
-  platform: Delivered natively with OpenShift TLS security profiles and RHCOS
-    crypto policies.
+  process: >-
+    Track national and regulatory cipher deprecation timelines and test tighter TLS profiles against legacy
+    clients in non-production before fleet cutover.
+  architecture: >-
+    Terminate external TLS at centrally managed ingress gateways and service meshes so cipher upgrades happen
+    at the platform boundary rather than inside every application image.
+  platform: >-
+    OpenShift TLS Security Profiles and RHCOS system-wide crypto policies switch protocol versions and cipher
+    suites declaratively across control planes, ingress, and nodes.

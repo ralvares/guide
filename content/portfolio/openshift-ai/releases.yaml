@@ -5,13 +5,14 @@ releases:
   - version: "3.5"
     status: current
     released: "2026"
-    headline: "OpenShell kernel-level AI agent sandboxing (Dev Preview), GA Confidential GPU protection, MCP Gateway with Connectivity Link (Kuadrant), TrustyAI Guardrails + Llama Stack, and OCI ModelCar sovereign serving."
+    headline: "OpenShell kernel-level AI agent sandboxing (Dev Preview), Confidential GPU inference (Tech Preview), MCP Gateway with Connectivity Link (Kuadrant), TrustyAI Guardrails + Llama Stack, and OCI ModelCar sovereign serving."
     summary: >
       Red Hat OpenShift AI 3.5 makes agentic AI and sovereign LLM hosting genuinely enterprise-safe:
       it introduces OpenShell kernel-level agent sandboxing (built with NVIDIA as part of the Open
       Agent Safety Platform) to contain autonomous AI coding/tool agents at the OS kernel boundary,
-      delivers GA Confidential GPU memory encryption, secures Model Context Protocol (MCP) gateways
-      with Kuadrant/Connectivity Link, and integrates TrustyAI Guardrails with Llama Stack.
+      advances hardware-backed Confidential GPU memory encryption (Technology Preview on supported
+      TEE hardware), secures Model Context Protocol (MCP) gateways with Kuadrant/Connectivity Link,
+      and integrates TrustyAI Guardrails with Llama Stack.
     highlights:
       - title: "OpenShell Kernel-Level AI Agent Sandboxing (Developer Preview)"
         kind: tech-preview
@@ -22,17 +23,20 @@ releases:
         why_it_matters: >
           Autonomous AI agents can run shell commands and call APIs just like a human developer. Pairing
           OpenShell (agent tool/secret exoskeleton) with OpenShift Sandboxed Containers (Kata VM kernel
-          isolation) adds under 5% latency while stopping indirect prompt injections from stealing keys.
-        source: https://www.redhat.com/en/blog/channel/security
-      - title: "Confidential GPU & Confidential Containers Support (GA)"
-        kind: security
+          isolation) adds minimal latency overhead while stopping indirect prompt injections from
+          stealing keys.
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/
+      - title: "Confidential GPU & Confidential Containers Inference (Technology Preview)"
+        kind: tech-preview
         what_changed: >
-          Hardware-backed Confidential GPU support reached General Availability alongside Confidential
-          Containers and Red Hat build of Trustee, encrypting proprietary AI model weights and customer
-          prompts directly in CPU and GPU memory.
+          Pairs OpenShift AI inference runtimes with Confidential Containers, CPU TEEs, NVIDIA
+          Confidential Computing GPUs, and Red Hat build of Trustee (Technology Preview, requiring
+          supported hardware TEE infrastructure) to keep proprietary AI model weights and customer
+          prompts encrypted in CPU and GPU memory.
         why_it_matters: >
-          Unlocks regulated European banking, healthcare, and public-sector AI workloads where sensitive
-          data must stay protected even in memory from cloud infrastructure administrators.
+          Lets regulated European banking, healthcare, and public-sector teams evaluate in-memory
+          protection for sensitive AI workloads on supported confidential hardware without committing
+          prematurely to production SLAs.
         source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/
       - title: "MCP Gateway Security (Kuadrant / Connectivity Link) & TrustyAI Guardrails"
         kind: new

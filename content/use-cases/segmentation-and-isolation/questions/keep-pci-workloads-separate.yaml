@@ -1,12 +1,16 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we keep PCI or regulated workloads separate from everything else?
-answer: Place regulated workloads onto dedicated OpenShift MachineSets using taints, tolerations and node selectors so
-  only those nodes sit inside your compliance audit scope.
+answer: Built right into OpenShift, dedicated worker node pools (configured with MachineSets, taints, tolerations, and
+  node selectors) keep regulated apps on their own servers, paired with built-in `AdminNetworkPolicy` or User-Defined
+  Networks (UDN) for network separation; when auditors also demand control-plane isolation, use Hosted Control Planes or
+  dedicated clusters.
 capabilities:
   - dedicated-compute-pools
+  - cluster-wide-network-guardrails
 intent: compliance
-say_it_like_this: Dedicated node pools shrink your audit scope — you only pay audit attention to the floor holding
-  cardholder data, not the whole building.
+say_it_like_this: Built-in OpenShift dedicated worker node pools paired with `AdminNetworkPolicy` or UDN keep
+  regulated apps on their own floor so your audit scope stays small — and Hosted Control Planes or dedicated clusters
+  isolate the control plane when required.
 variants:
   - isolate pci workloads dedicated nodes
   - shrink pci audit scope openshift

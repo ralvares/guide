@@ -9,6 +9,7 @@ answer: >-
   alerts.
 capabilities:
   - privilege-review
+  - api-audit-policy
   - api-activity-detection
 intent: compliance
 say_it_like_this: >-
@@ -23,7 +24,9 @@ difficulty: basic
 audiences:
   risk-compliance: >-
     Maps directly to DORA Art. 9 (access control & privilege management), NIS2
-    Art. 21(2)(i), ISO 27001 A.5.15 / A.8.2, and PCI DSS 4.0.1 Req. 7–8 with
-    exportable ACS reports and Compliance Operator scan evidence.
+    Art. 21(2)(i), ISO 27001 A.5.15 / A.8.2, and PCI DSS 4.0.1 Req. 7–8 — lead
+    with built-in OpenShift API audit logs and included Compliance Operator
+    scan evidence, with optional RHACS adding exportable cross-cluster RBAC
+    reports.
 owner: ralvares
 status: draft

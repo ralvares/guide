@@ -1,13 +1,12 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: AdminNetworkPolicy and BaselineAdminNetworkPolicy
 summary: >-
-  Enforces cluster-wide perimeter guardrails (ANP) that app teams cannot override and cluster default-deny
-  baselines (BANP).
+  Sets cluster-wide network guardrails that application teams cannot override, alongside a safe
+  cluster-wide default-deny baseline for traffic.
 stages:
   - deploy
   - runtime
 maturity: ga
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/observability/network_security/index
 owner: ralvares
 status: draft
 docs_ref: ocp-5.0:networking/network_security/AdminNetworkPolicy/ovn-k-anp

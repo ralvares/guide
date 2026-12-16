@@ -1,11 +1,18 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we know when a cluster drifts — and fix it?
-answer: ACM policies run in inform mode to report exact non-compliant drift history, and switching to enforce mode (or
-  triggering Ansible Automation Platform) automatically brings drifted clusters back into line.
+answer: >-
+  Included OpenShift GitOps (no extra SKU) continuously spots and reconciles configuration drift whenever a
+  cluster diverges from Git. For multi-cluster visibility, optional RHACM runs policies in `inform` mode to
+  record exact non-compliant drift history across the fleet and supports opt-in `enforce` mode to self-heal
+  changes — paired with clear change-control and break-glass governance so automated enforcement does not
+  clobber approved emergency fixes.
 capabilities:
+  - declarative-rebuild
   - policy-distribution
 intent: how-to-roll-out
-say_it_like_this: Watch drift safely in inform mode first, then let enforce mode heal any unauthorized change automatically.
+say_it_like_this: >-
+  Included OpenShift GitOps flags and reconciles drift against Git, and optional RHACM lets you track fleet
+  drift safely in inform mode before enabling enforce mode under clear break-glass rules.
 variants:
   - detect cluster config drift acm
   - inform vs enforce mode acm

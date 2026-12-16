@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Can we protect sensitive data in memory even from our cloud provider or admins?
-answer: OpenShift Confidential Containers run pods inside hardware-isolated Trusted Execution Environments (Intel TDX,
-  AMD SEV-SNP) while Red Hat build of Trustee verifies hardware attestation before releasing any keys.
+answer: >-
+  Start by classifying which specific workloads actually require in-memory confidentiality (Layer 1–2), then
+  enable OpenShift Confidential Containers using the included OpenShift Sandboxed Containers and Red Hat build
+  of Trustee operators (no extra SKU). Pods run inside hardware-isolated Trusted Execution Environments (Intel
+  TDX or AMD SEV-SNP CPUs) while Trustee — hosted in your own trusted zone paired with your customer HSM —
+  verifies hardware attestation before releasing keys; confirm the target bare-metal or cloud TEE support
+  matrix and plan for TEE performance and encrypted-storage trade-offs.
 capabilities:
   - confidential-containers
 intent: whats-new
-say_it_like_this: Think of Confidential Containers as a tamper-proof armored envelope — even the courier (cloud
-  provider) carrying it cannot read what is inside memory.
+say_it_like_this: >-
+  Classify the few truly sensitive pods and put them in an armored hardware envelope using OpenShift's included
+  Sandboxed Containers and Trustee operators (with Trustee in your own trusted zone + your HSM) on supported
+  TDX or SEV-SNP hardware — factoring in performance and storage trade-offs up front.
 variants:
   - confidential computing coco trustee openshift
   - protect data in use public cloud

@@ -7,6 +7,10 @@ definition: >-
   An OpenShift architecture that runs each tenant’s Kubernetes API server and etcd database as isolated pods
   on a management cluster, giving regulated workloads hard control-plane separation at a fraction of full
   dedicated-cluster cost.
+analogy: >-
+  Like giving each tenant their own private reception desk and vault inside a shared headquarters building,
+  rather than constructing an entire separate skyscraper for every team.
+category: architecture
 see_also:
   - digital-sovereignty
 owner: ralvares

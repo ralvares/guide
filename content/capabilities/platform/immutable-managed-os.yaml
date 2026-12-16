@@ -1,14 +1,17 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Immutable, managed host OS
 concept: >-
-  Run cluster nodes on read-only, container-optimized Red Hat Enterprise Linux CoreOS updated atomically
-  through cluster update channels.
+  Run cluster nodes on a read-only, container-optimized Linux host operating system updated atomically through
+  managed cluster update channels.
 features:
   - ocp/rhcos-immutable-os
   - ocp/update-channels
 hubs:
   - hub: configuration-hardening
     coverage: full
+    coverage_note: >-
+      Eliminates host OS configuration drift by running nodes on an immutable, read-only container OS updated
+      declaratively; physical datacenter and hypervisor security stay with the infrastructure provider.
 outcomes:
   risk: Prevents host configuration drift and persistent unauthorized tampering on cluster nodes.
   metric: Zero manual SSH host configuration drift across cluster nodes.
@@ -22,5 +25,15 @@ owner: ralvares
 status: draft
 delivery_mode: platform
 solution_layers:
-  platform: Delivered natively with OpenShift and included operators (OpenShift).
-  partners: Check the honest limits below for areas handled by customer processes or ecosystem partners.
+  process: >-
+    Prohibit ad-hoc SSH changes on worker nodes and establish predictable rolling upgrade cadences aligned
+    with OpenShift update channels (Fast, Stable, EUS).
+  architecture: >-
+    Manage all host-level configuration (kernel sysctls, chrony, FIPS, disk encryption) declaratively in Git
+    rather than via post-install host scripts.
+  platform: >-
+    OpenShift runs nodes on immutable Red Hat Enterprise Linux CoreOS (RHCOS) and applies atomic over-the-air
+    updates via the Machine Config Operator.
+  partners: >-
+    Physical server firmware, datacenter access controls, and underlying cloud or virtualization hypervisors
+    remain the infrastructure provider responsibility.

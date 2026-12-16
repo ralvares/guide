@@ -3,7 +3,6 @@ title: Prove declarative cluster recovery with GitOps and OADP backup
 capabilities:
   - declarative-rebuild
   - application-backup
-  - control-plane-backup
   - trusted-rebuild-artifacts
 audiences:
   - it-director
@@ -19,7 +18,7 @@ steps:
     show: Declarative Git commits defining cluster policies, operators and workloads.
     expect: All applications Healthy and Synced to Git commit SHA.
   - say: Show scheduled OADP backups protecting stateful persistent volumes outside the cluster.
-    do: oc get schedules,backups -n openshift-adp
+    do: oc get schedules.velero.io,backups.velero.io -n openshift-adp
     show: Recent completed backups stored on immutable external object storage.
     expect: Backup phase Completed with recent timestamp.
   - say: Confirm restored images pass signature verification before starting.
@@ -28,6 +27,9 @@ steps:
     expect: Enforced signature policy active across recovery clusters.
 proof: Platform config rebuilds declaratively from Git, stateful data restores from OADP backups, and only signed images
   run during recovery.
-evidence: GitOps commit history, OADP restore drill report and etcd backup verification log.
+if_it_fails:
+  - "No Velero Backup resources appear: check the `DataProtectionApplication` status in `openshift-adp` and confirm object storage credentials are valid."
+  - "Argo CD shows OutOfSync: inspect the live diff to show how GitOps detects unauthorized drift immediately."
+evidence: GitOps commit history, OADP backup/restore report, and active image signature verification policy.
 owner: ralvares
 status: draft

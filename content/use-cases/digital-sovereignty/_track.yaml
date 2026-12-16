@@ -10,7 +10,7 @@ primer: >-
   yourself if the grid goes down.
 
 
-  Red Hat breaks digital sovereignty into **four plain-English pillars**: **Data
+  Digital sovereignty breaks down into **four plain-English pillars**: **Data
   Sovereignty** (you control where data and encryption keys live, even from
   foreign subpoenas), **Operational Sovereignty** (your local team can run,
   patch and recover systems — even 100% disconnected from the internet),
@@ -18,8 +18,8 @@ primer: >-
   trapped by one vendor), and **Assurance Sovereignty** (you can inspect and
   verify every piece of software you run). It is solved across **four layers**:
   legal & governance process first, sovereign architecture second, built-in
-  OpenShift controls third, and add-on products & local HSM/cloud partners
-  fourth.
+  platform controls third, and optional self-hosted add-ons & local HSM/cloud
+  partners fourth.
 featured_for:
   - public-sector
   - fsi
@@ -45,8 +45,9 @@ labs:
   - security-compliance-addons-layered-defense
 segment_notes:
   public-sector: >-
-    Lead with Operational Sovereignty, air-gapped DDIL readiness (oc-mirror +
-    offline ACS/Quay/TAS) and open-source transparency.
+    Lead with Operational Sovereignty, air-gapped DDIL readiness (`oc-mirror` v2
+    into any local OCI registry plus included OpenShift operators), optional
+    self-hosted RHACS/Quay/RHTAS, and open-source transparency.
   fsi: >-
     Connect Technological Sovereignty directly to DORA cloud-exit plans,
     SAMA/CBUAE sovereign financial cloud rules and HYOK key custody.
@@ -68,8 +69,9 @@ story:
     gaps and impossible cloud lock-in.
   after: >-
     OpenShift anchors a consistent open-source platform that runs identically
-    on-prem, in a local sovereign cloud or completely air-gapped — with
-    customer-held keys (HYOK), local Quay/ACS/TAS and zero hidden telemetry.
+    on-prem, in a local sovereign cloud, or completely air-gapped with any local
+    OCI registry, customer-held keys (HYOK), and zero hidden telemetry — with
+    optional self-hosted Quay, RHACS, and RHTAS layering cleanly on top.
 discovery:
   - ask: When your board or regulator asks for "digital sovereignty," which pillar
       is driving the urgency — data residency, operational control, exit
@@ -123,10 +125,12 @@ objections:
     audiences:
       - security-architect
       - platform-engineer
-    reply: "Not with OpenShift: `oc-mirror` v2 mirrors the entire platform and
-      operator catalog offline, private Red Hat Quay hosts both containers and
-      AI ModelCars, and RHACS, RHTAS, RHTPA, and Red Hat build of Keycloak all
-      run 100% self-hosted inside your disconnected perimeter."
+    reply: >-
+      Not with OpenShift: `oc-mirror` v2 mirrors the entire platform and
+      included operator catalog offline into any private OCI registry even
+      without extra add-ons — and optional self-hosted Red Hat Quay (for
+      containers and AI ModelCars), RHACS, RHTAS, RHTPA, and Red Hat build of
+      Keycloak all run 100% self-hosted inside your disconnected perimeter.
   - they_say: Does OpenShift phone home telemetry data outside our country?
     audiences:
       - risk-compliance

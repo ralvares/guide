@@ -1,11 +1,20 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Can we enforce admission rules on every cluster?
-answer: ACM distributes OPA Gatekeeper constraints across clusters for configuration rules, while ACS Central pushes
-  unified security admission policies to every secured cluster.
+answer: >-
+  Start with OpenShift's built-in admission controls — Security Context Constraints (SCCs), Pod Security
+  Admission, and native CEL ValidatingAdmissionPolicies — synced identically across clusters with included
+  OpenShift GitOps (no extra SKU). Optional RHACM extends fleet-wide configuration policies (including OPA
+  Gatekeeper) from a central hub, and optional RHACS adds deploy-time blocking for CVEs, secrets, and untrusted
+  signatures across every secured cluster.
 capabilities:
+  - native-admission-guardrails
+  - workload-privilege-guardrails
   - fleet-admission-control
 intent: how-it-works
-say_it_like_this: Gatekeeper guards configuration hygiene across the fleet and ACS guards security — both managed from one central hub.
+say_it_like_this: >-
+  OpenShift already enforces built-in SCCs and native admission guardrails synced via included OpenShift GitOps
+  — and optional RHACM or RHACS independently add central fleet Gatekeeper policies and deploy-time CVE or
+  signature blocking when you need them.
 variants:
   - multi cluster opa gatekeeper acs admission
 difficulty: intermediate

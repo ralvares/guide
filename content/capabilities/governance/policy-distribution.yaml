@@ -1,14 +1,17 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Multi-cluster policy distribution and drift detection
 concept: >-
-  Define security and configuration policies once on a central hub, distribute them via PolicySets, detect
-  drift in inform mode and enforce remediation automatically.
+  Define security and configuration policies once on a central hub, distribute them declaratively across
+  clusters, detect drift in inform mode, and enforce remediation automatically.
 features:
   - acm/governance-policy-distribution
   - acm/multi-site-placement
 hubs:
   - hub: multi-cluster-governance
     coverage: full
+    coverage_note: >-
+      Distributes declarative security and configuration policies from one central hub to all managed
+      clusters with continuous drift detection and automated remediation.
 outcomes:
   risk: Prevents clusters across clouds, datacenters and edge sites from drifting out of security baseline.
   metric: Percentage of managed clusters compliant with central PolicySets.
@@ -22,5 +25,15 @@ owner: ralvares
 status: draft
 delivery_mode: product
 solution_layers:
-  products: Delivered via Red Hat add-on security products (ACM).
-  partners: Check the honest limits below for areas handled by customer processes or ecosystem partners.
+  process: >-
+    Manage security policy bundles in Git with peer review and roll out changes gradually from non-production
+    inform mode to production enforce mode.
+  architecture: >-
+    Organize clusters by environment, geography, and regulatory tier using label-based placement rules so
+    strict controls target regulated clusters automatically.
+  products: >-
+    ACM distributes declarative PolicySets from a central hub across hybrid cloud and edge fleets, reporting
+    drift and enforcing baseline configurations automatically.
+  partners: >-
+    CSPM tools complement ACM by governing cloud-provider account configurations (IAM, buckets, VPCs) outside
+    the Kubernetes fleet.

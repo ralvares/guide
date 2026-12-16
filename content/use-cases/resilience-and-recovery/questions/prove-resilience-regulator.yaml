@@ -1,17 +1,20 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we prove resilience and multi-site readiness to a regulator?
-answer: OpenShift includes both OADP (for etcd and persistent volume
-  backup/restore drills) and OpenShift GitOps (for repeatable declarative
-  cluster rebuilds) at no extra cost. For multi-cluster fleets, optional Red Hat
-  Advanced Cluster Management (ACM) orchestrates cross-site failover and
-  disaster-recovery reporting.
+answer: >-
+  OpenShift separates recovery cleanly using built-in and included tools (no extra SKU): built-in **etcd
+  snapshots** protect cluster control-plane state, included **OADP** backs up and restores application
+  namespaces and persistent volumes, and included **OpenShift GitOps** proves repeatable declarative rebuilds
+  from Git. For multi-cluster fleets, optional **RHACM** orchestrates multi-site failover — while scheduled DR
+  drill logs and measured RTO/RPO evidence remain owned by your operations and GRC teams.
 capabilities:
-  - declarative-rebuild
+  - control-plane-backup
   - application-backup
+  - declarative-rebuild
 intent: compliance
-say_it_like_this: OpenShift gives you built-in backup/restore drills and GitOps
-  rebuild proof out of the box — and ACM optionally coordinates failover across
-  multiple sites for DORA and NIS2 resilience tests.
+say_it_like_this: >-
+  Built-in etcd snapshots guard the control plane, included OADP restores app data, and included OpenShift
+  GitOps proves repeatable rebuilds — optional RHACM adds multi-site failover, and your rehearsed DR drill logs
+  give DORA and NIS2 regulators hard RTO/RPO proof.
 variants:
   - dora resilience testing evidence
   - multi site disaster recovery acm

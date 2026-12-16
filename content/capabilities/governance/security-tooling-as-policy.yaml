@@ -1,14 +1,17 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Security stack rollout as declarative policy
 concept: >-
-  Deploy ACS, Quay, Compliance Operator and GitOps policies consistently to every new cluster using
-  declarative PolicySets and GitOps.
+  Deploy core security, registry, compliance, and configuration guardrails consistently to every newly
+  provisioned cluster using declarative fleet policies and GitOps.
 features:
   - acm/opp-policyset
   - gitops/declarative-cluster-rebuild
 hubs:
   - hub: multi-cluster-governance
     coverage: full
+    coverage_note: >-
+      Ensures every newly provisioned cluster automatically inherits the full baseline security stack and
+      configuration policies via GitOps and central fleet policy bundles.
 outcomes:
   risk: Ensures every newly provisioned cluster ships with the full security stack from day one.
   metric: Time to onboard a new cluster to full security baseline.
@@ -20,5 +23,12 @@ owner: ralvares
 status: draft
 delivery_mode: hybrid
 solution_layers:
-  platform: Delivered natively with OpenShift and included operators (OpenShift GitOps).
-  products: Delivered via Red Hat add-on security products (ACM).
+  process: >-
+    Require every newly built cluster to pass automated day-1 security onboarding checks before application
+    workloads are permitted to schedule on it.
+  platform: >-
+    OpenShift GitOps (Argo CD, included operator) continuously reconciles cluster operators, RBAC, and
+    security configurations from version-controlled Git repositories.
+  products: >-
+    ACM applies the OpenShift Platform Plus PolicySet automatically to onboard new clusters with RHACS, Quay,
+    and Compliance Operator baselines out of the box.

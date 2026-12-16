@@ -3,8 +3,8 @@ name: OpenShift Lightspeed querying ACS security data
 summary: Allows teams to query cluster security posture and vulnerability data in plain language.
 stages:
   - runtime
-maturity: verify
-support: Verify current Lightspeed + ACS integration maturity before committing to production timelines.
+maturity: tech-preview
+support: AI-assisted security workflows in RHACS 5.0 are Technology Preview; confirm availability for your target release.
 docs: https://docs.redhat.com/en/documentation/openshift_lightspeed/
 owner: ralvares
 status: draft

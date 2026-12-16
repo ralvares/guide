@@ -1,13 +1,16 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Cluster-wide network guardrails
 concept: >-
-  Layer AdminNetworkPolicy perimeter rules that app teams cannot override on top of namespace NetworkPolicies
-  and a BaselineAdminNetworkPolicy default-deny posture.
+  Layer cluster-wide network perimeter rules that application teams cannot override on top of namespace
+  network policies and a default-deny baseline posture.
 features:
   - ocp/admin-network-policy
 hubs:
   - hub: network-segmentation
     coverage: full
+    coverage_note: >-
+      Enforces non-overridable cluster-wide allow/deny rules and a default-deny baseline posture across all
+      namespaces; north-south WAF and IDS/IPS remain at the perimeter firewall.
 outcomes:
   risk: Guarantees default-deny isolation across tenants even when application teams forget namespace policies.
   metric: Percentage of cluster namespaces covered by baseline default-deny guardrails.
@@ -27,5 +30,15 @@ owner: ralvares
 status: draft
 delivery_mode: platform
 solution_layers:
-  platform: Delivered natively with OpenShift and included operators (OpenShift).
-  partners: Check the honest limits below for areas handled by customer processes or ecosystem partners.
+  process: >-
+    Establish platform-owned cluster network guardrails in Git with security review so tenant namespaces start
+    isolated by default even if app teams omit namespace policies.
+  architecture: >-
+    Use a three-tier policy hierarchy: AdminNetworkPolicy for mandatory security rules, namespace NetworkPolicy
+    for app-level east-west rules, and BaselineAdminNetworkPolicy for cluster-wide default deny.
+  platform: >-
+    OpenShift OVN-Kubernetes enforces AdminNetworkPolicy, BaselineAdminNetworkPolicy, and namespace
+    NetworkPolicy natively at no extra licensing cost.
+  partners: >-
+    Corporate perimeter firewalls, WAFs, and IDS/IPS appliances protect north-south edge traffic entering and
+    leaving the cluster boundary.

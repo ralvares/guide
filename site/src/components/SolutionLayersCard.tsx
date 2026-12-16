@@ -35,7 +35,7 @@ export function SolutionLayerBadges({ layers }: { layers?: SolutionLayers }) {
   const active = LAYER_ORDER.filter(({ key }) => Boolean(layers[key]));
   if (active.length === 0) return null;
   return (
-    <LabelGroup>
+    <LabelGroup numLabels={10}>
       {active.map(({ key, color }) => (
         <Label key={key} isCompact color={color}>
           {strings.solutionLayers[key]}

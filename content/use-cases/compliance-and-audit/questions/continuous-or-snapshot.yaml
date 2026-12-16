@@ -6,8 +6,8 @@ answer: "Continuous checking starts inside OpenShift itself: the included
   CVEs continuously, and RHACM monitors policy drift across your entire cluster
   fleet."
 capabilities:
-  - workload-and-fleet-compliance
   - benchmark-scanning
+  - workload-and-fleet-compliance
 intent: why-it-matters
 say_it_like_this: Instead of once-a-year audit scrambles, OpenShift Compliance
   Operator checks your cluster on a schedule automatically — and optional RHACS

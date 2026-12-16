@@ -2,8 +2,8 @@
 name: Confidential containers and remote attestation
 concept: >-
   Run sensitive workloads inside hardware Trusted Execution Environments (Intel
-  TDX, AMD SEV-SNP) and verify attestation with Red Hat build of Trustee before
-  releasing secrets or keys.
+  TDX, AMD SEV-SNP) and verify remote hardware attestation before releasing
+  secrets or decryption keys.
 features:
   - sandboxed-containers/confidential-containers-trustee
   - trustee/remote-attestation

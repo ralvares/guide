@@ -4,7 +4,7 @@ capabilities: [post-quantum-key-exchange]
 minutes: 5
 audiences: [ciso, security-architect, platform-engineer]
 environment:
-  needs: OpenShift 4.22 cluster; a laptop with OpenSSL 3.5 or later (RHEL 10.1+ or Fedora). Verify output wording on your OpenSSL version.
+  needs: OpenShift 4.22+ or 5.0 cluster; a laptop with OpenSSL 3.5 or later (RHEL 10.1+ or Fedora). Verify output wording on your OpenSSL version.
 steps:
   - say: The headlines asked whether encryption is broken. Let's look at what this cluster negotiates today.
     do: openssl s_client -connect api.<cluster-domain>:6443 -groups X25519MLKEM768 </dev/null 2>&1 | grep -i -E 'protocol|group'
@@ -24,5 +24,5 @@ if_it_fails:
 evidence: TLS handshake output showing the negotiated group.
 sources:
   - https://www.redhat.com/en/blog/road-to-quantum-safe-cryptography-red-hat-openshift
-owner: jdoe
+owner: ralvares
 status: draft

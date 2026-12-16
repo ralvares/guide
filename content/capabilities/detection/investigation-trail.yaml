@@ -1,16 +1,20 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Forensic investigation trail and SIEM integration
 concept: >-
-  Reconstruct incidents with ACS process argument and ancestor trees, OpenShift
-  API audit logs and NetObserv flow history, forwarded directly to enterprise
-  SIEM and SOAR platforms.
+  Reconstruct security incidents using container process argument and ancestor
+  trees, Kubernetes API audit logs, and network flow history, forwarded directly
+  to enterprise SIEM and SOAR platforms.
 features:
   - rhacs/siem-notifiers
   - ocp/api-audit-logs
+  - openshift-logging/log-forwarding
   - netobserv/ebpf-flow-and-drops
 hubs:
   - hub: audit-and-logging
     coverage: full
+    coverage_note: >-
+      Correlates Kubernetes API audit logs, container process trees, and eBPF network flow records and
+      forwards them directly to enterprise SIEM and SOAR tools.
   - hub: runtime-threat-detection
     coverage: partial
     coverage_note: "Covered: process trees, API audit logs, and forensics reconstruction
@@ -33,8 +37,15 @@ owner: ralvares
 status: draft
 delivery_mode: hybrid
 solution_layers:
-  platform: Delivered natively with OpenShift and included operators (OpenShift,
-    NetObserv).
-  products: Delivered via Red Hat add-on security products (ACS).
-  partners: Check the honest limits below for areas handled by customer processes
-    or ecosystem partners.
+  process: >-
+    Align SOC incident-response playbooks, log retention windows, and alert routing so container, API, and
+    network events correlate cleanly during an investigation.
+  platform: >-
+    OpenShift API Audit Logs, OpenShift Logging (ClusterLogForwarder), and NetObserv eBPF flow telemetry
+    capture and forward control-plane and network evidence natively.
+  products: >-
+    RHACS enriches investigations with full container process ancestor trees and streams structured alerts to
+    Splunk, syslog, webhook, and SOAR integrations.
+  partners: >-
+    Enterprise SIEM/SOAR platforms handle long-term retention and cross-domain correlation, while specialized
+    NDR/forensic tools handle full packet capture and host memory imaging.

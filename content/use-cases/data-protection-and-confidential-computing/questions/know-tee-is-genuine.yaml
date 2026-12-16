@@ -1,12 +1,20 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we know the confidential environment is genuine before sending secrets?
-answer: Red Hat build of Trustee remotely verifies cryptographic hardware attestation from the TEE — and Zero Trust
-  Workload Identity Manager can issue workload identities only after attestation succeeds.
+answer: >-
+  Red Hat build of Trustee and Zero Trust Workload Identity Manager (ZTWIM) are both included OpenShift
+  operators (no extra SKU): Trustee remotely verifies cryptographic hardware attestation from the TEE before
+  releasing keys, and ZTWIM can issue workload identities only after attestation succeeds. By architecture,
+  Trustee must run inside your own trusted or sovereign zone (outside the untrusted cloud host) paired with
+  your HSM/KMS, and you should confirm the target bare-metal or cloud TEE support matrix for Confidential
+  Containers.
 capabilities:
   - confidential-containers
   - workload-identity
 intent: how-to-prove
-say_it_like_this: Attestation is like checking the tamper-evident seal on an armored truck before handing over the keys.
+say_it_like_this: >-
+  Attestation is like checking the tamper-evident seal on an armored truck before handing over the keys —
+  OpenShift's included Trustee operator runs inside your own trusted zone alongside your HSM and only releases
+  secrets once the target TEE hardware proves itself genuine.
 variants:
   - remote attestation trustee coco
   - attested workload identity

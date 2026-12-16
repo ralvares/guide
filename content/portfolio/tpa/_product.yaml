@@ -7,7 +7,7 @@ summary: >-
 upstream:
   - Trustification
   - GUAC
-docs: https://access.redhat.com/products/red-hat-trusted-profile-analyzer
+docs: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/
 sku:
   offerings:
     - Red Hat Advanced Developer Suite

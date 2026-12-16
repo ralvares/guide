@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../../schemas/news.schema.json
+# yaml-language-server: $schema=../../../../../schemas/news.schema.json
 title: "Red Hat Open Source Security Signals (Q3 2026): AI-speed CVEs vs. deep dependency risk"
 date: '2026-10-15'
 shelf_life_days: 150
@@ -39,9 +39,10 @@ answer_with:
     - sbom-management
 talk_track_30s: >-
   Red Hat's Q3 2026 Open Source Security Signals report makes one thing clear: counting raw CVSS scores cannot
-  keep up with AI-speed vulnerabilities. Pair RHACS 5.0 (CISA KEV + Red Hat VEX) to isolate what is actually
-  exploitable with Red Hat Trusted Profile Analyzer and Red Hat Lightwell to remediate deep open-source
-  dependencies cleanly without breaking apps.
+  keep up with AI-speed vulnerabilities. On OpenShift, customers can layer optional add-ons independently:
+  RHACS 5.0 (CISA KEV + Red Hat VEX) to prioritize what is exploitable, Red Hat Trusted Profile Analyzer
+  (RHTPA) for SBOM/VEX tracking, and Red Hat Lightwell for backported fixes on pinned Java (Maven) and
+  Python (PyPI) dependencies without breaking upgrades.
 audiences:
   ciso: >-
     Use the Q3 2026 Security Signals report to shift board reporting from "total CVE count" to "exploited and

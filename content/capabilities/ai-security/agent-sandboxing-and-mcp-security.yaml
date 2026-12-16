@@ -2,13 +2,14 @@
 name: Autonomous AI agent sandboxing & MCP gateway security
 concept: >-
   Contain autonomous AI agents that execute code, read files, and invoke Model Context Protocol (MCP) tools
-  using layered kernel-enforced sandboxes (OpenShell + Kata Sandboxed Containers), default-deny egress
-  policies, and authenticated MCP gateways (Red Hat Connectivity Link / Kuadrant).
+  using layered kernel- and VM-enforced sandboxes, default-deny outbound egress controls, and authenticated
+  tool gateways.
 features:
   - openshift-ai/openshell-agent-sandboxing
   - sandboxed-containers/kata-vm-isolation
   - connectivity-link/mcp-gateway-auth-and-rate-limiting
   - ocp/admin-network-policy
+  - ocp/egress-controls
   - ocp/scc-restricted
 delivery_mode: hybrid
 solution_layers:
@@ -19,9 +20,9 @@ solution_layers:
     Separate agent execution sandboxes from production data zones and route all AI tool calls through a
     central authenticated MCP gateway with default-deny outbound internet access.
   platform: >-
-    OpenShift enforces non-root restricted-v2 SCCs and default-deny AdminNetworkPolicies out of the box, while
-    OpenShift Sandboxed Containers (included operator) runs untrusted AI-generated code inside dedicated Kata
-    VM kernels.
+    OpenShift enforces non-root restricted-v2 SCCs, default-deny AdminNetworkPolicies, and EgressFirewall/EgressIP
+    controls out of the box, while OpenShift Sandboxed Containers (included operator) runs untrusted AI-generated
+    code inside dedicated Kata VM kernels.
   products: >-
     Red Hat OpenShift AI 3.5 adds OpenShell kernel-level agent sandboxing (Developer Preview — Landlock LSM,
     seccomp, and default-deny proxies), and Red Hat Connectivity Link (Kuadrant) adds OIDC authentication and
@@ -48,5 +49,7 @@ outcomes:
 mitigates:
   - T1059
   - T1611
+gaps:
+  - llm-prompt-injection-advanced
 owner: ralvares
 status: draft

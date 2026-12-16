@@ -1,16 +1,21 @@
 # yaml-language-server: $schema=../../../../schemas/term.schema.json
-term: Role-Based Access Control (RBAC)
-definition: A way of managing permissions by assigning users and apps to job
-  roles (like Viewer, Editor, or Project Admin) instead of giving each person
-  custom one-off access rules. It makes audits and employee offboarding
-  predictable.
-analogy: "Like hospital badges: instead of programming every door lock for Dr.
-  Smith by hand, you assign her the Surgeon role and she automatically gets
-  access to operating rooms — and loses it if she switches roles."
+term: RBAC vs. ABAC (Role-Based vs. Attribute-Based Access Control)
+definition: >-
+  RBAC (Role-Based Access Control) grants permissions by fixed job roles (such as Viewer, Editor, or Project
+  Admin), making Kubernetes and OpenShift audits simple and predictable. ABAC (Attribute-Based Access Control)
+  evaluates dynamic attributes—like department, data classification, time of day, or device posture—and is
+  layered on top through identity providers, service meshes, or admission policies when fine-grained context
+  rules are required.
+analogy: >-
+  RBAC is like hospital job badges—a Surgeon badge opens operating rooms. ABAC adds context rules on top—for
+  example, the Surgeon badge only opens Operating Room 3 during her scheduled shift when she is assigned to
+  that patient.
 category: fundamentals
 aliases:
   - RBAC
-  - Role-Based Access
+  - ABAC
+  - Role-Based Access Control
+  - Attribute-Based Access Control
 see_also:
   - least-privilege
   - authn-vs-authz

@@ -1,13 +1,16 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Egress control and stable outbound identity
 concept: >-
-  Restrict which external destinations workloads can reach and assign deterministic EgressIP addresses per
+  Restrict which external destinations workloads can reach and assign deterministic outbound IP addresses per
   tenant so perimeter firewalls can enforce policy cleanly.
 features:
   - ocp/egress-controls
 hubs:
   - hub: network-segmentation
     coverage: full
+    coverage_note: >-
+      Controls outbound destinations per namespace and assigns deterministic outbound source IPs so external
+      enterprise firewalls can enforce tenant-level egress rules.
 outcomes:
   risk: Blocks data exfiltration and command-and-control callbacks to unauthorized external hosts.
   metric: Percentage of namespaces with enforced egress policies and mapped EgressIPs.
@@ -20,4 +23,15 @@ owner: ralvares
 status: draft
 delivery_mode: platform
 solution_layers:
-  platform: Delivered natively with OpenShift and included operators (OpenShift).
+  process: >-
+    Maintain an allow-list of approved external APIs and SaaS endpoints per tenant and coordinate IP range
+    allocations with corporate network security teams.
+  architecture: >-
+    Assign dedicated EgressIP pools per security zone or regulated namespace so downstream perimeter firewalls
+    can identify and filter cluster outbound traffic deterministically.
+  platform: >-
+    OpenShift natively enforces EgressFirewall, AdminNetworkPolicy egress rules, and deterministic EgressIP
+    assignments through OVN-Kubernetes.
+  partners: >-
+    Enterprise perimeter firewalls and secure web gateways enforce north-south inspection and DNS filtering
+    beyond the cluster egress boundary.

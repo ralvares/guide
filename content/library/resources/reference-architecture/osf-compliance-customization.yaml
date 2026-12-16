@@ -1,10 +1,13 @@
 # yaml-language-server: $schema=../../../../schemas/resource.schema.json
-title: Compliance Operator Customization & CEL CustomRules Guide
-url: https://github.com/ralvares/openshift-security-framework/blob/main/docs/compliance-operator-customization.adoc
-read_this_if: Worked examples of TailoredProfiles and CEL CustomRules such as cluster-admin allow-lists.
+title: OpenShift 5.0 Compliance Operator Tailoring & CEL CustomRules Guide
+url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/compliance-operator
+read_this_if: Official guide to configuring Compliance Operator scans, TailoredProfiles, and CEL CustomRules on OpenShift 5.0.
 tracks:
   - compliance-and-audit
   - identity-and-access
+topics:
+  - dora-nis2-cra-readiness
+  - regulation-deadlines
 audiences:
   - platform-engineer
   - risk-compliance

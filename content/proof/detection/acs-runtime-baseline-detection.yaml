@@ -30,6 +30,9 @@ steps:
     expect: Actionable alert ready to forward to Splunk/SOAR or auto-terminate the pod.
 proof: Unexpected shells, miners or privilege escalations inside containers trigger immediate, high-fidelity runtime
   alerts with full process lineage.
+if_it_fails:
+  - "No runtime violation appears after `oc exec`: confirm Collector eBPF/core-bpf runtime collection is healthy on the node and the process baseline is set to Locked."
+  - "Deployment missing: create a quick sample web deployment (`oc create deployment sample-app --image=registry.access.redhat.com/ubi9/httpd-24`) before locking its baseline."
 evidence: ACS violation forensic record and SIEM notifier payload.
 owner: ralvares
 status: draft

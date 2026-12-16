@@ -1,18 +1,19 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we secure Model Context Protocol (MCP) servers and prevent unauthorized AI tool access?
 answer: >-
-  Treat MCP servers as critical production APIs, never open localhost scripts: containerize every MCP server on
-  OpenShift with non-root restricted-v2 SCCs, read-only root filesystems, and strict NetworkPolicies (built in),
-  and place Red Hat Connectivity Link (Kuadrant) MCP Gateway (Tech Preview) in front to enforce OIDC
-  authentication, per-tool authorization, rate limiting, and outbound egress rules.
+  Treat MCP servers as critical production APIs, never open localhost scripts: start by containerizing every
+  MCP server on OpenShift with built-in non-root `restricted-v2` SCCs, read-only root filesystems, and strict
+  NetworkPolicies (no extra SKU), and optionally place Red Hat Connectivity Link (Kuadrant) MCP Gateway
+  (Tech Preview; core Connectivity Link is GA) in front to enforce OIDC authentication, per-tool authorization,
+  rate limiting, and outbound egress rules.
 capabilities:
   - agent-sandboxing-and-mcp-security
   - ai-inference-guardrails-and-rag
 intent: how-it-works
 say_it_like_this: >-
   An unprotected MCP server is like leaving an unlocked company phone plugged into your database — OpenShift
-  locks the server container down out of the box, and Red Hat Connectivity Link (Kuadrant) checks who is
-  calling and which tools they are allowed to use.
+  locks the server container down out of the box, and optional Red Hat Connectivity Link (Kuadrant) MCP Gateway
+  (Tech Preview) checks who is calling and which tools they are allowed to use.
 variants:
   - secure mcp servers openshift neighborjack
   - kuadrant connectivity link mcp gateway security

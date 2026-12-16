@@ -1,12 +1,14 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Which workloads are the riskiest right now?
-answer: ACS ranks every running deployment by combining fixable CVEs, internet exposure, elevated privileges and runtime
-  behavior so teams focus on the highest-risk apps first.
+answer: Built-in OpenShift lets teams inspect exposed Routes and privileged pods per cluster, while optional RHACS
+  automatically weights CVEs (especially fixable and known-exploited ones), network exposure, privileges, and runtime
+  behavior into one ranked priority queue across clusters.
 capabilities:
   - risk-based-prioritization
   - workload-inventory
 intent: why-it-matters
-say_it_like_this: Inventory alone is just a list; risk ranking turns it into Monday morning priorities.
+say_it_like_this: Built-in OpenShift shows which workloads are exposed or privileged per cluster, and optional RHACS
+  combines CVEs, exposure, privileges, and runtime behavior into one clear Monday-morning priority queue.
 variants:
   - rank riskiest kubernetes workloads
   - top risky deployments

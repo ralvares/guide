@@ -24,4 +24,9 @@ owner: ralvares
 status: draft
 delivery_mode: product
 solution_layers:
-  products: Delivered via Red Hat add-on security products (TAS).
+  process: >-
+    Require every fine-tuned or third-party AI model to be packaged as an immutable OCI artifact and signed
+    by an approved build pipeline before promotion to inference clusters.
+  products: >-
+    Red Hat Trusted Artifact Signer (RHTAS) cryptographically signs and verifies AI model OCI artifacts using
+    the same keyless Sigstore infrastructure already securing container images.

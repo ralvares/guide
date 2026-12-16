@@ -3,7 +3,7 @@ name: Physical data center and national sovereign cloud hosting
 statement: >-
   Red Hat provides the open-source software platform, not physical data centers, local-citizen facility
   security or national legal entity hosting.
-who_does_it: customer-and-partner
+who_does_it: Customer security/governance team and sovereign hosting partner.
 mitigation: >-
   Run OpenShift on your own in-country bare metal / private cloud or on a vetted national sovereign cloud
   provider while retaining full workload portability.

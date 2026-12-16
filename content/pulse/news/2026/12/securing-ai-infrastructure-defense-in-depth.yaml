@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../../schemas/news.schema.json
+# yaml-language-server: $schema=../../../../../schemas/news.schema.json
 title: "Securing Enterprise AI Infrastructure: why guardrails and MaaS gateways still need OpenShift defense-in-depth"
 date: '2026-12-12'
 shelf_life_days: 120
@@ -36,10 +36,10 @@ answer_with:
     - cluster-wide-network-guardrails
     - workload-privilege-guardrails
 talk_track_30s: >-
-  Never rely on a single prompt filter to protect enterprise AI. OpenShift AI pairs TrustyAI Guardrails and
-  signed OCI ModelCars with OpenShift's built-in defense-in-depth — default-deny egress NetworkPolicies to
-  block SSRF, strict RBAC and OIDC multitenancy, non-root SCCs, and RHACS runtime detection — so one component
-  flaw never becomes a data breach.
+  Never rely on a single prompt filter to protect enterprise AI. Start with built-in OpenShift defense-in-depth
+  (Layer 3)—default-deny egress NetworkPolicies to block SSRF, strict RBAC/OIDC multitenancy, and non-root
+  SCCs—then layer optional add-ons (Layer 4) as needed: OpenShift AI with TrustyAI Guardrails, RHTAS-signed
+  OCI ModelCars, and RHACS runtime detection so one component flaw never becomes a data breach.
 audiences:
   ciso: >-
     Explain AI security as layered defense-in-depth aligned with the EU AI Act: prompt safety via TrustyAI,

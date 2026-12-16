@@ -12,7 +12,8 @@ intent: whats-new
 say_it_like_this: >-
   Prompt filters are polite reminders that a clever prompt can talk around — OpenShift Sandboxed Containers
   (Kata) and OpenShell (Dev Preview in OpenShift AI 3.5) put a locked steel exoskeleton around autonomous AI
-  agents at the operating system level so they physically cannot escape or leak secrets.
+  agents at the operating system level so they cannot talk their way out of the sandbox or quietly steal
+  secrets.
 variants:
   - openshell ai agent sandbox openshift ai 3.5
   - indirect prompt injection autonomous coding agents

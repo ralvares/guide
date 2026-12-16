@@ -1,13 +1,16 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Automated benchmark scanning
 concept: >-
-  Scan OpenShift platform and node configurations continuously against CIS, NIST 800-53, PCI DSS, DISA STIG,
-  NERC CIP, Essential Eight and BSI profiles.
+  Scan container platform and host-node configurations continuously against industry and regional security
+  benchmarks such as CIS, NIST 800-53, PCI DSS, DISA STIG, NERC CIP, Essential Eight, and BSI profiles.
 features:
   - compliance-operator/benchmark-profiles
 hubs:
   - hub: platform-compliance
     coverage: full
+    coverage_note: >-
+      Automates scheduled platform and host OS benchmark checks (CIS, NIST, PCI DSS, STIG, BSI) and exports
+      machine-readable audit evidence; organizational GRC sign-off stays with auditors.
 outcomes:
   risk: Replaces error-prone manual hardening checklists with repeatable automated benchmark scans.
   metric: Percentage of cluster platform and node controls verified automatically.
@@ -23,5 +26,12 @@ owner: ralvares
 status: draft
 delivery_mode: platform
 solution_layers:
-  platform: Delivered natively with OpenShift and included operators (Compliance Operator).
-  partners: Check the honest limits below for areas handled by customer processes or ecosystem partners.
+  process: >-
+    Select the target regulatory profiles with your compliance team, define scan schedules, and establish an
+    exception/waiver review cadence for intentional deviations.
+  platform: >-
+    OpenShift Compliance Operator (included operator) continuously evaluates control-plane and RHCOS node
+    configurations against CIS, NIST 800-53, PCI DSS, DISA STIG, NERC CIP, Essential Eight, and BSI benchmarks.
+  partners: >-
+    Accredited external auditors and enterprise GRC platforms consume exported scan evidence for formal
+    certification and non-technical process controls.

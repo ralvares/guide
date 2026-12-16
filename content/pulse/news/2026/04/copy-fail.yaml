@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../../schemas/news.schema.json
 title: "Copy Fail (CVE-2026-31431): how to answer kernel privilege-escalation headlines calmly"
-date: 2026-04-15
+date: '2026-04-15'
 shelf_life_days: 300
 topics:
   - ai-found-vulnerabilities
@@ -19,15 +19,20 @@ they_will_ask:
 answer_with:
   questions:
     - vulnerability-management/nodes-and-os-under-cluster
+    - vulnerability-management/new-critical-cve
     - platform-hardening/stop-containers-running-as-root
   capabilities:
     - behavioral-baselines
     - platform-vulnerability-management
     - policy-distribution
-talk_track_30s: "Always split the answer in two: check the official Red Hat CVE/VEX verdict for Red Hat software, then
-  show how ACS node scanning, non-root SCCs, process baselines and Sandboxed Containers protect the customer
-  environment."
+    - workload-privilege-guardrails
+talk_track_30s: >-
+  Always split the answer in two: first check the official Red Hat CSAF VEX verdict for your OpenShift
+  release, then distinguish built-in OpenShift defenses (immutable RHCOS patching, non-root SCCs, SELinux,
+  and included Sandboxed Containers/Kata isolation) from optional add-on Red Hat Advanced Cluster Security
+  (RHACS) node scanning and runtime process baselines.
 sources:
   - https://access.redhat.com/security/cve/CVE-2026-31431
+  - https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-31431.json
 owner: ralvares
 status: draft

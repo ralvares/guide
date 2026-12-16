@@ -4,6 +4,10 @@ aliases:
   - UDN
 definition: An isolated, tenant-dedicated virtual network inside OpenShift that cleanly separates workloads and VMs from
   neighboring tenants.
+analogy: >-
+  Like giving each company in an office tower its own dedicated fiber cabling and private network switch so
+  traffic never mixes on a shared hallway wire.
+category: platform
 see_also:
   - anp
 owner: ralvares

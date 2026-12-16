@@ -1,11 +1,15 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Would we detect a cryptominer or reverse shell?
-answer: Yes — ACS ships with curated runtime policies for cryptomining, reverse shells, unexpected network tools and
-  package managers running inside containers out of the box.
+answer: First, built-in OpenShift non-root SCCs, read-only root filesystems, and minimal base images prevent most
+  post-exploit tools from downloading or installing in the first place. On top of that, optional RHACS ships with
+  curated runtime policies that detect cryptomining, reverse shells, unexpected network tools, and package managers
+  running inside containers out of the box.
 capabilities:
   - runtime-threat-detection
 intent: how-it-works
-say_it_like_this: A production container has no business running curl, apt or a cryptominer — ACS flags it immediately out of the box.
+say_it_like_this: Built-in OpenShift non-root SCCs, read-only root filesystems, and minimal images stop most attacker
+  tools from installing at all — and optional RHACS immediately flags any cryptominer, reverse shell, or package manager
+  that still tries to run.
 variants:
   - detect container cryptominer reverse shell
   - acs runtime security policies

@@ -7,6 +7,11 @@ tracks:
   - visibility-and-inventory
   - threat-detection-and-forensics
   - segmentation-and-isolation
+topics:
+  - ai-found-vulnerabilities
+  - container-escape-mitigation
+  - openshift-5-security-upgrade
+  - network-segmentation-and-ebpf
 audiences:
   - security-engineer
   - devsecops-engineer

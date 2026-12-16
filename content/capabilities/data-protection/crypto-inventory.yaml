@@ -8,9 +8,10 @@ features: []
 hubs:
   - hub: secrets-and-cryptography
     coverage: partial
-    coverage_note: "Covered: automated discovery of algorithms across container SBOMs (RHTPA
-      PQC assessment). Still needed: active remediation of weak algorithms, TLS
-      enforcement, and HSM rotation."
+    coverage_note: >-
+      Guides a cryptographic inventory (CBOM) process and OpenShift TLS profile audit to prioritize long-lived
+      regulated data; optional RHTPA SBOM checks help inspect container dependencies, while proprietary app
+      and database crypto discovery stays with customer processes and specialized CBOM scanners.
 outcomes:
   risk: Pinpoints legacy TLS paths and long-lived secrets that still require
     migration.

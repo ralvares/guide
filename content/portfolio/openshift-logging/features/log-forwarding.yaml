@@ -8,6 +8,6 @@ stages:
   - evidence
 maturity: ga
 since: '5.0'
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/logging/index
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_logging/
 owner: ralvares
 status: draft

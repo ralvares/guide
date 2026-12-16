@@ -8,9 +8,9 @@ primer: >-
   **was it true last month too (not just today)?**
 
 
-  Think of the Compliance Operator plus ACS and ACM like an **automated daily building inspector**: it checks
-  hundreds of CIS, PCI, NIST and STIG rules on schedule, highlights exactly what is checked automatically
-  versus handled by a product or human process, and stores ready-to-hand-over evidence year-round.
+  Think of continuous platform and workload compliance like an **automated daily building inspector**: it checks
+  hundreds of benchmark rules on schedule, highlights exactly what is verified automatically versus handled by
+  runtime controls or human process, and stores ready-to-hand-over evidence year-round.
 featured_for:
   - fsi
   - public-sector
@@ -23,8 +23,9 @@ labs:
   - compliance-operator-tailoring-profile
 segment_notes:
   fsi: >-
-    PCI DSS 4.0.1 and DORA demand continuous evidence, not point-in-time audit prep. Show Compliance Operator
-    profiles + ACS workload compliance together.
+    PCI DSS 4.0.1 and DORA demand continuous evidence, not point-in-time audit prep. Start with the included
+    OpenShift Compliance Operator (no extra SKU) for scheduled platform and node checks, then optionally layer
+    RHACS for workload compliance and RHACM for multi-cluster rollups.
   public-sector: Highlight built-in DISA STIG V2R6, NIST 800-53 Moderate/High and BSI IT-Grundschutz profiles.
 story:
   headline: Move from annual screenshot scrambles to continuous, multi-framework audit readiness.
@@ -33,8 +34,9 @@ story:
     hand.
   if_nothing_changes: Audit findings repeat every year because clusters drift between assessments.
   after: >-
-    Compliance Operator, ACS and ACM check platform and workload controls continuously, map overlapping
-    frameworks once and export audit-ready evidence on demand.
+    The included OpenShift Compliance Operator checks platform and node benchmarks continuously with no extra SKU,
+    while optional RHACS adds workload compliance and CVE evidence and optional RHACM rolls up fleet-wide policy
+    status for on-demand audit exports.
 discovery:
   - ask: How many engineering weeks does your team spend preparing evidence before a PCI, ISO or regulator audit?
     listen_for: Weeks of manual screenshots, separate effort per framework even for the same control
@@ -50,6 +52,11 @@ discovery:
     listen_for: Only at the next audit, manual scripts, no automated remediation or GitOps enforcement
     leads_to:
       - compliance-and-audit/fix-failed-checks-automatically
+  - ask: Do you have internal security rules beyond standard benchmarks, or an existing third-party scanner you need to keep?
+    listen_for: Custom company controls, exception tracking, existing vulnerability or CSPM tools already paid for
+    leads_to:
+      - compliance-and-audit/custom-benchmark-requirements
+      - compliance-and-audit/continuous-or-snapshot
 objections:
   - they_say: Does running Compliance Operator make us certified compliant?
     audiences:
@@ -64,8 +71,10 @@ objections:
       - security-architect
     reply: >-
       DORA, NIS2, and CRA map directly onto technical control hubs (vulnerability management, access control,
-      encryption, segmentation, ICT resilience). OpenShift Compliance Operator plus RHACS and RHACM produce
-      continuous technical proof for those exact hubs once and reuse it across every European framework.
+      encryption, segmentation, ICT resilience). Start with built-in OpenShift audit logs and the included
+      Compliance Operator (no extra SKU) to produce continuous platform proof once, then optionally add RHACS for
+      workload/CVE evidence and RHACM for multi-cluster governance while your GRC and legal teams handle
+      contracts and regulator reporting.
   - they_say: Automated compliance remediation sounds risky — what if it breaks production apps?
     audiences:
       - platform-engineer
@@ -73,6 +82,15 @@ objections:
     reply: >-
       Remediation is opt-in and reviewable. Teams start in scan-only mode, tailor exceptions cleanly with
       `TailoredProfile`, and apply approved `ComplianceRemediation` objects via GitOps change control.
+  - they_say: We already use another vulnerability scanner — can we still use Compliance Operator?
+    audiences:
+      - security-architect
+      - platform-engineer
+      - ciso
+    reply: >-
+      Yes. Compliance Operator is included with every OpenShift subscription (no extra SKU) and runs completely
+      independently of RHACS or RHACM. Keep your existing container vulnerability scanner for image CVEs while
+      using Compliance Operator for scheduled Kubernetes and RHCOS node benchmark evidence.
 owner: ralvares
 status: draft
 category: detect-and-govern

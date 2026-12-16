@@ -1,11 +1,13 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: What components are inside each application?
-answer: Trusted Profile Analyzer stores SPDX and CycloneDX SBOMs — like an ingredients label for every app — and links
-  every library directly to known CVEs and vendor advisories.
+answer: Every build can produce a Software Bill of Materials (SBOM — an automated ingredients list in SPDX or
+  CycloneDX format) using included OpenShift Pipelines build tasks or your existing CI, while optional Red Hat Trusted
+  Profile Analyzer (RHTPA) stores those SBOMs centrally and links every library to known CVEs and vendor advisories.
 capabilities:
   - sbom-inventory
 intent: how-it-works
-say_it_like_this: An SBOM is the nutrition label on software packaging; TPA lets you search every ingredient across your
+say_it_like_this: A Software Bill of Materials (SBOM — an automated ingredients list) is generated automatically in CI by
+  included OpenShift Pipelines, and optional Red Hat Trusted Profile Analyzer lets you search every library across your
   whole company in seconds.
 variants:
   - software bill of materials inventory

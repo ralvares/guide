@@ -5,6 +5,10 @@ aliases:
   - SVID
 definition: An open standard giving every running workload a short-lived, cryptographically verified digital ID badge so
   apps can authenticate without static passwords.
+analogy: >-
+  Like a self-expiring digital passport issued automatically to every employee at shift start—no shared sticky-note
+  passwords left taped to monitors.
+category: architecture
 see_also:
   - zero-trust
 owner: ralvares

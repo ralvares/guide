@@ -98,6 +98,23 @@ export interface BuiltCapabilityPage {
     name: string;
     coverage: 'full' | 'partial';
     coverage_note?: string;
+    compliance_blueprint?: {
+      platform_capabilities: {
+        id: string;
+        name: string;
+        products: string[];
+      }[];
+      addon_capabilities: {
+        id: string;
+        name: string;
+        products: string[];
+      }[];
+      process_capabilities: {
+        id: string;
+        name: string;
+      }[];
+      customer_responsibility?: string;
+    };
     controls: {
       id: string;
       framework: string;
@@ -379,6 +396,23 @@ export interface BuiltCapabilityPage {
         name: string;
         coverage: 'full' | 'partial';
         coverage_note?: string;
+        compliance_blueprint?: {
+          platform_capabilities: {
+            id: string;
+            name: string;
+            products: string[];
+          }[];
+          addon_capabilities: {
+            id: string;
+            name: string;
+            products: string[];
+          }[];
+          process_capabilities: {
+            id: string;
+            name: string;
+          }[];
+          customer_responsibility?: string;
+        };
         controls: {
           id: string;
           framework: string;
@@ -1212,6 +1246,23 @@ export interface BuiltFrameworkPage {
       coverage: 'full' | 'partial';
       coverage_note?: string;
     }[];
+    compliance_blueprint?: {
+      platform_capabilities: {
+        id: string;
+        name: string;
+        products: string[];
+      }[];
+      addon_capabilities: {
+        id: string;
+        name: string;
+        products: string[];
+      }[];
+      process_capabilities: {
+        id: string;
+        name: string;
+      }[];
+      customer_responsibility?: string;
+    };
     questions: {
       id: string;
       slug: string;
@@ -1316,6 +1367,23 @@ export interface BuiltFrameworkPage {
           coverage: 'full' | 'partial';
           coverage_note?: string;
         }[];
+        compliance_blueprint?: {
+          platform_capabilities: {
+            id: string;
+            name: string;
+            products: string[];
+          }[];
+          addon_capabilities: {
+            id: string;
+            name: string;
+            products: string[];
+          }[];
+          process_capabilities: {
+            id: string;
+            name: string;
+          }[];
+          customer_responsibility?: string;
+        };
         questions: {
           id: string;
           slug: string;
@@ -4218,6 +4286,23 @@ export interface BuiltRegulationRegionPage {
         coverage: string;
         coverage_note?: string;
       }[];
+      compliance_blueprint?: {
+        platform_capabilities: {
+          id: string;
+          name: string;
+          products: string[];
+        }[];
+        addon_capabilities: {
+          id: string;
+          name: string;
+          products: string[];
+        }[];
+        process_capabilities: {
+          id: string;
+          name: string;
+        }[];
+        customer_responsibility?: string;
+      };
     }[];
     resolution: string;
     in_force?: string;
@@ -4260,6 +4345,23 @@ export interface BuiltRegulationRegionPage {
             coverage: string;
             coverage_note?: string;
           }[];
+          compliance_blueprint?: {
+            platform_capabilities: {
+              id: string;
+              name: string;
+              products: string[];
+            }[];
+            addon_capabilities: {
+              id: string;
+              name: string;
+              products: string[];
+            }[];
+            process_capabilities: {
+              id: string;
+              name: string;
+            }[];
+            customer_responsibility?: string;
+          };
         }[]
       | undefined;
   }[];

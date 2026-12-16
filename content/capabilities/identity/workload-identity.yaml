@@ -1,13 +1,19 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Workload identity (SPIFFE/SPIRE)
 concept: >-
-  Issue short-lived, cryptographically attested SPIFFE identities to workloads
-  and AI agents at runtime so services authenticate without static secrets.
+  Issue short-lived, audience-bound service account tokens and cryptographically
+  attested workload identities at runtime so services and AI agents authenticate
+  without static secrets.
 features:
+  - ocp/bound-sa-tokens
   - ztwim/spiffe-workload-identity
 hubs:
   - hub: identity-and-access-control
-    coverage: full
+    coverage: partial
+    coverage_note: >-
+      Provides short-lived bound service account tokens and cryptographically attested SPIFFE/SPIRE machine
+      identities for workloads and AI agents; pair with federated human SSO, RBAC least privilege, and access
+      reviews for full identity coverage.
   - hub: secrets-and-cryptography
     coverage: partial
     coverage_note: "Covered: short-lived cryptographically attested SPIFFE/SPIRE machine
@@ -30,4 +36,12 @@ owner: ralvares
 status: draft
 delivery_mode: platform
 solution_layers:
-  platform: Delivered natively with OpenShift and included operators (ZTWIM).
+  process: >-
+    Phase out static API keys and long-lived bearer tokens by requiring new microservices and AI agents to
+    authenticate with short-lived projected tokens or attested workload certificates.
+  architecture: >-
+    Use workload identity attestation across cluster, mesh, and vault boundaries so service-to-service trust
+    never depends on static IP addresses or shared secrets.
+  platform: >-
+    OpenShift issues time- and audience-bound service account tokens natively, and the Zero Trust Workload
+    Identity Manager (included operator) mints short-lived SPIFFE/SPIRE identities for pods and agents.

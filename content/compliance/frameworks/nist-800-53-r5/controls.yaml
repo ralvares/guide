@@ -1,637 +1,653 @@
 # yaml-language-server: $schema=../../../../schemas/controls.schema.json
-- key: AC-1
+- key: "AC-1"
   title: Policy and Procedures
   hub: identity-and-access-control
-  relation: equal
-- key: AC-2
+  relation: intersects
+- key: "AC-2"
   title: Account Management
   hub: identity-and-access-control
   relation: equal
-- key: AC-2(1)
+- key: "AC-2(1)"
   title: Account Management | Automated System Account Management
   hub: identity-and-access-control
-  relation: equal
-- key: AC-2(3)
+  relation: intersects
+- key: "AC-2(3)"
   title: Account Management | Disable Accounts
   hub: identity-and-access-control
-  relation: equal
-- key: AC-2(5)
+  relation: intersects
+- key: "AC-2(5)"
   title: Account Management | Inactivity Logout
   hub: identity-and-access-control
-  relation: equal
-- key: AC-3
+  relation: intersects
+- key: "AC-3"
   title: Access Enforcement
   hub: identity-and-access-control
   relation: equal
-- key: AC-4
+- key: "AC-4"
   title: Information Flow Enforcement
   hub: network-segmentation
   relation: equal
-- key: AC-5
+- key: "AC-5"
   title: Separation of Duties
   hub: identity-and-access-control
-  relation: equal
-- key: AC-6
+  relation: intersects
+- key: "AC-6"
   title: Least Privilege
   hub: identity-and-access-control
   relation: equal
-- key: AC-6(1)
+- key: "AC-6(1)"
   title: Least Privilege | Authorize Access to Security Functions
   hub: identity-and-access-control
-  relation: equal
-- key: AC-6(2)
+  relation: intersects
+- key: "AC-6(2)"
   title: Least Privilege | Non-privileged Access for Nonsecurity Functions
   hub: identity-and-access-control
-  relation: equal
-- key: AC-6(5)
+  relation: intersects
+- key: "AC-6(5)"
   title: Least Privilege | Privileged Accounts
   hub: identity-and-access-control
-  relation: equal
-- key: AC-6(7)
+  relation: intersects
+- key: "AC-6(7)"
   title: Least Privilege | Review of User Privileges
   hub: identity-and-access-control
-  relation: equal
-- key: AC-6(9)
+  relation: intersects
+- key: "AC-6(9)"
   title: Least Privilege | Log Use of Privileged Functions
   hub: identity-and-access-control
-  relation: equal
-- key: AC-7
+  relation: intersects
+- key: "AC-7"
   title: Unsuccessful Logon Attempts
   hub: identity-and-access-control
-  relation: equal
-- key: AC-11
+  relation: intersects
+- key: "AC-11"
   title: Device Lock
   hub: identity-and-access-control
-  relation: equal
-- key: AC-11(1)
+  relation: intersects
+- key: "AC-11(1)"
   title: Device Lock | Pattern-hiding Displays
   hub: identity-and-access-control
-  relation: equal
-- key: AC-12
+  relation: intersects
+- key: "AC-12"
   title: Session Termination
   hub: identity-and-access-control
-  relation: equal
-- key: AC-17
+  relation: intersects
+- key: "AC-17"
   title: Remote Access
   hub: identity-and-access-control
-  relation: equal
-- key: AC-17(1)
+  relation: intersects
+- key: "AC-17(1)"
   title: Remote Access | Monitoring and Control
   hub: identity-and-access-control
-  relation: equal
-- key: AC-17(2)
+  relation: intersects
+- key: "AC-17(2)"
   title: Remote Access | Protection of Confidentiality and Integrity Using Encryption
   hub: identity-and-access-control
-  relation: equal
-- key: AC-17(3)
+  relation: intersects
+- key: "AC-17(3)"
   title: Remote Access | Managed Access Control Points
   hub: identity-and-access-control
-  relation: equal
-- key: AC-18
+  relation: intersects
+- key: "AC-18"
   title: Wireless Access
   hub: identity-and-access-control
-  relation: equal
-- key: AC-18(1)
+  relation: intersects
+- key: "AC-18(1)"
   title: Wireless Access | Authentication and Encryption
   hub: identity-and-access-control
-  relation: equal
-- key: AC-18(3)
+  relation: intersects
+- key: "AC-18(3)"
   title: Wireless Access | Disable Wireless Networking
   hub: identity-and-access-control
-  relation: equal
-- key: AC-19
+  relation: intersects
+- key: "AC-19"
   title: Access Control for Mobile Devices
   hub: identity-and-access-control
-  relation: equal
-- key: AC-19(5)
+  relation: intersects
+- key: "AC-19(5)"
   title: Access Control for Mobile Devices | Full Device or Container-based Encryption
   hub: identity-and-access-control
-  relation: equal
-- key: AC-20
+  relation: intersects
+- key: "AC-20"
   title: Use of External Systems
   hub: identity-and-access-control
-  relation: equal
-- key: AC-20(1)
+  relation: intersects
+- key: "AC-20(1)"
   title: Use of External Systems | Limits on Authorized Use
   hub: identity-and-access-control
-  relation: equal
-- key: AC-20(2)
+  relation: intersects
+- key: "AC-20(2)"
   title: Use of External Systems | Portable Storage Devices — Restricted Use
   hub: identity-and-access-control
-  relation: equal
-- key: AC-21
+  relation: intersects
+- key: "AC-21"
   title: Information Sharing
   hub: identity-and-access-control
-  relation: equal
-- key: AC-22
+  relation: intersects
+- key: "AC-22"
   title: Publicly Accessible Content
   hub: identity-and-access-control
-  relation: equal
-- key: AT-1
+  relation: intersects
+- key: "AT-1"
   title: Policy and Procedures
-  hub: configuration-hardening
-  relation: equal
-- key: AT-2
+  hub: platform-compliance
+  relation: intersects
+- key: "AT-2"
   title: Literacy Training and Awareness
-  hub: configuration-hardening
-  relation: equal
-- key: AT-2(3)
+  hub: platform-compliance
+  relation: intersects
+- key: "AT-2(3)"
   title: Literacy Training and Awareness | Social Engineering and Mining
-  hub: configuration-hardening
-  relation: equal
-- key: AT-3
+  hub: platform-compliance
+  relation: intersects
+- key: "AT-3"
   title: Role-based Training
-  hub: configuration-hardening
-  relation: equal
-- key: AU-1
+  hub: platform-compliance
+  relation: intersects
+- key: "AU-1"
   title: Policy and Procedures
   hub: audit-and-logging
-  relation: equal
-- key: AU-2
+  relation: intersects
+- key: "AU-2"
   title: Event Logging
   hub: audit-and-logging
   relation: equal
-- key: AU-3
+- key: "AU-3"
   title: Content of Audit Records
   hub: audit-and-logging
   relation: equal
-- key: AU-3(1)
+- key: "AU-3(1)"
   title: Content of Audit Records | Additional Audit Information
   hub: audit-and-logging
-  relation: equal
-- key: AU-4
+  relation: intersects
+- key: "AU-4"
   title: Audit Log Storage Capacity
   hub: audit-and-logging
-  relation: equal
-- key: AU-6
+  relation: intersects
+- key: "AU-6"
   title: Audit Record Review, Analysis, and Reporting
   hub: audit-and-logging
   relation: equal
-- key: AU-6(1)
+- key: "AU-6(1)"
   title: Audit Record Review, Analysis, and Reporting | Automated Process Integration
   hub: audit-and-logging
-  relation: equal
-- key: AU-6(3)
+  relation: intersects
+- key: "AU-6(3)"
   title: Audit Record Review, Analysis, and Reporting | Correlate Audit Record Repositories
   hub: audit-and-logging
-  relation: equal
-- key: AU-7
+  relation: intersects
+- key: "AU-7"
   title: Audit Record Reduction and Report Generation
   hub: audit-and-logging
-  relation: equal
-- key: AU-7(1)
+  relation: intersects
+- key: "AU-7(1)"
   title: Audit Record Reduction and Report Generation | Automatic Processing
   hub: audit-and-logging
-  relation: equal
-- key: AU-8
+  relation: intersects
+- key: "AU-8"
   title: Time Stamps
   hub: audit-and-logging
-  relation: equal
-- key: AU-9(4)
+  relation: intersects
+- key: "AU-9(4)"
   title: Protection of Audit Information | Access by Subset of Privileged Users
   hub: audit-and-logging
-  relation: equal
-- key: AU-11
+  relation: intersects
+- key: "AU-11"
   title: Audit Record Retention
   hub: audit-and-logging
-  relation: equal
-- key: AU-12
+  relation: intersects
+- key: "AU-12"
   title: Audit Record Generation
   hub: audit-and-logging
   relation: equal
-- key: CA-5
-  title: Plan of Action and Milestones
+- key: "CA-2"
+  title: Control Assessments
   hub: platform-compliance
   relation: equal
-- key: CA-7
+- key: "CA-5"
+  title: Plan of Action and Milestones
+  hub: platform-compliance
+  relation: intersects
+- key: "CA-7"
   title: Continuous Monitoring
   hub: platform-compliance
   relation: equal
-- key: CA-9
+- key: "CA-9"
   title: Internal System Connections
   hub: platform-compliance
-  relation: equal
-- key: CM-1
+  relation: intersects
+- key: "CM-1"
   title: Policy and Procedures
   hub: configuration-hardening
-  relation: equal
-- key: CM-2
+  relation: intersects
+- key: "CM-2"
   title: Baseline Configuration
   hub: configuration-hardening
   relation: equal
-- key: CM-3
+- key: "CM-3"
   title: Configuration Change Control
   hub: multi-cluster-governance
   relation: equal
-- key: CM-6
+- key: "CM-6"
   title: Configuration Settings
   hub: configuration-hardening
   relation: equal
-- key: CM-7
+- key: "CM-7"
   title: Least Functionality
   hub: configuration-hardening
   relation: equal
-- key: CM-7(1)
+- key: "CM-7(1)"
   title: Least Functionality | Periodic Review
   hub: configuration-hardening
-  relation: equal
-- key: CM-7(2)
+  relation: intersects
+- key: "CM-7(2)"
   title: Least Functionality | Prevent Program Execution
   hub: configuration-hardening
-  relation: equal
-- key: CM-7(5)
+  relation: intersects
+- key: "CM-7(5)"
   title: Least Functionality | Authorized Software — Allow-by-exception
   hub: configuration-hardening
-  relation: equal
-- key: CM-8
+  relation: intersects
+- key: "CM-8"
   title: System Component Inventory
   hub: asset-inventory
   relation: equal
-- key: CM-8(1)
+- key: "CM-8(1)"
   title: System Component Inventory | Updates During Installation and Removal
   hub: asset-inventory
-  relation: equal
-- key: CM-8(3)
+  relation: intersects
+- key: "CM-8(3)"
   title: System Component Inventory | Automated Unauthorized Component Detection
   hub: asset-inventory
-  relation: equal
-- key: CM-9
+  relation: intersects
+- key: "CM-9"
   title: Configuration Management Plan
   hub: configuration-hardening
-  relation: equal
-- key: CM-10
+  relation: intersects
+- key: "CM-10"
   title: Software Usage Restrictions
   hub: configuration-hardening
-  relation: equal
-- key: CM-11
+  relation: intersects
+- key: "CM-11"
   title: User-installed Software
   hub: configuration-hardening
-  relation: equal
-- key: CM-12
+  relation: intersects
+- key: "CM-12"
   title: Information Location
   hub: configuration-hardening
-  relation: equal
-- key: CM-12(1)
+  relation: intersects
+- key: "CM-12(1)"
   title: Information Location | Automated Tools to Support Information Location
   hub: configuration-hardening
-  relation: equal
-- key: CP-2
+  relation: intersects
+- key: "CP-2"
   title: Contingency Plan
   hub: resilience-and-recovery
   relation: equal
-- key: CP-4
+- key: "CP-4"
   title: Contingency Plan Testing
   hub: resilience-and-recovery
-  relation: equal
-- key: CP-6
+  relation: intersects
+- key: "CP-6"
   title: Alternate Storage Site
   hub: resilience-and-recovery
-  relation: equal
-- key: CP-6(1)
+  relation: intersects
+- key: "CP-6(1)"
   title: Alternate Storage Site | Separation from Primary Site
   hub: resilience-and-recovery
-  relation: equal
-- key: CP-7
+  relation: intersects
+- key: "CP-7"
   title: Alternate Processing Site
   hub: resilience-and-recovery
-  relation: equal
-- key: CP-8
+  relation: intersects
+- key: "CP-8"
   title: Telecommunications Services
   hub: resilience-and-recovery
-  relation: equal
-- key: CP-9
+  relation: intersects
+- key: "CP-9"
   title: System Backup
   hub: resilience-and-recovery
   relation: equal
-- key: CP-9(1)
+- key: "CP-9(1)"
   title: System Backup | Testing for Reliability and Integrity
   hub: resilience-and-recovery
-  relation: equal
-- key: CP-9(8)
+  relation: intersects
+- key: "CP-9(8)"
   title: System Backup | Cryptographic Protection
   hub: resilience-and-recovery
-  relation: equal
-- key: CP-10
+  relation: intersects
+- key: "CP-10"
   title: System Recovery and Reconstitution
   hub: resilience-and-recovery
   relation: equal
-- key: IA-2
+- key: "IA-2"
   title: Identification and Authentication
   hub: identity-and-access-control
   relation: equal
-- key: IA-2(1)
+- key: "IA-2(1)"
   title: Identification and Authentication (organizational Users) | Multi-factor Authentication to Privileged Accounts
   hub: identity-and-access-control
-  relation: equal
-- key: IA-2(2)
+  relation: intersects
+- key: "IA-2(2)"
   title: Identification and Authentication (organizational Users) | Multi-factor Authentication to Non-privileged Accounts
   hub: identity-and-access-control
-  relation: equal
-- key: IA-4
+  relation: intersects
+- key: "IA-4"
   title: Identifier Management
   hub: identity-and-access-control
-  relation: equal
-- key: IA-5
+  relation: intersects
+- key: "IA-5"
   title: Authenticator Management
   hub: identity-and-access-control
   relation: equal
-- key: IA-5(1)
+- key: "IA-5(1)"
   title: Authenticator Management | Password-based Authentication
   hub: identity-and-access-control
-  relation: equal
-- key: IA-8(2)
+  relation: intersects
+- key: "IA-8(2)"
   title: Identification and Authentication (non-organizational Users) | Acceptance of External Authenticators
   hub: identity-and-access-control
-  relation: equal
-- key: IR-1
+  relation: intersects
+- key: "IR-1"
   title: Policy and Procedures
   hub: runtime-threat-detection
-  relation: equal
-- key: IR-3
+  relation: intersects
+- key: "IR-3"
   title: Incident Response Testing
   hub: runtime-threat-detection
-  relation: equal
-- key: IR-4
+  relation: intersects
+- key: "IR-4"
   title: Incident Handling
   hub: runtime-threat-detection
   relation: equal
-- key: IR-4(1)
+- key: "IR-4(1)"
   title: Incident Handling | Automated Incident Handling Processes
   hub: runtime-threat-detection
-  relation: equal
-- key: IR-5
+  relation: intersects
+- key: "IR-5"
   title: Incident Monitoring
   hub: runtime-threat-detection
   relation: equal
-- key: IR-6
+- key: "IR-6"
   title: Incident Reporting
   hub: runtime-threat-detection
-  relation: equal
-- key: IR-6(1)
+  relation: intersects
+- key: "IR-6(1)"
   title: Incident Reporting | Automated Reporting
   hub: runtime-threat-detection
-  relation: equal
-- key: IR-6(3)
+  relation: intersects
+- key: "IR-6(3)"
   title: Incident Reporting | Supply Chain Coordination
   hub: runtime-threat-detection
-  relation: equal
-- key: IR-7
+  relation: intersects
+- key: "IR-7"
   title: Incident Response Assistance
   hub: runtime-threat-detection
-  relation: equal
-- key: IR-8
+  relation: intersects
+- key: "IR-8"
   title: Incident Response Plan
   hub: runtime-threat-detection
-  relation: equal
-- key: MA-3
+  relation: intersects
+- key: "MA-3"
   title: Maintenance Tools
   hub: configuration-hardening
-  relation: equal
-- key: MA-4
+  relation: intersects
+- key: "MA-4"
   title: Nonlocal Maintenance
   hub: configuration-hardening
-  relation: equal
-- key: MP-2
+  relation: intersects
+- key: "MP-2"
   title: Media Access
   hub: configuration-hardening
-  relation: equal
-- key: MP-5
+  relation: intersects
+- key: "MP-5"
   title: Media Transport
   hub: configuration-hardening
-  relation: equal
-- key: MP-6
+  relation: intersects
+- key: "MP-6"
   title: Media Sanitization
   hub: configuration-hardening
-  relation: equal
-- key: MP-7
+  relation: intersects
+- key: "MP-7"
   title: Media Use
   hub: configuration-hardening
-  relation: equal
-- key: PL-8
+  relation: intersects
+- key: "PL-8"
   title: Security and Privacy Architectures
   hub: platform-compliance
-  relation: equal
-- key: PM-5
+  relation: intersects
+- key: "PM-5"
   title: System Inventory
-  hub: multi-cluster-governance
-  relation: equal
-- key: PM-5(1)
+  hub: asset-inventory
+  relation: intersects
+- key: "PM-5(1)"
   title: System Inventory | Inventory of Personally Identifiable Information
-  hub: multi-cluster-governance
-  relation: equal
-- key: PM-7
+  hub: asset-inventory
+  relation: intersects
+- key: "PM-7"
   title: Enterprise Architecture
   hub: multi-cluster-governance
+  relation: intersects
+- key: "PM-9"
+  title: Risk Management Strategy
+  hub: multi-cluster-governance
   relation: equal
-- key: PM-13
+- key: "PM-13"
   title: Security and Privacy Workforce
   hub: multi-cluster-governance
-  relation: equal
-- key: PM-17
+  relation: intersects
+- key: "PM-17"
   title: Protecting Controlled Unclassified Information on External Systems
   hub: multi-cluster-governance
-  relation: equal
-- key: PM-30
+  relation: intersects
+- key: "PM-30"
   title: Supply Chain Risk Management Strategy
-  hub: multi-cluster-governance
-  relation: equal
-- key: PM-30(1)
+  hub: supply-chain-integrity
+  relation: intersects
+- key: "PM-30(1)"
   title: Supply Chain Risk Management Strategy | Suppliers of Critical or Mission-essential Items
-  hub: multi-cluster-governance
-  relation: equal
-- key: RA-1
+  hub: supply-chain-integrity
+  relation: intersects
+- key: "RA-1"
   title: Policy and Procedures
   hub: platform-compliance
-  relation: equal
-- key: RA-2
+  relation: intersects
+- key: "RA-2"
   title: Security Categorization
   hub: platform-compliance
-  relation: equal
-- key: RA-5
+  relation: intersects
+- key: "RA-5"
   title: Vulnerability Monitoring and Scanning
   hub: vulnerability-management
   relation: equal
-- key: RA-5(2)
+- key: "RA-5(2)"
   title: Vulnerability Monitoring and Scanning | Update Vulnerabilities to Be Scanned
   hub: vulnerability-management
-  relation: equal
-- key: RA-7
+  relation: intersects
+- key: "RA-7"
   title: Risk Response
   hub: platform-compliance
-  relation: equal
-- key: SA-3
+  relation: intersects
+- key: "SA-3"
   title: System Development Life Cycle
   hub: configuration-hardening
-  relation: equal
-- key: SA-4
+  relation: intersects
+- key: "SA-4"
   title: Acquisition Process
   hub: configuration-hardening
-  relation: equal
-- key: SA-8
+  relation: intersects
+- key: "SA-8"
   title: Security and Privacy Engineering Principles
   hub: configuration-hardening
-  relation: equal
-- key: SA-9
+  relation: intersects
+- key: "SA-9"
   title: External System Services
   hub: configuration-hardening
-  relation: equal
-- key: SA-9(2)
+  relation: intersects
+- key: "SA-9(2)"
   title: External System Services | Identification of Functions, Ports, Protocols, and Services
   hub: configuration-hardening
-  relation: equal
-- key: SA-10
+  relation: intersects
+- key: "SA-10"
   title: Developer Configuration Management
   hub: configuration-hardening
-  relation: equal
-- key: SA-11
+  relation: intersects
+- key: "SA-11"
   title: Developer Testing and Evaluation
   hub: supply-chain-integrity
   relation: equal
-- key: SA-15
+- key: "SA-15"
   title: Development Process, Standards, and Tools
   hub: configuration-hardening
-  relation: equal
-- key: SA-22
+  relation: intersects
+- key: "SA-22"
   title: Unsupported System Components
-  hub: configuration-hardening
-  relation: equal
-- key: SC-4
+  hub: vulnerability-management
+  relation: intersects
+- key: "SC-4"
   title: Information in Shared System Resources
-  hub: secrets-and-cryptography
-  relation: equal
-- key: SC-7
+  hub: configuration-hardening
+  relation: intersects
+- key: "SC-7"
   title: Boundary Protection
   hub: network-segmentation
   relation: equal
-- key: SC-7(3)
+- key: "SC-7(3)"
   title: Boundary Protection | Access Points
   hub: network-segmentation
-  relation: equal
-- key: SC-7(4)
+  relation: intersects
+- key: "SC-7(4)"
   title: Boundary Protection | External Telecommunications Services
   hub: network-segmentation
-  relation: equal
-- key: SC-7(5)
+  relation: intersects
+- key: "SC-7(5)"
   title: Boundary Protection | Deny by Default — Allow by Exception
   hub: network-segmentation
-  relation: equal
-- key: SC-7(8)
+  relation: intersects
+- key: "SC-7(8)"
   title: Boundary Protection | Route Traffic to Authenticated Proxy Servers
   hub: network-segmentation
-  relation: equal
-- key: SC-8
+  relation: intersects
+- key: "SC-8"
   title: Transmission Confidentiality and Integrity
   hub: secrets-and-cryptography
   relation: equal
-- key: SC-8(1)
+- key: "SC-8(1)"
   title: Transmission Confidentiality and Integrity | Cryptographic Protection
   hub: secrets-and-cryptography
+  relation: intersects
+- key: "SC-12"
+  title: Cryptographic Key Establishment and Management
+  hub: secrets-and-cryptography
   relation: equal
-- key: SC-13
+- key: "SC-13"
   title: Cryptographic Protection
   hub: secrets-and-cryptography
   relation: equal
-- key: SC-18
+- key: "SC-18"
   title: Mobile Code
-  hub: secrets-and-cryptography
-  relation: equal
-- key: SC-20
+  hub: configuration-hardening
+  relation: intersects
+- key: "SC-20"
   title: Secure Name/address Resolution Service (authoritative Source)
-  hub: secrets-and-cryptography
-  relation: equal
-- key: SC-21
+  hub: network-segmentation
+  relation: intersects
+- key: "SC-21"
   title: Secure Name/address Resolution Service (recursive or Caching Resolver)
-  hub: secrets-and-cryptography
-  relation: equal
-- key: SC-22
+  hub: network-segmentation
+  relation: intersects
+- key: "SC-22"
   title: Architecture and Provisioning for Name/address Resolution Service
-  hub: secrets-and-cryptography
-  relation: equal
-- key: SC-23
+  hub: network-segmentation
+  relation: intersects
+- key: "SC-23"
   title: Session Authenticity
   hub: secrets-and-cryptography
-  relation: equal
-- key: SC-28
+  relation: intersects
+- key: "SC-28"
   title: Protection of Information at Rest
   hub: secrets-and-cryptography
   relation: equal
-- key: SC-28(1)
+- key: "SC-28(1)"
   title: Protection of Information at Rest | Cryptographic Protection
   hub: secrets-and-cryptography
-  relation: equal
-- key: SC-39
+  relation: intersects
+- key: "SC-39"
   title: Process Isolation
-  hub: secrets-and-cryptography
-  relation: equal
-- key: SI-2
+  hub: configuration-hardening
+  relation: intersects
+- key: "SI-2"
   title: Flaw Remediation
   hub: vulnerability-management
   relation: equal
-- key: SI-2(2)
+- key: "SI-2(2)"
   title: Flaw Remediation | Automated Flaw Remediation Status
   hub: vulnerability-management
-  relation: equal
-- key: SI-3
+  relation: intersects
+- key: "SI-3"
   title: Malicious Code Protection
   hub: runtime-threat-detection
-  relation: equal
-- key: SI-4
+  relation: intersects
+- key: "SI-4"
   title: System Monitoring
   hub: runtime-threat-detection
   relation: equal
-- key: SI-4(2)
+- key: "SI-4(2)"
   title: System Monitoring | Automated Tools and Mechanisms for Real-time Analysis
   hub: runtime-threat-detection
-  relation: equal
-- key: SI-4(4)
+  relation: intersects
+- key: "SI-4(4)"
   title: System Monitoring | Inbound and Outbound Communications Traffic
   hub: runtime-threat-detection
-  relation: equal
-- key: SI-4(5)
+  relation: intersects
+- key: "SI-4(5)"
   title: System Monitoring | System-generated Alerts
   hub: runtime-threat-detection
-  relation: equal
-- key: SI-7
+  relation: intersects
+- key: "SI-7"
   title: Software, Firmware, and Information Integrity
   hub: supply-chain-integrity
   relation: equal
-- key: SI-7(1)
+- key: "SI-7(1)"
   title: Software, Firmware, and Information Integrity | Integrity Checks
   hub: supply-chain-integrity
-  relation: equal
-- key: SI-8
+  relation: intersects
+- key: "SI-8"
   title: Spam Protection
   hub: configuration-hardening
-  relation: equal
-- key: SI-12
+  relation: intersects
+- key: "SI-12"
   title: Information Management and Retention
   hub: configuration-hardening
-  relation: equal
-- key: SI-16
+  relation: intersects
+- key: "SI-16"
   title: Memory Protection
   hub: configuration-hardening
-  relation: equal
-- key: SR-1
+  relation: intersects
+- key: "SR-1"
   title: Policy and Procedures
   hub: supply-chain-integrity
-  relation: equal
-- key: SR-3
+  relation: intersects
+- key: "SR-3"
   title: Supply Chain Controls and Processes
   hub: supply-chain-integrity
   relation: equal
-- key: SR-5
+- key: "SR-4"
+  title: Provenance
+  hub: supply-chain-integrity
+  relation: equal
+- key: "SR-5"
   title: Acquisition Strategies, Tools, and Methods
   hub: supply-chain-integrity
-  relation: equal
-- key: SR-6
+  relation: intersects
+- key: "SR-6"
   title: Supplier Assessments and Reviews
   hub: supply-chain-integrity
-  relation: equal
-- key: SR-11
+  relation: intersects
+- key: "SR-11"
   title: Component Authenticity
   hub: supply-chain-integrity
-  relation: equal
-- key: SR-12
+  relation: intersects
+- key: "SR-12"
   title: Component Disposal
   hub: supply-chain-integrity
-  relation: equal
+  relation: intersects

@@ -3,9 +3,11 @@ name: Zero-day prompt injection & AI red-teaming assurance
 statement: >-
   No single guardrail filter can mathematically guarantee 100% immunity against novel LLM prompt-injection or
   jailbreak attacks.
-who_does_it: customer-and-partner
+who_does_it: Customer AI red-teaming team and dedicated AI security partners.
 mitigation: >-
-  Combine TrustyAI guardrails with strict least-privilege RAG document access, bounded agent tool permissions,
-  human-in-the-loop approvals for risky actions, and continuous AI red-teaming.
+  Combine TrustyAI guardrails with kernel/VM agent sandboxing (OpenShift Sandboxed Containers with Kata and
+  OpenShell in Dev Preview), authenticated Red Hat Connectivity Link (Kuadrant) MCP Gateways (Tech Preview),
+  strict least-privilege RAG document access, bounded agent tool permissions, human-in-the-loop approvals for
+  risky actions, and continuous AI red-teaming.
 owner: ralvares
 status: draft

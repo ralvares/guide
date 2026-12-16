@@ -1,13 +1,19 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How quickly do platform security fixes arrive and conform to benchmarks?
-answer: Managed OpenShift update channels deliver tested platform and RHCOS patches continuously, while Compliance
-  Operator verifies CIS and STIG conformance on every cluster.
+answer: >-
+  Built-in OpenShift update channels deliver tested platform and RHCOS rolling patches continuously, while the
+  included Compliance Operator (no extra SKU) verifies CIS and STIG conformance on every cluster. Optional
+  RHACS adds continuous RHCOS node CVE visibility across the fleet, and actual patch speed depends on your
+  chosen update channel (Fast, Stable, or EUS) and planned maintenance windows.
 capabilities:
   - immutable-managed-os
   - benchmark-scanning
   - platform-vulnerability-management
 intent: how-to-roll-out
-say_it_like_this: Fast, tested rolling updates paired with automated CIS/STIG checks keep the foundation continuously hardened.
+say_it_like_this: >-
+  Built-in OpenShift update channels and the included Compliance Operator keep nodes patched and checked
+  against CIS and STIG, optional RHACS adds continuous node CVE visibility, and your chosen update channel and
+  maintenance windows control the rollout pace.
 variants:
   - openshift patching cadence updates
   - platform cis stig conformance

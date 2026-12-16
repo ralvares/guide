@@ -8,6 +8,10 @@ tracks:
   - software-supply-chain
   - threat-detection-and-forensics
   - compliance-and-audit
+topics:
+  - software-supply-chain-attacks
+  - container-escape-mitigation
+  - dora-nis2-cra-readiness
 audiences:
   - ciso
   - it-director

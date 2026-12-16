@@ -25,4 +25,11 @@ owner: ralvares
 status: draft
 delivery_mode: product
 solution_layers:
-  products: Delivered via Red Hat add-on security products (ACS).
+  process: >-
+    Review generated policies with application owners in staging, commit approved YAML to GitOps, and promote
+    gradually so legitimate east-west dependencies are never disrupted.
+  platform: >-
+    OpenShift enforces the resulting standard Kubernetes NetworkPolicy manifests natively inside OVN-Kubernetes.
+  products: >-
+    RHACS Network Graph observes live east-west traffic, generates least-privilege NetworkPolicy drafts, and
+    simulates their impact before enforcement.

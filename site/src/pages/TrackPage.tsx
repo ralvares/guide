@@ -42,7 +42,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { OptionalBlocks } from '../blocks';
 import { BackNavBar } from '../components/BackNavBar';
-import { CoverageLegend } from '../components/CoverageBadge';
 import { DemoViewer } from '../components/DemoViewer';
 import { FeaturesTable } from '../components/FeaturesTable';
 import { MarkdownText } from '../components/MarkdownText';
@@ -1045,7 +1044,11 @@ export function TrackPage() {
                                               ) : (
                                                 <>
                                                   <StackItem>
-                                                    <CoverageLegend />
+                                                    <Content>
+                                                      <p style={{ marginBottom: 0 }}>
+                                                        <small>{strings.frameworksPage.trackControlHint}</small>
+                                                      </p>
+                                                    </Content>
                                                   </StackItem>
                                                   <StackItem>
                                                     <LabelGroup numLabels={12}>

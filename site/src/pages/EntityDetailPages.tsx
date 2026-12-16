@@ -40,7 +40,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Table, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table';
 import { OptionalBlocks } from '../blocks';
 import { BackNavBar } from '../components/BackNavBar';
-import { CoverageBadge, CoverageLegend } from '../components/CoverageBadge';
+import { ComplianceBlueprint } from '../components/ComplianceBlueprint';
 import { DemoViewer } from '../components/DemoViewer';
 import { FeaturesTable } from '../components/FeaturesTable';
 import { MarkdownText } from '../components/MarkdownText';
@@ -181,23 +181,18 @@ export function CapabilityDetailPage() {
               <CardTitle>{strings.trackPage.tabs.frameworks}</CardTitle>
               <CardBody>
                 <Stack hasGutter>
-                  <StackItem>
-                    <CoverageLegend />
-                  </StackItem>
                   {cap.hub_details.map((h) => (
                     <StackItem key={h.id}>
-                      <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
-                        <FlexItem>
-                          <strong>{h.name}</strong>
-                        </FlexItem>
-                        <FlexItem>
-                          <CoverageBadge coverage={h.coverage} coverageNote={h.coverage_note} />
-                        </FlexItem>
-                      </Flex>
+                      <Title headingLevel="h3" size="md">
+                        {h.name}
+                      </Title>
                       {h.coverage_note && (
                         <div className="spk-analogy-box" style={{ marginBlock: 'var(--pf-t--global--spacer--xs)' }}>
                           <small>{h.coverage_note}</small>
                         </div>
+                      )}
+                      {h.compliance_blueprint && (
+                        <ComplianceBlueprint blueprint={h.compliance_blueprint} mode="companions" />
                       )}
                       <div style={{ marginTop: 'var(--pf-t--global--spacer--xs)' }}>
                         <LabelGroup numLabels={10}>

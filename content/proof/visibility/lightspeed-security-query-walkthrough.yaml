@@ -7,6 +7,7 @@ audiences:
   - platform-engineer
   - security-architect
   - devsecops-engineer
+minutes: 4
 environment:
   needs: OpenShift cluster with OpenShift Lightspeed Operator enabled and RHACS connected (or OpenShift Console Lightspeed drawer).
 setup:

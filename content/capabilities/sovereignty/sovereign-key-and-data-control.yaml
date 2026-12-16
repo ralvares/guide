@@ -12,21 +12,31 @@ solution_layers:
     Keep master keys in an in-country HSM/HYOK service and run ultra-sensitive workloads inside hardware
     Trusted Execution Environments (TEEs).
   platform: >-
-    OpenShift encrypts etcd and node disks (NBDE + Tang), syncs vault secrets cleanly via ESO, and pairs
-    Confidential Containers with Red Hat build of Trustee for attested key release.
+    OpenShift encrypts etcd and node disks (NBDE + Tang), syncs or ephemerally mounts vault secrets via ESO
+    and Secrets Store CSI, and pairs Confidential Containers with Red Hat build of Trustee for attested key
+    release.
   partners: >-
     Customer-owned HSMs and HYOK KMS appliances (e.g. Thales, Fortanix, Entrust, Utimaco) hold the root keys
     outside cloud provider reach.
 features:
   - ocp/etcd-encryption
   - ocp/nbde-disk-encryption
+  - sandboxed-containers/confidential-containers-trustee
   - trustee/remote-attestation
   - external-secrets/vault-secret-sync
+  - secrets-store-csi/ephemeral-mounted-secrets
 hubs:
   - hub: digital-sovereignty
     coverage: full
+    coverage_note: >-
+      Combines disk and etcd encryption, external/ephemeral vault key custody, and hardware-attested
+      Confidential Containers so infrastructure providers cannot read sensitive data; physical HSM hardware
+      stays customer-owned.
   - hub: secrets-and-cryptography
     coverage: full
+    coverage_note: >-
+      Protects secrets and regulated data across rest and active memory with customer-held keys and remote
+      hardware attestation before key release.
 gaps:
   - hsm-hyok-hardware
   - confidential-tee-hardware-limits

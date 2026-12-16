@@ -4,7 +4,8 @@ summary: Stores SPDX and CycloneDX SBOMs and cross-references components against
 stages:
   - source
   - at-rest
+  - evidence
 maturity: ga
-docs: https://access.redhat.com/products/red-hat-trusted-profile-analyzer
+docs: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/
 owner: ralvares
 status: draft

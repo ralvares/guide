@@ -3,7 +3,7 @@ name: Confidential computing hardware & encrypted storage constraints
 statement: >-
   Confidential Containers and Confidential GPUs require specific TEE-capable server CPUs/GPUs (Intel TDX, AMD
   SEV-SNP, NVIDIA H100/H200/Blackwell) and carry performance and persistent-storage design trade-offs.
-who_does_it: customer-and-partner
+who_does_it: Customer infrastructure architects and TEE-capable server or cloud hardware partners (Intel, AMD, NVIDIA).
 mitigation: >-
   Reserve Confidential Containers for the highest-sensitivity workloads (keys, PII processing, proprietary AI
   weights) rather than enabling them blindly on every microservice.

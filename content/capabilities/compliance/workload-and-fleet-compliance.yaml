@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Workload and fleet-wide compliance
 concept: >-
-  Combine platform benchmark checks with ACS workload compliance policies and ACM hub aggregation so one view
-  covers every cluster and application.
+  Combine platform benchmark checks with workload-level compliance policies and central fleet aggregation so
+  one unified view covers every cluster and application.
 features:
   - compliance-operator/benchmark-profiles
   - rhacs/workload-compliance-policies
@@ -10,8 +10,14 @@ features:
 hubs:
   - hub: platform-compliance
     coverage: full
+    coverage_note: >-
+      Combines cluster/node benchmark scans with workload-level compliance checks into unified multi-cluster
+      audit reports; formal audit certification remains with GRC teams.
   - hub: multi-cluster-governance
     coverage: full
+    coverage_note: >-
+      Aggregates platform and workload compliance status across the entire cluster fleet from one central
+      governance hub.
 outcomes:
   risk: Closes the gap between hardened nodes and non-compliant application deployments across dozens of clusters.
   metric: Unified fleet compliance score across platform and workload controls.

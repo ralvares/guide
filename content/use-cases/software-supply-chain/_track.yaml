@@ -40,8 +40,13 @@ story:
     A poisoned dependency or swapped image can reach production undetected and
     fail EU CRA or supply-chain audits.
   after: >-
-    Trusted Artifact Signer, Conforma, TPA, Hardened Images, Lightwell and
-    Developer Hub make signed, verified, minimal builds the effortless default.
+    Built-in OpenShift (`allowedRegistries` and native `ClusterImagePolicy`)
+    plus included OpenShift Pipelines (Tekton Chains) establish approved
+    registries, build provenance, and signature enforcement out of the box;
+    modular optional add-ons then layer on keyless enterprise signing (Trusted
+    Artifact Signer), automated promotion gates (Conforma), centralized SBOM and
+    VEX tracking (RHTPA), ultra-lean bases (Hardened Images), backported library
+    fixes (Lightwell), and self-service golden paths (Developer Hub).
 discovery:
   - ask: Today, what physically stops someone from deploying an unsigned container
       image pulled straight from a random public internet registry?

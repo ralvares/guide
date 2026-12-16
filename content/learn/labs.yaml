@@ -29,8 +29,8 @@
     - title: Run cleanly as a non-root user
       why: Prove that cloud-native apps run safely with an assigned random UID.
       command: >-
-        oc run safe-app --image=registry.access.redhat.com/ubi9/ubi-minimal -- sleep 300 && oc exec safe-app
-        -- id
+        oc run safe-app --image=registry.access.redhat.com/ubi9/ubi-minimal -- sleep 300 &&
+        oc wait --for=condition=Ready pod/safe-app --timeout=60s && oc exec safe-app -- id
       expect: The pod starts cleanly and `id` shows a high random UID (not 0).
 - key: rbac-built-in-roles
   title: Who Really Has Access? (Default RBAC in Action)
@@ -88,7 +88,7 @@
       expect: 'Shows `MustRunAsRange`, dropped Linux capabilities, and `Allow Privilege Escalation: false`.'
     - title: Check which SCC matched a running pod
       why: Quickly verify what security level any workload actually received.
-      command: oc get pods -o custom-columns=NAME:.metadata.name,SCC:.metadata.annotations.openshift\.io/scc
+      command: oc get pods -o custom-columns='NAME:.metadata.name,SCC:.metadata.annotations.openshift\.io/scc'
       expect: Standard apps show `restricted-v2`.
     - title: Make directories group-writable (GID 0) instead of granting root
       why: >-
@@ -117,12 +117,12 @@
       why: Caps total CPU, memory and pod count a team can consume.
       command: oc create quota team-cap --hard=cpu=2,memory=2Gi,pods=10
       expect: ResourceQuota `team-cap` is active immediately.
-    - title: Add a default LimitRange
+    - title: Inspect namespace LimitRanges
       why: Ensures every pod gets sane default CPU/memory limits even if a developer forgets to set them.
       command: oc describe limitrange
-      expect: New pods automatically inherit safe default requests and limits.
-    - title: Verify quota enforcement
-      why: Confirm OpenShift rejects a workload requesting more resources than the tenant budget allows.
+      expect: Displays default CPU/memory requests and limits inherited by new pods.
+    - title: Inspect live quota usage
+      why: Confirm how much of the tenant resource budget is used versus the hard cap.
       command: oc describe quota team-cap
       expect: Displays live `Used` vs `Hard` resource usage.
 - key: network-policies-pod-segmentation
@@ -156,10 +156,10 @@
       why: Prove segmentation works instead of assuming it does.
       command: oc exec client-pod -- curl -m 3 http://backend-svc:8080
       expect: Connection times out cleanly.
-    - title: Allow only the authorized frontend label
-      why: Open the exact minimal path required by the application.
+    - title: Inspect active NetworkPolicies in the namespace
+      why: Verify the default-deny policy is active before adding minimal allow rules for authorized frontend labels.
       command: oc get networkpolicy
-      expect: Traffic succeeds from pods matching the allowed label while all other pods remain blocked.
+      expect: Lists `default-deny-all` (and any explicit allow NetworkPolicies applied for authorized peers).
 - key: managing-secrets-right-way
   title: Don’t Hardcode – Managing Secrets the Right Way
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
@@ -201,7 +201,7 @@
   minutes: 20
   lab_status: ready
   summary: Lock OpenShift so clusters can only pull container images from your approved private registries.
-  goal: Inspect and configure `allowedRegistries` so random public internet images are blocked at the node level.
+  goal: Inspect and configure cluster registry policies (such as `blockedRegistries` or `allowedRegistries`) so unapproved public images are blocked at the node level.
   analogy: >-
     Like a restaurant that only accepts deliveries from vetted suppliers — unknown trucks are turned away at
     the loading dock.
@@ -209,12 +209,12 @@
     - title: Inspect current cluster registry rules
       why: See which image registries nodes are currently permitted to contact.
       command: oc get image.config.openshift.io/cluster -o yaml
-      expect: Shows `spec.registrySources.allowedRegistries` (or empty if unrestricted).
-    - title: Restrict pulls to approved Red Hat and private Quay registries
-      why: Eliminates shadow pulls from unverified public repositories and supports sovereign enclaves.
+      expect: Shows `spec.registrySources` (or empty if unrestricted).
+    - title: Block unapproved public registries safely (without breaking Red Hat system pulls)
+      why: Eliminates shadow pulls from unverified public registries like Docker Hub without risking cluster operator pulls from `quay.io` or `registry.redhat.io`.
       command: >-
         oc patch image.config.openshift.io/cluster --type=merge -p
-        '{"spec":{"registrySources":{"allowedRegistries":["registry.redhat.io","quay.internal.example"]}}}'
+        '{"spec":{"registrySources":{"blockedRegistries":["docker.io"]}}}'
       expect: Machine Config Operator updates container runtime policy across nodes cleanly.
     - title: Test pulling from an unapproved registry
       why: Confirm the guardrail blocks unauthorized images immediately.
@@ -235,9 +235,7 @@
   steps:
     - title: Check active API audit log profile
       why: Higher profiles like `WriteRequestBodies` capture full mutation context for forensics.
-      command: |-
-        oc get apiserver/cluster -o jsonpath="{.spec.audit.profile}
-        "
+      command: oc get apiserver/cluster -o jsonpath='{.spec.audit.profile}'; echo ""
       expect: Outputs the configured audit profile (e.g., `Default` or `WriteRequestBodies`).
     - title: Inspect recent audit entries on control-plane nodes
       why: Verify every API call records username, source IP, timestamp and HTTP status.
@@ -321,9 +319,7 @@
   steps:
     - title: Check cluster-wide TLS Security Profile
       why: One setting enforces modern or FIPS-aligned TLS ciphers across ingress and API endpoints.
-      command: |-
-        oc get ingresscontroller default -n openshift-ingress-operator -o jsonpath="{.spec.tlsSecurityProfile}
-        "
+      command: oc get ingresscontroller default -n openshift-ingress-operator -o jsonpath='{.spec.tlsSecurityProfile}'; echo ""
       expect: Displays `Intermediate`, `Modern` or custom TLS profile.
     - title: Create a re-encrypt TLS Route with HTTP→HTTPS redirect
       why: Re-encrypt protects traffic both outside the cluster and internally to the pod.
@@ -331,9 +327,7 @@
       expect: Plain HTTP requests automatically redirect to HTTPS.
     - title: Verify TLS version and certificate
       why: Confirm weak protocols (TLS 1.0/1.1) are rejected.
-      command: |-
-        oc get route secure-app -o jsonpath="{.spec.tls.termination}
-        "
+      command: oc get route secure-app -o jsonpath='{.spec.tls.termination}'; echo ""
       expect: Outputs `reencrypt`.
 - key: threat-modeling-control-mapping
   title: See the Attack Surface – Threat Modeling & Control Mapping
@@ -408,21 +402,15 @@
       why: >-
         SELinux assigns unique category labels per pod so a container breakout cannot read another pod’s files
         on the host.
-      command: |-
-        oc get pod <pod-name> -o jsonpath="{.spec.securityContext.seLinuxOptions}
-        "
+      command: oc get pod <pod-name> -o jsonpath='{.spec.securityContext.seLinuxOptions}'; echo ""
       expect: Displays unique MCS level labels (e.g. `s0:c26,c5`).
     - title: Confirm Seccomp profile is active
       why: Seccomp blocks dangerous Linux kernel system calls the app never needs.
-      command: |-
-        oc get pod <pod-name> -o jsonpath="{.spec.securityContext.seccompProfile.type}
-        "
+      command: oc get pod <pod-name> -o jsonpath='{.spec.securityContext.seccompProfile.type}'; echo ""
       expect: Outputs `RuntimeDefault` (or a tailored SPO profile).
-    - title: Enable readOnlyRootFilesystem
+    - title: Verify readOnlyRootFilesystem
       why: Stops attackers from dropping malware binaries onto the container filesystem.
-      command: |-
-        oc get pod <pod-name> -o jsonpath="{.spec.containers[0].securityContext.readOnlyRootFilesystem}
-        "
+      command: oc get pod <pod-name> -o jsonpath='{.spec.containers[0].securityContext.readOnlyRootFilesystem}'; echo ""
       expect: Outputs `true`.
 - key: outbound-identity-egress-ip
   title: Who Am I on the Outside? – Controlling Outbound Identity with EgressIP
@@ -445,8 +433,8 @@
       why: Designates which nodes host the deterministic outbound IP addresses.
       command: oc label nodes <node-name> k8s.ovn.org/egress-assignable=""
       expect: Node is marked ready to host EgressIPs.
-    - title: Create an EgressIP object targeting one namespace
-      why: Only pods in the selected namespace leave the cluster via that trusted IP.
+    - title: Inspect active EgressIP assignments
+      why: Verifies which deterministic outbound IPs are mapped to target namespaces.
       command: oc get egressip
       expect: Shows the assigned IP mapped to the target namespace.
     - title: Verify outbound source IP from a test pod
@@ -487,7 +475,7 @@
       command: oc get baselineadminnetworkpolicy
       expect: Shows the cluster-wide default-deny safety net.
 - key: network-policy-egress-verification
-  title: Likely no listener, but network path check
+  title: Controlling Outbound Destinations – EgressFirewall Verification
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/index
   level: intermediate
   audiences:
@@ -560,16 +548,18 @@
     stores.
   steps:
     - title: Scan image in CI with roxctl
-      why: Gives developers immediate feedback on fixable Critical/High CVEs before merging.
-      command: roxctl image check --image <registry/app:tag>
+      why: Gives developers immediate feedback on fixable Critical/High CVEs before merging (requires `ROX_ENDPOINT` and `ROX_API_TOKEN` environment variables).
+      command: roxctl image check --image <registry/app:tag> -e "$ROX_ENDPOINT"
       expect: Evaluates your exact RHACS build-time policies and highlights any failing policy.
     - title: Sign the verified digest with RHTAS / Cosign
       why: Creates cryptographic proof that the artifact came from your trusted pipeline.
       command: cosign sign <registry/app@sha256:...>
       expect: Signature is stored alongside the image and recorded in the Rekor transparency log.
     - title: Verify signature at deploy time
-      why: Blocks any unsigned or tampered image from starting in production.
-      command: cosign verify <registry/app@sha256:...>
+      why: Blocks any unsigned or tampered image from starting in production by pinning expected signer identity and OIDC issuer.
+      command: >-
+        cosign verify --certificate-identity=<signer-email-or-ci-uri>
+        --certificate-oidc-issuer=<oidc-issuer-url> <registry/app@sha256:...>
       expect: Confirms valid cryptographic provenance.
 - key: vault-csi-ephemeral-secrets
   title: Secrets Without Static Copies – Vault CSI Integration
@@ -648,7 +638,7 @@
   steps:
     - title: Check OpenShift Logging and Monitoring health
       why: Ensures audit logs and metrics flow reliably without drops.
-      command: oc get pods -n openshift-logging -n openshift-monitoring | head -n 15
+      command: oc get pods -n openshift-logging && oc get pods -n openshift-monitoring | head -n 15
       expect: Logging collector and monitoring pods are `Running`.
     - title: Inspect PrometheusRule security alerts
       why: Triggers alerts on unexpected cluster-admin grants or repeated auth failures.
@@ -822,14 +812,16 @@
         Interactive exec into production pods is a prime indicator of live attacker hands-on-keyboard
         activity.
       command: >-
-        oc adm node-logs --role=master --path=kube-apiserver/audit.log | jq -r
+        oc adm node-logs "$(oc get nodes -l node-role.kubernetes.io/master -o name | head -n1)"
+        --path=kube-apiserver/audit.log | jq -r
         'select(.objectRef.subresource=="exec") |
         [.requestReceivedTimestamp,.user.username,.objectRef.namespace,.objectRef.name] | @tsv' | tail -n 10
       expect: Lists exact timestamps, users and target pods for exec activity.
     - title: Hunt for bulk Secret reads or RoleBinding changes
       why: Catches credential harvesting and persistence attempts early.
       command: >-
-        oc adm node-logs --role=master --path=kube-apiserver/audit.log | jq -r
+        oc adm node-logs "$(oc get nodes -l node-role.kubernetes.io/master -o name | head -n1)"
+        --path=kube-apiserver/audit.log | jq -r
         'select(.objectRef.resource=="secrets" and .verb=="list") |
         [.requestReceivedTimestamp,.user.username,.objectRef.namespace] | @tsv' | tail -n 10
       expect: Highlights any unexpected bulk Secret list calls.
@@ -855,9 +847,7 @@
   steps:
     - title: Verify OVN-Kubernetes IPsec encryption between nodes
       why: Encrypts all east-west pod traffic across hosts transparently.
-      command: |-
-        oc get network.operator/cluster -o jsonpath="{.spec.defaultNetwork.ovnKubernetesConfig.ipsecConfig}
-        "
+      command: oc get network.operator/cluster -o jsonpath='{.spec.defaultNetwork.ovnKubernetesConfig.ipsecConfig}'; echo ""
       expect: Displays active IPsec mode.
     - title: Show 3-tier AdminNetworkPolicy + NetworkPolicy enforcement
       why: Demonstrates non-bypassable security guardrails with developer self-service.
@@ -880,8 +870,7 @@
     Write a 15-line Kubernetes-native ValidatingAdmissionPolicy using CEL — zero external webhook servers
     needed.
   goal: >-
-    Block deployments missing a required `cost-center` or `owner-team` label directly inside the OpenShift API
-    server.
+    Block deployments missing a required `team` label directly inside the OpenShift API server.
   analogy: >-
     Teaching the building receptionist a simple rule directly instead of calling an outside security agency
     every time someone walks in.
@@ -907,10 +896,23 @@
               message: "Every Deployment must include a team label."
         EOF
       expect: Policy is registered directly inside the API server.
-    - title: Bind the policy in Warn mode first, then Deny
-      why: Warn mode lets teams fix pipelines cleanly before hard enforcement.
-      command: oc get validatingadmissionpolicy,validatingadmissionpolicybinding
-      expect: Shows the active policy and binding.
+    - title: Bind the policy in Deny mode to your test namespace
+      why: A ValidatingAdmissionPolicyBinding activates the rule (use `Warn` during rollout, then `Deny` for enforcement).
+      command: |-
+        oc apply -f - <<EOF
+        apiVersion: admissionregistration.k8s.io/v1
+        kind: ValidatingAdmissionPolicyBinding
+        metadata:
+          name: require-team-label-binding
+        spec:
+          policyName: require-team-label
+          validationActions: [Deny]
+          matchResources:
+            namespaceSelector:
+              matchLabels:
+                kubernetes.io/metadata.name: $(oc project -q)
+        EOF
+      expect: Binding activates `require-team-label` in the current project.
     - title: Test creating a Deployment without the label
       why: Confirm instant in-process rejection with a helpful developer error message.
       command: oc create deployment bad-deploy --image=registry.access.redhat.com/ubi9/ubi-minimal
@@ -934,11 +936,11 @@
       why: VPA continuously observes real pod CPU/memory usage and calculates safe bounds.
       command: oc get pods -n openshift-vertical-pod-autoscaler
       expect: VPA recommender, updater and admission controller pods are `Running`.
-    - title: Create a VPA in Recommendation (`Off`) mode first
-      why: Lets platform and app teams inspect right-sizing recommendations safely before enabling auto-updates.
+    - title: Inspect VPA recommendations in Off mode
+      why: Lets platform and app teams review right-sizing recommendations safely before enabling auto-updates.
       command: oc get vpa -A
       expect: Shows `Lower Bound`, `Target` and `Upper Bound` CPU/memory recommendations.
-    - title: Pair with namespace ResourceQuotas and LimitRanges
+    - title: Inspect namespace ResourceQuotas and LimitRanges
       why: Guarantees that even a compromised or buggy workload cannot starve neighboring apps on the cluster.
       command: oc get resourcequota,limitrange -A
       expect: Confirms every tenant namespace has hard availability ceilings.

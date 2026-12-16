@@ -5,10 +5,18 @@ summary: Stopping poisoned open source libraries, tampered builds and unsigned i
 questions:
   - software-supply-chain/prove-image-not-tampered
   - software-supply-chain/block-unsigned-images
+  - software-supply-chain/are-open-source-libraries-safe
+  - software-supply-chain/high-leverage-open-source-remediation
+  - software-supply-chain/start-from-cleaner-bases
+  - software-supply-chain/restrict-image-registries
 capabilities:
   - signing-and-provenance
   - signature-verification-at-admission
   - policy-gate-on-promotion
   - sbom-management
+  - backported-remediation
+  - trusted-dependencies
+  - minimal-base-images
+  - trusted-sources
 owner: ralvares
 status: draft

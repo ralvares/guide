@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../schemas/framework.schema.json
 name: DISA STIG for Red Hat OpenShift
-version: V2R6
+version: "V2R6"
 publisher: DISA
 url: https://public.cyber.mil/stigs/
 aliases:

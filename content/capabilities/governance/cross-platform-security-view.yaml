@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Cross-platform Kubernetes security view
 concept: >-
-  Secure OpenShift alongside supported EKS, AKS and GKE clusters from one ACS
-  Central console and manage them from ACM.
+  Secure on-premises and managed cloud Kubernetes clusters from a single
+  security control plane and unified fleet management view.
 features:
   - rhacs/workload-compliance-policies
   - acm/fleet-search
@@ -26,6 +26,12 @@ owner: ralvares
 status: draft
 delivery_mode: product
 solution_layers:
-  products: Delivered via Red Hat add-on security products (ACS, ACM).
-  partners: Check the honest limits below for areas handled by customer processes
-    or ecosystem partners.
+  process: >-
+    Standardize security baseline policies, vulnerability SLAs, and cluster inventory ownership across platform
+    teams regardless of which cloud hosts each cluster.
+  products: >-
+    RHACS enforces consistent vulnerability, compliance, and runtime visibility across OpenShift, EKS, AKS,
+    and GKE clusters, while ACM unifies fleet search and governance across distributions.
+  partners: >-
+    Cloud Security Posture Management (CSPM) platforms cover cloud-provider account posture outside Kubernetes
+    (cloud IAM, storage buckets, and VPCs).

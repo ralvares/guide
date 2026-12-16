@@ -1,11 +1,12 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: What is running across all our clusters right now?
-answer: ACS gives a live inventory of every running deployment with its privileges and network exposure, while ACM
-  searches any Kubernetes resource across your whole cluster fleet from one screen.
+answer: Built-in OpenShift Web Console and APIs show every running pod, deployment, and service per cluster out of the
+  box; optional RHACM adds one fleet-wide search across all clusters, and optional RHACS adds a live security and risk
+  inventory with workload privileges and network exposure.
 capabilities:
   - workload-inventory
 intent: what-is-it
-say_it_like_this: Think of ACS as a security radar screen and ACM as your fleet search bar — together you never guess what is running.
+say_it_like_this: Built-in OpenShift shows everything running inside each cluster, optional RHACM gives you one fleet-wide search bar, and optional RHACS adds the live security and risk radar on top.
 variants:
   - live workload inventory across clusters
   - how do we see all running pods and apps

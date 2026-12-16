@@ -7,6 +7,7 @@ audiences:
   - security-architect
   - devsecops-engineer
   - ciso
+minutes: 5
 environment:
   needs: OpenShift AI with Model Registry, RHTAS, RHACS and TrustyAI Guardrails
 proof: >-
@@ -14,21 +15,24 @@ proof: >-
   live PII filtering.
 steps:
   - say: Let us try deploying an unverified model image pulled directly without a signature.
-    do: Attempt to deploy an unsigned ModelCar Deployment into a protected OpenShift AI namespace.
+    do: oc create deployment unsigned-model --image=quay.io/<org>/llm-modelcar:unsigned -n ai-prod
     show: RHACS Admission Controller rejects the pod because no valid RHTAS/Sigstore signature matches the policy.
     expect: Shadow or tampered AI models cannot silently start in production.
   - say: Now deploy the approved, signed ModelCar tracked in OpenShift AI Model Registry.
-    do: >-
-      Deploy the signed model digest and open OpenShift AI → Model Registry to show its version, owner and
-      signature.
+    do: |
+      oc create deployment signed-model --image=quay.io/<org>/llm-modelcar@sha256:<digest> -n ai-prod
+      OpenShift AI Console → Model Registry → select approved model version
     show: The pod starts cleanly with a verified provenance trail.
     expect: Auditors and security teams have end-to-end lineage for every running model.
   - say: Finally, send a test prompt containing sample sensitive PII to the inference endpoint.
     do: >-
-      Submit a sample prompt with synthetic personal ID/email data through the TrustyAI Guardrails
-      orchestrator.
+      curl -sS -X POST https://<guardrails-route>/api/v2/chat/completions-detection -H "Content-Type: application/json"
+      -d '{"model":"<model>","messages":[{"role":"user","content":"My SSN is 123-45-6789"}]}'
     show: The guardrail intercepts and redacts/blocks the PII before the response is returned.
     expect: Demonstrates inline runtime safety layered on top of sovereign hosting.
+if_it_fails:
+  - "Unsigned ModelCar is admitted: verify the RHACS image signature policy is set to Enforce on the `ai-prod` namespace."
+  - "Guardrails endpoint unreachable: verify the `GuardrailsOrchestrator` CR and detector pods are Ready in the AI serving namespace."
 sources:
   - https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest
   - https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/latest

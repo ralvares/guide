@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: ValidatingAdmissionPolicy (Kubernetes-native CEL guardrails)
 summary: >-
-  Evaluates lightweight CEL admission rules directly inside the OpenShift API server — enforcing security
-  guardrails (labels, registries, non-privileged fields) with zero external webhook latency or outage risk.
+  Runs built-in admission guardrails directly inside the OpenShift API server to enforce required labels,
+  approved registries, and non-privileged settings without external webhook latency or outage risk.
 stages:
   - deploy
   - platform

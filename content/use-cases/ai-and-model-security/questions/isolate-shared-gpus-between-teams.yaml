@@ -1,17 +1,22 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we safely share expensive GPU clusters across different business units or sensitivity tiers?
 answer: >-
-  Start with architectural segmentation: separate high-classification workloads onto dedicated GPU node pools
-  or Hosted Control Planes, enforce strict RBAC, SCC and User-Defined Networks between namespaces, and add
-  Confidential GPUs where hardware memory isolation is mandatory.
+  Start with built-in OpenShift isolation controls (GA, no extra SKU): enforce RBAC, restricted SCCs, and
+  User-Defined Networks (UDN) between namespaces, and separate higher-sensitivity workloads onto dedicated GPU
+  node pools or Hosted Control Planes. Where hardware memory isolation is mandatory, Confidential GPUs in
+  optional OpenShift AI are currently Technology Preview and require supported TEE CPUs (Intel TDX / AMD
+  SEV-SNP) and NVIDIA Hopper/Blackwell Confidential GPUs.
 capabilities:
+  - dedicated-compute-pools
   - network-multi-tenancy
+  - workload-privilege-guardrails
   - confidential-ai-gpu-protection
 intent: how-to-roll-out
 why_they_ask: GPUs are expensive, so organizations want multi-tenant sharing without cross-team data exposure.
 say_it_like_this: >-
-  Match isolation to data sensitivity: namespaces and UDN for internal teams, dedicated GPU node pools or
-  Hosted Control Planes for regulated boundaries, and Confidential GPUs for crown-jewel workloads.
+  Match isolation to data sensitivity: built-in OpenShift RBAC, SCCs, UDN, dedicated GPU node pools, and Hosted
+  Control Planes are GA today for team and regulated boundaries, while Confidential GPUs (Tech Preview) add
+  hardware memory isolation on supported TEE CPU/GPU hardware.
 variants:
   - multi-tenant GPU security OpenShift
   - isolate AI workloads between teams

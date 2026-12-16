@@ -8,6 +8,9 @@ features:
 hubs:
   - hub: supply-chain-integrity
     coverage: full
+    coverage_note: >-
+      Evaluates signed build attestations, SBOMs, and SLSA-aligned OPA/Rego policies automatically before
+      artifacts can promote between environments.
 outcomes:
   risk: Enforces consistent, auditable release gates for regulated software delivery.
   metric: Percentage of releases verified against OPA/Rego supply-chain policies.
@@ -22,4 +25,9 @@ owner: ralvares
 status: draft
 delivery_mode: product
 solution_layers:
-  products: Delivered via Red Hat add-on security products (Conforma).
+  process: >-
+    Define objective release-readiness rules (signature present, SBOM attached, critical CVE threshold met)
+    and enforce them consistently across every production promotion pipeline.
+  products: >-
+    Conforma (Red Hat Trusted Software Supply Chain) evaluates artifact signatures, Tekton Chains
+    attestations, and OPA/Rego release policies automatically during CI/CD promotion.
