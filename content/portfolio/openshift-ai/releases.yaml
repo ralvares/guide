@@ -25,7 +25,7 @@ releases:
           OpenShell (agent tool/secret exoskeleton) with OpenShift Sandboxed Containers (Kata VM kernel
           isolation) adds minimal latency overhead while stopping indirect prompt injections from
           stealing keys.
-        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest/html/release_notes/index
       - title: "Confidential GPU & Confidential Containers Inference (Technology Preview)"
         kind: tech-preview
         what_changed: >
@@ -37,9 +37,9 @@ releases:
           Lets regulated European banking, healthcare, and public-sector teams evaluate in-memory
           protection for sensitive AI workloads on supported confidential hardware without committing
           prematurely to production SLAs.
-        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest/html/release_notes/index
       - title: "MCP Gateway Security (Kuadrant / Connectivity Link) & TrustyAI Guardrails"
-        kind: new
+        kind: tech-preview
         what_changed: >
           Integrates Model Context Protocol (MCP) gateways with Kuadrant/Red Hat Connectivity Link for
           OIDC authentication, rate limiting, and egress control, while pairing TrustyAI Guardrails
@@ -47,7 +47,7 @@ releases:
         why_it_matters: >
           Prevents unauthenticated AI tool exposure ("NeighborJack"-style MCP risks) and delivers
           auditable technical controls for EU AI Act high-risk system safety.
-        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest/html/release_notes/index
       - title: "OCI ModelCar Distribution for Sovereign & Disconnected AI"
         kind: enhanced
         what_changed: >
@@ -57,5 +57,5 @@ releases:
         why_it_matters: >
           Solves sovereign AI provenance: run approved models strictly inside national or on-premises
           boundaries with zero public internet HuggingFace dependencies.
-        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/
-    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest/html/release_notes/index
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest/html/release_notes/index

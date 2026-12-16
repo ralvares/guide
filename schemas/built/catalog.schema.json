@@ -610,6 +610,15 @@
           "resolution": {
             "type": "string"
           },
+          "kind": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "enforcement_note": {
+            "type": "string"
+          },
           "in_force": {
             "type": "string"
           },
@@ -638,6 +647,34 @@
           },
           "summary": {
             "type": "string"
+          }
+        }
+      }
+    },
+    "hubs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "summary", "capabilities_count", "regulations"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "summary": { "type": "string" },
+          "capabilities_count": { "type": "number" },
+          "regulations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "region", "name"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string" },
+                "region": { "type": "string" },
+                "name": { "type": "string" },
+                "aliases": { "type": "array", "items": { "type": "string" } }
+              }
+            }
           }
         }
       }

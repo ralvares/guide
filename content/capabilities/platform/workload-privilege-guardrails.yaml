@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Workload privilege guardrails
 concept: >-
-  Deny root execution and host privilege escalation by default via Security Context Constraints and restricted
-  Pod Security Admission, recording any exception explicitly.
+  Deny root execution and host privilege escalation by default via platform pod-security guardrails and
+  restricted Pod Security Admission, recording any exception explicitly.
 features:
   - ocp/scc-restricted
   - ocp/pod-security-admission

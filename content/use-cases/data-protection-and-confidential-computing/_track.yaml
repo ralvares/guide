@@ -9,8 +9,8 @@ primer: >-
 
 
   A modern container platform covers all three: **mTLS, IPsec and hybrid
-  post-quantum TLS 1.3** protect data on the wire; **automated disk encryption
-  and encrypted cluster state** lock data on disk; and **Confidential Containers
+  post-quantum TLS 1.3** protect data on the wire; **hardware-backed disk
+  encryption and encrypted cluster state** lock data on disk; and **Confidential Containers
   with remote attestation** act like a hardware-locked envelope so even the
   cloud provider or server admin cannot peek into your app's memory.
 featured_for:
@@ -43,8 +43,10 @@ story:
     Cloud adoption stalls for sensitive data and long-lived encrypted traffic
     remains exposed to harvest-now, decrypt-later collection.
   after: >-
-    mTLS, IPsec, NBDE, FIPS, Confidential Containers with Trustee and default
-    hybrid post-quantum TLS protect data across every state.
+    Opt-in platform controls (Service Mesh mTLS, OVN-Kubernetes IPsec, etcd
+    encryption, and install-time NBDE/FIPS), supported-TEE Confidential
+    Containers with included Trustee, and default hybrid post-quantum TLS 1.3
+    protect sensitive data across every state.
 discovery:
   - ask: Are regulators or security teams asking how you protect sensitive data in
       all three states — in transit, at rest on disks, and in use inside server
@@ -103,16 +105,17 @@ objections:
       honest about boundaries — it requires supported Intel TDX or AMD SEV-SNP
       CPUs (confirm your target cloud or bare-metal TEE support matrix) and
       adds performance and encrypted-storage trade-offs; Confidential GPUs in
-      OpenShift AI remain Technology Preview and require NVIDIA Hopper/Blackwell
+      optional OpenShift AI remain Technology Preview and require NVIDIA Hopper/Blackwell
       Confidential GPUs alongside TEE CPUs.
   - they_say: Does Red Hat sell the physical HSM hardware where we keep our master keys?
     audiences:
       - ciso
       - security-architect
-    reply: No — you keep full control of your own Thales, Utimaco, Entrust, or cloud
-      KMS/HSM hardware. OpenShift, Trustee, and External Secrets integrate
-      cleanly with your HSM so Red Hat or a cloud hoster never touches your root
-      keys.
+    reply: >-
+      No — you keep full control of your own Thales, Utimaco, Entrust, or cloud
+      KMS/HSM hardware. OpenShift KMS/Vault integrations, included Trustee, and
+      External Secrets Operator integrate cleanly with your KMS/HSM so Red Hat
+      or a cloud hoster never touches your root keys.
 owner: ralvares
 status: draft
 category: protect-and-isolate

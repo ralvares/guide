@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../schemas/framework.schema.json
 name: NIST SP 800-53 Rev 5
-version: "5.1.1"
+version: "5.2.0"
 publisher: NIST
 url: https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final
 aliases:
@@ -10,9 +10,12 @@ aliases:
 scannable_by:
   - ocp4-moderate
   - ocp4-moderate-node
+  - rhcos4-moderate
   - ocp4-high
   - ocp4-high-node
+  - rhcos4-high
 co_annotation:
   name: NIST-800-53
+license_note: Public domain (U.S. Government / NIST); control keys and short titles follow NIST SP 800-53 Rev 5.
 owner: ralvares
 status: draft

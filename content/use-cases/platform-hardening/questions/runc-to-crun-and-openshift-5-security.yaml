@@ -15,7 +15,7 @@ capabilities:
 intent: whats-new
 say_it_like_this: >-
   OpenShift 5.0 builds on 4.22's quantum-resistant TLS and image-signature checks while adding Kubernetes 1.36
-  and tighter OLM v1 operator least privilege — just run a pre-upgrade readiness check first because clusters
+  and tighter operator least privilege (OLM v1) — just run a pre-upgrade readiness check first because clusters
   still using legacy `runC`, SQLite catalogs, or `DeploymentConfig`s must migrate before updating to 5.0.
 variants:
   - openshift 5.0 security changes deprecations

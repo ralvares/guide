@@ -8,6 +8,9 @@ stages:
   - platform
 maturity: tech-preview
 since: '2.19'
+support: >-
+  Technology Preview requiring supported CPU TEEs (Intel TDX/AMD SEV-SNP) and NVIDIA Confidential
+  Computing GPUs; do not commit for production SLAs.
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest
 owner: ralvares
 status: draft

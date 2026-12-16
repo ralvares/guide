@@ -5,7 +5,7 @@ summary: >-
   Ingests, stores and analyzes SPDX and CycloneDX SBOMs, cross-referencing packages against CVEs, advisories
   and VEX statements.
 upstream:
-  - Trustification
+  - Trustify
   - GUAC
 docs: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/
 sku:

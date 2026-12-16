@@ -10,10 +10,11 @@ features:
   - service-mesh/l7-authorization-policy
 hubs:
   - hub: secrets-and-cryptography
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Enforces approved TLS profiles on ingress and control planes, transparent node-to-node IPsec, and
-      service-to-service mutual TLS across east-west and north-south flows.
+      Covered: cluster TLS Security Profiles on ingress and control planes plus opt-in OVN-Kubernetes IPsec
+      and Service Mesh mTLS for data in transit. Still needed: opt-in etcd/disk encryption at rest, external
+      certificate authorities, and customer-owned HSM key management.
   - hub: network-segmentation
     coverage: partial
     coverage_note: "Covered: encrypted traffic between nodes and pods (IPsec / Service Mesh
@@ -40,6 +41,6 @@ solution_layers:
     pod/VM traffic) or identity-aware service-to-service mTLS + L7 Zero Trust
     authorization.
   platform: >-
-    OpenShift enforces cluster-wide TLS Security Profiles on ingress and API servers, OVN-Kubernetes IPsec
-    encrypts all east-west node traffic transparently, and OpenShift Service Mesh adds automatic mTLS and L7
-    AuthorizationPolicies.
+    OpenShift enforces cluster-wide TLS Security Profiles on ingress and API servers; OVN-Kubernetes IPsec
+    (opt-in cluster configuration) encrypts east-west node traffic transparently, and OpenShift Service Mesh
+    (included operator, opt-in per mesh/namespace) adds service-to-service mTLS and L7 AuthorizationPolicies.

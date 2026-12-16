@@ -4,8 +4,8 @@ concept: >-
   Inspect effective permissions for users, groups and service accounts across clusters and continuously verify
   cluster-admin grants against an approved allow-list.
 features:
-  - rhacs/privilege-view
   - compliance-operator/tailored-and-custom-rules
+  - rhacs/privilege-view
 hubs:
   - hub: identity-and-access-control
     coverage: full

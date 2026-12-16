@@ -6,6 +6,5 @@ customer_responsibility: Change-control approvals before moving policies from in
   exception governance, and cloud-account CSPM for IAM/VPC/storage outside Kubernetes.
 nist_pivot:
   - CM-3
-  - PM-9
 owner: ralvares
 status: draft

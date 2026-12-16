@@ -35,8 +35,8 @@ story:
     manual war-room discovery.
   after: >-
     Built-in OpenShift Web Console and the included Network Observability
-    Operator give live per-cluster workload and traffic visibility out of the
-    box, while optional add-ons add fleet-wide search (RHACM), centralized
+    Operator give live per-cluster workload and traffic visibility with no extra
+    SKU, while optional add-ons add fleet-wide search (RHACM), centralized
     security and risk inventory (RHACS), registry governance (Quay), and
     company-wide SBOM indexing (RHTPA).
 discovery:
@@ -88,9 +88,11 @@ objections:
     audiences:
       - risk-compliance
       - ciso
-    reply: Nor should they — OpenShift Lightspeed is strictly a fast plain-English
+    reply: Nor should they — optional OpenShift Lightspeed (with RHACS AI
+      security workflows in Technology Preview) is strictly a fast plain-English
       triage assistant for humans, while official audit exports always come from
-      deterministic OpenShift, Compliance Operator, RHACS, or RHTPA reports.
+      deterministic OpenShift, Compliance Operator, optional RHACS, or optional
+      RHTPA reports.
   - they_say: Collecting SBOMs for every app sounds like huge extra work for developers.
     audiences:
       - developer

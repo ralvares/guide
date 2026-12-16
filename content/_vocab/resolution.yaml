@@ -1,10 +1,10 @@
 # yaml-language-server: $schema=../../schemas/vocab-resolution.schema.json
 - key: automatic
   label: Automatic
-  description: A Compliance Operator rule checks it automatically.
+  description: One or more automated Compliance Operator rules check platform or node configuration on schedule (technical slice only; not formal certification).
 - key: via-product
   label: Via product
-  description: A portfolio product feature covers it.
+  description: Built-in platform controls, included operators, or optional add-on products support technical enforcement and evidence; customer configuration and governance still apply.
 - key: process
   label: Process
-  description: The customer runs the process; the platform helps produce evidence.
+  description: Organizational, procedural, physical, or legal requirement owned by your team; the platform provides supporting evidence only where applicable.

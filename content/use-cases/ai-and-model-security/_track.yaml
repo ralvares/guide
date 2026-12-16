@@ -102,7 +102,7 @@ objections:
     audiences:
       - ciso
       - security-architect
-    reply: "Prompt filters are essential for PII and toxicity (TrustyAI Guardrails),
+    reply: "Prompt filters are essential for PII and toxicity (optional OpenShift AI TrustyAI Guardrails),
       but clever indirect prompt injections can still trick an autonomous agent.
       Layer OS-enforced isolation: OpenShift non-root SCCs and NetworkPolicies
       (built in), Kata Sandboxed Containers (included), and OpenShell

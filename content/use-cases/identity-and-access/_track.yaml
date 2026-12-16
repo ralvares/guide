@@ -46,7 +46,7 @@ segment_notes:
     RHACM MulticlusterRoleAssignment for centralized fleet governance.
   energy-and-utilities: >-
     Critical infrastructure operators under NIS2 and NERC CIP must separate IT developers from OT production
-    clusters and prove exact user attribution in immutable API audit trails for every change.
+    clusters and prove exact user attribution by forwarding API audit trails to immutable SIEM storage for every change.
 story:
   headline: Replace master keys and static service passwords with least-privilege, self-expiring badges.
   today: >-
@@ -109,7 +109,7 @@ objections:
       - security-architect
     reply: >-
       You don't need one. OpenShift integrates directly with your existing corporate OIDC or LDAP provider so
-      MFA, Conditional Access, and HR offboarding stay in Entra ID or Okta. Red Hat build of Keycloak is only
+      MFA, Conditional Access, and HR offboarding stay in Entra ID or Okta. Optional Red Hat build of Keycloak is only
       needed when you want sovereign on-premises brokering or app-level SSO.
   - they_say: Can OpenShift replace our PAM tool like CyberArk or BeyondTrust for break-glass admin approvals?
     audiences:
@@ -117,7 +117,7 @@ objections:
       - risk-compliance
     reply: >-
       Honestly, no — and we should say that upfront. OpenShift provides the group-based RBAC, short-lived OIDC
-      tokens, and tamper-evident API audit logs, while human approval workflows, session recording, and
+      tokens, and complete API audit logs (forwarded off-cluster to your immutable SIEM), while human approval workflows, session recording, and
       time-boxed elevation belong to your PAM/IAM tool (such as CyberArk, BeyondTrust, or Entra PIM).
   - they_say: Managing RBAC across 30+ clusters is a nightmare — drift always creeps in.
     audiences:

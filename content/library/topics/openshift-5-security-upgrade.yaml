@@ -2,7 +2,7 @@
 name: OpenShift 5.0 & RHACS 5.0 What's New
 summary: >-
   Major security upgrades across the 5.0 generation: mandatory runC-to-crun shift, hybrid post-quantum
-  TLS 1.3, OLM v1 least privilege, RHEL VM vulnerability management, CISA KEV, and Red Hat VEX integration.
+  TLS 1.3, OLM v1 least privilege, RHEL VM vulnerability management on OpenShift Virtualization, CISA KEV, and Red Hat VEX integration.
 questions:
   - platform-hardening/runc-to-crun-and-openshift-5-security
   - data-protection-and-confidential-computing/are-we-ready-for-post-quantum

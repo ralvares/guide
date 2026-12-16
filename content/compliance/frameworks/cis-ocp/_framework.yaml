@@ -10,10 +10,10 @@ aliases:
 scannable_by:
   - ocp4-cis
   - ocp4-cis-node
-  - ocp4-cis-1-8
-  - ocp4-cis-virt
+  - ocp4-cis-vm-extension
+  - ocp4-cis-vm-extension-node
 co_annotation:
   name: CIS-OCP
-license_note: Control keys and short titles only; sourced from CIS Red Hat OpenShift Benchmark v1.8.
+license_note: Control keys and short titles only (sourced from CIS Red Hat OpenShift Benchmark v1.8); consult the official Center for Internet Security benchmark for full rationale, audit, and remediation procedures.
 owner: ralvares
 status: draft

@@ -1,25 +1,85 @@
 # yaml-language-server: $schema=../../../../schemas/controls.schema.json
-- key: CNTR-OS-000100
-  title: Enforce strong TLS protocols and FIPS cryptography
+- key: "CNTR-OS-000010"
+  title: Enforce TLS 1.2+ for container image transport
   hub: secrets-and-cryptography
-  relation: intersects
-- key: CNTR-OS-000400
-  title: Restrict administrative privileges and cluster-admin bindings
+  relation: subset
+- key: "CNTR-OS-000020"
+  title: Enforce TLS 1.2+ across platform communications
+  hub: secrets-and-cryptography
+  relation: subset
+- key: "CNTR-OS-000030"
+  title: Integrate centralized enterprise identity provider
+  hub: identity-and-access-control
+  relation: subset
+- key: "CNTR-OS-000040"
+  title: Disable and remove default kubeadmin account
+  hub: identity-and-access-control
+  relation: subset
+- key: "CNTR-OS-000090"
+  title: Enforce least-privilege RBAC and limit cluster-admin
   hub: identity-and-access-control
   relation: equal
-- key: CNTR-OS-000700
-  title: Generate and forward Kubernetes API audit logs
-  hub: audit-and-logging
-  relation: equal
-- key: CNTR-OS-000900
-  title: Encrypt sensitive etcd data at rest
-  hub: secrets-and-cryptography
-  relation: equal
-- key: CNTR-OS-001100
-  title: Prevent privileged and root containers by default
-  hub: configuration-hardening
-  relation: equal
-- key: CNTR-OS-001400
-  title: Enforce network policies isolating workloads
+- key: "CNTR-OS-000100"
+  title: Enforce namespace NetworkPolicies for pod traffic isolation
   hub: network-segmentation
   relation: equal
+- key: "CNTR-OS-000110"
+  title: Enforce namespace isolation and authorized information flow
+  hub: configuration-hardening
+  relation: intersects
+- key: "CNTR-OS-000150"
+  title: Generate Kubernetes API and platform audit logs
+  hub: audit-and-logging
+  relation: equal
+- key: "CNTR-OS-000220"
+  title: Forward audit logs to a central enterprise repository
+  hub: audit-and-logging
+  relation: subset
+- key: "CNTR-OS-000310"
+  title: Protect audit logs and rules with immutable configuration
+  hub: audit-and-logging
+  relation: subset
+- key: "CNTR-OS-000400"
+  title: Disable direct root login and enforce session timeouts
+  hub: configuration-hardening
+  relation: intersects
+- key: "CNTR-OS-000430"
+  title: Support enterprise MFA-capable authentication
+  hub: identity-and-access-control
+  relation: subset
+- key: "CNTR-OS-000510"
+  title: Enforce FIPS 140-2/140-3 validated cryptography
+  hub: secrets-and-cryptography
+  relation: subset
+- key: "CNTR-OS-000740"
+  title: Verify digital signatures on platform patches and OS updates
+  hub: supply-chain-integrity
+  relation: subset
+- key: "CNTR-OS-000760"
+  title: Restrict API and OAuth token maximum lifetime
+  hub: identity-and-access-control
+  relation: subset
+- key: "CNTR-OS-000780"
+  title: Encrypt sensitive etcd cluster data at rest
+  hub: secrets-and-cryptography
+  relation: subset
+- key: "CNTR-OS-000800"
+  title: Apply default namespace ResourceQuotas against DoS
+  hub: configuration-hardening
+  relation: subset
+- key: "CNTR-OS-000890"
+  title: Restrict container image imports to trusted registries
+  hub: supply-chain-integrity
+  relation: subset
+- key: "CNTR-OS-000900"
+  title: Apply runtime and image updates within mandated timelines
+  hub: vulnerability-management
+  relation: intersects
+- key: "CNTR-OS-000910"
+  title: Configure Compliance Operator for continuous monitoring
+  hub: platform-compliance
+  relation: equal
+- key: "CNTR-OS-001010"
+  title: Disable SSH daemon on immutable RHCOS cluster nodes
+  hub: configuration-hardening
+  relation: subset

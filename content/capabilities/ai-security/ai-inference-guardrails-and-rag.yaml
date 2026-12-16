@@ -18,15 +18,16 @@ solution_layers:
     cryptographically attested agent identities, and Service Mesh L7 AuthorizationPolicies restrict exactly
     which APIs an agent can call.
   products: >-
-    OpenShift AI TrustyAI & FMS Guardrails detect PII, toxicity and policy violations in prompts and responses,
-    while Red Hat Connectivity Link (Kuadrant) enforces OIDC auth and rate limiting on MCP tool gateways.
+    OpenShift AI TrustyAI & FMS Guardrails (with Llama Stack Guardrails Orchestrator integration in Tech
+    Preview) detect PII, toxicity and policy violations in prompts and responses, while Red Hat Connectivity
+    Link (Kuadrant) enforces OIDC auth and rate limiting on MCP tool gateways (Tech Preview).
   partners: Specialized AI firewall and red-teaming partners add deeper
     adversarial prompt-injection defenses.
 features:
-  - openshift-ai/trustyai-guardrails
   - ocp/bound-sa-tokens
-  - service-mesh/l7-authorization-policy
   - ztwim/spiffe-workload-identity
+  - service-mesh/l7-authorization-policy
+  - openshift-ai/trustyai-guardrails
   - connectivity-link/mcp-gateway-auth-and-rate-limiting
 hubs:
   - hub: ai-governance
@@ -34,10 +35,6 @@ hubs:
     coverage_note: "Covered: runtime prompt/output safety filtering and RAG access
       boundaries. Still needed: EU AI Act risk classification, human oversight
       governance, and model bias/legal sign-off."
-  - hub: identity-and-access-control
-    coverage: partial
-    coverage_note: "Covered: OIDC/RBAC scoping for AI gateways and RAG tools. Still needed:
-      corporate identity provider, MFA, and human privilege reviews."
 gaps:
   - llm-prompt-injection-advanced
 outcomes:

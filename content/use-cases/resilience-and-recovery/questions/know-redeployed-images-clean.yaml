@@ -2,7 +2,7 @@
 text: How do we know the images we redeploy during recovery are clean?
 answer: >-
   Start with OpenShift's built-in controls (no extra SKU): `allowedRegistries` restricts pulls to approved
-  registries and native per-layer `ClusterImagePolicy` verifies image signatures right on the node before
+  registries and native `ClusterImagePolicy` (Sigstore/public-key manifest signature verification) verifies image signatures right on the node before
   anything starts. Optional add-ons deepen this modularly — RHTAS provides keyless enterprise signing, Conforma
   validates build attestations against policy, and RHACS enforces deploy-time CVE and signature gates — while
   keeping CI pipelines and signing keys clean remains a critical customer governance process.

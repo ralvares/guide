@@ -14,7 +14,7 @@ hubs:
       Standardizes admission enforcement across every cluster in the fleet using native Kubernetes validation
       policies alongside centrally managed Gatekeeper constraints and RHACS admission rules.
 outcomes:
-  risk: Guarantees uniform admission guardrails across every cluster in the fleet.
+  risk: Enforces uniform admission guardrails across every cluster in the fleet.
   metric: 100% of production clusters enforcing central admission constraints.
   effort: Managed centrally from ACM hub and ACS Central.
   money: Eliminates per-cluster admission policy drift.

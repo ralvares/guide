@@ -2,7 +2,7 @@
 text: What exactly do I hand the auditor?
 answer: >-
   Start with what is included in OpenShift: API audit logs and the included Compliance Operator (no extra SKU)
-  export scheduled CIS, NIST, PCI, and STIG scan results automatically. If you also run optional Red Hat
+  produce scheduled CIS, NIST, PCI, and STIG scan results (ARF/XCCDF reports) ready to extract for auditors. If you also run optional Red Hat
   Advanced Cluster Security (RHACS) or Red Hat Advanced Cluster Management (RHACM), they add exportable
   container CVE trend reports and multi-cluster fleet compliance summaries. Organizational policies, change
   approvals, and formal certification still stay with your GRC team and auditor.

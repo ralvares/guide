@@ -3,7 +3,6 @@ term: Authentication vs. Authorization (AuthN vs. AuthZ)
 aliases:
   - AuthN
   - AuthZ
-  - RBAC
 category: fundamentals
 definition: >-
   Authentication proves WHO you are (SSO, MFA, cryptographic badge). Authorization decides WHAT you are
@@ -15,5 +14,6 @@ see_also:
   - least-privilege
   - zero-trust
   - spiffe
+  - rbac-vs-abac
 owner: ralvares
 status: draft

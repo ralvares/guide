@@ -10,9 +10,10 @@ capabilities:
   - investigation-trail
   - runtime-threat-detection
 intent: how-to-roll-out
-say_it_like_this: Your SOC keeps its existing SIEM — OpenShift forwards cluster
-  audit and network logs natively, and RHACS optionally streams rich container
-  runtime alerts into the same dashboard.
+say_it_like_this: Your SOC keeps its existing SIEM — included OpenShift Logging
+  and Network Observability forward cluster audit and network logs once
+  configured, and optional RHACS streams rich container runtime alerts into the
+  same dashboard.
 variants:
   - send acs alerts to splunk siem
   - mitre attack containers mapping

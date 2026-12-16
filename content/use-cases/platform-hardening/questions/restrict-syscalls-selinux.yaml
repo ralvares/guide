@@ -1,9 +1,11 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Can we restrict system calls and SELinux further for high-risk apps?
-answer: OpenShift applies SELinux isolation and default seccomp profiles
-  automatically to every container out of the box. When you need even tighter
-  app-specific profiles, the included Security Profiles Operator (no extra SKU)
-  records and enforces tailored seccomp and SELinux rules automatically.
+answer: >-
+  OpenShift applies SELinux isolation and the `RuntimeDefault` seccomp profile
+  by default to every container under the `restricted-v2` SCC. When you need
+  even tighter app-specific profiles, you can opt in to the included Security
+  Profiles Operator (no extra SKU) to record, review, and enforce custom seccomp
+  and SELinux rules for high-risk workloads.
 capabilities:
   - workload-restriction-profiles
 intent: how-it-works

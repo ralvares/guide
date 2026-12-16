@@ -9,10 +9,11 @@ primer: >-
   until a production outage hits at 2 a.m.
 
 
-  OpenShift solves both cleanly: **lock the filing cabinet** (etcd encryption at
-  rest), **keep your existing enterprise vault as the single source of truth**
-  (External Secrets or CSI ephemeral mounts so secrets never sit in Git), and
-  **put certificate renewal on autopilot** (cert-manager).
+  A modern container platform solves both cleanly: **lock the filing cabinet**
+  (encrypted cluster secret storage at rest), **keep your existing enterprise
+  vault as the single source of truth** (external vault synchronization or
+  ephemeral memory mounts so secrets never sit in Git), and **put certificate
+  renewal on autopilot** (automated certificate lifecycle management).
 featured_for:
   - fsi
   - telco
@@ -88,8 +89,7 @@ objections:
       - platform-engineer
     reply: Keep your existing vault as the single source of truth. OpenShift
       includes External Secrets Operator and Secrets Store CSI Driver at no
-      extra cost to sync and rotate secrets directly from your vault
-      automatically.
+      extra cost to sync and refresh rotated secrets directly from your vault.
   - they_say: Do we need to buy an add-on just to automate TLS certificates?
     audiences:
       - platform-engineer

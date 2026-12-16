@@ -5,6 +5,7 @@ answer: Included OpenShift Pipelines (with Tekton Chains) captures build provena
   SLSA checks) as an automated gate before promoting a release.
 capabilities:
   - policy-gate-on-promotion
+  - signing-and-provenance
 intent: compliance
 say_it_like_this: Included OpenShift Pipelines records how every artifact was built, and optional Red Hat Conforma
   acts as an automated quality inspector before production — no signed provenance and passing policy checks, no

@@ -1,14 +1,24 @@
 # yaml-language-server: $schema=../../../../schemas/regulation.schema.json
 name: Qatar National Information Assurance (NIA) Policy
 aliases:
+  - NIA
   - Qatar NIA
+  - NCSA
+  - Qatar NCSA
 countries:
   - qa
+kind: national-standard
+summary: >-
+  Qatar National Information Assurance (NIA) Policy published by the National Cyber Security Agency
+  (NCSA) setting cybersecurity governance and technical protection baselines for government and
+  Critical Information Infrastructure entities.
+enforcement_note: In force for Qatar government and Critical Information Infrastructure (CII) sectors
 segments:
   - public-sector
   - fsi
   - energy-and-utilities
   - telco
+  - healthcare
 hubs:
   - identity-and-access-control
   - network-segmentation
@@ -17,6 +27,10 @@ hubs:
   - resilience-and-recovery
   - digital-sovereignty
   - vulnerability-management
+  - secrets-and-cryptography
+  - runtime-threat-detection
+  - asset-inventory
+  - platform-compliance
 resolution: process
 url: https://ncsa.gov.qa/
 owner: ralvares

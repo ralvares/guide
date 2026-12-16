@@ -12,12 +12,10 @@ audiences:
 minutes: 5
 environment:
   needs: Any OpenShift 4.x or 5.0 cluster with cluster-admin read access.
-setup:
-  - Log in to the cluster with `oc login` and open a terminal or the OpenShift Console.
 steps:
   - say: Let's verify that data stored inside Kubernetes etcd — including all Secrets and ConfigMaps — is encrypted at rest.
     do: oc get apiserver cluster -o jsonpath='{.spec.encryption.type}'; echo ""
-    show: Output displays `aesgcm` or `aescbc` (or `kms` when backed by an external KMS/HSM).
+    show: Output displays `aesgcm` or `aescbc` (external KMS/HSM applies to cloud-encrypted volumes or External Secrets Operator / Secrets Store CSI).
     expect: Encryption type returned immediately (non-empty when etcd encryption is enabled).
   - say: Next, check cluster-wide TLS policies protecting data moving into and across the cluster.
     do: oc get ingresscontroller default -n openshift-ingress-operator -o jsonpath='{.spec.tlsSecurityProfile.type}'; echo ""
@@ -26,16 +24,17 @@ steps:
   - say: For node-to-node traffic and physical disk protection, OpenShift combines OVN-Kubernetes IPsec (or Service Mesh mTLS) with RHCOS LUKS disk encryption tied to TPM2 or NBDE Tang.
     do: |
       oc get network.operator.openshift.io cluster -o jsonpath='{.spec.defaultNetwork.ovnKubernetesConfig.ipsecConfig}'; echo ""
-      oc get machineconfig | grep -i luks
+      oc get machineconfig -o yaml | grep -iE 'luks|tang|tpm2' | head -n 10
     show: Shows IPsec encryption configuration protecting pod-to-pod/node-to-node traffic and MachineConfigs enabling RHCOS LUKS disk encryption.
     expect: IPsec mode (or Service Mesh mTLS PeerAuthentication STRICT) and LUKS MachineConfig entries displayed.
 proof: OpenShift verifies encryption both at rest (etcd + RHCOS LUKS) and in transit (TLS profiles, OVN-Kubernetes IPsec, Service Mesh mTLS) with auditable cluster API state.
 if_it_fails:
-  - If `spec.encryption.type` is blank on a lab cluster, explain how enabling `aesgcm` or KMS encryption is a single declarative `APIServer` configuration change with zero application code impact.
+  - If `spec.encryption.type` is blank on a lab cluster, explain how enabling `aesgcm` or `aescbc` encryption is a single declarative `APIServer` configuration change with zero application code impact (external KMS/HSM applies to cloud-encrypted volumes or External Secrets Operator / Secrets Store CSI).
   - If `spec.tlsSecurityProfile.type` prints blank, clarify that OpenShift enforces the `Intermediate` TLS profile (TLS 1.2+) by default when no custom override is set.
   - If no LUKS MachineConfig appears on a cloud lab cluster, explain that RHCOS LUKS/NBDE is configured at install time via MachineConfig or backed by cloud KMS-encrypted node volumes.
-cleanup:
-  - Read-only verification — no cleanup required.
 evidence: API outputs showing etcd encryption type, IngressController TLS security profile, and OVN-Kubernetes IPsec configuration.
+sources:
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/index
 owner: ralvares
 status: draft

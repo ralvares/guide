@@ -2,6 +2,7 @@
 name: Signature verification at admission
 concept: Block unsigned or tampered container images automatically at Kubernetes admission before pods can schedule.
 features:
+  - ocp/cluster-image-policy
   - rhacs/signature-verification
 hubs:
   - hub: supply-chain-integrity
@@ -12,7 +13,7 @@ hubs:
 outcomes:
   risk: Prevents unauthorized or tampered images from ever running in production clusters.
   metric: Zero unsigned images admitted to production namespaces.
-  effort: Policy-driven verification in ACS admission controller and roxctl.
+  effort: Native ClusterImagePolicy / ImagePolicy in OpenShift, optionally extended with RHACS admission policies and roxctl.
   money: Replaces manual image approval gates.
 mitigates:
   - T1610
@@ -21,11 +22,14 @@ labs:
   - shift-left-cicd-scanning-signing
 owner: ralvares
 status: draft
-delivery_mode: product
+delivery_mode: hybrid
 solution_layers:
   process: >-
     Require every production release pipeline to sign images and maintain a formal exception process for
     third-party vendor images.
+  platform: >-
+    OpenShift enforces native Sigstore and public-key OCI manifest signature verification directly in CRI-O on
+    image pull via ClusterImagePolicy and namespace-scoped ImagePolicy with zero extra add-on licenses.
   products: >-
-    RHACS Admission Controller verifies Cosign/Sigstore signatures at deploy time and blocks unsigned or
-    tampered images before pods start.
+    Optional RHACS Admission Controller adds centralized multi-cluster Cosign/Sigstore signature verification
+    policies, alerting, and combined CVE + signature deploy-time gates.

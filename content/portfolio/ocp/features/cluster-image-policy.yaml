@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Native image signature verification (ClusterImagePolicy & ImagePolicy)
+summary: >-
+  Verifies Sigstore and public-key cryptographic signatures on OCI container image manifests directly
+  in CRI-O at pull time via cluster-scoped ClusterImagePolicy or namespace-scoped ImagePolicy,
+  blocking unsigned or tampered images with zero extra add-on licenses.
+stages:
+  - deploy
+  - platform
+maturity: ga
+since: "4.20"
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+owner: ralvares
+status: draft

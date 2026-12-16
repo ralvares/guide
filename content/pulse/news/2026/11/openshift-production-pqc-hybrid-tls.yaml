@@ -37,7 +37,7 @@ answer_with:
     - sbom-management
 talk_track_30s: >-
   Post-quantum protection on OpenShift is not a future slide: starting in OpenShift 4.22 (and OpenShift 5.0),
-  built-in TLS 1.3 traffic automatically negotiates NIST FIPS 203 hybrid key exchange (`X25519MLKEM768`),
+  built-in TLS 1.3 traffic automatically negotiates NIST FIPS 203 hybrid key exchange (X25519MLKEM768),
   while legacy TLS 1.2 falls back to classical algorithms until upgraded. Separately, optional Red Hat
   Trusted Profile Analyzer (RHTPA) 3.2 audits your software supply chain for legacy algorithms so you can
   plan your European PQC transition calmly.

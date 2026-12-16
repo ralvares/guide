@@ -1,49 +1,127 @@
 # yaml-language-server: $schema=../../../../schemas/controls.schema.json
-- key: A.5.9
-  title: Inventory of information and other associated assets
+- key: "A.5.1"
+  title: Organizational information security policies
+  hub: platform-compliance
+  relation: intersects
+  resolution: process
+  resolution_note: Management-approved security policies are organizational ISMS responsibilities.
+- key: "A.5.7"
+  title: Threat intelligence collection and triage
+  hub: runtime-threat-detection
+  relation: intersects
+  resolution: process
+  resolution_note: Threat intelligence collection, sharing (ISAC/feeds), and SOC analysis are organizational security operations processes.
+- key: "A.5.9"
+  title: Asset and software inventory tracking
   hub: asset-inventory
   relation: intersects
-- key: A.5.15
-  title: Access control
+- key: "A.5.15"
+  title: Role-based access control enforcement
   hub: identity-and-access-control
   relation: intersects
-- key: A.5.30
-  title: ICT readiness for business continuity
+- key: "A.5.17"
+  title: Credential, secret, and token lifecycle handling
+  hub: secrets-and-cryptography
+  relation: intersects
+- key: "A.5.19"
+  title: Supplier and software vendor risk governance
+  hub: supply-chain-integrity
+  relation: intersects
+  resolution: process
+  resolution_note: Supplier contracts, SLAs, and third-party risk reviews are organizational procurement/GRC duties.
+- key: "A.5.23"
+  title: Cloud platform shared-responsibility security
+  hub: multi-cluster-governance
+  relation: intersects
+  resolution: process
+  resolution_note: Cloud acquisition, shared-responsibility governance, and exit management are customer governance responsibilities supported technically by fleet policies.
+- key: "A.5.24"
+  title: Security incident response planning and readiness
+  hub: runtime-threat-detection
+  relation: intersects
+  resolution: process
+  resolution_note: Incident management procedures, roles, and escalation workflows are customer IR responsibilities.
+- key: "A.5.30"
+  title: Platform resilience and continuity readiness
   hub: resilience-and-recovery
   relation: intersects
-- key: A.8.8
-  title: Management of technical vulnerabilities
+  resolution: process
+  resolution_note: Business continuity objectives, RTO/RPO targets, and recovery exercises are customer-owned, supported by OpenShift GitOps and OADP.
+- key: "A.5.36"
+  title: Continuous compliance checking against security policies
+  hub: platform-compliance
+  relation: equal
+- key: "A.8.1"
+  title: Endpoint and operator workstation security
+  hub: configuration-hardening
+  relation: intersects
+  resolution: process
+  resolution_note: End-user laptops and admin workstations are managed via enterprise MDM/EDR outside OpenShift.
+- key: "A.8.2"
+  title: Privileged administrative access restriction
+  hub: identity-and-access-control
+  relation: subset
+- key: "A.8.5"
+  title: Strong authentication and MFA enforcement
+  hub: identity-and-access-control
+  relation: subset
+- key: "A.8.7"
+  title: Malware and unauthorized runtime execution defense
+  hub: runtime-threat-detection
+  relation: intersects
+- key: "A.8.8"
+  title: Technical vulnerability discovery and patching
   hub: vulnerability-management
   relation: equal
-- key: A.8.9
-  title: Configuration management
+- key: "A.8.9"
+  title: Baseline hardening and drift management
   hub: configuration-hardening
   relation: equal
-- key: A.8.13
-  title: Information backup
-  hub: resilience-and-recovery
-  relation: equal
-- key: A.8.15
-  title: Logging
-  hub: audit-and-logging
-  relation: equal
-- key: A.8.16
-  title: Monitoring activities
-  hub: runtime-threat-detection
-  relation: equal
-- key: A.8.20
-  title: Networks security
+- key: "A.8.12"
+  title: Data leakage and exfiltration prevention
   hub: network-segmentation
   relation: intersects
-- key: A.8.22
-  title: Segregation of networks
+  resolution: process
+  resolution_note: Enterprise Data Loss Prevention (DLP) across endpoints, email, and application data sits outside OpenShift; platform egress controls provide network-level boundary restriction only.
+- key: "A.8.13"
+  title: Control-plane and workload data backups
+  hub: resilience-and-recovery
+  relation: subset
+- key: "A.8.15"
+  title: Audit and security event logging
+  hub: audit-and-logging
+  relation: equal
+- key: "A.8.16"
+  title: Continuous runtime and anomaly monitoring
+  hub: runtime-threat-detection
+  relation: intersects
+- key: "A.8.20"
+  title: Network boundary and traffic protection
+  hub: network-segmentation
+  relation: intersects
+- key: "A.8.22"
+  title: Network segmentation and tenant isolation
   hub: network-segmentation
   relation: equal
-- key: A.8.24
-  title: Use of cryptography
+- key: "A.8.24"
+  title: Cryptographic protection and key lifecycle
   hub: secrets-and-cryptography
   relation: equal
-- key: A.8.25
-  title: Secure development life cycle
+- key: "A.8.25"
+  title: Secure build and release lifecycle
   hub: supply-chain-integrity
+  relation: intersects
+- key: "A.8.28"
+  title: Secure coding and pipeline policy checks
+  hub: supply-chain-integrity
+  relation: intersects
+  resolution: process
+  resolution_note: Secure coding standards, peer code review, and SAST/DAST scanning are customer engineering processes complemented by Conforma/pipeline policy gates.
+- key: "A.8.31"
+  title: Isolation of dev, test, and production environments
+  hub: network-segmentation
+  relation: intersects
+- key: "A.8.32"
+  title: Controlled configuration and release change management
+  hub: multi-cluster-governance
   relation: intersects

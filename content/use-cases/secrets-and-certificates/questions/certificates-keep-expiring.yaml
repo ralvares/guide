@@ -2,7 +2,7 @@
 text: Certificates keep expiring and breaking production. How do we stop that?
 answer: Built-in OpenShift automatically rotates internal cluster and service-CA certificates natively, while the
   included cert-manager Operator (no extra license) automates issuing and renewing application and external TLS
-  certificates from Let's Encrypt/ACME, HashiCorp Vault, Venafi, or enterprise CAs (including Red Hat Certificate System)
+  certificates from Let's Encrypt/ACME, HashiCorp Vault, Venafi, or enterprise CAs (including optional Red Hat Certificate System)
   well before expiry.
 capabilities:
   - certificate-lifecycle-automation

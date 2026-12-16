@@ -16,13 +16,11 @@ proof: >-
 steps:
   - say: Let us try deploying an unverified model image pulled directly without a signature.
     do: oc create deployment unsigned-model --image=quay.io/<org>/llm-modelcar:unsigned -n ai-prod
-    show: RHACS Admission Controller rejects the pod because no valid RHTAS/Sigstore signature matches the policy.
+    show: RHACS Admission Controller rejects the Deployment because no valid RHTAS/Sigstore signature matches the policy.
     expect: Shadow or tampered AI models cannot silently start in production.
   - say: Now deploy the approved, signed ModelCar tracked in OpenShift AI Model Registry.
-    do: |
-      oc create deployment signed-model --image=quay.io/<org>/llm-modelcar@sha256:<digest> -n ai-prod
-      OpenShift AI Console → Model Registry → select approved model version
-    show: The pod starts cleanly with a verified provenance trail.
+    do: oc create deployment signed-model --image=quay.io/<org>/llm-modelcar@sha256:<digest> -n ai-prod
+    show: The pod starts cleanly; inspect OpenShift AI Console → Model Registry → approved model version to confirm its verified provenance trail.
     expect: Auditors and security teams have end-to-end lineage for every running model.
   - say: Finally, send a test prompt containing sample sensitive PII to the inference endpoint.
     do: >-
@@ -33,8 +31,10 @@ steps:
 if_it_fails:
   - "Unsigned ModelCar is admitted: verify the RHACS image signature policy is set to Enforce on the `ai-prod` namespace."
   - "Guardrails endpoint unreachable: verify the `GuardrailsOrchestrator` CR and detector pods are Ready in the AI serving namespace."
+evidence: RHACS admission denial event, Model Registry signed provenance record, and Guardrails detection log.
 sources:
   - https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest
   - https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/latest
+  - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
 owner: ralvares
 status: draft

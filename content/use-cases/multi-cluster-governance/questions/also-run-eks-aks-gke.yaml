@@ -11,8 +11,8 @@ capabilities:
 intent: comparison
 say_it_like_this: >-
   Optional RHACS watches workloads across OpenShift, EKS, AKS, and GKE from one screen, and optional RHACM can
-  govern their cluster policies — while staying honest that OpenShift-native controls like RHCOS and Compliance
-  Operator do not run on managed cloud Kubernetes, and cloud IAM/VPC posture stays with your cloud provider and CSPM.
+  govern their cluster policies — while staying honest that OpenShift-native controls like immutable host OS (RHCOS) and Compliance
+  Operator do not run on managed cloud Kubernetes, and cloud IAM/VPC posture stays with your cloud provider and cloud posture tool (CSPM).
 variants:
   - rhacs on eks aks gke
   - multi cloud kubernetes security

@@ -2,16 +2,18 @@
 text: Is traffic between services encrypted?
 answer: Both built-in OVN-Kubernetes IPsec (node-to-node encryption) and the
   included OpenShift Service Mesh mutual TLS (pod-to-pod encryption) are opt-in
-  capabilities included with OpenShift at no extra SKU once enabled, and the
-  included Network Observability Operator verifies which live flows are
-  encrypted.
+  capabilities included with OpenShift at no extra SKU once enabled, and
+  included Network Observability (with eBPF IPsec tracking enabled) verifies
+  IPsec flows while Service Mesh observability confirms pod-to-pod mTLS.
 capabilities:
   - encryption-in-transit
+  - network-flow-map
 intent: how-it-works
 say_it_like_this: Once you enable them, built-in OVN-Kubernetes IPsec locks
   the highway between servers and included OpenShift Service Mesh mTLS locks the
-  private conversation between apps — both included at no extra SKU, with
-  included Network Observability proving flows are encrypted.
+  private conversation between apps — both included at no extra SKU, and
+  included Network Observability (with eBPF IPsec tracking enabled) verifies
+  IPsec flows while Service Mesh observability confirms pod-to-pod mTLS.
 variants:
   - east west encryption mtls ipsec
   - encrypt pod to pod traffic

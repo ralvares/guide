@@ -4,6 +4,14 @@ aliases:
   - EU AI Act
   - AI Act
   - Regulation (EU) 2024/1689
+kind: binding-regulation
+summary: >-
+  Risk-based EU law governing AI systems and GPAI models. Per Red Hat's positioning, OpenShift and
+  OpenShift AI act as infrastructure platforms — legal risk classification, data governance, and
+  high-risk conformity obligations apply to how the customer designs and deploys its AI systems.
+enforcement_note: >-
+  Entered into force 2024-08-01 · Prohibited AI & AI literacy: 2025-02-02 · GPAI rules: 2025-08-02
+  · High-risk Annex III: 2026-08-02 · Annex I embedded AI: 2027-08-02
 segments:
   - fsi
   - healthcare
@@ -16,6 +24,9 @@ hubs:
   - supply-chain-integrity
   - audit-and-logging
   - identity-and-access-control
+  - configuration-hardening
+  - runtime-threat-detection
+  - resilience-and-recovery
 resolution: process
 in_force: '2026-08-02'
 url: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32024R1689

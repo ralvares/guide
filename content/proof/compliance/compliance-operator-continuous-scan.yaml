@@ -31,5 +31,7 @@ if_it_fails:
   - "No profiles appear: verify the Compliance Operator `ProfileBundle` pods (`ocp4` and `rhcos4`) are Ready in `openshift-compliance`."
   - "No ComplianceSuite results yet: trigger a scan with a `ScanSettingBinding` or wait 2–3 minutes for the initial scan pod to complete."
 evidence: ComplianceSuite results and raw ARF/OpenSCAP scan reports.
+sources:
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/compliance-operator
 owner: ralvares
 status: draft

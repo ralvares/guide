@@ -14,9 +14,10 @@ capabilities:
 intent: how-to-roll-out
 why_they_ask: GPUs are expensive, so organizations want multi-tenant sharing without cross-team data exposure.
 say_it_like_this: >-
-  Match isolation to data sensitivity: built-in OpenShift RBAC, SCCs, UDN, dedicated GPU node pools, and Hosted
-  Control Planes are GA today for team and regulated boundaries, while Confidential GPUs (Tech Preview) add
-  hardware memory isolation on supported TEE CPU/GPU hardware.
+  Match isolation to data sensitivity: built-in OpenShift RBAC, non-root SCCs, User-Defined Networks, dedicated
+  GPU node pools, and Hosted Control Planes are GA today for team and regulated boundaries, while optional
+  OpenShift AI Confidential GPUs (Tech Preview) add hardware memory isolation on supported confidential CPU/GPU
+  hardware.
 variants:
   - multi-tenant GPU security OpenShift
   - isolate AI workloads between teams

@@ -26,7 +26,9 @@ segment_notes:
     PCI DSS 4.0.1 and DORA demand continuous evidence, not point-in-time audit prep. Start with the included
     OpenShift Compliance Operator (no extra SKU) for scheduled platform and node checks, then optionally layer
     RHACS for workload compliance and RHACM for multi-cluster rollups.
-  public-sector: Highlight built-in DISA STIG V2R6, NIST 800-53 Moderate/High and BSI IT-Grundschutz profiles.
+  public-sector: >-
+    Highlight the included Compliance Operator's DISA STIG V2R6, NIST 800-53 Moderate/High, and BSI
+    IT-Grundschutz profiles.
 story:
   headline: Move from annual screenshot scrambles to continuous, multi-framework audit readiness.
   today: >-

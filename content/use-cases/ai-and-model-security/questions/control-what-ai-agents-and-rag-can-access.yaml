@@ -1,11 +1,13 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we stop an AI agent or RAG pipeline from accessing data or APIs it should not touch?
 answer: >-
-  Never give AI agents blanket admin keys. Use OpenShift's included Zero Trust Workload Identity Manager (ZTWIM
-  / SPIFFE) and included Service Mesh (no extra SKU) to give each agent a short-lived cryptographic identity
-  and restrict which downstream APIs it may call via L7 AuthorizationPolicies, while enforcing document-level
-  RAG authorization inside your RAG/vector-DB application against your corporate IdP and requiring human
-  approval for high-impact actions.
+  Never give AI agents blanket admin keys. Start with built-in OpenShift short-lived Bound ServiceAccount Tokens
+  (no extra SKU), then layer OpenShift's included Zero Trust Workload Identity Manager (ZTWIM / SPIFFE) and
+  included Service Mesh (no extra SKU) to give each agent a short-lived cryptographic identity and restrict which
+  downstream APIs it may call via L7 AuthorizationPolicies, with optional Red Hat Connectivity Link (Kuadrant)
+  MCP Gateway (Tech Preview) adding per-tool MCP authorization — while enforcing document-level RAG authorization
+  inside your RAG/vector-DB application against your corporate IdP and requiring human approval for high-impact
+  actions.
 capabilities:
   - workload-identity
   - ai-inference-guardrails-and-rag
@@ -15,9 +17,10 @@ why_they_ask: >-
   Agentic AI workflows with MCP tools can execute real actions across enterprise APIs if permissions are too
   broad.
 say_it_like_this: >-
-  Treat every AI agent like a junior contractor: OpenShift's included ZTWIM and Service Mesh give it a
-  short-lived badge and restrict which APIs it can call at Layer 7, while your RAG app and corporate IdP
-  enforce document-level permissions and humans approve risky actions.
+  Treat every AI agent like a junior contractor: built-in short-lived workload tokens, OpenShift's included Zero
+  Trust Workload Identity Manager and Service Mesh (plus optional Connectivity Link MCP Gateway, Tech Preview,
+  for tool-level checks) restrict which APIs it can call, while your RAG app and corporate identity provider
+  enforce document permissions and humans approve risky actions.
 variants:
   - agentic AI security least privilege
   - MCP tool security OpenShift

@@ -39,6 +39,7 @@ steps:
 if_it_fails:
   - "`registrySources` is empty on a connected lab cluster: walk through the `Image` cluster config YAML to show how `allowedRegistries` locks pulls to the local mirror."
   - "`ClusterLogForwarder` not found: verify the Red Hat OpenShift Logging Operator is installed and configured."
+evidence: Image registrySources configuration, Insights Disabled condition, ClusterLogForwarder outputs, and RHACS Offline Mode status.
 sources:
   - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/disconnected_environments/index
   - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/configuration/enable-offline-mode

@@ -34,7 +34,9 @@ hubs:
     coverage: full
     coverage_note: >-
       Operates OpenShift upgrades, private Quay registries, offline RHACS scanning, and private Sigstore
-      signing completely air-gapped with zero outbound internet dependencies.
+      signing completely air-gapped with zero outbound internet dependencies; physical datacenter security,
+      national operator clearance, and legal jurisdiction guarantees remain the customer's and hosting
+      provider's responsibility.
   - hub: resilience-and-recovery
     coverage: partial
     coverage_note: "Covered: keeping clusters, updates, registries, and security feeds
@@ -42,7 +44,7 @@ hubs:
       multi-site failover, and incident recovery drills."
 outcomes:
   risk: >-
-    Guarantees mission-critical systems keep operating, patching and enforcing
+    Enables mission-critical systems to keep operating, patching and enforcing
     security even if external internet links are severed.
   metric: >-
     Zero outbound internet connections required for cluster upgrades, image

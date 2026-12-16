@@ -5,6 +5,7 @@ answer: Start with included OpenShift Pipelines and OpenShift GitOps templates t
   golden-path templates so the fastest path for developers is automatically the secure path.
 capabilities:
   - golden-paths
+  - signing-and-provenance
 intent: how-to-roll-out
 say_it_like_this: Included OpenShift Pipelines and OpenShift GitOps automate the security checks behind the scenes,
   and optional Red Hat Developer Hub wraps them in self-service templates — far faster than waiting two weeks for a manual

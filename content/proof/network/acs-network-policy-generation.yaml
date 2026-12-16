@@ -30,5 +30,7 @@ if_it_fails:
   - "No traffic edges appear in ACS Network Graph: send a couple of live requests between pods in the demo namespace and wait 30 seconds for Collector flow aggregation."
   - "Observe → Network Traffic tab missing: confirm the Network Observability Operator and `FlowCollector` CR are installed."
 evidence: ACS Network Graph baseline export and NetObserv policy drop telemetry.
+sources:
+  - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
 owner: ralvares
 status: draft

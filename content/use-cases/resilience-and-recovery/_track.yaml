@@ -12,8 +12,8 @@ primer: >-
   **version control with GitOps automation** so you can stamp out a fresh, clean
   cluster rapidly; the stateful data that cannot be rebuilt lives safely in
   **off-cluster application backups and control-plane snapshots** outside the
-  attacker's reach; and **cryptographic image signature checks** guarantee only
-  clean software starts during recovery.
+  attacker's reach; and **cryptographic image signature checks** verify only
+  untrampered, trusted software starts during recovery.
 featured_for:
   - fsi
   - healthcare
@@ -75,7 +75,7 @@ objections:
       - it-director
     reply: Kubernetes restarts crashed pods, not deleted databases or corrupted etcd
       state. OpenShift includes OADP (Velero-based backup/restore) and OpenShift
-      GitOps out of the box to recover both persistent data and cluster
+      GitOps at no extra SKU to recover both persistent data and cluster
       configuration cleanly.
   - they_say: We already use Veeam / Portworx / Rubrik for enterprise backups — does
       OpenShift force us to replace it?

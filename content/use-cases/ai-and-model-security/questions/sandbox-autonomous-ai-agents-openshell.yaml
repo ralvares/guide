@@ -5,15 +5,15 @@ answer: >-
   code, PRs, or emails. Layer OS-enforced isolation on OpenShift: run containers non-root with default-deny
   AdminNetworkPolicies (built in), isolate untrusted AI-generated code in dedicated Kata VM kernels via
   OpenShift Sandboxed Containers (included operator), and wrap the agent process with OpenShell (Developer
-  Preview in OpenShift AI 3.5 — Linux Landlock LSM, seccomp, and default-deny outbound proxies).
+  Preview in optional OpenShift AI 3.5 — Linux Landlock LSM, seccomp, and default-deny outbound proxies).
 capabilities:
   - agent-sandboxing-and-mcp-security
 intent: whats-new
 say_it_like_this: >-
-  Prompt filters are polite reminders that a clever prompt can talk around — OpenShift Sandboxed Containers
-  (Kata) and OpenShell (Dev Preview in OpenShift AI 3.5) put a locked steel exoskeleton around autonomous AI
-  agents at the operating system level so they cannot talk their way out of the sandbox or quietly steal
-  secrets.
+  Prompt filters are polite reminders that a clever prompt can talk around — included OpenShift Sandboxed
+  Containers (Kata) and OpenShell (Dev Preview in optional OpenShift AI 3.5) put a locked steel exoskeleton
+  around autonomous AI agents at the operating system level so they cannot talk their way out of the sandbox or
+  quietly steal secrets.
 variants:
   - openshell ai agent sandbox openshift ai 3.5
   - indirect prompt injection autonomous coding agents
@@ -22,7 +22,7 @@ difficulty: intermediate
 audiences:
   ciso: >-
     Position layered agent defense honestly: OpenShift SCCs, NetworkPolicies, and Kata Sandboxed Containers are
-    GA today to contain blast radius, while OpenShell agent sandboxing is Developer Preview in OpenShift AI 3.5
-    for kernel-level tool-call and proxy containment.
+    GA today to contain blast radius, while OpenShell agent sandboxing is Developer Preview in optional OpenShift
+    AI 3.5 for kernel-level tool-call and proxy containment.
 owner: ralvares
 status: draft

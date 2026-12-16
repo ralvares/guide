@@ -135,10 +135,11 @@ objections:
     audiences:
       - risk-compliance
       - security-architect
-    reply: No — disconnected installations disable external telemetry completely,
-      and connected clusters let you opt out of Telemetry and Insights cleanly
-      while keeping all logs and metrics strictly inside your local OpenShift
-      Logging stack.
+    reply: >-
+      No — disconnected networks block external calls and removing the
+      cloud.openshift.com pull-secret entry disables Telemetry and Insights
+      cleanly on any cluster, keeping logs in included OpenShift Logging (or
+      your local SIEM) and metrics in built-in cluster monitoring.
 owner: ralvares
 status: draft
 category: sovereignty-resilience-ai

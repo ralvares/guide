@@ -2,7 +2,8 @@
 text: How does this help with the EU AI Act, and where are the honest limits of platform tooling?
 answer: >-
   Built-in OpenShift controls (API audit logs, RBAC, OIDC, and included OpenShift Logging — no extra SKU)
-  provide tamper-evident access and activity records, while optional OpenShift AI and supply-chain add-ons
+  provide detailed access and activity audit trails (which you forward off-cluster to immutable SIEM/WORM storage
+  for tamper-evidence), while optional OpenShift AI and supply-chain add-ons
   (RHTAS, Quay, RHACS) add model lineage, signed ModelCar provenance, and runtime guardrails. Stay honest about
   the limits: AI risk classification, dataset legality, human oversight governance, and ongoing red-teaming
   remain organizational processes — and no guardrail alone guarantees 100% prompt-injection immunity.

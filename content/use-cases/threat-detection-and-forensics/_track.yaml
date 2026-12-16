@@ -41,8 +41,9 @@ story:
     responders cannot reconstruct what happened.
   after: >-
     Built-in OpenShift hardening (immutable RHCOS, non-root SCCs, and API audit
-    logs) plus included OpenShift Logging and Network Observability give
-    tamper-evident telemetry out of the box — while optional RHACS adds
+    logs) plus included OpenShift Logging and Network Observability stream
+    cluster audit and network telemetry off-cluster to your SIEM at no extra SKU
+    — while optional RHACS adds
     container process baselines, runtime containment, and MITRE-mapped alerts
     into your existing SIEM.
 discovery:

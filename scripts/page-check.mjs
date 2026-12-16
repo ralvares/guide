@@ -126,8 +126,10 @@ async function runPageChecks() {
       { hash: '#/topic/post-quantum-readiness', expect: 'Post-quantum readiness', a11y: false },
       { hash: '#/frameworks', expect: 'PCI DSS v4.0.1', a11y: true },
       { hash: '#/framework/pci-dss-4', expect: '6.3', a11y: false },
-      { hash: '#/control/pci-dss-4/6.3', expect: 'The same requirement elsewhere', a11y: false },
-      { hash: '#/regulation/eu/dora', expect: 'Digital Operational Resilience Act', a11y: false },
+      { hash: '#/control/pci-dss-4/6.3', expect: 'Related controls & regulations in this control hub', a11y: true },
+      { hash: '#/control/nist-800-53-r5/AT-2', expect: 'Organizational / procedural control', a11y: true },
+      { hash: '#/regulation/eu/dora', expect: 'Digital Operational Resilience Act', a11y: true },
+      { hash: '#/regulation/eu/gdpr', expect: 'General Data Protection Regulation', a11y: false },
       { hash: '#/capability/risk-based-prioritization', expect: 'Risk-based prioritization', a11y: false },
       { hash: '#/product/rhacs', expect: 'Red Hat Advanced Cluster Security', a11y: false },
       { hash: '#/feature/rhacs/risk-ranking', expect: 'Risk ranking across deployments', a11y: false },
@@ -162,7 +164,7 @@ async function runPageChecks() {
     await cleanPage.getByRole('tab', { name: 'For your audience' }).click();
     await cleanPage.locator('#aud-ciso').click();
     await cleanPage.waitForFunction(
-      () => document.body.innerText.includes('You get a short, ranked risk queue instead of thousands of raw findings'),
+      () => document.body.innerText.includes('short, ranked risk queue'),
       null,
       { timeout: 10000 },
     );

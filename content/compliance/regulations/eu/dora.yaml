@@ -3,6 +3,13 @@ name: Digital Operational Resilience Act (DORA)
 aliases:
   - DORA
   - Regulation (EU) 2022/2554
+kind: binding-regulation
+summary: >-
+  Directly applicable EU financial-sector regulation mandating ICT risk management, asset
+  inventories, resilience testing, third-party ICT oversight, and 4h-from-classification (max
+  24h-from-detection) initial and 72h intermediate major incident reporting (supersedes NIS2 as
+  lex specialis for covered FSI entities).
+enforcement_note: Applies from 2025-01-17 across all EU Member States (entered into force 2023-01-16)
 segments:
   - fsi
 hubs:
@@ -16,6 +23,9 @@ hubs:
   - network-segmentation
   - platform-compliance
   - digital-sovereignty
+  - asset-inventory
+  - configuration-hardening
+  - multi-cluster-governance
 resolution: process
 in_force: '2025-01-17'
 url: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32022R2554

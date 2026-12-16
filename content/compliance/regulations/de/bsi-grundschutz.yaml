@@ -5,11 +5,20 @@ aliases:
   - IT-Grundschutz
 countries:
   - de
+kind: national-standard
+summary: >-
+  German Federal Office for Information Security (BSI) IT-Grundschutz Compendium and
+  Kubernetes/container building blocks (APP.4.4), mandatory for German federal agencies and widely
+  used to evidence KRITIS (§ 8a BSIG) and ISO 27001 on the basis of IT-Grundschutz.
+enforcement_note: >-
+  Continuously updated annual BSI IT-Grundschutz Compendium (mandatory for federal administration
+  via UP Bund)
 segments:
   - public-sector
   - fsi
   - energy-and-utilities
   - healthcare
+  - telco
 hubs:
   - configuration-hardening
   - platform-compliance
@@ -20,6 +29,10 @@ hubs:
   - identity-and-access-control
   - vulnerability-management
   - resilience-and-recovery
+  - asset-inventory
+  - runtime-threat-detection
+  - supply-chain-integrity
+  - multi-cluster-governance
 resolution: process
 url: https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/IT-Grundschutz/it-grundschutz_node.html
 owner: ralvares

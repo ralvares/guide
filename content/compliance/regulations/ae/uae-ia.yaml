@@ -3,8 +3,17 @@ name: UAE Information Assurance (IA) Standards
 aliases:
   - UAE IA
   - NESA
+  - SIA
+  - CSC
+  - UAE IA Regulation
 countries:
   - ae
+kind: national-standard
+summary: >-
+  United Arab Emirates Information Assurance Standards (evolved from NESA/SIA under the UAE Cyber
+  Security Council) establishing baseline cybersecurity controls for UAE government entities and
+  critical infrastructure sectors.
+enforcement_note: In force for UAE government and designated critical-sector entities
 segments:
   - fsi
   - public-sector
@@ -22,6 +31,8 @@ hubs:
   - digital-sovereignty
   - runtime-threat-detection
   - configuration-hardening
+  - platform-compliance
+  - supply-chain-integrity
 resolution: process
 url: https://csc.gov.ae/
 owner: ralvares

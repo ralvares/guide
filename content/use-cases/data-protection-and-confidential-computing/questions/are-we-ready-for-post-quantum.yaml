@@ -13,8 +13,9 @@ capabilities:
 intent: whats-new
 say_it_like_this: >-
   OpenShift 4.22+ and 5.0 already protect TLS 1.3 key exchange with hybrid post-quantum crypto out of the box —
-  your real work is customer CBOM inventory, retiring legacy TLS 1.2 apps, and planning PKI/certificate
-  migration (with optional RHTPA and RHCS helping along the way).
+  your real work is customer cryptographic inventory (CBOM), retiring legacy TLS 1.2 apps, and planning
+  PKI/certificate migration (with optional Red Hat Trusted Profile Analyzer and Red Hat Certificate System
+  helping along the way).
 variants:
   - post quantum cryptography openshift pqc
   - ml-kem harvest now decrypt later

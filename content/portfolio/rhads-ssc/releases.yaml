@@ -11,7 +11,7 @@ releases:
       from v1.6 onward and powered downstream by Konflux) unifies hermetic SLSA Level 3 container builds,
       automated CycloneDX/SPDX SBOM generation, keyless Sigstore signing (RHTAS), policy-as-code release gates
       (Conforma), and automated dependency pull requests (Renovate) directly on OpenShift.
-    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.8/html/release_notes/index
     highlights:
       - title: Konflux-Backed Hermetic Builds & SLSA Level 3 Provenance
         kind: new
@@ -22,7 +22,7 @@ releases:
         why_it_matters: >-
           Gives regulated organizations a repeatable, auditable build factory instead of hand-stitched Jenkins
           scripts that fail SLSA and EU Cyber Resilience Act (CRA) evidence audits.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.8/html/release_notes/index
       - title: Automated Dependency & Lightwell Patch Updates with Renovate
         kind: enhanced
         what_changed: >-
@@ -42,7 +42,7 @@ releases:
         why_it_matters: >-
           Developers catch vulnerable libraries in VS Code or IntelliJ before committing, and release gates verify
           the exact same provenance and vulnerability standards before deployment.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.8/html/release_notes/index
     deprecations:
       - item: Red Hat Trusted Application Pipeline (RHTAP) standalone branding & Enterprise Contract naming
         impact: Customers migrating from RHTAP 1.5 and earlier transition to Red Hat Advanced Developer Suite — Software Supply Chain (1.6+) and Red Hat Conforma CLI/policy naming.

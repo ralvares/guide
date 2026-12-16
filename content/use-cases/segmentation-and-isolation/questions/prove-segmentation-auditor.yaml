@@ -11,7 +11,7 @@ capabilities:
 intent: how-to-prove
 say_it_like_this: >-
   Auditors want two simple proofs: that every team has isolation rules turned on, and that blocked connections
-  actually get dropped. OpenShift's included operators prove both out of the box — and RHACS optionally adds a
+  actually get dropped. OpenShift's included operators prove both at no extra SKU once enabled — and RHACS optionally adds a
   live visual traffic map if you use it.
 variants:
   - prove pci 1.3 network segmentation

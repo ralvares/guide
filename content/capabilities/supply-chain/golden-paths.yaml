@@ -28,7 +28,8 @@ solution_layers:
     Standardize new service creation on platform-vetted software templates so security gates (scanning, SBOM,
     signing) are automatic rather than ad-hoc tickets.
   products: >-
-    Red Hat Developer Hub delivers self-service golden path templates pre-wired with CI scanning, SBOM
+    Red Hat Developer Hub delivers self-service golden path templates wired into Red Hat Advanced Developer
+    Suite — Software Supply Chain (RHADS-SSC, powered by Konflux) for hermetic SLSA builds, CI scanning, SBOM
     generation, Sigstore signing, and supply-chain policy checks.
   partners: >-
     Existing enterprise SAST/DAST AppSec scanners plug directly into Developer Hub templates and scorecards.

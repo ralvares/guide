@@ -4,6 +4,14 @@ aliases:
   - EU Cloud Sovereignty
   - SEAL
   - Sovereignty Effective Assurance Level
+kind: procurement-framework
+summary: >-
+  Non-binding European Commission procurement and assessment methodology (8 sovereignty objectives
+  SOV-1 to SOV-8 and SEAL-0 to SEAL-4 assurance levels) used to evaluate cloud operational,
+  cryptographic, telemetry, and exit sovereignty — not a binding statute.
+enforcement_note: >-
+  Published 2025-10-01 (non-binding EU procurement & assessment methodology, not a statutory
+  enforcement date)
 segments:
   - public-sector
   - fsi
@@ -16,6 +24,7 @@ hubs:
   - resilience-and-recovery
   - supply-chain-integrity
   - audit-and-logging
+  - identity-and-access-control
 resolution: process
 in_force: '2025-10-01'
 url: https://commission.europa.eu/publications/cloud-sovereignty-framework_en

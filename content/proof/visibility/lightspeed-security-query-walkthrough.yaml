@@ -9,11 +9,9 @@ audiences:
   - devsecops-engineer
 minutes: 4
 environment:
-  needs: OpenShift cluster with OpenShift Lightspeed Operator enabled and RHACS connected (or OpenShift Console Lightspeed drawer).
-setup:
-  - Open the OpenShift Web Console and click the OpenShift Lightspeed icon in the bottom-right corner.
+  needs: OpenShift cluster with OpenShift Lightspeed Operator enabled and RHACS integration (Tech Preview — show it, do not promise GA timelines) connected to the OpenShift Console Lightspeed drawer.
 steps:
-  - say: OpenShift Lightspeed brings a plain-English security assistant directly inside the OpenShift console so operators and leads can ask questions without memorizing complex CLI filters.
+  - say: "OpenShift Lightspeed brings a plain-English security assistant directly inside the OpenShift console so operators and leads can ask questions without memorizing complex CLI filters (note: RHACS integration is Tech Preview — show it, do not promise GA timelines)."
     do: Open the Lightspeed panel and ask "Which pods in the payments namespace are running with privileged security context or fixable critical CVEs?"
     show: OpenShift Lightspeed summarizes the matching workloads and references the underlying OpenShift / RHACS posture data.
     expect: Plain-English summary listing affected deployments and recommended remediation steps.
@@ -28,8 +26,9 @@ steps:
 proof: OpenShift Lightspeed speeds up day-2 security triage and developer troubleshooting in plain English while OpenShift and RHACS remain the deterministic policy and audit engines.
 if_it_fails:
   - Confirm the OpenShift Lightspeed Operator is configured with an approved enterprise LLM endpoint (or sovereign on-prem vLLM endpoint) and confirm the current RHACS integration maturity for your target version.
-cleanup:
-  - Close the Lightspeed drawer — no cluster state was modified.
 evidence: Live walkthrough showing OpenShift Lightspeed answering workload security questions alongside deterministic RHACS compliance reports.
+sources:
+  - https://docs.redhat.com/en/documentation/openshift_lightspeed/
+  - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
 owner: ralvares
 status: draft

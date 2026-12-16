@@ -4,8 +4,8 @@ concept: >-
   Visualize observed service-to-service communication against allowed policies
   and inspect eBPF packet flows and policy drops in real time.
 features:
-  - rhacs/network-graph
   - netobserv/ebpf-flow-and-drops
+  - rhacs/network-graph
 hubs:
   - hub: network-segmentation
     coverage: partial

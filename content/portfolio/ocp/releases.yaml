@@ -46,9 +46,10 @@ releases:
       - title: "Container Runtime Transition: runC Deprecated in Favor of crun"
         kind: deprecated
         what_changed: >
-          `runC` is formally deprecated in OpenShift 5.0 in favor of `crun` (the faster, lighter,
-          memory-safe C runtime). Clusters still configured to use `runC` cannot update underlying
-          RHCOS node versions until switched to `crun`.
+          `runC` is formally deprecated in OpenShift 5.0 in favor of `crun` (the faster, lighter
+          OCI container runtime written in C with lower memory footprint and faster container
+          startup). Clusters still configured to use `runC` cannot update underlying RHCOS node
+          versions until switched to `crun`.
         why_it_matters: >
           A must-know upgrade check for SAs advising existing OpenShift 4.x customers: `crun` is
           faster, lowers memory overhead, and avoids recurring Go-runtime container escape pitfalls.
@@ -71,20 +72,24 @@ releases:
   - version: "4.22"
     status: previous
     released: "2026"
-    headline: "Per-layer ClusterImagePolicy signature verification, Kubernetes 1.35 baseline, and tightened default operator RBAC."
+    headline: "Manifest-level ClusterImagePolicy signature verification, Kubernetes 1.35 baseline, and tightened default operator RBAC."
     summary: >
       OpenShift 4.22 (Kubernetes 1.35 & CRI-O 1.35) strengthens supply-chain trust directly inside
-      the core platform by upgrading `ClusterImagePolicy` to verify signatures across every image
-      layer, while tightening certificate lifecycle management and default operator RBAC permissions.
+      the core platform with native `ClusterImagePolicy` manifest-level cryptographic signature
+      verification on image pull, while tightening certificate lifecycle management and default
+      operator RBAC permissions.
     highlights:
-      - title: "Per-Layer Image Signature Verification in ClusterImagePolicy"
+      - title: "Manifest-level Sigstore & Public-Key Image Signature Verification in ClusterImagePolicy"
         kind: security
         what_changed: >
-          `ClusterImagePolicy` now enforces cryptographic signature verification across every
-          individual container image layer rather than validating only the top-level image manifest.
+          `ClusterImagePolicy` and namespace-scoped `ImagePolicy` enforce Sigstore and public-key
+          signature verification directly in CRI-O when pulling OCI image manifests and digests.
+          Because an OCI manifest cryptographically binds every layer digest underneath it, tampered
+          or unsigned images are blocked at pull time without requiring external admission webhooks.
         why_it_matters: >
-          Closes a sneaky supply-chain gap where an attacker tampers with an underlying base layer
-          while keeping a familiar image tag — critical for EU CRA and NIS2 software integrity.
+          Delivers built-in container provenance enforcement with zero extra add-on licenses —
+          helping stop tampered or unapproved images from reaching nodes and supporting EU CRA and
+          NIS2 software integrity evidence.
         source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/release_notes/ocp-4-22-release-notes
       - title: "Tightened Default Operator RBAC & Certificate Lifecycle"
         kind: enhanced
@@ -101,14 +106,37 @@ releases:
         replacement: "Red Hat Advanced Cluster Security for Kubernetes (RHACS)"
     release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/release_notes/ocp-4-22-release-notes
 
-  - version: "4.21 & 4.20"
-    status: eus
-    released: "2025-2026"
-    headline: "Bare Metal Operator read-only root filesystems by default, disconnected Sigstore pre-upgrade checks, and 24-month EUS."
+  - version: "4.21"
+    status: previous
+    released: "2026"
+    headline: "Kubernetes 1.34 & CRI-O 1.34 standard-support release stepping between 4.20 EUS and 4.22."
     summary: >
-      OpenShift 4.20 (Extended Update Support — 24-month baseline on Kubernetes 1.33) and 4.21
-      delivered hardened Bare Metal Operator defaults (`readOnlyRootFilesystem: true`) and proactive
-      Sigstore signature checks for air-gapped / disconnected mirror registries before upgrades run.
+      OpenShift 4.21 is the odd-numbered standard-support release (Kubernetes 1.34 and CRI-O 1.34)
+      bridging the 4.20 Extended Update Support baseline and OpenShift 4.22, continuing iterative
+      hardening across core platform operators, container runtime defaults, and image signature
+      verification workflows.
+    highlights:
+      - title: "Kubernetes 1.34 & CRI-O 1.34 Platform Security Updates"
+        kind: enhanced
+        what_changed: >
+          Advances the cluster control plane and node runtime to Kubernetes 1.34 and CRI-O 1.34,
+          carrying forward native `ClusterImagePolicy` image signature verification, tightened
+          platform operator permissions, and RHCOS security maintenance updates.
+        why_it_matters: >
+          Gives teams tracking current minor releases continuous Kubernetes CVE remediation and an
+          incremental upgrade path from 4.20 EUS toward 4.22 and 5.0.
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/html/release_notes/ocp-4-21-release-notes
+    release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/html/release_notes/ocp-4-21-release-notes
+
+  - version: "4.20"
+    status: eus
+    released: "2025"
+    headline: "24-month EUS baseline with Bare Metal Operator read-only root filesystems by default and disconnected Sigstore pre-upgrade checks."
+    summary: >
+      OpenShift 4.20 is the even-numbered Extended Update Support (EUS) release providing a 24-month
+      lifecycle baseline on Kubernetes 1.33, delivering hardened Bare Metal Operator defaults
+      (`readOnlyRootFilesystem: true`), native `ClusterImagePolicy` GA, and proactive Sigstore
+      signature checks for air-gapped / disconnected mirror registries before upgrades run.
     highlights:
       - title: "Disconnected Sigstore Signature Pre-Upgrade Verification"
         kind: security

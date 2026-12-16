@@ -4,8 +4,7 @@ aliases:
   - Vulnerability Exploitability eXchange
   - CSAF VEX
 definition: >-
-  A vendor notice explaining whether a known CVE actually affects a specific product version — like a recall
-  saying "that faulty batch is not in your box."
+  A vendor notice explaining whether a known CVE actually affects a specific product version.
 see_also:
   - cve
   - sbom

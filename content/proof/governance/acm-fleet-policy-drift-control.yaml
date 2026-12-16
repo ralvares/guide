@@ -14,7 +14,7 @@ environment:
   needs: ACM hub cluster managing one or more OpenShift clusters.
 steps:
   - say: Define security policies once on the ACM hub grouped into PolicySets annotated by standard and control.
-    do: ACM Console → Governance → Policy sets → open OpenShift Platform Plus PolicySet
+    do: ACM Console → Governance → Policy sets → open your security PolicySet (for example, an OpenShift Platform Plus or CIS PolicySet)
     show: Fleet-wide compliance status across managed cluster sets.
     expect: Compliant / Non-compliant breakdown per cluster.
   - say: Start in inform mode to prove drift detection without disrupting workloads.
@@ -30,5 +30,7 @@ proof: One policy definition governs every cluster in the fleet with continuous 
 if_it_fails:
   - "Live `oc patch` reverts back to `inform`: if policies are managed via OpenShift GitOps (Argo CD), commit the `remediationAction: enforce` change in Git instead of patching directly so GitOps does not overwrite it."
 evidence: ACM Governance compliance history export annotated by standard and control.
+sources:
+  - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/index
 owner: ralvares
 status: draft

@@ -29,5 +29,5 @@ solution_layers:
     Define objective release-readiness rules (signature present, SBOM attached, critical CVE threshold met)
     and enforce them consistently across every production promotion pipeline.
   products: >-
-    Conforma (Red Hat Trusted Software Supply Chain) evaluates artifact signatures, Tekton Chains
+    Red Hat Conforma (Red Hat Advanced Developer Suite) evaluates artifact signatures, Tekton Chains
     attestations, and OPA/Rego release policies automatically during CI/CD promotion.

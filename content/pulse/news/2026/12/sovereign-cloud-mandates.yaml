@@ -36,7 +36,7 @@ answer_with:
 talk_track_30s: >-
   Sovereignty is no longer a zip code — it is verifiable control over your data, keys, operations and exit
   path. OpenShift gives you one open platform that runs consistently on-prem, in a local sovereign cloud, or
-  100% air-gapped, with customer-held keys and portable across clouds and on-premises using open Kubernetes
+  100% air-gapped, with customer-held keys, while remaining portable across clouds and on-premises using open Kubernetes
   APIs.
 audiences:
   ciso: >-

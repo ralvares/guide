@@ -5,6 +5,12 @@ aliases:
   - SAMA
 countries:
   - sa
+kind: national-standard
+summary: >-
+  Saudi Central Bank (SAMA) Cyber Security Framework mandatory for all SAMA-regulated banks,
+  insurers, and financial institutions in Saudi Arabia covering asset management, vulnerability
+  handling, cryptography, logging, and third-party risk.
+enforcement_note: In force since May 2017 for all SAMA-regulated financial institutions
 segments:
   - fsi
 hubs:
@@ -16,7 +22,13 @@ hubs:
   - secrets-and-cryptography
   - resilience-and-recovery
   - digital-sovereignty
+  - asset-inventory
+  - configuration-hardening
+  - platform-compliance
+  - supply-chain-integrity
+  - multi-cluster-governance
 resolution: process
+in_force: '2017-05-01'
 url: https://rulebook.sama.gov.sa/
 owner: ralvares
 status: draft

@@ -421,7 +421,15 @@ export function FlashcardsPage() {
                               {currentCard.talk_track && (
                                 <StackItem>
                                   <div className="spk-callout">
-                                    <strong>{strings.practice.talkTrackLabel}:</strong> {currentCard.talk_track}
+                                    <strong>
+                                      {currentCard.id.startsWith('comp:hub:')
+                                        ? strings.practice.sharedResponsibilityLabel
+                                        : currentCard.deck === 'scenario'
+                                          ? strings.practice.fourLayerLabel
+                                          : strings.practice.talkTrackLabel}
+                                      :
+                                    </strong>{' '}
+                                    <MarkdownText text={currentCard.talk_track} highlightGlossary={false} />
                                   </div>
                                 </StackItem>
                               )}

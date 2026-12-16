@@ -15,7 +15,7 @@ steps:
     show: Older clients still work; they just don't get the post-quantum protection
     expect: Handshake with classical X25519
   - say: The platform's TLS policy is one setting, cluster-wide.
-    do: oc get apiserver cluster -o jsonpath='{.spec.tlsSecurityProfile}'
+    do: oc get apiserver cluster -o jsonpath='{.spec.tlsSecurityProfile}'; echo ""
     show: The current profile; Modern means TLS 1.3 only
     expect: The profile type, or empty for the default (Intermediate)
 proof: Your platform already protects its traffic with hybrid post-quantum key exchange; the remaining work is your inventory and your long-lived secrets.

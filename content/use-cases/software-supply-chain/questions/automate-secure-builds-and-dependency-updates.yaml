@@ -14,14 +14,15 @@ capabilities:
   - trusted-dependencies
   - signing-and-provenance
   - golden-paths
+  - policy-gate-on-promotion
 intent: how-it-works
 why_they_ask: >-
   Security alerts that arrive weeks after deployment create massive developer friction, and manually chasing
   nested library patches across hundreds of repositories stalls remediation SLAs.
 say_it_like_this: >-
-  Included OpenShift Pipelines handles CI provenance out of the box — and optionally adding RHDA catches bad
+  Included OpenShift Pipelines handles CI provenance at no extra SKU — and optionally adding RHDA catches bad
   libraries right in the developer's editor, Konflux-powered RHADS runs hermetic SLSA Level 3 builds, and
-  Renovate opens automated pull requests the moment a Lightwell security backport lands.
+  Renovate opens automated pull requests the moment an optional Lightwell security backport lands.
 variants:
   - red hat dependency analytics rhda ide scanning
   - konflux downstream red hat software factory
@@ -32,7 +33,7 @@ audiences:
   developer: >-
     Install the free Red Hat Dependency Analytics extension in VS Code or IntelliJ to see vulnerable packages
     and safe upgrade recommendations as you edit `pom.xml` or `package.json`, and let Renovate open clean pull
-    requests for Lightwell backports automatically.
+    requests for optional Lightwell backports automatically.
   ciso: >-
     Moves vulnerability remediation from slow manual spreadsheets to an auditable software factory — catching
     risky libraries before commit, producing SLSA Level 3 build evidence, and shrinking mean time to patch via

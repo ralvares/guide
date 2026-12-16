@@ -5,6 +5,8 @@ summary: Translating overlapping regional cybersecurity mandates into concrete t
 questions:
   - compliance-and-audit/help-with-dora-nis2-local
   - resilience-and-recovery/prove-resilience-regulator
+  - digital-sovereignty/meet-eu-seal-and-gcc-sovereign-rules
+  - vulnerability-management/produce-and-manage-sboms
 capabilities:
   - benchmark-scanning
   - workload-and-fleet-compliance

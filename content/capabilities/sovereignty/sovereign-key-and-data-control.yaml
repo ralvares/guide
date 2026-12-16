@@ -3,18 +3,19 @@ name: Sovereign key control (BYOK/HYOK) & hardware-verified data privacy
 concept: >-
   Encrypting data is not enough if someone else holds the keys or can read server memory. Hold root keys
   inside your own in-country HSM and require hardware cryptographic proof before releasing keys to a workload.
-delivery_mode: hybrid
+delivery_mode: platform
 solution_layers:
   process: >-
     Establish cryptographic key-custody policies separating cloud infrastructure admins from key custodians
     (dual control).
   architecture: >-
-    Keep master keys in an in-country HSM/HYOK service and run ultra-sensitive workloads inside hardware
-    Trusted Execution Environments (TEEs).
+    Keep master keys in an in-country HSM/HYOK service, run ultra-sensitive workloads inside supported
+    hardware Trusted Execution Environments (TEEs), and deploy Red Hat build of Trustee strictly inside the
+    customer's own trusted/sovereign zone outside the untrusted workload host.
   platform: >-
-    OpenShift encrypts etcd and node disks (NBDE + Tang), syncs or ephemerally mounts vault secrets via ESO
-    and Secrets Store CSI, and pairs Confidential Containers with Red Hat build of Trustee for attested key
-    release.
+    OpenShift provides opt-in etcd and node disk encryption (NBDE + Tang), syncs or ephemerally mounts vault
+    secrets via ESO and Secrets Store CSI, and pairs Confidential Containers with Red Hat build of Trustee
+    for attested key release (verify target cloud or bare-metal CPU TEE support matrix).
   partners: >-
     Customer-owned HSMs and HYOK KMS appliances (e.g. Thales, Fortanix, Entrust, Utimaco) hold the root keys
     outside cloud provider reach.

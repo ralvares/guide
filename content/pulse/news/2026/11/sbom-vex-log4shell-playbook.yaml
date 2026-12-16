@@ -8,7 +8,7 @@ topics:
 cves:
   - CVE-2021-44228
 heat: medium
-what_happened: With EU CRA vulnerability reporting obligations taking effect in September 2026, customers are testing
+what_happened: With EU CRA vulnerability reporting obligations now in effect since September 2026, customers are testing
   whether they could answer a Log4Shell-scale library zero-day (CVE-2021-44228) in minutes instead of weeks.
 why_customers_care: Boards remember the weeks of spreadsheet fire drills during Log4Shell — and regulators now mandate
   rapid vulnerability reporting backed by accurate SBOMs.

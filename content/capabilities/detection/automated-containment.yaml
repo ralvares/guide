@@ -12,7 +12,10 @@ hubs:
       Automatically terminates or scales down compromised pods matching high-confidence runtime policies and
       blocks unsafe redeployments at admission.
 outcomes:
-  risk: Contains active container intrusions automatically in seconds while Kubernetes replaces the pod cleanly.
+  risk: >-
+    Contains active container intrusions automatically in seconds while Kubernetes replaces the pod cleanly,
+    though terminating a pod only stops the compromised instance — patching the vulnerability or scaling down
+    the workload is still required to prevent repeated RCE exploitation.
   metric: Mean time to contain compromised container instances.
   effort: Enabled selectively per high-confidence policy after tuning in inform mode.
   money: Limits breach impact during off-hours.
@@ -21,14 +24,16 @@ mitigates:
   - T1610
 owner: ralvares
 status: draft
-delivery_mode: hybrid
+delivery_mode: product
 solution_layers:
   process: >-
     Decide upfront in your Incident Response playbook when to auto-kill a pod versus network-quarantine it —
-    deleting a compromised pod immediately destroys volatile memory and forensic evidence.
+    deleting a compromised pod destroys volatile memory and forensic evidence, and killing a single pod
+    stops only that compromised instance (teams must still patch the image or scale down the deployment to
+    prevent repeated RCE exploitation).
   architecture: >-
     Design stateless workloads so terminating a compromised pod does not take down critical customer
     operations.
   products: >-
     RHACS runtime policies detect anomalous process execution and can alert, isolate via network policy, or
-    kill the offending pod automatically.
+    kill the offending pod automatically (paired with admission/patch workflows to stop RCE recurrence).

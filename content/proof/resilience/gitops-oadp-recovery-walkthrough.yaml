@@ -11,7 +11,7 @@ audiences:
   - risk-compliance
 minutes: 5
 environment:
-  needs: OpenShift cluster with OpenShift GitOps (Argo CD) and OADP configured against object storage.
+  needs: OpenShift cluster with OpenShift GitOps (Argo CD), OADP configured against object storage, and optional RHACS (or OpenShift built-in ClusterImagePolicy).
 steps:
   - say: After a compromise, you replace the cluster from Git rather than trying to clean an infected host.
     do: OpenShift GitOps Console → Applications → show Synced platform and app state
@@ -19,11 +19,11 @@ steps:
     expect: All applications Healthy and Synced to Git commit SHA.
   - say: Show scheduled OADP backups protecting stateful persistent volumes outside the cluster.
     do: oc get schedules.velero.io,backups.velero.io -n openshift-adp
-    show: Recent completed backups stored on immutable external object storage.
+    show: Recent completed backups stored on external object storage (configured with customer-enabled S3 Object Lock/WORM immutability).
     expect: Backup phase Completed with recent timestamp.
-  - say: Confirm restored images pass signature verification before starting.
+  - say: Confirm restored images pass signature verification before starting (via OpenShift built-in `ClusterImagePolicy` using `oc get clusterimagepolicy` or optional RHACS signature verification).
     do: ACS console → Policy Management → filter Image Signature Verification
-    show: Admission blocks any tampered image during rebuild.
+    show: Admission blocks any tampered image during rebuild (verify built-in policies with `oc get clusterimagepolicy` or RHACS Image Signature Verification policies).
     expect: Enforced signature policy active across recovery clusters.
 proof: Platform config rebuilds declaratively from Git, stateful data restores from OADP backups, and only signed images
   run during recovery.
@@ -31,5 +31,9 @@ if_it_fails:
   - "No Velero Backup resources appear: check the `DataProtectionApplication` status in `openshift-adp` and confirm object storage credentials are valid."
   - "Argo CD shows OutOfSync: inspect the live diff to show how GitOps detects unauthorized drift immediately."
 evidence: GitOps commit history, OADP backup/restore report, and active image signature verification policy.
+sources:
+  - https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/index
+  - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
 owner: ralvares
 status: draft

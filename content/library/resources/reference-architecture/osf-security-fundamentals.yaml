@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../schemas/resource.schema.json
 title: OpenShift 5.0 Security Fundamentals & Platform Architecture
-url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/security-context-constraints
 read_this_if: Official OpenShift 5.0 security documentation covering immutable RHCOS, non-root SCCs, and secure-by-default container architecture.
 tracks:
   - platform-hardening

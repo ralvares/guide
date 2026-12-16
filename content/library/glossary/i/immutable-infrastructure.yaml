@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../../schemas/term.schema.json
 term: Immutable Infrastructure
 aliases:
-  - Immutable OS
-  - RHCOS
+  - Immutable Servers
+  - Declarative Replacement
 category: fundamentals
 definition: >-
   Servers and containers are never patched manually by hand via SSH. Instead, every update replaces the system
@@ -13,5 +13,6 @@ analogy: >-
 see_also:
   - defense-in-depth
   - shift-left
+  - immutable-os
 owner: ralvares
 status: draft

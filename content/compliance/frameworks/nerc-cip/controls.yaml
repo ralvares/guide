@@ -1,21 +1,69 @@
 # yaml-language-server: $schema=../../../../schemas/controls.schema.json
-- key: CIP-005-7
-  title: Electronic Security Perimeter(s)
+- key: "CIP-002-5.1a"
+  title: BES Cyber System asset identification and impact categorization
+  hub: asset-inventory
+  relation: intersects
+  resolution: process
+  resolution_note: Formal High/Medium/Low BES impact categorization is a regulatory compliance determination owned by the utility, supported by cluster asset inventories.
+- key: "CIP-003-9"
+  title: Security management policies and low-impact BES controls
+  hub: platform-compliance
+  relation: intersects
+  resolution: process
+  resolution_note: Effective April 1, 2026; organizational cyber security policies and senior-manager approvals are utility-owned governance duties.
+- key: "CIP-004-7"
+  title: Personnel security training, risk checks, and access revocation
+  hub: identity-and-access-control
+  relation: intersects
+  resolution: process
+  resolution_note: Personnel risk assessments, training, and HR termination workflows are organizational processes paired with IdP/RBAC revocation.
+- key: "CIP-005-7"
+  title: Electronic Security Perimeter and remote access controls
   hub: network-segmentation
   relation: intersects
-- key: CIP-007-6
+- key: "CIP-006-6"
+  title: Physical security perimeters for BES Cyber Systems
+  hub: platform-compliance
+  relation: intersects
+  resolution: process
+  resolution_note: Physical datacenter and substation access perimeters sit entirely outside the Kubernetes software layer.
+- key: "CIP-007-6"
   title: System Security Management (Ports, Patches, Monitoring)
   hub: vulnerability-management
   relation: intersects
-- key: CIP-009-6
+- key: "CIP-008-6"
+  title: Cyber security incident response planning and E-ISAC reporting
+  hub: runtime-threat-detection
+  relation: intersects
+  resolution: process
+  resolution_note: Mandatory 1-hour E-ISAC reporting, IR plans, and drills are customer SOC/compliance duties supported by SIEM-forwarded alerts.
+- key: "CIP-009-6"
   title: Recovery Plans for BES Cyber Systems
   hub: resilience-and-recovery
   relation: intersects
-- key: CIP-010-4
+  resolution: process
+  resolution_note: Formal BES recovery plans, paper drills, and offline storage governance are customer-owned, supported by etcd snapshots, OADP, and GitOps.
+- key: "CIP-010-4"
   title: Configuration Change Management and Vulnerability Assessments
   hub: configuration-hardening
   relation: intersects
-- key: CIP-013-2
+- key: "CIP-011-3"
+  title: BES Cyber System Information (BCSI) protection and disposal
+  hub: secrets-and-cryptography
+  relation: intersects
+  resolution: process
+  resolution_note: BCSI classification, access governance, and physical asset disposal are utility-owned processes supported by OpenShift encryption in transit and at rest.
+- key: "CIP-012-1"
+  title: Cryptographic protection of Control Center communications
+  hub: secrets-and-cryptography
+  relation: intersects
+- key: "CIP-013-2"
   title: Supply Chain Risk Management
   hub: supply-chain-integrity
+  relation: intersects
+  resolution: process
+  resolution_note: Vendor procurement risk plans and supplier notifications are organizational duties, supported technically by signed builds, SBOMs, and VEX.
+- key: "CIP-015-1"
+  title: Internal Network Security Monitoring (INSM) for east-west traffic
+  hub: runtime-threat-detection
   relation: intersects

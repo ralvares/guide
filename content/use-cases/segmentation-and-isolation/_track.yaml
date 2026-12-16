@@ -46,9 +46,9 @@ story:
   after: >-
     Built-in and included OpenShift isolation (`AdminNetworkPolicy`, `EgressIP`,
     User-Defined Networks, Network Observability, and Sandboxed Containers)
-    separates workloads and generates auditor-ready flow proof out of the box,
-    while optional RHACS Network Graph helps draft and simulate least-privilege
-    NetworkPolicies across clusters.
+    separates workloads and generates auditor-ready flow proof with no extra SKU
+    once configured, while optional RHACS Network Graph helps draft and simulate
+    least-privilege NetworkPolicies across clusters.
 discovery:
   - ask: If a single internet-facing web pod is compromised today, can it open a
       direct network connection to your internal databases or payment
@@ -109,7 +109,7 @@ objections:
       - ciso
     reply: No — keep your enterprise perimeter firewall and WAF at the edge.
       OpenShift locks down east-west pod traffic, outbound
-      EgressIP/EgressFirewall rules, and encrypted IPsec/mTLS traffic inside the
+      EgressIP/EgressFirewall rules, and opt-in IPsec/mTLS encryption inside the
       cluster.
 owner: ralvares
 status: draft

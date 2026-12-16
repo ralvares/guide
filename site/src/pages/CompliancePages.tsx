@@ -1,5 +1,6 @@
 import {
   Alert,
+  Button,
   Card,
   CardBody,
   CardFooter,
@@ -36,6 +37,8 @@ import { loadFrameworkPage, loadRegulationRegion } from '../lib/data';
 import { strings } from '../strings';
 import type { BuiltFrameworkPage, BuiltRegulationRegionPage } from '../types/generated';
 
+const regKindMap: Record<string, string> = strings.enums.regulationKind;
+
 export function FrameworksPage() {
   const { catalog, buildHref } = useApp();
   const navigate = useNavigate();
@@ -43,6 +46,7 @@ export function FrameworksPage() {
   const [fwPages, setFwPages] = useState<BuiltFrameworkPage[]>([]);
   const [loadingAll, setLoadingAll] = useState(true);
   const [filterText, setFilterText] = useState('');
+  const [showAllControls, setShowAllControls] = useState(false);
   const [fwFilter, setFwFilter] = useState('');
   const [hubFilter, setHubFilter] = useState('');
   const [regFilter, setRegFilter] = useState('');
@@ -92,8 +96,25 @@ export function FrameworksPage() {
         byFw: Map<string, { key: string; title: string }[]>;
         regulations: Map<string, { id: string; region: string; name: string }>;
         capabilities: Map<string, string>;
+        catalogCapCount: number;
       }
     >();
+
+    // Seed all hubs from catalog so hubs cited primarily by regulations (e.g. Digital sovereignty, AI governance) appear too
+    for (const h of catalog?.hubs ?? []) {
+      const regMap = new Map<string, { id: string; region: string; name: string }>();
+      for (const r of h.regulations ?? []) {
+        regMap.set(r.id, { id: r.id, region: r.region, name: r.aliases?.[0] ?? r.name });
+      }
+      hubsMap.set(h.id, {
+        hubId: h.id,
+        hubName: h.name,
+        byFw: new Map(),
+        regulations: regMap,
+        capabilities: new Map(),
+        catalogCapCount: h.capabilities_count ?? 0,
+      });
+    }
 
     for (const page of fwPages) {
       for (const c of page.controls) {
@@ -115,6 +136,7 @@ export function FrameworksPage() {
             byFw: new Map(),
             regulations: new Map(),
             capabilities: new Map(),
+            catalogCapCount: 0,
           });
         }
         const row = hubsMap.get(c.hub)!;
@@ -132,22 +154,25 @@ export function FrameworksPage() {
       allControls: flat,
       hubRows: [...hubsMap.values()].sort((a, b) => a.hubName.localeCompare(b.hubName)),
     };
-  }, [fwPages]);
+  }, [fwPages, catalog]);
+
+  const matchingControls = useMemo(() => {
+    const q = filterText.trim().toLowerCase();
+    if (!q) return allControls;
+    return allControls.filter(
+      (c) =>
+        c.key.toLowerCase().includes(q) ||
+        c.title.toLowerCase().includes(q) ||
+        c.frameworkName.toLowerCase().includes(q) ||
+        c.hubName.toLowerCase().includes(q) ||
+        c.resolution.toLowerCase().includes(q),
+    );
+  }, [allControls, filterText]);
 
   const filteredControls = useMemo(() => {
-    const q = filterText.trim().toLowerCase();
-    if (!q) return allControls.slice(0, 120);
-    return allControls
-      .filter(
-        (c) =>
-          c.key.toLowerCase().includes(q) ||
-          c.title.toLowerCase().includes(q) ||
-          c.frameworkName.toLowerCase().includes(q) ||
-          c.hubName.toLowerCase().includes(q) ||
-          c.resolution.toLowerCase().includes(q),
-      )
-      .slice(0, 200);
-  }, [allControls, filterText]);
+    if (showAllControls || filterText.trim().length > 0) return matchingControls;
+    return matchingControls.slice(0, 120);
+  }, [matchingControls, showAllControls, filterText]);
 
   const filteredFrameworks = useMemo(() => {
     const q = fwFilter.trim().toLowerCase();
@@ -199,6 +224,11 @@ export function FrameworksPage() {
               <Content>
                 <p>{strings.frameworksPage.subtitle}</p>
               </Content>
+            </StackItem>
+            <StackItem>
+              <Alert isInline isPlain variant="info" title={strings.frameworksPage.disclaimerTitle}>
+                {strings.frameworksPage.disclaimerBody}
+              </Alert>
             </StackItem>
             <StackItem>
               <Tabs activeKey={activeTab} onSelect={(_e, k) => setActiveTab(Number(k))} aria-label={strings.frameworksPage.heading}>
@@ -282,7 +312,7 @@ export function FrameworksPage() {
                             <Stack hasGutter>
                               <StackItem>
                                 <Content>
-                                  <p>{fw.publisher} · v{fw.version}</p>
+                                  <p>{fw.publisher} · {/^v/i.test(fw.version) ? fw.version : `v${fw.version}`}</p>
                                 </Content>
                               </StackItem>
                               {fw.scannable_by && fw.scannable_by.length > 0 && (
@@ -368,7 +398,7 @@ export function FrameworksPage() {
                             <Td dataLabel={strings.frameworksPage.hubLabel}>
                               <strong>{row.hubName}</strong>
                               <div>
-                                <small>{row.capabilities.size} capabilities</small>
+                                <small>{Math.max(row.capabilities.size, row.catalogCapCount)} {strings.frameworksPage.capabilitiesCountSuffix}</small>
                               </div>
                             </Td>
                             {fwPages.map((fw) => {
@@ -438,6 +468,28 @@ export function FrameworksPage() {
                 />
               </StackItem>
               <StackItem>
+                <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsCenter' }} flexWrap={{ default: 'wrap' }}>
+                  <FlexItem>
+                    <Content>
+                      <p style={{ marginBottom: 0 }}>
+                        <small>
+                          {strings.frameworksPage.showingCountPrefix} {filteredControls.length} {strings.trackPage.customerStack.ofLabel} {matchingControls.length} {strings.frameworksPage.controlsCount}
+                        </small>
+                      </p>
+                    </Content>
+                  </FlexItem>
+                  {matchingControls.length > 120 && filterText.trim().length === 0 && (
+                    <FlexItem>
+                      <Button variant="link" isInline onClick={() => setShowAllControls((prev) => !prev)}>
+                        {showAllControls
+                          ? strings.frameworksPage.showFewerControls
+                          : `${strings.frameworksPage.showAllControls} (${matchingControls.length})`}
+                      </Button>
+                    </FlexItem>
+                  )}
+                </Flex>
+              </StackItem>
+              <StackItem>
                 <Card>
                   <CardBody>
                     {loadingAll ? (
@@ -447,7 +499,7 @@ export function FrameworksPage() {
                         <Thead>
                           <Tr>
                             <Th>{strings.frameworksPage.frameworksTab}</Th>
-                            <Th>Control</Th>
+                            <Th>{strings.frameworksPage.controlColumn}</Th>
                             <Th>{strings.frameworksPage.hubLabel}</Th>
                             <Th>{strings.frameworksPage.resolutionLabel}</Th>
                           </Tr>
@@ -456,7 +508,7 @@ export function FrameworksPage() {
                           {filteredControls.map((c) => (
                             <Tr key={c.id}>
                               <Td dataLabel={strings.frameworksPage.frameworksTab}>{c.frameworkName}</Td>
-                              <Td dataLabel="Control">
+                              <Td dataLabel={strings.frameworksPage.controlColumn}>
                                 <Link to={buildHref(`/control/${c.framework}/${encodeURIComponent(c.key)}`)}>
                                   <strong>{c.key}</strong> — {c.title}
                                 </Link>
@@ -514,21 +566,48 @@ export function FrameworksPage() {
                             </Link>
                           </CardTitle>
                           <CardBody>
-                            <LabelGroup numLabels={10}>
-                              <Label isCompact color="teal">
-                                {reg.region.toUpperCase()}
-                              </Label>
-                              {reg.in_force && (
-                                <Label isCompact variant="outline">
-                                  {reg.in_force}
-                                </Label>
+                            <Stack hasGutter>
+                              {reg.summary && (
+                                <StackItem>
+                                  <Content>
+                                    <p style={{ marginBottom: 0 }}>
+                                      <small>{reg.summary}</small>
+                                    </p>
+                                  </Content>
+                                </StackItem>
                               )}
-                              {reg.segments.map((s) => (
-                                <Label key={s} isCompact variant="outline">
-                                  {s}
-                                </Label>
-                              ))}
-                            </LabelGroup>
+                              <StackItem>
+                                <LabelGroup numLabels={10}>
+                                  <Label isCompact color="teal">
+                                    {reg.region.toUpperCase()}
+                                  </Label>
+                                  {reg.kind && (
+                                    <Label isCompact color="blue">
+                                      {regKindMap[reg.kind] ?? reg.kind}
+                                    </Label>
+                                  )}
+                                  {reg.in_force && (
+                                    <Label isCompact variant="outline">
+                                      {strings.frameworksPage.inForcePrefix}: {reg.in_force}
+                                    </Label>
+                                  )}
+                                  {reg.segments.map((s) => (
+                                    <Label key={s} isCompact variant="outline">
+                                      {s}
+                                    </Label>
+                                  ))}
+                                </LabelGroup>
+                              </StackItem>
+                              {reg.enforcement_note && (
+                                <StackItem>
+                                  <Content>
+                                    <p style={{ marginBottom: 0, color: 'var(--pf-t--global--text--color--subtle)' }}>
+                                      <small>{reg.enforcement_note}</small>
+                                    </p>
+                                  </Content>
+                                </StackItem>
+                              )}
+                            </Stack>
                           </CardBody>
                           <CardFooter>
                             <a href={reg.url} target="_blank" rel="noopener noreferrer">
@@ -646,6 +725,11 @@ export function FrameworkDetailPage() {
       <PageSection className="spk-page-canvas">
         <div className="spk-container">
           <Stack hasGutter>
+            <StackItem>
+              <Alert isInline isPlain variant="info" title={strings.frameworksPage.disclaimerTitle}>
+                {strings.frameworksPage.disclaimerBody}
+              </Alert>
+            </StackItem>
 
         {[...byHub.entries()].map(([hubId, group]) => (
           <StackItem key={hubId}>
@@ -760,6 +844,14 @@ export function ControlDetailPage() {
                   {strings.frameworksPage.relationLabel}: {strings.enums.relation[control.relation]}
                 </Label>
               </LabelGroup>
+              <Content>
+                <p style={{ marginTop: 'var(--pf-t--global--spacer--xs)', marginBottom: 0, color: 'var(--pf-t--global--text--color--subtle)' }}>
+                  <small>
+                    {resEntry?.description ? `${resEntry.description} ` : ''}
+                    {strings.enums.relationDescription[control.relation]}
+                  </small>
+                </p>
+              </Content>
               {control.stub && (
                 <Alert isInline variant="warning" title={strings.frameworksPage.stubNotice} />
               )}
@@ -770,6 +862,19 @@ export function ControlDetailPage() {
       <PageSection className="spk-page-canvas">
         <div className="spk-container">
           <Stack hasGutter>
+            <StackItem>
+              <Alert isInline isPlain variant="info" title={strings.frameworksPage.disclaimerTitle}>
+                {strings.frameworksPage.disclaimerBody}
+              </Alert>
+            </StackItem>
+
+            {control.resolution === 'process' && (
+              <StackItem>
+                <Alert isInline variant="warning" title={strings.frameworksPage.processControlTitle}>
+                  {control.resolution_note ?? strings.frameworksPage.processControlBody}
+                </Alert>
+              </StackItem>
+            )}
 
         {(control.other_controls.length > 0 || control.regulations.length > 0) && (
           <StackItem>
@@ -811,7 +916,7 @@ export function ControlDetailPage() {
                     <ListItem key={r.name}>
                       <strong>{r.name}</strong> — {r.title}{' '}
                       <Label isCompact color={r.manual ? 'orange' : 'green'}>
-                        {r.manual ? 'Manual' : 'Automatic'}
+                        {r.manual ? strings.frameworksPage.ruleManual : strings.frameworksPage.ruleAutomatic}
                       </Label>{' '}
                       ({r.profiles.join(', ')})
                       {r.manual_resolution && <div>{r.manual_resolution.note}</div>}
@@ -939,15 +1044,35 @@ export function RegulationDetailPage() {
               <Title headingLevel="h1" size="2xl">
                 {reg.name}
               </Title>
-              <LabelGroup>
+              {reg.summary && (
+                <Content>
+                  <p>{reg.summary}</p>
+                </Content>
+              )}
+              <LabelGroup numLabels={12}>
                 <Label color="teal">{reg.region.toUpperCase()}</Label>
+                {reg.kind && (
+                  <Label color="blue">{regKindMap[reg.kind] ?? reg.kind}</Label>
+                )}
+                <Label color="grey">{strings.frameworksPage.resolutionProcessBadge}</Label>
+                {reg.in_force && (
+                  <Label variant="outline">
+                    {strings.frameworksPage.inForcePrefix}: {reg.in_force}
+                  </Label>
+                )}
                 {reg.segments.map((s) => (
                   <Label key={s} variant="outline">
                     {s}
                   </Label>
                 ))}
-                {reg.in_force && <Label variant="outline">{reg.in_force}</Label>}
               </LabelGroup>
+              {reg.enforcement_note && (
+                <Content>
+                  <p style={{ marginTop: 'var(--pf-t--global--spacer--xs)', marginBottom: 0 }}>
+                    <strong>{reg.enforcement_note}</strong>
+                  </p>
+                </Content>
+              )}
               <Content>
                 <p>
                   <a href={reg.url} target="_blank" rel="noopener noreferrer">
@@ -969,6 +1094,11 @@ export function RegulationDetailPage() {
       <PageSection className="spk-page-canvas">
         <div className="spk-container">
           <Stack hasGutter>
+            <StackItem>
+              <Alert isInline isPlain variant="info" title={strings.frameworksPage.disclaimerTitle}>
+                {strings.frameworksPage.disclaimerBody}
+              </Alert>
+            </StackItem>
 
         {reg.hub_details.map((h) => (
           <StackItem key={h.id}>

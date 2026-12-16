@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: AI model provenance and signing
 concept: >-
-  Sign and verify AI models packaged as OCI artifacts using the same enterprise
-  Sigstore infrastructure used for container images.
+  Cryptographically sign and verify AI models packaged as immutable OCI artifacts using the same enterprise
+  keyless signing and transparency-log workflow used for container images.
 features:
   - tas/keyless-sigstore-signing
 hubs:
@@ -11,6 +11,11 @@ hubs:
     coverage_note: "Covered: cryptographic signing and verification of AI model OCI artifacts
       (ModelCars). Still needed: container/application build signing, SBOM/VEX
       tracking, and trusted base images."
+  - hub: ai-governance
+    coverage: partial
+    coverage_note: "Covered: verifiable provenance and tamper detection for packaged AI model
+      weights before deployment. Still needed: model risk classification, inference safety
+      guardrails, bias/drift monitoring, and human oversight processes."
 outcomes:
   risk: Protects AI inference workloads against model poisoning and unverified
     weights.

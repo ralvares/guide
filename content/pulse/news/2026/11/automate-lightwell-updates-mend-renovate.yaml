@@ -16,7 +16,7 @@ why_customers_care: >-
   remediation SLAs. Automated Renovate pull requests turn pinned open-source patching into routine, tested CI/CD
   merges.
 they_will_ask:
-  - How do we stop standard dependency bots from skipping or misreading Lightwell `.rhlw-*` backport versions?
+  - How do we stop standard dependency bots from skipping or misreading Lightwell .rhlw-* backport versions?
   - How does Mend Renovate fit alongside Red Hat Dependency Analytics (RHDA) and Konflux-powered pipelines on OpenShift?
   - Does this work for pinned Java/Maven and Python apps without forcing risky major version rewrites?
 answer_with:
@@ -32,7 +32,7 @@ answer_with:
 talk_track_30s: >-
   Included OpenShift Pipelines already automates CI builds and provenance — and when you add optional Red Hat
   Lightwell for pinned Java and Python security backports, shareable Mend Renovate presets automatically open
-  pull requests as soon as a `.rhlw-*` patch lands, feeding straight into Konflux-powered signed builds without
+  pull requests as soon as a .rhlw-* patch lands, feeding straight into Konflux-powered signed builds without
   forcing breaking major upgrades.
 sources:
   - https://developers.redhat.com/articles/2026/11/20/automate-lightwell-updates-mend-renovate

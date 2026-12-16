@@ -3,18 +3,26 @@ name: EU Cyber Resilience Act (CRA)
 aliases:
   - CRA
   - Regulation (EU) 2024/2847
+kind: binding-regulation
+summary: >-
+  Applies to manufacturers, importers, and distributors placing products with digital elements on
+  the EU market (and open-source stewards), mandating vulnerability handling, SBOMs, and
+  secure-by-design lifecycles; medical devices under MDR/IVDR are exempt under Art. 2(2)(a).
+enforcement_note: >-
+  Entered into force 2024-12-10 · Art. 14 vulnerability/incident reporting applies 2026-09-11 ·
+  Full obligations apply 2027-12-11
 segments:
   - fsi
+  - public-sector
   - telco
   - energy-and-utilities
-  - healthcare
-  - public-sector
 hubs:
   - vulnerability-management
   - supply-chain-integrity
   - asset-inventory
   - configuration-hardening
   - secrets-and-cryptography
+  - audit-and-logging
 resolution: process
 in_force: '2026-09-11'
 url: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32024R2847

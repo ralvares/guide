@@ -4,7 +4,6 @@ capabilities:
   - workload-inventory
   - image-inventory
   - sbom-inventory
-lab: threat-modeling-control-mapping
 audiences:
   - security-architect
   - platform-engineer
@@ -26,5 +25,8 @@ proof: You get one live source of truth for every running workload, image, and s
 if_it_fails:
   - "TPA shows no SBOMs: upload a sample CycloneDX or SPDX SBOM via the TPA UI or CLI before the session."
 evidence: ACS inventory export and TPA SBOM package report.
+sources:
+  - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
+  - https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/
 owner: ralvares
 status: draft

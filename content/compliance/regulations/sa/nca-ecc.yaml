@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../../../schemas/regulation.schema.json
+name: Saudi NCA Essential Cybersecurity Controls (ECC)
+aliases:
+  - NCA ECC
+  - ECC
+  - NCA-ECC
+  - Saudi NCA
+countries:
+  - sa
+kind: national-standard
+summary: >-
+  Mandatory minimum cybersecurity controls issued by the Saudi National Cybersecurity Authority
+  (NCA) for government agencies and critical national infrastructure organizations in Saudi Arabia
+  across governance, defense, resilience, third-party/cloud, and ICS security.
+enforcement_note: "In force for Saudi government entities and critical national infrastructure (ECC-2:2024)"
+segments:
+  - public-sector
+  - energy-and-utilities
+  - telco
+  - healthcare
+hubs:
+  - identity-and-access-control
+  - asset-inventory
+  - configuration-hardening
+  - vulnerability-management
+  - network-segmentation
+  - secrets-and-cryptography
+  - audit-and-logging
+  - runtime-threat-detection
+  - resilience-and-recovery
+  - digital-sovereignty
+  - supply-chain-integrity
+  - platform-compliance
+resolution: process
+url: https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/
+owner: ralvares
+status: draft

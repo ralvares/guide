@@ -21,7 +21,7 @@ steps:
     show: Only the expected application binary is approved.
     expect: Baseline status changes to Locked.
   - say: Now simulate an attacker opening an interactive shell and running an unexpected binary inside the pod.
-    do: oc exec deploy/sample-app -- /bin/sh -c "id; whoami"
+    do: oc exec -n <demo-ns> deploy/sample-app -- /bin/sh -c "id; whoami"
     show: ACS detects both the Kubernetes exec event and the unexpected shell process.
     expect: Runtime violation appears within seconds with process arguments and ancestor tree.
   - say: Show the full forensic timeline ready for the SOC and SIEM.
@@ -34,5 +34,7 @@ if_it_fails:
   - "No runtime violation appears after `oc exec`: confirm Collector eBPF/core-bpf runtime collection is healthy on the node and the process baseline is set to Locked."
   - "Deployment missing: create a quick sample web deployment (`oc create deployment sample-app --image=registry.access.redhat.com/ubi9/httpd-24`) before locking its baseline."
 evidence: ACS violation forensic record and SIEM notifier payload.
+sources:
+  - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
 owner: ralvares
 status: draft

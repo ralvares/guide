@@ -7,6 +7,9 @@ aliases:
   - ISO
   - ISO 27001
   - ISO27001
-license_note: Short control titles only; consult the official ISO/IEC 27001:2022 standard for full clause text.
+  - "ISO 27001:2022"
+  - ISO/IEC 27001
+  - Annex A
+license_note: Paraphrased thematic labels only (no verbatim ISO text); consult the official ISO/IEC 27001:2022 standard for authoritative control text.
 owner: ralvares
 status: draft

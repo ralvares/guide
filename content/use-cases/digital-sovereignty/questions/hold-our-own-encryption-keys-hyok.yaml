@@ -4,7 +4,7 @@ answer: >-
   Combine customer-owned key hardware with OpenShift's built-in and included operators (no extra SKU): keep
   root keys in your own in-country physical HSM (HYOK/BYOK — Red Hat does not sell physical HSMs), connect
   secrets cleanly via the included External Secrets Operator (ESO), encrypt etcd and node disks locally
-  (built-in etcd encryption + NBDE with Tang), and run your most sensitive pods inside Confidential Containers
+  (built-in opt-in etcd encryption + install-time NBDE with Tang disk encryption), and run your most sensitive pods inside Confidential Containers
   using included OpenShift Sandboxed Containers and Red Hat build of Trustee. Host Trustee inside your own
   trusted sovereign zone so keys are released only after hardware attestation succeeds, and confirm the target
   TEE CPU and cloud support matrix.
@@ -16,9 +16,11 @@ why_they_ask: >-
   Regulators and CISOs worry about foreign subpoenas or insider cloud admins accessing sensitive citizen or
   financial records.
 say_it_like_this: >-
-  You keep root keys in your own physical HSM, OpenShift's built-in encryption and included ESO/NBDE/Tang lock
-  down cluster secrets and disks, and included Sandboxed Containers + Trustee (hosted in your own trusted
-  sovereign zone) protect server memory on supported TEE hardware.
+  You keep root keys in your own physical hardware security module (HSM), enable built-in opt-in etcd encryption
+  and install-time node disk encryption (LUKS/NBDE with Tang), connect external vault secrets through the
+  included External Secrets Operator, and protect server memory for sensitive workloads with included OpenShift
+  Sandboxed Containers and Red Hat build of Trustee (hosted in your own trusted sovereign zone on supported
+  confidential CPU hardware).
 variants:
   - BYOK vs HYOK on OpenShift
   - protect data from cloud provider admin

@@ -5,7 +5,7 @@ cares_about:
   - Pipeline gates and artifact signing
   - Policy as code and SBOM/VEX automation
   - Fast, actionable feedback to developers
-speak_in: CI integration (`roxctl`, Conforma, Sigstore), policy parity between build and deploy, and reproducible provenance.
+speak_in: CI integration (roxctl, Conforma, Sigstore), policy parity between build and deploy, and reproducible provenance.
 avoid: Security gates that only block late in production without telling CI how to fix the issue.
 owner: ralvares
 status: draft

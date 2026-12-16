@@ -3,10 +3,12 @@ text: How do we stop users from tricking an LLM into leaking PII or generating u
 answer: >-
   Start with built-in OpenShift least-privilege RBAC, restricted SCCs, and `AdminNetworkPolicy` egress controls
   so an LLM workload cannot reach sensitive internal data it should not see. Then place optional OpenShift AI
-  TrustyAI & FMS Guardrails inline in the serving path to detect and filter PII, toxicity, and policy
+  TrustyAI & Foundation Model Stack (FMS) Guardrails inline in the serving path to detect and filter PII, toxicity, and policy
   violations on both prompts and responses — always paired with least-privilege data access, red-teaming, and
   human-in-the-loop reviews, because no single filter stops every novel jailbreak.
 capabilities:
+  - workload-privilege-guardrails
+  - egress-control
   - ai-inference-guardrails-and-rag
 intent: how-it-works
 why_they_ask: >-

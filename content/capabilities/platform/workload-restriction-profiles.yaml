@@ -4,8 +4,8 @@ concept: >-
   Restrict container system calls and mandatory access controls further using recorded and managed seccomp and
   SELinux profiles.
 features:
-  - security-profiles-operator/seccomp-selinux-profiles
   - ocp/pod-security-admission
+  - security-profiles-operator/seccomp-selinux-profiles
 hubs:
   - hub: configuration-hardening
     coverage: full

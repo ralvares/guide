@@ -29,8 +29,9 @@ labs:
   - validating-admission-policy-cel
 segment_notes:
   public-sector: >-
-    Lead with immutable RHCOS, SELinux enforcing by default, FIPS mode, File
-    Integrity Operator and DISA STIG profiles.
+    Lead with immutable RHCOS, SELinux enforcing by default, install-time FIPS
+    mode, included File Integrity Operator, and included Compliance Operator
+    DISA STIG profiles.
 story:
   headline: Start from a hardened-by-default platform instead of bolting security
     on afterwards.
@@ -39,8 +40,10 @@ story:
     root containers running in production.
   if_nothing_changes: Every misconfigured container becomes a potential host-takeover path.
   after: >-
-    Immutable RHCOS, restricted SCCs, Security Profiles Operator, File Integrity
-    Operator and TLS profiles lock down the foundation automatically.
+    Immutable RHCOS and restricted non-root SCCs lock down the foundation out of
+    the box, while configurable TLS profiles and the included Security Profiles
+    Operator and File Integrity Operator tighten workload syscalls and host file
+    integrity on demand.
 discovery:
   - ask: In your current Kubernetes clusters, can a developer deploy a container
       running as Linux `root` or mount host filesystems without anyone stopping
@@ -93,8 +96,8 @@ objections:
       - devsecops-engineer
     reply: Not at all. Use OpenShift built-in ValidatingAdmissionPolicy (CEL) for
       fast, zero-webhook Kubernetes rules, and keep Gatekeeper (supported via
-      RHACM) or RHACS admission policies where you need complex multi-object or
-      CVE/signature logic.
+      optional RHACM) or optional RHACS admission policies where you need
+      complex multi-object or CVE/signature logic.
   - they_say: Do we need an extra add-on for host File Integrity Monitoring (PCI DSS
       / STIG)?
     audiences:

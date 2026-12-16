@@ -2,7 +2,6 @@
 term: Compliance vs. Security
 aliases:
   - Audit Readiness
-  - Continuous Compliance
 category: fundamentals
 definition: >-
   Compliance means proving to an auditor or regulator that you follow a rulebook (like PCI DSS, DORA or ISO
@@ -14,5 +13,6 @@ analogy: >-
 see_also:
   - risk
   - defense-in-depth
+  - continuous-compliance
 owner: ralvares
 status: draft

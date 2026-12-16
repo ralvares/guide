@@ -16,7 +16,7 @@ environment:
     Signer (cosign).
 steps:
   - say: Watch what happens when an unsigned image tries to deploy into a protected namespace.
-    do: oc create deployment unsigned-app --image=quay.io/<org>/demo-app:unsigned
+    do: oc create deployment unsigned-app --image=quay.io/<org>/demo-app:unsigned -n <protected-ns>
     show: The admission controller rejects the deployment immediately.
     expect: "Error from server: admission webhook denied the request (unsigned image policy)."
   - say: Now sign the exact digest keylessly with Trusted Artifact Signer (Sigstore) and verify.
@@ -26,7 +26,7 @@ steps:
     show: Short-lived OIDC certificate recorded in the Rekor transparency log.
     expect: Verified OK with pipeline identity.
   - say: Redeploy the signed digest — admission checks the signature against the policy and allows it.
-    do: oc create deployment signed-app --image=quay.io/<org>/demo-app@sha256:<digest>
+    do: oc create deployment signed-app --image=quay.io/<org>/demo-app@sha256:<digest> -n <protected-ns>
     show: Signed workload admitted without manual tickets.
     expect: deployment.apps/signed-app created
 proof: Only cryptographically signed artifacts from trusted pipelines can run on your clusters.
@@ -34,5 +34,8 @@ if_it_fails:
   - "cosign sign/verify fails to reach Fulcio/Rekor: verify TUF initialization (`cosign initialize`) and `COSIGN_FULCIO_URL` / `COSIGN_REKOR_URL` point to your RHTAS endpoints."
   - "Unsigned image is admitted: verify the RHACS image signature policy is in Enforce mode and scoped to the target namespace."
 evidence: ACS admission denial event plus Rekor transparency log entry.
+sources:
+  - https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/
+  - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
 owner: ralvares
 status: draft

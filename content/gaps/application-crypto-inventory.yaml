@@ -5,7 +5,9 @@ statement: >-
   code, databases or mainframe protocols to build a full enterprise Cryptographic Bill of Materials (CBOM).
 who_does_it: Customer security/application teams and specialized cryptographic discovery (CBOM) partners.
 mitigation: >-
-  Start with a data shelf-life inventory process for long-lived regulated records and pair OpenShift TLS
-  profiles with specialized crypto-discovery tools.
+  Start with a data shelf-life inventory process for long-lived regulated records, optionally use Red Hat
+  Trusted Profile Analyzer (RHTPA 3.2) SBOM cryptographic assessment for containerized open-source
+  dependencies, and pair OpenShift TLS profiles with specialized CBOM crypto-discovery partners for
+  proprietary code, databases, and legacy systems.
 owner: ralvares
 status: draft

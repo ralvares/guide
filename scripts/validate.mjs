@@ -405,6 +405,9 @@ export function validateRepository({
       addError(c.file, 1, `controls.yaml belongs to framework "${c.framework}" missing _framework.yaml`);
     }
     checkRef(c, [c.index, 'hub'], c.entry.hub, hubIds, 'hub');
+    if (c.entry.resolution) {
+      checkRef(c, [c.index, 'resolution'], c.entry.resolution, vocabSets.resolution, 'resolution');
+    }
   }
   for (const rec of store.regulations.values()) {
     checkCommon(rec);

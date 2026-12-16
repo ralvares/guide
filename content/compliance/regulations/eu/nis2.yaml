@@ -2,6 +2,17 @@
 name: NIS2 Directive (EU 2022/2555)
 aliases:
   - NIS2
+  - NIS 2
+  - NIS2 Directive
+  - Directive (EU) 2022/2555
+kind: directive
+summary: >-
+  EU cybersecurity directive for essential and important entities across critical sectors requiring
+  supply-chain security, risk management, encryption, and 24h/72h incident reporting via national
+  Member State transposition laws (for covered FSI entities, DORA applies as lex specialis).
+enforcement_note: >-
+  Member State transposition deadline 2024-10-17 (national laws apply from 2024-10-18; some Member
+  States transposed in 2025–2026)
 segments:
   - fsi
   - telco
@@ -19,6 +30,9 @@ hubs:
   - resilience-and-recovery
   - secrets-and-cryptography
   - digital-sovereignty
+  - asset-inventory
+  - configuration-hardening
+  - multi-cluster-governance
 resolution: process
 in_force: '2024-10-17'
 url: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32022L2555

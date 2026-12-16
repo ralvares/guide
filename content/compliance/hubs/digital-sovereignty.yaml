@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../schemas/hub.schema.json
 name: Digital sovereignty, jurisdictional control & portability
-summary: Guarantee legal, operational, cryptographic and technological control over data, keys, operations,
-  telemetry and workload exit portability across sovereign and air-gapped environments.
+summary: Support operational, cryptographic, telemetry, and workload-portability controls across sovereign and
+  air-gapped environments (legal sovereignty remains governed by customer contracts, hosting jurisdiction, and counsel).
 customer_responsibility: National datacenter/sovereign-cloud hosting, legal-jurisdiction contracts and
   operator-citizenship controls, customer-owned physical HSMs, and rehearsed exit governance.
 nist_pivot:

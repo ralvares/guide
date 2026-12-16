@@ -5,6 +5,9 @@ read_this_if: Read this for the vendor-neutral lifecycle model (Develop, Distrib
 tracks:
   - vulnerability-management
   - software-supply-chain
+topics:
+  - software-supply-chain-attacks
+  - container-escape-mitigation
 audiences:
   - security-architect
   - ciso

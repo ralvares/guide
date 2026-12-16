@@ -35,6 +35,5 @@ talk_track_30s: "The headline was wrong, the trend is right. Nobody broke RSA, b
 sources:
   - https://www.redhat.com/en/blog/road-to-quantum-safe-cryptography-red-hat-openshift
   - https://access.redhat.com/security/pqc/openshift
-  - https://access.redhat.com/security/pqc/rhel
 owner: ralvares
 status: draft

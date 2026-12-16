@@ -47,7 +47,7 @@ audiences:
     Containers are GA today for blast-radius containment, while OpenShell (Dev Preview) and Connectivity Link
     MCP Gateway (Tech Preview) extend hard boundaries directly around AI tool calls.
   platform-engineer: >-
-    Pair OpenShift Sandboxed Containers (`kata` RuntimeClass) for VM-level kernel separation with OpenShell's
+    Pair OpenShift Sandboxed Containers (kata RuntimeClass) for VM-level kernel separation with OpenShell's
     Landlock/seccomp/default-deny proxy rules and Kuadrant MCP Gateway OIDC policies.
 sources:
   - https://www.redhat.com/en/blog/channel/security

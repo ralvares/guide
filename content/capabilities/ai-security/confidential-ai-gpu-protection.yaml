@@ -11,19 +11,21 @@ solution_layers:
     citizen, patient or financial data.
   architecture: >-
     Combine CPU Trusted Execution Environments (Intel TDX / AMD SEV-SNP) with
-    NVIDIA Confidential Computing GPUs and remote attestation before decrypting
-    model weights.
+    NVIDIA Confidential Computing GPUs and deploy Red Hat build of Trustee strictly inside the customer's
+    own trusted/sovereign zone to perform remote attestation before decrypting model weights.
   platform: >-
-    OpenShift Confidential Containers and Red Hat build of Trustee verify
-    hardware CPU+GPU measurements before releasing model decryption keys.
-  products: Red Hat OpenShift AI runs enterprise inference servers (vLLM) inside
-    attested confidential enclaves.
+    OpenShift Confidential Containers (verify target cloud or bare-metal CPU TEE support matrix) and Red Hat
+    build of Trustee (hosted inside the customer's trusted zone) verify hardware CPU+GPU measurements before
+    releasing model decryption keys.
+  products: >-
+    Red Hat OpenShift AI runs enterprise inference servers (vLLM) inside attested confidential GPU enclaves
+    (Tech Preview — do not commit for production SLAs).
   partners: Requires TEE-capable server CPUs and NVIDIA Hopper/Blackwell
     Confidential GPUs.
 features:
-  - openshift-ai/confidential-gpu-inference
-  - trustee/remote-attestation
   - sandboxed-containers/confidential-containers-trustee
+  - trustee/remote-attestation
+  - openshift-ai/confidential-gpu-inference
 hubs:
   - hub: ai-governance
     coverage: partial

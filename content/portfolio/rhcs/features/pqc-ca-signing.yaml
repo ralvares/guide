@@ -7,6 +7,9 @@ stages:
   - platform
 maturity: ga
 since: '11.0'
+support: >-
+  Enterprise PKI and HSM-backed CA operations are GA; verify specific post-quantum signing algorithm
+  (ML-DSA) support for your target RHCS release.
 docs: https://docs.redhat.com/en/documentation/red_hat_certificate_system/latest
 owner: ralvares
 status: draft

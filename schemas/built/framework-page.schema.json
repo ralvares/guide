@@ -179,6 +179,9 @@
           "resolution": {
             "type": "string"
           },
+          "resolution_note": {
+            "type": "string"
+          },
           "stub": {
             "type": "boolean"
           },
@@ -372,6 +375,15 @@
                   }
                 },
                 "resolution": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "enforcement_note": {
                   "type": "string"
                 },
                 "in_force": {

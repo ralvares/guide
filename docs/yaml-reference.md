@@ -397,7 +397,7 @@ A hub is a common control: the one idea that equivalent controls in many framewo
 | --- | --- | --- | --- |
 | `name` | text | yes | "Continuous vulnerability management" |
 | `summary` | text | yes | One sentence |
-| `customer_responsibility` | text | no | What stays on the customer's organization / external systems to complete full compliance (shown in the Full Compliance Blueprint) |
+| `customer_responsibility` | text | no | What stays on the customer's organization / external systems (shown in the Shared Responsibility Blueprint) |
 | `nist_pivot` | list of text | yes | NIST SP 800-53 Rev 5 control IDs that anchor the hub: `[RA-5, SI-2]` |
 
 ### Framework · `content/compliance/frameworks/<framework>/_framework.yaml`
@@ -422,9 +422,11 @@ A list; one entry per control. Only keys and short titles, never the licensed te
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
 | `key` | text, quoted | yes | The control ID within the framework: `"6.3"`, `"RA-5"`, `"A.8.8"` |
-| `title` | text | yes | Short title only |
+| `title` | text | yes | Short paraphrased or public-domain title only (never copy verbatim copyrighted text from ISO, PCI, or CIS) |
 | `hub` | hub ID | yes | The one hub it maps to. A control that fits two hubs is mapped to the closer one |
 | `relation` | `equal` \| `subset` \| `superset` \| `intersects` | yes | How the control relates to the hub (NIST IR 8477) |
+| `resolution` | `automatic` \| `via-product` \| `process` | no | Optional override when the control itself is organizational, legal, physical, HR/training, or outside container scope (`process`), even if its hub has technical capabilities |
+| `resolution_note` | text | no | Optional plain-English explanation of why this control is customer-owned / procedural (shown in the Control Detail alert) |
 
 ```yaml
 - key: "6.3"
@@ -435,17 +437,20 @@ A list; one entry per control. Only keys and short titles, never the licensed te
 
 ### Regulation · `content/compliance/regulations/<region>/<regulation>.yaml`
 
-`<region>` is `eu`, `gcc`, or an ISO 3166 two-letter country code in lowercase (`ae`, `sa`, `qa`, `gb`, `de`).
+`<region>` is `eu`, `gcc`, or an ISO 3166 two-letter country code in lowercase (`ae`, `sa`, `qa`, `gb`, `de`, `us`).
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
 | `name` | text | yes | "Digital Operational Resilience Act (DORA)" |
 | `aliases` | list of text | no | `[DORA]` |
+| `kind` | `binding-regulation` \| `directive` \| `national-standard` \| `assessment-framework` \| `procurement-framework` | no | Legal/normative classification displayed on the Frameworks page and Regulation detail page |
+| `summary` | text | no | Plain-English scope summary explaining who it applies to and how platform controls support (not replace) customer compliance |
 | `countries` | list of ISO codes | no | Absent: the whole region |
 | `segments` | list of segment IDs | yes | Where it usually applies |
 | `hubs` | list of hub IDs | yes | The control areas it cites |
-| `resolution` | resolution key | yes | What the platform can do overall, usually `process` |
-| `in_force` | date | no | Date the obligations (or the next ones) apply |
+| `resolution` | resolution key | yes | Always `process` for laws, directives, national standards, and assessment frameworks |
+| `in_force` | date | no | Primary effective or full-application date |
+| `enforcement_note` | text | no | Staggered enforcement milestones, reporting deadlines, or revision context |
 | `url` | URL | yes | Official journal or regulator page only |
 
 ## 11. Layer 6 · Capabilities and gaps

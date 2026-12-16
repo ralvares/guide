@@ -1,613 +1,831 @@
 # yaml-language-server: $schema=../../../../schemas/controls.schema.json
 - key: "1.1"
-  title: Establish and Maintain Detailed Enterprise Asset Inventory
-  hub: asset-inventory
-  relation: subset
-- key: "1.2"
-  title: Address Unauthorized Assets
-  hub: asset-inventory
-  relation: subset
-- key: "1.3"
-  title: Utilize an Active Discovery Tool
-  hub: asset-inventory
-  relation: subset
-- key: "1.4"
-  title: Use Dynamic Host Configuration Protocol (DHCP) Logging to Update Enterprise Asset Inventory
-  hub: asset-inventory
-  relation: subset
-- key: "1.5"
-  title: Use a Passive Asset Discovery Tool
-  hub: asset-inventory
-  relation: subset
-- key: "2.1"
-  title: Establish and Maintain a Software Inventory
-  hub: asset-inventory
-  relation: subset
-- key: "2.2"
-  title: Ensure Authorized Software is Currently Supported
+  title: Maintain a complete catalog of enterprise hardware assets
   hub: asset-inventory
   relation: intersects
+  resolution: process
+  resolution_note: Enterprise-wide hardware CMDB and asset lifecycle governance across laptops, servers, and network devices; outside OpenShift platform scope.
+- key: "1.2"
+  title: Detect and remediate unauthorized devices on enterprise networks
+  hub: asset-inventory
+  relation: intersects
+  resolution: process
+  resolution_note: Corporate ITAM and NAC workflow for detecting and isolating unauthorized enterprise hardware.
+- key: "1.3"
+  title: Run active network scanning to discover connected assets
+  hub: asset-inventory
+  relation: intersects
+  resolution: process
+  resolution_note: Enterprise active network discovery tooling across corporate subnets; outside OpenShift cluster scope.
+- key: "1.4"
+  title: Feed DHCP address lease logs into hardware asset tracking
+  hub: asset-inventory
+  relation: intersects
+  resolution: process
+  resolution_note: Corporate DHCP server logging and IPAM integration managed by enterprise network operations.
+- key: "1.5"
+  title: Monitor network traffic passively to uncover unmanaged hosts
+  hub: asset-inventory
+  relation: intersects
+  resolution: process
+  resolution_note: Enterprise passive network asset discovery sensors across corporate LANs and WANs.
+- key: "2.1"
+  title: Track authorized software packages across enterprise systems
+  hub: asset-inventory
+  relation: intersects
+  resolution: process
+  resolution_note: Enterprise-wide software catalog and license governance across endpoints and servers; OpenShift covers cluster workloads only.
+- key: "2.2"
+  title: Verify installed software remains actively vendor-supported
+  hub: vulnerability-management
+  relation: intersects
+  resolution: process
+  resolution_note: Organizational vendor-support lifecycle tracking across enterprise operating systems and commercial software.
 - key: "2.3"
-  title: Address Unauthorized Software
-  hub: asset-inventory
-  relation: subset
+  title: Remove or formally approve unapproved software installations
+  hub: configuration-hardening
+  relation: intersects
 - key: "2.4"
-  title: Utilize Automated Software Inventory Tools
+  title: Automate software discovery across hosts and cluster workloads
   hub: asset-inventory
-  relation: subset
+  relation: intersects
 - key: "2.5"
-  title: Allowlist Authorized Software
-  hub: asset-inventory
+  title: Restrict software execution to an approved application allow-list
+  hub: configuration-hardening
   relation: intersects
 - key: "2.6"
-  title: Allowlist Authorized Libraries
-  hub: asset-inventory
-  relation: subset
+  title: Limit loaded shared libraries to trusted and vetted components
+  hub: supply-chain-integrity
+  relation: intersects
 - key: "2.7"
-  title: Allowlist Authorized Scripts
-  hub: asset-inventory
-  relation: subset
+  title: Restrict script interpreter execution to approved and signed scripts
+  hub: configuration-hardening
+  relation: intersects
+  resolution: process
+  resolution_note: Endpoint and OS script execution allowlisting (such as PowerShell or workstation script controls) managed by enterprise IT.
 - key: "3.1"
-  title: Establish and Maintain a Data Management Process
+  title: Govern sensitive data lifecycle through a formal management program
   hub: secrets-and-cryptography
-  relation: superset
+  relation: intersects
+  resolution: process
+  resolution_note: Enterprise data governance policy, ownership, and lifecycle management process.
 - key: "3.2"
-  title: Establish and Maintain a Data Inventory
+  title: Catalog sensitive enterprise datasets and their system locations
   hub: asset-inventory
-  relation: superset
+  relation: intersects
+  resolution: process
+  resolution_note: Organization-wide sensitive data discovery and catalog maintained by data governance teams.
 - key: "3.3"
-  title: Configure Data Access Control Lists
+  title: Restrict data repository access via least-privilege ACLs
   hub: identity-and-access-control
-  relation: subset
+  relation: intersects
 - key: "3.4"
-  title: Enforce Data Retention
-  hub: secrets-and-cryptography
-  relation: subset
+  title: Apply defined retention limits across enterprise data stores
+  hub: platform-compliance
+  relation: intersects
+  resolution: process
+  resolution_note: Enterprise legal and regulatory data retention schedules enforced across business systems.
 - key: "3.5"
-  title: Securely Dispose of Data
+  title: Sanitize and dispose of expired data securely
   hub: secrets-and-cryptography
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Physical media sanitization and organizational data disposal procedures.
 - key: "3.6"
-  title: Encrypt Data on End-User Devices
+  title: Enforce full-disk encryption across laptops and end-user endpoints
   hub: secrets-and-cryptography
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Full-disk encryption on corporate laptops and mobile endpoints managed via MDM or EDR.
 - key: "3.7"
-  title: Establish and Maintain a Data Classification Scheme
-  hub: secrets-and-cryptography
-  relation: subset
+  title: Define organizational sensitivity tiers and data labeling rules
+  hub: platform-compliance
+  relation: intersects
+  resolution: process
+  resolution_note: Organizational data classification taxonomy and labeling policy.
 - key: "3.8"
-  title: Document Data Flows
-  hub: secrets-and-cryptography
-  relation: subset
+  title: Map how sensitive data moves across internal and external systems
+  hub: asset-inventory
+  relation: intersects
+  resolution: process
+  resolution_note: Enterprise data-flow mapping and architecture documentation maintained by security and privacy teams.
 - key: "3.9"
-  title: Encrypt Data on Removable Media
+  title: Require cryptographic encryption on portable and removable storage
   hub: secrets-and-cryptography
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Endpoint policy and MDM enforcement for encrypting USB drives and removable media.
 - key: "3.10"
-  title: Encrypt Sensitive Data in Transit
+  title: Protect sensitive information moving over networks with strong encryption
   hub: secrets-and-cryptography
-  relation: subset
+  relation: intersects
 - key: "3.11"
-  title: Encrypt Sensitive Data at Rest
+  title: Protect stored sensitive data using strong encryption at rest
   hub: secrets-and-cryptography
-  relation: superset
+  relation: intersects
 - key: "3.12"
-  title: Segment Data Processing and Storage Based on Sensitivity
+  title: Isolate data storage and processing zones by sensitivity tier
   hub: network-segmentation
   relation: intersects
 - key: "3.13"
-  title: Deploy a Data Loss Prevention Solution
+  title: Monitor and block unauthorized exfiltration with DLP controls
   hub: secrets-and-cryptography
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Enterprise Data Loss Prevention (DLP) tooling across email, endpoints, and SaaS egress.
 - key: "3.14"
-  title: Log Sensitive Data Access
+  title: Record audit events for access to sensitive data repositories
   hub: audit-and-logging
-  relation: subset
+  relation: intersects
 - key: "4.1"
-  title: Establish and Maintain a Secure Configuration Process
+  title: Define hardened configuration standards and review processes for systems
   hub: configuration-hardening
   relation: intersects
+  resolution: process
+  resolution_note: Organizational configuration management policy, change-control process, and review cadence.
 - key: "4.2"
-  title: Establish and Maintain a Secure Configuration Process for Network Infrastructure
+  title: Maintain hardened configuration baselines for corporate network gear
   hub: configuration-hardening
-  relation: superset
+  relation: intersects
+  resolution: process
+  resolution_note: Enterprise network infrastructure hardening process for corporate routers, switches, and firewalls.
 - key: "4.3"
-  title: Configure Automatic Session Locking on Enterprise Assets
+  title: Enforce automatic idle session locking on managed enterprise devices
   hub: configuration-hardening
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Workstation and OS idle screen-lock policies managed through enterprise MDM or group policy.
 - key: "4.4"
-  title: Implement and Manage a Firewall on Servers
+  title: Run host-level firewall traffic filtering on server workloads
   hub: network-segmentation
-  relation: subset
+  relation: intersects
 - key: "4.5"
-  title: Implement and Manage a Firewall on End-User Devices
-  hub: configuration-hardening
-  relation: subset
+  title: Enforce host-based firewall rules on corporate user endpoints
+  hub: network-segmentation
+  relation: intersects
+  resolution: process
+  resolution_note: Host firewall policies on corporate laptops and end-user devices managed via MDM or EDR.
 - key: "4.6"
-  title: Securely Manage Enterprise Assets and Software
+  title: Administer systems and platforms exclusively over encrypted management channels
   hub: configuration-hardening
-  relation: superset
+  relation: intersects
 - key: "4.7"
-  title: Manage Default Accounts on Enterprise Assets and Software
-  hub: configuration-hardening
-  relation: subset
+  title: Disable, rename, or harden vendor default platform accounts
+  hub: identity-and-access-control
+  relation: intersects
 - key: "4.8"
-  title: Uninstall or Disable Unnecessary Services on Enterprise Assets and Software
+  title: Remove or turn off unneeded services and listening daemons
   hub: configuration-hardening
-  relation: subset
+  relation: intersects
 - key: "4.9"
-  title: Configure Trusted DNS Servers on Enterprise Assets
-  hub: configuration-hardening
-  relation: subset
+  title: Point enterprise endpoints to trusted corporate DNS resolvers
+  hub: network-segmentation
+  relation: intersects
+  resolution: process
+  resolution_note: Enterprise recursive DNS resolver configuration across corporate endpoints and network infrastructure.
 - key: "4.10"
-  title: Enforce Automatic Device Lockout on Portable End-User Devices
+  title: Lock portable devices automatically after repeated failed authentication attempts
   hub: configuration-hardening
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Portable device failed-login lockout policies enforced by enterprise MDM.
 - key: "4.11"
-  title: Enforce Remote Wipe Capability on Portable End-User Devices
+  title: Support remote data erasure on lost or stolen portable devices
   hub: configuration-hardening
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Remote wipe capability for lost or stolen laptops and mobile devices via enterprise MDM.
 - key: "4.12"
-  title: Separate Enterprise Workspaces on Mobile End-User Devices
+  title: Isolate corporate apps and data on managed mobile endpoints
   hub: configuration-hardening
   relation: intersects
+  resolution: process
+  resolution_note: Mobile containerization and work-profile separation enforced by enterprise MDM.
 - key: "5.1"
-  title: Establish and Maintain an Inventory of Accounts
-  hub: identity-and-access-control
-  relation: subset
-- key: "5.2"
-  title: Use Unique Passwords
-  hub: identity-and-access-control
-  relation: subset
-- key: "5.3"
-  title: Disable Dormant Accounts
-  hub: identity-and-access-control
-  relation: subset
-- key: "5.4"
-  title: Restrict Administrator Privileges to Dedicated Administrator Accounts
-  hub: identity-and-access-control
-  relation: superset
-- key: "5.5"
-  title: Establish and Maintain an Inventory of Service Accounts
-  hub: identity-and-access-control
-  relation: subset
-- key: "5.6"
-  title: Centralize Account Management
-  hub: identity-and-access-control
-  relation: subset
-- key: "6.1"
-  title: Establish an Access Granting Process
-  hub: identity-and-access-control
-  relation: subset
-- key: "6.2"
-  title: Establish an Access Revoking Process
-  hub: identity-and-access-control
-  relation: subset
-- key: "6.3"
-  title: Require MFA for Externally-Exposed Applications
-  hub: identity-and-access-control
-  relation: subset
-- key: "6.4"
-  title: Require MFA for Remote Network Access
-  hub: identity-and-access-control
-  relation: subset
-- key: "6.5"
-  title: Require MFA for Administrative Access
+  title: Maintain a current directory of all enterprise user accounts
   hub: identity-and-access-control
   relation: intersects
+  resolution: process
+  resolution_note: Enterprise user account directory and lifecycle inventory managed in the corporate IdP and IAM governance process.
+- key: "5.2"
+  title: Enforce unique, strong passwords across every enterprise system
+  hub: identity-and-access-control
+  relation: intersects
+  resolution: process
+  resolution_note: Enterprise password policy and credential hygiene enforced in the corporate IdP and password managers.
+- key: "5.3"
+  title: Suspend or remove inactive user accounts on schedule
+  hub: identity-and-access-control
+  relation: intersects
+  resolution: process
+  resolution_note: Joiner-mover-leaver governance and dormant account disablement in the corporate IdP and HR workflows.
+- key: "5.4"
+  title: Separate privileged admin duties into dedicated administrative accounts
+  hub: identity-and-access-control
+  relation: intersects
+- key: "5.5"
+  title: Catalog non-human service accounts along with owners and purpose
+  hub: identity-and-access-control
+  relation: intersects
+- key: "5.6"
+  title: Consolidate user identity lifecycle in a central directory service
+  hub: identity-and-access-control
+  relation: intersects
+- key: "6.1"
+  title: Formalize request and approval workflows for granting system access
+  hub: identity-and-access-control
+  relation: intersects
+  resolution: process
+  resolution_note: Organizational access request, manager approval, and provisioning workflow.
+- key: "6.2"
+  title: Formalize timely access revocation upon role change or departure
+  hub: identity-and-access-control
+  relation: intersects
+  resolution: process
+  resolution_note: Organizational offboarding and role-change access revocation workflow tied to HR events.
+- key: "6.3"
+  title: Enforce multi-factor authentication on internet-facing enterprise applications
+  hub: identity-and-access-control
+  relation: intersects
+  resolution: process
+  resolution_note: Multi-factor authentication for externally exposed applications enforced by the corporate IdP.
+- key: "6.4"
+  title: Require multi-factor authentication for remote corporate network logins
+  hub: identity-and-access-control
+  relation: intersects
+  resolution: process
+  resolution_note: Multi-factor authentication for corporate VPN and remote network access enforced by enterprise IAM and VPN gateways.
+- key: "6.5"
+  title: Require multi-factor authentication for all privileged administrative logins
+  hub: identity-and-access-control
+  relation: intersects
+  resolution: process
+  resolution_note: Multi-factor authentication for administrative logins enforced by the corporate IdP and PAM platform.
 - key: "6.6"
-  title: Establish and Maintain an Inventory of Authentication and Authorization Systems
+  title: Catalog corporate identity providers, directories, and authorization stores
   hub: identity-and-access-control
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Enterprise inventory of identity providers, directories, and authorization systems maintained by IAM governance.
 - key: "6.7"
-  title: Centralize Access Control
+  title: Centralize authentication and authorization decisions via directory integration
   hub: identity-and-access-control
-  relation: subset
+  relation: intersects
 - key: "6.8"
-  title: Define and Maintain Role-Based Access Control
+  title: Implement least-privilege role-based access control across resources
   hub: identity-and-access-control
-  relation: subset
+  relation: intersects
 - key: "7.1"
-  title: Establish and Maintain a Vulnerability Management Process
+  title: Document and maintain a risk-based vulnerability management program
   hub: vulnerability-management
-  relation: superset
+  relation: intersects
+  resolution: process
+  resolution_note: Organizational vulnerability management policy, risk-acceptance workflow, and scanning cadence.
 - key: "7.2"
-  title: Establish and Maintain a Remediation Process
+  title: Define vulnerability remediation workflows, timelines, and exception governance
   hub: vulnerability-management
-  relation: superset
+  relation: intersects
+  resolution: process
+  resolution_note: Enterprise remediation SLAs, patch windows, and exception governance across IT teams.
 - key: "7.3"
-  title: Perform Automated Operating System Patch Management
+  title: Automate operating system security patching across managed hosts
   hub: vulnerability-management
-  relation: subset
+  relation: intersects
 - key: "7.4"
-  title: Perform Automated Application Patch Management
+  title: Automate third-party application and container image patch updates
   hub: vulnerability-management
-  relation: subset
+  relation: intersects
 - key: "7.5"
-  title: Perform Automated Vulnerability Scans of Internal Enterprise Assets
+  title: Run scheduled automated vulnerability scans across internal systems
   hub: vulnerability-management
-  relation: subset
+  relation: intersects
 - key: "7.6"
-  title: Perform Automated Vulnerability Scans of Externally-Exposed Enterprise Assets
+  title: Run scheduled vulnerability scans against internet-facing external perimeters
   hub: vulnerability-management
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: External perimeter vulnerability scanning of internet-facing enterprise assets is performed by external scanners or approved scanning vendors outside OpenShift.
 - key: "7.7"
-  title: Remediate Detected Vulnerabilities
+  title: Prioritize and patch discovered vulnerabilities on a recurring cadence
   hub: vulnerability-management
-  relation: subset
+  relation: intersects
 - key: "8.1"
-  title: Establish and Maintain an Audit Log Management Process
+  title: Define organizational audit logging scope, ownership, and review standards
   hub: audit-and-logging
   relation: intersects
+  resolution: process
+  resolution_note: Organizational audit logging policy defining scope, ownership, retention, and review responsibilities.
 - key: "8.2"
-  title: Collect Audit Logs
+  title: Enable security and operational audit logging across platform components
   hub: audit-and-logging
   relation: intersects
 - key: "8.3"
-  title: Ensure Adequate Audit Log Storage
+  title: Provision sufficient storage capacity to prevent audit log loss
   hub: audit-and-logging
   relation: intersects
 - key: "8.4"
-  title: Standardize Time Synchronization
+  title: Synchronize system clocks across hosts using trusted time sources
   hub: audit-and-logging
-  relation: subset
+  relation: intersects
 - key: "8.5"
-  title: Collect Detailed Audit Logs
+  title: Capture verbose audit records for sensitive assets and events
   hub: audit-and-logging
   relation: intersects
 - key: "8.6"
-  title: Collect DNS Query Audit Logs
+  title: Record DNS resolution query logs for security investigation
   hub: audit-and-logging
-  relation: subset
+  relation: intersects
 - key: "8.7"
-  title: Collect URL Request Audit Logs
+  title: Capture HTTP and URL access request logs for analysis
   hub: audit-and-logging
-  relation: subset
+  relation: intersects
 - key: "8.8"
-  title: Collect Command-Line Audit Logs
+  title: Record command-line and shell execution audit trails on hosts
   hub: audit-and-logging
-  relation: subset
+  relation: intersects
 - key: "8.9"
-  title: Centralize Audit Logs
+  title: Forward and aggregate audit logs into a centralized repository
   hub: audit-and-logging
-  relation: subset
+  relation: intersects
 - key: "8.10"
-  title: Retain Audit Logs
+  title: Retain archived security audit logs for required compliance periods
   hub: audit-and-logging
   relation: intersects
+  resolution: process
+  resolution_note: Long-term log retention storage and compliance archival managed in the enterprise SIEM or log archive.
 - key: "8.11"
-  title: Conduct Audit Log Reviews
+  title: Review aggregated audit logs routinely for anomalous activity
   hub: audit-and-logging
   relation: intersects
+  resolution: process
+  resolution_note: Recurring security log review procedures conducted by SOC analysts and compliance teams.
 - key: "8.12"
-  title: Collect Service Provider Logs
+  title: Ingest security audit logs from external cloud and SaaS providers
   hub: audit-and-logging
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Collection and ingestion of external SaaS and cloud service provider logs into the enterprise SIEM.
 - key: "9.1"
-  title: Ensure Use of Only Fully Supported Browsers and Email Clients
+  title: Restrict end-user workstations to vendor-supported browsers and mail clients
   hub: configuration-hardening
   relation: intersects
+  resolution: process
+  resolution_note: End-user browser and email client lifecycle governance managed via enterprise MDM and endpoint management.
 - key: "9.2"
-  title: Use DNS Filtering Services
+  title: Block malicious domain lookups through protective DNS filtering
   hub: network-segmentation
-  relation: superset
+  relation: intersects
+  resolution: process
+  resolution_note: Enterprise protective DNS filtering service across corporate networks and endpoints.
 - key: "9.3"
-  title: Maintain and Enforce Network-Based URL Filters
+  title: Filter outbound web traffic using network-based URL blocklists
   hub: network-segmentation
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Secure web gateway and enterprise URL filtering policies for corporate internet egress.
 - key: "9.4"
-  title: Restrict Unnecessary or Unauthorized Browser and Email Client Extensions
+  title: Control and restrict unauthorized browser and email add-ons
   hub: configuration-hardening
   relation: intersects
+  resolution: process
+  resolution_note: Browser extension and email add-in allowlisting enforced via enterprise endpoint management.
 - key: "9.5"
-  title: Implement DMARC
+  title: Authenticate outbound email domains with SPF, DKIM, and DMARC
   hub: network-segmentation
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Corporate email domain authentication (SPF, DKIM, DMARC) configured in enterprise DNS and mail gateways.
 - key: "9.6"
-  title: Block Unnecessary File Types
+  title: Block risky or unneeded file attachments at email gateways
   hub: network-segmentation
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Email gateway attachment filtering blocking unnecessary or risky file types.
 - key: "9.7"
-  title: Deploy and Maintain Email Server Anti-Malware Protections
+  title: Scan incoming mail on corporate servers for malware threats
   hub: runtime-threat-detection
   relation: intersects
+  resolution: process
+  resolution_note: Corporate email server anti-malware and phishing inspection gateway.
 - key: "10.1"
-  title: Deploy and Maintain Anti-Malware Software
+  title: Run enterprise anti-malware protection across endpoints and servers
   hub: runtime-threat-detection
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Enterprise endpoint anti-malware and EDR deployment across corporate workstations and traditional servers.
 - key: "10.2"
-  title: Configure Automatic Anti-Malware Signature Updates
+  title: Automate continuous updates for endpoint anti-malware threat signatures
   hub: runtime-threat-detection
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Automatic signature and engine updates managed by the enterprise endpoint anti-malware platform.
 - key: "10.3"
-  title: Disable Autorun and Autoplay for Removable Media
-  hub: runtime-threat-detection
-  relation: subset
+  title: Block automatic execution when removable media is attached
+  hub: configuration-hardening
+  relation: intersects
+  resolution: process
+  resolution_note: Endpoint OS policy disabling autorun and autoplay for removable media via MDM or group policy.
 - key: "10.4"
-  title: Configure Automatic Anti-Malware Scanning of Removable Media
+  title: Scan attached removable storage media automatically for malware
   hub: runtime-threat-detection
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Endpoint anti-malware policy for automatic scanning of connected removable media.
 - key: "10.5"
-  title: Enable Anti-Exploitation Features
-  hub: runtime-threat-detection
-  relation: superset
+  title: Activate OS and runtime memory anti-exploitation hardening controls
+  hub: configuration-hardening
+  relation: intersects
 - key: "10.6"
-  title: Centrally Manage Anti-Malware Software
+  title: Manage endpoint anti-malware agents from a central security console
   hub: runtime-threat-detection
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Centralized management console for enterprise endpoint anti-malware and EDR fleets.
 - key: "10.7"
-  title: Use Behavior-Based Anti-Malware Software
+  title: Detect malicious runtime activity through behavioral threat monitoring
   hub: runtime-threat-detection
-  relation: subset
+  relation: intersects
 - key: "11.1"
-  title: Establish and Maintain a Data Recovery Process
+  title: Maintain a formal enterprise backup and disaster recovery process
   hub: resilience-and-recovery
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Organizational backup and disaster recovery policy defining RPO/RTO targets and ownership.
 - key: "11.2"
-  title: Perform Automated Backups
+  title: Run scheduled automated backups of critical platform and workload data
   hub: resilience-and-recovery
-  relation: subset
+  relation: intersects
 - key: "11.3"
-  title: Protect Recovery Data
+  title: Encrypt and safeguard stored backup copies against unauthorized access
   hub: resilience-and-recovery
-  relation: subset
+  relation: intersects
 - key: "11.4"
-  title: Establish and Maintain an Isolated Instance of Recovery Data
+  title: Maintain an offline or immutable isolated copy of recovery backups
   hub: resilience-and-recovery
-  relation: superset
+  relation: intersects
+  resolution: process
+  resolution_note: Air-gapped or immutable off-site backup vault architecture maintained by enterprise backup storage operations.
 - key: "11.5"
-  title: Test Data Recovery
+  title: Validate backup integrity through periodic recovery restoration drills
   hub: resilience-and-recovery
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Scheduled backup restore drills and disaster recovery validation exercises run by operations teams.
 - key: "12.1"
-  title: Ensure Network Infrastructure is Up-to-Date
-  hub: network-segmentation
-  relation: subset
+  title: Keep corporate network device firmware and OS versions patched
+  hub: vulnerability-management
+  relation: intersects
+  resolution: process
+  resolution_note: Firmware and OS patching lifecycle for corporate routers, switches, wireless controllers, and perimeter firewalls.
 - key: "12.2"
-  title: Establish and Maintain a Secure Network Architecture
-  hub: network-segmentation
-  relation: subset
-- key: "12.3"
-  title: Securely Manage Network Infrastructure
-  hub: network-segmentation
-  relation: subset
-- key: "12.4"
-  title: Establish and Maintain Architecture Diagram(s)
-  hub: network-segmentation
-  relation: subset
-- key: "12.5"
-  title: Centralize Network Authentication, Authorization, and Auditing (AAA)
-  hub: identity-and-access-control
-  relation: subset
-- key: "12.6"
-  title: Use of Secure Network Management and Communication Protocols
-  hub: network-segmentation
-  relation: subset
-- key: "12.7"
-  title: Ensure Remote Devices Utilize a VPN and are Connecting to an Enterprise’s AAA Infrastructure
-  hub: network-segmentation
-  relation: subset
-- key: "12.8"
-  title: Establish and Maintain Dedicated Computing Resources for All Administrative Work
+  title: Design and maintain a segmented enterprise network architecture
   hub: network-segmentation
   relation: intersects
+  resolution: process
+  resolution_note: Enterprise network architecture design, zoning, and governance outside the Kubernetes cluster.
+- key: "12.3"
+  title: Harden management access and change control on network infrastructure
+  hub: network-segmentation
+  relation: intersects
+  resolution: process
+  resolution_note: Secure out-of-band management and change control for corporate network infrastructure.
+- key: "12.4"
+  title: Maintain up-to-date enterprise network topology and architecture diagrams
+  hub: network-segmentation
+  relation: intersects
+  resolution: process
+  resolution_note: Enterprise network and system architecture diagrams maintained by network and security architects.
+- key: "12.5"
+  title: Centralize authentication, authorization, and auditing for network devices
+  hub: identity-and-access-control
+  relation: intersects
+  resolution: process
+  resolution_note: Centralized RADIUS/TACACS+ AAA infrastructure for corporate network devices.
+- key: "12.6"
+  title: Require encrypted protocols for administering corporate network equipment
+  hub: secrets-and-cryptography
+  relation: intersects
+  resolution: process
+  resolution_note: Enforcing SSH, TLS, and SNMPv3 across corporate network infrastructure management interfaces.
+- key: "12.7"
+  title: Require authenticated VPN connections tied to AAA for remote access
+  hub: network-segmentation
+  relation: intersects
+  resolution: process
+  resolution_note: Enterprise remote-access VPN infrastructure integrated with corporate AAA and IdP services.
+- key: "12.8"
+  title: Restrict administrative tasks to dedicated hardened jump hosts or PAWs
+  hub: configuration-hardening
+  relation: intersects
+  resolution: process
+  resolution_note: Privileged access workstations (PAWs) and dedicated jump hosts managed by enterprise IT security.
 - key: "13.1"
-  title: Centralize Security Event Alerting
+  title: Aggregate security alerts into a centralized monitoring pipeline
   hub: runtime-threat-detection
-  relation: subset
+  relation: intersects
 - key: "13.2"
-  title: Deploy a Host-Based Intrusion Detection Solution
+  title: Monitor hosts and workloads for intrusion and integrity anomalies
   hub: runtime-threat-detection
   relation: intersects
 - key: "13.3"
-  title: Deploy a Network Intrusion Detection Solution
+  title: Inspect corporate network traffic with network intrusion detection sensors
   hub: runtime-threat-detection
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Enterprise network intrusion detection sensors (NIDS) monitoring corporate perimeter and core network links.
 - key: "13.4"
-  title: Perform Traffic Filtering Between Network Segments
+  title: Filter east-west and north-south traffic across isolated network zones
   hub: network-segmentation
-  relation: subset
+  relation: intersects
 - key: "13.5"
-  title: Manage Access Control for Remote Assets
-  hub: runtime-threat-detection
-  relation: subset
+  title: Enforce device posture and access checks for remote endpoints
+  hub: identity-and-access-control
+  relation: intersects
+  resolution: process
+  resolution_note: Remote endpoint posture checks and NAC/ZTNA access gating managed outside OpenShift.
 - key: "13.6"
-  title: Collect Network Traffic Flow Logs
+  title: Capture network flow telemetry for visibility and anomaly analysis
   hub: audit-and-logging
-  relation: subset
+  relation: intersects
 - key: "13.7"
-  title: Deploy a Host-Based Intrusion Prevention Solution
+  title: Enforce host and runtime intrusion prevention controls on workloads
   hub: runtime-threat-detection
   relation: intersects
 - key: "13.8"
-  title: Deploy a Network Intrusion Prevention Solution
+  title: Deploy inline network intrusion prevention at corporate network boundaries
   hub: runtime-threat-detection
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Enterprise inline network intrusion prevention systems (NIPS) at corporate network boundaries.
 - key: "13.9"
-  title: Deploy Port-Level Access Control
+  title: Enforce 802.1X port-level authentication on corporate network switches
   hub: network-segmentation
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: IEEE 802.1X port-level network access control on corporate switches and wireless access points.
 - key: "13.10"
-  title: Perform Application Layer Filtering
-  hub: runtime-threat-detection
-  relation: superset
+  title: Inspect and filter Layer-7 application traffic at perimeter gateways
+  hub: network-segmentation
+  relation: intersects
+  resolution: process
+  resolution_note: Layer-7 application payload filtering and WAF inspection sit with external WAF or secure web gateway tooling alongside OpenShift ingress/Service Mesh routing.
 - key: "13.11"
-  title: Tune Security Event Alerting Thresholds
+  title: Tune security alerting thresholds periodically to reduce alert fatigue
   hub: runtime-threat-detection
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Ongoing SOC alert tuning and detection threshold review in the enterprise SIEM.
 - key: "14.1"
-  title: Establish and Maintain a Security Awareness Program
+  title: Operate a continuous organizational security awareness training program
   hub: platform-compliance
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Organizational security awareness training program managed by HR and security leadership.
 - key: "14.2"
-  title: Train Workforce Members to Recognize Social Engineering Attacks
+  title: Educate staff to spot phishing and social engineering tactics
   hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: Workforce phishing simulations and social engineering awareness training.
 - key: "14.3"
-  title: Train Workforce Members on Authentication Best Practices
+  title: Educate staff on strong password hygiene and MFA usage
   hub: platform-compliance
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Workforce training on password hygiene, MFA, and authentication best practices.
 - key: "14.4"
-  title: Train Workforce on Data Handling Best Practices
+  title: Educate staff on handling, storing, and disposing of sensitive data
   hub: platform-compliance
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Workforce training on sensitive data handling, storage, and disposal procedures.
 - key: "14.5"
-  title: Train Workforce Members on Causes of Unintentional Data Exposure
+  title: Educate staff on preventing accidental disclosure of sensitive data
   hub: platform-compliance
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Workforce training on preventing accidental data leaks across email, chat, and cloud tools.
 - key: "14.6"
-  title: Train Workforce Members on Recognizing and Reporting Security Incidents
+  title: Educate staff to identify and escalate suspected security incidents
   hub: platform-compliance
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Workforce training on spotting suspicious activity and reporting security incidents promptly.
 - key: "14.7"
-  title: Train Workforce on How to Identify and Report if Their Enterprise Assets are Missing Security Updates
+  title: Educate staff to recognize and report unpatched corporate endpoints
   hub: platform-compliance
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Workforce training on checking and reporting missing OS or application updates on corporate devices.
 - key: "14.8"
-  title: Train Workforce on the Dangers of Connecting to and Transmitting Enterprise Data Over Insecure Networks
+  title: Educate staff on risks of untrusted networks and remote connections
   hub: platform-compliance
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Workforce training on safe remote work, public Wi-Fi risks, and mandatory VPN usage.
 - key: "14.9"
-  title: Conduct Role-Specific Security Awareness and Skills Training
+  title: Deliver targeted security training tailored to technical job functions
   hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: Role-specific security skills training for engineers, administrators, and operational teams.
 - key: "15.1"
-  title: Establish and Maintain an Inventory of Service Providers
-  hub: supply-chain-integrity
-  relation: superset
-- key: "15.2"
-  title: Establish and Maintain a Service Provider Management Policy
-  hub: supply-chain-integrity
-  relation: superset
-- key: "15.3"
-  title: Classify Service Providers
-  hub: supply-chain-integrity
-  relation: subset
-- key: "15.4"
-  title: Ensure Service Provider Contracts Include Security Requirements
-  hub: supply-chain-integrity
-  relation: subset
-- key: "15.5"
-  title: Assess Service Providers
-  hub: supply-chain-integrity
-  relation: subset
-- key: "15.6"
-  title: Monitor Service Providers
-  hub: supply-chain-integrity
-  relation: subset
-- key: "15.7"
-  title: Securely Decommission Service Providers
+  title: Maintain a registry of third-party vendors and service providers
   hub: supply-chain-integrity
   relation: intersects
+  resolution: process
+  resolution_note: Enterprise third-party vendor and service provider registry maintained by procurement and TPRM teams.
+- key: "15.2"
+  title: Govern third-party vendor risk through a formal management policy
+  hub: supply-chain-integrity
+  relation: intersects
+  resolution: process
+  resolution_note: Organizational third-party risk management (TPRM) policy and vendor governance framework.
+- key: "15.3"
+  title: Tier third-party service providers by business criticality and risk
+  hub: supply-chain-integrity
+  relation: intersects
+  resolution: process
+  resolution_note: Risk tiering and criticality classification of third-party service providers.
+- key: "15.4"
+  title: Embed security obligations and breach clauses into vendor contracts
+  hub: supply-chain-integrity
+  relation: intersects
+  resolution: process
+  resolution_note: Security, breach-notification, and audit clauses negotiated in vendor contracts by legal and procurement.
+- key: "15.5"
+  title: Conduct periodic security due-diligence reviews of service providers
+  hub: supply-chain-integrity
+  relation: intersects
+  resolution: process
+  resolution_note: Periodic vendor security assessments, SOC 2/ISO reviews, and due-diligence questionnaires.
+- key: "15.6"
+  title: Monitor third-party service provider security posture continuously
+  hub: supply-chain-integrity
+  relation: intersects
+  resolution: process
+  resolution_note: Ongoing third-party risk monitoring and vendor security posture reviews.
+- key: "15.7"
+  title: Revoke access and recover data when offboarding service providers
+  hub: supply-chain-integrity
+  relation: intersects
+  resolution: process
+  resolution_note: Vendor offboarding checklist covering account revocation, data return, and contract termination.
 - key: "16.1"
-  title: Establish and Maintain a Secure Application Development Process
+  title: Maintain formal secure software development lifecycle governance
   hub: supply-chain-integrity
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Organizational secure SDLC policy, release gates, and engineering governance.
 - key: "16.2"
-  title: Establish and Maintain a Process to Accept and Address Software Vulnerabilities
+  title: Operate a structured intake and triage process for application flaws
   hub: vulnerability-management
-  relation: superset
+  relation: intersects
+  resolution: process
+  resolution_note: Vulnerability intake, disclosure, and triage process for internally developed software.
 - key: "16.3"
-  title: Perform Root Cause Analysis on Security Vulnerabilities
-  hub: supply-chain-integrity
-  relation: subset
+  title: Analyze underlying root causes of recurring software vulnerabilities
+  hub: vulnerability-management
+  relation: intersects
+  resolution: process
+  resolution_note: Engineering post-mortem and root-cause analysis process for recurring application vulnerabilities.
 - key: "16.4"
-  title: Establish and Manage an Inventory of Third-Party Software Components
+  title: Maintain SBOMs and inventories of third-party software dependencies
   hub: supply-chain-integrity
   relation: subset
 - key: "16.5"
-  title: Use Up-to-Date and Trusted Third-Party Software Components
+  title: Source maintained, verified third-party packages and base images
   hub: supply-chain-integrity
   relation: subset
 - key: "16.6"
-  title: Establish and Maintain a Severity Rating System and Process for Application Vulnerabilities
+  title: Apply a standardized severity scoring model for application flaws
   hub: vulnerability-management
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Organizational severity rating methodology and prioritization SLA for application flaws.
 - key: "16.7"
-  title: Use Standard Hardening Configuration Templates for Application Infrastructure
+  title: Deploy application infrastructure from standardized hardened templates
   hub: configuration-hardening
   relation: subset
 - key: "16.8"
-  title: Separate Production and Non-Production Systems
+  title: Isolate production workloads from development and test environments
   hub: network-segmentation
   relation: intersects
 - key: "16.9"
-  title: Train Developers in Application Security Concepts and Secure Coding
-  hub: supply-chain-integrity
-  relation: subset
+  title: Train software engineers in secure coding and AppSec practices
+  hub: platform-compliance
+  relation: intersects
+  resolution: process
+  resolution_note: Developer secure-coding curriculum and application security training program.
 - key: "16.10"
-  title: Apply Secure Design Principles in Application Architectures
+  title: Incorporate secure architecture design principles into new applications
   hub: supply-chain-integrity
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Secure architecture review and design-pattern governance across application engineering teams.
 - key: "16.11"
-  title: Leverage Vetted Modules or Services for Application Security Components
+  title: Reuse vetted platform modules for standard application security functions
   hub: supply-chain-integrity
-  relation: subset
+  relation: intersects
 - key: "16.12"
-  title: Implement Code-Level Security Checks
+  title: Run automated static and dynamic code security checks in CI/CD
   hub: supply-chain-integrity
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Static and dynamic code analysis (SAST/DAST) tools operated in the customer CI/CD pipelines.
 - key: "16.13"
-  title: Conduct Application Penetration Testing
-  hub: supply-chain-integrity
+  title: Perform independent security penetration tests on custom applications
+  hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: Manual and third-party penetration testing engagements scoped to custom applications.
 - key: "16.14"
-  title: Conduct Threat Modeling
+  title: Perform structured threat modeling during application design reviews
   hub: supply-chain-integrity
   relation: intersects
+  resolution: process
+  resolution_note: Structured threat modeling workshops conducted during application design and major releases.
 - key: "17.1"
-  title: Designate Personnel to Manage Incident Handling
+  title: Appoint dedicated personnel to coordinate security incident handling
   hub: runtime-threat-detection
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Designating incident commanders and formal incident-handling ownership within the organization.
 - key: "17.2"
-  title: Establish and Maintain Contact Information for Reporting Security Incidents
+  title: Maintain current emergency contact lists for incident escalation
   hub: runtime-threat-detection
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Maintaining internal, legal, regulator, and vendor emergency contact directories.
 - key: "17.3"
-  title: Establish and Maintain an Enterprise Process for Reporting Incidents
+  title: Provide clear enterprise reporting channels for suspected incidents
   hub: runtime-threat-detection
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Organizational channels and procedures for workforce incident reporting.
 - key: "17.4"
-  title: Establish and Maintain an Incident Response Process
+  title: Maintain documented incident response plans and escalation playbooks
   hub: runtime-threat-detection
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Documented enterprise incident response plan, playbooks, and escalation procedures.
 - key: "17.5"
-  title: Assign Key Roles and Responsibilities
+  title: Define cross-functional responsibilities for security incident response
   hub: runtime-threat-detection
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Assigning cross-functional incident response roles across security, IT, legal, and communications.
 - key: "17.6"
-  title: Define Mechanisms for Communicating During Incident Response
+  title: Establish resilient out-of-band communication channels for active incidents
   hub: runtime-threat-detection
-  relation: superset
+  relation: intersects
+  resolution: process
+  resolution_note: Out-of-band communication plans and stakeholder notification mechanisms for active incidents.
 - key: "17.7"
-  title: Conduct Routine Incident Response Exercises
+  title: Run scheduled tabletop drills and incident response exercises
   hub: runtime-threat-detection
   relation: intersects
+  resolution: process
+  resolution_note: Tabletop simulations and routine incident response readiness exercises.
 - key: "17.8"
-  title: Conduct Post-Incident Reviews
+  title: Hold post-incident retrospectives to capture lessons and improvements
   hub: runtime-threat-detection
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Post-incident lessons-learned reviews and corrective-action tracking.
 - key: "17.9"
-  title: Establish and Maintain Security Incident Thresholds
+  title: Define formal severity criteria for declaring security incidents
   hub: runtime-threat-detection
-  relation: subset
+  relation: intersects
+  resolution: process
+  resolution_note: Defining organizational severity thresholds and incident declaration criteria.
 - key: "18.1"
-  title: Establish and Maintain a Penetration Testing Program
+  title: Maintain a formal enterprise penetration testing governance program
   hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: Organizational penetration testing charter, rules of engagement, and annual testing cadence.
 - key: "18.2"
-  title: Perform Periodic External Penetration Tests
+  title: Schedule recurring penetration tests of externally exposed assets
   hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: Periodic external penetration tests performed by independent testers or internal red teams.
 - key: "18.3"
-  title: Remediate Penetration Test Findings
+  title: Track and close vulnerabilities uncovered during penetration testing
   hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: Tracking, prioritizing, and verifying remediation of penetration test findings.
 - key: "18.4"
-  title: Validate Security Measures
+  title: Test defensive controls through periodic adversary-emulation exercises
   hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: Periodic purple-team and adversary-emulation exercises validating security controls.
 - key: "18.5"
-  title: Perform Periodic Internal Penetration Tests
+  title: Schedule recurring penetration tests across internal enterprise networks
   hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: Periodic internal network and environment penetration tests performed by qualified assessors.

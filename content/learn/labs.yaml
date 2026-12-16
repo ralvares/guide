@@ -236,7 +236,7 @@
     - title: Check active API audit log profile
       why: Higher profiles like `WriteRequestBodies` capture full mutation context for forensics.
       command: oc get apiserver/cluster -o jsonpath='{.spec.audit.profile}'; echo ""
-      expect: Outputs the configured audit profile (e.g., `Default` or `WriteRequestBodies`).
+      expect: Outputs the configured audit profile (empty = Default; or WriteRequestBodies / AllRequestBodies when customized).
     - title: Inspect recent audit entries on control-plane nodes
       why: Verify every API call records username, source IP, timestamp and HTTP status.
       command: oc adm node-logs --role=master --path=kube-apiserver/audit.log | tail -n 5
@@ -282,8 +282,8 @@
   minutes: 25
   lab_status: ready
   summary: >-
-    Shrink container attack surface and fix root-permission issues by switching to minimal UBI / Hardened
-    Images.
+    Shrink container attack surface and fix root-permission issues by switching to minimal UBI or Hardened
+    Images (verify catalog availability for your stack).
   goal: Rebuild a bloated root container into a clean, non-root minimal image with far fewer CVEs.
   analogy: >-
     Packing a carry-on bag with only the clothes you need instead of dragging three heavy trunks through
@@ -292,14 +292,14 @@
     - title: Switch the base image to Red Hat UBI Minimal or Hardened Images
       why: Removing unused shells and OS packages immediately eliminates hundreds of irrelevant CVEs.
       command: grep "^FROM" Containerfile
-      expect: Base image references `registry.access.redhat.com/ubi9/ubi-minimal` or a Red Hat Hardened Image.
+      expect: Base image references `registry.access.redhat.com/ubi9/ubi-minimal` or a Red Hat Hardened Image (verify catalog availability for your stack).
     - title: Set non-root USER and group-0 writable paths
       why: Guarantees compatibility with OpenShift restricted-v2 SCC out of the box.
       command: grep -E "USER|chgrp|chmod" Containerfile
       expect: Container runs with a numeric non-root `USER 1001`.
     - title: Scan the rebuilt image before pushing
-      why: Shift-left scanning proves the CVE count dropped dramatically.
-      command: roxctl image scan --image <your-image:tag>
+      why: Shift-left scanning proves the CVE count dropped dramatically (requires `ROX_ENDPOINT` and `ROX_API_TOKEN` environment variables).
+      command: roxctl image scan --image <your-image:tag> -e "$ROX_ENDPOINT"
       expect: Clean scan showing minimal packages and zero critical fixable CVEs.
 - key: enforcing-tls-end-to-end
   title: Friends Don’t Let Friends Use HTTP – Enforcing TLS End-to-End
@@ -320,9 +320,9 @@
     - title: Check cluster-wide TLS Security Profile
       why: One setting enforces modern or FIPS-aligned TLS ciphers across ingress and API endpoints.
       command: oc get ingresscontroller default -n openshift-ingress-operator -o jsonpath='{.spec.tlsSecurityProfile}'; echo ""
-      expect: Displays `Intermediate`, `Modern` or custom TLS profile.
+      expect: Displays `Intermediate`, `Modern` or custom TLS profile (empty output = default Intermediate TLS 1.2+ profile).
     - title: Create a re-encrypt TLS Route with HTTP→HTTPS redirect
-      why: Re-encrypt protects traffic both outside the cluster and internally to the pod.
+      why: Re-encrypt protects traffic both outside the cluster and internally to the pod (uses OpenShift service-ca by default; pass --dest-ca-cert for custom backend CAs).
       command: oc create route reencrypt secure-app --service=demo-svc --insecure-policy=Redirect
       expect: Plain HTTP requests automatically redirect to HTTPS.
     - title: Verify TLS version and certificate
@@ -354,7 +354,7 @@
       why: Avoid pitching a product where a process or network segmentation rule is the real fix.
       expect: Every threat is mapped to Process, Architecture, Built-in OpenShift or Add-on Product.
     - title: Link controls to your compliance hub
-      why: One technical control satisfies multiple frameworks (PCI, NIST, ISO, DORA) at once.
+      why: One technical control supports overlapping technical controls across multiple frameworks (PCI, NIST, ISO, DORA) at once.
       expect: Clear traceability from threat → capability → audit evidence.
 - key: custom-rbac-in-action
   title: Write Your Own Keycard – Custom RBAC in Action
@@ -380,7 +380,7 @@
     - title: Prove Secret access is denied
       why: Verify negative test cases, not just positive ones.
       command: oc auth can-i get secrets --as=alice --as-group=app-support
-      expect: Outputs `no` while `oc auth can-i get pods/log` outputs `yes`.
+      expect: Outputs no while oc auth can-i get pods/log --as=alice --as-group=app-support outputs yes.
 - key: workload-hardening-scc-seccomp-selinux
   title: Putting Guardrails to Work – Workload Hardening (Custom SCC, Seccomp, SELinux)
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
@@ -667,8 +667,8 @@
     window at 3 AM.
   steps:
     - title: Review active runtime policies in RHACS
-      why: RHACS ships 80+ ready-to-use runtime policies mapped to MITRE ATT&CK.
-      command: roxctl central whoami
+      why: RHACS ships 80+ ready-to-use runtime policies mapped to MITRE ATT&CK (requires `ROX_ENDPOINT` and `ROX_API_TOKEN` environment variables).
+      command: roxctl central whoami -e "$ROX_ENDPOINT"
       expect: Authenticated to RHACS Central.
     - title: Inspect a deployment’s learned process baseline
       why: Baselines record normal processes so unexpected commands stand out immediately.
@@ -812,16 +812,16 @@
         Interactive exec into production pods is a prime indicator of live attacker hands-on-keyboard
         activity.
       command: >-
-        oc adm node-logs "$(oc get nodes -l node-role.kubernetes.io/master -o name | head -n1)"
-        --path=kube-apiserver/audit.log | jq -r
+        for n in $(oc get nodes -l node-role.kubernetes.io/control-plane -o jsonpath='{.items[*].metadata.name}'); do
+        oc adm node-logs "$n" --path=kube-apiserver/audit.log; done | jq -r
         'select(.objectRef.subresource=="exec") |
         [.requestReceivedTimestamp,.user.username,.objectRef.namespace,.objectRef.name] | @tsv' | tail -n 10
       expect: Lists exact timestamps, users and target pods for exec activity.
     - title: Hunt for bulk Secret reads or RoleBinding changes
       why: Catches credential harvesting and persistence attempts early.
       command: >-
-        oc adm node-logs "$(oc get nodes -l node-role.kubernetes.io/master -o name | head -n1)"
-        --path=kube-apiserver/audit.log | jq -r
+        for n in $(oc get nodes -l node-role.kubernetes.io/control-plane -o jsonpath='{.items[*].metadata.name}'); do
+        oc adm node-logs "$n" --path=kube-apiserver/audit.log; done | jq -r
         'select(.objectRef.resource=="secrets" and .verb=="list") |
         [.requestReceivedTimestamp,.user.username,.objectRef.namespace] | @tsv' | tail -n 10
       expect: Highlights any unexpected bulk Secret list calls.
@@ -848,7 +848,7 @@
     - title: Verify OVN-Kubernetes IPsec encryption between nodes
       why: Encrypts all east-west pod traffic across hosts transparently.
       command: oc get network.operator/cluster -o jsonpath='{.spec.defaultNetwork.ovnKubernetesConfig.ipsecConfig}'; echo ""
-      expect: Displays active IPsec mode.
+      expect: Displays active IPsec mode (or empty if opt-in OVN-Kubernetes IPsec has not been enabled on this cluster).
     - title: Show 3-tier AdminNetworkPolicy + NetworkPolicy enforcement
       why: Demonstrates non-bypassable security guardrails with developer self-service.
       command: oc get adminnetworkpolicy,networkpolicy -A

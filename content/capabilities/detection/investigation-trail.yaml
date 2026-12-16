@@ -5,10 +5,10 @@ concept: >-
   trees, Kubernetes API audit logs, and network flow history, forwarded directly
   to enterprise SIEM and SOAR platforms.
 features:
-  - rhacs/siem-notifiers
   - ocp/api-audit-logs
   - openshift-logging/log-forwarding
   - netobserv/ebpf-flow-and-drops
+  - rhacs/siem-notifiers
 hubs:
   - hub: audit-and-logging
     coverage: full

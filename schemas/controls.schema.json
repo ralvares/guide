@@ -33,6 +33,18 @@
           "superset",
           "intersects"
         ]
+      },
+      "resolution": {
+        "type": "string",
+        "enum": [
+          "automatic",
+          "via-product",
+          "process"
+        ]
+      },
+      "resolution_note": {
+        "type": "string",
+        "minLength": 1
       }
     }
   }

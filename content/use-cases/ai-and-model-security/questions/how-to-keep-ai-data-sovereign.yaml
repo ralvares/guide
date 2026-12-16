@@ -17,8 +17,8 @@ why_they_ask: >-
   platform.
 say_it_like_this: >-
   Block shadow public AI APIs at your firewall, anchor your in-country hosting on OpenShift's built-in
-  disconnected and local-logging controls, and optionally run OpenShift AI with a private OCI registry (like
-  Quay) so private prompts and models never cross your border.
+  disconnected and local-logging controls, and optionally run OpenShift AI with a private container/model registry
+  (such as optional Red Hat Quay) so private prompts and models never cross your border.
 variants:
   - sovereign AI on OpenShift
   - private LLM hosting without data leaving country

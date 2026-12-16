@@ -5,12 +5,12 @@ concept: >-
   using layered kernel- and VM-enforced sandboxes, default-deny outbound egress controls, and authenticated
   tool gateways.
 features:
-  - openshift-ai/openshell-agent-sandboxing
-  - sandboxed-containers/kata-vm-isolation
-  - connectivity-link/mcp-gateway-auth-and-rate-limiting
+  - ocp/scc-restricted
   - ocp/admin-network-policy
   - ocp/egress-controls
-  - ocp/scc-restricted
+  - sandboxed-containers/kata-vm-isolation
+  - openshift-ai/openshell-agent-sandboxing
+  - connectivity-link/mcp-gateway-auth-and-rate-limiting
 delivery_mode: hybrid
 solution_layers:
   process: >-
@@ -36,11 +36,6 @@ hubs:
       Covered: kernel-enforced agent isolation (OpenShell + Kata), non-root SCCs, and authenticated MCP tool
       gateways. Still needed: EU AI Act risk classification, human-in-the-loop approval policies, and production
       GA verification for Dev/Tech Preview components.
-  - hub: network-segmentation
-    coverage: partial
-    coverage_note: >-
-      Covered: default-deny outbound proxies for AI agents and MCP gateway ingress/egress auth. Still needed:
-      broader cluster-wide pod NetworkPolicies and corporate perimeter firewall rules.
 outcomes:
   risk: Stops indirect prompt injection from turning an autonomous AI agent into credential theft or host compromise.
   metric: 100% of autonomous AI agents isolated with non-root/VM boundaries and zero unauthenticated MCP endpoints.

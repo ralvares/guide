@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Can I explore our security posture in plain language?
-answer: Optional OpenShift Lightspeed paired with optional RHACS data lets teams ask plain-language security questions
-  as a triage helper alongside deterministic OpenShift and RHACS dashboards (confirm current integration maturity for
-  your target release before committing).
+answer: >-
+  Optional OpenShift Lightspeed paired with optional RHACS AI security workflows
+  is currently **Technology Preview** (evaluate today; do not commit for
+  production SLAs until GA). It lets teams ask plain-language security questions
+  as a triage helper alongside deterministic OpenShift and RHACS dashboards.
 capabilities:
   - assisted-triage
 intent: whats-new
-say_it_like_this: Where available for your release, optional OpenShift Lightspeed acts as a plain-English triage helper on top of optional RHACS data — while deterministic OpenShift and RHACS dashboards stay your system of record.
+say_it_like_this: >-
+  Optional OpenShift Lightspeed with optional RHACS AI workflows is currently
+  **Technology Preview** (evaluate today; do not commit for production SLAs
+  until GA) — it acts as a plain-English triage helper, while deterministic
+  OpenShift and RHACS dashboards stay your system of record.
 variants:
   - ai security assistant openshift lightspeed
   - natural language query acs

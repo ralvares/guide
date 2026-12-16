@@ -1,17 +1,18 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Is compliance a one-time snapshot or continuous across workloads and clusters?
-answer: "Continuous checking starts inside OpenShift itself: the included
-  Compliance Operator runs scheduled platform scans automatically. Optional
-  add-ons extend continuous checks further — RHACS watches container posture and
-  CVEs continuously, and RHACM monitors policy drift across your entire cluster
-  fleet."
+answer: >-
+  Continuous checking starts inside OpenShift itself: once installed and scheduled, the included Compliance
+  Operator (no extra SKU) runs continuous platform scans automatically. Optional add-ons extend continuous
+  checks further — RHACS watches container posture and CVEs continuously, and RHACM monitors policy drift across
+  your entire cluster fleet.
 capabilities:
   - benchmark-scanning
   - workload-and-fleet-compliance
 intent: why-it-matters
-say_it_like_this: Instead of once-a-year audit scrambles, OpenShift Compliance
-  Operator checks your cluster on a schedule automatically — and optional RHACS
-  and ACM extend continuous checks to workloads and multi-cluster fleets.
+say_it_like_this: >-
+  Instead of once-a-year audit scrambles, once installed and scheduled, the included OpenShift Compliance
+  Operator (no extra SKU) runs continuous platform scans automatically — and optional RHACS and RHACM extend
+  continuous checks to workloads and multi-cluster fleets.
 variants:
   - continuous compliance fleet dashboard
   - workload vs platform compliance

@@ -1,15 +1,21 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Can we restrict which registries images come from?
-answer: OpenShift enforces allowed and blocked container registries natively at
-  the cluster node level (allowedRegistries) with zero extra products. Optional Red Hat Advanced
-  Cluster Security (ACS) adds per-namespace deploy policies and CI/CD alerts
-  when teams reference unapproved registries.
+answer: >-
+  Built-in OpenShift enforces configured cluster-wide `allowedRegistries` at the
+  node level and `ValidatingAdmissionPolicy` (CEL) at the API server with zero
+  extra add-ons (while preserving core Red Hat registries or your disconnected
+  mirror). Optional Red Hat Advanced Cluster Security (RHACS) adds centralized
+  multi-cluster registry policies and CI/CD alerts when teams reference
+  unapproved registries.
 capabilities:
   - trusted-sources
 intent: how-it-works
-say_it_like_this: OpenShift blocks unapproved public image registries right at
-  the platform level out of the box — and RHACS optionally adds finer per-team
-  rules and pipeline warnings.
+say_it_like_this: >-
+  Built-in OpenShift blocks unapproved registries right at the platform level
+  via configured cluster-wide `allowedRegistries` and `ValidatingAdmissionPolicy`
+  (CEL) with zero extra add-ons (keeping core Red Hat registries or your
+  disconnected mirror intact) — and optional RHACS adds centralized
+  multi-cluster registry policies and CI alerts.
 variants:
   - block docker hub pulls
   - allowed container registries openshift

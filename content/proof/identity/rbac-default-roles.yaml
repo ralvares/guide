@@ -38,5 +38,7 @@ if_it_fails:
 cleanup:
   - oc delete project rbac-demo --wait=false
 evidence: "'oc auth can-i' shows view read-only, edit mutates without RBAC changes, admin adds RoleBinding and secret management."
+sources:
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication_and_authorization/using-rbac
 owner: ralvares
 status: draft

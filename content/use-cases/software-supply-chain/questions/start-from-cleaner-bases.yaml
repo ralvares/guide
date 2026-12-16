@@ -7,8 +7,9 @@ capabilities:
   - minimal-base-images
 intent: how-to-roll-out
 say_it_like_this: Cleaner building blocks mean fewer security alerts from day one — start with free Red Hat UBI
-  Minimal or UBI Micro bases, and add optional Red Hat Hardened Images where you want the tightest possible package
-  footprint.
+  Minimal or UBI Micro bases, and add optional Red Hat Hardened Images (confirm
+  target release/catalog compatibility) where you want the tightest possible
+  package footprint.
 variants:
   - hardened minimal base containers
 difficulty: basic

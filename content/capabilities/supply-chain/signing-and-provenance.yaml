@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Signing and provenance
 concept: >-
-  Cryptographically sign container images and build attestations using pipeline identity (keyless Sigstore) so
-  tampering or rogue builds are provably detected.
+  Cryptographically sign container images and build attestations using pipeline identity (keyless OIDC
+  cryptographic signing) so tampering or rogue builds are provably detected.
 features:
   - openshift-pipelines/tekton-chains
   - rhads-ssc/hermetic-slsa-software-factory
@@ -37,5 +37,7 @@ solution_layers:
     laptop.
   platform: OpenShift Pipelines with Tekton Chains automatically generates SLSA provenance attestations during build.
   products: >-
-    Red Hat Trusted Artifact Signer (Sigstore) signs artifacts keylessly with short-lived OIDC identities and
-    logs them in a private, enterprise-hosted Rekor transparency log for connected or air-gapped clusters.
+    Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC, powered by Konflux) orchestrates
+    hermetic SLSA Level 3 builds while Red Hat Trusted Artifact Signer (RHTAS / Sigstore) signs artifacts
+    keylessly with short-lived OIDC identities and logs them in a private, enterprise-hosted Rekor
+    transparency log for connected or air-gapped clusters.

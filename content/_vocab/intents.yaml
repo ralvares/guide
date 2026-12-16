@@ -10,7 +10,7 @@
   description: Technical mechanics across lifecycle stages.
 - key: how-to-prove
   label: How to prove it
-  description: Evidence, reports and audit artefacts.
+  description: Evidence, reports and audit artifacts.
 - key: how-to-roll-out
   label: How to roll it out
   description: Implementation effort and day-2 operations.

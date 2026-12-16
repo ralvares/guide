@@ -1,9 +1,18 @@
 # yaml-language-server: $schema=../../../../schemas/regulation.schema.json
 name: UK NCSC Cyber Assessment Framework (CAF)
 aliases:
+  - CAF
   - NCSC CAF
+  - UK NIS
+  - GovAssure
 countries:
   - gb
+kind: assessment-framework
+summary: >-
+  UK National Cyber Security Centre (NCSC) outcome-based Cyber Assessment Framework used by UK
+  Competent Authorities under the UK NIS Regulations and GovAssure for critical national
+  infrastructure and government systems.
+enforcement_note: Active UK assessment framework (CAF v3.2 / v4.0) used for UK NIS and GovAssure oversight
 segments:
   - public-sector
   - energy-and-utilities
@@ -19,6 +28,9 @@ hubs:
   - digital-sovereignty
   - audit-and-logging
   - network-segmentation
+  - supply-chain-integrity
+  - secrets-and-cryptography
+  - configuration-hardening
 resolution: process
 url: https://www.ncsc.gov.uk/collection/caf
 owner: ralvares

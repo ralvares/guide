@@ -8,6 +8,9 @@ stages:
   - evidence
 maturity: ga
 since: '2.16'
+support: >-
+  Core TrustyAI explainability and drift monitoring are GA, while Guardrails Orchestrator integration
+  with Llama Stack is Technology Preview — verify exact GA scope for your target OpenShift AI release.
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest
 owner: ralvares
 status: draft

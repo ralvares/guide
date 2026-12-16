@@ -1,16 +1,22 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: We had an incident. Can we reconstruct what happened?
-answer: "Incident forensics works in modular layers depending on what you
-  enable: OpenShift API audit logs (built in) record every cluster user action,
-  Network Observability (included with OpenShift) captures flow and packet-drop
-  logs, and Red Hat Advanced Cluster Security (ACS, optional add-on) adds deep
-  container process trees and command arguments."
+answer: >-
+  Incident forensics works in modular layers depending on what you enable:
+  built-in OpenShift API audit logs record every cluster user action, included
+  OpenShift Logging forwards logs off-cluster for tamper-resistant retention,
+  included Network Observability (once enabled) captures eBPF flow and
+  packet-drop logs, and optional Red Hat Advanced Cluster Security (RHACS) adds
+  deep container process trees and command arguments. Honest limit: full packet
+  capture (PCAP) and live memory forensics remain external tools.
 capabilities:
   - investigation-trail
 intent: how-to-prove
-say_it_like_this: OpenShift records every user action and network flow out of
-  the box — and if you add RHACS, you also get the exact process timeline inside
-  every container to replay what happened step by step.
+say_it_like_this: >-
+  Built-in OpenShift API audit logs with included OpenShift Logging (for
+  off-cluster retention) and included Network Observability (once enabled)
+  preserve who did what and every network flow, and optional RHACS adds the
+  exact process timeline inside every container — while full packet capture
+  (PCAP) and live memory forensics remain external tools.
 variants:
   - container forensics incident reconstruction
   - investigate compromised pod

@@ -4,8 +4,8 @@ concept: >-
   Detect interactive pod exec, attach, port-forward, node debugging sessions, secret reads, and RBAC
   modifications via runtime policies and Kubernetes API audit logs.
 features:
-  - rhacs/runtime-policies
   - ocp/api-audit-logs
+  - rhacs/runtime-policies
 hubs:
   - hub: runtime-threat-detection
     coverage: full

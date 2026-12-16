@@ -1,9 +1,9 @@
-# source: https://docs.okd.io/4.20/security/compliance_operator/co-scans/compliance-operator-supported-profiles.html
+# source: https://github.com/ComplianceAsCode/content
 # source_version: Compliance Operator (OCP 4.20-4.22)
 # imported: 2026-12-16
 # license: BSD-3-Clause (ComplianceAsCode)
-# checksum: sha256:1e21dbffe3a163d723799893600657a37736c181ed94c5dd2af562936f8ac2b8
-- name: api-server-api-priority-gate-enabled
+# checksum: sha256:e3e2aee22b1de8a7925b4e160bb86c8d4fbc2743e82211d43138a43de900ab50
+- name: ocp4-api-server-api-priority-gate-enabled
   title: Enable API priority and fairness gate on the API server
   severity: medium
   description: Ensures the Kubernetes API server priority and fairness gate is enabled.
@@ -17,7 +17,7 @@
     - ocp4-nerc-cip
   controls:
     CIS-OCP:
-      - 1.2.9
+      - "1.2.7"
     NIST-800-53:
       - CM-6
     PCI-DSS:
@@ -38,15 +38,15 @@
     - ocp4-stig
   controls:
     CIS-OCP:
-      - 5.3.2
+      - "5.3.2"
     NIST-800-53:
       - AC-4
       - SC-7
     PCI-DSS:
       - Req-1.3
     DISA-STIG:
-      - CNTR-OS-001400
-- name: ocp4-etcd-encryption-enabled
+      - "CNTR-OS-000100"
+- name: ocp4-api-server-encryption-provider-cipher
   title: Ensure etcd data is encrypted at rest
   severity: high
   description: Verifies that the APIServer encryption configuration uses AES-CBC or AES-GCM for etcd.
@@ -61,14 +61,13 @@
     - ocp4-stig
   controls:
     CIS-OCP:
-      - 1.2.29
-      - 1.2.30
+      - "1.2.29"
     NIST-800-53:
       - SC-28
     PCI-DSS:
       - Req-3.5
     DISA-STIG:
-      - CNTR-OS-000900
+      - "CNTR-OS-000780"
 - name: ocp4-audit-profile-set
   title: Ensure API server audit log profile is configured
   severity: medium
@@ -83,14 +82,15 @@
     - ocp4-stig
   controls:
     CIS-OCP:
-      - 1.2.21
+      - "3.2.1"
+      - "3.2.2"
     NIST-800-53:
       - AU-2
       - AU-12
     PCI-DSS:
       - Req-10.2
     DISA-STIG:
-      - CNTR-OS-000700
+      - "CNTR-OS-000150"
 - name: ocp4-scc-drop-container-capabilities
   title: Ensure containers drop unnecessary Linux capabilities and avoid root
   severity: high
@@ -104,13 +104,16 @@
     - ocp4-stig
   controls:
     CIS-OCP:
-      - 5.2.1
-      - 5.2.6
+      - "5.2.1"
+      - "5.2.6"
+      - "5.2.7"
+      - "5.2.8"
+      - "5.2.9"
     NIST-800-53:
       - CM-6
     DISA-STIG:
-      - CNTR-OS-001100
-- name: ocp4-tls-profile-modern-or-intermediate
+      - "CNTR-OS-000110"
+- name: ocp4-api-server-tls-cipher-suites
   title: Ensure strong TLS security profile is configured on ingress and API server
   severity: high
   description: Checks that TLS profiles enforce strong ciphers and TLS 1.2 or 1.3.
@@ -124,14 +127,15 @@
     - ocp4-stig
   controls:
     CIS-OCP:
-      - "2.1"
+      - "1.2.30"
+      - "4.2.12"
     NIST-800-53:
       - SC-8
       - SC-13
     PCI-DSS:
       - Req-4.2
     DISA-STIG:
-      - CNTR-OS-000100
+      - "CNTR-OS-000020"
 - name: ocp4-file-integrity-exists
   title: Ensure File Integrity Operator is deployed and monitoring nodes
   severity: medium
@@ -148,7 +152,7 @@
       - SI-7
     PCI-DSS:
       - Req-11.5
-- name: ocp4-rbac-cluster-admin-usage
+- name: ocp4-rbac-limit-cluster-admin
   title: Review and minimize use of cluster-admin role
   severity: high
   description: Requires verifying that only approved break-glass accounts hold cluster-admin.
@@ -162,32 +166,12 @@
     - ocp4-stig
   controls:
     CIS-OCP:
-      - 5.1.1
+      - "5.1.1"
     NIST-800-53:
       - AC-6
     PCI-DSS:
       - Req-7.2
     DISA-STIG:
-      - CNTR-OS-000400
+      - "CNTR-OS-000090"
   instructions: Inspect clusterrolebindings for cluster-admin or enforce an approved allow-list via Compliance Operator
     CustomRule and ACS RBAC view.
-- name: ocp4-vulnerability-scan-review
-  title: Verify continuous image and node vulnerability scanning is operational
-  severity: high
-  description: Manual compliance check confirming active vulnerability scanning and remediation workflow.
-  rationale: Platform benchmark scans do not replace continuous image and workload CVE triage.
-  manual: true
-  remediation: false
-  profiles:
-    - ocp4-pci-dss
-    - ocp4-moderate
-  controls:
-    PCI-DSS:
-      - Req-6.3
-      - Req-11.3
-    NIST-800-53:
-      - RA-5
-      - SI-2
-    NERC-CIP:
-      - CIP-007-6
-  instructions: Verify ACS Scanner V4 and Quay Clair scanning are active with scheduled compliance reports.

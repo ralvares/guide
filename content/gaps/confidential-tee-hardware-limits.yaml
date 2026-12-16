@@ -1,11 +1,15 @@
 # yaml-language-server: $schema=../../schemas/gap.schema.json
 name: Confidential computing hardware & encrypted storage constraints
 statement: >-
-  Confidential Containers and Confidential GPUs require specific TEE-capable server CPUs/GPUs (Intel TDX, AMD
-  SEV-SNP, NVIDIA H100/H200/Blackwell) and carry performance and persistent-storage design trade-offs.
+  Confidential Containers depend on supported cloud or bare-metal CPU TEE matrices (Intel TDX, AMD SEV-SNP —
+  verify target infrastructure support), Confidential GPUs (NVIDIA H100/H200/Blackwell) remain Technology
+  Preview, and both carry performance and persistent-storage design trade-offs. In addition, Red Hat build of
+  Trustee must be deployed and operated inside the customer's own trusted/sovereign zone rather than on the
+  untrusted workload host.
 who_does_it: Customer infrastructure architects and TEE-capable server or cloud hardware partners (Intel, AMD, NVIDIA).
 mitigation: >-
-  Reserve Confidential Containers for the highest-sensitivity workloads (keys, PII processing, proprietary AI
-  weights) rather than enabling them blindly on every microservice.
+  Verify your cloud or bare-metal TEE support matrix early, host Trustee in a separate customer-controlled
+  trusted zone, avoid committing Tech Preview Confidential GPUs to production SLAs, and reserve Confidential
+  Containers for the highest-sensitivity workloads (keys, PII processing, proprietary AI weights).
 owner: ralvares
 status: draft

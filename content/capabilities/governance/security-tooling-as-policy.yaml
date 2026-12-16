@@ -4,8 +4,8 @@ concept: >-
   Deploy core security, registry, compliance, and configuration guardrails consistently to every newly
   provisioned cluster using declarative fleet policies and GitOps.
 features:
-  - acm/opp-policyset
   - gitops/declarative-cluster-rebuild
+  - acm/opp-policyset
 hubs:
   - hub: multi-cluster-governance
     coverage: full

@@ -3,12 +3,10 @@ term: Confidential Computing (TEE)
 aliases:
   - Confidential Containers
   - CoCo
-  - TEE
   - Trustee
 definition: >-
   Protecting data while it is actively being processed in server RAM or GPU memory using hardware-encrypted
-  enclaves (Intel TDX, AMD SEV-SNP, NVIDIA Confidential GPUs). Think of it as a locked vault inside the CPU
-  that even the server owner cannot peek into.
+  enclaves (Intel TDX, AMD SEV-SNP, NVIDIA Confidential GPUs).
 see_also:
   - digital-sovereignty
   - byok-hyok

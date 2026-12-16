@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../../schemas/regulation.schema.json
+name: HIPAA Security Rule (45 CFR Part 164, Subpart C)
+aliases:
+  - HIPAA
+  - HIPAA Security Rule
+  - ePHI
+countries:
+  - us
+kind: binding-regulation
+summary: >-
+  U.S. federal regulation establishing administrative, physical, and technical safeguards for
+  electronic Protected Health Information (ePHI) across covered entities and business associates.
+  OpenShift technical controls support access control, audit logs, integrity, and encryption while
+  BAAs, workforce policies, and risk analyses stay customer-owned.
+enforcement_note: >-
+  In force for U.S. healthcare covered entities and business associates (enforced by HHS OCR)
+segments:
+  - healthcare
+hubs:
+  - identity-and-access-control
+  - audit-and-logging
+  - secrets-and-cryptography
+  - network-segmentation
+  - configuration-hardening
+  - resilience-and-recovery
+  - runtime-threat-detection
+  - vulnerability-management
+resolution: process
+url: https://www.hhs.gov/hipaa/for-professionals/security/index.html
+owner: ralvares
+status: draft

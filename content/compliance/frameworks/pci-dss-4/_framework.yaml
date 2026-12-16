@@ -6,12 +6,18 @@ url: https://www.pcisecuritystandards.org/document_library/
 aliases:
   - PCI
   - PCI DSS
+  - PCI-DSS
   - PCI DSS 4
+  - PCI DSS 4.0
+  - PCI DSS 4.0.1
 scannable_by:
   - ocp4-pci-dss
   - ocp4-pci-dss-node
+  - ocp4-pci-dss-4-0
+  - ocp4-pci-dss-node-4-0
 co_annotation:
   name: PCI-DSS
   strip_prefix: Req-
+license_note: Paraphrased short control summaries only; consult the official PCI DSS v4.0.1 standard from the PCI Security Standards Council for authoritative requirements.
 owner: ralvares
 status: draft

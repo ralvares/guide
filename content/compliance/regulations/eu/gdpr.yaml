@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../../schemas/regulation.schema.json
+name: General Data Protection Regulation (GDPR)
+aliases:
+  - GDPR
+  - Regulation (EU) 2016/679
+kind: binding-regulation
+summary: >-
+  EU data protection law governing processing, security (Art. 32), privacy by design (Art. 25),
+  72-hour breach notification (Art. 33), and international transfers (Ch. V) of personal data.
+  Platform encryption, RBAC, audit logs, and sovereignty controls support Art. 32 technical
+  measures while legal basis, DPIAs, and data-subject rights remain controller responsibilities.
+enforcement_note: Applicable across the EU/EEA since 2018-05-25
+segments:
+  - fsi
+  - healthcare
+  - public-sector
+  - telco
+  - energy-and-utilities
+hubs:
+  - secrets-and-cryptography
+  - identity-and-access-control
+  - audit-and-logging
+  - network-segmentation
+  - digital-sovereignty
+  - resilience-and-recovery
+  - runtime-threat-detection
+resolution: process
+in_force: '2018-05-25'
+url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+owner: ralvares
+status: draft

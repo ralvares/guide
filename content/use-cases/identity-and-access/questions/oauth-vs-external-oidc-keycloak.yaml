@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
-text: Should we use OpenShift built-in OAuth, External OIDC with Entra ID/Okta, or Red Hat Build of Keycloak?
+text: Should we use OpenShift built-in OAuth, External OIDC with Entra ID/Okta, or Red Hat build of Keycloak?
 answer: >-
   Both OpenShift OAuth and External OIDC are built directly into OpenShift (no
   extra add-on): pick built-in External OIDC for direct modern OIDC integration

@@ -5,9 +5,9 @@ concept: >-
   observed-versus-allowed traffic graphs, real-time eBPF policy allow/drop
   telemetry, and automated configuration compliance checks.
 features:
-  - rhacs/network-graph
   - netobserv/ebpf-flow-and-drops
   - compliance-operator/benchmark-profiles
+  - rhacs/network-graph
 hubs:
   - hub: network-segmentation
     coverage: partial

@@ -1,16 +1,19 @@
 # yaml-language-server: $schema=../../../../schemas/framework.schema.json
 name: NERC CIP Reliability Standards
-version: "2024"
-publisher: NERC
+version: "2026"
+publisher: North American Electric Reliability Corporation (NERC)
 url: https://www.nerc.com/pa/Stand/Pages/CIPStandards.aspx
 aliases:
   - NERC
   - NERC CIP
+  - NERC-CIP
   - CIP
+  - BES
 scannable_by:
   - ocp4-nerc-cip
   - ocp4-nerc-cip-node
 co_annotation:
   name: NERC-CIP
+license_note: Standard identifiers and concise summaries only; consult official NERC Reliability Standards for authoritative requirements and effective dates.
 owner: ralvares
 status: draft

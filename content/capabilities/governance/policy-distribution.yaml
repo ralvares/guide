@@ -31,9 +31,13 @@ solution_layers:
   architecture: >-
     Organize clusters by environment, geography, and regulatory tier using label-based placement rules so
     strict controls target regulated clusters automatically.
+  platform: >-
+    Included Red Hat OpenShift GitOps (Argo CD) can already reconcile declarative security manifests and
+    configurations from Git to one or several clusters with zero extra licensing before fleet-wide hub
+    governance is needed.
   products: >-
-    ACM distributes declarative PolicySets from a central hub across hybrid cloud and edge fleets, reporting
-    drift and enforcing baseline configurations automatically.
+    Optional RHACM adds centralized multi-cluster PolicySets from a single hub across large hybrid cloud and
+    edge fleets, reporting compliance drift and enforcing remediation automatically.
   partners: >-
     CSPM tools complement ACM by governing cloud-provider account configurations (IAM, buckets, VPCs) outside
     the Kubernetes fleet.

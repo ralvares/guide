@@ -9,8 +9,9 @@ capabilities:
   - network-flow-map
 intent: how-it-works
 say_it_like_this: Network Observability (included with OpenShift) shows live
-  traffic flows and dropped packets out of the box; adding RHACS turns those
-  flows into an interactive security map that drafts firewall rules for you.
+  traffic flows and dropped packets at no extra SKU once enabled; adding
+  optional RHACS turns those flows into an interactive security map that drafts
+  firewall rules for you.
 variants:
   - cluster network flow map
   - visualize pod to pod traffic

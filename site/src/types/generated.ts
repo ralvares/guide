@@ -751,6 +751,9 @@ export interface BuiltCatalog {
     countries?: string[];
     segments: string[];
     resolution: string;
+    kind?: string;
+    summary?: string;
+    enforcement_note?: string;
     in_force?: string;
     url: string;
   }[];
@@ -758,6 +761,18 @@ export interface BuiltCatalog {
     id: string;
     name: string;
     summary: string;
+  }[];
+  hubs?: {
+    id: string;
+    name: string;
+    summary: string;
+    capabilities_count: number;
+    regulations: {
+      id: string;
+      region: string;
+      name: string;
+      aliases?: string[];
+    }[];
   }[];
   counts: {
     today: number;
@@ -1174,6 +1189,7 @@ export interface BuiltFrameworkPage {
     hub_name: string;
     relation: 'equal' | 'subset' | 'superset' | 'intersects';
     resolution: string;
+    resolution_note?: string;
     stub?: boolean;
     other_controls: {
       id: string;
@@ -1206,6 +1222,9 @@ export interface BuiltFrameworkPage {
       segments: string[];
       hubs: string[];
       resolution: string;
+      kind?: string;
+      summary?: string;
+      enforcement_note?: string;
       in_force?: string;
       url: string;
       /**
@@ -1295,6 +1314,7 @@ export interface BuiltFrameworkPage {
         hub_name: string;
         relation: 'equal' | 'subset' | 'superset' | 'intersects';
         resolution: string;
+        resolution_note?: string;
         stub?: boolean;
         other_controls: {
           id: string;
@@ -1327,6 +1347,9 @@ export interface BuiltFrameworkPage {
           segments: string[];
           hubs: string[];
           resolution: string;
+          kind?: string;
+          summary?: string;
+          enforcement_note?: string;
           in_force?: string;
           url: string;
           /**
@@ -4305,6 +4328,9 @@ export interface BuiltRegulationRegionPage {
       };
     }[];
     resolution: string;
+    kind?: string;
+    summary?: string;
+    enforcement_note?: string;
     in_force?: string;
     url: string;
     /**
@@ -6002,6 +6028,9 @@ export interface BuiltTrackPage {
     segments: string[];
     hubs: string[];
     resolution: string;
+    kind?: string;
+    summary?: string;
+    enforcement_note?: string;
     in_force?: string;
     url: string;
     /**
@@ -6866,6 +6895,9 @@ export interface BuiltTrackPage {
         segments: string[];
         hubs: string[];
         resolution: string;
+        kind?: string;
+        summary?: string;
+        enforcement_note?: string;
         in_force?: string;
         url: string;
         /**

@@ -1847,6 +1847,15 @@
           "resolution": {
             "type": "string"
           },
+          "kind": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "enforcement_note": {
+            "type": "string"
+          },
           "in_force": {
             "type": "string"
           },

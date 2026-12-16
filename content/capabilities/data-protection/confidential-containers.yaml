@@ -24,7 +24,7 @@ gaps:
   - hsm-hyok-hardware
 owner: ralvares
 status: draft
-delivery_mode: hybrid
+delivery_mode: platform
 solution_layers:
   process: >-
     Classify which sensitive workloads (keys, regulated citizen/patient data,
@@ -36,7 +36,8 @@ solution_layers:
   platform: >-
     OpenShift Sandboxed Containers (Confidential Containers) isolates workloads
     in encrypted VMs while Red Hat build of Trustee verifies hardware
-    measurements before releasing decryption keys.
+    measurements before releasing decryption keys (verify supported cloud and
+    bare-metal CPU TEE hardware matrix for your target environment).
   partners: >-
     Requires TEE-capable server hardware or sovereign cloud instances and
     integrates with customer-owned HSMs for root key storage.

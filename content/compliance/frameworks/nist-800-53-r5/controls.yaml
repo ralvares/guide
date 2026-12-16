@@ -3,26 +3,34 @@
   title: Policy and Procedures
   hub: identity-and-access-control
   relation: intersects
+  resolution: process
+  resolution_note: Organizational access control policy and procedures; owned by customer governance.
 - key: "AC-2"
   title: Account Management
   hub: identity-and-access-control
-  relation: equal
+  relation: intersects
 - key: "AC-2(1)"
-  title: Account Management | Automated System Account Management
+  title: "Account Management | Automated System Account Management"
   hub: identity-and-access-control
-  relation: intersects
+  relation: subset
 - key: "AC-2(3)"
-  title: Account Management | Disable Accounts
+  title: "Account Management | Disable Accounts"
   hub: identity-and-access-control
-  relation: intersects
+  relation: subset
+  resolution: process
+  resolution_note: Inactive account disabling and offboarding workflow; owned by corporate IdP/HR lifecycle processes integrated with OpenShift.
 - key: "AC-2(5)"
-  title: Account Management | Inactivity Logout
+  title: "Account Management | Inactivity Logout"
   hub: identity-and-access-control
-  relation: intersects
+  relation: subset
+- key: "AC-2(12)"
+  title: "Account Management | Account Monitoring for Atypical Usage"
+  hub: runtime-threat-detection
+  relation: subset
 - key: "AC-3"
   title: Access Enforcement
   hub: identity-and-access-control
-  relation: equal
+  relation: superset
 - key: "AC-4"
   title: Information Flow Enforcement
   hub: network-segmentation
@@ -31,122 +39,166 @@
   title: Separation of Duties
   hub: identity-and-access-control
   relation: intersects
+  resolution: process
+  resolution_note: Organizational separation-of-duties matrix and approval workflows; OpenShift RBAC enforces roles defined by customer governance.
 - key: "AC-6"
   title: Least Privilege
   hub: identity-and-access-control
-  relation: equal
+  relation: subset
 - key: "AC-6(1)"
-  title: Least Privilege | Authorize Access to Security Functions
+  title: "Least Privilege | Authorize Access to Security Functions"
   hub: identity-and-access-control
-  relation: intersects
+  relation: subset
 - key: "AC-6(2)"
-  title: Least Privilege | Non-privileged Access for Nonsecurity Functions
+  title: "Least Privilege | Non-privileged Access for Nonsecurity Functions"
   hub: identity-and-access-control
-  relation: intersects
+  relation: subset
 - key: "AC-6(5)"
-  title: Least Privilege | Privileged Accounts
+  title: "Least Privilege | Privileged Accounts"
   hub: identity-and-access-control
-  relation: intersects
+  relation: subset
 - key: "AC-6(7)"
-  title: Least Privilege | Review of User Privileges
+  title: "Least Privilege | Review of User Privileges"
   hub: identity-and-access-control
   relation: intersects
+  resolution: process
+  resolution_note: Periodic human review and recertification of user privileges; driven by customer IGA/access-review process using cluster RBAC exports.
 - key: "AC-6(9)"
-  title: Least Privilege | Log Use of Privileged Functions
+  title: "Least Privilege | Log Use of Privileged Functions"
+  hub: audit-and-logging
+  relation: subset
+- key: "AC-6(10)"
+  title: "Least Privilege | Prohibit Non-privileged Users from Executing Privileged Functions"
   hub: identity-and-access-control
-  relation: intersects
+  relation: subset
 - key: "AC-7"
   title: Unsuccessful Logon Attempts
   hub: identity-and-access-control
-  relation: intersects
+  relation: subset
 - key: "AC-11"
   title: Device Lock
   hub: identity-and-access-control
   relation: intersects
+  resolution: process
+  resolution_note: Workstation and terminal session lock; handled by endpoint OS and MDM policies outside OpenShift.
 - key: "AC-11(1)"
-  title: Device Lock | Pattern-hiding Displays
+  title: "Device Lock | Pattern-hiding Displays"
   hub: identity-and-access-control
   relation: intersects
+  resolution: process
+  resolution_note: Screen-lock pattern hiding on user devices; handled by endpoint OS and MDM policies.
 - key: "AC-12"
   title: Session Termination
   hub: identity-and-access-control
-  relation: intersects
+  relation: subset
 - key: "AC-17"
   title: Remote Access
   hub: identity-and-access-control
   relation: intersects
+  resolution: process
+  resolution_note: "Enterprise remote access policy, authorization, and VPN/bastion governance; OpenShift API/console sits behind customer network access controls."
 - key: "AC-17(1)"
-  title: Remote Access | Monitoring and Control
-  hub: identity-and-access-control
+  title: "Remote Access | Monitoring and Control"
+  hub: runtime-threat-detection
   relation: intersects
 - key: "AC-17(2)"
-  title: Remote Access | Protection of Confidentiality and Integrity Using Encryption
-  hub: identity-and-access-control
-  relation: intersects
+  title: "Remote Access | Protection of Confidentiality and Integrity Using Encryption"
+  hub: secrets-and-cryptography
+  relation: subset
 - key: "AC-17(3)"
-  title: Remote Access | Managed Access Control Points
-  hub: identity-and-access-control
-  relation: intersects
+  title: "Remote Access | Managed Access Control Points"
+  hub: network-segmentation
+  relation: subset
 - key: "AC-18"
   title: Wireless Access
-  hub: identity-and-access-control
+  hub: network-segmentation
   relation: intersects
+  resolution: process
+  resolution_note: Wireless network governance and access control; handled by corporate network infrastructure outside OpenShift.
 - key: "AC-18(1)"
-  title: Wireless Access | Authentication and Encryption
-  hub: identity-and-access-control
+  title: "Wireless Access | Authentication and Encryption"
+  hub: network-segmentation
   relation: intersects
+  resolution: process
+  resolution_note: Wireless authentication and encryption; handled by corporate Wi-Fi and NAC infrastructure.
 - key: "AC-18(3)"
-  title: Wireless Access | Disable Wireless Networking
-  hub: identity-and-access-control
+  title: "Wireless Access | Disable Wireless Networking"
+  hub: configuration-hardening
   relation: intersects
+  resolution: process
+  resolution_note: Disabling wireless radios on hardware; handled by host BIOS/UEFI and physical server provisioning.
 - key: "AC-19"
   title: Access Control for Mobile Devices
   hub: identity-and-access-control
   relation: intersects
+  resolution: process
+  resolution_note: Mobile device access control and lifecycle; handled by enterprise MDM/UEM outside OpenShift.
 - key: "AC-19(5)"
-  title: Access Control for Mobile Devices | Full Device or Container-based Encryption
-  hub: identity-and-access-control
+  title: "Access Control for Mobile Devices | Full Device or Container-based Encryption"
+  hub: secrets-and-cryptography
   relation: intersects
+  resolution: process
+  resolution_note: Mobile device full-disk or container encryption; handled by enterprise MDM/UEM outside OpenShift.
 - key: "AC-20"
   title: Use of External Systems
-  hub: identity-and-access-control
+  hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: Governance and terms for connecting external systems; owned by customer security and third-party risk teams.
 - key: "AC-20(1)"
-  title: Use of External Systems | Limits on Authorized Use
-  hub: identity-and-access-control
+  title: "Use of External Systems | Limits on Authorized Use"
+  hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: Authorized-use limits for external systems; enforced through organizational policy and agreements.
 - key: "AC-20(2)"
-  title: Use of External Systems | Portable Storage Devices — Restricted Use
-  hub: identity-and-access-control
+  title: "Use of External Systems | Portable Storage Devices — Restricted Use"
+  hub: configuration-hardening
   relation: intersects
+  resolution: process
+  resolution_note: "Portable storage device restrictions; handled by endpoint DLP, MDM, and physical security controls."
 - key: "AC-21"
   title: Information Sharing
-  hub: identity-and-access-control
+  hub: digital-sovereignty
   relation: intersects
+  resolution: process
+  resolution_note: Information-sharing agreements and authorization decisions; owned by customer data governance and legal teams.
 - key: "AC-22"
   title: Publicly Accessible Content
-  hub: identity-and-access-control
+  hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: Review and approval workflow for publicly accessible content; owned by customer communications and compliance teams.
 - key: "AT-1"
   title: Policy and Procedures
   hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: Organizational security awareness and training policy; owned by customer HR and security teams.
 - key: "AT-2"
   title: Literacy Training and Awareness
   hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: Enterprise security literacy training program; delivered through organizational LMS and HR processes.
 - key: "AT-2(3)"
-  title: Literacy Training and Awareness | Social Engineering and Mining
+  title: "Literacy Training and Awareness | Social Engineering and Mining"
   hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: Social engineering and phishing awareness training; delivered through organizational security awareness programs.
 - key: "AT-3"
   title: Role-based Training
   hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: Role-based security training for staff; owned by customer training and security governance programs.
 - key: "AU-1"
   title: Policy and Procedures
   hub: audit-and-logging
   relation: intersects
+  resolution: process
+  resolution_note: Organizational audit and accountability policy and procedures; owned by customer governance.
 - key: "AU-2"
   title: Event Logging
   hub: audit-and-logging
@@ -154,71 +206,93 @@
 - key: "AU-3"
   title: Content of Audit Records
   hub: audit-and-logging
-  relation: equal
+  relation: subset
 - key: "AU-3(1)"
-  title: Content of Audit Records | Additional Audit Information
+  title: "Content of Audit Records | Additional Audit Information"
   hub: audit-and-logging
-  relation: intersects
+  relation: subset
 - key: "AU-4"
   title: Audit Log Storage Capacity
   hub: audit-and-logging
-  relation: intersects
+  relation: subset
+- key: "AU-5"
+  title: Response to Audit Logging Process Failures
+  hub: audit-and-logging
+  relation: subset
 - key: "AU-6"
-  title: Audit Record Review, Analysis, and Reporting
+  title: "Audit Record Review, Analysis, and Reporting"
   hub: audit-and-logging
-  relation: equal
+  relation: intersects
+  resolution: process
+  resolution_note: "Ongoing human and SOC review, triage, and reporting of forwarded audit logs; performed in customer SIEM/SOC workflows."
 - key: "AU-6(1)"
-  title: Audit Record Review, Analysis, and Reporting | Automated Process Integration
+  title: "Audit Record Review, Analysis, and Reporting | Automated Process Integration"
   hub: audit-and-logging
-  relation: intersects
+  relation: subset
+  resolution: process
+  resolution_note: Automated correlation and integration of audit review with incident response run in the customer SIEM/SOAR fed by OpenShift Logging.
 - key: "AU-6(3)"
-  title: Audit Record Review, Analysis, and Reporting | Correlate Audit Record Repositories
+  title: "Audit Record Review, Analysis, and Reporting | Correlate Audit Record Repositories"
   hub: audit-and-logging
-  relation: intersects
+  relation: subset
+  resolution: process
+  resolution_note: Cross-system correlation of audit logs across platforms; performed in external customer SIEM/SOAR fed by OpenShift Logging.
 - key: "AU-7"
   title: Audit Record Reduction and Report Generation
   hub: audit-and-logging
-  relation: intersects
+  relation: subset
 - key: "AU-7(1)"
-  title: Audit Record Reduction and Report Generation | Automatic Processing
+  title: "Audit Record Reduction and Report Generation | Automatic Processing"
   hub: audit-and-logging
-  relation: intersects
+  relation: subset
 - key: "AU-8"
   title: Time Stamps
   hub: audit-and-logging
-  relation: intersects
-- key: "AU-9(4)"
-  title: Protection of Audit Information | Access by Subset of Privileged Users
+  relation: subset
+- key: "AU-9"
+  title: Protection of Audit Information
   hub: audit-and-logging
-  relation: intersects
+  relation: subset
+- key: "AU-9(4)"
+  title: "Protection of Audit Information | Access by Subset of Privileged Users"
+  hub: audit-and-logging
+  relation: subset
 - key: "AU-11"
   title: Audit Record Retention
   hub: audit-and-logging
-  relation: intersects
+  relation: subset
+  resolution: process
+  resolution_note: Long-term audit record retention policy and archive storage; enforced in customer external SIEM/object storage beyond local cluster logs.
 - key: "AU-12"
   title: Audit Record Generation
   hub: audit-and-logging
-  relation: equal
+  relation: subset
 - key: "CA-2"
   title: Control Assessments
   hub: platform-compliance
-  relation: equal
+  relation: superset
 - key: "CA-5"
   title: Plan of Action and Milestones
   hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: "Plan of Action and Milestones (POA&M) tracking and remediation governance; managed in customer GRC tools."
 - key: "CA-7"
   title: Continuous Monitoring
   hub: platform-compliance
   relation: equal
 - key: "CA-9"
   title: Internal System Connections
-  hub: platform-compliance
+  hub: network-segmentation
   relation: intersects
+  resolution: process
+  resolution_note: Formal authorization and documentation of internal system-to-system interconnections; OpenShift NetworkPolicies enforce approved flows.
 - key: "CM-1"
   title: Policy and Procedures
   hub: configuration-hardening
   relation: intersects
+  resolution: process
+  resolution_note: Organizational configuration management policy and procedures; owned by customer governance.
 - key: "CM-2"
   title: Baseline Configuration
   hub: configuration-hardening
@@ -226,423 +300,577 @@
 - key: "CM-3"
   title: Configuration Change Control
   hub: multi-cluster-governance
-  relation: equal
+  relation: intersects
+- key: "CM-5"
+  title: Access Restrictions for Change
+  hub: multi-cluster-governance
+  relation: subset
 - key: "CM-6"
   title: Configuration Settings
   hub: configuration-hardening
-  relation: equal
+  relation: superset
 - key: "CM-7"
   title: Least Functionality
   hub: configuration-hardening
-  relation: equal
+  relation: subset
 - key: "CM-7(1)"
-  title: Least Functionality | Periodic Review
+  title: "Least Functionality | Periodic Review"
   hub: configuration-hardening
   relation: intersects
+  resolution: process
+  resolution_note: "Periodic organizational review to identify and remove unneeded functions, ports, and services; informed by cluster configuration baselines."
 - key: "CM-7(2)"
-  title: Least Functionality | Prevent Program Execution
+  title: "Least Functionality | Prevent Program Execution"
   hub: configuration-hardening
-  relation: intersects
+  relation: subset
 - key: "CM-7(5)"
-  title: Least Functionality | Authorized Software — Allow-by-exception
+  title: "Least Functionality | Authorized Software — Allow-by-exception"
   hub: configuration-hardening
-  relation: intersects
+  relation: subset
 - key: "CM-8"
   title: System Component Inventory
   hub: asset-inventory
   relation: equal
 - key: "CM-8(1)"
-  title: System Component Inventory | Updates During Installation and Removal
+  title: "System Component Inventory | Updates During Installation and Removal"
   hub: asset-inventory
-  relation: intersects
+  relation: subset
 - key: "CM-8(3)"
-  title: System Component Inventory | Automated Unauthorized Component Detection
+  title: "System Component Inventory | Automated Unauthorized Component Detection"
   hub: asset-inventory
-  relation: intersects
+  relation: subset
 - key: "CM-9"
   title: Configuration Management Plan
   hub: configuration-hardening
   relation: intersects
+  resolution: process
+  resolution_note: Formal Configuration Management Plan and governance roles; owned by customer IT and security teams.
 - key: "CM-10"
   title: Software Usage Restrictions
-  hub: configuration-hardening
+  hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: Software license tracking and usage compliance; owned by customer IT asset management and legal teams.
 - key: "CM-11"
   title: User-installed Software
   hub: configuration-hardening
   relation: intersects
 - key: "CM-12"
   title: Information Location
-  hub: configuration-hardening
+  hub: asset-inventory
   relation: intersects
+  resolution: process
+  resolution_note: Business data mapping and classification of where regulated information resides; owned by customer data governance.
 - key: "CM-12(1)"
-  title: Information Location | Automated Tools to Support Information Location
-  hub: configuration-hardening
+  title: "Information Location | Automated Tools to Support Information Location"
+  hub: asset-inventory
   relation: intersects
+  resolution: process
+  resolution_note: Enterprise data discovery and DLP tooling to locate sensitive data across repositories; external to OpenShift.
 - key: "CP-2"
   title: Contingency Plan
   hub: resilience-and-recovery
-  relation: equal
+  relation: superset
+  resolution: process
+  resolution_note: Organizational business continuity and contingency plan; owned by customer resilience and leadership teams.
 - key: "CP-4"
   title: Contingency Plan Testing
   hub: resilience-and-recovery
   relation: intersects
+  resolution: process
+  resolution_note: "Scheduled DR drills, tabletop exercises, and contingency testing; owned by customer operations teams."
 - key: "CP-6"
   title: Alternate Storage Site
   hub: resilience-and-recovery
   relation: intersects
+  resolution: process
+  resolution_note: Physical or cloud alternate storage site procurement and agreements; owned by customer infrastructure governance.
 - key: "CP-6(1)"
-  title: Alternate Storage Site | Separation from Primary Site
+  title: "Alternate Storage Site | Separation from Primary Site"
   hub: resilience-and-recovery
   relation: intersects
+  resolution: process
+  resolution_note: Geographic separation of alternate storage sites from primary facilities; owned by customer infrastructure architecture.
 - key: "CP-7"
   title: Alternate Processing Site
   hub: resilience-and-recovery
   relation: intersects
+  resolution: process
+  resolution_note: Alternate processing facility or DR region contracts and readiness; owned by customer infrastructure teams.
 - key: "CP-8"
   title: Telecommunications Services
   hub: resilience-and-recovery
   relation: intersects
+  resolution: process
+  resolution_note: Redundant telecommunications carrier services and SLAs; owned by customer network and facilities teams.
 - key: "CP-9"
   title: System Backup
   hub: resilience-and-recovery
-  relation: equal
+  relation: subset
 - key: "CP-9(1)"
-  title: System Backup | Testing for Reliability and Integrity
+  title: "System Backup | Testing for Reliability and Integrity"
   hub: resilience-and-recovery
-  relation: intersects
+  relation: subset
+  resolution: process
+  resolution_note: Scheduled backup restore verification and integrity testing drills are customer operational processes using OADP and etcd snapshots.
 - key: "CP-9(8)"
-  title: System Backup | Cryptographic Protection
+  title: "System Backup | Cryptographic Protection"
   hub: resilience-and-recovery
-  relation: intersects
+  relation: subset
 - key: "CP-10"
   title: System Recovery and Reconstitution
   hub: resilience-and-recovery
-  relation: equal
+  relation: subset
 - key: "IA-2"
-  title: Identification and Authentication
+  title: Identification and Authentication (Organizational Users)
   hub: identity-and-access-control
-  relation: equal
+  relation: subset
 - key: "IA-2(1)"
-  title: Identification and Authentication (organizational Users) | Multi-factor Authentication to Privileged Accounts
+  title: "Identification and Authentication (Organizational Users) | Multi-factor Authentication to Privileged Accounts"
   hub: identity-and-access-control
-  relation: intersects
+  relation: subset
 - key: "IA-2(2)"
-  title: Identification and Authentication (organizational Users) | Multi-factor Authentication to Non-privileged Accounts
+  title: "Identification and Authentication (Organizational Users) | Multi-factor Authentication to Non-privileged Accounts"
   hub: identity-and-access-control
-  relation: intersects
+  relation: subset
+- key: "IA-3"
+  title: Device Identification and Authentication
+  hub: identity-and-access-control
+  relation: subset
 - key: "IA-4"
   title: Identifier Management
   hub: identity-and-access-control
   relation: intersects
+  resolution: process
+  resolution_note: Enterprise user and group identifier lifecycle management; owned by corporate IdP/directory synchronized to OpenShift.
 - key: "IA-5"
   title: Authenticator Management
   hub: identity-and-access-control
-  relation: equal
+  relation: subset
 - key: "IA-5(1)"
-  title: Authenticator Management | Password-based Authentication
+  title: "Authenticator Management | Password-based Authentication"
   hub: identity-and-access-control
-  relation: intersects
+  relation: subset
+- key: "IA-5(2)"
+  title: "Authenticator Management | Public Key-based Authentication"
+  hub: identity-and-access-control
+  relation: subset
+- key: "IA-8"
+  title: Identification and Authentication (Non-organizational Users)
+  hub: identity-and-access-control
+  relation: subset
 - key: "IA-8(2)"
-  title: Identification and Authentication (non-organizational Users) | Acceptance of External Authenticators
+  title: "Identification and Authentication (Non-organizational Users) | Acceptance of External Authenticators"
   hub: identity-and-access-control
-  relation: intersects
+  relation: subset
 - key: "IR-1"
   title: Policy and Procedures
   hub: runtime-threat-detection
   relation: intersects
+  resolution: process
+  resolution_note: Organizational incident response policy and procedures; owned by customer security leadership.
 - key: "IR-3"
   title: Incident Response Testing
   hub: runtime-threat-detection
   relation: intersects
+  resolution: process
+  resolution_note: "Incident response exercises, tabletop drills, and purple-team tests; owned by customer SOC and IR teams."
 - key: "IR-4"
   title: Incident Handling
   hub: runtime-threat-detection
-  relation: equal
-- key: "IR-4(1)"
-  title: Incident Handling | Automated Incident Handling Processes
-  hub: runtime-threat-detection
   relation: intersects
+- key: "IR-4(1)"
+  title: "Incident Handling | Automated Incident Handling Processes"
+  hub: runtime-threat-detection
+  relation: subset
 - key: "IR-5"
   title: Incident Monitoring
   hub: runtime-threat-detection
-  relation: equal
+  relation: intersects
 - key: "IR-6"
   title: Incident Reporting
   hub: runtime-threat-detection
   relation: intersects
+  resolution: process
+  resolution_note: "External incident reporting to leadership, regulators, and authorities; owned by customer IR and legal teams."
 - key: "IR-6(1)"
-  title: Incident Reporting | Automated Reporting
+  title: "Incident Reporting | Automated Reporting"
   hub: runtime-threat-detection
-  relation: intersects
+  relation: subset
 - key: "IR-6(3)"
-  title: Incident Reporting | Supply Chain Coordination
+  title: "Incident Reporting | Supply Chain Coordination"
   hub: runtime-threat-detection
   relation: intersects
+  resolution: process
+  resolution_note: Supply chain incident coordination with vendors and partners; owned by customer IR and procurement teams.
 - key: "IR-7"
   title: Incident Response Assistance
   hub: runtime-threat-detection
   relation: intersects
+  resolution: process
+  resolution_note: Incident response help desk and advisory support services; operated by customer SOC and IT support.
 - key: "IR-8"
   title: Incident Response Plan
   hub: runtime-threat-detection
   relation: intersects
+  resolution: process
+  resolution_note: Formal Incident Response Plan maintenance and distribution; owned by customer security leadership.
 - key: "MA-3"
   title: Maintenance Tools
   hub: configuration-hardening
   relation: intersects
+  resolution: process
+  resolution_note: Physical and external maintenance tool inspection and control; owned by customer facilities and hardware ops.
 - key: "MA-4"
   title: Nonlocal Maintenance
-  hub: configuration-hardening
+  hub: identity-and-access-control
   relation: intersects
+  resolution: process
+  resolution_note: "Nonlocal maintenance approval, session monitoring, and vendor access governance; handled via enterprise PAM/VPN and IT ops."
 - key: "MP-2"
   title: Media Access
   hub: configuration-hardening
   relation: intersects
+  resolution: process
+  resolution_note: Physical and logical media access restrictions; owned by customer data center and endpoint security teams.
 - key: "MP-5"
   title: Media Transport
-  hub: configuration-hardening
+  hub: secrets-and-cryptography
   relation: intersects
+  resolution: process
+  resolution_note: Physical media transport protection and chain-of-custody; owned by customer logistics and facilities teams.
 - key: "MP-6"
   title: Media Sanitization
-  hub: configuration-hardening
+  hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: "Physical media sanitization, degaussing, and destruction procedures; owned by customer IT asset disposal teams."
 - key: "MP-7"
   title: Media Use
   hub: configuration-hardening
   relation: intersects
+  resolution: process
+  resolution_note: Restrictions on removable and portable media use; enforced via endpoint DLP and physical security policies.
 - key: "PL-8"
   title: Security and Privacy Architectures
   hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: Enterprise security and privacy architecture documentation and review; owned by customer architecture governance.
 - key: "PM-5"
   title: System Inventory
   hub: asset-inventory
   relation: intersects
+  resolution: process
+  resolution_note: Organization-wide system inventory and authorization boundary tracking; managed in customer CMDB/GRC tools.
 - key: "PM-5(1)"
-  title: System Inventory | Inventory of Personally Identifiable Information
+  title: "System Inventory | Inventory of Personally Identifiable Information"
   hub: asset-inventory
   relation: intersects
+  resolution: process
+  resolution_note: Enterprise inventory of personally identifiable information (PII) systems; owned by customer privacy and GRC teams.
 - key: "PM-7"
   title: Enterprise Architecture
   hub: multi-cluster-governance
   relation: intersects
+  resolution: process
+  resolution_note: Enterprise architecture alignment across business and IT systems; owned by customer enterprise architecture.
 - key: "PM-9"
   title: Risk Management Strategy
-  hub: multi-cluster-governance
-  relation: equal
+  hub: platform-compliance
+  relation: intersects
+  resolution: process
+  resolution_note: Organization-wide risk management strategy and risk tolerance; owned by customer executive and GRC teams.
 - key: "PM-13"
   title: Security and Privacy Workforce
-  hub: multi-cluster-governance
+  hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: "Security and privacy workforce planning, hiring, and qualifications; owned by customer HR and leadership."
 - key: "PM-17"
   title: Protecting Controlled Unclassified Information on External Systems
-  hub: multi-cluster-governance
+  hub: digital-sovereignty
   relation: intersects
+  resolution: process
+  resolution_note: "Protection of Controlled Unclassified Information (CUI) on external systems; owned by customer legal, privacy, and third-party risk teams."
 - key: "PM-30"
   title: Supply Chain Risk Management Strategy
   hub: supply-chain-integrity
   relation: intersects
+  resolution: process
+  resolution_note: Enterprise supply chain risk management strategy; owned by customer procurement and risk governance.
 - key: "PM-30(1)"
-  title: Supply Chain Risk Management Strategy | Suppliers of Critical or Mission-essential Items
+  title: "Supply Chain Risk Management Strategy | Suppliers of Critical or Mission-essential Items"
   hub: supply-chain-integrity
   relation: intersects
+  resolution: process
+  resolution_note: Identification and vetting of critical or mission-essential suppliers; owned by customer vendor risk management.
 - key: "RA-1"
   title: Policy and Procedures
   hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: Organizational risk assessment policy and procedures; owned by customer security governance.
 - key: "RA-2"
   title: Security Categorization
   hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: Formal FIPS 199 / impact-level security categorization of information systems; owned by customer authorizing officials.
 - key: "RA-5"
   title: Vulnerability Monitoring and Scanning
   hub: vulnerability-management
   relation: equal
 - key: "RA-5(2)"
-  title: Vulnerability Monitoring and Scanning | Update Vulnerabilities to Be Scanned
+  title: "Vulnerability Monitoring and Scanning | Update Vulnerabilities to Be Scanned"
   hub: vulnerability-management
-  relation: intersects
+  relation: subset
 - key: "RA-7"
   title: Risk Response
   hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: "Organizational risk response decisions (accept, mitigate, transfer, avoid); owned by customer risk governance."
 - key: "SA-3"
   title: System Development Life Cycle
-  hub: configuration-hardening
+  hub: supply-chain-integrity
   relation: intersects
+  resolution: process
+  resolution_note: Enterprise system development life cycle (SDLC) governance and security gates; owned by customer engineering leadership.
 - key: "SA-4"
   title: Acquisition Process
-  hub: configuration-hardening
+  hub: supply-chain-integrity
   relation: intersects
+  resolution: process
+  resolution_note: Security requirements in acquisition contracts and procurement; owned by customer procurement and legal teams.
 - key: "SA-8"
   title: Security and Privacy Engineering Principles
-  hub: configuration-hardening
+  hub: supply-chain-integrity
   relation: intersects
+  resolution: process
+  resolution_note: Application of security and privacy engineering principles across system design; owned by customer architecture and dev teams.
 - key: "SA-9"
   title: External System Services
-  hub: configuration-hardening
+  hub: supply-chain-integrity
   relation: intersects
+  resolution: process
+  resolution_note: Third-party and external service provider governance and SLAs; owned by customer vendor risk and procurement teams.
 - key: "SA-9(2)"
-  title: External System Services | Identification of Functions, Ports, Protocols, and Services
-  hub: configuration-hardening
+  title: "External System Services | Identification of Functions, Ports, Protocols, and Services"
+  hub: network-segmentation
   relation: intersects
+  resolution: process
+  resolution_note: "Vendor documentation of functions, ports, protocols, and services for external services; managed via procurement and architecture review."
 - key: "SA-10"
   title: Developer Configuration Management
-  hub: configuration-hardening
+  hub: supply-chain-integrity
   relation: intersects
 - key: "SA-11"
   title: Developer Testing and Evaluation
   hub: supply-chain-integrity
-  relation: equal
-- key: "SA-15"
-  title: Development Process, Standards, and Tools
-  hub: configuration-hardening
   relation: intersects
+  resolution: process
+  resolution_note: "Application developer security testing (SAST, DAST, penetration testing) prior to release; executed in customer CI/CD and QA processes."
+- key: "SA-15"
+  title: "Development Process, Standards, and Tools"
+  hub: supply-chain-integrity
+  relation: intersects
+  resolution: process
+  resolution_note: "Mandated developer security standards, threat modeling, and SAST/DAST process governance; owned by customer engineering teams."
 - key: "SA-22"
   title: Unsupported System Components
   hub: vulnerability-management
   relation: intersects
+- key: "SC-2"
+  title: Separation of System and User Functionality
+  hub: configuration-hardening
+  relation: subset
+- key: "SC-3"
+  title: Security Function Isolation
+  hub: configuration-hardening
+  relation: subset
 - key: "SC-4"
   title: Information in Shared System Resources
   hub: configuration-hardening
-  relation: intersects
+  relation: subset
+- key: "SC-5"
+  title: Denial-of-service Protection
+  hub: network-segmentation
+  relation: subset
 - key: "SC-7"
   title: Boundary Protection
   hub: network-segmentation
   relation: equal
 - key: "SC-7(3)"
-  title: Boundary Protection | Access Points
+  title: "Boundary Protection | Access Points"
   hub: network-segmentation
-  relation: intersects
+  relation: subset
 - key: "SC-7(4)"
-  title: Boundary Protection | External Telecommunications Services
+  title: "Boundary Protection | External Telecommunications Services"
   hub: network-segmentation
   relation: intersects
+  resolution: process
+  resolution_note: External telecommunications boundary gateways and managed ISP/carrier interfaces; owned by customer network security.
 - key: "SC-7(5)"
-  title: Boundary Protection | Deny by Default — Allow by Exception
+  title: "Boundary Protection | Deny by Default — Allow by Exception"
   hub: network-segmentation
-  relation: intersects
+  relation: subset
 - key: "SC-7(8)"
-  title: Boundary Protection | Route Traffic to Authenticated Proxy Servers
+  title: "Boundary Protection | Route Traffic to Authenticated Proxy Servers"
   hub: network-segmentation
-  relation: intersects
+  relation: subset
 - key: "SC-8"
   title: Transmission Confidentiality and Integrity
   hub: secrets-and-cryptography
-  relation: equal
+  relation: subset
 - key: "SC-8(1)"
-  title: Transmission Confidentiality and Integrity | Cryptographic Protection
+  title: "Transmission Confidentiality and Integrity | Cryptographic Protection"
   hub: secrets-and-cryptography
-  relation: intersects
+  relation: subset
+- key: "SC-10"
+  title: Network Disconnect
+  hub: network-segmentation
+  relation: subset
 - key: "SC-12"
   title: Cryptographic Key Establishment and Management
   hub: secrets-and-cryptography
-  relation: equal
+  relation: subset
 - key: "SC-13"
   title: Cryptographic Protection
   hub: secrets-and-cryptography
-  relation: equal
+  relation: subset
+- key: "SC-17"
+  title: Public Key Infrastructure Certificates
+  hub: secrets-and-cryptography
+  relation: subset
 - key: "SC-18"
   title: Mobile Code
   hub: configuration-hardening
   relation: intersects
+  resolution: process
+  resolution_note: "Acceptable-use policy and endpoint controls for mobile code (browser scripts, macros); handled by endpoint security outside OpenShift."
 - key: "SC-20"
-  title: Secure Name/address Resolution Service (authoritative Source)
+  title: Secure Name/Address Resolution Service (Authoritative Source)
   hub: network-segmentation
   relation: intersects
+  resolution: process
+  resolution_note: Authoritative DNSSEC signing and zone management; handled by external enterprise or cloud DNS infrastructure.
 - key: "SC-21"
-  title: Secure Name/address Resolution Service (recursive or Caching Resolver)
+  title: Secure Name/Address Resolution Service (Recursive or Caching Resolver)
   hub: network-segmentation
   relation: intersects
+  resolution: process
+  resolution_note: Recursive DNSSEC validation for caching resolvers; handled by enterprise or upstream DNS resolvers outside OpenShift.
 - key: "SC-22"
-  title: Architecture and Provisioning for Name/address Resolution Service
+  title: Architecture and Provisioning for Name/Address Resolution Service
   hub: network-segmentation
   relation: intersects
+  resolution: process
+  resolution_note: "Redundant, fault-tolerant enterprise DNS architecture and provisioning; handled by customer network infrastructure."
 - key: "SC-23"
   title: Session Authenticity
   hub: secrets-and-cryptography
-  relation: intersects
+  relation: subset
 - key: "SC-28"
   title: Protection of Information at Rest
   hub: secrets-and-cryptography
-  relation: equal
+  relation: subset
 - key: "SC-28(1)"
-  title: Protection of Information at Rest | Cryptographic Protection
+  title: "Protection of Information at Rest | Cryptographic Protection"
   hub: secrets-and-cryptography
-  relation: intersects
+  relation: subset
 - key: "SC-39"
   title: Process Isolation
   hub: configuration-hardening
-  relation: intersects
+  relation: subset
 - key: "SI-2"
   title: Flaw Remediation
   hub: vulnerability-management
-  relation: equal
+  relation: subset
 - key: "SI-2(2)"
-  title: Flaw Remediation | Automated Flaw Remediation Status
+  title: "Flaw Remediation | Automated Flaw Remediation Status"
   hub: vulnerability-management
-  relation: intersects
+  relation: subset
 - key: "SI-3"
   title: Malicious Code Protection
   hub: runtime-threat-detection
-  relation: intersects
+  relation: subset
 - key: "SI-4"
   title: System Monitoring
   hub: runtime-threat-detection
   relation: equal
 - key: "SI-4(2)"
-  title: System Monitoring | Automated Tools and Mechanisms for Real-time Analysis
+  title: "System Monitoring | Automated Tools and Mechanisms for Real-time Analysis"
   hub: runtime-threat-detection
-  relation: intersects
+  relation: subset
 - key: "SI-4(4)"
-  title: System Monitoring | Inbound and Outbound Communications Traffic
+  title: "System Monitoring | Inbound and Outbound Communications Traffic"
   hub: runtime-threat-detection
-  relation: intersects
+  relation: subset
 - key: "SI-4(5)"
-  title: System Monitoring | System-generated Alerts
+  title: "System Monitoring | System-generated Alerts"
   hub: runtime-threat-detection
-  relation: intersects
+  relation: subset
+- key: "SI-6"
+  title: Security and Privacy Function Verification
+  hub: platform-compliance
+  relation: subset
 - key: "SI-7"
-  title: Software, Firmware, and Information Integrity
+  title: "Software, Firmware, and Information Integrity"
   hub: supply-chain-integrity
-  relation: equal
+  relation: superset
 - key: "SI-7(1)"
-  title: Software, Firmware, and Information Integrity | Integrity Checks
+  title: "Software, Firmware, and Information Integrity | Integrity Checks"
   hub: supply-chain-integrity
-  relation: intersects
+  relation: subset
 - key: "SI-8"
   title: Spam Protection
-  hub: configuration-hardening
+  hub: runtime-threat-detection
   relation: intersects
+  resolution: process
+  resolution_note: Email and messaging spam filtering; handled by enterprise email security gateways outside OpenShift.
+- key: "SI-10"
+  title: Information Input Validation
+  hub: configuration-hardening
+  relation: subset
+  resolution: process
+  resolution_note: Application-layer input validation belongs to custom application code, AppSec SAST/DAST testing, and external WAFs outside OpenShift.
 - key: "SI-12"
   title: Information Management and Retention
-  hub: configuration-hardening
+  hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: "Organizational information lifecycle, archival, and records retention schedules; owned by customer data governance and legal teams."
 - key: "SI-16"
   title: Memory Protection
   hub: configuration-hardening
-  relation: intersects
+  relation: subset
 - key: "SR-1"
   title: Policy and Procedures
   hub: supply-chain-integrity
   relation: intersects
+  resolution: process
+  resolution_note: Organizational supply chain risk management policy and procedures; owned by customer governance.
 - key: "SR-3"
   title: Supply Chain Controls and Processes
   hub: supply-chain-integrity
-  relation: equal
+  relation: superset
 - key: "SR-4"
   title: Provenance
   hub: supply-chain-integrity
-  relation: equal
+  relation: subset
 - key: "SR-5"
-  title: Acquisition Strategies, Tools, and Methods
+  title: "Acquisition Strategies, Tools, and Methods"
   hub: supply-chain-integrity
   relation: intersects
+  resolution: process
+  resolution_note: "Supply chain acquisition strategies, contract clauses, and vetting methods; owned by customer procurement teams."
 - key: "SR-6"
   title: Supplier Assessments and Reviews
   hub: supply-chain-integrity
   relation: intersects
+  resolution: process
+  resolution_note: "Periodic supplier security assessments, audits, and reviews; owned by customer third-party risk management."
 - key: "SR-11"
   title: Component Authenticity
   hub: supply-chain-integrity
@@ -651,3 +879,5 @@
   title: Component Disposal
   hub: supply-chain-integrity
   relation: intersects
+  resolution: process
+  resolution_note: Secure disposal of hardware and software components at end of life; owned by customer IT asset disposal teams.

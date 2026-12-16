@@ -13,7 +13,10 @@ hubs:
       Federates human cluster authentication to enterprise OIDC, SAML, or LDAP identity providers with MFA and
       centralized offboarding; just-in-time session recording stays with enterprise PAM.
 outcomes:
-  risk: Eliminates local cluster passwords and enforces enterprise MFA and offboarding immediately.
+  risk: >-
+    Eliminates local cluster passwords once the bootstrap kubeadmin user is removed and enforces enterprise
+    MFA and centralized offboarding (bounded by short configured OAuth token lifetimes or active token
+    revocation).
   metric: 100% of human cluster logins federated through corporate IdP with MFA.
   effort: Configured once per cluster via OpenShift OAuth CR.
   money: Reuses existing enterprise IdP and MFA investments.

@@ -255,6 +255,7 @@ export function buildData({
   const rulesByControl = new Map(); // controlId -> rule[]
   const allControls = new Map(); // controlId -> { id, framework, framework_name, key, title, hub, relation, stub? }
 
+  const controlNotes = new Map();
   for (const c of store.controls.values()) {
     const fw = store.frameworks.get(c.framework);
     allControls.set(c.id, {
@@ -265,7 +266,9 @@ export function buildData({
       title: c.entry.title,
       hub: c.entry.hub,
       relation: c.entry.relation,
+      ...(c.entry.resolution ? { resolution_override: c.entry.resolution } : {}),
     });
+    if (c.entry.resolution_note) controlNotes.set(c.id, c.entry.resolution_note);
   }
 
   // Map Compliance Operator rules to controls using framework co_annotation
@@ -342,13 +345,15 @@ export function buildData({
       if (excludeCapId && hc.id === excludeCapId) continue;
       const info = capTierInfo.get(hc.id);
       if (!info) continue;
-      if (info.platformProducts.length > 0) {
+      if (info.platformProducts.length > 0 && info.addonProducts.length === 0) {
         platform_capabilities.push({ id: info.id, name: info.name, products: info.platformProducts });
-      }
-      if (info.addonProducts.length > 0) {
-        addon_capabilities.push({ id: info.id, name: info.name, products: info.addonProducts });
-      }
-      if (!info.hasFeatures) {
+      } else if (info.addonProducts.length > 0) {
+        addon_capabilities.push({
+          id: info.id,
+          name: info.name,
+          products: [...info.platformProducts, ...info.addonProducts],
+        });
+      } else if (!info.hasFeatures) {
         process_capabilities.push({ id: info.id, name: info.name });
       }
     }
@@ -368,12 +373,19 @@ export function buildData({
     const hasManualViaProduct = mappedRules.some(
       (r) => r.manual && manualRuleMap.get(r.name)?.resolution === 'via-product',
     );
+    const { resolution_override, ...ctrlBase } = c;
     const hubCaps = capsByHub.get(c.hub) ?? [];
     const hasFullCap = hubCaps.some((hc) => hc.coverage === 'full');
     const hasCombinedTechnicalCaps = !fixedMeta && hubCaps.some((hc) => capTierInfo.get(hc.id)?.hasFeatures);
-    const resolution = hasAuto ? 'automatic' : hasManualViaProduct || hasFullCap || hasCombinedTechnicalCaps ? 'via-product' : 'process';
+    const resolution = resolution_override
+      ? resolution_override
+      : hasAuto
+        ? 'automatic'
+        : hasManualViaProduct || hasFullCap || hasCombinedTechnicalCaps
+          ? 'via-product'
+          : 'process';
 
-    const ctrl = { ...c, resolution };
+    const ctrl = { ...ctrlBase, resolution };
     builtControls.set(cid, ctrl);
     if (!controlsByHub.has(ctrl.hub)) controlsByHub.set(ctrl.hub, []);
     controlsByHub.get(ctrl.hub).push(ctrl);
@@ -394,6 +406,9 @@ export function buildData({
     };
     if (rec.data.aliases) obj.aliases = rec.data.aliases;
     if (rec.data.countries) obj.countries = rec.data.countries;
+    if (rec.data.kind) obj.kind = rec.data.kind;
+    if (rec.data.summary) obj.summary = rec.data.summary;
+    if (rec.data.enforcement_note) obj.enforcement_note = rec.data.enforcement_note;
     if (rec.data.in_force) obj.in_force = rec.data.in_force;
     builtRegulations.set(rec.id, obj);
     for (const h of rec.data.hubs) {
@@ -1010,6 +1025,7 @@ export function buildData({
           hub_name: hubRec?.data.name ?? c.hub,
           relation: c.relation,
           resolution: c.resolution,
+          ...(controlNotes.has(c.id) ? { resolution_note: controlNotes.get(c.id) } : {}),
           ...(c.stub ? { stub: true } : {}),
           other_controls: otherControls,
           regulations: hubRegs,
@@ -1344,9 +1360,29 @@ export function buildData({
     ...(r.countries ? { countries: r.countries } : {}),
     segments: r.segments,
     resolution: r.resolution,
+    ...(r.kind ? { kind: r.kind } : {}),
+    ...(r.summary ? { summary: r.summary } : {}),
+    ...(r.enforcement_note ? { enforcement_note: r.enforcement_note } : {}),
     ...(r.in_force ? { in_force: r.in_force } : {}),
     url: r.url,
   }));
+
+  const catalogHubs = !fixedMeta
+    ? [...store.hubs.values()]
+        .sort((a, b) => a.data.name.localeCompare(b.data.name))
+        .map((h) => ({
+          id: h.id,
+          name: h.data.name,
+          summary: h.data.summary,
+          capabilities_count: (capsByHub.get(h.id) ?? []).length,
+          regulations: (regsByHub.get(h.id) ?? []).map((r) => ({
+            id: r.id,
+            region: r.region,
+            name: r.name,
+            ...(r.aliases ? { aliases: r.aliases } : {}),
+          })),
+        }))
+    : undefined;
 
   writeOutJson('catalog.json', {
     vocab: store.vocab,
@@ -1355,6 +1391,7 @@ export function buildData({
     tracks: catalogTracks,
     frameworks: catalogFrameworks,
     regulations: catalogRegulations,
+    ...(catalogHubs ? { hubs: catalogHubs } : {}),
     topics: allTopicsSummary,
     counts: {
       today: todayItems.length,
@@ -1794,11 +1831,38 @@ ${rssItems}
     if (b.id === 'risk') return 1;
     return a.term.localeCompare(b.term);
   });
+  const formatTermPrompt = (term) =>
+    /\bvs\.?\b/i.test(term) ? `Explain the difference: ${term}` : `What is ${term}?`;
+  const deliveryModeLabels = {
+    process: 'Process-led',
+    architecture: 'Architecture-led',
+    platform: 'Built-in platform',
+    product: 'Add-on product',
+    hybrid: 'Multi-layer',
+  };
+  const gapFirstTrack = new Map();
+  for (const rec of sortedTracks) {
+    for (const gid of rec.data.gaps ?? []) {
+      if (!gapFirstTrack.has(gid)) gapFirstTrack.set(gid, rec.id);
+    }
+  }
+  const prodTierByShort = new Map();
+  for (const prod of store.products.values()) {
+    const inferredTier =
+      prod.data.tier ??
+      (prod.id === 'ocp'
+        ? 'core-platform'
+        : (prod.data.sku?.offerings ?? []).some((o) => /included with/i.test(o))
+          ? 'included-operator'
+          : 'add-on-product');
+    prodTierByShort.set(prod.data.short, inferredTier);
+  }
+
   for (const t of fundamentalTerms) {
     flashcards.push({
       id: `fund:${t.id}`,
       deck: 'fundamentals',
-      prompt: `What is ${t.term}?`,
+      prompt: formatTermPrompt(t.term),
       answer: t.definition,
       ...(t.analogy ? { analogy: t.analogy } : {}),
       ...(t.aliases?.length ? { hint: `Also called: ${t.aliases.join(', ')}` } : {}),
@@ -1816,7 +1880,7 @@ ${rssItems}
     flashcards.push({
       id: `comp:term:${t.id}`,
       deck: 'compliance',
-      prompt: `What is ${t.term}?`,
+      prompt: formatTermPrompt(t.term),
       answer: t.definition,
       ...(t.analogy ? { analogy: t.analogy } : {}),
       ...(t.aliases?.length ? { hint: `Compliance concept · Also called: ${t.aliases.join(', ')}` } : { hint: 'Compliance & audit fundamental' }),
@@ -1826,8 +1890,21 @@ ${rssItems}
   }
   for (const hub of [...store.hubs.values()].sort((a, b) => a.data.name.localeCompare(b.data.name))) {
     const bp = buildHubBlueprint(hub.id);
-    const platNames = [...new Set(bp.platform_capabilities.flatMap((c) => c.products))].slice(0, 6);
-    const addonNames = [...new Set(bp.addon_capabilities.flatMap((c) => c.products))].slice(0, 5);
+    const allShortProds = [
+      ...new Set([
+        ...bp.platform_capabilities.flatMap((c) => c.products),
+        ...bp.addon_capabilities.flatMap((c) => c.products),
+      ]),
+    ];
+    const platNames = allShortProds
+      .filter((p) => {
+        const tier = prodTierByShort.get(p);
+        return tier === 'core-platform' || tier === 'included-operator';
+      })
+      .slice(0, 6);
+    const addonNames = allShortProds
+      .filter((p) => prodTierByShort.get(p) === 'add-on-product')
+      .slice(0, 5);
     const parts = [hub.data.summary];
     if (platNames.length > 0) parts.push(`Included with OpenShift: ${platNames.join(', ')}.`);
     if (addonNames.length > 0) parts.push(`Optional add-ons: ${addonNames.join(', ')}.`);
@@ -1837,7 +1914,7 @@ ${rssItems}
     flashcards.push({
       id: `comp:hub:${hub.id}`,
       deck: 'compliance',
-      prompt: `How do you achieve full compliance for: ${hub.data.name}?`,
+      prompt: `How do platform controls and your team share compliance for: ${hub.data.name}?`,
       answer: parts.join(' '),
       talk_track: customerPart,
       hint: `Shared control hub · NIST pivot: ${(hub.data.nist_pivot ?? []).join(', ')}`,
@@ -1847,14 +1924,17 @@ ${rssItems}
   }
   for (const fw of [...store.frameworks.values()].sort((a, b) => a.id.localeCompare(b.id))) {
     const profs = fw.data.scannable_by ?? [];
+    const verSuffix = fw.data.name.includes(fw.data.version)
+      ? ''
+      : ` (${/^v/i.test(fw.data.version) ? fw.data.version : `v${fw.data.version}`})`;
     flashcards.push({
       id: `comp:fw:${fw.id}`,
       deck: 'compliance',
-      prompt: `What is ${fw.data.name} (v${fw.data.version}) and how does OpenShift help prove it?`,
-      answer: `Published by ${fw.data.publisher}. ${profs.length > 0 ? `Included OpenShift Compliance Operator scans technical platform rules automatically using built-in profiles (${profs.join(', ')}), while manual and organizational controls stay with process and GRC.` : 'Mapped across shared technical control hubs on OpenShift so built-in platform controls (and optional add-ons where chosen) supply objective technical evidence while people and GRC complete formal certification.'}`,
+      prompt: `What is ${fw.data.name}${verSuffix} and how does OpenShift support technical evidence for it?`,
+      answer: `Published by ${fw.data.publisher}. ${profs.length > 0 ? `Once installed and scheduled, the included OpenShift Compliance Operator scans technical platform rules using profiles (${profs.join(', ')}), while manual and organizational controls stay with process and GRC.` : 'Mapped across shared technical control hubs on OpenShift so built-in platform controls (and optional add-ons where chosen) supply objective technical evidence while people and GRC complete formal audit sign-off.'}`,
       talk_track: profs.length > 0
-        ? `Instead of annual manual checklists, included OpenShift Compliance Operator runs ${profs[0]} continuously and exports audit-ready technical evidence.`
-        : `Because equivalent controls map into shared hubs, proving a technical safeguard once on OpenShift feeds ${fw.data.name} alongside CIS, NIST, and PCI.`,
+        ? `Instead of annual manual checklists, the included OpenShift Compliance Operator runs ${profs[0]} on schedule to produce audit-ready technical evidence.`
+        : `Because related controls map into shared hubs, technical evidence collected once on OpenShift supports ${fw.data.name} alongside CIS, NIST, and PCI.`,
       hint: `Global framework · ${fw.data.publisher}`,
       difficulty: 'basic',
       route: `/framework/${fw.id}`,
@@ -1873,13 +1953,14 @@ ${rssItems}
       sl.partners ? `Partners: ${sl.partners}` : null,
     ].filter(Boolean);
     const layerKeys = ['process', 'architecture', 'platform', 'products', 'partners'].filter((k) => Boolean(sl[k]));
+    const modeLabel = deliveryModeLabels[cap.data.delivery_mode ?? 'platform'] ?? (cap.data.delivery_mode ?? 'Built-in platform');
     flashcards.push({
       id: `scen:${cap.id}`,
       deck: 'scenario',
-      prompt: `Which layer and Red Hat product solves: ${cap.data.name}?`,
+      prompt: `How does the 4-layer model solve: ${cap.data.name}?`,
       answer: `${cap.data.concept}${prodNames.length > 0 ? ` Key Red Hat products: ${prodNames.join(', ')}.` : ''}`,
       ...(layerSummary.length > 0 ? { talk_track: layerSummary.join(' | ') } : {}),
-      hint: `Scenario · ${cap.data.delivery_mode ?? 'platform'} solution`,
+      hint: `Scenario · ${modeLabel} solution`,
       ...(layerKeys.length > 0 ? { layers: layerKeys } : {}),
       difficulty: 'intermediate',
       route: `/capability/${cap.id}`,
@@ -1890,7 +1971,7 @@ ${rssItems}
     flashcards.push({
       id: `term:${t.id}`,
       deck: 'glossary',
-      prompt: `What is ${t.term}?`,
+      prompt: formatTermPrompt(t.term),
       answer: t.definition,
       ...(t.analogy ? { analogy: t.analogy } : {}),
       ...(t.aliases?.length ? { hint: `Also called: ${t.aliases.join(', ')}` } : {}),
@@ -1938,13 +2019,14 @@ ${rssItems}
   }
   // Deck 5: Honest Limits ("Know when to say no")
   for (const g of builtGaps.values()) {
+    const gapTrack = gapFirstTrack.get(g.id);
     flashcards.push({
       id: `gap:${g.id}`,
       deck: 'limit',
-      prompt: `Customer asks: "Does Red Hat cover ${g.name}?"`,
+      prompt: `Customer asks about "${g.name}" — does Red Hat cover this?`,
       answer: `${g.statement}${g.mitigation ? ` ${g.mitigation}` : ''}`,
       hint: `Handled by: ${g.who_does_it}`,
-      route: '/tracks',
+      route: gapTrack ? `/track/${gapTrack}` : '/tracks',
     });
   }
   if (!fixedMeta) {

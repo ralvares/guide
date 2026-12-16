@@ -29,7 +29,9 @@ hubs:
     coverage: full
     coverage_note: >-
       Keeps cluster telemetry, API and application logs, SSO authentication, fleet management, and OADP
-      backups strictly inside national jurisdiction with zero overseas SaaS leakage.
+      backups inside the customer's chosen network boundary with external Insights disabled; ensuring
+      downstream external SIEM, IdP, and backup storage targets are physically hosted and legally governed
+      within the required jurisdiction remains the customer's responsibility.
   - hub: audit-and-logging
     coverage: full
     coverage_note: >-

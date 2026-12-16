@@ -12,7 +12,7 @@ hubs:
       Enforces non-overridable cluster-wide allow/deny rules and a default-deny baseline posture across all
       namespaces; north-south WAF and IDS/IPS remain at the perimeter firewall.
 outcomes:
-  risk: Guarantees default-deny isolation across tenants even when application teams forget namespace policies.
+  risk: Enforces default-deny isolation across tenants even when application teams forget namespace policies.
   metric: Percentage of cluster namespaces covered by baseline default-deny guardrails.
   effort: Cluster-scoped policies managed by platform security via GitOps.
   money: Delivers enterprise micro-segmentation natively in OVN-Kubernetes.

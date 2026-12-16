@@ -10,16 +10,19 @@ solution_layers:
     Establish an AI model approval gate reviewing model license, training data provenance, bias evaluations
     and safe serialization formats (avoiding untrusted pickle files).
   architecture: >-
-    Mirror approved models as OCI ModelCar images inside your private Quay registry instead of downloading
-    directly from public hubs at runtime.
+    Mirror approved models as OCI ModelCar images inside a private enterprise OCI container registry instead
+    of downloading directly from public model hubs at runtime.
   platform: >-
-    OpenShift allowed-registries configuration restricts cluster nodes so pods can only pull model artifacts
-    from vetted internal registries.
+    OpenShift allowed-registries restricts cluster nodes to vetted internal registries, and native
+    ClusterImagePolicy / ImagePolicy verifies Sigstore or public-key signatures on pulled OCI model manifests
+    with zero extra add-on licenses.
   products: >-
-    OpenShift AI Model Registry tracks approved versions, RHTAS cryptographically signs model artifacts, and
-    RHACS blocks unsigned models at admission.
+    Red Hat Quay hosts mirrored OCI ModelCar artifacts (including air-gapped environments), OpenShift AI Model
+    Registry tracks approved versions, RHTAS cryptographically signs model artifacts, and optional RHACS adds
+    centralized multi-cluster admission policies.
 features:
   - ocp/allowed-registries
+  - ocp/cluster-image-policy
   - openshift-ai/model-registry-provenance
   - tas/keyless-sigstore-signing
   - rhacs/signature-verification
@@ -31,10 +34,11 @@ hubs:
       Enforces approved AI model provenance, private mirroring, and cryptographic signature verification before
       deployment; combine with runtime guardrails and organizational AI risk classification.
   - hub: supply-chain-integrity
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Extends trusted-registry restrictions, Sigstore signing, and deploy-time signature verification end to
-      end across AI model artifacts.
+      Covered: private OCI ModelCar mirroring, trusted-registry restrictions, Sigstore signing, and native or
+      RHACS signature verification for AI model artifacts. Still needed: application container build provenance,
+      SBOM/VEX tracking, and trusted base images across non-AI workloads.
 outcomes:
   risk: Stops poisoned, backdoored or legally non-compliant AI models from reaching production.
   metric: >-

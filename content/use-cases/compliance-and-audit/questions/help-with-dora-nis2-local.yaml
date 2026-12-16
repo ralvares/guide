@@ -5,7 +5,8 @@ answer: >-
   NIST and ISO. Built-in OpenShift controls (API audit logs, RBAC, TLS, segmentation) and the included
   Compliance Operator (no extra SKU) produce continuous platform evidence once, while optional RHACS and RHACM
   extend coverage to container workloads and multi-cluster fleets. Legal governance, third-party ICT contracts,
-  and 24h/72h regulator incident reporting remain with your GRC and legal teams.
+  and mandatory regulator incident reporting timelines (such as NIS2 24h/72h and DORA 4h-from-classification/72h
+  deadlines) remain with your GRC and legal teams.
 capabilities:
   - benchmark-scanning
   - api-audit-policy
@@ -14,7 +15,8 @@ intent: compliance
 say_it_like_this: >-
   Start with OpenShift's built-in audit controls and included Compliance Operator to prove technical readiness
   once across DORA, NIS2, PCI and local regulators — optionally add RHACS or RHACM for workloads and fleets —
-  while your GRC and legal teams own ICT contracts and 24h/72h regulator reporting.
+  while your GRC and legal teams own ICT contracts and mandatory regulator incident reporting timelines (such as
+  NIS2 24h/72h and DORA 4h-from-classification/72h deadlines).
 variants:
   - dora nis2 sama uae ia openshift compliance
   - regional regulator mapping

@@ -12,10 +12,11 @@ hubs:
       Automatically applies declarative platform and node benchmark fixes within approved maintenance windows
       to close detected compliance drift.
   - hub: configuration-hardening
-    coverage: full
+    coverage: partial
     coverage_note: >-
-      Enforces repeatable, version-controlled host OS and control-plane hardening settings across all cluster
-      nodes without manual SSH changes.
+      Covered: repeatable, version-controlled host OS and control-plane benchmark hardening settings across
+      cluster nodes via Compliance Operator without manual SSH changes. Still needed: pod/workload privilege
+      guardrails (SCCs, seccomp/SELinux profiles), network segmentation, and application-level hardening.
 outcomes:
   risk: Closes benchmark configuration drift consistently across nodes.
   metric: Time from benchmark failure detection to verified remediation.
