@@ -1,0 +1,46 @@
+{
+  "name": "security-prep-kit",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite site",
+    "build": "tsc -p site && tsc -p site/tsconfig.node.json && vite build site",
+    "build:data": "node scripts/not-yet.mjs build:data 4",
+    "build:offline": "node scripts/not-yet.mjs build:offline 7",
+    "validate": "node scripts/not-yet.mjs validate 3",
+    "test": "node scripts/not-yet.mjs test 4",
+    "new": "node scripts/not-yet.mjs new 8",
+    "rename": "node scripts/not-yet.mjs rename 8",
+    "rename-field": "node scripts/not-yet.mjs rename-field 8",
+    "find": "node scripts/not-yet.mjs find 8",
+    "coverage": "node scripts/not-yet.mjs coverage 8",
+    "report": "node scripts/not-yet.mjs report 8",
+    "import:compliance-operator": "node scripts/not-yet.mjs import:compliance-operator 8",
+    "import:mitre": "node scripts/not-yet.mjs import:mitre 8",
+    "import:crosswalks": "node scripts/not-yet.mjs import:crosswalks 8",
+    "import:docs": "node scripts/not-yet.mjs import:docs 8",
+    "import:vex": "node scripts/not-yet.mjs import:vex 8",
+    "sync:forms": "node scripts/not-yet.mjs sync:forms 8",
+    "export": "node scripts/not-yet.mjs export 8"
+  },
+  "dependencies": {
+    "@patternfly/patternfly": "^6.0.0",
+    "@patternfly/react-core": "^6.0.0",
+    "@patternfly/react-icons": "^6.0.0",
+    "@patternfly/react-table": "^6.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0"
+  }
+}

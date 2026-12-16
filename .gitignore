@@ -1,0 +1,7 @@
+node_modules/
+site/dist/
+site/public/data/
+*.zip
+.DS_Store
+.env*
+.claude/
