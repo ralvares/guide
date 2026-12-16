@@ -1,19 +1,22 @@
 # yaml-language-server: $schema=../../../schemas/track.schema.json
 order: 14
 name: AI & Model Security (Sovereign AI)
-quote: Our teams want to deploy AI fast, but how do we stop data leaks, poisoned models and rogue AI agents?
+quote: Our teams want to deploy AI fast, but how do we stop data leaks, poisoned
+  models and rogue AI agents?
 primer: >-
-  Securing AI is like running a high-security research kitchen: you have to check **where the ingredients came
-  from** (model weights & training data), keep **secret recipes locked while cooking** (Confidential GPUs &
-  private hosting), **taste-test every dish before serving** (runtime guardrails blocking PII leaks or prompt
-  injection), and **limit what the kitchen robots can touch** (least-privilege identities for RAG pipelines
-  and AI agents).
+  Securing AI is like running a high-security research kitchen: you have to
+  check **where the ingredients came from** (model weights & training data),
+  keep **secret recipes locked while cooking** (Confidential GPUs & private
+  hosting), **taste-test every dish before serving** (runtime guardrails
+  blocking PII leaks or prompt injection), and **limit what the kitchen robots
+  can touch** (least-privilege identities for RAG pipelines and AI agents).
 
 
-  Standard firewalls and container scanners are necessary, but not enough on their own. Securing enterprise AI
-  takes all four layers: AI governance & red-teaming processes, sovereign hosting architecture, OpenShift Zero
-  Trust & Confidential Containers, plus OpenShift AI Model Registry, RHTAS signing, RHACS admission gates and
-  TrustyAI guardrails.
+  Standard firewalls and container scanners are necessary, but not enough on
+  their own. Securing enterprise AI takes all four layers: AI governance &
+  red-teaming processes, sovereign hosting architecture, OpenShift Zero Trust &
+  Confidential Containers, plus OpenShift AI Model Registry, RHTAS signing,
+  RHACS admission gates and TrustyAI guardrails.
 featured_for:
   - fsi
   - healthcare
@@ -35,58 +38,96 @@ labs:
   - trusted-sources-allowed-registries
 segment_notes:
   fsi: >-
-    Emphasize private in-country Sovereign AI (no customer financial data sent to public LLM APIs), PII
-    guardrails and EU AI Act audit trails.
+    Emphasize private in-country Sovereign AI (no customer financial data sent
+    to public LLM APIs), PII guardrails and EU AI Act audit trails.
   healthcare: >-
-    Lead with patient privacy in RAG pipelines, Confidential GPUs for sensitive clinical models and model
-    provenance.
+    Lead with patient privacy in RAG pipelines, Confidential GPUs for sensitive
+    clinical models and model provenance.
   public-sector: >-
-    Highlight air-gapped Sovereign AI hosting where citizen data and national-language models never leave
-    sovereign infrastructure.
+    Highlight air-gapped Sovereign AI hosting where citizen data and
+    national-language models never leave sovereign infrastructure.
 story:
   headline: >-
-    Deploy Sovereign AI fast without leaking customer data, running poisoned weights or losing control of AI
-    agents.
+    Deploy Sovereign AI fast without leaking customer data, running poisoned
+    weights or losing control of AI agents.
   today: >-
-    Teams experiment with public LLM APIs or download unverified open-weight models directly from the
-    internet, creating shadow-AI data leaks and zero audit trail.
+    Teams experiment with public LLM APIs or download unverified open-weight
+    models directly from the internet, creating shadow-AI data leaks and zero
+    audit trail.
   if_nothing_changes: >-
-    Sensitive customer or citizen data leaks into external prompts, an untrusted model introduces a backdoor,
-    or an over-privileged AI agent accesses restricted internal systems.
+    Sensitive customer or citizen data leaks into external prompts, an untrusted
+    model introduces a backdoor, or an over-privileged AI agent accesses
+    restricted internal systems.
   after: >-
-    OpenShift AI runs models privately inside your sovereign boundary with signed ModelCar provenance,
-    hardware-attested Confidential GPUs, inline TrustyAI guardrails and Zero Trust agent identities.
+    OpenShift AI runs models privately inside your sovereign boundary with
+    signed ModelCar provenance, hardware-attested Confidential GPUs, inline
+    TrustyAI guardrails and Zero Trust agent identities.
 discovery:
-  - ask: >-
-      Where are your teams getting AI models today, and how do you know a downloaded model has not been
-      tampered with?
-    listen_for: Direct downloads from Hugging Face, pickle files, no Model Registry or signing gate
+  - ask: Where are your teams running LLMs and AI agents today — and how do you
+      guarantee proprietary European customer data and prompts never leave your
+      boundary?
+    listen_for: Shadow public LLM API usage, GDPR / EU AI Act concerns, need for
+      sovereign hosting
+    leads_to:
+      - ai-and-model-security/how-to-keep-ai-data-sovereign
+      - ai-and-model-security/protect-model-weights-and-prompts-in-gpu
+  - ask: Before serving an open-weights AI model from HuggingFace, how do you verify
+      the weights were not poisoned or tampered with?
+    listen_for: Manual downloads straight from the internet, no cryptographic model
+      signing or registry scan
     leads_to:
       - ai-and-model-security/verify-ai-models-not-poisoned
-  - ask: >-
-      When an internal AI assistant queries company documents (RAG) or calls APIs as an agent, what stops it
-      from showing one user another department’s confidential data?
-    listen_for: Shared service account for RAG, no per-user authorization, broad API keys given to agents
+  - ask: Are your developers deploying autonomous AI coding or workflow agents that
+      can run shell commands or call internal MCP tools?
+    listen_for: Uncontrolled MCP servers, relying only on prompt instructions to
+      stop data exfiltration
     leads_to:
-      - ai-and-model-security/control-what-ai-agents-and-rag-can-access
+      - ai-and-model-security/sandbox-autonomous-ai-agents-openshell
+      - ai-and-model-security/secure-mcp-servers-and-gateways
+  - ask: How are you preparing technical controls for the EU AI Act — including
+      prompt-injection guardrails, RAG least-privilege access, and multi-tenant
+      GPU isolation?
+    listen_for: Unclear technical mapping to EU AI Act, shared GPU clusters between teams
+    leads_to:
+      - ai-and-model-security/stop-prompt-injection-and-pii-leaks
+      - ai-and-model-security/prepare-for-eu-ai-act-and-ai-limits
 objections:
-  - they_say: We already have a WAF and container scanner — isn’t AI just another container?
-    audiences:
-      - security-architect
-      - it-director
-    reply: >-
-      The serving runtime is a container, so scanning and hardening still matter. But WAFs cannot verify AI
-      model weights, stop prompt-based PII leaks inside natural language, protect weights inside GPU RAM, or
-      limit what an autonomous AI agent calls. You need model provenance, guardrails and Zero Trust agent
-      policies on top.
-  - they_say: Can TrustyAI guardrails guarantee 100% protection against prompt injection?
+  - they_say: We put prompt guardrails in front of our LLM — isn't that enough for
+      AI agent security?
     audiences:
       - ciso
-      - security-engineer
-    reply: >-
-      No guardrail tool on the market can promise 100% immunity against novel prompt injection. Guardrails are
-      one layer — you pair them with strict least-privilege RAG/agent access (ZTWIM + Service Mesh) and human
-      approvals for risky actions so even a tricked model cannot cause real damage.
+      - security-architect
+    reply: "Prompt filters are essential for PII and toxicity (TrustyAI Guardrails),
+      but clever indirect prompt injections can still trick an autonomous agent.
+      Layer OS-enforced isolation: OpenShift non-root SCCs and NetworkPolicies
+      (built in), Kata Sandboxed Containers (included), and OpenShell
+      kernel-level sandboxing (Dev Preview in OpenShift AI 3.5)."
+  - they_say: Does OpenShift AI make us EU AI Act compliant out of the box?
+    audiences:
+      - risk-compliance
+      - ciso
+    reply: "Stay honest: EU AI Act compliance requires legal risk classification,
+      data governance, and human oversight processes. OpenShift AI provides the
+      auditable technical controls — signed ModelCars, TrustyAI Guardrails,
+      OIDC/RBAC boundaries, and GA Confidential GPUs — that back up your
+      governance."
+  - they_say: How do we stop an AI model or agent from accidentally leaking another
+      department's RAG documents?
+    audiences:
+      - security-architect
+      - developer
+    reply: Enforce user-scoped OIDC/Keycloak identity and least-privilege RBAC
+      across your RAG vector stores and MCP Gateways (Red Hat Connectivity Link
+      / Kuadrant) so the AI agent only ever retrieves data the logged-in human
+      is authorized to see.
+  - they_say: Running private sovereign AI models sounds impossible in an air-gapped
+      environment.
+    audiences:
+      - it-director
+      - platform-engineer
+    reply: Packaging models as OCI ModelCar artifacts lets you scan, sign (RHTAS),
+      mirror, and serve approved LLMs straight from a private air-gapped Red Hat
+      Quay registry on OpenShift AI with zero external internet access.
 owner: ralvares
 status: draft
 category: sovereignty-resilience-ai

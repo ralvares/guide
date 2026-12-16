@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: OpenShell kernel-level AI agent sandboxing (Agent Sandbox)
+summary: >-
+  Wraps autonomous AI agents in an OS-enforced "exoskeleton" using Linux Landlock LSM, seccomp filters,
+  network namespace isolation, and default-deny outbound proxies — paired with OpenShift Sandboxed Containers
+  (Kata) so indirect prompt injections cannot steal secrets or escape the host kernel.
+stages:
+  - runtime
+maturity: dev-preview
+since: "3.5"
+support: Developer Preview in Red Hat OpenShift AI 3.5; pair with OpenShift Sandboxed Containers (Kata) and strict NetworkPolicies for defense-in-depth.
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/
+owner: ralvares
+status: draft

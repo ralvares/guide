@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+name: Red Hat Connectivity Link (Kuadrant)
+short: Connectivity Link
+summary: >-
+  OpenShift-native multicluster ingress, DNS, TLS, rate limiting, OIDC authentication, and Model Context
+  Protocol (MCP) Gateway security built on Envoy Gateway API and CNCF Kuadrant.
+docs: https://docs.redhat.com/en/documentation/red_hat_connectivity_link/
+sku:
+  offerings:
+    - Red Hat Connectivity Link (Kuadrant)
+owner: ralvares
+status: draft
+tier: add-on-product

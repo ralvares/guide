@@ -3,15 +3,16 @@ order: 3
 name: Software Supply Chain
 quote: I'm afraid of malicious images or libraries.
 primer: >-
-  Instead of breaking into a bank vault, modern attackers often try to tamper with the factory that builds the
-  vault — slipping a poisoned open source library into code or swapping a container image on its way to
-  production.
+  Instead of breaking into a bank vault, modern attackers often try to tamper
+  with the factory that builds the vault — slipping a poisoned open source
+  library into code or swapping a container image on its way to production.
 
 
-  Software supply chain security works like food safety and tamper-evident packaging: every artifact carries
-  an **ingredients label (SBOM)**, a **tamper-evident cryptographic seal tied to your build factory (signing
-  and provenance)**, and a **bouncer at the cluster door (policy gate)** that refuses to let anything unsealed
-  or unapproved run.
+  Software supply chain security works like food safety and tamper-evident
+  packaging: every artifact carries an **ingredients label (SBOM)**, a
+  **tamper-evident cryptographic seal tied to your build factory (signing and
+  provenance)**, and a **bouncer at the cluster door (policy gate)** that
+  refuses to let anything unsealed or unapproved run.
 featured_for:
   - fsi
   - public-sector
@@ -25,39 +26,84 @@ labs:
   - rebuilding-images-for-openshift
 segment_notes:
   fsi: >-
-    EU DORA, CRA and NIS2 explicitly require software supply-chain integrity, SBOM availability and
-    third-party dependency controls.
+    EU DORA, CRA and NIS2 explicitly require software supply-chain integrity,
+    SBOM availability and third-party dependency controls.
   public-sector: >-
-    Emphasize SLSA provenance, keyless Sigstore signing (Trusted Artifact Signer) and Conforma OPA/Rego
-    release gates.
+    Emphasize SLSA provenance, keyless Sigstore signing (Trusted Artifact
+    Signer) and Conforma OPA/Rego release gates.
 story:
   headline: Prove every image and AI model came untouched from your trusted pipeline.
   today: >-
-    Anyone can pull public images or push builds without cryptographic proof of origin, and manual release
-    sign-offs slow delivery.
+    Anyone can pull public images or push builds without cryptographic proof of
+    origin, and manual release sign-offs slow delivery.
   if_nothing_changes: >-
-    A poisoned dependency or swapped image can reach production undetected and fail EU CRA or supply-chain
-    audits.
+    A poisoned dependency or swapped image can reach production undetected and
+    fail EU CRA or supply-chain audits.
   after: >-
-    Trusted Artifact Signer, Conforma, TPA, Hardened Images, Lightwell and Developer Hub make signed,
-    verified, minimal builds the effortless default.
+    Trusted Artifact Signer, Conforma, TPA, Hardened Images, Lightwell and
+    Developer Hub make signed, verified, minimal builds the effortless default.
 discovery:
-  - ask: >-
-      Today, what stops someone from deploying an image built on a laptop instead of your official CI
-      pipeline?
-    listen_for: Nothing technical, manual review tickets, registry naming conventions only
+  - ask: Today, what physically stops someone from deploying an unsigned container
+      image pulled straight from a random public internet registry?
+    listen_for: Honor system, "we trust developers", no admission signature checks
+      or allowedRegistries
     leads_to:
       - software-supply-chain/block-unsigned-images
+      - software-supply-chain/restrict-image-registries
+  - ask: When a critical vulnerability lands in a deep Java (Maven) or Python (PyPI)
+      transitive dependency, what happens if upgrading the library breaks your
+      app?
+    listen_for: Risk exceptions piling up, broken builds, months of stalled upgrades
+    leads_to:
+      - software-supply-chain/high-leverage-open-source-remediation
+      - software-supply-chain/are-open-source-libraries-safe
+  - ask: How will you hand European Cyber Resilience Act (CRA) auditors
+      cryptographic proof of who built an image or AI model and what libraries
+      are inside it?
+    listen_for: Manual release checklists, no Sigstore/Cosign attestations, missing
+      SBOM/VEX trail
+    leads_to:
       - software-supply-chain/prove-image-not-tampered
+      - software-supply-chain/sign-ai-models-too
+  - ask: Do developers have golden templates that wire in scanning, SBOMs, and
+      signing automatically — or does every team reinvent CI security?
+    listen_for: Inconsistent team pipelines, developers bypassing slow security checks
+    leads_to:
+      - software-supply-chain/developers-without-slowing-down
+      - software-supply-chain/start-from-cleaner-bases
 objections:
-  - they_say: Image signing adds too much key-management overhead for developers.
+  - they_say: Adding image signing, SBOMs, and release gates will slow our
+      developers down.
     audiences:
-      - it-director
-      - devsecops-engineer
       - developer
-    reply: >-
-      Trusted Artifact Signer uses keyless Sigstore tied to your existing pipeline identity — developers never
-      touch or rotate a signing key.
+      - it-director
+    reply: When wired into golden templates (OpenShift Pipelines + Red Hat Developer
+      Hub), signing and SBOM generation run automatically in seconds with zero
+      manual developer steps — and OpenShift blocks bad registries natively.
+  - they_say: We already scan images in CI — why do we need cryptographic signing too?
+    audiences:
+      - security-architect
+      - devsecops-engineer
+    reply: Scanning checks what was in the image during the build; cryptographic
+      signing (Red Hat Trusted Artifact Signer) and OpenShift ClusterImagePolicy
+      prove nobody swapped or tampered with the image between CI and production.
+  - they_say: We cannot upgrade legacy Java and Python dependencies without breaking
+      certified production apps.
+    audiences:
+      - developer
+      - risk-compliance
+    reply: That is exactly what Red Hat Lightwell solves — it delivers SLSA Level 3
+      signed, backported security patches at your exact pinned versions with
+      CycloneDX SBOMs and VEX advisories, so you close CVEs without breaking
+      APIs.
+  - they_say: Can Red Hat replace our Git secret scanner or source code SAST/DAST tools?
+    audiences:
+      - ciso
+      - devsecops-engineer
+    reply: Honestly, no — keep your dedicated SAST/DAST and Git secret-scanning
+      tools. Red Hat secures the base images, pinned open-source libraries
+      (Lightwell), build provenance (RHTAS/Conforma), SBOM/VEX governance
+      (RHTPA), and cluster admission.
 owner: ralvares
 status: draft
 category: see-and-prevent

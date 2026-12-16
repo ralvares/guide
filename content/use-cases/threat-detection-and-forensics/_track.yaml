@@ -3,15 +3,17 @@ order: 7
 name: Threat Detection & Forensics
 quote: We had an incident and couldn't investigate.
 primer: >-
-  Even the strongest locks eventually face a determined intruder, so security needs a great alarm system and
-  security cameras. Containers have a secret superpower here: unlike a general-purpose server that runs
-  hundreds of random programs, a container normally runs **only one or two exact processes**.
+  Even the strongest locks eventually face a determined intruder, so security
+  needs a great alarm system and security cameras. Containers have a secret
+  superpower here: unlike a general-purpose server that runs hundreds of random
+  programs, a container normally runs **only one or two exact processes**.
 
 
-  Think of it like a small bank vault where only the same two employees ever walk in. Once you lock that list
-  (**behavioral baseline**), anyone else opening a shell or running a cryptominer triggers an alarm in seconds
-  — and leaves behind **three crystal-clear camera recordings**: exact container processes, Kubernetes API
-  audit logs (who did what), and network flow history.
+  Think of it like a small bank vault where only the same two employees ever
+  walk in. Once you lock that list (**behavioral baseline**), anyone else
+  opening a shell or running a cryptominer triggers an alarm in seconds — and
+  leaves behind **three crystal-clear camera recordings**: exact container
+  processes, Kubernetes API audit logs (who did what), and network flow history.
 featured_for:
   - fsi
   - telco
@@ -25,33 +27,83 @@ labs:
   - advanced-audit-logs-threat-detection
 segment_notes:
   fsi: >-
-    DORA requires rapid incident detection, classification and forensic reporting within strict hours —
-    highlight ACS process lineage + SIEM forwarding.
+    DORA requires rapid incident detection, classification and forensic
+    reporting within strict hours — highlight ACS process lineage + SIEM
+    forwarding.
 story:
-  headline: Spot container intrusions in seconds and hand your SOC the full movie, not just a blurry alert.
+  headline: Spot container intrusions in seconds and hand your SOC the full movie,
+    not just a blurry alert.
   today: >-
-    When a pod is deleted or restarts, forensic evidence vanishes and generic host agents drown the SOC in
-    false positives.
-  if_nothing_changes: Attackers live inside clusters undetected and incident responders cannot reconstruct what happened.
+    When a pod is deleted or restarts, forensic evidence vanishes and generic
+    host agents drown the SOC in false positives.
+  if_nothing_changes: Attackers live inside clusters undetected and incident
+    responders cannot reconstruct what happened.
   after: >-
-    ACS behavioral baselines, runtime containment, OpenShift API audit logs and NetObserv feed high-fidelity,
-    MITRE-mapped alerts directly into your existing SIEM.
+    ACS behavioral baselines, runtime containment, OpenShift API audit logs and
+    NetObserv feed high-fidelity, MITRE-mapped alerts directly into your
+    existing SIEM.
 discovery:
-  - ask: >-
-      If someone opened an interactive shell inside a production pod right now, would your SOC see it and know
-      which user did it?
-    listen_for: Only host-level EDR, no Kubernetes user attribution, logs disappear when pods restart
+  - ask: If someone opened an interactive shell inside a production container or
+      launched a cryptominer right now, how many seconds before your SOC would
+      know?
+    listen_for: No container runtime monitoring, relying on host antivirus that
+      cannot see inside pods
     leads_to:
+      - threat-detection-and-forensics/detect-cryptominer-or-shell
       - threat-detection-and-forensics/detect-shell-or-secret-read
+  - ask: After a security incident, can your forensics team reconstruct the exact
+      Kubernetes user, pod, container process tree, and network connections —
+      even after the pod was deleted?
+    listen_for: Ephemeral pods vanish with logs, missing API audit trails, blind
+      network flows
+    leads_to:
       - threat-detection-and-forensics/reconstruct-incident
+  - ask: Which SIEM does your SOC run today (Splunk, Microsoft Sentinel, QRadar,
+      Elastic) — and are OpenShift audit and runtime alerts already flowing into
+      it?
+    listen_for: OpenShift is a blind spot for SOC, alert fatigue from raw unfiltered logs
+    leads_to:
+      - threat-detection-and-forensics/alerts-to-soc-siem
+  - ask: Would your team prefer alerts only, or automatic containment (killing an
+      offending pod) for high-confidence runtime attacks?
+    listen_for: Fear of false positives stopping production vs. need to stop
+      ransomware fast
+    leads_to:
+      - threat-detection-and-forensics/stop-attack-automatically
+      - threat-detection-and-forensics/spot-unusual-without-rules
 objections:
-  - they_say: Our SOC already has a SIEM and traditional EDR.
+  - they_say: We already have an EDR agent on our Linux servers — why is that not enough?
+    audiences:
+      - security-engineer
+      - ciso
+    reply: Host EDR tools rarely understand Kubernetes namespaces, pod labels, image
+      digests, or user RBAC context. OpenShift provides built-in API audit logs
+      and eBPF Network Observability flows out of the box, and optional RHACS
+      adds Kubernetes-native eBPF process baselines mapped to MITRE ATT&CK.
+  - they_say: Our SOC does not want yet another console to stare at.
+    audiences:
+      - security-engineer
+      - it-director
+    reply: They do not have to — OpenShift Logging, Network Observability, and
+      optional RHACS stream structured alerts directly into Splunk, Sentinel,
+      QRadar, or any webhook/syslog SIEM.
+  - they_say: Auto-killing pods on runtime alerts could cause a production outage
+      from a false positive.
+    audiences:
+      - platform-engineer
+      - it-director
+    reply: Enforcement is always opt-in per policy. Teams start in audit/alert mode,
+      lock known-good process baselines per deployment, and enable automated
+      kill/scale-down only for zero-ambiguity threats like package managers or
+      cryptominers in immutable production pods.
+  - they_say: Can RHACS or OpenShift replace our corporate SIEM or 24/7 SOC?
     audiences:
       - ciso
-      - security-engineer
-    reply: >-
-      Keep your SIEM — ACS and OpenShift Logging feed it directly with Kubernetes-aware context (namespace,
-      deployment, user, process tree) that host-only EDR cannot see.
+      - risk-compliance
+    reply: No — OpenShift and RHACS are high-signal Kubernetes telemetry and
+      containment engines that feed your SIEM and SOC team; long-term
+      cross-enterprise log retention and 24/7 human incident response remain
+      with your SOC/SIEM.
 owner: ralvares
 status: draft
 category: detect-and-govern

@@ -26,6 +26,7 @@ import { CveCard } from '../components/CveCard';
 import { DemoViewer } from '../components/DemoViewer';
 import { MarkdownText } from '../components/MarkdownText';
 import { NodeMetaBar } from '../components/NodeMetaBar';
+import { ProductBreakdown, type ModularFeature } from '../components/ProductBreakdown';
 import { useApp } from '../lib/context';
 import { loadCvePage, loadNewsPage, loadTopicPage } from '../lib/data';
 import { resolveAudienceBlocks } from '../lib/resolution';
@@ -87,6 +88,17 @@ export function NewsPage() {
     const g = audienceMap.get(a)?.group;
     return g === 'executive' || g === 'manager';
   });
+
+  // Collect all unique modular features linked to this news briefing for actionable per-product cards
+  const newsFeatureMap = new Map<string, ModularFeature>();
+  for (const q of news.questions) {
+    for (const f of q.features ?? []) {
+      if (f && typeof f === 'object' && f.id && f.product && !newsFeatureMap.has(f.id)) {
+        newsFeatureMap.set(f.id, f as ModularFeature);
+      }
+    }
+  }
+  const newsFeatures = [...newsFeatureMap.values()];
 
   return (
     <>
@@ -216,6 +228,16 @@ export function NewsPage() {
                 );
               })}
             </Stack>
+          </StackItem>
+        )}
+
+        {newsFeatures.length > 0 && (
+          <StackItem>
+            <Card>
+              <CardBody>
+                <ProductBreakdown features={newsFeatures} />
+              </CardBody>
+            </Card>
           </StackItem>
         )}
 

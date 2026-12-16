@@ -124,6 +124,17 @@ When asked to check latest versions, refresh docs, or generate "What's new" for 
 
 ---
 
+## Quality Bar Checklist (Match This Bar on Every Contribution)
+
+Before finishing any track, product, Q&A, lab, or Pulse briefing, verify every item meets this exact quality standard:
+- **Scope:** Strictly OpenShift-based Red Hat security & AI portfolio (OpenShift, 16 Included Operators, RHACS, RHACM, Quay, RHTAS, RHTPA, Red Hat Lightwell, Hardened Images, OpenShift AI / OpenShell / TrustyAI, Red Hat Connectivity Link / Kuadrant, Keycloak, RHCS, Lightspeed, RHDH). **Do NOT add standalone RHEL or Ansible product entries.**
+- **Conversation Track (`_track.yaml`) depth:** Every track MUST include a plain-English `primer` with analogy, 3-part `story`, **4–5 sharp `discovery` questions** (`ask`, `listen_for`, valid `leads_to`), **4–5 realistic customer `objections`** (with honest, modular replies — never falsely bundling optional add-ons with built-in OpenShift), industry `segment_notes`, honest `gaps`, and self-contained `labs`.
+- **Modular Per-Product Q&As (`questions/*.yaml`):** Write jargon-free `say_it_like_this` ("In plain English") and `answer` clearly separating **OpenShift built-in / included operators (no extra SKU)** from **optional add-on products**. Customers may use another vendor scanner (not RHACS) and toggle products off in the UI — never write monolithic bundled claims.
+- **Transparent Partial Coverage (`capabilities/*.yaml`):** Every `partial` hub mapping MUST include `coverage_note: "Covered: ... Still needed: ..."` explaining both what is covered and what is missing.
+- **Verbose Product "What's New" (`portfolio/<product>/releases.yaml`):** Full plain-English `headline`, `summary`, per-feature `what_changed` + `why_it_matters` + official `source`, and concrete `deprecations` (`item`, `impact`, `replacement`) — never raw doc links.
+- **Actionable Pulse News (`pulse/news/.../*.yaml`):** Always link `answer_with.questions` and `answer_with.capabilities` + `topics` + `cves` so the build automatically derives clickable **Product tags**, **Track chips**, **Quick Q&A jumps**, and **Demo buttons** with zero YAML duplication.
+- **Live CSAF 2.0 VEX JSON (never empty CVE HTML pages):** Always pull CVEs via `npm run import:vex -- <CVE-ID>` from `https://security.access.redhat.com/data/csaf/v2/vex/<yyyy>/<cve-lowercase>.json` and confirm `found: true` with populated product verdicts.
+
 ## Finish: Always Validate, Test & Build
 
 Run every check before finishing:

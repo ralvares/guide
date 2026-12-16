@@ -228,6 +228,46 @@
                 "type": "boolean"
               }
             }
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "short", "name"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string" },
+                "short": { "type": "string" },
+                "name": { "type": "string" },
+                "tier": { "type": "string" }
+              }
+            }
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string" }
+              }
+            }
+          },
+          "quick_questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "track", "slug", "text"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string" },
+                "track": { "type": "string" },
+                "slug": { "type": "string" },
+                "text": { "type": "string" }
+              }
+            }
           }
         }
       }

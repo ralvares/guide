@@ -774,6 +774,46 @@ export function buildData({
           is_demo: nDemos[0].is_demo,
         };
       }
+      if (!fixedMeta) {
+        // Auto-derive clickable products, tracks, and quick Q&A actions from linked graph (zero YAML duplication)
+        const nProdMap = new Map();
+        const addFeatProd = (raw) => {
+          const f = typeof raw === 'string' ? builtFeatures.get(raw) : raw;
+          if (!f || !f.product || nProdMap.has(f.product)) return;
+          const p = store.products.get(f.product);
+          nProdMap.set(f.product, {
+            id: f.product,
+            short: f.product_short,
+            name: p?.data.name ?? f.product_name,
+            ...(p?.data.tier ? { tier: p.data.tier } : {}),
+          });
+        };
+        for (const c of nCaps) for (const f of c.features ?? []) addFeatProd(f);
+        for (const q of nQuestions) for (const f of q.features ?? []) addFeatProd(f);
+        const tierSort = { 'core-platform': 0, 'included-operator': 1, 'add-on-product': 2, 'partner-ecosystem': 3 };
+        const nProds = [...nProdMap.values()].sort(
+          (a, b) => (tierSort[a.tier] ?? 9) - (tierSort[b.tier] ?? 9) || a.short.localeCompare(b.short),
+        );
+        if (nProds.length > 0) todayItem.products = nProds;
+
+        const nTrackMap = new Map();
+        for (const q of nQuestions) {
+          if (!nTrackMap.has(q.track)) {
+            const tr = store.tracks.get(q.track);
+            nTrackMap.set(q.track, { id: q.track, name: tr?.data.name ?? q.track });
+          }
+        }
+        if (nTrackMap.size > 0) todayItem.tracks = [...nTrackMap.values()];
+
+        if (nQuestions.length > 0) {
+          todayItem.quick_questions = nQuestions.slice(0, 4).map((q) => ({
+            id: q.id,
+            track: q.track,
+            slug: q.slug,
+            text: q.text,
+          }));
+        }
+      }
       todayItems.push(todayItem);
     }
   }

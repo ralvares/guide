@@ -4350,6 +4350,22 @@ export interface BuiltToday {
       minutes?: number;
       is_demo: boolean;
     };
+    products?: {
+      id: string;
+      short: string;
+      name: string;
+      tier?: string;
+    }[];
+    tracks?: {
+      id: string;
+      name: string;
+    }[];
+    quick_questions?: {
+      id: string;
+      track: string;
+      slug: string;
+      text: string;
+    }[];
     /**
      * This interface was referenced by `undefined`'s JSON-Schema definition
      * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -4383,6 +4399,22 @@ export interface BuiltToday {
           minutes?: number;
           is_demo: boolean;
         }
+      | {
+          id: string;
+          short: string;
+          name: string;
+          tier?: string;
+        }[]
+      | {
+          id: string;
+          name: string;
+        }[]
+      | {
+          id: string;
+          track: string;
+          slug: string;
+          text: string;
+        }[]
       | undefined;
   }[];
   cves: {

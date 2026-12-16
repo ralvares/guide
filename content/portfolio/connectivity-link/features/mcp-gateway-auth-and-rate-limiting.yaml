@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: MCP Gateway & AI API Auth / Rate Limiting (Kuadrant)
+summary: >-
+  Enforces OIDC authentication, fine-grained authorization, rate limiting, and egress policies in front of
+  Model Context Protocol (MCP) servers and AI inference endpoints on OpenShift, preventing unauthenticated
+  tool exposure.
+stages:
+  - runtime
+  - deploy
+maturity: tech-preview
+docs: https://docs.redhat.com/en/documentation/red_hat_connectivity_link/
+owner: ralvares
+status: draft

@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Autonomous AI agent sandboxing & MCP gateway security
+concept: >-
+  Contain autonomous AI agents that execute code, read files, and invoke Model Context Protocol (MCP) tools
+  using layered kernel-enforced sandboxes (OpenShell + Kata Sandboxed Containers), default-deny egress
+  policies, and authenticated MCP gateways (Red Hat Connectivity Link / Kuadrant).
+features:
+  - openshift-ai/openshell-agent-sandboxing
+  - sandboxed-containers/kata-vm-isolation
+  - connectivity-link/mcp-gateway-auth-and-rate-limiting
+  - ocp/admin-network-policy
+  - ocp/scc-restricted
+delivery_mode: hybrid
+solution_layers:
+  process: >-
+    Require explicit approval before granting autonomous AI agents write access or production tool credentials,
+    and treat every external PR, email, or document read by an agent as untrusted input.
+  architecture: >-
+    Separate agent execution sandboxes from production data zones and route all AI tool calls through a
+    central authenticated MCP gateway with default-deny outbound internet access.
+  platform: >-
+    OpenShift enforces non-root restricted-v2 SCCs and default-deny AdminNetworkPolicies out of the box, while
+    OpenShift Sandboxed Containers (included operator) runs untrusted AI-generated code inside dedicated Kata
+    VM kernels.
+  products: >-
+    Red Hat OpenShift AI 3.5 adds OpenShell kernel-level agent sandboxing (Developer Preview — Landlock LSM,
+    seccomp, and default-deny proxies), and Red Hat Connectivity Link (Kuadrant) adds OIDC authentication and
+    rate limiting for MCP gateways (Tech Preview).
+  partners: >-
+    Enterprise SIEM/SOAR for cross-domain incident response and human governance frameworks for EU AI Act sign-off.
+hubs:
+  - hub: ai-governance
+    coverage: partial
+    coverage_note: >-
+      Covered: kernel-enforced agent isolation (OpenShell + Kata), non-root SCCs, and authenticated MCP tool
+      gateways. Still needed: EU AI Act risk classification, human-in-the-loop approval policies, and production
+      GA verification for Dev/Tech Preview components.
+  - hub: network-segmentation
+    coverage: partial
+    coverage_note: >-
+      Covered: default-deny outbound proxies for AI agents and MCP gateway ingress/egress auth. Still needed:
+      broader cluster-wide pod NetworkPolicies and corporate perimeter firewall rules.
+outcomes:
+  risk: Stops indirect prompt injection from turning an autonomous AI agent into credential theft or host compromise.
+  metric: 100% of autonomous AI agents isolated with non-root/VM boundaries and zero unauthenticated MCP endpoints.
+  effort: Enforced declaratively via OpenShift RuntimeClass, AdminNetworkPolicy, and OpenShell/Kuadrant policies.
+  money: Prevents costly AI data breaches while adding under 5% latency overhead for production agent pipelines.
+mitigates:
+  - T1059
+  - T1611
+owner: ralvares
+status: draft

@@ -3,14 +3,16 @@ order: 6
 name: Secrets & Certificates
 quote: Our secrets are in config files and certificates keep expiring.
 primer: >-
-  Here is a surprise many teams learn the hard way: a standard Kubernetes "Secret" is only scrambled in plain
-  base64 — like writing a password backwards on a sticky note. Meanwhile, TLS certificates quietly tick toward
-  expiration until a production outage hits at 2 a.m.
+  Here is a surprise many teams learn the hard way: a standard Kubernetes
+  "Secret" is only scrambled in plain base64 — like writing a password backwards
+  on a sticky note. Meanwhile, TLS certificates quietly tick toward expiration
+  until a production outage hits at 2 a.m.
 
 
-  OpenShift solves both cleanly: **lock the filing cabinet** (etcd encryption at rest), **keep your existing
-  enterprise vault as the single source of truth** (External Secrets or CSI ephemeral mounts so secrets never
-  sit in Git), and **put certificate renewal on autopilot** (cert-manager).
+  OpenShift solves both cleanly: **lock the filing cabinet** (etcd encryption at
+  rest), **keep your existing enterprise vault as the single source of truth**
+  (External Secrets or CSI ephemeral mounts so secrets never sit in Git), and
+  **put certificate renewal on autopilot** (cert-manager).
 featured_for:
   - fsi
   - telco
@@ -24,30 +26,82 @@ labs:
   - enforcing-tls-end-to-end
 segment_notes:
   fsi: >-
-    When internal policy forbids secrets from being stored in etcd at all, lead with Secrets Store CSI Driver
-    mounting ephemeral volumes directly from the bank vault.
+    When internal policy forbids secrets from being stored in etcd at all, lead
+    with Secrets Store CSI Driver mounting ephemeral volumes directly from the
+    bank vault.
 story:
-  headline: Keep your existing vault as the source of truth and put certificate renewal on autopilot.
+  headline: Keep your existing vault as the source of truth and put certificate
+    renewal on autopilot.
   today: >-
-    Secrets leak into Git or sit unencrypted in etcd, and expired TLS certificates cause avoidable production
-    outages.
-  if_nothing_changes: Teams waste hours rotating credentials manually and risk credential exposure during audits or incidents.
+    Secrets leak into Git or sit unencrypted in etcd, and expired TLS
+    certificates cause avoidable production outages.
+  if_nothing_changes: Teams waste hours rotating credentials manually and risk
+    credential exposure during audits or incidents.
   after: >-
-    etcd encryption, External Secrets, Secrets Store CSI, cert-manager and SPIFFE workload identity eliminate
-    static secret sprawl and expiry outages.
+    etcd encryption, External Secrets, Secrets Store CSI, cert-manager and
+    SPIFFE workload identity eliminate static secret sprawl and expiry outages.
 discovery:
-  - ask: How many outages in the last year came from an expired TLS certificate or a forgotten password rotation?
-    listen_for: Manual calendar reminders, spreadsheet tracking, weekend emergency renewals
+  - ask: When was the last time an expired TLS certificate caused an unplanned
+      outage or a 2 a.m. incident page?
+    listen_for: Manual spreadsheet tracking, annual cert renewals, recent outage
     leads_to:
       - secrets-and-certificates/certificates-keep-expiring
+  - ask: Do your teams already standardize on HashiCorp Vault, CyberArk Conjur, or a
+      cloud KMS — and how do OpenShift apps pull secrets from it today?
+    listen_for: Manual copy-paste into Kubernetes Secrets, secrets accidentally
+      committed to Git
+    leads_to:
+      - secrets-and-certificates/keep-secrets-in-existing-vault
+      - secrets-and-certificates/avoid-etcd-completely
+  - ask: Does your security policy forbid storing sensitive database or payment
+      credentials inside Kubernetes etcd at all?
+    listen_for: Strict FSI/sovereign rules against etcd secret persistence, HYOK
+      requirements
+    leads_to:
+      - secrets-and-certificates/avoid-etcd-completely
+      - secrets-and-certificates/are-secrets-actually-encrypted
+  - ask: How do you catch a developer who accidentally hardcodes an API key in a
+      container image or environment variable?
+    listen_for: Manual code review only, no runtime/deploy-time secret detection
+    leads_to:
+      - secrets-and-certificates/passwords-hardcoded-images
+      - secrets-and-certificates/skip-secrets-entirely
 objections:
-  - they_say: We already invested heavily in HashiCorp Vault / AWS Secrets Manager — we do not want another vault.
+  - they_say: Kubernetes Secrets are just base64 text — they are not secure enough
+      for regulated workloads.
     audiences:
       - ciso
       - security-architect
-    reply: >-
-      You keep your vault as the single source of truth. External Secrets Operator and Secrets Store CSI
-      simply plug OpenShift cleanly into it with automatic rotation.
+    reply: Base64 is only encoding, not encryption — which is why OpenShift encrypts
+      etcd at rest (AES-GCM or external KMS), and included operators (External
+      Secrets Operator & Secrets Store CSI) let you keep master secrets in your
+      corporate vault or mount them straight into pod memory without touching
+      etcd at all.
+  - they_say: We already pay for HashiCorp Vault / Azure Key Vault / CyberArk — we
+      do not want another secret store.
+    audiences:
+      - it-director
+      - platform-engineer
+    reply: Keep your existing vault as the single source of truth. OpenShift
+      includes External Secrets Operator and Secrets Store CSI Driver at no
+      extra cost to sync and rotate secrets directly from your vault
+      automatically.
+  - they_say: Do we need to buy an add-on just to automate TLS certificates?
+    audiences:
+      - platform-engineer
+      - it-director
+    reply: No — the cert-manager Operator is included with OpenShift at no extra SKU
+      and automates issuance and renewal from ACME, Venafi, Vault, or Red Hat
+      Certificate System.
+  - they_say: Best way to protect a secret is not having a static secret at all —
+      can OpenShift do that?
+    audiences:
+      - security-architect
+      - devsecops-engineer
+    reply: Yes — OpenShift uses short-lived projected ServiceAccount tokens by
+      default, Cloud Credential Operator STS tokens for cloud APIs, and the
+      included Zero Trust Workload Identity Manager (SPIFFE/SPIRE) for
+      secretless workload authentication.
 owner: ralvares
 status: draft
 category: protect-and-isolate

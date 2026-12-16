@@ -4,6 +4,18 @@ Living record of implemented architecture, content, skills, and UX milestones.
 
 ---
 
+## 2026-12-16 (v1.5) — Red Hat Lightwell, OpenShell AI Agent Sandboxing, Kuadrant MCP Gateway, All-14-Tracks Pitch/Objections Upgrade & Interactive "In the news"
+
+- **Red Hat Lightwell Deepening (`https://www.redhat.com/en/lightwell`)**: Upgraded Lightwell to 3 full features (`Pinned-version backported open-source remediation (SLSA L3)`, `Lightwell Lens + CycloneDX SBOM & CSAF VEX`, `Lightwell Network & Clearinghouse tiers`), authored verbose [lightwell/releases.yaml](content/portfolio/lightwell/releases.yaml), linked across Vulnerability Management & Software Supply Chain, and added a dedicated Pulse briefing.
+- **Agentic AI Security — OpenShell + Connectivity Link (Kuadrant) MCP Gateway**:
+  - Added **Red Hat Connectivity Link (Kuadrant)** (`content/portfolio/connectivity-link/`) with MCP Gateway OIDC auth & rate limiting (OpenShift-only portfolio — no RHEL/Ansible).
+  - Added **OpenShell kernel-level AI agent sandboxing** (Developer Preview in **OpenShift AI 3.5**, Landlock LSM + seccomp + default-deny proxies layered with Kata Sandboxed Containers), upgraded [openshift-ai/releases.yaml](content/portfolio/openshift-ai/releases.yaml) to **3.5** (including GA Confidential GPUs), created `agent-sandboxing-and-mcp-security` capability, 2 new AI Security Q&As (`sandbox-autonomous-ai-agents-openshell`, `secure-mcp-servers-and-gateways`), and a dedicated OpenShell Pulse briefing.
+- **Full-Portfolio Pitch, Discovery & Objections Upgrade (All 14 Tracks)**: Deeply upgraded all remaining 11 tracks so every single one of the **14 Conversation Tracks** now carries **4–5 sharp discovery questions** and **4–5 realistic, honest, modular customer objections** (growing the Practice Flashcards Objections deck to **58+ cards**!).
+- **Interactive, Action-Oriented "In the news" (`TodayPage.tsx` & `PulseDetailPages.tsx`)**: Auto-derived clickable **Product tags** (tier-colored), **Track chips**, **Quick Q&A jumps**, and **CVE pills** on every news briefing (zero YAML duplication), added live keyword + Heat + Product filter controls above `In the news`, and embedded `<ProductBreakdown />` inside `#/news/:id`.
+- **Skill Quality Bar Upgrade**: Codified all quality bars (14-track pitch/objections depth, OpenShift-only scope, modular per-product prose, partial `coverage_note`, verbose `releases.yaml`, actionable Pulse linking, and live CSAF 2.0 VEX JSON) into [skills/security-prep-kit/SKILL.md](skills/security-prep-kit/SKILL.md).
+
+---
+
 ## 2026-12-16 (v1.4) — Modular Per-Product Q&A Architecture & Live "Customer Stack" Product Filter
 
 - **Live "Customer Stack" Product Filter (`3. Customer Q&A` & `#/prep`)**: Added interactive per-product toggle chips and quick presets (**All Red Hat stack** vs. **OpenShift + Included Operators only**) inside [TrackPage.tsx](site/src/pages/TrackPage.tsx) and [PrepBuilderPage.tsx](site/src/pages/PrepBuilderPage.tsx) so SAs can exclude any product a customer does not use (e.g. excluding RHACS when the customer uses another scanner) and immediately see active vs. excluded coverage.

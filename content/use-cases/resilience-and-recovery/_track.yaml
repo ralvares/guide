@@ -3,14 +3,16 @@ order: 11
 name: Resilience & Recovery
 quote: Can we rebuild after a ransomware hit?
 primer: >-
-  If ransomware hits a cluster, trying to "clean" compromised servers is slow and risky. Modern resilience
-  follows a simpler rule: **treat compromised clusters like disposable coffee cups, not priceless antiques**.
+  If ransomware hits a cluster, trying to "clean" compromised servers is slow
+  and risky. Modern resilience follows a simpler rule: **treat compromised
+  clusters like disposable coffee cups, not priceless antiques**.
 
 
-  Everything that defines the platform, policies and apps lives cleanly in **Git (OpenShift GitOps + ACM)** so
-  you can stamp out a fresh, clean cluster rapidly; the stateful data that cannot be rebuilt lives safely in
-  **backups (OADP + etcd snapshots)** outside the attacker's reach; and **image signature checks** guarantee
-  only clean software starts during recovery.
+  Everything that defines the platform, policies and apps lives cleanly in **Git
+  (OpenShift GitOps + ACM)** so you can stamp out a fresh, clean cluster
+  rapidly; the stateful data that cannot be rebuilt lives safely in **backups
+  (OADP + etcd snapshots)** outside the attacker's reach; and **image signature
+  checks** guarantee only clean software starts during recovery.
 featured_for:
   - fsi
   - healthcare
@@ -22,32 +24,82 @@ labs:
   - vpa-and-quotas-availability
 segment_notes:
   fsi: >-
-    EU DORA and SAMA mandate documented, periodically tested operational resilience and recovery drills — show
-    GitOps history + OADP restore tests.
+    EU DORA and SAMA mandate documented, periodically tested operational
+    resilience and recovery drills — show GitOps history + OADP restore tests.
   healthcare: Ransomware recovery speed directly protects patient care continuity.
 story:
-  headline: Replace a compromised cluster cleanly from Git and verified backups instead of trying to scrub it.
-  today: Cluster state lives in manual changes; teams are unsure how long a full ransomware rebuild would take.
-  if_nothing_changes: A ransomware event or datacenter outage causes prolonged downtime and regulatory penalties.
+  headline: Replace a compromised cluster cleanly from Git and verified backups
+    instead of trying to scrub it.
+  today: Cluster state lives in manual changes; teams are unsure how long a full
+    ransomware rebuild would take.
+  if_nothing_changes: A ransomware event or datacenter outage causes prolonged
+    downtime and regulatory penalties.
   after: >-
-    OpenShift GitOps, ACM, OADP, etcd backups and signature-verified rebuild artifacts deliver repeatable,
-    auditor-tested recovery.
+    OpenShift GitOps, ACM, OADP, etcd backups and signature-verified rebuild
+    artifacts deliver repeatable, auditor-tested recovery.
 discovery:
-  - ask: >-
-      If ransomware wiped a production cluster tonight, could you rebuild the entire cluster and its security
-      policies from Git — and when did you last test a restore?
-    listen_for: Manual docs, untested backups, backups accessible with the same cluster admin credentials
+  - ask: If ransomware wiped a primary cluster or data center tonight, how long
+      would it take to rebuild clean clusters and verify every redeployed
+      container image is untampered?
+    listen_for: Untested backups, manual cluster rebuild wikis, no artifact
+      signature checks during DR
     leads_to:
       - resilience-and-recovery/how-fast-rebuild
+      - resilience-and-recovery/know-redeployed-images-clean
+  - ask: When did your team last run a real restore drill — and do you have
+      auditable proof for DORA or NIS2 operational resilience testing?
+    listen_for: Backups exist on paper but restores are rarely tested, no formal
+      RTO/RPO evidence
+    leads_to:
+      - resilience-and-recovery/backup-restore-apps-data
       - resilience-and-recovery/prove-resilience-regulator
+  - ask: Could one runaway app or traffic spike consume all cluster CPU and memory
+      and knock critical payment or clinical apps offline?
+    listen_for: Missing ResourceQuotas/LimitRanges, manual sizing guesswork,
+      noisy-neighbor outages
+    leads_to:
+      - resilience-and-recovery/stop-noisy-neighbor-resource-starvation
+  - ask: How are your Kubernetes etcd snapshots encrypted, stored off-cluster, and
+      protected from deletion by a compromised admin?
+    listen_for: Snapshots stored on the same cluster/account, no immutable
+      object-lock backup target
+    leads_to:
+      - resilience-and-recovery/protect-control-plane-state
 objections:
-  - they_say: We already back up VMs at the storage layer.
+  - they_say: We have Kubernetes — does self-healing mean we do not need backups?
+    audiences:
+      - developer
+      - it-director
+    reply: Kubernetes restarts crashed pods, not deleted databases or corrupted etcd
+      state. OpenShift includes OADP (Velero-based backup/restore) and OpenShift
+      GitOps out of the box to recover both persistent data and cluster
+      configuration cleanly.
+  - they_say: We already use Veeam / Portworx / Rubrik for enterprise backups — does
+      OpenShift force us to replace it?
     audiences:
       - it-director
       - platform-engineer
-    reply: >-
-      Storage snapshots miss Kubernetes API objects, RBAC and operator state. Pairing GitOps with OADP gives
-      application-consistent Kubernetes backup and clean declarative rebuild.
+    reply: No — keep your enterprise backup platform if you already standardize on
+      it. OpenShift OADP (included) is there when you want native, Red
+      Hat-supported backup/restore, and OpenShift GitOps pairs cleanly with any
+      backup vendor.
+  - they_say: How does OpenShift stop ransomware from encrypting our backups too?
+    audiences:
+      - ciso
+      - risk-compliance
+    reply: "Be honest: immutable WORM object-lock storage and air-gapped off-site
+      backup vaults belong to your storage/architecture layer. OpenShift OADP
+      writes encrypted backups into your immutable S3/object-lock target, and
+      GitOps + RHTAS verify clean rebuilds."
+  - they_say: Availability feels like an operations topic — why is it in a security
+      review?
+    audiences:
+      - security-architect
+      - ciso
+    reply: Availability is one-third of the CIA triad and central to EU DORA and
+      NIS2. Built-in OpenShift ResourceQuotas, LimitRanges, and Vertical Pod
+      Autoscaler (VPA) stop noisy-neighbor denial-of-service before it takes
+      down critical apps.
 owner: ralvares
 status: draft
 question_order:

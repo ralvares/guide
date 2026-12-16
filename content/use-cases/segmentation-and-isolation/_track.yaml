@@ -3,14 +3,17 @@ order: 4
 name: Segmentation & Isolation
 quote: Workloads that should be separate are mixed.
 primer: >-
-  Out of the box, standard Kubernetes behaves like a giant open-plan office: every app can walk over and talk
-  to every other app, and sensitive payment systems can sit on the same server as a test blog.
+  Out of the box, standard Kubernetes behaves like a giant open-plan office:
+  every app can walk over and talk to every other app, and sensitive payment
+  systems can sit on the same server as a test blog.
 
 
-  Segmentation builds **fire doors and separate rooms** in three clean layers: **separate floors/servers** for
-  regulated workloads (dedicated node pools), **locked doors between rooms** that app teams cannot
-  accidentally prop open (AdminNetworkPolicy + NetworkPolicies + EgressIP), and **reinforced steel walls**
-  when running untrusted code (Kata sandboxed or confidential containers).
+  Segmentation builds **fire doors and separate rooms** in three clean layers:
+  **separate floors/servers** for regulated workloads (dedicated node pools),
+  **locked doors between rooms** that app teams cannot accidentally prop open
+  (AdminNetworkPolicy + NetworkPolicies + EgressIP), and **reinforced steel
+  walls** when running untrusted code (Kata sandboxed or confidential
+  containers).
 featured_for:
   - fsi
   - telco
@@ -26,36 +29,86 @@ labs:
   - openshift-networking-demo-flow
 segment_notes:
   fsi: >-
-    PCI DSS 4.0.1 Requirement 1.3 requires verifiable network isolation of the cardholder data environment
-    (CDE) — combine dedicated MachineSets, AdminNetworkPolicy and NetObserv proof.
+    PCI DSS 4.0.1 Requirement 1.3 requires verifiable network isolation of the
+    cardholder data environment (CDE) — combine dedicated MachineSets,
+    AdminNetworkPolicy and NetObserv proof.
   energy-and-utilities: >-
-    NERC CIP Electronic Security Perimeter (ESP) maps cleanly to strict ingress/egress controls, EgressIP and
-    UDN isolation.
+    NERC CIP Electronic Security Perimeter (ESP) maps cleanly to strict
+    ingress/egress controls, EgressIP and UDN isolation.
 story:
-  headline: Put fire doors between workloads and prove isolation to auditors without breaking apps.
-  today: Flat cluster networks let any compromised pod probe databases, payment services and external hosts.
+  headline: Put fire doors between workloads and prove isolation to auditors
+    without breaking apps.
+  today: Flat cluster networks let any compromised pod probe databases, payment
+    services and external hosts.
   if_nothing_changes: >-
-    A single vulnerable web container can turn into a full-cluster breach and expand PCI audit scope to every
-    server.
+    A single vulnerable web container can turn into a full-cluster breach and
+    expand PCI audit scope to every server.
   after: >-
-    AdminNetworkPolicy, ACS Network Graph, NetObserv, EgressIP, UDN and Sandboxed Containers isolate workloads
-    cleanly and generate auditor-ready proof.
+    AdminNetworkPolicy, ACS Network Graph, NetObserv, EgressIP, UDN and
+    Sandboxed Containers isolate workloads cleanly and generate auditor-ready
+    proof.
 discovery:
-  - ask: >-
-      If one internet-facing app container were compromised today, could it open a network connection to your
-      payment or database namespace?
-    listen_for: No network policies, "firewall is only at the perimeter", fear of breaking traffic
+  - ask: If a single internet-facing web pod is compromised today, can it open a
+      direct network connection to your internal databases or payment
+      namespaces?
+    listen_for: Flat default Kubernetes networking, few or zero NetworkPolicies in
+      production
     leads_to:
       - segmentation-and-isolation/enforce-default-deny
-      - segmentation-and-isolation/help-writing-network-policies
+      - segmentation-and-isolation/hard-network-separation-tenants
+  - ask: How do you stop application teams from accidentally deleting or loosening a
+      mandatory corporate firewall rule in their namespace?
+    listen_for: Developers hold namespace admin rights, no cluster-wide AdminNetworkPolicy
+    leads_to:
+      - segmentation-and-isolation/enforce-default-deny
+  - ask: How do you prove to PCI DSS or DORA auditors that blocked traffic is
+      actually dropped — not just written on paper?
+    listen_for: Manual firewall screenshots, annual penetration tests, no live
+      packet drop logs
+    leads_to:
+      - segmentation-and-isolation/prove-segmentation-auditor
+  - ask: Do you run untrusted third-party code, legacy apps, or autonomous AI
+      workloads that need stronger isolation than a shared Linux kernel?
+    listen_for: Separate physical clusters per workload, fear of container escapes
+    leads_to:
+      - segmentation-and-isolation/untrusted-or-sensitive-workloads
+      - segmentation-and-isolation/keep-pci-workloads-separate
 objections:
-  - they_say: Writing Kubernetes NetworkPolicies is too complex and always breaks apps.
+  - they_say: Writing Kubernetes NetworkPolicies by hand is too hard — we are afraid
+      of breaking production apps.
     audiences:
       - network-engineer
-      - platform-engineer
-    reply: >-
-      ACS Network Graph watches real traffic and generates simulated policies for you to review before
-      enforcing, while NetObserv shows the exact rule behind any dropped packet.
+      - developer
+    reply: Start cleanly with OpenShift built-in AdminNetworkPolicy guardrails and
+      Network Observability flow logs (both included with OpenShift) to see real
+      traffic before blocking — and optional RHACS Network Graph can
+      automatically simulate and draft least-privilege policies for you.
+  - they_say: We already use a third-party firewall/CNI or scanner (not RHACS) — can
+      we still prove segmentation on OpenShift?
+    audiences:
+      - network-engineer
+      - security-architect
+    reply: Yes — OpenShift includes OVN-Kubernetes AdminNetworkPolicies,
+      User-Defined Networks, Network Observability (eBPF allow/drop logs), and
+      Compliance Operator checks out of the box, completely independent of
+      RHACS.
+  - they_say: Our auditors insist regulated PCI or sovereign tenants cannot share
+      worker nodes with other apps.
+    audiences:
+      - risk-compliance
+      - ciso
+    reply: OpenShift supports dedicated worker compute pools (taints/tolerations +
+      MachineSets), User-Defined Networks for isolated tenant routing, and
+      OpenShift Sandboxed Containers (Kata VM kernels) so you match the exact
+      isolation tier auditors demand.
+  - they_say: Does OpenShift replace our corporate perimeter firewall or WAF?
+    audiences:
+      - network-engineer
+      - ciso
+    reply: No — keep your enterprise perimeter firewall and WAF at the edge.
+      OpenShift locks down east-west pod traffic, outbound
+      EgressIP/EgressFirewall rules, and encrypted IPsec/mTLS traffic inside the
+      cluster.
 owner: ralvares
 status: draft
 category: protect-and-isolate

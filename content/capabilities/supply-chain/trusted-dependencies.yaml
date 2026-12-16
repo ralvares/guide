@@ -6,6 +6,8 @@ concept: >-
 features:
   - tpa/vex-analysis
   - lightwell/backported-remediation
+  - lightwell/lightwell-lens-sbom-vex
+  - lightwell/lightwell-clearinghouse
 hubs:
   - hub: supply-chain-integrity
     coverage: partial

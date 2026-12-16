@@ -19,6 +19,7 @@ import {
   List,
   ListItem,
   PageSection,
+  SearchInput,
   Sidebar,
   SidebarContent,
   SidebarPanel,
@@ -28,8 +29,8 @@ import {
   Title,
   type LabelProps,
 } from '@patternfly/react-core';
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate } from 'react-router';
 import { CveCard } from '../components/CveCard';
 import { MarkdownText } from '../components/MarkdownText';
 import { NodeMetaBar } from '../components/NodeMetaBar';
@@ -68,11 +69,15 @@ function compareCveNewestFirst(a: { id: string }, b: { id: string }): number {
 export function TodayPage() {
   const { catalog, filters, buildHref } = useApp();
   const { learnedTracks, masteredCards } = useReadiness();
+  const navigate = useNavigate();
   const [today, setToday] = useState<BuiltToday | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [expandedNews, setExpandedNews] = useState<string>('');
   const [expandedCve, setExpandedCve] = useState<string>('');
+  const [newsFilter, setNewsFilter] = useState<string>('');
+  const [heatFilter, setHeatFilter] = useState<string>('');
+  const [productFilter, setProductFilter] = useState<string>('');
 
   useEffect(() => {
     let active = true;
@@ -93,6 +98,34 @@ export function TodayPage() {
       active = false;
     };
   }, []);
+
+  const newsProducts = useMemo(() => {
+    const map = new Map<string, { id: string; short: string; name: string; tier?: string }>();
+    for (const item of today?.items ?? []) {
+      for (const p of item.products ?? []) {
+        if (!map.has(p.id)) map.set(p.id, p);
+      }
+    }
+    const rank: Record<string, number> = { 'core-platform': 0, 'included-operator': 1, 'add-on-product': 2 };
+    return [...map.values()].sort((a, b) => (rank[a.tier ?? ''] ?? 9) - (rank[b.tier ?? ''] ?? 9) || a.short.localeCompare(b.short));
+  }, [today]);
+
+  const filteredNews = useMemo(() => {
+    const kw = newsFilter.trim().toLowerCase();
+    return (today?.items ?? []).filter((item) => {
+      if (heatFilter && item.heat !== heatFilter) return false;
+      if (productFilter && !(item.products ?? []).some((p) => p.id === productFilter)) return false;
+      if (!kw) return true;
+      return (
+        item.title.toLowerCase().includes(kw) ||
+        item.what_happened.toLowerCase().includes(kw) ||
+        item.talk_track_30s.toLowerCase().includes(kw) ||
+        (item.cves ?? []).some((c) => c.toLowerCase().includes(kw)) ||
+        (item.products ?? []).some((p) => p.short.toLowerCase().includes(kw) || p.name.toLowerCase().includes(kw)) ||
+        (item.topics ?? []).some((t) => t.toLowerCase().includes(kw))
+      );
+    });
+  }, [today, newsFilter, heatFilter, productFilter]);
 
   if (loading) {
     return (
@@ -209,18 +242,95 @@ export function TodayPage() {
               <Stack hasGutter>
                 <StackItem>
                   <Title headingLevel="h2" size="xl">
-                    {strings.today.pulseHeading} ({today.items.length})
+                    {strings.today.pulseHeading} ({filteredNews.length})
                   </Title>
                 </StackItem>
+
+                {today.items.length > 0 && (
+                  <StackItem>
+                    <Card isCompact>
+                      <CardBody>
+                        <Stack hasGutter>
+                          <StackItem>
+                            <Flex
+                              spaceItems={{ default: 'spaceItemsMd' }}
+                              alignItems={{ default: 'alignItemsCenter' }}
+                              flexWrap={{ default: 'wrap' }}
+                            >
+                              <FlexItem style={{ flex: '1 1 260px' }}>
+                                <SearchInput
+                                  aria-label={strings.today.filterNewsPlaceholder}
+                                  placeholder={strings.today.filterNewsPlaceholder}
+                                  value={newsFilter}
+                                  onChange={(_e, v) => setNewsFilter(v)}
+                                  onClear={() => setNewsFilter('')}
+                                />
+                              </FlexItem>
+                              <FlexItem>
+                                <LabelGroup numLabels={6}>
+                                  {(['', 'high', 'medium'] as const).map((h) => (
+                                    <Label
+                                      key={h || 'all'}
+                                      isCompact
+                                      color={heatFilter === h ? (h === 'high' ? 'red' : h === 'medium' ? 'orange' : 'blue') : 'grey'}
+                                      onClick={() => setHeatFilter(h)}
+                                    >
+                                      {h ? strings.enums.heat[h] : strings.common.all}
+                                    </Label>
+                                  ))}
+                                </LabelGroup>
+                              </FlexItem>
+                            </Flex>
+                          </StackItem>
+                          {newsProducts.length > 0 && (
+                            <StackItem>
+                              <LabelGroup numLabels={16}>
+                                <Label
+                                  isCompact
+                                  color={!productFilter ? 'blue' : 'grey'}
+                                  onClick={() => setProductFilter('')}
+                                >
+                                  {strings.today.allProductsFilter}
+                                </Label>
+                                {newsProducts.map((p) => (
+                                  <Label
+                                    key={p.id}
+                                    isCompact
+                                    color={
+                                      productFilter === p.id
+                                        ? p.tier === 'core-platform'
+                                          ? 'blue'
+                                          : p.tier === 'included-operator'
+                                            ? 'green'
+                                            : 'orange'
+                                        : 'grey'
+                                    }
+                                    onClick={() => setProductFilter(productFilter === p.id ? '' : p.id)}
+                                  >
+                                    {p.short}
+                                  </Label>
+                                ))}
+                              </LabelGroup>
+                            </StackItem>
+                          )}
+                        </Stack>
+                      </CardBody>
+                    </Card>
+                  </StackItem>
+                )}
 
                 {today.items.length === 0 ? (
                   <StackItem>
                     <Alert isInline variant="info" title={strings.today.noCurrentNews} />
                   </StackItem>
+                ) : filteredNews.length === 0 ? (
+                  <StackItem>
+                    <Alert isInline variant="info" title={strings.today.noMatchingNews} />
+                  </StackItem>
                 ) : (
                   <StackItem>
                     <Accordion asDefinitionList={false} isBordered displaySize="lg">
-                      {today.items.map((item) => {
+                      {filteredNews.map((item) => {
                         const isOpen = expandedNews === item.id;
                         const firstAud = filters.audiences.find((a) => item.audiences?.[a]);
                         const talkTrack = firstAud && item.audiences?.[firstAud] ? item.audiences[firstAud] : item.talk_track_30s;
@@ -234,7 +344,7 @@ export function TodayPage() {
                             >
                               <Stack hasGutter={false}>
                                 <StackItem>
-                                  <LabelGroup>
+                                  <LabelGroup numLabels={10}>
                                     <Label color={heatColor(item.heat)} isCompact>
                                       {strings.enums.heat[item.heat]}
                                     </Label>
@@ -243,6 +353,21 @@ export function TodayPage() {
                                         {topicMap.get(firstTopicId) ?? firstTopicId}
                                       </Label>
                                     )}
+                                    {(item.products ?? []).slice(0, 4).map((p) => (
+                                      <Label
+                                        key={p.id}
+                                        isCompact
+                                        variant="outline"
+                                        color={p.tier === 'core-platform' ? 'blue' : p.tier === 'included-operator' ? 'green' : 'orange'}
+                                      >
+                                        {p.short}
+                                      </Label>
+                                    ))}
+                                    {(item.cves ?? []).map((cid) => (
+                                      <Label key={cid} color="red" isCompact variant="outline">
+                                        {cid}
+                                      </Label>
+                                    ))}
                                     <Label variant="outline" isCompact>
                                       {item.date}
                                     </Label>
@@ -258,7 +383,7 @@ export function TodayPage() {
                                 <Stack hasGutter>
                                   <StackItem>
                                     <div className="spk-callout">
-                                      <strong>{strings.today.sayPrefix}</strong> {talkTrack}
+                                      <strong>{strings.trackPage.sayItLikeThis}:</strong> {talkTrack}
                                     </div>
                                   </StackItem>
                                   <StackItem>
@@ -274,6 +399,63 @@ export function TodayPage() {
                                       ))}
                                     </List>
                                   </StackItem>
+                                  {item.products && item.products.length > 0 && (
+                                    <StackItem>
+                                      <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
+                                        <FlexItem>
+                                          <strong>{strings.today.productsInvolved}:</strong>
+                                        </FlexItem>
+                                        <FlexItem>
+                                          <LabelGroup numLabels={12}>
+                                            {item.products.map((p) => (
+                                              <Label
+                                                key={p.id}
+                                                isCompact
+                                                color={p.tier === 'core-platform' ? 'blue' : p.tier === 'included-operator' ? 'green' : 'orange'}
+                                                onClick={() => navigate(buildHref(`/product/${p.id}`))}
+                                              >
+                                                {p.name} ({p.short})
+                                              </Label>
+                                            ))}
+                                          </LabelGroup>
+                                        </FlexItem>
+                                      </Flex>
+                                    </StackItem>
+                                  )}
+                                  {((item.tracks && item.tracks.length > 0) || (item.quick_questions && item.quick_questions.length > 0)) && (
+                                    <StackItem>
+                                      <Title headingLevel="h3" size="md" style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
+                                        {strings.today.relatedTracksAndQa}
+                                      </Title>
+                                      {item.tracks && item.tracks.length > 0 && (
+                                        <div style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
+                                          <LabelGroup numLabels={8}>
+                                            {item.tracks.map((tr) => (
+                                              <Label
+                                                key={tr.id}
+                                                isCompact
+                                                color="blue"
+                                                onClick={() => navigate(buildHref(`/track/${tr.id}`))}
+                                              >
+                                                {tr.name} →
+                                              </Label>
+                                            ))}
+                                          </LabelGroup>
+                                        </div>
+                                      )}
+                                      {item.quick_questions && item.quick_questions.length > 0 && (
+                                        <List isPlain>
+                                          {item.quick_questions.map((qq) => (
+                                            <ListItem key={qq.id}>
+                                              <Link to={buildHref(`/track/${qq.track}`, { q: qq.slug })}>
+                                                {qq.text} →
+                                              </Link>
+                                            </ListItem>
+                                          ))}
+                                        </List>
+                                      )}
+                                    </StackItem>
+                                  )}
                                   <StackItem>
                                     <Flex spaceItems={{ default: 'spaceItemsMd' }} flexWrap={{ default: 'wrap' }}>
                                       <FlexItem>

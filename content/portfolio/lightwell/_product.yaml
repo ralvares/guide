@@ -2,12 +2,14 @@
 name: Red Hat Lightwell
 short: Lightwell
 summary: >-
-  Delivers signed, backported vulnerability fixes for eligible open source libraries via secured repositories
-  without forcing breaking major upgrades.
+  Joint Red Hat and IBM open-source supply chain remediation service delivering cryptographically signed,
+  SLSA Level 3 backported vulnerability fixes at pinned versions (Java/Maven, Python/PyPI) with CycloneDX
+  SBOMs and VEX advisories — securing production apps without risky major upgrades.
 docs: https://www.redhat.com/en/lightwell
 sku:
   offerings:
-    - Red Hat Lightwell
+    - Red Hat Lightwell Network
+    - Red Hat Lightwell Clearinghouse
 owner: ralvares
 status: draft
 tier: add-on-product

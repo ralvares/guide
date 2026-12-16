@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Lightwell Lens, CycloneDX SBOM & CSAF VEX advisories
+summary: >-
+  Ships authoritative CycloneDX SBOMs and VEX exploitability advisories with every remediated artifact and
+  provides Lightwell Lens on Red Hat Hybrid Cloud Console to track open-source dependency exposure for EU CRA
+  and DORA compliance.
+stages:
+  - source
+  - build
+  - evidence
+maturity: ga
+docs: https://www.redhat.com/en/lightwell
+owner: ralvares
+status: draft

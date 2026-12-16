@@ -322,6 +322,11 @@ export const strings = {
   today: {
     heading: 'Today',
     pulseHeading: 'In the news',
+    filterNewsPlaceholder: 'Filter news by headline, product, topic, or CVE...',
+    allProductsFilter: 'All products',
+    productsInvolved: 'Products involved',
+    relatedTracksAndQa: 'Jump to related tracks & Q&As',
+    noMatchingNews: 'No news briefings match that filter.',
     areWeAffectedHeading: 'Are we affected?',
     oneThingADay: 'One thing a day',
     cvesInTheNews: 'CVEs in the news',

@@ -3,14 +3,16 @@ order: 9
 name: Multi-cluster Governance
 quote: Too many clusters, each one different.
 primer: >-
-  Keeping one cluster secure is manageable. Keeping fifty clusters across datacenters, public clouds and edge
-  sites configured identically is where drift creeps in — one quick manual hotfix on Friday becomes an audit
-  finding next quarter.
+  Keeping one cluster secure is manageable. Keeping fifty clusters across
+  datacenters, public clouds and edge sites configured identically is where
+  drift creeps in — one quick manual hotfix on Friday becomes an audit finding
+  next quarter.
 
 
-  Multi-cluster governance works like a **franchise headquarters**: define your security recipe once on the
-  ACM hub, ship it automatically to every cluster, watch a single dashboard for any location that drifts off
-  recipe, and let automation gently bring it back in line.
+  Multi-cluster governance works like a **franchise headquarters**: define your
+  security recipe once on the ACM hub, ship it automatically to every cluster,
+  watch a single dashboard for any location that drifts off recipe, and let
+  automation gently bring it back in line.
 featured_for:
   - telco
   - fsi
@@ -21,31 +23,81 @@ labs:
   - admission-governance-gatekeeper
   - security-compliance-addons-layered-defense
 segment_notes:
-  telco: Essential for distributed 5G core and edge fleets where manual per-cluster hardening is impossible.
-  fsi: Proves consistent security posture across on-premises datacenters and regulated hybrid cloud clusters.
+  telco: Essential for distributed 5G core and edge fleets where manual
+    per-cluster hardening is impossible.
+  fsi: Proves consistent security posture across on-premises datacenters and
+    regulated hybrid cloud clusters.
 story:
-  headline: Define security once, enforce it across every cluster and spot drift in one screen.
-  today: Clusters across teams and clouds diverge over time, creating inconsistent policies and blind spots.
+  headline: Define security once, enforce it across every cluster and spot drift
+    in one screen.
+  today: Clusters across teams and clouds diverge over time, creating inconsistent
+    policies and blind spots.
   if_nothing_changes: Security headcount has to scale linearly with every new cluster.
   after: >-
-    ACM PolicySets, GitOps and ACS Central govern OpenShift and hybrid Kubernetes clusters from one consistent
-    control plane.
+    ACM PolicySets, GitOps and ACS Central govern OpenShift and hybrid
+    Kubernetes clusters from one consistent control plane.
 discovery:
-  - ask: >-
-      When you spin up a new cluster today, how do you guarantee it gets the exact same security controls as
-      your oldest production cluster?
-    listen_for: Manual runbooks, checklists, inconsistent operators across environments
+  - ask: How many Kubernetes or OpenShift clusters do you run today across on-prem,
+      edge, and public cloud — and how do you keep security baselines identical
+      across all of them?
+    listen_for: Manual per-cluster setup, config drift between dev/prod or regions,
+      spreadsheet tracking
+    leads_to:
+      - multi-cluster-governance/keep-clusters-same
+      - multi-cluster-governance/know-when-cluster-drifts
+  - ask: Do you also run Amazon EKS, Azure AKS, or Google GKE clusters alongside
+      OpenShift that your CISO wants to see in one security dashboard?
+    listen_for: Mixed cloud Kubernetes estates, fragmented tooling per cloud provider
+    leads_to:
+      - multi-cluster-governance/also-run-eks-aks-gke
+  - ask: When you roll out a new security policy or operator update across 20
+      clusters, how long does it take — and how do you verify every cluster
+      actually applied it?
+    listen_for: Manual tickets per cluster, silent partial rollouts, failed
+      compliance checks
     leads_to:
       - multi-cluster-governance/roll-out-security-stack
-      - multi-cluster-governance/keep-clusters-same
+      - multi-cluster-governance/enforce-admission-every-cluster
+  - ask: If a cluster admin manually loosens a firewall or RBAC rule during an
+      incident, how quickly does the fleet detect or self-heal that drift?
+    listen_for: Discovered months later at audit time, no continuous drift enforcement
+    leads_to:
+      - multi-cluster-governance/know-when-cluster-drifts
 objections:
-  - they_say: We also run EKS, AKS or GKE clusters alongside OpenShift.
+  - they_say: We only have 2 or 3 clusters right now — do we really need RHACM?
     audiences:
       - it-director
+      - platform-engineer
+    reply: "Be honest: for 2–3 clusters, OpenShift GitOps (included with OpenShift
+      at no extra cost) plus cluster-local Compliance Operator may be plenty to
+      start. RHACM shines once you need centralized multi-cluster policy
+      governance, fleet compliance rollups, and automated cluster lifecycle at
+      scale."
+  - they_say: We already use Argo CD / GitOps — does RHACM replace it or fight with it?
+    audiences:
+      - platform-engineer
+      - devsecops-engineer
+    reply: RHACM works directly with OpenShift GitOps (Argo CD ApplicationSets pull
+      model) rather than fighting it — GitOps delivers apps while RHACM adds
+      centralized security policy enforcement, Compliance Operator aggregation,
+      and cluster lifecycle.
+  - they_say: Can RHACS and RHACM secure our AWS/Azure cloud accounts (IAM, S3
+      buckets) too?
+    audiences:
+      - ciso
       - security-architect
-    reply: >-
-      ACS secures supported EKS, AKS and GKE clusters from the same Central console, and ACM brings them into
-      unified fleet governance.
+    reply: "Stay honest: RHACS secures your Kubernetes workloads across OpenShift,
+      EKS, AKS, and GKE from one console, while cloud-provider account posture
+      (AWS IAM, S3, Azure subscriptions) belongs to your dedicated CSPM tool."
+  - they_say: One central hub managing every cluster sounds like a single point of
+      failure or blast radius.
+    audiences:
+      - security-architect
+      - ciso
+    reply: Managed clusters continue enforcing all admission, network, and runtime
+      policies locally even if the hub goes offline — and RHACM uses scoped
+      Placement rules and mandatory MulticlusterRoleAssignment selectors to
+      contain administrative scope.
 owner: ralvares
 status: draft
 category: detect-and-govern

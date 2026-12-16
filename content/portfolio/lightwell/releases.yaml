@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../schemas/releases.schema.json
+product: lightwell
+updated: "2026-12-16"
+releases:
+  - version: "2026"
+    status: current
+    released: "2026"
+    headline: "SLSA Level 3 pinned-version backports for Java & Python, Lightwell Lens dependency tracking, CycloneDX SBOM + VEX advisories, and Network vs. Clearinghouse tiers."
+    summary: >
+      Red Hat Lightwell (built jointly with IBM) tackles the #1 enterprise open-source pain point
+      highlighted in Red Hat's Q3 2026 Open Source Security Signals report: AI-speed CVE volume
+      inside deep Java (Maven) and Python (PyPI) dependencies where upgrading upstream breaks apps.
+      Lightwell patches the exact version you already run, signs every build to SLSA Level 3, and
+      ships CycloneDX SBOM and VEX metadata ready for EU CRA and DORA audits.
+    highlights:
+      - title: "Pinned-Version Backported Remediation (Zero Breaking Upgrades)"
+        kind: new
+        what_changed: >
+          Delivers rebuilt, cryptographically signed security fixes grafted directly onto pinned
+          Java (Maven) and Python (PyPI) library versions so applications stay secure without major
+          framework rewrites or recertification delays.
+        why_it_matters: >
+          Eliminates the classic standoff between security ("patch this critical CVE today!") and
+          developers ("upgrading that library breaks our banking app!").
+        source: https://www.redhat.com/en/lightwell
+      - title: "SLSA Level 3 Provenance, CycloneDX SBOMs & VEX Advisories"
+        kind: security
+        what_changed: >
+          Every Lightwell artifact is built in a hardened SLSA Level 3 pipeline and ships with
+          signed CycloneDX SBOMs and VEX exploitability advisories that plug directly into Red Hat
+          Trusted Profile Analyzer (RHTPA 3.2 HTTP Pulp importer) and RHACS.
+        why_it_matters: >
+          Gives European organizations turnkey software supply-chain proof for the EU Cyber
+          Resilience Act (CRA) and NIS2 without manual spreadsheet attestations.
+        source: https://www.redhat.com/en/lightwell
+      - title: "Lightwell Lens & Flexible Network / Clearinghouse Offerings"
+        kind: enhanced
+        what_changed: >
+          Introduces Lightwell Lens on the Red Hat Hybrid Cloud Console for dependency tracking
+          alongside two clear commercial paths: self-service Lightwell Network repositories and
+          high-touch Lightwell Clearinghouse (custom package/CVE requests + Security TAM).
+        why_it_matters: >
+          Lets platform teams start quickly with self-service secured Maven/PyPI feeds and scale up
+          to custom high-priority remediation for mission-critical regulated apps.
+        source: https://www.redhat.com/en/lightwell
+    release_notes_url: https://www.redhat.com/en/lightwell

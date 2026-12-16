@@ -1,11 +1,13 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Lightwell signed backported library fixes
-summary: Delivers patched, signed builds for eligible open source libraries via secured repositories and Clearinghouse
-  submissions without major upgrades.
+name: Pinned-version backported open-source remediation (SLSA L3)
+summary: >-
+  Rebuilds and cryptographically signs targeted security patches directly onto the exact open-source library
+  versions already pinned in production (such as Java Maven and Python PyPI packages) with SLSA Level 3
+  provenance, avoiding breaking API upgrades and costly recertification.
 stages:
   - source
-maturity: verify
-support: Verify library eligibility and subscription scope per customer case.
-docs: https://access.redhat.com/support/policy/updates/lightwell
+  - build
+maturity: ga
+docs: https://www.redhat.com/en/lightwell
 owner: ralvares
 status: draft

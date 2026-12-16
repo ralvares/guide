@@ -3,14 +3,16 @@ order: 10
 name: Platform Hardening
 quote: Is the platform itself secure?
 primer: >-
-  Think of OpenShift like a modern house built to hurricane code before you even move furniture in. Instead of
-  handing you a bare Linux server and a 200-page hardening manual, OpenShift ships **secure by default**: a
-  read-only, immutable host OS (RHCOS), containers blocked from running as root out of the box (SCCs), strict
-  SELinux separation, and managed updates.
+  Think of OpenShift like a modern house built to hurricane code before you even
+  move furniture in. Instead of handing you a bare Linux server and a 200-page
+  hardening manual, OpenShift ships **secure by default**: a read-only,
+  immutable host OS (RHCOS), containers blocked from running as root out of the
+  box (SCCs), strict SELinux separation, and managed updates.
 
 
-  When customers ask "why did my laptop container fail on OpenShift?", that is actually a **feature, not a
-  bug** — the platform refused to let an app demand root master privileges silently.
+  When customers ask "why did my laptop container fail on OpenShift?", that is
+  actually a **feature, not a bug** — the platform refused to let an app demand
+  root master privileges silently.
 featured_for:
   - public-sector
   - fsi
@@ -26,32 +28,79 @@ labs:
   - validating-admission-policy-cel
 segment_notes:
   public-sector: >-
-    Lead with immutable RHCOS, SELinux enforcing by default, FIPS mode, File Integrity Operator and DISA STIG
-    profiles.
+    Lead with immutable RHCOS, SELinux enforcing by default, FIPS mode, File
+    Integrity Operator and DISA STIG profiles.
 story:
-  headline: Start from a hardened-by-default platform instead of bolting security on afterwards.
+  headline: Start from a hardened-by-default platform instead of bolting security
+    on afterwards.
   today: >-
-    Teams spend months manually hardening OS nodes and still discover privileged root containers running in
-    production.
+    Teams spend months manually hardening OS nodes and still discover privileged
+    root containers running in production.
   if_nothing_changes: Every misconfigured container becomes a potential host-takeover path.
   after: >-
-    Immutable RHCOS, restricted SCCs, Security Profiles Operator, File Integrity Operator and TLS profiles
-    lock down the foundation automatically.
+    Immutable RHCOS, restricted SCCs, Security Profiles Operator, File Integrity
+    Operator and TLS profiles lock down the foundation automatically.
 discovery:
-  - ask: >-
-      Right now, if a developer deploys a third-party container image that asks to run as root, does your
-      cluster allow it?
-    listen_for: Vanilla Kubernetes allows root by default; relying on manual PR reviews
+  - ask: In your current Kubernetes clusters, can a developer deploy a container
+      running as Linux `root` or mount host filesystems without anyone stopping
+      it?
+    listen_for: "Permissive upstream defaults, manual PR reviews, frequent
+      `privileged: true` exceptions"
     leads_to:
       - platform-hardening/stop-containers-running-as-root
+      - platform-hardening/native-admission-policies-without-webhooks
+  - ask: How do you patch the underlying Linux operating system on worker nodes
+      today — and do admins still SSH into nodes to tweak configs?
+    listen_for: Manual OS patching scripts, SSH access to nodes, snowflake host drift
+    leads_to:
+      - platform-hardening/how-host-os-protected
+      - platform-hardening/how-fast-platform-fixes
+  - ask: Are you maintaining fragile third-party webhook servers just to enforce
+      simple Kubernetes naming or security rules?
+    listen_for: Webhook outages blocking cluster deployments, extra third-party
+      policy tools to patch
+    leads_to:
+      - platform-hardening/native-admission-policies-without-webhooks
+  - ask: Are you planning an upgrade toward OpenShift 5.0 — and have you checked
+      whether any legacy clusters still use `runC` or old SQLite catalogs?
+    listen_for: Unaware of OpenShift 5.0 crun shift or OLM v1 operator least privilege
+    leads_to:
+      - platform-hardening/runc-to-crun-and-openshift-5-security
 objections:
-  - they_say: OpenShift breaks third-party vendor images that work on vanilla Kubernetes.
+  - they_say: Why pay for OpenShift hardening when we can harden upstream Kubernetes
+      ourselves?
+    audiences:
+      - it-director
+      - platform-engineer
+    reply: You can assemble upstream pieces yourself, but you own integrating,
+      testing, and maintaining SELinux, non-root SCCs, immutable OS updates,
+      FIPS validation, and 16 security operators across every upgrade. OpenShift
+      ships all of it hardened, crash-tested, and supported as one platform.
+  - they_say: OpenShift non-root SCCs break third-party vendor containers that
+      expect root.
     audiences:
       - developer
-      - it-director
-    reply: >-
-      OpenShift blocks root containers by default to protect the host. When a vendor truly requires an
-      exception, you grant a scoped, documented, auditable exception — never silent cluster-wide root.
+      - platform-engineer
+    reply: Blocking root by default is what stops container escapes — and when a
+      legacy vendor app genuinely needs an exception, OpenShift lets you scope a
+      narrow custom SCC to just that single ServiceAccount instead of opening up
+      the whole cluster.
+  - they_say: We already use OPA Gatekeeper or Kyverno — do we have to throw them
+      away for ValidatingAdmissionPolicy?
+    audiences:
+      - security-architect
+      - devsecops-engineer
+    reply: Not at all. Use OpenShift built-in ValidatingAdmissionPolicy (CEL) for
+      fast, zero-webhook Kubernetes rules, and keep Gatekeeper (supported via
+      RHACM) or RHACS admission policies where you need complex multi-object or
+      CVE/signature logic.
+  - they_say: Do we need an extra add-on for host File Integrity Monitoring (PCI DSS
+      / STIG)?
+    audiences:
+      - risk-compliance
+      - platform-engineer
+    reply: No — the File Integrity Operator (AIDE-based) and Security Profiles
+      Operator are both included with OpenShift at no extra SKU.
 owner: ralvares
 status: draft
 question_order:
