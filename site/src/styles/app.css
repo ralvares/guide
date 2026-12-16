@@ -1,0 +1,42 @@
+/* Uses PatternFly 6 design tokens exclusively — no custom color values. */
+
+.spk-glossary-trigger {
+  background: none;
+  border: 0;
+  border-bottom: 1px dashed var(--pf-t--global--border--color--brand--default, currentColor);
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.spk-stage-lit {
+  border-top: 3px solid var(--pf-t--global--color--brand--default);
+}
+
+.spk-stage-unlit {
+  opacity: 0.55;
+}
+
+.spk-rehearse-say {
+  font-size: var(--pf-t--global--font--size--xl);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.spk-clickable-card {
+  cursor: pointer;
+  height: 100%;
+}
+
+@media print {
+  .pf-v6-c-masthead,
+  .spk-no-print {
+    display: none !important;
+  }
+
+  .pf-v6-c-page__main-section {
+    padding: 0 !important;
+  }
+}

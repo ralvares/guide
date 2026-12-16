@@ -1,4 +1,7 @@
 import {
+  Alert,
+  EmptyState,
+  EmptyStateBody,
   Masthead,
   MastheadBrand,
   MastheadContent,
@@ -11,6 +14,7 @@ import {
   PageSection,
   SearchInput,
   SkipToContent,
+  Spinner,
   Title,
   Toolbar,
   ToolbarContent,
@@ -18,6 +22,9 @@ import {
 } from '@patternfly/react-core';
 import { useState } from 'react';
 import { Route, Routes, useLocation, useNavigate } from 'react-router';
+import { AppProvider, useApp } from './lib/context';
+import { TrackPage } from './pages/TrackPage';
+import { TracksPage } from './pages/TracksPage';
 import { strings } from './strings';
 
 const mainId = 'main-content';
@@ -31,22 +38,23 @@ const navItems = [
 ] as const;
 
 function isNavItemActive(itemPath: string, currentPath: string): boolean {
-  if (itemPath === '/') {
-    return currentPath === '/';
-  }
+  if (itemPath === '/') return currentPath === '/';
+  if (itemPath === '/tracks') return currentPath === '/tracks' || currentPath.startsWith('/track/') || currentPath.startsWith('/prep/');
+  if (itemPath === '/frameworks') return currentPath === '/frameworks' || currentPath.startsWith('/framework/') || currentPath.startsWith('/control/') || currentPath.startsWith('/regulation/');
   return currentPath === itemPath || currentPath.startsWith(`${itemPath}/`);
 }
 
 function AppMasthead() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const { buildHref } = useApp();
   const [query, setQuery] = useState('');
 
   return (
     <Masthead className="pf-v6-theme-dark">
       <MastheadMain>
         <MastheadBrand>
-          <MastheadLogo component="a" href="#/">
+          <MastheadLogo component="a" href={`#${buildHref('/')}`}>
             {strings.appName}
           </MastheadLogo>
         </MastheadBrand>
@@ -61,7 +69,7 @@ function AppMasthead() {
                     <NavItem
                       key={item.path}
                       itemId={item.path}
-                      to={`#${item.path}`}
+                      to={`#${buildHref(item.path)}`}
                       isActive={isNavItemActive(item.path, pathname)}
                     >
                       {item.label}
@@ -80,7 +88,7 @@ function AppMasthead() {
                 onSearch={(_event, value) => {
                   const trimmed = value.trim();
                   if (trimmed) {
-                    navigate(`/search?q=${encodeURIComponent(trimmed)}`);
+                    navigate(buildHref('/search', { q: trimmed }));
                   }
                 }}
               />
@@ -100,7 +108,9 @@ function PlaceholderScreen({ title }: { title: string }) {
   );
 }
 
-export function App() {
+function AppShell() {
+  const { loading, error, schemaMismatch } = useApp();
+
   return (
     <Page
       masthead={<AppMasthead />}
@@ -117,13 +127,43 @@ export function App() {
         </SkipToContent>
       }
     >
-      <Routes>
-        {navItems.map((item) => (
-          <Route key={item.path} path={item.path} element={<PlaceholderScreen title={item.label} />} />
-        ))}
-        <Route path="/search" element={<PlaceholderScreen title={strings.search.title} />} />
-        <Route path="*" element={<PlaceholderScreen title={strings.notFound} />} />
-      </Routes>
+      {loading ? (
+        <PageSection>
+          <Spinner aria-label={strings.loading} />
+        </PageSection>
+      ) : schemaMismatch ? (
+        <PageSection>
+          <EmptyState titleText={strings.schemaMismatchTitle} headingLevel="h1">
+            <EmptyStateBody>{strings.schemaMismatchBody}</EmptyStateBody>
+          </EmptyState>
+        </PageSection>
+      ) : error ? (
+        <PageSection>
+          <Alert isInline variant="danger" title={strings.errorTitle}>
+            {error}
+          </Alert>
+        </PageSection>
+      ) : (
+        <Routes>
+          <Route path="/" element={<PlaceholderScreen title={strings.nav.today} />} />
+          <Route path="/tracks" element={<TracksPage />} />
+          <Route path="/track/:trackId" element={<TrackPage />} />
+          <Route path="/prep/:trackId" element={<PlaceholderScreen title={strings.prepSheet.heading} />} />
+          <Route path="/search" element={<PlaceholderScreen title={strings.search.title} />} />
+          <Route path="/frameworks" element={<PlaceholderScreen title={strings.nav.frameworks} />} />
+          <Route path="/glossary" element={<PlaceholderScreen title={strings.nav.glossary} />} />
+          <Route path="/contribute" element={<PlaceholderScreen title={strings.nav.contribute} />} />
+          <Route path="*" element={<PlaceholderScreen title={strings.notFound} />} />
+        </Routes>
+      )}
     </Page>
+  );
+}
+
+export function App() {
+  return (
+    <AppProvider>
+      <AppShell />
+    </AppProvider>
   );
 }
