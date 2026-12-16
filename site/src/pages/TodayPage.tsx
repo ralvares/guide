@@ -1,0 +1,363 @@
+import {
+  Alert,
+  Button,
+  Card,
+  CardBody,
+  CardFooter,
+  CardTitle,
+  Content,
+  Flex,
+  FlexItem,
+  Label,
+  LabelGroup,
+  List,
+  ListItem,
+  PageSection,
+  Sidebar,
+  SidebarContent,
+  SidebarPanel,
+  Spinner,
+  Stack,
+  StackItem,
+  Title,
+  type LabelProps,
+} from '@patternfly/react-core';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router';
+import { CveCard } from '../components/CveCard';
+import { MarkdownText } from '../components/MarkdownText';
+import { NodeMetaBar } from '../components/NodeMetaBar';
+import { useApp } from '../lib/context';
+import { buildSuggestIssueUrl, loadToday } from '../lib/data';
+import { strings } from '../strings';
+import type { BuiltToday } from '../types/generated';
+
+function heatColor(heat: 'high' | 'medium' | 'low'): LabelProps['color'] {
+  if (heat === 'high') return 'red';
+  if (heat === 'medium') return 'orange';
+  return 'grey';
+}
+
+export function TodayPage() {
+  const { meta, catalog, filters, buildHref } = useApp();
+  const navigate = useNavigate();
+  const [today, setToday] = useState<BuiltToday | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    loadToday()
+      .then((d) => {
+        if (active) {
+          setToday(d);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setError(err instanceof Error ? err.message : String(err));
+          setLoading(false);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (loading) {
+    return (
+      <PageSection>
+        <Spinner aria-label={strings.loading} />
+      </PageSection>
+    );
+  }
+
+  if (error || !today || !catalog) {
+    return (
+      <PageSection>
+        <Alert isInline variant="danger" title={strings.errorTitle}>
+          {error ?? strings.notFound}
+        </Alert>
+      </PageSection>
+    );
+  }
+
+  const topicMap = new Map(catalog.topics.map((t) => [t.id, t.name]));
+  const dayNumber = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+  const dailyCard =
+    today.one_thing_a_day.length > 0
+      ? today.one_thing_a_day[dayNumber % today.one_thing_a_day.length]
+      : null;
+
+  const suggestNewsUrl = buildSuggestIssueUrl(meta, 'suggest-news.yml');
+
+  return (
+    <PageSection>
+      <Stack hasGutter>
+        <StackItem>
+          <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsCenter' }} flexWrap={{ default: 'wrap' }}>
+            <FlexItem>
+              <Title headingLevel="h1" size="2xl">
+                {strings.today.heading}
+              </Title>
+            </FlexItem>
+            <FlexItem>
+              <Label variant="outline">
+                {strings.common.built}: {today.built_date}
+              </Label>
+            </FlexItem>
+          </Flex>
+        </StackItem>
+
+        <StackItem>
+          <Sidebar hasGutter>
+            <SidebarContent>
+              <Stack hasGutter>
+                <StackItem>
+                  <Title headingLevel="h2" size="xl">
+                    {strings.today.pulseHeading}
+                  </Title>
+                </StackItem>
+
+                {today.items.length === 0 ? (
+                  <StackItem>
+                    <Alert isInline variant="info" title={strings.today.noCurrentNews} />
+                  </StackItem>
+                ) : (
+                  today.items.map((item) => {
+                    const firstAud = filters.audiences.find((a) => item.audiences?.[a]);
+                    const talkTrack = firstAud && item.audiences?.[firstAud] ? item.audiences[firstAud] : item.talk_track_30s;
+                    const firstTopicId = item.topics?.[0];
+
+                    return (
+                      <StackItem key={item.id}>
+                        <Card>
+                          <CardTitle>
+                            <Stack hasGutter>
+                              <StackItem>
+                                <LabelGroup>
+                                  <Label color={heatColor(item.heat)} isCompact>
+                                    {strings.enums.heat[item.heat]}
+                                  </Label>
+                                  {firstTopicId && (
+                                    <Label
+                                      color="blue"
+                                      isCompact
+                                      onClick={() => navigate(buildHref(`/topic/${firstTopicId}`))}
+                                    >
+                                      {topicMap.get(firstTopicId) ?? firstTopicId}
+                                    </Label>
+                                  )}
+                                  <Label variant="outline" isCompact>
+                                    {item.date}
+                                  </Label>
+                                </LabelGroup>
+                              </StackItem>
+                              <StackItem>
+                                <Link to={buildHref(`/news/${item.id}`)}>{item.title}</Link>
+                              </StackItem>
+                            </Stack>
+                          </CardTitle>
+                          <CardBody>
+                            <Stack hasGutter>
+                              <StackItem>
+                                <MarkdownText text={item.what_happened} />
+                              </StackItem>
+                              <StackItem>
+                                <Title headingLevel="h3" size="md">
+                                  {strings.today.theyWillAsk}
+                                </Title>
+                                <List>
+                                  {item.they_will_ask.map((q, idx) => (
+                                    <ListItem key={idx}>{q}</ListItem>
+                                  ))}
+                                </List>
+                              </StackItem>
+                              <StackItem>
+                                <Content>
+                                  <p>
+                                    <strong>{strings.today.sayPrefix}</strong> {talkTrack}
+                                  </p>
+                                </Content>
+                              </StackItem>
+                              <StackItem>
+                                <NodeMetaBar
+                                  file={item.file}
+                                  owner={item.owner}
+                                  status={item.status}
+                                  reviewed={item.reviewed}
+                                  stale={item.stale}
+                                />
+                              </StackItem>
+                            </Stack>
+                          </CardBody>
+                          <CardFooter>
+                            <Flex spaceItems={{ default: 'spaceItemsMd' }} flexWrap={{ default: 'wrap' }}>
+                              <FlexItem>
+                                <Button
+                                  variant="primary"
+                                  component={(props) => <Link {...props} to={buildHref(`/news/${item.id}`)} />}
+                                >
+                                  {strings.common.openFullAnswer}
+                                </Button>
+                              </FlexItem>
+                              {item.first_demo && (
+                                <FlexItem>
+                                  <Button
+                                    variant="secondary"
+                                    component={(props) => (
+                                      <Link {...props} to={buildHref(`/demo/${item.first_demo!.id}`)} />
+                                    )}
+                                  >
+                                    {strings.common.showIt}
+                                    {item.first_demo.minutes !== undefined
+                                      ? ` (${item.first_demo.minutes} ${strings.common.minutesShort})`
+                                      : ''}
+                                  </Button>
+                                </FlexItem>
+                              )}
+                            </Flex>
+                          </CardFooter>
+                        </Card>
+                      </StackItem>
+                    );
+                  })
+                )}
+
+                {today.cves.length > 0 && (
+                  <>
+                    <StackItem>
+                      <Title headingLevel="h2" size="xl">
+                        {strings.today.areWeAffectedHeading}
+                      </Title>
+                    </StackItem>
+                    {today.cves.map((cve) => (
+                      <StackItem key={cve.id}>
+                        <CveCard cve={cve} />
+                      </StackItem>
+                    ))}
+                  </>
+                )}
+              </Stack>
+            </SidebarContent>
+
+            <SidebarPanel>
+              <Stack hasGutter>
+                <StackItem>
+                  <Card isCompact>
+                    <CardTitle>{strings.today.oneThingADay}</CardTitle>
+                    <CardBody>
+                      {dailyCard ? (
+                        <Stack hasGutter>
+                          <StackItem>
+                            <Link to={buildHref(dailyCard.route)}>
+                              <strong>{dailyCard.title}</strong>
+                            </Link>
+                          </StackItem>
+                          <StackItem>
+                            <MarkdownText text={dailyCard.summary} />
+                          </StackItem>
+                        </Stack>
+                      ) : (
+                        <Content>
+                          <p>{strings.today.noOneThing}</p>
+                        </Content>
+                      )}
+                    </CardBody>
+                  </Card>
+                </StackItem>
+
+                {today.cves.length > 0 && (
+                  <StackItem>
+                    <Card isCompact>
+                      <CardTitle>{strings.today.cvesInTheNews}</CardTitle>
+                      <CardBody>
+                        <List isPlain>
+                          {today.cves.map((cve) => (
+                            <ListItem key={cve.id}>
+                              <Link to={buildHref(`/cve/${cve.id}`)}>
+                                {cve.id}
+                                {cve.name ? ` (${cve.name})` : ''}
+                              </Link>
+                            </ListItem>
+                          ))}
+                        </List>
+                      </CardBody>
+                    </Card>
+                  </StackItem>
+                )}
+
+                <StackItem>
+                  <Card isCompact>
+                    <CardTitle>{strings.today.topics}</CardTitle>
+                    <CardBody>
+                      <LabelGroup>
+                        {today.topics.map((t) => (
+                          <Label
+                            key={t.id}
+                            color="blue"
+                            onClick={() => navigate(buildHref(`/topic/${t.id}`))}
+                          >
+                            {t.name}
+                          </Label>
+                        ))}
+                      </LabelGroup>
+                    </CardBody>
+                  </Card>
+                </StackItem>
+
+                <StackItem>
+                  <Card isCompact>
+                    <CardTitle>{strings.today.whatChanged}</CardTitle>
+                    <CardBody>
+                      {today.what_changed.length === 0 ? (
+                        <Content>
+                          <p>{strings.today.noChanges}</p>
+                        </Content>
+                      ) : (
+                        <List isPlain>
+                          {today.what_changed.map((ch, idx) => (
+                            <ListItem key={idx}>
+                              <Label isCompact variant="outline">
+                                {strings.today.whatChangedKind[ch.kind]}
+                              </Label>{' '}
+                              <Link to={buildHref(ch.route)}>{ch.title}</Link>
+                            </ListItem>
+                          ))}
+                        </List>
+                      )}
+                    </CardBody>
+                  </Card>
+                </StackItem>
+
+                <StackItem>
+                  {suggestNewsUrl ? (
+                    <Button
+                      variant="secondary"
+                      isBlock
+                      component="a"
+                      href={suggestNewsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {strings.search.suggestNews}
+                    </Button>
+                  ) : (
+                    <Button
+                      variant="secondary"
+                      isBlock
+                      component={(props) => <Link {...props} to={buildHref('/contribute')} />}
+                    >
+                      {strings.search.suggestNews}
+                    </Button>
+                  )}
+                </StackItem>
+              </Stack>
+            </SidebarPanel>
+          </Sidebar>
+        </StackItem>
+      </Stack>
+    </PageSection>
+  );
+}

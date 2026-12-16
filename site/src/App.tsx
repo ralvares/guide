@@ -23,6 +23,25 @@ import {
 import { useState } from 'react';
 import { Route, Routes, useLocation, useNavigate } from 'react-router';
 import { AppProvider, useApp } from './lib/context';
+import {
+  ControlDetailPage,
+  FrameworkDetailPage,
+  FrameworksPage,
+  RegulationDetailPage,
+} from './pages/CompliancePages';
+import {
+  CapabilityDetailPage,
+  DemoDetailPage,
+  FeatureDetailPage,
+  GlossaryPage,
+  MarkdownPage,
+  ProductDetailPage,
+  ResourcesPage,
+} from './pages/EntityDetailPages';
+import { PrepSheetPage } from './pages/PrepSheetPage';
+import { CvePage, NewsPage, TopicPage } from './pages/PulseDetailPages';
+import { SearchPage } from './pages/SearchPage';
+import { TodayPage } from './pages/TodayPage';
 import { TrackPage } from './pages/TrackPage';
 import { TracksPage } from './pages/TracksPage';
 import { strings } from './strings';
@@ -39,8 +58,17 @@ const navItems = [
 
 function isNavItemActive(itemPath: string, currentPath: string): boolean {
   if (itemPath === '/') return currentPath === '/';
-  if (itemPath === '/tracks') return currentPath === '/tracks' || currentPath.startsWith('/track/') || currentPath.startsWith('/prep/');
-  if (itemPath === '/frameworks') return currentPath === '/frameworks' || currentPath.startsWith('/framework/') || currentPath.startsWith('/control/') || currentPath.startsWith('/regulation/');
+  if (itemPath === '/tracks') {
+    return currentPath === '/tracks' || currentPath.startsWith('/track/') || currentPath.startsWith('/prep/');
+  }
+  if (itemPath === '/frameworks') {
+    return (
+      currentPath === '/frameworks' ||
+      currentPath.startsWith('/framework/') ||
+      currentPath.startsWith('/control/') ||
+      currentPath.startsWith('/regulation/')
+    );
+  }
   return currentPath === itemPath || currentPath.startsWith(`${itemPath}/`);
 }
 
@@ -100,10 +128,10 @@ function AppMasthead() {
   );
 }
 
-function PlaceholderScreen({ title }: { title: string }) {
+function NotFoundScreen() {
   return (
     <PageSection>
-      <Title headingLevel="h1">{title}</Title>
+      <Title headingLevel="h1">{strings.notFound}</Title>
     </PageSection>
   );
 }
@@ -145,15 +173,28 @@ function AppShell() {
         </PageSection>
       ) : (
         <Routes>
-          <Route path="/" element={<PlaceholderScreen title={strings.nav.today} />} />
+          <Route path="/" element={<TodayPage />} />
           <Route path="/tracks" element={<TracksPage />} />
           <Route path="/track/:trackId" element={<TrackPage />} />
-          <Route path="/prep/:trackId" element={<PlaceholderScreen title={strings.prepSheet.heading} />} />
-          <Route path="/search" element={<PlaceholderScreen title={strings.search.title} />} />
-          <Route path="/frameworks" element={<PlaceholderScreen title={strings.nav.frameworks} />} />
-          <Route path="/glossary" element={<PlaceholderScreen title={strings.nav.glossary} />} />
-          <Route path="/contribute" element={<PlaceholderScreen title={strings.nav.contribute} />} />
-          <Route path="*" element={<PlaceholderScreen title={strings.notFound} />} />
+          <Route path="/prep/:trackId" element={<PrepSheetPage />} />
+          <Route path="/search" element={<SearchPage />} />
+          <Route path="/news/:id" element={<NewsPage />} />
+          <Route path="/cve/:cveId" element={<CvePage />} />
+          <Route path="/topic/:id" element={<TopicPage />} />
+          <Route path="/frameworks" element={<FrameworksPage />} />
+          <Route path="/framework/:id" element={<FrameworkDetailPage />} />
+          <Route path="/control/:frameworkId/:key" element={<ControlDetailPage />} />
+          <Route path="/regulation/:region/:id" element={<RegulationDetailPage />} />
+          <Route path="/capability/:id" element={<CapabilityDetailPage />} />
+          <Route path="/product/:id" element={<ProductDetailPage />} />
+          <Route path="/feature/:product/:feature" element={<FeatureDetailPage />} />
+          <Route path="/demo/:id" element={<DemoDetailPage />} />
+          <Route path="/glossary" element={<GlossaryPage />} />
+          <Route path="/glossary/:term" element={<GlossaryPage />} />
+          <Route path="/resources" element={<ResourcesPage />} />
+          <Route path="/contribute" element={<MarkdownPage page="contribute" />} />
+          <Route path="/journey" element={<MarkdownPage page="journey" />} />
+          <Route path="*" element={<NotFoundScreen />} />
         </Routes>
       )}
     </Page>

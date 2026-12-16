@@ -1,0 +1,195 @@
+import {
+  Button,
+  Card,
+  CardBody,
+  CardTitle,
+  Content,
+  Flex,
+  FlexItem,
+  Label,
+  LabelGroup,
+  Stack,
+  StackItem,
+  Title,
+  type LabelProps,
+} from '@patternfly/react-core';
+import { ExternalLinkAltIcon } from '@patternfly/react-icons';
+import { Table, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table';
+import { useState } from 'react';
+import { Link } from 'react-router';
+import { OptionalBlocks } from '../blocks';
+import { useApp } from '../lib/context';
+import { strings } from '../strings';
+import type { BuiltCvePage } from '../types/generated';
+import { NodeMetaBar } from './NodeMetaBar';
+
+function vexColor(status: string): LabelProps['color'] {
+  if (status === 'known_not_affected') return 'green';
+  if (status === 'fixed') return 'blue';
+  if (status === 'known_affected') return 'red';
+  if (status === 'under_investigation') return 'orange';
+  return 'grey';
+}
+
+function severityColor(sev?: string): LabelProps['color'] {
+  if (sev === 'critical') return 'red';
+  if (sev === 'important') return 'orange';
+  if (sev === 'moderate') return 'yellow';
+  return 'grey';
+}
+
+export function CveCard({ cve, showMeta = false }: { cve: BuiltCvePage; showMeta?: boolean }) {
+  const { buildHref } = useApp();
+  const [showOther, setShowOther] = useState(false);
+
+  const visibleProducts = showOther
+    ? [...cve.vex.matched_products, ...cve.vex.other_products]
+    : cve.vex.matched_products;
+
+  return (
+    <Card>
+      <CardTitle>
+        <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsCenter' }} flexWrap={{ default: 'wrap' }}>
+          <FlexItem>
+            <Link to={buildHref(`/cve/${cve.id}`)}>
+              {cve.id}
+              {cve.name ? ` — ${cve.name}` : ''}
+            </Link>
+          </FlexItem>
+          <FlexItem>
+            <LabelGroup>
+              {cve.severity && (
+                <Label color={severityColor(cve.severity)} isCompact>
+                  {strings.enums.severity[cve.severity]}
+                </Label>
+              )}
+              <Label variant="outline" isCompact>
+                {cve.component_label}
+              </Label>
+              <Label color="teal" isCompact>
+                {strings.enums.componentKind[cve.component_kind]}
+              </Label>
+            </LabelGroup>
+          </FlexItem>
+        </Flex>
+      </CardTitle>
+      <CardBody>
+        <Stack hasGutter>
+          <StackItem>
+            <Content>
+              <p>{cve.summary}</p>
+            </Content>
+          </StackItem>
+
+          <StackItem>
+            <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsCenter' }} flexWrap={{ default: 'wrap' }}>
+              <FlexItem>
+                <Title headingLevel="h3" size="md">
+                  {strings.today.redHatSoftwareHeading}
+                </Title>
+              </FlexItem>
+              <FlexItem>
+                <span>
+                  {strings.today.vexDate}: {cve.vex.updated} ·{' '}
+                  <a href={cve.vex.url} target="_blank" rel="noopener noreferrer">
+                    {strings.today.redHatCvePage} <ExternalLinkAltIcon />
+                  </a>
+                </span>
+              </FlexItem>
+            </Flex>
+            <Table variant="compact" aria-label={strings.today.redHatSoftwareHeading}>
+              <Thead>
+                <Tr>
+                  <Th>{strings.today.cveTable.product}</Th>
+                  <Th>{strings.today.cveTable.status}</Th>
+                  <Th>{strings.today.cveTable.details}</Th>
+                </Tr>
+              </Thead>
+              <Tbody>
+                {!cve.vex.found ? (
+                  <Tr>
+                    <Td colSpan={3}>
+                      <Label color="grey">{strings.enums.vexStatus.not_found}</Label>
+                    </Td>
+                  </Tr>
+                ) : visibleProducts.length === 0 ? (
+                  <Tr>
+                    <Td colSpan={3}>
+                      <Label color="grey">{strings.enums.vexStatus.not_found}</Label>
+                    </Td>
+                  </Tr>
+                ) : (
+                  visibleProducts.map((p, idx) => (
+                    <Tr key={`${p.cpe}-${idx}`}>
+                      <Td dataLabel={strings.today.cveTable.product}>
+                        {'product_id' in p && p.product_id ? (
+                          <Link to={buildHref(`/product/${p.product_id}`)}>{p.name}</Link>
+                        ) : (
+                          p.name
+                        )}{' '}
+                        {p.version}
+                      </Td>
+                      <Td dataLabel={strings.today.cveTable.status}>
+                        <Label color={vexColor(p.status)} isCompact>
+                          {strings.enums.vexStatus[p.status]}
+                        </Label>
+                      </Td>
+                      <Td dataLabel={strings.today.cveTable.details}>
+                        {p.fixed_versions.length > 0 && `Fixed: ${p.fixed_versions.join(', ')} `}
+                        {p.advisories.length > 0 && `(${p.advisories.join(', ')}) `}
+                        {p.justification ?? ''}
+                      </Td>
+                    </Tr>
+                  ))
+                )}
+              </Tbody>
+            </Table>
+            {cve.vex.other_products.length > 0 && (
+              <Button variant="link" isInline onClick={() => setShowOther((s) => !s)}>
+                {showOther ? strings.common.hideOtherProducts : `${strings.common.showAllProducts} (+${cve.vex.other_products.length})`}
+              </Button>
+            )}
+          </StackItem>
+
+          {cve.demos.length > 0 && (
+            <StackItem>
+              <Title headingLevel="h3" size="md">
+                {strings.today.yourWorkloadsHeading}
+              </Title>
+              <Flex spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
+                {cve.demos.map((d) => (
+                  <FlexItem key={d.id}>
+                    <Button
+                      variant="secondary"
+                      component={(props) => <Link {...props} to={buildHref(`/demo/${d.id}`)} />}
+                    >
+                      {d.title}
+                      {d.minutes !== undefined ? ` (${d.minutes} ${strings.common.minutesShort})` : ''}
+                    </Button>
+                  </FlexItem>
+                ))}
+              </Flex>
+            </StackItem>
+          )}
+
+          {showMeta && (
+            <>
+              <StackItem>
+                <OptionalBlocks node={cve as unknown as Record<string, unknown>} />
+              </StackItem>
+              <StackItem>
+                <NodeMetaBar
+                  file={cve.file}
+                  owner={cve.owner}
+                  status={cve.status}
+                  reviewed={cve.reviewed}
+                  stale={cve.stale}
+                />
+              </StackItem>
+            </>
+          )}
+        </Stack>
+      </CardBody>
+    </Card>
+  );
+}
