@@ -1,0 +1,172 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BuiltGraph",
+  "type": "object",
+  "required": [
+    "meta",
+    "vocab",
+    "segments",
+    "audiences",
+    "products",
+    "features",
+    "labs",
+    "hubs",
+    "frameworks",
+    "controls",
+    "regulations",
+    "capabilities",
+    "gaps",
+    "demos",
+    "manual_rules",
+    "tracks",
+    "questions",
+    "topics",
+    "terms",
+    "resources",
+    "cves",
+    "news",
+    "rules",
+    "techniques",
+    "vex"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "built",
+        "commit",
+        "repo_url",
+        "branch"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "string"
+        },
+        "built": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string"
+        },
+        "repo_url": {
+          "type": "string"
+        },
+        "branch": {
+          "type": "string"
+        }
+      }
+    },
+    "vocab": {
+      "type": "object",
+      "required": [
+        "stages",
+        "maturity",
+        "resolution",
+        "intents",
+        "domains",
+        "tags",
+        "components",
+        "link_types"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "stages": {
+          "type": "array"
+        },
+        "maturity": {
+          "type": "array"
+        },
+        "resolution": {
+          "type": "array"
+        },
+        "intents": {
+          "type": "array"
+        },
+        "domains": {
+          "type": "array"
+        },
+        "tags": {
+          "type": "array"
+        },
+        "components": {
+          "type": "array"
+        },
+        "link_types": {
+          "type": "array"
+        }
+      }
+    },
+    "segments": {
+      "type": "object"
+    },
+    "audiences": {
+      "type": "object"
+    },
+    "products": {
+      "type": "object"
+    },
+    "features": {
+      "type": "object"
+    },
+    "labs": {
+      "type": "object"
+    },
+    "hubs": {
+      "type": "object"
+    },
+    "frameworks": {
+      "type": "object"
+    },
+    "controls": {
+      "type": "object"
+    },
+    "regulations": {
+      "type": "object"
+    },
+    "capabilities": {
+      "type": "object"
+    },
+    "gaps": {
+      "type": "object"
+    },
+    "demos": {
+      "type": "object"
+    },
+    "manual_rules": {
+      "type": "object"
+    },
+    "tracks": {
+      "type": "object"
+    },
+    "questions": {
+      "type": "object"
+    },
+    "topics": {
+      "type": "object"
+    },
+    "terms": {
+      "type": "object"
+    },
+    "resources": {
+      "type": "object"
+    },
+    "cves": {
+      "type": "object"
+    },
+    "news": {
+      "type": "object"
+    },
+    "rules": {
+      "type": "object"
+    },
+    "techniques": {
+      "type": "object"
+    },
+    "vex": {
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../../../schemas/news.schema.json
+# Place under: content/pulse/news/<yyyy>/<mm>/<news>.yaml
+title: "" # required: headline (corrected if press got it wrong)
+date: 2026-01-01 # required: YYYY-MM-DD (must match <yyyy>/<mm> folder)
+shelf_life_days: 30 # required: days on Today before moving to topic/search only
+heat: medium # required: high | medium | low
+what_happened: | # required: facts only, with dates
+  ""
+why_customers_care: | # required: why customers raise this
+  ""
+they_will_ask: # required: 2-5 customer questions
+  - ""
+answer_with: # required: at least one of questions or capabilities
+  capabilities: []
+  # questions: []
+talk_track_30s: "" # required: 30-second spoken response
+sources: # required: at least one primary source
+  - "https://example.com/"
+# topics: [] # optional: topic IDs
+# cves: [] # optional: CVE IDs (each needs content/pulse/cves/ + imported/vex/)
+# segments: [] # optional: restrict to specific segments (never cross-industry)
+# audiences: {} # optional: audience-specific framing
+owner: "" # required: GitHub handle
+status: draft # required: draft | reviewed
+# reviewed: 2026-01-01 # required when status is reviewed

@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Components vocabulary",
+  "description": "Affected software components for CVEs (content/_vocab/components.yaml)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "key",
+      "label",
+      "kind"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "key": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "label": {
+        "type": "string",
+        "minLength": 1
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "library",
+          "kernel",
+          "platform"
+        ]
+      },
+      "purl": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

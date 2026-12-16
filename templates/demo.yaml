@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+# Place under: content/proof/<domain>/<demo>.yaml
+title: "" # required: what the audience will see proven
+capabilities: [] # required: capability IDs this proves
+audiences: [] # required: audience IDs
+environment: # required: prerequisites
+  needs: ""
+# lab: "" # optional: lab key from content/learn/labs.yaml
+# setup: [] # optional: commands run before the meeting
+steps: # required: one action per step
+  - say: ""
+    do: ""
+    show: ""
+    expect: ""
+proof: "" # required: one sentence the customer repeats to their boss
+# if_it_fails: [] # optional: known failures and recovery lines
+# cleanup: [] # optional: commands to clean up afterwards
+# evidence: "" # optional: audit artefact produced
+# rehearsed: 2026-01-01 # optional: date run end-to-end by a reviewer (marks as Demo)
+# minutes: 5 # required when rehearsed is set
+# sources: [] # optional: official URLs behind the steps
+owner: "" # required: GitHub handle
+status: draft # required: draft | reviewed
+# reviewed: 2026-01-01 # required when status is reviewed

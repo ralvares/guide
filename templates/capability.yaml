@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+# Place under: content/capabilities/<domain>/<capability>.yaml
+name: "" # required: vendor-neutral capability name
+concept: | # required: 2-4 sentences, plain language, no product names
+  ""
+features: [] # required: feature IDs (<product>/<feature>) in display order
+# hubs: # required once reviewed
+#   - hub: ""
+#     coverage: partial # full | partial
+# outcomes: # required once reviewed (used for executive and manager audiences)
+#   risk: ""
+#   metric: ""
+#   effort: ""
+#   money: ""
+# gaps: [] # optional: gap IDs
+# mitigates: [] # optional: MITRE ATT&CK technique IDs
+# labs: [] # optional: lab keys
+# not_applicable: [] # optional: [{ to, reason }]
+# not_demonstrable: "" # optional: why no live demo is possible
+# sku: {} # optional
+owner: "" # required: GitHub handle
+status: draft # required: draft | reviewed
+# reviewed: 2026-01-01 # required when status is reviewed

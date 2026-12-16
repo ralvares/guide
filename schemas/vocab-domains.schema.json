@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Domains vocabulary",
+  "description": "Sorting domains for capabilities and demos (content/_vocab/domains.yaml)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "key",
+      "label",
+      "description"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "key": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "label": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../schemas/track.schema.json
+# Place under: content/use-cases/<track>/_track.yaml
+name: "" # required: track display name
+quote: "" # required: customer sentence shown on the track tile
+primer: | # required: 1-3 short paragraphs, plain language, no product names
+  ""
+order: 1 # required: default order on the Tracks page
+# featured_for: [] # optional: segment IDs (never cross-industry)
+# question_order: [] # optional: question file slugs in this track
+# gaps: [] # optional: track-level gap IDs
+# labs: [] # optional: track-level lab keys
+# segment_notes: {} # optional: map of segment ID -> note text
+# discovery: [] # optional: [{ ask, listen_for, leads_to }]
+# objections: [] # optional: [{ they_say, reply, audiences }]
+# story: # optional: shown at the top of the prep sheet
+#   headline: ""
+#   today: ""
+#   if_nothing_changes: ""
+#   after: ""
+owner: "" # required: GitHub handle
+status: draft # required: draft | reviewed
+# reviewed: 2026-01-01 # required when status is reviewed

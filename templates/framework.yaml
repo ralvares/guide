@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/framework.schema.json
+# Place under: content/compliance/frameworks/<framework>/_framework.yaml
+name: "" # required: framework name and version
+version: "1.0" # required: quoted version string
+publisher: "" # required: publishing body
+url: "https://example.com/" # required: official page
+aliases: [] # required: search aliases (e.g. [PCI, PCI DSS])
+# scannable_by: [] # optional: Compliance Operator profile names
+# co_annotation: # optional: Compliance Operator rule mapping
+#   name: ""
+#   strip_prefix: ""
+# license_note: "" # optional: licensing note for short control titles
+owner: "" # required: GitHub handle
+status: draft # required: draft | reviewed
+# reviewed: 2026-01-01 # required when status is reviewed

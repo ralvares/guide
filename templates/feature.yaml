@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+# Place under: content/portfolio/<product>/features/<feature>.yaml
+name: "" # required: what the feature does (not the menu name)
+summary: "" # required: one sentence
+stages: [runtime] # required: one or more keys from content/_vocab/stages.yaml
+maturity: verify # required: key from content/_vocab/maturity.yaml
+# since: "4.0" # optional: quoted version string
+docs: "https://docs.redhat.com/" # required: either docs_ref or docs
+# docs_ref: "" # preferred when imported/docs/ catalog exists
+# versions: # optional: quoted versions
+#   ga_in: ""
+#   deprecated_in: ""
+#   removed_in: ""
+# support: "" # optional: platform limits shown in maturity popover
+# sku: # optional: if sold differently from parent product
+#   offerings: []
+owner: "" # required: GitHub handle
+status: draft # required: draft | reviewed
+# reviewed: 2026-01-01 # required when status is reviewed

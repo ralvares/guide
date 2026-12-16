@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../schemas/product.schema.json
+# Place under: content/portfolio/<product>/_product.yaml
+name: "" # required: full product name
+short: "" # required: short label used on chips and tables
+summary: "" # required: 1-2 plain sentences
+# upstream: [] # optional: upstream open source projects
+docs: "https://docs.redhat.com/" # required: official product documentation home
+# vex_match: [] # optional: CPE patterns or VEX product names
+# sku: # optional: how it is sold
+#   offerings: []
+#   sku_ids: []
+#   notes: ""
+owner: "" # required: GitHub handle
+status: draft # required: draft | reviewed
+# reviewed: 2026-01-01 # required when status is reviewed

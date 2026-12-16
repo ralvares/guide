@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../schemas/labs.schema.json
+# Place at: content/learn/labs.yaml
+- key: example-lab # required: kebab-case lab ID
+  title: "" # required: display title
+  url: "https://example.com/" # required: URL where the lab lives
+  level: basic # required: basic | intermediate | advanced
+  # audiences: [] # optional: audience IDs
+  # minutes: 20 # optional: typical time to complete
+  lab_status: wip # required: ready | wip

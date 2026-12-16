@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../../schemas/segment.schema.json
+# Place under: content/people/segments/<segment>.yaml
+name: "" # required: tile title (e.g. "Financial Services")
+hint: "" # required: one line under the title
+# classification: "" # optional: how to classify borderline customers
+# tags: [] # optional: keys from content/_vocab/tags.yaml
+# links: [] # optional: [{ type, title, url }]
+owner: "" # required: GitHub handle of the owner
+status: draft # required: draft | reviewed
+# reviewed: 2026-01-01 # required when status is reviewed

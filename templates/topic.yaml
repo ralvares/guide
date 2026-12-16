@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schemas/topic.schema.json
+# Place under: content/library/topics/<topic>.yaml
+name: "" # required: topic display name
+summary: "" # required: 2-3 sentences
+# questions: [] # optional: standing question IDs (<track>/<question>)
+# capabilities: [] # optional: capability IDs
+owner: "" # required: GitHub handle
+status: draft # required: draft | reviewed
+# reviewed: 2026-01-01 # required when status is reviewed

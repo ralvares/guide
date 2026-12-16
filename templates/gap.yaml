@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../../schemas/gap.schema.json
+# Place under: content/gaps/<gap>.yaml
+name: "" # required: customer need
+statement: "" # required: honest statement of what is true today
+# mitigation: "" # optional: what the portfolio can do instead
+who_does_it: "" # required: partner category or customer's existing tool
+# partners: [] # optional: [{ category, name, url }]
+owner: "" # required: GitHub handle
+status: draft # required: draft | reviewed
+# reviewed: 2026-01-01 # required when status is reviewed

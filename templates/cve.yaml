@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../../../schemas/cve.schema.json
+# Place under: content/pulse/cves/<yyyy>/<CVE-ID>.yaml
+# name: "" # optional: news nickname
+summary: "" # required: one sentence on what an attacker gets
+component: linux-kernel # required: key from content/_vocab/components.yaml
+affected_versions: [] # required: upstream affected version ranges
+# fixed_versions: [] # optional: first fixed upstream versions
+# severity: important # optional: critical | important | moderate | low
+# known_exploited: false # optional: on CISA KEV list
+# demos: [] # optional: walkthrough/demo IDs for customer workloads
+sources: # required: Red Hat CVE page first
+  - "https://access.redhat.com/security/cve/CVE-2026-00000"
+owner: "" # required: GitHub handle
+status: draft # required: draft | reviewed
+# reviewed: 2026-01-01 # required when status is reviewed

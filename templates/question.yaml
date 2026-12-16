@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+# Place under: content/use-cases/<track>/questions/<question>.yaml
+text: "" # required: question in the customer's own words
+answer: "" # required: 1-3 sentences, the default answer
+capabilities: [] # required: ordered list of capability IDs
+intent: what-is-it # required: key from content/_vocab/intents.yaml
+# why_they_ask: "" # optional: pain behind the question
+# say_it_like_this: "" # optional: one sentence in the SA's voice
+# variants: [] # optional: alternative phrasings for search
+# difficulty: basic # optional: basic | intermediate | advanced
+# audiences: {} # optional: rare override per audience ID
+# demo: "" # optional: pinned demo ID
+# segments: [] # optional: restrict to specific segments (never cross-industry)
+# segment_notes: {} # optional: map of segment ID -> note text
+owner: "" # required: GitHub handle
+status: draft # required: draft | reviewed
+# reviewed: 2026-01-01 # required when status is reviewed

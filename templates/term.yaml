@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../../schemas/term.schema.json
+# Place under: content/library/glossary/<letter>/<term>.yaml
+term: "" # required: term highlighted in the app
+# aliases: [] # optional: other spellings, also highlighted
+definition: "" # required: 1-2 plain sentences
+# see_also: [] # optional: other term IDs
+owner: "" # required: GitHub handle
+status: draft # required: draft | reviewed
+# reviewed: 2026-01-01 # required when status is reviewed

@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Pulse Sources",
+  "description": "content/pulse/_sources.yaml",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "name",
+      "url",
+      "kind"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "url": {
+        "type": "string",
+        "format": "uri"
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "rss",
+          "atom",
+          "page"
+        ]
+      }
+    }
+  }
+}

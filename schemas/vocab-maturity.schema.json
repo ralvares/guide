@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Maturity vocabulary",
+  "description": "Feature maturity levels (content/_vocab/maturity.yaml)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "key",
+      "label",
+      "color",
+      "guidance"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "key": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "label": {
+        "type": "string",
+        "minLength": 1
+      },
+      "color": {
+        "type": "string",
+        "enum": [
+          "blue",
+          "teal",
+          "green",
+          "orange",
+          "purple",
+          "red",
+          "orangered",
+          "grey",
+          "yellow"
+        ]
+      },
+      "guidance": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

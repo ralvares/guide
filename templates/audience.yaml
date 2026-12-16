@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../schemas/audience.schema.json
+# Place under: content/people/audiences/<audience>.yaml
+name: "" # required: audience display name
+group: practitioner # required: executive | manager | practitioner
+cares_about: # required: 2-4 bullet lines shown as a reminder
+  - ""
+speak_in: "" # required: how to talk to this audience
+avoid: "" # required: what to avoid in front of this audience
+# first_demo_minutes: 5 # optional: max demo length offered by default
+owner: "" # required: GitHub handle
+status: draft # required: draft | reviewed
+# reviewed: 2026-01-01 # required when status is reviewed

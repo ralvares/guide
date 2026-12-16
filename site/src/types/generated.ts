@@ -1,0 +1,6204 @@
+/* eslint-disable */
+// Auto-generated from schemas/built/*.schema.json by scripts/generate-types.mjs.
+// Do not edit manually.
+
+// Source: schemas/built/capability-page.schema.json
+export interface BuiltCapabilityPage {
+  id: string;
+  file: string;
+  owner: string;
+  status: 'draft' | 'reviewed';
+  reviewed?: string;
+  stale?: boolean;
+  tags?: string[];
+  links?: {
+    type: string;
+    title: string;
+    url: string;
+  }[];
+  name: string;
+  concept: string;
+  features: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    product: string;
+    product_short: string;
+    product_name: string;
+    name: string;
+    summary: string;
+    stages: string[];
+    maturity: string;
+    since?: string;
+    docs_ref?: string;
+    docs?: string;
+    docs_url: string;
+    versions?: {
+      ga_in?: string;
+      deprecated_in?: string;
+      removed_in?: string;
+    };
+    support?: string;
+    sku?: {
+      offerings?: string[];
+      sku_ids?: string[];
+      notes?: string;
+    };
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | {
+          ga_in?: string;
+          deprecated_in?: string;
+          removed_in?: string;
+        }
+      | {
+          offerings?: string[];
+          sku_ids?: string[];
+          notes?: string;
+        }
+      | undefined;
+  }[];
+  outcomes?: {
+    risk: string;
+    metric: string;
+    effort: string;
+    money: string;
+  };
+  hub_details: {
+    id: string;
+    name: string;
+    coverage: 'full' | 'partial';
+    controls: {
+      id: string;
+      framework: string;
+      framework_name: string;
+      key: string;
+      title: string;
+      hub: string;
+      relation: 'equal' | 'subset' | 'superset' | 'intersects';
+      resolution: string;
+      stub?: boolean;
+    }[];
+  }[];
+  gaps: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    name: string;
+    statement: string;
+    mitigation?: string;
+    who_does_it: string;
+    partners?: {
+      category: string;
+      name: string;
+      url: string;
+    }[];
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | {
+          category: string;
+          name: string;
+          url: string;
+        }[]
+      | undefined;
+  }[];
+  labs: {
+    key: string;
+    title: string;
+    url: string;
+    level: 'basic' | 'intermediate' | 'advanced';
+    audiences?: string[];
+    minutes?: number;
+    lab_status: 'ready' | 'wip';
+  }[];
+  demos: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    title: string;
+    capabilities: string[];
+    audiences: string[];
+    environment: {
+      needs: string;
+    };
+    steps: {
+      say: string;
+      do: string;
+      show: string;
+      expect: string;
+    }[];
+    proof: string;
+    lab?: string;
+    lab_info?: {
+      key: string;
+      title: string;
+      url: string;
+      level: 'basic' | 'intermediate' | 'advanced';
+      audiences?: string[];
+      minutes?: number;
+      lab_status: 'ready' | 'wip';
+    };
+    setup?: string[];
+    if_it_fails?: string[];
+    cleanup?: string[];
+    evidence?: string;
+    rehearsed?: string;
+    minutes?: number;
+    sources?: string[];
+    is_demo: boolean;
+    earliest_stage?: string;
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | {
+          needs: string;
+        }
+      | {
+          say: string;
+          do: string;
+          show: string;
+          expect: string;
+        }[]
+      | {
+          key: string;
+          title: string;
+          url: string;
+          level: 'basic' | 'intermediate' | 'advanced';
+          audiences?: string[];
+          minutes?: number;
+          lab_status: 'ready' | 'wip';
+        }
+      | undefined;
+  }[];
+  questions: {
+    id: string;
+    slug: string;
+    track: string;
+    text: string;
+  }[];
+  news: {
+    id: string;
+    title: string;
+    date: string;
+  }[];
+  mitigates_details: {
+    id: string;
+    name: string;
+    tactics: string[];
+    url: string;
+  }[];
+  not_applicable?: {
+    to: string;
+    reason: string;
+  }[];
+  not_demonstrable?: string;
+  sku?: {
+    offerings?: string[];
+    sku_ids?: string[];
+    notes?: string;
+  };
+  /**
+   * This interface was referenced by `BuiltCapabilityPage`'s JSON-Schema definition
+   * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+   */
+  [k: string]:
+    | string
+    | number
+    | boolean
+    | (string | number | boolean)[]
+    | 'draft'
+    | 'reviewed'
+    | string[]
+    | {
+        type: string;
+        title: string;
+        url: string;
+      }[]
+    | {
+        id: string;
+        file: string;
+        owner: string;
+        status: 'draft' | 'reviewed';
+        reviewed?: string;
+        stale?: boolean;
+        tags?: string[];
+        links?: {
+          type: string;
+          title: string;
+          url: string;
+        }[];
+        product: string;
+        product_short: string;
+        product_name: string;
+        name: string;
+        summary: string;
+        stages: string[];
+        maturity: string;
+        since?: string;
+        docs_ref?: string;
+        docs?: string;
+        docs_url: string;
+        versions?: {
+          ga_in?: string;
+          deprecated_in?: string;
+          removed_in?: string;
+        };
+        support?: string;
+        sku?: {
+          offerings?: string[];
+          sku_ids?: string[];
+          notes?: string;
+        };
+        /**
+         * This interface was referenced by `undefined`'s JSON-Schema definition
+         * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+         */
+        [k: string]:
+          | string
+          | number
+          | boolean
+          | (string | number | boolean)[]
+          | 'draft'
+          | 'reviewed'
+          | string[]
+          | {
+              type: string;
+              title: string;
+              url: string;
+            }[]
+          | {
+              ga_in?: string;
+              deprecated_in?: string;
+              removed_in?: string;
+            }
+          | {
+              offerings?: string[];
+              sku_ids?: string[];
+              notes?: string;
+            }
+          | undefined;
+      }[]
+    | {
+        risk: string;
+        metric: string;
+        effort: string;
+        money: string;
+      }
+    | {
+        id: string;
+        name: string;
+        coverage: 'full' | 'partial';
+        controls: {
+          id: string;
+          framework: string;
+          framework_name: string;
+          key: string;
+          title: string;
+          hub: string;
+          relation: 'equal' | 'subset' | 'superset' | 'intersects';
+          resolution: string;
+          stub?: boolean;
+        }[];
+      }[]
+    | {
+        id: string;
+        file: string;
+        owner: string;
+        status: 'draft' | 'reviewed';
+        reviewed?: string;
+        stale?: boolean;
+        tags?: string[];
+        links?: {
+          type: string;
+          title: string;
+          url: string;
+        }[];
+        name: string;
+        statement: string;
+        mitigation?: string;
+        who_does_it: string;
+        partners?: {
+          category: string;
+          name: string;
+          url: string;
+        }[];
+        /**
+         * This interface was referenced by `undefined`'s JSON-Schema definition
+         * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+         */
+        [k: string]:
+          | string
+          | number
+          | boolean
+          | (string | number | boolean)[]
+          | 'draft'
+          | 'reviewed'
+          | string[]
+          | {
+              type: string;
+              title: string;
+              url: string;
+            }[]
+          | {
+              category: string;
+              name: string;
+              url: string;
+            }[]
+          | undefined;
+      }[]
+    | {
+        key: string;
+        title: string;
+        url: string;
+        level: 'basic' | 'intermediate' | 'advanced';
+        audiences?: string[];
+        minutes?: number;
+        lab_status: 'ready' | 'wip';
+      }[]
+    | {
+        id: string;
+        file: string;
+        owner: string;
+        status: 'draft' | 'reviewed';
+        reviewed?: string;
+        stale?: boolean;
+        tags?: string[];
+        links?: {
+          type: string;
+          title: string;
+          url: string;
+        }[];
+        title: string;
+        capabilities: string[];
+        audiences: string[];
+        environment: {
+          needs: string;
+        };
+        steps: {
+          say: string;
+          do: string;
+          show: string;
+          expect: string;
+        }[];
+        proof: string;
+        lab?: string;
+        lab_info?: {
+          key: string;
+          title: string;
+          url: string;
+          level: 'basic' | 'intermediate' | 'advanced';
+          audiences?: string[];
+          minutes?: number;
+          lab_status: 'ready' | 'wip';
+        };
+        setup?: string[];
+        if_it_fails?: string[];
+        cleanup?: string[];
+        evidence?: string;
+        rehearsed?: string;
+        minutes?: number;
+        sources?: string[];
+        is_demo: boolean;
+        earliest_stage?: string;
+        /**
+         * This interface was referenced by `undefined`'s JSON-Schema definition
+         * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+         */
+        [k: string]:
+          | string
+          | number
+          | boolean
+          | (string | number | boolean)[]
+          | 'draft'
+          | 'reviewed'
+          | string[]
+          | {
+              type: string;
+              title: string;
+              url: string;
+            }[]
+          | {
+              needs: string;
+            }
+          | {
+              say: string;
+              do: string;
+              show: string;
+              expect: string;
+            }[]
+          | {
+              key: string;
+              title: string;
+              url: string;
+              level: 'basic' | 'intermediate' | 'advanced';
+              audiences?: string[];
+              minutes?: number;
+              lab_status: 'ready' | 'wip';
+            }
+          | undefined;
+      }[]
+    | {
+        id: string;
+        slug: string;
+        track: string;
+        text: string;
+      }[]
+    | {
+        id: string;
+        title: string;
+        date: string;
+      }[]
+    | {
+        id: string;
+        name: string;
+        tactics: string[];
+        url: string;
+      }[]
+    | {
+        to: string;
+        reason: string;
+      }[]
+    | {
+        offerings?: string[];
+        sku_ids?: string[];
+        notes?: string;
+      }
+    | undefined;
+}
+
+// Source: schemas/built/catalog.schema.json
+export interface BuiltCatalog {
+  vocab: {
+    stages: {
+      key: string;
+      label: string;
+      description: string;
+    }[];
+    maturity: {
+      key: string;
+      label: string;
+      color: string;
+      guidance: string;
+    }[];
+    resolution: {
+      key: string;
+      label: string;
+      description: string;
+    }[];
+    intents: {
+      key: string;
+      label: string;
+      description: string;
+    }[];
+    domains: {
+      key: string;
+      label: string;
+      description: string;
+    }[];
+    tags: {
+      key: string;
+      label: string;
+    }[];
+    components: {
+      key: string;
+      label: string;
+      kind: 'library' | 'kernel' | 'platform';
+      purl?: string;
+    }[];
+    link_types: {
+      key: string;
+      label: string;
+      icon: string;
+    }[];
+  };
+  segments: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    name: string;
+    hint: string;
+    classification?: string;
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | undefined;
+  }[];
+  audiences: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    name: string;
+    group: 'executive' | 'manager' | 'practitioner';
+    cares_about: string[];
+    speak_in: string;
+    avoid: string;
+    first_demo_minutes?: number;
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | 'executive'
+      | 'manager'
+      | 'practitioner'
+      | undefined;
+  }[];
+  tracks: {
+    id: string;
+    name: string;
+    quote: string;
+    order: number;
+    featured_for?: string[];
+    question_count: number;
+  }[];
+  frameworks: {
+    id: string;
+    name: string;
+    version: string;
+    publisher: string;
+    url: string;
+    aliases: string[];
+    scannable_by?: string[];
+    control_count: number;
+  }[];
+  regulations: {
+    id: string;
+    region: string;
+    name: string;
+    aliases?: string[];
+    countries?: string[];
+    segments: string[];
+    resolution: string;
+    in_force?: string;
+    url: string;
+  }[];
+  topics: {
+    id: string;
+    name: string;
+    summary: string;
+  }[];
+  counts: {
+    today: number;
+    tracks: number;
+    frameworks: number;
+    glossary: number;
+    resources: number;
+  };
+}
+
+// Source: schemas/built/cve-page.schema.json
+export interface BuiltCvePage {
+  id: string;
+  file: string;
+  owner: string;
+  status: 'draft' | 'reviewed';
+  reviewed?: string;
+  stale?: boolean;
+  tags?: string[];
+  links?: {
+    type: string;
+    title: string;
+    url: string;
+  }[];
+  name?: string;
+  summary: string;
+  component: string;
+  component_label: string;
+  component_kind: 'library' | 'kernel' | 'platform';
+  affected_versions: string[];
+  fixed_versions?: string[];
+  severity?: 'critical' | 'important' | 'moderate' | 'low';
+  known_exploited?: boolean;
+  sources: string[];
+  vex: {
+    found: boolean;
+    updated: string;
+    url: string;
+    matched_products: {
+      name: string;
+      cpe: string;
+      version: string;
+      status: 'fixed' | 'known_affected' | 'known_not_affected' | 'under_investigation';
+      fixed_versions: string[];
+      advisories: string[];
+      justification?: string;
+      product_id?: string;
+      product_short?: string;
+    }[];
+    other_products: {
+      name: string;
+      cpe: string;
+      version: string;
+      status: 'fixed' | 'known_affected' | 'known_not_affected' | 'under_investigation';
+      fixed_versions: string[];
+      advisories: string[];
+      justification?: string;
+    }[];
+  };
+  demos: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    title: string;
+    capabilities: string[];
+    audiences: string[];
+    environment: {
+      needs: string;
+    };
+    steps: {
+      say: string;
+      do: string;
+      show: string;
+      expect: string;
+    }[];
+    proof: string;
+    lab?: string;
+    lab_info?: {
+      key: string;
+      title: string;
+      url: string;
+      level: 'basic' | 'intermediate' | 'advanced';
+      audiences?: string[];
+      minutes?: number;
+      lab_status: 'ready' | 'wip';
+    };
+    setup?: string[];
+    if_it_fails?: string[];
+    cleanup?: string[];
+    evidence?: string;
+    rehearsed?: string;
+    minutes?: number;
+    sources?: string[];
+    is_demo: boolean;
+    earliest_stage?: string;
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | {
+          needs: string;
+        }
+      | {
+          say: string;
+          do: string;
+          show: string;
+          expect: string;
+        }[]
+      | {
+          key: string;
+          title: string;
+          url: string;
+          level: 'basic' | 'intermediate' | 'advanced';
+          audiences?: string[];
+          minutes?: number;
+          lab_status: 'ready' | 'wip';
+        }
+      | undefined;
+  }[];
+  news: {
+    id: string;
+    title: string;
+    date: string;
+  }[];
+  /**
+   * This interface was referenced by `BuiltCvePage`'s JSON-Schema definition
+   * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+   */
+  [k: string]:
+    | string
+    | number
+    | boolean
+    | (string | number | boolean)[]
+    | 'draft'
+    | 'reviewed'
+    | string[]
+    | {
+        type: string;
+        title: string;
+        url: string;
+      }[]
+    | 'library'
+    | 'kernel'
+    | 'platform'
+    | 'critical'
+    | 'important'
+    | 'moderate'
+    | 'low'
+    | {
+        found: boolean;
+        updated: string;
+        url: string;
+        matched_products: {
+          name: string;
+          cpe: string;
+          version: string;
+          status: 'fixed' | 'known_affected' | 'known_not_affected' | 'under_investigation';
+          fixed_versions: string[];
+          advisories: string[];
+          justification?: string;
+          product_id?: string;
+          product_short?: string;
+        }[];
+        other_products: {
+          name: string;
+          cpe: string;
+          version: string;
+          status: 'fixed' | 'known_affected' | 'known_not_affected' | 'under_investigation';
+          fixed_versions: string[];
+          advisories: string[];
+          justification?: string;
+        }[];
+      }
+    | {
+        id: string;
+        file: string;
+        owner: string;
+        status: 'draft' | 'reviewed';
+        reviewed?: string;
+        stale?: boolean;
+        tags?: string[];
+        links?: {
+          type: string;
+          title: string;
+          url: string;
+        }[];
+        title: string;
+        capabilities: string[];
+        audiences: string[];
+        environment: {
+          needs: string;
+        };
+        steps: {
+          say: string;
+          do: string;
+          show: string;
+          expect: string;
+        }[];
+        proof: string;
+        lab?: string;
+        lab_info?: {
+          key: string;
+          title: string;
+          url: string;
+          level: 'basic' | 'intermediate' | 'advanced';
+          audiences?: string[];
+          minutes?: number;
+          lab_status: 'ready' | 'wip';
+        };
+        setup?: string[];
+        if_it_fails?: string[];
+        cleanup?: string[];
+        evidence?: string;
+        rehearsed?: string;
+        minutes?: number;
+        sources?: string[];
+        is_demo: boolean;
+        earliest_stage?: string;
+        /**
+         * This interface was referenced by `undefined`'s JSON-Schema definition
+         * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+         */
+        [k: string]:
+          | string
+          | number
+          | boolean
+          | (string | number | boolean)[]
+          | 'draft'
+          | 'reviewed'
+          | string[]
+          | {
+              type: string;
+              title: string;
+              url: string;
+            }[]
+          | {
+              needs: string;
+            }
+          | {
+              say: string;
+              do: string;
+              show: string;
+              expect: string;
+            }[]
+          | {
+              key: string;
+              title: string;
+              url: string;
+              level: 'basic' | 'intermediate' | 'advanced';
+              audiences?: string[];
+              minutes?: number;
+              lab_status: 'ready' | 'wip';
+            }
+          | undefined;
+      }[]
+    | {
+        id: string;
+        title: string;
+        date: string;
+      }[]
+    | undefined;
+}
+
+// Source: schemas/built/demo-page.schema.json
+export interface BuiltDemoPage {
+  id: string;
+  file: string;
+  owner: string;
+  status: 'draft' | 'reviewed';
+  reviewed?: string;
+  stale?: boolean;
+  tags?: string[];
+  links?: {
+    type: string;
+    title: string;
+    url: string;
+  }[];
+  title: string;
+  capabilities: string[];
+  audiences: string[];
+  environment: {
+    needs: string;
+  };
+  steps: {
+    say: string;
+    do: string;
+    show: string;
+    expect: string;
+  }[];
+  proof: string;
+  lab?: string;
+  lab_info?: {
+    key: string;
+    title: string;
+    url: string;
+    level: 'basic' | 'intermediate' | 'advanced';
+    audiences?: string[];
+    minutes?: number;
+    lab_status: 'ready' | 'wip';
+  };
+  setup?: string[];
+  if_it_fails?: string[];
+  cleanup?: string[];
+  evidence?: string;
+  rehearsed?: string;
+  minutes?: number;
+  sources?: string[];
+  is_demo: boolean;
+  earliest_stage?: string;
+  /**
+   * This interface was referenced by `BuiltDemoPage`'s JSON-Schema definition
+   * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+   */
+  [k: string]:
+    | string
+    | number
+    | boolean
+    | (string | number | boolean)[]
+    | 'draft'
+    | 'reviewed'
+    | string[]
+    | {
+        type: string;
+        title: string;
+        url: string;
+      }[]
+    | {
+        needs: string;
+      }
+    | {
+        say: string;
+        do: string;
+        show: string;
+        expect: string;
+      }[]
+    | {
+        key: string;
+        title: string;
+        url: string;
+        level: 'basic' | 'intermediate' | 'advanced';
+        audiences?: string[];
+        minutes?: number;
+        lab_status: 'ready' | 'wip';
+      }
+    | undefined;
+}
+
+// Source: schemas/built/framework-page.schema.json
+export interface BuiltFrameworkPage {
+  id: string;
+  file: string;
+  owner: string;
+  status: 'draft' | 'reviewed';
+  reviewed?: string;
+  stale?: boolean;
+  tags?: string[];
+  links?: {
+    type: string;
+    title: string;
+    url: string;
+  }[];
+  name: string;
+  version: string;
+  publisher: string;
+  url: string;
+  aliases: string[];
+  scannable_by?: string[];
+  license_note?: string;
+  controls: {
+    id: string;
+    key: string;
+    title: string;
+    hub: string;
+    hub_name: string;
+    relation: 'equal' | 'subset' | 'superset' | 'intersects';
+    resolution: string;
+    stub?: boolean;
+    other_controls: {
+      id: string;
+      framework: string;
+      framework_name: string;
+      key: string;
+      title: string;
+      hub: string;
+      relation: 'equal' | 'subset' | 'superset' | 'intersects';
+      resolution: string;
+      stub?: boolean;
+    }[];
+    regulations: {
+      id: string;
+      file: string;
+      owner: string;
+      status: 'draft' | 'reviewed';
+      reviewed?: string;
+      stale?: boolean;
+      tags?: string[];
+      links?: {
+        type: string;
+        title: string;
+        url: string;
+      }[];
+      region: string;
+      name: string;
+      aliases?: string[];
+      countries?: string[];
+      segments: string[];
+      hubs: string[];
+      resolution: string;
+      in_force?: string;
+      url: string;
+      /**
+       * This interface was referenced by `undefined`'s JSON-Schema definition
+       * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+       */
+      [k: string]:
+        | string
+        | number
+        | boolean
+        | (string | number | boolean)[]
+        | 'draft'
+        | 'reviewed'
+        | string[]
+        | {
+            type: string;
+            title: string;
+            url: string;
+          }[]
+        | undefined;
+    }[];
+    rules: {
+      name: string;
+      title: string;
+      severity: string;
+      manual: boolean;
+      remediation: boolean;
+      profiles: string[];
+      manual_resolution?: {
+        resolution: string;
+        capability?: string;
+        note: string;
+      };
+    }[];
+    capabilities: {
+      id: string;
+      name: string;
+      coverage: 'full' | 'partial';
+    }[];
+    questions: {
+      id: string;
+      slug: string;
+      track: string;
+      text: string;
+    }[];
+  }[];
+  /**
+   * This interface was referenced by `BuiltFrameworkPage`'s JSON-Schema definition
+   * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+   */
+  [k: string]:
+    | string
+    | number
+    | boolean
+    | (string | number | boolean)[]
+    | 'draft'
+    | 'reviewed'
+    | string[]
+    | {
+        type: string;
+        title: string;
+        url: string;
+      }[]
+    | {
+        id: string;
+        key: string;
+        title: string;
+        hub: string;
+        hub_name: string;
+        relation: 'equal' | 'subset' | 'superset' | 'intersects';
+        resolution: string;
+        stub?: boolean;
+        other_controls: {
+          id: string;
+          framework: string;
+          framework_name: string;
+          key: string;
+          title: string;
+          hub: string;
+          relation: 'equal' | 'subset' | 'superset' | 'intersects';
+          resolution: string;
+          stub?: boolean;
+        }[];
+        regulations: {
+          id: string;
+          file: string;
+          owner: string;
+          status: 'draft' | 'reviewed';
+          reviewed?: string;
+          stale?: boolean;
+          tags?: string[];
+          links?: {
+            type: string;
+            title: string;
+            url: string;
+          }[];
+          region: string;
+          name: string;
+          aliases?: string[];
+          countries?: string[];
+          segments: string[];
+          hubs: string[];
+          resolution: string;
+          in_force?: string;
+          url: string;
+          /**
+           * This interface was referenced by `undefined`'s JSON-Schema definition
+           * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+           */
+          [k: string]:
+            | string
+            | number
+            | boolean
+            | (string | number | boolean)[]
+            | 'draft'
+            | 'reviewed'
+            | string[]
+            | {
+                type: string;
+                title: string;
+                url: string;
+              }[]
+            | undefined;
+        }[];
+        rules: {
+          name: string;
+          title: string;
+          severity: string;
+          manual: boolean;
+          remediation: boolean;
+          profiles: string[];
+          manual_resolution?: {
+            resolution: string;
+            capability?: string;
+            note: string;
+          };
+        }[];
+        capabilities: {
+          id: string;
+          name: string;
+          coverage: 'full' | 'partial';
+        }[];
+        questions: {
+          id: string;
+          slug: string;
+          track: string;
+          text: string;
+        }[];
+      }[]
+    | undefined;
+}
+
+// Source: schemas/built/glossary-page.schema.json
+export interface BuiltGlossary {
+  terms: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    term: string;
+    aliases?: string[];
+    definition: string;
+    see_also?: string[];
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | undefined;
+  }[];
+}
+
+// Source: schemas/built/graph.schema.json
+export interface BuiltGraph {
+  meta: {
+    schema_version: string;
+    built: string;
+    commit: string;
+    repo_url: string;
+    branch: string;
+  };
+  vocab: {
+    stages: unknown[];
+    maturity: unknown[];
+    resolution: unknown[];
+    intents: unknown[];
+    domains: unknown[];
+    tags: unknown[];
+    components: unknown[];
+    link_types: unknown[];
+  };
+  segments: {};
+  audiences: {};
+  products: {};
+  features: {};
+  labs: {};
+  hubs: {};
+  frameworks: {};
+  controls: {};
+  regulations: {};
+  capabilities: {};
+  gaps: {};
+  demos: {};
+  manual_rules: {};
+  tracks: {};
+  questions: {};
+  topics: {};
+  terms: {};
+  resources: {};
+  cves: {};
+  news: {};
+  rules: {};
+  techniques: {};
+  vex: {};
+}
+
+// Source: schemas/built/markdown-page.schema.json
+export interface BuiltMarkdownPage {
+  title: string;
+  file: string;
+  markdown: string;
+}
+
+// Source: schemas/built/meta.schema.json
+export interface BuiltMeta {
+  schema_version: string;
+  built: string;
+  commit: string;
+  repo_url: string;
+  branch: string;
+  counts: {
+    [k: string]: number;
+  };
+  data_size_bytes: number;
+}
+
+// Source: schemas/built/news-page.schema.json
+export interface BuiltNewsPage {
+  id: string;
+  file: string;
+  owner: string;
+  status: 'draft' | 'reviewed';
+  reviewed?: string;
+  stale?: boolean;
+  tags?: string[];
+  links?: {
+    type: string;
+    title: string;
+    url: string;
+  }[];
+  title: string;
+  date: string;
+  shelf_life_days: number;
+  heat: 'high' | 'medium' | 'low';
+  what_happened: string;
+  why_customers_care: string;
+  they_will_ask: string[];
+  talk_track_30s: string;
+  sources: string[];
+  topics?: string[];
+  cves?: string[];
+  segments?: string[];
+  audiences?: {
+    [k: string]: string;
+  };
+  questions: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    slug: string;
+    track: string;
+    text: string;
+    answer: string;
+    capabilities: string[];
+    capability_details: {
+      id: string;
+      file: string;
+      owner: string;
+      status: 'draft' | 'reviewed';
+      reviewed?: string;
+      stale?: boolean;
+      tags?: string[];
+      links?: {
+        type: string;
+        title: string;
+        url: string;
+      }[];
+      name: string;
+      concept: string;
+      features: string[];
+      hubs?: {
+        hub: string;
+        coverage: 'full' | 'partial';
+      }[];
+      outcomes?: {
+        risk: string;
+        metric: string;
+        effort: string;
+        money: string;
+      };
+      gaps?: string[];
+      mitigates?: string[];
+      labs?: string[];
+      not_applicable?: {
+        to: string;
+        reason: string;
+      }[];
+      not_demonstrable?: string;
+      sku?: {
+        offerings?: string[];
+        sku_ids?: string[];
+        notes?: string;
+      };
+      /**
+       * This interface was referenced by `undefined`'s JSON-Schema definition
+       * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+       */
+      [k: string]:
+        | string
+        | number
+        | boolean
+        | (string | number | boolean)[]
+        | 'draft'
+        | 'reviewed'
+        | string[]
+        | {
+            type: string;
+            title: string;
+            url: string;
+          }[]
+        | {
+            hub: string;
+            coverage: 'full' | 'partial';
+          }[]
+        | {
+            risk: string;
+            metric: string;
+            effort: string;
+            money: string;
+          }
+        | {
+            to: string;
+            reason: string;
+          }[]
+        | {
+            offerings?: string[];
+            sku_ids?: string[];
+            notes?: string;
+          }
+        | undefined;
+    }[];
+    intent: string;
+    why_they_ask?: string;
+    say_it_like_this?: string;
+    variants?: string[];
+    difficulty?: 'basic' | 'intermediate' | 'advanced';
+    audiences?: {
+      [k: string]: string;
+    };
+    demo?: string;
+    segments?: string[];
+    segment_notes?: {
+      [k: string]: string;
+    };
+    features: {
+      id: string;
+      file: string;
+      owner: string;
+      status: 'draft' | 'reviewed';
+      reviewed?: string;
+      stale?: boolean;
+      tags?: string[];
+      links?: {
+        type: string;
+        title: string;
+        url: string;
+      }[];
+      product: string;
+      product_short: string;
+      product_name: string;
+      name: string;
+      summary: string;
+      stages: string[];
+      maturity: string;
+      since?: string;
+      docs_ref?: string;
+      docs?: string;
+      docs_url: string;
+      versions?: {
+        ga_in?: string;
+        deprecated_in?: string;
+        removed_in?: string;
+      };
+      support?: string;
+      sku?: {
+        offerings?: string[];
+        sku_ids?: string[];
+        notes?: string;
+      };
+      /**
+       * This interface was referenced by `undefined`'s JSON-Schema definition
+       * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+       */
+      [k: string]:
+        | string
+        | number
+        | boolean
+        | (string | number | boolean)[]
+        | 'draft'
+        | 'reviewed'
+        | string[]
+        | {
+            type: string;
+            title: string;
+            url: string;
+          }[]
+        | {
+            ga_in?: string;
+            deprecated_in?: string;
+            removed_in?: string;
+          }
+        | {
+            offerings?: string[];
+            sku_ids?: string[];
+            notes?: string;
+          }
+        | undefined;
+    }[];
+    stages: string[];
+    controls: {
+      id: string;
+      framework: string;
+      framework_name: string;
+      key: string;
+      title: string;
+      hub: string;
+      relation: 'equal' | 'subset' | 'superset' | 'intersects';
+      resolution: string;
+      stub?: boolean;
+    }[];
+    demos: {
+      id: string;
+      file: string;
+      owner: string;
+      status: 'draft' | 'reviewed';
+      reviewed?: string;
+      stale?: boolean;
+      tags?: string[];
+      links?: {
+        type: string;
+        title: string;
+        url: string;
+      }[];
+      title: string;
+      capabilities: string[];
+      audiences: string[];
+      environment: {
+        needs: string;
+      };
+      steps: {
+        say: string;
+        do: string;
+        show: string;
+        expect: string;
+      }[];
+      proof: string;
+      lab?: string;
+      lab_info?: {
+        key: string;
+        title: string;
+        url: string;
+        level: 'basic' | 'intermediate' | 'advanced';
+        audiences?: string[];
+        minutes?: number;
+        lab_status: 'ready' | 'wip';
+      };
+      setup?: string[];
+      if_it_fails?: string[];
+      cleanup?: string[];
+      evidence?: string;
+      rehearsed?: string;
+      minutes?: number;
+      sources?: string[];
+      is_demo: boolean;
+      earliest_stage?: string;
+      /**
+       * This interface was referenced by `undefined`'s JSON-Schema definition
+       * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+       */
+      [k: string]:
+        | string
+        | number
+        | boolean
+        | (string | number | boolean)[]
+        | 'draft'
+        | 'reviewed'
+        | string[]
+        | {
+            type: string;
+            title: string;
+            url: string;
+          }[]
+        | {
+            needs: string;
+          }
+        | {
+            say: string;
+            do: string;
+            show: string;
+            expect: string;
+          }[]
+        | {
+            key: string;
+            title: string;
+            url: string;
+            level: 'basic' | 'intermediate' | 'advanced';
+            audiences?: string[];
+            minutes?: number;
+            lab_status: 'ready' | 'wip';
+          }
+        | undefined;
+    }[];
+    labs: {
+      key: string;
+      title: string;
+      url: string;
+      level: 'basic' | 'intermediate' | 'advanced';
+      audiences?: string[];
+      minutes?: number;
+      lab_status: 'ready' | 'wip';
+    }[];
+    gaps: {
+      id: string;
+      file: string;
+      owner: string;
+      status: 'draft' | 'reviewed';
+      reviewed?: string;
+      stale?: boolean;
+      tags?: string[];
+      links?: {
+        type: string;
+        title: string;
+        url: string;
+      }[];
+      name: string;
+      statement: string;
+      mitigation?: string;
+      who_does_it: string;
+      partners?: {
+        category: string;
+        name: string;
+        url: string;
+      }[];
+      /**
+       * This interface was referenced by `undefined`'s JSON-Schema definition
+       * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+       */
+      [k: string]:
+        | string
+        | number
+        | boolean
+        | (string | number | boolean)[]
+        | 'draft'
+        | 'reviewed'
+        | string[]
+        | {
+            type: string;
+            title: string;
+            url: string;
+          }[]
+        | {
+            category: string;
+            name: string;
+            url: string;
+          }[]
+        | undefined;
+    }[];
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | {
+          id: string;
+          file: string;
+          owner: string;
+          status: 'draft' | 'reviewed';
+          reviewed?: string;
+          stale?: boolean;
+          tags?: string[];
+          links?: {
+            type: string;
+            title: string;
+            url: string;
+          }[];
+          name: string;
+          concept: string;
+          features: string[];
+          hubs?: {
+            hub: string;
+            coverage: 'full' | 'partial';
+          }[];
+          outcomes?: {
+            risk: string;
+            metric: string;
+            effort: string;
+            money: string;
+          };
+          gaps?: string[];
+          mitigates?: string[];
+          labs?: string[];
+          not_applicable?: {
+            to: string;
+            reason: string;
+          }[];
+          not_demonstrable?: string;
+          sku?: {
+            offerings?: string[];
+            sku_ids?: string[];
+            notes?: string;
+          };
+          /**
+           * This interface was referenced by `undefined`'s JSON-Schema definition
+           * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+           */
+          [k: string]:
+            | string
+            | number
+            | boolean
+            | (string | number | boolean)[]
+            | 'draft'
+            | 'reviewed'
+            | string[]
+            | {
+                type: string;
+                title: string;
+                url: string;
+              }[]
+            | {
+                hub: string;
+                coverage: 'full' | 'partial';
+              }[]
+            | {
+                risk: string;
+                metric: string;
+                effort: string;
+                money: string;
+              }
+            | {
+                to: string;
+                reason: string;
+              }[]
+            | {
+                offerings?: string[];
+                sku_ids?: string[];
+                notes?: string;
+              }
+            | undefined;
+        }[]
+      | 'basic'
+      | 'intermediate'
+      | 'advanced'
+      | {
+          [k: string]: string;
+        }
+      | {
+          id: string;
+          file: string;
+          owner: string;
+          status: 'draft' | 'reviewed';
+          reviewed?: string;
+          stale?: boolean;
+          tags?: string[];
+          links?: {
+            type: string;
+            title: string;
+            url: string;
+          }[];
+          product: string;
+          product_short: string;
+          product_name: string;
+          name: string;
+          summary: string;
+          stages: string[];
+          maturity: string;
+          since?: string;
+          docs_ref?: string;
+          docs?: string;
+          docs_url: string;
+          versions?: {
+            ga_in?: string;
+            deprecated_in?: string;
+            removed_in?: string;
+          };
+          support?: string;
+          sku?: {
+            offerings?: string[];
+            sku_ids?: string[];
+            notes?: string;
+          };
+          /**
+           * This interface was referenced by `undefined`'s JSON-Schema definition
+           * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+           */
+          [k: string]:
+            | string
+            | number
+            | boolean
+            | (string | number | boolean)[]
+            | 'draft'
+            | 'reviewed'
+            | string[]
+            | {
+                type: string;
+                title: string;
+                url: string;
+              }[]
+            | {
+                ga_in?: string;
+                deprecated_in?: string;
+                removed_in?: string;
+              }
+            | {
+                offerings?: string[];
+                sku_ids?: string[];
+                notes?: string;
+              }
+            | undefined;
+        }[]
+      | {
+          id: string;
+          framework: string;
+          framework_name: string;
+          key: string;
+          title: string;
+          hub: string;
+          relation: 'equal' | 'subset' | 'superset' | 'intersects';
+          resolution: string;
+          stub?: boolean;
+        }[]
+      | {
+          id: string;
+          file: string;
+          owner: string;
+          status: 'draft' | 'reviewed';
+          reviewed?: string;
+          stale?: boolean;
+          tags?: string[];
+          links?: {
+            type: string;
+            title: string;
+            url: string;
+          }[];
+          title: string;
+          capabilities: string[];
+          audiences: string[];
+          environment: {
+            needs: string;
+          };
+          steps: {
+            say: string;
+            do: string;
+            show: string;
+            expect: string;
+          }[];
+          proof: string;
+          lab?: string;
+          lab_info?: {
+            key: string;
+            title: string;
+            url: string;
+            level: 'basic' | 'intermediate' | 'advanced';
+            audiences?: string[];
+            minutes?: number;
+            lab_status: 'ready' | 'wip';
+          };
+          setup?: string[];
+          if_it_fails?: string[];
+          cleanup?: string[];
+          evidence?: string;
+          rehearsed?: string;
+          minutes?: number;
+          sources?: string[];
+          is_demo: boolean;
+          earliest_stage?: string;
+          /**
+           * This interface was referenced by `undefined`'s JSON-Schema definition
+           * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+           */
+          [k: string]:
+            | string
+            | number
+            | boolean
+            | (string | number | boolean)[]
+            | 'draft'
+            | 'reviewed'
+            | string[]
+            | {
+                type: string;
+                title: string;
+                url: string;
+              }[]
+            | {
+                needs: string;
+              }
+            | {
+                say: string;
+                do: string;
+                show: string;
+                expect: string;
+              }[]
+            | {
+                key: string;
+                title: string;
+                url: string;
+                level: 'basic' | 'intermediate' | 'advanced';
+                audiences?: string[];
+                minutes?: number;
+                lab_status: 'ready' | 'wip';
+              }
+            | undefined;
+        }[]
+      | {
+          key: string;
+          title: string;
+          url: string;
+          level: 'basic' | 'intermediate' | 'advanced';
+          audiences?: string[];
+          minutes?: number;
+          lab_status: 'ready' | 'wip';
+        }[]
+      | {
+          id: string;
+          file: string;
+          owner: string;
+          status: 'draft' | 'reviewed';
+          reviewed?: string;
+          stale?: boolean;
+          tags?: string[];
+          links?: {
+            type: string;
+            title: string;
+            url: string;
+          }[];
+          name: string;
+          statement: string;
+          mitigation?: string;
+          who_does_it: string;
+          partners?: {
+            category: string;
+            name: string;
+            url: string;
+          }[];
+          /**
+           * This interface was referenced by `undefined`'s JSON-Schema definition
+           * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+           */
+          [k: string]:
+            | string
+            | number
+            | boolean
+            | (string | number | boolean)[]
+            | 'draft'
+            | 'reviewed'
+            | string[]
+            | {
+                type: string;
+                title: string;
+                url: string;
+              }[]
+            | {
+                category: string;
+                name: string;
+                url: string;
+              }[]
+            | undefined;
+        }[]
+      | undefined;
+  }[];
+  capabilities: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    name: string;
+    concept: string;
+    features: string[];
+    hubs?: {
+      hub: string;
+      coverage: 'full' | 'partial';
+    }[];
+    outcomes?: {
+      risk: string;
+      metric: string;
+      effort: string;
+      money: string;
+    };
+    gaps?: string[];
+    mitigates?: string[];
+    labs?: string[];
+    not_applicable?: {
+      to: string;
+      reason: string;
+    }[];
+    not_demonstrable?: string;
+    sku?: {
+      offerings?: string[];
+      sku_ids?: string[];
+      notes?: string;
+    };
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | {
+          hub: string;
+          coverage: 'full' | 'partial';
+        }[]
+      | {
+          risk: string;
+          metric: string;
+          effort: string;
+          money: string;
+        }
+      | {
+          to: string;
+          reason: string;
+        }[]
+      | {
+          offerings?: string[];
+          sku_ids?: string[];
+          notes?: string;
+        }
+      | undefined;
+  }[];
+  cve_cards: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    name?: string;
+    summary: string;
+    component: string;
+    component_label: string;
+    component_kind: 'library' | 'kernel' | 'platform';
+    affected_versions: string[];
+    fixed_versions?: string[];
+    severity?: 'critical' | 'important' | 'moderate' | 'low';
+    known_exploited?: boolean;
+    sources: string[];
+    vex: {
+      found: boolean;
+      updated: string;
+      url: string;
+      matched_products: {
+        name: string;
+        cpe: string;
+        version: string;
+        status: 'fixed' | 'known_affected' | 'known_not_affected' | 'under_investigation';
+        fixed_versions: string[];
+        advisories: string[];
+        justification?: string;
+        product_id?: string;
+        product_short?: string;
+      }[];
+      other_products: {
+        name: string;
+        cpe: string;
+        version: string;
+        status: 'fixed' | 'known_affected' | 'known_not_affected' | 'under_investigation';
+        fixed_versions: string[];
+        advisories: string[];
+        justification?: string;
+      }[];
+    };
+    demos: {
+      id: string;
+      file: string;
+      owner: string;
+      status: 'draft' | 'reviewed';
+      reviewed?: string;
+      stale?: boolean;
+      tags?: string[];
+      links?: {
+        type: string;
+        title: string;
+        url: string;
+      }[];
+      title: string;
+      capabilities: string[];
+      audiences: string[];
+      environment: {
+        needs: string;
+      };
+      steps: {
+        say: string;
+        do: string;
+        show: string;
+        expect: string;
+      }[];
+      proof: string;
+      lab?: string;
+      lab_info?: {
+        key: string;
+        title: string;
+        url: string;
+        level: 'basic' | 'intermediate' | 'advanced';
+        audiences?: string[];
+        minutes?: number;
+        lab_status: 'ready' | 'wip';
+      };
+      setup?: string[];
+      if_it_fails?: string[];
+      cleanup?: string[];
+      evidence?: string;
+      rehearsed?: string;
+      minutes?: number;
+      sources?: string[];
+      is_demo: boolean;
+      earliest_stage?: string;
+      /**
+       * This interface was referenced by `undefined`'s JSON-Schema definition
+       * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+       */
+      [k: string]:
+        | string
+        | number
+        | boolean
+        | (string | number | boolean)[]
+        | 'draft'
+        | 'reviewed'
+        | string[]
+        | {
+            type: string;
+            title: string;
+            url: string;
+          }[]
+        | {
+            needs: string;
+          }
+        | {
+            say: string;
+            do: string;
+            show: string;
+            expect: string;
+          }[]
+        | {
+            key: string;
+            title: string;
+            url: string;
+            level: 'basic' | 'intermediate' | 'advanced';
+            audiences?: string[];
+            minutes?: number;
+            lab_status: 'ready' | 'wip';
+          }
+        | undefined;
+    }[];
+    news: {
+      id: string;
+      title: string;
+      date: string;
+    }[];
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | 'library'
+      | 'kernel'
+      | 'platform'
+      | 'critical'
+      | 'important'
+      | 'moderate'
+      | 'low'
+      | {
+          found: boolean;
+          updated: string;
+          url: string;
+          matched_products: {
+            name: string;
+            cpe: string;
+            version: string;
+            status: 'fixed' | 'known_affected' | 'known_not_affected' | 'under_investigation';
+            fixed_versions: string[];
+            advisories: string[];
+            justification?: string;
+            product_id?: string;
+            product_short?: string;
+          }[];
+          other_products: {
+            name: string;
+            cpe: string;
+            version: string;
+            status: 'fixed' | 'known_affected' | 'known_not_affected' | 'under_investigation';
+            fixed_versions: string[];
+            advisories: string[];
+            justification?: string;
+          }[];
+        }
+      | {
+          id: string;
+          file: string;
+          owner: string;
+          status: 'draft' | 'reviewed';
+          reviewed?: string;
+          stale?: boolean;
+          tags?: string[];
+          links?: {
+            type: string;
+            title: string;
+            url: string;
+          }[];
+          title: string;
+          capabilities: string[];
+          audiences: string[];
+          environment: {
+            needs: string;
+          };
+          steps: {
+            say: string;
+            do: string;
+            show: string;
+            expect: string;
+          }[];
+          proof: string;
+          lab?: string;
+          lab_info?: {
+            key: string;
+            title: string;
+            url: string;
+            level: 'basic' | 'intermediate' | 'advanced';
+            audiences?: string[];
+            minutes?: number;
+            lab_status: 'ready' | 'wip';
+          };
+          setup?: string[];
+          if_it_fails?: string[];
+          cleanup?: string[];
+          evidence?: string;
+          rehearsed?: string;
+          minutes?: number;
+          sources?: string[];
+          is_demo: boolean;
+          earliest_stage?: string;
+          /**
+           * This interface was referenced by `undefined`'s JSON-Schema definition
+           * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+           */
+          [k: string]:
+            | string
+            | number
+            | boolean
+            | (string | number | boolean)[]
+            | 'draft'
+            | 'reviewed'
+            | string[]
+            | {
+                type: string;
+                title: string;
+                url: string;
+              }[]
+            | {
+                needs: string;
+              }
+            | {
+                say: string;
+                do: string;
+                show: string;
+                expect: string;
+              }[]
+            | {
+                key: string;
+                title: string;
+                url: string;
+                level: 'basic' | 'intermediate' | 'advanced';
+                audiences?: string[];
+                minutes?: number;
+                lab_status: 'ready' | 'wip';
+              }
+            | undefined;
+        }[]
+      | {
+          id: string;
+          title: string;
+          date: string;
+        }[]
+      | undefined;
+  }[];
+  demos: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    title: string;
+    capabilities: string[];
+    audiences: string[];
+    environment: {
+      needs: string;
+    };
+    steps: {
+      say: string;
+      do: string;
+      show: string;
+      expect: string;
+    }[];
+    proof: string;
+    lab?: string;
+    lab_info?: {
+      key: string;
+      title: string;
+      url: string;
+      level: 'basic' | 'intermediate' | 'advanced';
+      audiences?: string[];
+      minutes?: number;
+      lab_status: 'ready' | 'wip';
+    };
+    setup?: string[];
+    if_it_fails?: string[];
+    cleanup?: string[];
+    evidence?: string;
+    rehearsed?: string;
+    minutes?: number;
+    sources?: string[];
+    is_demo: boolean;
+    earliest_stage?: string;
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | {
+          needs: string;
+        }
+      | {
+          say: string;
+          do: string;
+          show: string;
+          expect: string;
+        }[]
+      | {
+          key: string;
+          title: string;
+          url: string;
+          level: 'basic' | 'intermediate' | 'advanced';
+          audiences?: string[];
+          minutes?: number;
+          lab_status: 'ready' | 'wip';
+        }
+      | undefined;
+  }[];
+  controls: {
+    id: string;
+    framework: string;
+    framework_name: string;
+    key: string;
+    title: string;
+    hub: string;
+    relation: 'equal' | 'subset' | 'superset' | 'intersects';
+    resolution: string;
+    stub?: boolean;
+  }[];
+  /**
+   * This interface was referenced by `BuiltNewsPage`'s JSON-Schema definition
+   * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+   */
+  [k: string]:
+    | string
+    | number
+    | boolean
+    | (string | number | boolean)[]
+    | 'draft'
+    | 'reviewed'
+    | string[]
+    | {
+        type: string;
+        title: string;
+        url: string;
+      }[]
+    | 'high'
+    | 'medium'
+    | 'low'
+    | {
+        [k: string]: string;
+      }
+    | {
+        id: string;
+        file: string;
+        owner: string;
+        status: 'draft' | 'reviewed';
+        reviewed?: string;
+        stale?: boolean;
+        tags?: string[];
+        links?: {
+          type: string;
+          title: string;
+          url: string;
+        }[];
+        slug: string;
+        track: string;
+        text: string;
+        answer: string;
+        capabilities: string[];
+        capability_details: {
+          id: string;
+          file: string;
+          owner: string;
+          status: 'draft' | 'reviewed';
+          reviewed?: string;
+          stale?: boolean;
+          tags?: string[];
+          links?: {
+            type: string;
+            title: string;
+            url: string;
+          }[];
+          name: string;
+          concept: string;
+          features: string[];
+          hubs?: {
+            hub: string;
+            coverage: 'full' | 'partial';
+          }[];
+          outcomes?: {
+            risk: string;
+            metric: string;
+            effort: string;
+            money: string;
+          };
+          gaps?: string[];
+          mitigates?: string[];
+          labs?: string[];
+          not_applicable?: {
+            to: string;
+            reason: string;
+          }[];
+          not_demonstrable?: string;
+          sku?: {
+            offerings?: string[];
+            sku_ids?: string[];
+            notes?: string;
+          };
+          /**
+           * This interface was referenced by `undefined`'s JSON-Schema definition
+           * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+           */
+          [k: string]:
+            | string
+            | number
+            | boolean
+            | (string | number | boolean)[]
+            | 'draft'
+            | 'reviewed'
+            | string[]
+            | {
+                type: string;
+                title: string;
+                url: string;
+              }[]
+            | {
+                hub: string;
+                coverage: 'full' | 'partial';
+              }[]
+            | {
+                risk: string;
+                metric: string;
+                effort: string;
+                money: string;
+              }
+            | {
+                to: string;
+                reason: string;
+              }[]
+            | {
+                offerings?: string[];
+                sku_ids?: string[];
+                notes?: string;
+              }
+            | undefined;
+        }[];
+        intent: string;
+        why_they_ask?: string;
+        say_it_like_this?: string;
+        variants?: string[];
+        difficulty?: 'basic' | 'intermediate' | 'advanced';
+        audiences?: {
+          [k: string]: string;
+        };
+        demo?: string;
+        segments?: string[];
+        segment_notes?: {
+          [k: string]: string;
+        };
+        features: {
+          id: string;
+          file: string;
+          owner: string;
+          status: 'draft' | 'reviewed';
+          reviewed?: string;
+          stale?: boolean;
+          tags?: string[];
+          links?: {
+            type: string;
+            title: string;
+            url: string;
+          }[];
+          product: string;
+          product_short: string;
+          product_name: string;
+          name: string;
+          summary: string;
+          stages: string[];
+          maturity: string;
+          since?: string;
+          docs_ref?: string;
+          docs?: string;
+          docs_url: string;
+          versions?: {
+            ga_in?: string;
+            deprecated_in?: string;
+            removed_in?: string;
+          };
+          support?: string;
+          sku?: {
+            offerings?: string[];
+            sku_ids?: string[];
+            notes?: string;
+          };
+          /**
+           * This interface was referenced by `undefined`'s JSON-Schema definition
+           * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+           */
+          [k: string]:
+            | string
+            | number
+            | boolean
+            | (string | number | boolean)[]
+            | 'draft'
+            | 'reviewed'
+            | string[]
+            | {
+                type: string;
+                title: string;
+                url: string;
+              }[]
+            | {
+                ga_in?: string;
+                deprecated_in?: string;
+                removed_in?: string;
+              }
+            | {
+                offerings?: string[];
+                sku_ids?: string[];
+                notes?: string;
+              }
+            | undefined;
+        }[];
+        stages: string[];
+        controls: {
+          id: string;
+          framework: string;
+          framework_name: string;
+          key: string;
+          title: string;
+          hub: string;
+          relation: 'equal' | 'subset' | 'superset' | 'intersects';
+          resolution: string;
+          stub?: boolean;
+        }[];
+        demos: {
+          id: string;
+          file: string;
+          owner: string;
+          status: 'draft' | 'reviewed';
+          reviewed?: string;
+          stale?: boolean;
+          tags?: string[];
+          links?: {
+            type: string;
+            title: string;
+            url: string;
+          }[];
+          title: string;
+          capabilities: string[];
+          audiences: string[];
+          environment: {
+            needs: string;
+          };
+          steps: {
+            say: string;
+            do: string;
+            show: string;
+            expect: string;
+          }[];
+          proof: string;
+          lab?: string;
+          lab_info?: {
+            key: string;
+            title: string;
+            url: string;
+            level: 'basic' | 'intermediate' | 'advanced';
+            audiences?: string[];
+            minutes?: number;
+            lab_status: 'ready' | 'wip';
+          };
+          setup?: string[];
+          if_it_fails?: string[];
+          cleanup?: string[];
+          evidence?: string;
+          rehearsed?: string;
+          minutes?: number;
+          sources?: string[];
+          is_demo: boolean;
+          earliest_stage?: string;
+          /**
+           * This interface was referenced by `undefined`'s JSON-Schema definition
+           * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+           */
+          [k: string]:
+            | string
+            | number
+            | boolean
+            | (string | number | boolean)[]
+            | 'draft'
+            | 'reviewed'
+            | string[]
+            | {
+                type: string;
+                title: string;
+                url: string;
+              }[]
+            | {
+                needs: string;
+              }
+            | {
+                say: string;
+                do: string;
+                show: string;
+                expect: string;
+              }[]
+            | {
+                key: string;
+                title: string;
+                url: string;
+                level: 'basic' | 'intermediate' | 'advanced';
+                audiences?: string[];
+                minutes?: number;
+                lab_status: 'ready' | 'wip';
+              }
+            | undefined;
+        }[];
+        labs: {
+          key: string;
+          title: string;
+          url: string;
+          level: 'basic' | 'intermediate' | 'advanced';
+          audiences?: string[];
+          minutes?: number;
+          lab_status: 'ready' | 'wip';
+        }[];
+        gaps: {
+          id: string;
+          file: string;
+          owner: string;
+          status: 'draft' | 'reviewed';
+          reviewed?: string;
+          stale?: boolean;
+          tags?: string[];
+          links?: {
+            type: string;
+            title: string;
+            url: string;
+          }[];
+          name: string;
+          statement: string;
+          mitigation?: string;
+          who_does_it: string;
+          partners?: {
+            category: string;
+            name: string;
+            url: string;
+          }[];
+          /**
+           * This interface was referenced by `undefined`'s JSON-Schema definition
+           * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+           */
+          [k: string]:
+            | string
+            | number
+            | boolean
+            | (string | number | boolean)[]
+            | 'draft'
+            | 'reviewed'
+            | string[]
+            | {
+                type: string;
+                title: string;
+                url: string;
+              }[]
+            | {
+                category: string;
+                name: string;
+                url: string;
+              }[]
+            | undefined;
+        }[];
+        /**
+         * This interface was referenced by `undefined`'s JSON-Schema definition
+         * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+         */
+        [k: string]:
+          | string
+          | number
+          | boolean
+          | (string | number | boolean)[]
+          | 'draft'
+          | 'reviewed'
+          | string[]
+          | {
+              type: string;
+              title: string;
+              url: string;
+            }[]
+          | {
+              id: string;
+              file: string;
+              owner: string;
+              status: 'draft' | 'reviewed';
+              reviewed?: string;
+              stale?: boolean;
+              tags?: string[];
+              links?: {
+                type: string;
+                title: string;
+                url: string;
+              }[];
+              name: string;
+              concept: string;
+              features: string[];
+              hubs?: {
+                hub: string;
+                coverage: 'full' | 'partial';
+              }[];
+              outcomes?: {
+                risk: string;
+                metric: string;
+                effort: string;
+                money: string;
+              };
+              gaps?: string[];
+              mitigates?: string[];
+              labs?: string[];
+              not_applicable?: {
+                to: string;
+                reason: string;
+              }[];
+              not_demonstrable?: string;
+              sku?: {
+                offerings?: string[];
+                sku_ids?: string[];
+                notes?: string;
+              };
+              /**
+               * This interface was referenced by `undefined`'s JSON-Schema definition
+               * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+               */
+              [k: string]:
+                | string
+                | number
+                | boolean
+                | (string | number | boolean)[]
+                | 'draft'
+                | 'reviewed'
+                | string[]
+                | {
+                    type: string;
+                    title: string;
+                    url: string;
+                  }[]
+                | {
+                    hub: string;
+                    coverage: 'full' | 'partial';
+                  }[]
+                | {
+                    risk: string;
+                    metric: string;
+                    effort: string;
+                    money: string;
+                  }
+                | {
+                    to: string;
+                    reason: string;
+                  }[]
+                | {
+                    offerings?: string[];
+                    sku_ids?: string[];
+                    notes?: string;
+                  }
+                | undefined;
+            }[]
+          | 'basic'
+          | 'intermediate'
+          | 'advanced'
+          | {
+              [k: string]: string;
+            }
+          | {
+              id: string;
+              file: string;
+              owner: string;
+              status: 'draft' | 'reviewed';
+              reviewed?: string;
+              stale?: boolean;
+              tags?: string[];
+              links?: {
+                type: string;
+                title: string;
+                url: string;
+              }[];
+              product: string;
+              product_short: string;
+              product_name: string;
+              name: string;
+              summary: string;
+              stages: string[];
+              maturity: string;
+              since?: string;
+              docs_ref?: string;
+              docs?: string;
+              docs_url: string;
+              versions?: {
+                ga_in?: string;
+                deprecated_in?: string;
+                removed_in?: string;
+              };
+              support?: string;
+              sku?: {
+                offerings?: string[];
+                sku_ids?: string[];
+                notes?: string;
+              };
+              /**
+               * This interface was referenced by `undefined`'s JSON-Schema definition
+               * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+               */
+              [k: string]:
+                | string
+                | number
+                | boolean
+                | (string | number | boolean)[]
+                | 'draft'
+                | 'reviewed'
+                | string[]
+                | {
+                    type: string;
+                    title: string;
+                    url: string;
+                  }[]
+                | {
+                    ga_in?: string;
+                    deprecated_in?: string;
+                    removed_in?: string;
+                  }
+                | {
+                    offerings?: string[];
+                    sku_ids?: string[];
+                    notes?: string;
+                  }
+                | undefined;
+            }[]
+          | {
+              id: string;
+              framework: string;
+              framework_name: string;
+              key: string;
+              title: string;
+              hub: string;
+              relation: 'equal' | 'subset' | 'superset' | 'intersects';
+              resolution: string;
+              stub?: boolean;
+            }[]
+          | {
+              id: string;
+              file: string;
+              owner: string;
+              status: 'draft' | 'reviewed';
+              reviewed?: string;
+              stale?: boolean;
+              tags?: string[];
+              links?: {
+                type: string;
+                title: string;
+                url: string;
+              }[];
+              title: string;
+              capabilities: string[];
+              audiences: string[];
+              environment: {
+                needs: string;
+              };
+              steps: {
+                say: string;
+                do: string;
+                show: string;
+                expect: string;
+              }[];
+              proof: string;
+              lab?: string;
+              lab_info?: {
+                key: string;
+                title: string;
+                url: string;
+                level: 'basic' | 'intermediate' | 'advanced';
+                audiences?: string[];
+                minutes?: number;
+                lab_status: 'ready' | 'wip';
+              };
+              setup?: string[];
+              if_it_fails?: string[];
+              cleanup?: string[];
+              evidence?: string;
+              rehearsed?: string;
+              minutes?: number;
+              sources?: string[];
+              is_demo: boolean;
+              earliest_stage?: string;
+              /**
+               * This interface was referenced by `undefined`'s JSON-Schema definition
+               * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+               */
+              [k: string]:
+                | string
+                | number
+                | boolean
+                | (string | number | boolean)[]
+                | 'draft'
+                | 'reviewed'
+                | string[]
+                | {
+                    type: string;
+                    title: string;
+                    url: string;
+                  }[]
+                | {
+                    needs: string;
+                  }
+                | {
+                    say: string;
+                    do: string;
+                    show: string;
+                    expect: string;
+                  }[]
+                | {
+                    key: string;
+                    title: string;
+                    url: string;
+                    level: 'basic' | 'intermediate' | 'advanced';
+                    audiences?: string[];
+                    minutes?: number;
+                    lab_status: 'ready' | 'wip';
+                  }
+                | undefined;
+            }[]
+          | {
+              key: string;
+              title: string;
+              url: string;
+              level: 'basic' | 'intermediate' | 'advanced';
+              audiences?: string[];
+              minutes?: number;
+              lab_status: 'ready' | 'wip';
+            }[]
+          | {
+              id: string;
+              file: string;
+              owner: string;
+              status: 'draft' | 'reviewed';
+              reviewed?: string;
+              stale?: boolean;
+              tags?: string[];
+              links?: {
+                type: string;
+                title: string;
+                url: string;
+              }[];
+              name: string;
+              statement: string;
+              mitigation?: string;
+              who_does_it: string;
+              partners?: {
+                category: string;
+                name: string;
+                url: string;
+              }[];
+              /**
+               * This interface was referenced by `undefined`'s JSON-Schema definition
+               * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+               */
+              [k: string]:
+                | string
+                | number
+                | boolean
+                | (string | number | boolean)[]
+                | 'draft'
+                | 'reviewed'
+                | string[]
+                | {
+                    type: string;
+                    title: string;
+                    url: string;
+                  }[]
+                | {
+                    category: string;
+                    name: string;
+                    url: string;
+                  }[]
+                | undefined;
+            }[]
+          | undefined;
+      }[]
+    | {
+        id: string;
+        file: string;
+        owner: string;
+        status: 'draft' | 'reviewed';
+        reviewed?: string;
+        stale?: boolean;
+        tags?: string[];
+        links?: {
+          type: string;
+          title: string;
+          url: string;
+        }[];
+        name: string;
+        concept: string;
+        features: string[];
+        hubs?: {
+          hub: string;
+          coverage: 'full' | 'partial';
+        }[];
+        outcomes?: {
+          risk: string;
+          metric: string;
+          effort: string;
+          money: string;
+        };
+        gaps?: string[];
+        mitigates?: string[];
+        labs?: string[];
+        not_applicable?: {
+          to: string;
+          reason: string;
+        }[];
+        not_demonstrable?: string;
+        sku?: {
+          offerings?: string[];
+          sku_ids?: string[];
+          notes?: string;
+        };
+        /**
+         * This interface was referenced by `undefined`'s JSON-Schema definition
+         * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+         */
+        [k: string]:
+          | string
+          | number
+          | boolean
+          | (string | number | boolean)[]
+          | 'draft'
+          | 'reviewed'
+          | string[]
+          | {
+              type: string;
+              title: string;
+              url: string;
+            }[]
+          | {
+              hub: string;
+              coverage: 'full' | 'partial';
+            }[]
+          | {
+              risk: string;
+              metric: string;
+              effort: string;
+              money: string;
+            }
+          | {
+              to: string;
+              reason: string;
+            }[]
+          | {
+              offerings?: string[];
+              sku_ids?: string[];
+              notes?: string;
+            }
+          | undefined;
+      }[]
+    | {
+        id: string;
+        file: string;
+        owner: string;
+        status: 'draft' | 'reviewed';
+        reviewed?: string;
+        stale?: boolean;
+        tags?: string[];
+        links?: {
+          type: string;
+          title: string;
+          url: string;
+        }[];
+        name?: string;
+        summary: string;
+        component: string;
+        component_label: string;
+        component_kind: 'library' | 'kernel' | 'platform';
+        affected_versions: string[];
+        fixed_versions?: string[];
+        severity?: 'critical' | 'important' | 'moderate' | 'low';
+        known_exploited?: boolean;
+        sources: string[];
+        vex: {
+          found: boolean;
+          updated: string;
+          url: string;
+          matched_products: {
+            name: string;
+            cpe: string;
+            version: string;
+            status: 'fixed' | 'known_affected' | 'known_not_affected' | 'under_investigation';
+            fixed_versions: string[];
+            advisories: string[];
+            justification?: string;
+            product_id?: string;
+            product_short?: string;
+          }[];
+          other_products: {
+            name: string;
+            cpe: string;
+            version: string;
+            status: 'fixed' | 'known_affected' | 'known_not_affected' | 'under_investigation';
+            fixed_versions: string[];
+            advisories: string[];
+            justification?: string;
+          }[];
+        };
+        demos: {
+          id: string;
+          file: string;
+          owner: string;
+          status: 'draft' | 'reviewed';
+          reviewed?: string;
+          stale?: boolean;
+          tags?: string[];
+          links?: {
+            type: string;
+            title: string;
+            url: string;
+          }[];
+          title: string;
+          capabilities: string[];
+          audiences: string[];
+          environment: {
+            needs: string;
+          };
+          steps: {
+            say: string;
+            do: string;
+            show: string;
+            expect: string;
+          }[];
+          proof: string;
+          lab?: string;
+          lab_info?: {
+            key: string;
+            title: string;
+            url: string;
+            level: 'basic' | 'intermediate' | 'advanced';
+            audiences?: string[];
+            minutes?: number;
+            lab_status: 'ready' | 'wip';
+          };
+          setup?: string[];
+          if_it_fails?: string[];
+          cleanup?: string[];
+          evidence?: string;
+          rehearsed?: string;
+          minutes?: number;
+          sources?: string[];
+          is_demo: boolean;
+          earliest_stage?: string;
+          /**
+           * This interface was referenced by `undefined`'s JSON-Schema definition
+           * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+           */
+          [k: string]:
+            | string
+            | number
+            | boolean
+            | (string | number | boolean)[]
+            | 'draft'
+            | 'reviewed'
+            | string[]
+            | {
+                type: string;
+                title: string;
+                url: string;
+              }[]
+            | {
+                needs: string;
+              }
+            | {
+                say: string;
+                do: string;
+                show: string;
+                expect: string;
+              }[]
+            | {
+                key: string;
+                title: string;
+                url: string;
+                level: 'basic' | 'intermediate' | 'advanced';
+                audiences?: string[];
+                minutes?: number;
+                lab_status: 'ready' | 'wip';
+              }
+            | undefined;
+        }[];
+        news: {
+          id: string;
+          title: string;
+          date: string;
+        }[];
+        /**
+         * This interface was referenced by `undefined`'s JSON-Schema definition
+         * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+         */
+        [k: string]:
+          | string
+          | number
+          | boolean
+          | (string | number | boolean)[]
+          | 'draft'
+          | 'reviewed'
+          | string[]
+          | {
+              type: string;
+              title: string;
+              url: string;
+            }[]
+          | 'library'
+          | 'kernel'
+          | 'platform'
+          | 'critical'
+          | 'important'
+          | 'moderate'
+          | 'low'
+          | {
+              found: boolean;
+              updated: string;
+              url: string;
+              matched_products: {
+                name: string;
+                cpe: string;
+                version: string;
+                status: 'fixed' | 'known_affected' | 'known_not_affected' | 'under_investigation';
+                fixed_versions: string[];
+                advisories: string[];
+                justification?: string;
+                product_id?: string;
+                product_short?: string;
+              }[];
+              other_products: {
+                name: string;
+                cpe: string;
+                version: string;
+                status: 'fixed' | 'known_affected' | 'known_not_affected' | 'under_investigation';
+                fixed_versions: string[];
+                advisories: string[];
+                justification?: string;
+              }[];
+            }
+          | {
+              id: string;
+              file: string;
+              owner: string;
+              status: 'draft' | 'reviewed';
+              reviewed?: string;
+              stale?: boolean;
+              tags?: string[];
+              links?: {
+                type: string;
+                title: string;
+                url: string;
+              }[];
+              title: string;
+              capabilities: string[];
+              audiences: string[];
+              environment: {
+                needs: string;
+              };
+              steps: {
+                say: string;
+                do: string;
+                show: string;
+                expect: string;
+              }[];
+              proof: string;
+              lab?: string;
+              lab_info?: {
+                key: string;
+                title: string;
+                url: string;
+                level: 'basic' | 'intermediate' | 'advanced';
+                audiences?: string[];
+                minutes?: number;
+                lab_status: 'ready' | 'wip';
+              };
+              setup?: string[];
+              if_it_fails?: string[];
+              cleanup?: string[];
+              evidence?: string;
+              rehearsed?: string;
+              minutes?: number;
+              sources?: string[];
+              is_demo: boolean;
+              earliest_stage?: string;
+              /**
+               * This interface was referenced by `undefined`'s JSON-Schema definition
+               * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+               */
+              [k: string]:
+                | string
+                | number
+                | boolean
+                | (string | number | boolean)[]
+                | 'draft'
+                | 'reviewed'
+                | string[]
+                | {
+                    type: string;
+                    title: string;
+                    url: string;
+                  }[]
+                | {
+                    needs: string;
+                  }
+                | {
+                    say: string;
+                    do: string;
+                    show: string;
+                    expect: string;
+                  }[]
+                | {
+                    key: string;
+                    title: string;
+                    url: string;
+                    level: 'basic' | 'intermediate' | 'advanced';
+                    audiences?: string[];
+                    minutes?: number;
+                    lab_status: 'ready' | 'wip';
+                  }
+                | undefined;
+            }[]
+          | {
+              id: string;
+              title: string;
+              date: string;
+            }[]
+          | undefined;
+      }[]
+    | {
+        id: string;
+        file: string;
+        owner: string;
+        status: 'draft' | 'reviewed';
+        reviewed?: string;
+        stale?: boolean;
+        tags?: string[];
+        links?: {
+          type: string;
+          title: string;
+          url: string;
+        }[];
+        title: string;
+        capabilities: string[];
+        audiences: string[];
+        environment: {
+          needs: string;
+        };
+        steps: {
+          say: string;
+          do: string;
+          show: string;
+          expect: string;
+        }[];
+        proof: string;
+        lab?: string;
+        lab_info?: {
+          key: string;
+          title: string;
+          url: string;
+          level: 'basic' | 'intermediate' | 'advanced';
+          audiences?: string[];
+          minutes?: number;
+          lab_status: 'ready' | 'wip';
+        };
+        setup?: string[];
+        if_it_fails?: string[];
+        cleanup?: string[];
+        evidence?: string;
+        rehearsed?: string;
+        minutes?: number;
+        sources?: string[];
+        is_demo: boolean;
+        earliest_stage?: string;
+        /**
+         * This interface was referenced by `undefined`'s JSON-Schema definition
+         * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+         */
+        [k: string]:
+          | string
+          | number
+          | boolean
+          | (string | number | boolean)[]
+          | 'draft'
+          | 'reviewed'
+          | string[]
+          | {
+              type: string;
+              title: string;
+              url: string;
+            }[]
+          | {
+              needs: string;
+            }
+          | {
+              say: string;
+              do: string;
+              show: string;
+              expect: string;
+            }[]
+          | {
+              key: string;
+              title: string;
+              url: string;
+              level: 'basic' | 'intermediate' | 'advanced';
+              audiences?: string[];
+              minutes?: number;
+              lab_status: 'ready' | 'wip';
+            }
+          | undefined;
+      }[]
+    | {
+        id: string;
+        framework: string;
+        framework_name: string;
+        key: string;
+        title: string;
+        hub: string;
+        relation: 'equal' | 'subset' | 'superset' | 'intersects';
+        resolution: string;
+        stub?: boolean;
+      }[]
+    | undefined;
+}
+
+// Source: schemas/built/product-page.schema.json
+export interface BuiltProductPage {
+  id: string;
+  file: string;
+  owner: string;
+  status: 'draft' | 'reviewed';
+  reviewed?: string;
+  stale?: boolean;
+  tags?: string[];
+  links?: {
+    type: string;
+    title: string;
+    url: string;
+  }[];
+  name: string;
+  short: string;
+  summary: string;
+  upstream?: string[];
+  docs: string;
+  vex_match?: string[];
+  sku?: {
+    offerings?: string[];
+    sku_ids?: string[];
+    notes?: string;
+  };
+  features: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    product: string;
+    product_short: string;
+    product_name: string;
+    name: string;
+    summary: string;
+    stages: string[];
+    maturity: string;
+    since?: string;
+    docs_ref?: string;
+    docs?: string;
+    docs_url: string;
+    versions?: {
+      ga_in?: string;
+      deprecated_in?: string;
+      removed_in?: string;
+    };
+    support?: string;
+    sku?: {
+      offerings?: string[];
+      sku_ids?: string[];
+      notes?: string;
+    };
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | {
+          ga_in?: string;
+          deprecated_in?: string;
+          removed_in?: string;
+        }
+      | {
+          offerings?: string[];
+          sku_ids?: string[];
+          notes?: string;
+        }
+      | undefined;
+  }[];
+  capabilities: {
+    id: string;
+    name: string;
+    features: string[];
+  }[];
+  /**
+   * This interface was referenced by `BuiltProductPage`'s JSON-Schema definition
+   * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+   */
+  [k: string]:
+    | string
+    | number
+    | boolean
+    | (string | number | boolean)[]
+    | 'draft'
+    | 'reviewed'
+    | string[]
+    | {
+        type: string;
+        title: string;
+        url: string;
+      }[]
+    | {
+        offerings?: string[];
+        sku_ids?: string[];
+        notes?: string;
+      }
+    | {
+        id: string;
+        file: string;
+        owner: string;
+        status: 'draft' | 'reviewed';
+        reviewed?: string;
+        stale?: boolean;
+        tags?: string[];
+        links?: {
+          type: string;
+          title: string;
+          url: string;
+        }[];
+        product: string;
+        product_short: string;
+        product_name: string;
+        name: string;
+        summary: string;
+        stages: string[];
+        maturity: string;
+        since?: string;
+        docs_ref?: string;
+        docs?: string;
+        docs_url: string;
+        versions?: {
+          ga_in?: string;
+          deprecated_in?: string;
+          removed_in?: string;
+        };
+        support?: string;
+        sku?: {
+          offerings?: string[];
+          sku_ids?: string[];
+          notes?: string;
+        };
+        /**
+         * This interface was referenced by `undefined`'s JSON-Schema definition
+         * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+         */
+        [k: string]:
+          | string
+          | number
+          | boolean
+          | (string | number | boolean)[]
+          | 'draft'
+          | 'reviewed'
+          | string[]
+          | {
+              type: string;
+              title: string;
+              url: string;
+            }[]
+          | {
+              ga_in?: string;
+              deprecated_in?: string;
+              removed_in?: string;
+            }
+          | {
+              offerings?: string[];
+              sku_ids?: string[];
+              notes?: string;
+            }
+          | undefined;
+      }[]
+    | {
+        id: string;
+        name: string;
+        features: string[];
+      }[]
+    | undefined;
+}
+
+// Source: schemas/built/regulation-region-page.schema.json
+export interface BuiltRegulationRegionPage {
+  region: string;
+  regulations: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    region: string;
+    name: string;
+    aliases?: string[];
+    countries?: string[];
+    segments: string[];
+    hubs: string[];
+    hub_details: {
+      id: string;
+      name: string;
+      summary: string;
+      controls: {
+        id: string;
+        framework: string;
+        framework_name: string;
+        key: string;
+        title: string;
+        hub: string;
+        relation: 'equal' | 'subset' | 'superset' | 'intersects';
+        resolution: string;
+        stub?: boolean;
+      }[];
+      capabilities: {
+        id: string;
+        name: string;
+        coverage: string;
+      }[];
+    }[];
+    resolution: string;
+    in_force?: string;
+    url: string;
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | {
+          id: string;
+          name: string;
+          summary: string;
+          controls: {
+            id: string;
+            framework: string;
+            framework_name: string;
+            key: string;
+            title: string;
+            hub: string;
+            relation: 'equal' | 'subset' | 'superset' | 'intersects';
+            resolution: string;
+            stub?: boolean;
+          }[];
+          capabilities: {
+            id: string;
+            name: string;
+            coverage: string;
+          }[];
+        }[]
+      | undefined;
+  }[];
+}
+
+// Source: schemas/built/resources-page.schema.json
+export interface BuiltResources {
+  resources: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    kind: string;
+    title: string;
+    url: string;
+    read_this_if: string;
+    published?: string;
+    topics?: string[];
+    tracks?: string[];
+    audiences?: string[];
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | undefined;
+  }[];
+}
+
+// Source: schemas/built/today.schema.json
+export interface BuiltToday {
+  built_date: string;
+  items: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    title: string;
+    date: string;
+    shelf_life_days: number;
+    heat: 'high' | 'medium' | 'low';
+    what_happened: string;
+    why_customers_care: string;
+    they_will_ask: string[];
+    talk_track_30s: string;
+    sources: string[];
+    topics?: string[];
+    cves?: string[];
+    segments?: string[];
+    audiences?: {
+      [k: string]: string;
+    };
+    answer_with: {
+      questions?: string[];
+      capabilities?: string[];
+    };
+    first_demo?: {
+      id: string;
+      title: string;
+      minutes?: number;
+      is_demo: boolean;
+    };
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | 'high'
+      | 'medium'
+      | 'low'
+      | {
+          [k: string]: string;
+        }
+      | {
+          questions?: string[];
+          capabilities?: string[];
+        }
+      | {
+          id: string;
+          title: string;
+          minutes?: number;
+          is_demo: boolean;
+        }
+      | undefined;
+  }[];
+  cves: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    name?: string;
+    summary: string;
+    component: string;
+    component_label: string;
+    component_kind: 'library' | 'kernel' | 'platform';
+    affected_versions: string[];
+    fixed_versions?: string[];
+    severity?: 'critical' | 'important' | 'moderate' | 'low';
+    known_exploited?: boolean;
+    sources: string[];
+    vex: {
+      found: boolean;
+      updated: string;
+      url: string;
+      matched_products: {
+        name: string;
+        cpe: string;
+        version: string;
+        status: 'fixed' | 'known_affected' | 'known_not_affected' | 'under_investigation';
+        fixed_versions: string[];
+        advisories: string[];
+        justification?: string;
+        product_id?: string;
+        product_short?: string;
+      }[];
+      other_products: {
+        name: string;
+        cpe: string;
+        version: string;
+        status: 'fixed' | 'known_affected' | 'known_not_affected' | 'under_investigation';
+        fixed_versions: string[];
+        advisories: string[];
+        justification?: string;
+      }[];
+    };
+    demos: {
+      id: string;
+      file: string;
+      owner: string;
+      status: 'draft' | 'reviewed';
+      reviewed?: string;
+      stale?: boolean;
+      tags?: string[];
+      links?: {
+        type: string;
+        title: string;
+        url: string;
+      }[];
+      title: string;
+      capabilities: string[];
+      audiences: string[];
+      environment: {
+        needs: string;
+      };
+      steps: {
+        say: string;
+        do: string;
+        show: string;
+        expect: string;
+      }[];
+      proof: string;
+      lab?: string;
+      lab_info?: {
+        key: string;
+        title: string;
+        url: string;
+        level: 'basic' | 'intermediate' | 'advanced';
+        audiences?: string[];
+        minutes?: number;
+        lab_status: 'ready' | 'wip';
+      };
+      setup?: string[];
+      if_it_fails?: string[];
+      cleanup?: string[];
+      evidence?: string;
+      rehearsed?: string;
+      minutes?: number;
+      sources?: string[];
+      is_demo: boolean;
+      earliest_stage?: string;
+      /**
+       * This interface was referenced by `undefined`'s JSON-Schema definition
+       * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+       */
+      [k: string]:
+        | string
+        | number
+        | boolean
+        | (string | number | boolean)[]
+        | 'draft'
+        | 'reviewed'
+        | string[]
+        | {
+            type: string;
+            title: string;
+            url: string;
+          }[]
+        | {
+            needs: string;
+          }
+        | {
+            say: string;
+            do: string;
+            show: string;
+            expect: string;
+          }[]
+        | {
+            key: string;
+            title: string;
+            url: string;
+            level: 'basic' | 'intermediate' | 'advanced';
+            audiences?: string[];
+            minutes?: number;
+            lab_status: 'ready' | 'wip';
+          }
+        | undefined;
+    }[];
+    news: {
+      id: string;
+      title: string;
+      date: string;
+    }[];
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | 'library'
+      | 'kernel'
+      | 'platform'
+      | 'critical'
+      | 'important'
+      | 'moderate'
+      | 'low'
+      | {
+          found: boolean;
+          updated: string;
+          url: string;
+          matched_products: {
+            name: string;
+            cpe: string;
+            version: string;
+            status: 'fixed' | 'known_affected' | 'known_not_affected' | 'under_investigation';
+            fixed_versions: string[];
+            advisories: string[];
+            justification?: string;
+            product_id?: string;
+            product_short?: string;
+          }[];
+          other_products: {
+            name: string;
+            cpe: string;
+            version: string;
+            status: 'fixed' | 'known_affected' | 'known_not_affected' | 'under_investigation';
+            fixed_versions: string[];
+            advisories: string[];
+            justification?: string;
+          }[];
+        }
+      | {
+          id: string;
+          file: string;
+          owner: string;
+          status: 'draft' | 'reviewed';
+          reviewed?: string;
+          stale?: boolean;
+          tags?: string[];
+          links?: {
+            type: string;
+            title: string;
+            url: string;
+          }[];
+          title: string;
+          capabilities: string[];
+          audiences: string[];
+          environment: {
+            needs: string;
+          };
+          steps: {
+            say: string;
+            do: string;
+            show: string;
+            expect: string;
+          }[];
+          proof: string;
+          lab?: string;
+          lab_info?: {
+            key: string;
+            title: string;
+            url: string;
+            level: 'basic' | 'intermediate' | 'advanced';
+            audiences?: string[];
+            minutes?: number;
+            lab_status: 'ready' | 'wip';
+          };
+          setup?: string[];
+          if_it_fails?: string[];
+          cleanup?: string[];
+          evidence?: string;
+          rehearsed?: string;
+          minutes?: number;
+          sources?: string[];
+          is_demo: boolean;
+          earliest_stage?: string;
+          /**
+           * This interface was referenced by `undefined`'s JSON-Schema definition
+           * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+           */
+          [k: string]:
+            | string
+            | number
+            | boolean
+            | (string | number | boolean)[]
+            | 'draft'
+            | 'reviewed'
+            | string[]
+            | {
+                type: string;
+                title: string;
+                url: string;
+              }[]
+            | {
+                needs: string;
+              }
+            | {
+                say: string;
+                do: string;
+                show: string;
+                expect: string;
+              }[]
+            | {
+                key: string;
+                title: string;
+                url: string;
+                level: 'basic' | 'intermediate' | 'advanced';
+                audiences?: string[];
+                minutes?: number;
+                lab_status: 'ready' | 'wip';
+              }
+            | undefined;
+        }[]
+      | {
+          id: string;
+          title: string;
+          date: string;
+        }[]
+      | undefined;
+  }[];
+  one_thing_a_day: {
+    id: string;
+    kind: 'term' | 'question';
+    title: string;
+    summary: string;
+    route: string;
+  }[];
+  topics: {
+    id: string;
+    name: string;
+    summary: string;
+  }[];
+  what_changed: {
+    kind: 'news' | 'question' | 'demo' | 'maturity';
+    title: string;
+    detail?: string;
+    route: string;
+    date: string;
+  }[];
+}
+
+// Source: schemas/built/topic-page.schema.json
+export interface BuiltTopicPage {
+  id: string;
+  file: string;
+  owner: string;
+  status: 'draft' | 'reviewed';
+  reviewed?: string;
+  stale?: boolean;
+  tags?: string[];
+  links?: {
+    type: string;
+    title: string;
+    url: string;
+  }[];
+  name: string;
+  summary: string;
+  questions: {
+    id: string;
+    slug: string;
+    track: string;
+    text: string;
+    answer: string;
+  }[];
+  capabilities: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    name: string;
+    concept: string;
+    features: string[];
+    hubs?: {
+      hub: string;
+      coverage: 'full' | 'partial';
+    }[];
+    outcomes?: {
+      risk: string;
+      metric: string;
+      effort: string;
+      money: string;
+    };
+    gaps?: string[];
+    mitigates?: string[];
+    labs?: string[];
+    not_applicable?: {
+      to: string;
+      reason: string;
+    }[];
+    not_demonstrable?: string;
+    sku?: {
+      offerings?: string[];
+      sku_ids?: string[];
+      notes?: string;
+    };
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | {
+          hub: string;
+          coverage: 'full' | 'partial';
+        }[]
+      | {
+          risk: string;
+          metric: string;
+          effort: string;
+          money: string;
+        }
+      | {
+          to: string;
+          reason: string;
+        }[]
+      | {
+          offerings?: string[];
+          sku_ids?: string[];
+          notes?: string;
+        }
+      | undefined;
+  }[];
+  news: {
+    id: string;
+    title: string;
+    date: string;
+    heat: 'high' | 'medium' | 'low';
+    talk_track_30s: string;
+  }[];
+  resources: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    kind: string;
+    title: string;
+    url: string;
+    read_this_if: string;
+    published?: string;
+    topics?: string[];
+    tracks?: string[];
+    audiences?: string[];
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | undefined;
+  }[];
+  /**
+   * This interface was referenced by `BuiltTopicPage`'s JSON-Schema definition
+   * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+   */
+  [k: string]:
+    | string
+    | number
+    | boolean
+    | (string | number | boolean)[]
+    | 'draft'
+    | 'reviewed'
+    | string[]
+    | {
+        type: string;
+        title: string;
+        url: string;
+      }[]
+    | {
+        id: string;
+        slug: string;
+        track: string;
+        text: string;
+        answer: string;
+      }[]
+    | {
+        id: string;
+        file: string;
+        owner: string;
+        status: 'draft' | 'reviewed';
+        reviewed?: string;
+        stale?: boolean;
+        tags?: string[];
+        links?: {
+          type: string;
+          title: string;
+          url: string;
+        }[];
+        name: string;
+        concept: string;
+        features: string[];
+        hubs?: {
+          hub: string;
+          coverage: 'full' | 'partial';
+        }[];
+        outcomes?: {
+          risk: string;
+          metric: string;
+          effort: string;
+          money: string;
+        };
+        gaps?: string[];
+        mitigates?: string[];
+        labs?: string[];
+        not_applicable?: {
+          to: string;
+          reason: string;
+        }[];
+        not_demonstrable?: string;
+        sku?: {
+          offerings?: string[];
+          sku_ids?: string[];
+          notes?: string;
+        };
+        /**
+         * This interface was referenced by `undefined`'s JSON-Schema definition
+         * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+         */
+        [k: string]:
+          | string
+          | number
+          | boolean
+          | (string | number | boolean)[]
+          | 'draft'
+          | 'reviewed'
+          | string[]
+          | {
+              type: string;
+              title: string;
+              url: string;
+            }[]
+          | {
+              hub: string;
+              coverage: 'full' | 'partial';
+            }[]
+          | {
+              risk: string;
+              metric: string;
+              effort: string;
+              money: string;
+            }
+          | {
+              to: string;
+              reason: string;
+            }[]
+          | {
+              offerings?: string[];
+              sku_ids?: string[];
+              notes?: string;
+            }
+          | undefined;
+      }[]
+    | {
+        id: string;
+        title: string;
+        date: string;
+        heat: 'high' | 'medium' | 'low';
+        talk_track_30s: string;
+      }[]
+    | {
+        id: string;
+        file: string;
+        owner: string;
+        status: 'draft' | 'reviewed';
+        reviewed?: string;
+        stale?: boolean;
+        tags?: string[];
+        links?: {
+          type: string;
+          title: string;
+          url: string;
+        }[];
+        kind: string;
+        title: string;
+        url: string;
+        read_this_if: string;
+        published?: string;
+        topics?: string[];
+        tracks?: string[];
+        audiences?: string[];
+        /**
+         * This interface was referenced by `undefined`'s JSON-Schema definition
+         * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+         */
+        [k: string]:
+          | string
+          | number
+          | boolean
+          | (string | number | boolean)[]
+          | 'draft'
+          | 'reviewed'
+          | string[]
+          | {
+              type: string;
+              title: string;
+              url: string;
+            }[]
+          | undefined;
+      }[]
+    | undefined;
+}
+
+// Source: schemas/built/track-page.schema.json
+export interface BuiltTrackPage {
+  id: string;
+  file: string;
+  owner: string;
+  status: 'draft' | 'reviewed';
+  reviewed?: string;
+  stale?: boolean;
+  tags?: string[];
+  links?: {
+    type: string;
+    title: string;
+    url: string;
+  }[];
+  name: string;
+  quote: string;
+  primer: string;
+  primer_minutes: number;
+  order: number;
+  featured_for?: string[];
+  question_order?: string[];
+  segment_notes?: {
+    [k: string]: string;
+  };
+  discovery?: {
+    ask: string;
+    listen_for: string;
+    leads_to: string[];
+  }[];
+  objections?: {
+    they_say: string;
+    reply: string;
+    audiences: string[];
+  }[];
+  story?: {
+    headline: string;
+    today: string;
+    if_nothing_changes: string;
+    after: string;
+  };
+  questions: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    slug: string;
+    track: string;
+    text: string;
+    answer: string;
+    capabilities: string[];
+    capability_details: {
+      id: string;
+      file: string;
+      owner: string;
+      status: 'draft' | 'reviewed';
+      reviewed?: string;
+      stale?: boolean;
+      tags?: string[];
+      links?: {
+        type: string;
+        title: string;
+        url: string;
+      }[];
+      name: string;
+      concept: string;
+      features: string[];
+      hubs?: {
+        hub: string;
+        coverage: 'full' | 'partial';
+      }[];
+      outcomes?: {
+        risk: string;
+        metric: string;
+        effort: string;
+        money: string;
+      };
+      gaps?: string[];
+      mitigates?: string[];
+      labs?: string[];
+      not_applicable?: {
+        to: string;
+        reason: string;
+      }[];
+      not_demonstrable?: string;
+      sku?: {
+        offerings?: string[];
+        sku_ids?: string[];
+        notes?: string;
+      };
+      /**
+       * This interface was referenced by `undefined`'s JSON-Schema definition
+       * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+       */
+      [k: string]:
+        | string
+        | number
+        | boolean
+        | (string | number | boolean)[]
+        | 'draft'
+        | 'reviewed'
+        | string[]
+        | {
+            type: string;
+            title: string;
+            url: string;
+          }[]
+        | {
+            hub: string;
+            coverage: 'full' | 'partial';
+          }[]
+        | {
+            risk: string;
+            metric: string;
+            effort: string;
+            money: string;
+          }
+        | {
+            to: string;
+            reason: string;
+          }[]
+        | {
+            offerings?: string[];
+            sku_ids?: string[];
+            notes?: string;
+          }
+        | undefined;
+    }[];
+    intent: string;
+    why_they_ask?: string;
+    say_it_like_this?: string;
+    variants?: string[];
+    difficulty?: 'basic' | 'intermediate' | 'advanced';
+    audiences?: {
+      [k: string]: string;
+    };
+    demo?: string;
+    segments?: string[];
+    segment_notes?: {
+      [k: string]: string;
+    };
+    features: {
+      id: string;
+      file: string;
+      owner: string;
+      status: 'draft' | 'reviewed';
+      reviewed?: string;
+      stale?: boolean;
+      tags?: string[];
+      links?: {
+        type: string;
+        title: string;
+        url: string;
+      }[];
+      product: string;
+      product_short: string;
+      product_name: string;
+      name: string;
+      summary: string;
+      stages: string[];
+      maturity: string;
+      since?: string;
+      docs_ref?: string;
+      docs?: string;
+      docs_url: string;
+      versions?: {
+        ga_in?: string;
+        deprecated_in?: string;
+        removed_in?: string;
+      };
+      support?: string;
+      sku?: {
+        offerings?: string[];
+        sku_ids?: string[];
+        notes?: string;
+      };
+      /**
+       * This interface was referenced by `undefined`'s JSON-Schema definition
+       * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+       */
+      [k: string]:
+        | string
+        | number
+        | boolean
+        | (string | number | boolean)[]
+        | 'draft'
+        | 'reviewed'
+        | string[]
+        | {
+            type: string;
+            title: string;
+            url: string;
+          }[]
+        | {
+            ga_in?: string;
+            deprecated_in?: string;
+            removed_in?: string;
+          }
+        | {
+            offerings?: string[];
+            sku_ids?: string[];
+            notes?: string;
+          }
+        | undefined;
+    }[];
+    stages: string[];
+    controls: {
+      id: string;
+      framework: string;
+      framework_name: string;
+      key: string;
+      title: string;
+      hub: string;
+      relation: 'equal' | 'subset' | 'superset' | 'intersects';
+      resolution: string;
+      stub?: boolean;
+    }[];
+    demos: {
+      id: string;
+      file: string;
+      owner: string;
+      status: 'draft' | 'reviewed';
+      reviewed?: string;
+      stale?: boolean;
+      tags?: string[];
+      links?: {
+        type: string;
+        title: string;
+        url: string;
+      }[];
+      title: string;
+      capabilities: string[];
+      audiences: string[];
+      environment: {
+        needs: string;
+      };
+      steps: {
+        say: string;
+        do: string;
+        show: string;
+        expect: string;
+      }[];
+      proof: string;
+      lab?: string;
+      lab_info?: {
+        key: string;
+        title: string;
+        url: string;
+        level: 'basic' | 'intermediate' | 'advanced';
+        audiences?: string[];
+        minutes?: number;
+        lab_status: 'ready' | 'wip';
+      };
+      setup?: string[];
+      if_it_fails?: string[];
+      cleanup?: string[];
+      evidence?: string;
+      rehearsed?: string;
+      minutes?: number;
+      sources?: string[];
+      is_demo: boolean;
+      earliest_stage?: string;
+      /**
+       * This interface was referenced by `undefined`'s JSON-Schema definition
+       * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+       */
+      [k: string]:
+        | string
+        | number
+        | boolean
+        | (string | number | boolean)[]
+        | 'draft'
+        | 'reviewed'
+        | string[]
+        | {
+            type: string;
+            title: string;
+            url: string;
+          }[]
+        | {
+            needs: string;
+          }
+        | {
+            say: string;
+            do: string;
+            show: string;
+            expect: string;
+          }[]
+        | {
+            key: string;
+            title: string;
+            url: string;
+            level: 'basic' | 'intermediate' | 'advanced';
+            audiences?: string[];
+            minutes?: number;
+            lab_status: 'ready' | 'wip';
+          }
+        | undefined;
+    }[];
+    labs: {
+      key: string;
+      title: string;
+      url: string;
+      level: 'basic' | 'intermediate' | 'advanced';
+      audiences?: string[];
+      minutes?: number;
+      lab_status: 'ready' | 'wip';
+    }[];
+    gaps: {
+      id: string;
+      file: string;
+      owner: string;
+      status: 'draft' | 'reviewed';
+      reviewed?: string;
+      stale?: boolean;
+      tags?: string[];
+      links?: {
+        type: string;
+        title: string;
+        url: string;
+      }[];
+      name: string;
+      statement: string;
+      mitigation?: string;
+      who_does_it: string;
+      partners?: {
+        category: string;
+        name: string;
+        url: string;
+      }[];
+      /**
+       * This interface was referenced by `undefined`'s JSON-Schema definition
+       * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+       */
+      [k: string]:
+        | string
+        | number
+        | boolean
+        | (string | number | boolean)[]
+        | 'draft'
+        | 'reviewed'
+        | string[]
+        | {
+            type: string;
+            title: string;
+            url: string;
+          }[]
+        | {
+            category: string;
+            name: string;
+            url: string;
+          }[]
+        | undefined;
+    }[];
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | {
+          id: string;
+          file: string;
+          owner: string;
+          status: 'draft' | 'reviewed';
+          reviewed?: string;
+          stale?: boolean;
+          tags?: string[];
+          links?: {
+            type: string;
+            title: string;
+            url: string;
+          }[];
+          name: string;
+          concept: string;
+          features: string[];
+          hubs?: {
+            hub: string;
+            coverage: 'full' | 'partial';
+          }[];
+          outcomes?: {
+            risk: string;
+            metric: string;
+            effort: string;
+            money: string;
+          };
+          gaps?: string[];
+          mitigates?: string[];
+          labs?: string[];
+          not_applicable?: {
+            to: string;
+            reason: string;
+          }[];
+          not_demonstrable?: string;
+          sku?: {
+            offerings?: string[];
+            sku_ids?: string[];
+            notes?: string;
+          };
+          /**
+           * This interface was referenced by `undefined`'s JSON-Schema definition
+           * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+           */
+          [k: string]:
+            | string
+            | number
+            | boolean
+            | (string | number | boolean)[]
+            | 'draft'
+            | 'reviewed'
+            | string[]
+            | {
+                type: string;
+                title: string;
+                url: string;
+              }[]
+            | {
+                hub: string;
+                coverage: 'full' | 'partial';
+              }[]
+            | {
+                risk: string;
+                metric: string;
+                effort: string;
+                money: string;
+              }
+            | {
+                to: string;
+                reason: string;
+              }[]
+            | {
+                offerings?: string[];
+                sku_ids?: string[];
+                notes?: string;
+              }
+            | undefined;
+        }[]
+      | 'basic'
+      | 'intermediate'
+      | 'advanced'
+      | {
+          [k: string]: string;
+        }
+      | {
+          id: string;
+          file: string;
+          owner: string;
+          status: 'draft' | 'reviewed';
+          reviewed?: string;
+          stale?: boolean;
+          tags?: string[];
+          links?: {
+            type: string;
+            title: string;
+            url: string;
+          }[];
+          product: string;
+          product_short: string;
+          product_name: string;
+          name: string;
+          summary: string;
+          stages: string[];
+          maturity: string;
+          since?: string;
+          docs_ref?: string;
+          docs?: string;
+          docs_url: string;
+          versions?: {
+            ga_in?: string;
+            deprecated_in?: string;
+            removed_in?: string;
+          };
+          support?: string;
+          sku?: {
+            offerings?: string[];
+            sku_ids?: string[];
+            notes?: string;
+          };
+          /**
+           * This interface was referenced by `undefined`'s JSON-Schema definition
+           * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+           */
+          [k: string]:
+            | string
+            | number
+            | boolean
+            | (string | number | boolean)[]
+            | 'draft'
+            | 'reviewed'
+            | string[]
+            | {
+                type: string;
+                title: string;
+                url: string;
+              }[]
+            | {
+                ga_in?: string;
+                deprecated_in?: string;
+                removed_in?: string;
+              }
+            | {
+                offerings?: string[];
+                sku_ids?: string[];
+                notes?: string;
+              }
+            | undefined;
+        }[]
+      | {
+          id: string;
+          framework: string;
+          framework_name: string;
+          key: string;
+          title: string;
+          hub: string;
+          relation: 'equal' | 'subset' | 'superset' | 'intersects';
+          resolution: string;
+          stub?: boolean;
+        }[]
+      | {
+          id: string;
+          file: string;
+          owner: string;
+          status: 'draft' | 'reviewed';
+          reviewed?: string;
+          stale?: boolean;
+          tags?: string[];
+          links?: {
+            type: string;
+            title: string;
+            url: string;
+          }[];
+          title: string;
+          capabilities: string[];
+          audiences: string[];
+          environment: {
+            needs: string;
+          };
+          steps: {
+            say: string;
+            do: string;
+            show: string;
+            expect: string;
+          }[];
+          proof: string;
+          lab?: string;
+          lab_info?: {
+            key: string;
+            title: string;
+            url: string;
+            level: 'basic' | 'intermediate' | 'advanced';
+            audiences?: string[];
+            minutes?: number;
+            lab_status: 'ready' | 'wip';
+          };
+          setup?: string[];
+          if_it_fails?: string[];
+          cleanup?: string[];
+          evidence?: string;
+          rehearsed?: string;
+          minutes?: number;
+          sources?: string[];
+          is_demo: boolean;
+          earliest_stage?: string;
+          /**
+           * This interface was referenced by `undefined`'s JSON-Schema definition
+           * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+           */
+          [k: string]:
+            | string
+            | number
+            | boolean
+            | (string | number | boolean)[]
+            | 'draft'
+            | 'reviewed'
+            | string[]
+            | {
+                type: string;
+                title: string;
+                url: string;
+              }[]
+            | {
+                needs: string;
+              }
+            | {
+                say: string;
+                do: string;
+                show: string;
+                expect: string;
+              }[]
+            | {
+                key: string;
+                title: string;
+                url: string;
+                level: 'basic' | 'intermediate' | 'advanced';
+                audiences?: string[];
+                minutes?: number;
+                lab_status: 'ready' | 'wip';
+              }
+            | undefined;
+        }[]
+      | {
+          key: string;
+          title: string;
+          url: string;
+          level: 'basic' | 'intermediate' | 'advanced';
+          audiences?: string[];
+          minutes?: number;
+          lab_status: 'ready' | 'wip';
+        }[]
+      | {
+          id: string;
+          file: string;
+          owner: string;
+          status: 'draft' | 'reviewed';
+          reviewed?: string;
+          stale?: boolean;
+          tags?: string[];
+          links?: {
+            type: string;
+            title: string;
+            url: string;
+          }[];
+          name: string;
+          statement: string;
+          mitigation?: string;
+          who_does_it: string;
+          partners?: {
+            category: string;
+            name: string;
+            url: string;
+          }[];
+          /**
+           * This interface was referenced by `undefined`'s JSON-Schema definition
+           * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+           */
+          [k: string]:
+            | string
+            | number
+            | boolean
+            | (string | number | boolean)[]
+            | 'draft'
+            | 'reviewed'
+            | string[]
+            | {
+                type: string;
+                title: string;
+                url: string;
+              }[]
+            | {
+                category: string;
+                name: string;
+                url: string;
+              }[]
+            | undefined;
+        }[]
+      | undefined;
+  }[];
+  stage_products: {
+    [k: string]: string[];
+  };
+  gaps: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    name: string;
+    statement: string;
+    mitigation?: string;
+    who_does_it: string;
+    partners?: {
+      category: string;
+      name: string;
+      url: string;
+    }[];
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | {
+          category: string;
+          name: string;
+          url: string;
+        }[]
+      | undefined;
+  }[];
+  labs: {
+    key: string;
+    title: string;
+    url: string;
+    level: 'basic' | 'intermediate' | 'advanced';
+    audiences?: string[];
+    minutes?: number;
+    lab_status: 'ready' | 'wip';
+  }[];
+  resources: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    kind: string;
+    title: string;
+    url: string;
+    read_this_if: string;
+    published?: string;
+    topics?: string[];
+    tracks?: string[];
+    audiences?: string[];
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | undefined;
+  }[];
+  regulations: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    region: string;
+    name: string;
+    aliases?: string[];
+    countries?: string[];
+    segments: string[];
+    hubs: string[];
+    resolution: string;
+    in_force?: string;
+    url: string;
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | undefined;
+  }[];
+  /**
+   * This interface was referenced by `BuiltTrackPage`'s JSON-Schema definition
+   * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+   */
+  [k: string]:
+    | string
+    | number
+    | boolean
+    | (string | number | boolean)[]
+    | 'draft'
+    | 'reviewed'
+    | string[]
+    | {
+        type: string;
+        title: string;
+        url: string;
+      }[]
+    | {
+        [k: string]: string;
+      }
+    | {
+        ask: string;
+        listen_for: string;
+        leads_to: string[];
+      }[]
+    | {
+        they_say: string;
+        reply: string;
+        audiences: string[];
+      }[]
+    | {
+        headline: string;
+        today: string;
+        if_nothing_changes: string;
+        after: string;
+      }
+    | {
+        id: string;
+        file: string;
+        owner: string;
+        status: 'draft' | 'reviewed';
+        reviewed?: string;
+        stale?: boolean;
+        tags?: string[];
+        links?: {
+          type: string;
+          title: string;
+          url: string;
+        }[];
+        slug: string;
+        track: string;
+        text: string;
+        answer: string;
+        capabilities: string[];
+        capability_details: {
+          id: string;
+          file: string;
+          owner: string;
+          status: 'draft' | 'reviewed';
+          reviewed?: string;
+          stale?: boolean;
+          tags?: string[];
+          links?: {
+            type: string;
+            title: string;
+            url: string;
+          }[];
+          name: string;
+          concept: string;
+          features: string[];
+          hubs?: {
+            hub: string;
+            coverage: 'full' | 'partial';
+          }[];
+          outcomes?: {
+            risk: string;
+            metric: string;
+            effort: string;
+            money: string;
+          };
+          gaps?: string[];
+          mitigates?: string[];
+          labs?: string[];
+          not_applicable?: {
+            to: string;
+            reason: string;
+          }[];
+          not_demonstrable?: string;
+          sku?: {
+            offerings?: string[];
+            sku_ids?: string[];
+            notes?: string;
+          };
+          /**
+           * This interface was referenced by `undefined`'s JSON-Schema definition
+           * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+           */
+          [k: string]:
+            | string
+            | number
+            | boolean
+            | (string | number | boolean)[]
+            | 'draft'
+            | 'reviewed'
+            | string[]
+            | {
+                type: string;
+                title: string;
+                url: string;
+              }[]
+            | {
+                hub: string;
+                coverage: 'full' | 'partial';
+              }[]
+            | {
+                risk: string;
+                metric: string;
+                effort: string;
+                money: string;
+              }
+            | {
+                to: string;
+                reason: string;
+              }[]
+            | {
+                offerings?: string[];
+                sku_ids?: string[];
+                notes?: string;
+              }
+            | undefined;
+        }[];
+        intent: string;
+        why_they_ask?: string;
+        say_it_like_this?: string;
+        variants?: string[];
+        difficulty?: 'basic' | 'intermediate' | 'advanced';
+        audiences?: {
+          [k: string]: string;
+        };
+        demo?: string;
+        segments?: string[];
+        segment_notes?: {
+          [k: string]: string;
+        };
+        features: {
+          id: string;
+          file: string;
+          owner: string;
+          status: 'draft' | 'reviewed';
+          reviewed?: string;
+          stale?: boolean;
+          tags?: string[];
+          links?: {
+            type: string;
+            title: string;
+            url: string;
+          }[];
+          product: string;
+          product_short: string;
+          product_name: string;
+          name: string;
+          summary: string;
+          stages: string[];
+          maturity: string;
+          since?: string;
+          docs_ref?: string;
+          docs?: string;
+          docs_url: string;
+          versions?: {
+            ga_in?: string;
+            deprecated_in?: string;
+            removed_in?: string;
+          };
+          support?: string;
+          sku?: {
+            offerings?: string[];
+            sku_ids?: string[];
+            notes?: string;
+          };
+          /**
+           * This interface was referenced by `undefined`'s JSON-Schema definition
+           * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+           */
+          [k: string]:
+            | string
+            | number
+            | boolean
+            | (string | number | boolean)[]
+            | 'draft'
+            | 'reviewed'
+            | string[]
+            | {
+                type: string;
+                title: string;
+                url: string;
+              }[]
+            | {
+                ga_in?: string;
+                deprecated_in?: string;
+                removed_in?: string;
+              }
+            | {
+                offerings?: string[];
+                sku_ids?: string[];
+                notes?: string;
+              }
+            | undefined;
+        }[];
+        stages: string[];
+        controls: {
+          id: string;
+          framework: string;
+          framework_name: string;
+          key: string;
+          title: string;
+          hub: string;
+          relation: 'equal' | 'subset' | 'superset' | 'intersects';
+          resolution: string;
+          stub?: boolean;
+        }[];
+        demos: {
+          id: string;
+          file: string;
+          owner: string;
+          status: 'draft' | 'reviewed';
+          reviewed?: string;
+          stale?: boolean;
+          tags?: string[];
+          links?: {
+            type: string;
+            title: string;
+            url: string;
+          }[];
+          title: string;
+          capabilities: string[];
+          audiences: string[];
+          environment: {
+            needs: string;
+          };
+          steps: {
+            say: string;
+            do: string;
+            show: string;
+            expect: string;
+          }[];
+          proof: string;
+          lab?: string;
+          lab_info?: {
+            key: string;
+            title: string;
+            url: string;
+            level: 'basic' | 'intermediate' | 'advanced';
+            audiences?: string[];
+            minutes?: number;
+            lab_status: 'ready' | 'wip';
+          };
+          setup?: string[];
+          if_it_fails?: string[];
+          cleanup?: string[];
+          evidence?: string;
+          rehearsed?: string;
+          minutes?: number;
+          sources?: string[];
+          is_demo: boolean;
+          earliest_stage?: string;
+          /**
+           * This interface was referenced by `undefined`'s JSON-Schema definition
+           * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+           */
+          [k: string]:
+            | string
+            | number
+            | boolean
+            | (string | number | boolean)[]
+            | 'draft'
+            | 'reviewed'
+            | string[]
+            | {
+                type: string;
+                title: string;
+                url: string;
+              }[]
+            | {
+                needs: string;
+              }
+            | {
+                say: string;
+                do: string;
+                show: string;
+                expect: string;
+              }[]
+            | {
+                key: string;
+                title: string;
+                url: string;
+                level: 'basic' | 'intermediate' | 'advanced';
+                audiences?: string[];
+                minutes?: number;
+                lab_status: 'ready' | 'wip';
+              }
+            | undefined;
+        }[];
+        labs: {
+          key: string;
+          title: string;
+          url: string;
+          level: 'basic' | 'intermediate' | 'advanced';
+          audiences?: string[];
+          minutes?: number;
+          lab_status: 'ready' | 'wip';
+        }[];
+        gaps: {
+          id: string;
+          file: string;
+          owner: string;
+          status: 'draft' | 'reviewed';
+          reviewed?: string;
+          stale?: boolean;
+          tags?: string[];
+          links?: {
+            type: string;
+            title: string;
+            url: string;
+          }[];
+          name: string;
+          statement: string;
+          mitigation?: string;
+          who_does_it: string;
+          partners?: {
+            category: string;
+            name: string;
+            url: string;
+          }[];
+          /**
+           * This interface was referenced by `undefined`'s JSON-Schema definition
+           * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+           */
+          [k: string]:
+            | string
+            | number
+            | boolean
+            | (string | number | boolean)[]
+            | 'draft'
+            | 'reviewed'
+            | string[]
+            | {
+                type: string;
+                title: string;
+                url: string;
+              }[]
+            | {
+                category: string;
+                name: string;
+                url: string;
+              }[]
+            | undefined;
+        }[];
+        /**
+         * This interface was referenced by `undefined`'s JSON-Schema definition
+         * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+         */
+        [k: string]:
+          | string
+          | number
+          | boolean
+          | (string | number | boolean)[]
+          | 'draft'
+          | 'reviewed'
+          | string[]
+          | {
+              type: string;
+              title: string;
+              url: string;
+            }[]
+          | {
+              id: string;
+              file: string;
+              owner: string;
+              status: 'draft' | 'reviewed';
+              reviewed?: string;
+              stale?: boolean;
+              tags?: string[];
+              links?: {
+                type: string;
+                title: string;
+                url: string;
+              }[];
+              name: string;
+              concept: string;
+              features: string[];
+              hubs?: {
+                hub: string;
+                coverage: 'full' | 'partial';
+              }[];
+              outcomes?: {
+                risk: string;
+                metric: string;
+                effort: string;
+                money: string;
+              };
+              gaps?: string[];
+              mitigates?: string[];
+              labs?: string[];
+              not_applicable?: {
+                to: string;
+                reason: string;
+              }[];
+              not_demonstrable?: string;
+              sku?: {
+                offerings?: string[];
+                sku_ids?: string[];
+                notes?: string;
+              };
+              /**
+               * This interface was referenced by `undefined`'s JSON-Schema definition
+               * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+               */
+              [k: string]:
+                | string
+                | number
+                | boolean
+                | (string | number | boolean)[]
+                | 'draft'
+                | 'reviewed'
+                | string[]
+                | {
+                    type: string;
+                    title: string;
+                    url: string;
+                  }[]
+                | {
+                    hub: string;
+                    coverage: 'full' | 'partial';
+                  }[]
+                | {
+                    risk: string;
+                    metric: string;
+                    effort: string;
+                    money: string;
+                  }
+                | {
+                    to: string;
+                    reason: string;
+                  }[]
+                | {
+                    offerings?: string[];
+                    sku_ids?: string[];
+                    notes?: string;
+                  }
+                | undefined;
+            }[]
+          | 'basic'
+          | 'intermediate'
+          | 'advanced'
+          | {
+              [k: string]: string;
+            }
+          | {
+              id: string;
+              file: string;
+              owner: string;
+              status: 'draft' | 'reviewed';
+              reviewed?: string;
+              stale?: boolean;
+              tags?: string[];
+              links?: {
+                type: string;
+                title: string;
+                url: string;
+              }[];
+              product: string;
+              product_short: string;
+              product_name: string;
+              name: string;
+              summary: string;
+              stages: string[];
+              maturity: string;
+              since?: string;
+              docs_ref?: string;
+              docs?: string;
+              docs_url: string;
+              versions?: {
+                ga_in?: string;
+                deprecated_in?: string;
+                removed_in?: string;
+              };
+              support?: string;
+              sku?: {
+                offerings?: string[];
+                sku_ids?: string[];
+                notes?: string;
+              };
+              /**
+               * This interface was referenced by `undefined`'s JSON-Schema definition
+               * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+               */
+              [k: string]:
+                | string
+                | number
+                | boolean
+                | (string | number | boolean)[]
+                | 'draft'
+                | 'reviewed'
+                | string[]
+                | {
+                    type: string;
+                    title: string;
+                    url: string;
+                  }[]
+                | {
+                    ga_in?: string;
+                    deprecated_in?: string;
+                    removed_in?: string;
+                  }
+                | {
+                    offerings?: string[];
+                    sku_ids?: string[];
+                    notes?: string;
+                  }
+                | undefined;
+            }[]
+          | {
+              id: string;
+              framework: string;
+              framework_name: string;
+              key: string;
+              title: string;
+              hub: string;
+              relation: 'equal' | 'subset' | 'superset' | 'intersects';
+              resolution: string;
+              stub?: boolean;
+            }[]
+          | {
+              id: string;
+              file: string;
+              owner: string;
+              status: 'draft' | 'reviewed';
+              reviewed?: string;
+              stale?: boolean;
+              tags?: string[];
+              links?: {
+                type: string;
+                title: string;
+                url: string;
+              }[];
+              title: string;
+              capabilities: string[];
+              audiences: string[];
+              environment: {
+                needs: string;
+              };
+              steps: {
+                say: string;
+                do: string;
+                show: string;
+                expect: string;
+              }[];
+              proof: string;
+              lab?: string;
+              lab_info?: {
+                key: string;
+                title: string;
+                url: string;
+                level: 'basic' | 'intermediate' | 'advanced';
+                audiences?: string[];
+                minutes?: number;
+                lab_status: 'ready' | 'wip';
+              };
+              setup?: string[];
+              if_it_fails?: string[];
+              cleanup?: string[];
+              evidence?: string;
+              rehearsed?: string;
+              minutes?: number;
+              sources?: string[];
+              is_demo: boolean;
+              earliest_stage?: string;
+              /**
+               * This interface was referenced by `undefined`'s JSON-Schema definition
+               * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+               */
+              [k: string]:
+                | string
+                | number
+                | boolean
+                | (string | number | boolean)[]
+                | 'draft'
+                | 'reviewed'
+                | string[]
+                | {
+                    type: string;
+                    title: string;
+                    url: string;
+                  }[]
+                | {
+                    needs: string;
+                  }
+                | {
+                    say: string;
+                    do: string;
+                    show: string;
+                    expect: string;
+                  }[]
+                | {
+                    key: string;
+                    title: string;
+                    url: string;
+                    level: 'basic' | 'intermediate' | 'advanced';
+                    audiences?: string[];
+                    minutes?: number;
+                    lab_status: 'ready' | 'wip';
+                  }
+                | undefined;
+            }[]
+          | {
+              key: string;
+              title: string;
+              url: string;
+              level: 'basic' | 'intermediate' | 'advanced';
+              audiences?: string[];
+              minutes?: number;
+              lab_status: 'ready' | 'wip';
+            }[]
+          | {
+              id: string;
+              file: string;
+              owner: string;
+              status: 'draft' | 'reviewed';
+              reviewed?: string;
+              stale?: boolean;
+              tags?: string[];
+              links?: {
+                type: string;
+                title: string;
+                url: string;
+              }[];
+              name: string;
+              statement: string;
+              mitigation?: string;
+              who_does_it: string;
+              partners?: {
+                category: string;
+                name: string;
+                url: string;
+              }[];
+              /**
+               * This interface was referenced by `undefined`'s JSON-Schema definition
+               * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+               */
+              [k: string]:
+                | string
+                | number
+                | boolean
+                | (string | number | boolean)[]
+                | 'draft'
+                | 'reviewed'
+                | string[]
+                | {
+                    type: string;
+                    title: string;
+                    url: string;
+                  }[]
+                | {
+                    category: string;
+                    name: string;
+                    url: string;
+                  }[]
+                | undefined;
+            }[]
+          | undefined;
+      }[]
+    | {
+        [k: string]: string[];
+      }
+    | {
+        id: string;
+        file: string;
+        owner: string;
+        status: 'draft' | 'reviewed';
+        reviewed?: string;
+        stale?: boolean;
+        tags?: string[];
+        links?: {
+          type: string;
+          title: string;
+          url: string;
+        }[];
+        name: string;
+        statement: string;
+        mitigation?: string;
+        who_does_it: string;
+        partners?: {
+          category: string;
+          name: string;
+          url: string;
+        }[];
+        /**
+         * This interface was referenced by `undefined`'s JSON-Schema definition
+         * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+         */
+        [k: string]:
+          | string
+          | number
+          | boolean
+          | (string | number | boolean)[]
+          | 'draft'
+          | 'reviewed'
+          | string[]
+          | {
+              type: string;
+              title: string;
+              url: string;
+            }[]
+          | {
+              category: string;
+              name: string;
+              url: string;
+            }[]
+          | undefined;
+      }[]
+    | {
+        key: string;
+        title: string;
+        url: string;
+        level: 'basic' | 'intermediate' | 'advanced';
+        audiences?: string[];
+        minutes?: number;
+        lab_status: 'ready' | 'wip';
+      }[]
+    | {
+        id: string;
+        file: string;
+        owner: string;
+        status: 'draft' | 'reviewed';
+        reviewed?: string;
+        stale?: boolean;
+        tags?: string[];
+        links?: {
+          type: string;
+          title: string;
+          url: string;
+        }[];
+        kind: string;
+        title: string;
+        url: string;
+        read_this_if: string;
+        published?: string;
+        topics?: string[];
+        tracks?: string[];
+        audiences?: string[];
+        /**
+         * This interface was referenced by `undefined`'s JSON-Schema definition
+         * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+         */
+        [k: string]:
+          | string
+          | number
+          | boolean
+          | (string | number | boolean)[]
+          | 'draft'
+          | 'reviewed'
+          | string[]
+          | {
+              type: string;
+              title: string;
+              url: string;
+            }[]
+          | undefined;
+      }[]
+    | {
+        id: string;
+        file: string;
+        owner: string;
+        status: 'draft' | 'reviewed';
+        reviewed?: string;
+        stale?: boolean;
+        tags?: string[];
+        links?: {
+          type: string;
+          title: string;
+          url: string;
+        }[];
+        region: string;
+        name: string;
+        aliases?: string[];
+        countries?: string[];
+        segments: string[];
+        hubs: string[];
+        resolution: string;
+        in_force?: string;
+        url: string;
+        /**
+         * This interface was referenced by `undefined`'s JSON-Schema definition
+         * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+         */
+        [k: string]:
+          | string
+          | number
+          | boolean
+          | (string | number | boolean)[]
+          | 'draft'
+          | 'reviewed'
+          | string[]
+          | {
+              type: string;
+              title: string;
+              url: string;
+            }[]
+          | undefined;
+      }[]
+    | undefined;
+}

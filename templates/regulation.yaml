@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/regulation.schema.json
+# Place under: content/compliance/regulations/<region>/<regulation>.yaml
+name: "" # required: regulation name
+# aliases: [] # optional: short names
+# countries: [] # optional: 2-letter lowercase ISO codes
+segments: [] # required: segment IDs (never cross-industry)
+hubs: [] # required: hub IDs cited by this regulation
+resolution: process # required: key from content/_vocab/resolution.yaml
+# in_force: 2026-01-01 # optional: effective date
+url: "https://example.com/" # required: official journal or regulator URL
+owner: "" # required: GitHub handle
+status: draft # required: draft | reviewed
+# reviewed: 2026-01-01 # required when status is reviewed

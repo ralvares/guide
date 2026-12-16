@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BuiltMeta",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "built",
+    "commit",
+    "repo_url",
+    "branch",
+    "counts",
+    "data_size_bytes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "built": {
+      "type": "string"
+    },
+    "commit": {
+      "type": "string"
+    },
+    "repo_url": {
+      "type": "string"
+    },
+    "branch": {
+      "type": "string"
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "data_size_bytes": {
+      "type": "number"
+    }
+  }
+}

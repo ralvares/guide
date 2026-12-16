@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../../../../schemas/controls.schema.json
+# Place under: content/compliance/frameworks/<framework>/controls.yaml
+- key: "1.1" # required: quoted control key within the framework
+  title: "" # required: short title only (never copy licensed text)
+  hub: "" # required: hub ID from content/compliance/hubs/
+  relation: intersects # required: equal | subset | superset | intersects

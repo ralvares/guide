@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Imported Documentation Catalog",
+  "description": "imported/docs/<product>/<version>.yaml",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "title",
+      "headings",
+      "summary",
+      "tech_preview",
+      "url"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "headings": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "summary": {
+        "type": "string"
+      },
+      "tech_preview": {
+        "type": "boolean"
+      },
+      "url": {
+        "type": "string",
+        "format": "uri"
+      }
+    }
+  }
+}
