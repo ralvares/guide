@@ -159,22 +159,41 @@ export function buildData({
   const builtIso = fixedMeta?.built ?? now.toISOString();
   const builtDate = builtIso.slice(0, 10);
 
-  fs.rmSync(outDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
   fs.mkdirSync(outDir, { recursive: true });
 
+  const writtenFiles = new Set();
   let totalBytes = 0;
+  function writeAtomic(full, text) {
+    fs.mkdirSync(path.dirname(full), { recursive: true });
+    const tmp = `${full}.tmp.${process.pid}`;
+    fs.writeFileSync(tmp, text, 'utf8');
+    fs.renameSync(tmp, full);
+    writtenFiles.add(path.resolve(full));
+  }
   function writeOutJson(relPath, obj) {
     const full = path.join(outDir, relPath);
-    fs.mkdirSync(path.dirname(full), { recursive: true });
     const text = (pretty ? JSON.stringify(obj, null, 2) : JSON.stringify(obj)) + '\n';
-    fs.writeFileSync(full, text, 'utf8');
+    writeAtomic(full, text);
     totalBytes += Buffer.byteLength(text, 'utf8');
   }
   function writeOutText(relPath, text) {
     const full = path.join(outDir, relPath);
-    fs.mkdirSync(path.dirname(full), { recursive: true });
-    fs.writeFileSync(full, text, 'utf8');
+    writeAtomic(full, text);
     totalBytes += Buffer.byteLength(text, 'utf8');
+  }
+  function pruneStaleFiles(dir) {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.resolve(dir, entry.name);
+      if (entry.isDirectory()) {
+        pruneStaleFiles(full);
+        if (fs.readdirSync(full).length === 0) {
+          fs.rmdirSync(full);
+        }
+      } else if (!writtenFiles.has(full)) {
+        fs.rmSync(full, { force: true });
+      }
+    }
   }
 
   // Ordered lookup helpers
@@ -1897,6 +1916,7 @@ ${rssItems}
     data_size_bytes: totalBytes,
   };
   writeOutJson('meta.json', metaPayload);
+  pruneStaleFiles(outDir);
 
   if (totalBytes > dataBudgetBytes) {
     throw new Error(

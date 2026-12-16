@@ -33,6 +33,38 @@ export function clearDataCache(): void {
   cache.clear();
 }
 
+function resolveDataUrl(relPath: string, rootFallback = false): string {
+  if (rootFallback || import.meta.env.DEV) {
+    return `/data/${relPath}`;
+  }
+  return `./data/${relPath}`;
+}
+
+async function fetchJsonOnce<T>(relPath: string, noStore = false): Promise<T> {
+  const init: RequestInit | undefined = noStore ? { cache: 'no-store' } : undefined;
+  let url = resolveDataUrl(relPath, false);
+  let res = await fetch(url, init);
+  let text = await res.text();
+  const isHtml = /^\s*</.test(text);
+
+  // If a non-hash pathname caused ./data/... to hit SPA HTML fallback, retry from site root /data/...
+  if ((!res.ok || isHtml) && !url.startsWith('/') && window.location.protocol !== 'file:') {
+    url = resolveDataUrl(relPath, true);
+    res = await fetch(url, init);
+    text = await res.text();
+  }
+
+  if (!res.ok) {
+    throw new Error(`Failed to load data/${relPath} (${res.status})`);
+  }
+  if (/^\s*</.test(text)) {
+    throw new Error(
+      `Data file data/${relPath} was not found (received HTML instead of JSON). If you refreshed during a rebuild or followed an old link, try reloading or returning to Today.`,
+    );
+  }
+  return JSON.parse(text) as T;
+}
+
 export async function fetchDataJson<T>(relPath: string): Promise<T> {
   if (cache.has(relPath)) {
     return cache.get(relPath) as Promise<T>;
@@ -42,11 +74,18 @@ export async function fetchDataJson<T>(relPath: string): Promise<T> {
     if (offline && Object.prototype.hasOwnProperty.call(offline, relPath)) {
       return offline[relPath] as T;
     }
-    const res = await fetch(`./data/${relPath}`);
-    if (!res.ok) {
-      throw new Error(`Failed to load data/${relPath} (${res.status})`);
+    try {
+      return await fetchJsonOnce<T>(relPath, false);
+    } catch (firstErr) {
+      // Retry once after a brief pause in case a dev data rebuild was in flight
+      await new Promise((r) => setTimeout(r, 250));
+      try {
+        return await fetchJsonOnce<T>(relPath, true);
+      } catch {
+        cache.delete(relPath);
+        throw firstErr;
+      }
     }
-    return (await res.json()) as T;
   })();
   cache.set(relPath, promise);
   return promise;
