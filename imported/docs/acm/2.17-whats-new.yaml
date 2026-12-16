@@ -2,7 +2,7 @@
 # source_version: 2.17 release notes
 # imported: 2026-12-16
 # license: Apache-2.0 (Red Hat Documentation)
-# checksum: sha256:645a8f85f065c9dccaeed52d872fb8526d3877af2ed70f109ee930cece0df5bc
+# checksum: sha256:047ecef0b440519118671bcd224febaa16115a76dec253388c48bc29decc0308
 - id: release_notes/acm_add_on_stuck_update
   title: The kubevirt-hyperconverged add-on is stuck in in progress during update
   headings: []
@@ -27,13 +27,13 @@
 - id: release_notes/acm_ansible_automation_operator_access
   title: operator access outside of a proxy
   headings: []
-  summary: .Procedure
+  summary: operator access outside of a proxy
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_ansible_automation_operator_access
 - id: release_notes/acm_ansible_automation_platform_fail
   title: job fail
   headings: []
-  summary: .Additional resources
+  summary: job fail
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_ansible_automation_platform_fail
 - id: release_notes/acm_app_channel_namespaces
@@ -46,13 +46,13 @@
 - id: release_notes/acm_app_placement_not_deployed
   title: Application not deployed after an updated placement rule
   headings: []
-  summary: .Procedure
+  summary: Application not deployed after an updated placement rule
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_app_placement_not_deployed
 - id: release_notes/acm_app_topology
   title: No Application console topology filtering
   headings: []
-  summary: .Additional resources
+  summary: No Application console topology filtering
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_app_topology
 - id: release_notes/acm_application_ansible_standalone
@@ -65,13 +65,13 @@
 - id: release_notes/acm_application_name
   title: Application name requirements
   headings: []
-  summary: .Additional resources
+  summary: Application name requirements
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_application_name
 - id: release_notes/acm_application_table_menu
   title: The console menu of the Application table can be difficult to click
   headings: []
-  summary: .Procedure
+  summary: The console menu of the Application table can be difficult to click
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_application_table_menu
 - id: release_notes/acm_application_tables
@@ -107,7 +107,7 @@
 - id: release_notes/acm_argo_pull_model_large
   title: Resource allocation might take several minutes
   headings: []
-  summary: .Procedure
+  summary: Resource allocation might take several minutes
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_argo_pull_model_large
 - id: release_notes/acm_argo_pull_model_resource
@@ -119,7 +119,7 @@
 - id: release_notes/acm_argo_pull_model_topology
   title: Topology does not display correctly for Argo CD pull model ApplicationSet
   headings: []
-  summary: .Additional resources
+  summary: Topology does not display correctly for Argo CD pull model ApplicationSet
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_argo_pull_model_topology
 - id: release_notes/acm_argo_pull_nondefault_ns
@@ -133,13 +133,13 @@
 - id: release_notes/acm_ca_certificate_hub_restore
   title: Managed clusters with custom CA certificates fail to reconnect after hub restore
   headings: []
-  summary: .Procedure
+  summary: Managed clusters with custom CA certificates fail to reconnect after hub restore
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_ca_certificate_hub_restore
 - id: release_notes/acm_cannot_update_osd_ui
   title: Cannot update OpenShift Dedicated in console
   headings: []
-  summary: .Additional resources
+  summary: Cannot update OpenShift Dedicated in console
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_cannot_update_osd_ui
 - id: release_notes/acm_changes_not_automatic
@@ -153,13 +153,13 @@
 - id: release_notes/acm_cluster_id_ocm_console
   title: Issues with entering the cluster-ID in the OpenShift Cloud Manager console
   headings: []
-  summary: .Procedure
+  summary: Issues with entering the cluster-ID in the OpenShift Cloud Manager console
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_cluster_id_ocm_console
 - id: release_notes/acm_cluster_local_offline_reimport
   title: Local-cluster status offline after reimporting with a different name
   headings: []
-  summary: .Procedure
+  summary: Local-cluster status offline after reimporting with a different name
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_cluster_local_offline_reimport
 - id: release_notes/acm_cluster_mgnt_addon_required
@@ -171,7 +171,7 @@
 - id: release_notes/acm_cluster_permission_fails
   title: ClusterPermission resource fails when creating many role bindings
   headings: []
-  summary: .Procedure
+  summary: ClusterPermission resource fails when creating many role bindings
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_cluster_permission_fails
 - id: release_notes/acm_clusterset_ns_bindings
@@ -185,7 +185,7 @@
 - id: release_notes/acm_config_policy_stuck
   title: Configuration policy listed compliant when namespace is stuck in Terminating state
   headings: []
-  summary: .Additional resources
+  summary: Configuration policy listed compliant when namespace is stuck in Terminating state
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_config_policy_stuck
 - id: release_notes/acm_configurationpolicy_crd_terminating
@@ -211,7 +211,7 @@
 - id: release_notes/acm_editing_subscription_placement_rule
   title: Editing PlacementRule subscriptions does not display YAML in editor
   headings: []
-  summary: .Procedure
+  summary: Editing PlacementRule subscriptions does not display YAML in editor
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_editing_subscription_placement_rule
 - id: release_notes/acm_fixed_issues
@@ -232,7 +232,7 @@
 - id: release_notes/acm_headless_services_globalnet
   title: Limited headless services support
   headings: []
-  summary: .Additional resources
+  summary: Limited headless services support
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_headless_services_globalnet
 - id: release_notes/acm_helm_secret_dependencies
@@ -245,37 +245,37 @@
 - id: release_notes/acm_hub_cluster_one_way_limits
   title: Hub cluster communication limitations
   headings: []
-  summary: .Procedure
+  summary: Hub cluster communication limitations
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_hub_cluster_one_way_limits
 - id: release_notes/acm_hub_managed_clusters_clock
   title: Hub cluster and managed clusters clock not synced
   headings: []
-  summary: .Procedure
+  summary: Hub cluster and managed clusters clock not synced
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_hub_managed_clusters_clock
 - id: release_notes/acm_imported_clusters_not_displayed
   title: Passive configurations do not display managed clusters
   headings: []
-  summary: .Additional resources
+  summary: Passive configurations do not display managed clusters
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_imported_clusters_not_displayed
 - id: release_notes/acm_imported_pending
   title: Imported managed clusters show a Pending Import status
   headings: []
-  summary: .Additional resources
+  summary: Imported managed clusters show a Pending Import status
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_imported_pending
 - id: release_notes/acm_kafka_operator_keeps_restarting
   title: Kafka operator keeps restarting
   headings: []
-  summary: .Procedure
+  summary: Kafka operator keeps restarting
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_kafka_operator_keeps_restarting
 - id: release_notes/acm_klusterlet_addon_search_crashing
   title: klusterlet-addon-search pod fails
   headings: []
-  summary: .Procedure
+  summary: klusterlet-addon-search pod fails
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_klusterlet_addon_search_crashing
 - id: release_notes/acm_known_issues_intro
@@ -296,31 +296,31 @@
 - id: release_notes/acm_lack_of_support_for_proxy_settings
   title: Lack of support for proxy settings
   headings: []
-  summary: .Procedure
+  summary: Lack of support for proxy settings
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_lack_of_support_for_proxy_settings
 - id: release_notes/acm_limits_custom_obs_urls
   title: Limitations for custom managed cluster Observatorium API or Alertmanager URLs
   headings: []
-  summary: .Procedure
+  summary: Limitations for custom managed cluster Observatorium API or Alertmanager URLs
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_limits_custom_obs_urls
 - id: release_notes/acm_local_cluster_auto
   title: The local-cluster might not be automatically recreated
   headings: []
-  summary: .Procedure
+  summary: The local-cluster might not be automatically recreated
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_local_cluster_auto
 - id: release_notes/acm_mc_not_restored
   title: Managed cluster resource not restored
   headings: []
-  summary: .Procedure
+  summary: Managed cluster resource not restored
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_mc_not_restored
 - id: release_notes/acm_migration_resources_error
   title: The ManagedClusterMigration resources error
   headings: []
-  summary: .Procedure
+  summary: The ManagedClusterMigration resources error
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_migration_resources_error
 - id: release_notes/acm_new
@@ -348,7 +348,7 @@
 - id: release_notes/acm_object_bucket_subscription_admin
   title: Application ObjectBucket channel type cannot use allow and deny lists
   headings: []
-  summary: .Additional resources
+  summary: Application ObjectBucket channel type cannot use allow and deny lists
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_object_bucket_subscription_admin
 - id: release_notes/acm_obs_stale_tenant
@@ -361,7 +361,7 @@
 - id: release_notes/acm_ocp_acm_submariner_fails
   title: Submariner installation on IBM Power Systems fails
   headings: []
-  summary: .Additional resources
+  summary: Submariner installation on IBM Power Systems fails
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_ocp_acm_submariner_fails
 - id: release_notes/acm_passive_sync_restore_failed
@@ -375,19 +375,19 @@
 - id: release_notes/acm_permission_to_add_denied
   title: No permission to add PrometheusRules and ServiceMonitors in openshift-monitoring namespace
   headings: []
-  summary: .Procedure
+  summary: No permission to add PrometheusRules and ServiceMonitors in openshift-monitoring namespace
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_permission_to_add_denied
 - id: release_notes/acm_policy_needs_subscription_admin
   title: Policy resource not deployed unless by subscription administrator
   headings: []
-  summary: .Procedure
+  summary: Policy resource not deployed unless by subscription administrator
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_policy_needs_subscription_admin
 - id: release_notes/acm_policy_status_repeated_updates
   title: Policy status shows repeated updates when enforced
   headings: []
-  summary: .Procedure
+  summary: Policy status shows repeated updates when enforced
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_policy_status_repeated_updates
 - id: release_notes/acm_release_notes
@@ -408,25 +408,25 @@
 - id: release_notes/acm_restored_hive_connect
   title: Restored Hive managed clusters not connecting with the new hub cluster
   headings: []
-  summary: .Procedure
+  summary: Restored Hive managed clusters not connecting with the new hub cluster
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_restored_hive_connect
 - id: release_notes/acm_retention_change
   title: Retention change causes data loss
   headings: []
-  summary: .Additional resources
+  summary: Retention change causes data loss
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_retention_change
 - id: release_notes/acm_scrolling_hosted
   title: Horizontal scrolling fails after provisioning hosted control plane cluster
   headings: []
-  summary: .Procedure
+  summary: Horizontal scrolling fails after provisioning hosted control plane cluster
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_scrolling_hosted
 - id: release_notes/acm_search_display_node_managed
   title: Search does not display node information from the managed cluster
   headings: []
-  summary: .Additional resources
+  summary: Search does not display node information from the managed cluster
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_search_display_node_managed
 - id: release_notes/acm_search_postgres_crashloopbackoff
@@ -438,13 +438,13 @@
 - id: release_notes/acm_search_vm_resources
   title: Search results for virtual machine only are displayed
   headings: []
-  summary: .Procedure
+  summary: Search results for virtual machine only are displayed
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_search_vm_resources
 - id: release_notes/acm_source_ip_ocp_ovnk
   title: Source IP not retained for applications on OpenShift with OVN-Kubernetes
   headings: []
-  summary: .Additional resources
+  summary: Source IP not retained for applications on OpenShift with OVN-Kubernetes
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_source_ip_ocp_ovnk
 - id: release_notes/acm_sub_cluster_scoped
@@ -456,55 +456,55 @@
 - id: release_notes/acm_sub_incorrect_warning
   title: Subscription application displays incorrect warning message
   headings: []
-  summary: .Procedure
+  summary: Subscription application displays incorrect warning message
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_sub_incorrect_warning
 - id: release_notes/acm_subm_install_plan
   title: Submariner install plan limitation
   headings: []
-  summary: .Procedure
+  summary: Submariner install plan limitation
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_subm_install_plan
 - id: release_notes/acm_submariner_addon_resources
   title: Submariner add-on resources not cleaned up properly when managed clusters are imported
   headings: []
-  summary: .Additional resources
+  summary: Submariner add-on resources not cleaned up properly when managed clusters are imported
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_submariner_addon_resources
 - id: release_notes/acm_submariner_broker_certs
   title: Self-signed certificates might prevent connection to broker
   headings: []
-  summary: .Procedure
+  summary: Self-signed certificates might prevent connection to broker
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_submariner_broker_certs
 - id: release_notes/acm_submariner_diagnose_azure
   title: Command limitation on Microsoft Azure clusters
   headings: []
-  summary: .Additional resources
+  summary: Command limitation on Microsoft Azure clusters
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_submariner_diagnose_azure
 - id: release_notes/acm_submariner_sdn_cni
   title: Submariner only supports OpenShift SDN or OVN Kubernetes
   headings: []
-  summary: .Additional resources
+  summary: Submariner only supports OpenShift SDN or OVN Kubernetes
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_submariner_sdn_cni
 - id: release_notes/acm_submariner_uninstall_before_move
   title: Uninstall Submariner before removing ManagedCluster from a ManageClusterSet
   headings: []
-  summary: .Procedure
+  summary: Uninstall Submariner before removing ManagedCluster from a ManageClusterSet
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_submariner_uninstall_before_move
 - id: release_notes/acm_submariner_update_limit
   title: Automatic update not working with custom CatalogSource or Subscription
   headings: []
-  summary: .Procedure
+  summary: Automatic update not working with custom CatalogSource or Subscription
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_submariner_update_limit
 - id: release_notes/acm_submariner_vxlan
   title: Deployments that use VXLAN when NAT is enabled are not supported
   headings: []
-  summary: .Additional resources
+  summary: Deployments that use VXLAN when NAT is enabled are not supported
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_submariner_vxlan
 - id: release_notes/acm_subscription_no_scc
@@ -518,19 +518,19 @@
 - id: release_notes/acm_topology_invalid_expr
   title: Application topology displays invalid expression
   headings: []
-  summary: .Procedure
+  summary: Application topology displays invalid expression
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_topology_invalid_expr
 - id: release_notes/acm_uninstall_manual_remove_cr
   title: Uninstalling and reinstalling earlier versions with an update can fail
   headings: []
-  summary: .Procedure
+  summary: Uninstalling and reinstalling earlier versions with an update can fail
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_uninstall_manual_remove_cr
 - id: release_notes/acm_updating_permission_errors
   title: Updating to 1.17 causes permission errors
   headings: []
-  summary: .Procedure
+  summary: Updating to 1.17 causes permission errors
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_updating_permission_errors
 - id: release_notes/acm_virt_ocp_version

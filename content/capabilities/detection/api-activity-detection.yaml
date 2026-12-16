@@ -22,7 +22,7 @@ hubs:
 outcomes:
   risk: Catches insider misuse and post-compromise credential theft or privilege escalation immediately.
   metric: 100% visibility into production exec, debug-node and RBAC mutation events.
-  effort: Built-in ACS audit-log policies plus OpenShift API audit policy.
+  effort: Out-of-the-box optional RHACS audit-log policies paired with OpenShift's built-in API audit policy.
   money: Reuses native Kubernetes audit telemetry.
 mitigates:
   - T1609

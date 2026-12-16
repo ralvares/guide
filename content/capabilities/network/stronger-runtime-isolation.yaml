@@ -21,6 +21,8 @@ outcomes:
   metric: High-risk workloads isolated via Kata or hardware TEEs.
   effort: Selected per pod via Kubernetes RuntimeClass.
   money: Runs untrusted and sensitive workloads safely on shared clusters.
+gaps:
+  - confidential-tee-hardware-limits
 mitigates:
   - T1611
 labs:
@@ -33,8 +35,10 @@ solution_layers:
     Classify untrusted, multi-tenant, or regulated workloads that justify per-pod VM or confidential-enclave
     overhead versus standard hardened containers.
   architecture: >-
-    Assign high-risk pods to dedicated RuntimeClasses backed by lightweight per-pod VMs or TEE-enabled worker
-    nodes with remote attestation hosted in a trusted zone.
+    Assign high-risk pods to dedicated RuntimeClasses backed by lightweight per-pod Kata VMs or TEE-enabled
+    worker nodes, deploying Red Hat build of Trustee strictly in a separate customer-controlled
+    trusted/sovereign cluster/zone in production (never on the untrusted workload host).
   platform: >-
-    OpenShift Sandboxed Containers (included operator) isolates pods in dedicated Kata VMs or Confidential
-    Containers, while Red Hat build of Trustee verifies hardware attestation before releasing secrets.
+    OpenShift Sandboxed Containers (included operator) isolates pods in dedicated Kata VMs (GA) or Confidential
+    Containers (verify target cloud/bare-metal CPU TEE support matrix and release maturity), while Red Hat build
+    of Trustee verifies hardware attestation before releasing secrets.

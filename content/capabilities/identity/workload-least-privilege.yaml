@@ -16,7 +16,7 @@ hubs:
 outcomes:
   risk: Limits blast radius if an application container is compromised.
   metric: Reduction in workloads running with automounted or privileged service accounts.
-  effort: Built-in projected tokens and restricted-v2 SCCs, optionally paired with ACS deploy-time policies.
+  effort: Built-in projected tokens and restricted-v2 SCCs, optionally paired with RHACS deploy-time policies.
   money: Prevents lateral cluster takeover without extra agents.
 mitigates:
   - T1552

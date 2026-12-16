@@ -18,27 +18,23 @@ steps:
       First, let us check that the cluster is locked to our approved local mirror rather than pulling from
       public internet registries.
     do: oc get image.config.openshift.io/cluster -o jsonpath='{.spec.registrySources}'; echo ""
-    show: Only the local sovereign Quay hostname appears in the allowed list.
-    expect: >-
-      Any pod attempting to pull directly from public Docker Hub or external registries is blocked at the
-      platform level.
+    show: Any pod attempting to pull directly from public Docker Hub or external registries is blocked at the platform level.
+    expect: JSON showing allowedRegistries restricted to the local sovereign Quay hostname only.
   - say: >-
       Second, let us verify that external telemetry is disabled and API audit logs forward only to our local
       SIEM.
     do: |
       oc get clusteroperator insights -o jsonpath='{.status.conditions[?(@.type=="Disabled")]}'; echo ""
       oc get clusterlogforwarder -A -o yaml | grep -A5 outputs:
-    show: >-
-      Telemetry upload is disabled and all audit/security log outputs point to internal in-country SIEM
-      endpoints.
-    expect: Auditors can verify zero silent cross-border log or metadata leakage.
+    show: Auditors can verify zero silent cross-border log or metadata leakage to external SaaS endpoints.
+    expect: Insights condition status True for type Disabled, and ClusterLogForwarder outputs pointing solely to in-country SIEM endpoints.
   - say: Third, confirm RHACS runs in offline mode with locally imported vulnerability definitions.
     do: RHACS Central → Platform Configuration → System Configuration → Offline Mode
-    show: Offline Mode is enabled with the timestamp of the latest locally imported Red Hat CVE bundle.
-    expect: Full vulnerability and runtime policy enforcement works with zero outbound internet connectivity.
+    show: Full vulnerability and runtime policy enforcement works with zero outbound internet connectivity.
+    expect: Offline Mode toggle enabled alongside the timestamp of the latest locally imported Red Hat CVE bundle.
 if_it_fails:
-  - "`registrySources` is empty on a connected lab cluster: walk through the `Image` cluster config YAML to show how `allowedRegistries` locks pulls to the local mirror."
-  - "`ClusterLogForwarder` not found: verify the Red Hat OpenShift Logging Operator is installed and configured."
+  - "registrySources is empty on a connected lab cluster: walk through the Image cluster config YAML to show how allowedRegistries locks pulls to the local mirror."
+  - "ClusterLogForwarder not found: verify the Red Hat OpenShift Logging Operator is installed and configured."
 evidence: Image registrySources configuration, Insights Disabled condition, ClusterLogForwarder outputs, and RHACS Offline Mode status.
 sources:
   - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/disconnected_environments/index

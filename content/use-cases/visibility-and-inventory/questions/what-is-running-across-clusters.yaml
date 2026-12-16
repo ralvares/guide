@@ -6,6 +6,9 @@ answer: Built-in OpenShift Web Console and APIs show every running pod, deployme
 capabilities:
   - workload-inventory
 intent: what-is-it
+why_they_ask: >-
+  As clusters multiply across clouds and data centers, teams lose track of shadow workloads, stale deployments,
+  and internet-exposed services, making basic asset inventory and audits painful.
 say_it_like_this: Built-in OpenShift shows everything running inside each cluster, optional RHACM gives you one fleet-wide search bar, and optional RHACS adds the live security and risk radar on top.
 variants:
   - live workload inventory across clusters

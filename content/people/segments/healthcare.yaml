@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schemas/segment.schema.json
 name: Healthcare
 hint: Hospitals, clinical networks, life sciences, health insurers
-classification: Organizations handling regulated patient health records, medical devices, or clinical platforms.
+classification: Organizations handling regulated patient health records, medical devices, or clinical platforms under NIS2 essential-entity rules, GDPR health-data safeguards, EU MDR, and national mandates (such as HDS or HIPAA).
 owner: ralvares
 status: draft

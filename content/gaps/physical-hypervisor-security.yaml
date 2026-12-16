@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../schemas/gap.schema.json
 name: Physical datacenter and underlying hypervisor security
-statement: Physical host security and underlying cloud/hypervisor hardening remain the infrastructure provider responsibility.
+statement: Physical host security and underlying cloud/hypervisor hardening remain the infrastructure provider's responsibility.
 mitigation: >-
   Use Confidential Containers (CoCo) on supported TEE hardware paired with Red Hat build of Trustee deployed
   inside the customer's own trusted/sovereign zone when workloads must stay protected from infrastructure

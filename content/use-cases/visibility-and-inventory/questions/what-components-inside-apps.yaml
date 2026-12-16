@@ -6,6 +6,9 @@ answer: Every build can produce a Software Bill of Materials (SBOM — an automa
 capabilities:
   - sbom-inventory
 intent: how-it-works
+why_they_ask: >-
+  When a major open-source flaw or supply-chain regulation hits, teams lose days trying to figure out which
+  third-party libraries are bundled inside dozens of container images.
 say_it_like_this: >-
   Once configured in CI, included OpenShift Pipelines (or your existing CI)
   generates a Software Bill of Materials (SBOM — an automated ingredients list)

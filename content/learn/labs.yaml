@@ -165,7 +165,7 @@
       command: oc get networkpolicy
       expect: Lists `default-deny-all` (and any explicit allow NetworkPolicies applied for authorized peers).
 - key: managing-secrets-right-way
-  title: Don’t Hardcode – Managing Secrets the Right Way
+  title: Don't Hardcode – Managing Secrets the Right Way
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
   level: basic
   audiences:
@@ -225,7 +225,7 @@
       command: oc run blocked-test --image=docker.io/library/alpine -- sleep 60
       expect: Pod fails with `ImagePullBackOff` citing blocked registry policy.
 - key: audit-forensics-who-did-what
-  title: Logs Don’t Lie – Tracing Who Did What (Audit Forensics)
+  title: Logs Don't Lie – Tracing Who Did What (Audit Forensics)
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
   level: basic
   audiences:
@@ -253,7 +253,7 @@
       command: oc get clusterlogforwarder -A
       expect: Shows active mTLS log forwarding to your SIEM.
 - key: security-compliance-addons-layered-defense
-  title: Security & Compliance Add‑Ons – Building the Layered Defense
+  title: Security & Compliance Add-Ons – Building the Layered Defense
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
   level: basic
   audiences:
@@ -261,7 +261,7 @@
     - platform-engineer
   minutes: 25
   lab_status: ready
-  summary: See how OpenShift core guardrails, Compliance Operator, RHACS and ACM work together as Defense in Depth.
+  summary: See how OpenShift core guardrails, the included Compliance Operator, and optional add-ons (RHACS and RHACM) work together as Defense in Depth.
   goal: Map which layer stops each threat across Build, Deploy, Runtime and Compliance.
   analogy: >-
     Like checking every lock on a house — fence, front door, alarm and safe — so you know there are no blind
@@ -289,8 +289,8 @@
   minutes: 25
   lab_status: ready
   summary: >-
-    Shrink container attack surface and fix root-permission issues by switching to minimal UBI or Hardened
-    Images (verify catalog availability for your stack).
+    Shrink container attack surface and fix root-permission issues by switching to free minimal UBI or optional
+    Red Hat Hardened Images.
   goal: Rebuild a bloated root container into a clean, non-root minimal image with far fewer CVEs.
   analogy: >-
     Packing a carry-on bag with only the clothes you need instead of dragging three heavy trunks through
@@ -309,7 +309,7 @@
       command: roxctl image scan --image <your-image:tag> -e "$ROX_ENDPOINT"
       expect: Clean scan showing minimal packages and zero critical fixable CVEs.
 - key: enforcing-tls-end-to-end
-  title: Friends Don’t Let Friends Use HTTP – Enforcing TLS End-to-End
+  title: Friends Don't Let Friends Use HTTP – Enforcing TLS End-to-End
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
   level: basic
   audiences:
@@ -321,11 +321,13 @@
   summary: Encrypt traffic from browser to pod using OpenShift TLS Security Profiles and re-encrypt Routes.
   goal: Enforce modern TLS 1.2/1.3 ciphers and eliminate plaintext HTTP routes.
   analogy: >-
-    Sending letters inside sealed tamper-evident envelopes from your desk all the way to the recipient’s desk
+    Sending letters inside sealed tamper-evident envelopes from your desk all the way to the recipient's desk
     — never as open postcards.
   steps:
     - title: Check cluster-wide TLS Security Profile
-      why: One setting enforces modern or FIPS-aligned TLS ciphers across ingress and API endpoints.
+      why: >-
+        Enforces Intermediate, Modern, or Custom TLS ciphers declaratively on the IngressController (configure
+        APIServer/cluster and KubeletConfig separately to align API and kubelet endpoints).
       command: oc get ingresscontroller default -n openshift-ingress-operator -o jsonpath='{.spec.tlsSecurityProfile}'; echo ""
       expect: Displays `Intermediate`, `Modern` or custom TLS profile (empty output = default Intermediate TLS 1.2+ profile).
     - title: Create a re-encrypt TLS Route with HTTP→HTTPS redirect
@@ -355,7 +357,7 @@
     Walking through a store floorplan with a security advisor to decide where cameras, locks and staff
     procedures belong before opening day.
   steps:
-    - title: List your app’s entry points and crown-jewel data
+    - title: List your app's entry points and crown-jewel data
       why: You cannot defend everything equally — start with what hurts most if breached.
       command: oc get routes,services,secrets -n <app-namespace>
       expect: A crisp inventory of external routes, internal services and secrets.
@@ -375,7 +377,7 @@
   minutes: 25
   lab_status: ready
   summary: Build a narrow, least-privilege custom Role when built-in view/edit/admin roles are still too broad.
-  goal: Grant a support team permission to read pod logs and restart deployments without reading Secrets.
+  goal: Grant a support team read-only permission to inspect pods and read pod logs without reading Secrets.
   analogy: Printing a custom keycard that opens the equipment room for maintenance without opening the safe inside.
   steps:
     - title: Define a minimal Role YAML (pods/log only, no secrets)
@@ -409,7 +411,7 @@
   steps:
     - title: Verify SELinux MCS isolation on running pods
       why: >-
-        SELinux assigns unique category labels per pod so a container breakout cannot read another pod’s files
+        SELinux assigns unique category labels per pod so a container breakout cannot read another pod's files
         on the host.
       command: oc get pod <pod-name> -o jsonpath='{.spec.securityContext.seLinuxOptions}'; echo ""
       expect: Displays unique MCS level labels (e.g. `s0:c26,c5`).
@@ -552,8 +554,8 @@
   minutes: 35
   lab_status: ready
   summary: >-
-    Scan images for fixable CVEs in CI, generate SBOM provenance and sign artifacts with Sigstore (RHTAS)
-    before deployment.
+    Scan images for fixable CVEs in CI with RHACS (optional add-on), generate SBOM provenance, and sign
+    artifacts with Sigstore / Red Hat Trusted Artifact Signer (RHTAS, optional add-on) before deployment.
   goal: Run `roxctl` in a pipeline, verify signature with Cosign/RHTAS, and see bad builds fail early.
   analogy: >-
     Checking food quality and sealing the jar with a tamper-proof stamp at the factory before it ever ships to
@@ -646,7 +648,7 @@
   goal: Verify end-to-end visibility from API mutation to central alert.
   analogy: >-
     Linking the badge reader to the alarm desk so an after-hours vault entry immediately pops up on the
-    guard’s screen.
+    guard's screen.
   steps:
     - title: Check OpenShift Logging and Monitoring health
       why: Ensures audit logs and metrics flow reliably without drops.
@@ -672,7 +674,7 @@
   lab_status: ready
   summary: >-
     Detect shells spawned inside containers, package managers running at runtime, or suspicious process
-    deviations using RHACS baselines.
+    deviations using RHACS (optional add-on) baselines.
   goal: >-
     Trigger a harmless runtime policy alert (`sh` or `apt/dnf` inside a pod) and inspect the full process &
     network trail in RHACS.
@@ -684,12 +686,12 @@
       why: RHACS ships 80+ ready-to-use system policies (including ~30 runtime policies) mapped to MITRE ATT&CK (requires `ROX_ENDPOINT` and `ROX_API_TOKEN` environment variables).
       command: roxctl central whoami -e "$ROX_ENDPOINT"
       expect: Authenticated to RHACS Central.
-    - title: Inspect a deployment’s learned process baseline
+    - title: Inspect a deployment's learned process baseline
       why: Baselines record normal processes so unexpected commands stand out immediately.
       expect: RHACS → Risk → select deployment → Process Discovery shows the deployment's approved process baseline.
     - title: Trigger a safe shell-exec test in a sandbox pod
       why: Verify real-time detection and optional pod isolation/SIEM alert.
-      command: oc exec safe-app -- /bin/sh -c "whoami"
+      command: oc run test-shell --image=registry.access.redhat.com/ubi9/ubi-minimal -- sleep 300 && oc wait --for=condition=Ready pod/test-shell --timeout=60s && oc exec test-shell -- /bin/sh -c "whoami"
       expect: RHACS flags an interactive shell or unexpected process violation within seconds.
 - key: compliance-operator-tailoring-profile
   title: Meaningful Compliance – Tailoring a Profile
@@ -701,7 +703,7 @@
   minutes: 30
   lab_status: ready
   summary: >-
-    Customize an official CIS, NIST or PCI compliance profile with a `TailoredProfile` so scans match your
+    Customize an official CIS, NIST or PCI compliance profile with a TailoredProfile so scans match your
     real environment without false alarms.
   goal: Create a TailoredProfile documenting an approved organizational variable or exception.
   analogy: >-
@@ -732,16 +734,16 @@
   summary: >-
     Isolate untrusted or high-sensitivity pods inside lightweight micro-VMs using OpenShift Sandboxed
     Containers (Kata).
-  goal: 'Deploy a pod with `runtimeClassName: kata` and verify it runs its own dedicated Linux kernel.'
+  goal: 'Deploy a pod with runtimeClassName: kata and verify it runs its own dedicated Linux kernel.'
   analogy: >-
     Instead of sharing one apartment kitchen with a stranger, you put them in a separate locked guest cottage
     with their own plumbing.
   steps:
-    - title: Verify the `kata` RuntimeClass is available
-      why: OpenShift Sandboxed Containers registers the `kata` runtime class cleanly.
+    - title: Verify the kata RuntimeClass is available
+      why: OpenShift Sandboxed Containers registers the kata runtime class cleanly.
       command: oc get runtimeclass
       expect: Shows `kata` (and `kata-remote` for Confidential Containers where configured).
-    - title: 'Deploy a pod with `runtimeClassName: kata`'
+    - title: 'Deploy a pod with runtimeClassName: kata'
       why: Only workloads needing hardware VM isolation opt in — zero rewrite to app code.
       command: >-
         oc run kata-demo --image=registry.access.redhat.com/ubi9/ubi-minimal
@@ -761,7 +763,7 @@
   minutes: 30
   lab_status: ready
   summary: >-
-    Record an app’s exact Linux system calls automatically with Security Profiles Operator (SPO) and lock down
+    Record an app's exact Linux system calls automatically with Security Profiles Operator (SPO) and lock down
     every other syscall.
   goal: Verify SPO is running and inspect recorded Seccomp / SELinux profiles.
   analogy: >-
@@ -790,13 +792,13 @@
   minutes: 30
   lab_status: ready
   summary: >-
-    Distribute fleet-wide admission policies across dozens of OpenShift clusters using ACM Governance and OPA
-    Gatekeeper.
-  goal: Inspect ACM Policy enforcement and Gatekeeper ConstraintTemplates across managed clusters.
+    Distribute fleet-wide admission policies across dozens of OpenShift clusters using RHACM (optional add-on)
+    Governance and OPA Gatekeeper.
+  goal: Inspect RHACM Policy enforcement and Gatekeeper ConstraintTemplates across managed clusters.
   analogy: Sending one updated traffic rule from city hall to every neighborhood intersection automatically.
   steps:
-    - title: Inspect ACM governance policies on the hub
-      why: ACM tracks compliance across every managed cluster from one dashboard.
+    - title: Inspect RHACM governance policies on the hub
+      why: RHACM tracks compliance across every managed cluster from one dashboard.
       command: oc get policy -A
       expect: Lists policies with `Compliant` / `NonCompliant` status per cluster.
     - title: Inspect Gatekeeper ConstraintTemplates
@@ -816,12 +818,12 @@
   minutes: 45
   lab_status: ready
   summary: Hunt for privilege escalation, secret dumping and exec-into-pod activity across OpenShift API audit logs.
-  goal: Run targeted `jq` forensics queries against API audit trails to reconstruct an incident timeline.
+  goal: Run targeted jq forensics queries against API audit trails to reconstruct an incident timeline.
   analogy: >-
     Using forensic filters on airport CCTV to pull up every person who entered a restricted gate in the last 2
     hours.
   steps:
-    - title: Filter audit logs for interactive `pods/exec` sessions
+    - title: Filter audit logs for interactive pods/exec sessions
       why: >-
         Interactive exec into production pods is a prime indicator of live attacker hands-on-keyboard
         activity.
@@ -943,7 +945,7 @@
   summary: Use Vertical Pod Autoscaler (VPA) alongside ResourceQuotas to keep workloads available and right-sized.
   goal: Inspect VPA CPU/memory recommendations and verify namespace quotas prevent resource-exhaustion outages.
   analogy: >-
-    Giving each department a sensible expense limit (Quota) plus an advisor that tunes each project’s exact
+    Giving each department a sensible expense limit (Quota) plus an advisor that tunes each project's exact
     budget (VPA) so nobody runs out of cash.
   steps:
     - title: Check Vertical Pod Autoscaler Operator health

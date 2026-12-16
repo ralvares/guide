@@ -9,6 +9,10 @@ answer: >-
 capabilities:
   - automated-compliance-remediation
 intent: how-to-roll-out
+why_they_ask: >-
+  Scan dashboards that list hundreds of failing checks create fatigue when operations teams have to patch every
+  node by hand. Platform engineers want repeatable remediation without risking unplanned production reboots or
+  uncontrolled changes.
 say_it_like_this: >-
   Instead of manually editing configs on 50 servers, OpenShift's included Compliance Operator drafts the fix
   for review so you can roll out approved node updates safely during planned GitOps change windows — while

@@ -31,5 +31,5 @@ solution_layers:
     OpenShift GitOps (Argo CD, included operator) continuously reconciles cluster operators, RBAC, and
     security configurations from version-controlled Git repositories.
   products: >-
-    ACM applies the OpenShift Platform Plus PolicySet automatically to onboard new clusters with RHACS, Quay,
+    RHACM applies the OpenShift Platform Plus PolicySet automatically to onboard new clusters with RHACS, Quay,
     and Compliance Operator baselines using curated PolicySets.

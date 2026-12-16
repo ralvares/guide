@@ -9,12 +9,16 @@ answer: >-
   inside the same enclave, backed by your team's repeatable offline bundle-refresh process.
 capabilities:
   - disconnected-airgapped-operations
+  - sovereign-telemetry-and-logging
+  - declarative-rebuild
+  - benchmark-scanning
 intent: how-it-works
 why_they_ask: Defense, government, energy and core banking enclaves forbid any outbound internet connection.
 say_it_like_this: >-
-  OpenShift itself runs 100% air-gapped with oc-mirror v2, any local registry, and its included security
-  operators — and optional self-hosted Quay, RHACS offline feeds, and private RHTAS run cleanly inside the same
-  perimeter using your repeatable offline refresh process.
+  OpenShift runs completely disconnected from the internet using its built-in mirroring tool, any local container
+  registry, and its included security operators with external telemetry turned off. Optional self-hosted Red Hat
+  Quay, Red Hat Advanced Cluster Security (RHACS) with signed offline vulnerability feeds, and private Red Hat
+  Trusted Artifact Signer (RHTAS) run inside the same air-gapped enclave on your scheduled offline refresh cycle.
 variants:
   - air-gapped OpenShift security
   - disconnected RHACS and Quay

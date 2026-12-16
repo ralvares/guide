@@ -5,7 +5,7 @@ releases:
   - version: "1.8"
     status: current
     released: "2026"
-    headline: Konflux-powered trusted software factory with Conforma, Renovate automation, and unified RHTPA/RHTAS guardrails
+    headline: Konflux-powered trusted software factory with Conforma policy gates, Renovate automation, and unified SBOM/signing guardrails (RHTPA/RHTAS)
     summary: >-
       Red Hat Advanced Developer Suite — Software Supply Chain (evolving Red Hat Trusted Application Pipeline
       from v1.6 onward and powered downstream by Konflux) unifies hermetic SLSA Level 3 container builds,

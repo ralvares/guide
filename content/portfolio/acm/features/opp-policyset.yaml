@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: OpenShift Platform Plus PolicySet
-summary: Rolls out ACS, Quay and Compliance Operator consistently across managed clusters as declarative policy.
+summary: Rolls out RHACS, Quay and Compliance Operator consistently across managed clusters as declarative policy.
 stages:
   - platform
 maturity: ga

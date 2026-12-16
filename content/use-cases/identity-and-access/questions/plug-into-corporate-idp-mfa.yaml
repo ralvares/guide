@@ -7,6 +7,10 @@ answer: Built-in OpenShift External OIDC and OpenShift OAuth connect directly to
 capabilities:
   - federated-authentication
 intent: how-to-roll-out
+why_they_ask: >-
+  No enterprise wants separate local cluster passwords that bypass corporate MFA and stay active after an
+  employee leaves. IAM and platform teams need a clean path to federate cluster login with their existing
+  directory and retire bootstrap credentials.
 say_it_like_this: Built-in External OIDC or OpenShift OAuth keeps MFA in your corporate identity provider — remove
   kubeadmin once IdP admin access is verified and set short token lifetimes so offboarded employees lose cluster access
   promptly rather than lingering on stale credentials.

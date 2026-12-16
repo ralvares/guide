@@ -3,10 +3,14 @@
   title: Network firewall and policy configuration hygiene
   hub: network-segmentation
   relation: intersects
+  resolution: process
+  resolution_note: "Network and CDE data-flow diagrams, NSC configuration standards, documented port justifications, and 6-month perimeter firewall rule reviews are customer network governance duties; OpenShift NetworkPolicies and AdminNetworkPolicies govern intra-cluster pod traffic only."
 - key: "1.3"
   title: Inbound and outbound CDE traffic isolation
   hub: network-segmentation
   relation: subset
+  resolution: via-product
+  resolution_note: "Automated Compliance Operator rules verify namespace NetworkPolicies inside OpenShift; perimeter CDE firewalls, routers, and non-OpenShift network segmentation remain customer-owned."
 - key: "1.4"
   title: Boundary filtering between trusted and untrusted zones
   hub: network-segmentation
@@ -15,6 +19,7 @@
   title: Secure baseline hardening for platform components
   hub: configuration-hardening
   relation: intersects
+  resolution: via-product
   resolution_note: "Automated Compliance Operator rules verify select OpenShift configuration baselines; enterprise system hardening across non-OpenShift servers, network devices, and databases remains customer-owned."
 - key: "3.5"
   title: Encryption and protection of stored payment data
@@ -32,6 +37,8 @@
   title: Strong TLS encryption for data in transit
   hub: secrets-and-cryptography
   relation: subset
+  resolution: via-product
+  resolution_note: "Automated Compliance Operator rules verify OpenShift API and ingress TLS cipher profiles; protecting payment data across external networks, payment gateways, and end-user messaging remains customer-owned."
 - key: "5.2"
   title: Malware and unauthorized runtime execution protection
   hub: runtime-threat-detection
@@ -90,6 +97,8 @@
   title: Security and API audit log generation
   hub: audit-and-logging
   relation: subset
+  resolution: via-product
+  resolution_note: "Automated Compliance Operator rules verify Kubernetes API audit logging on OpenShift; audit logging across non-OpenShift CDE servers, databases, and network devices remains customer-owned."
 - key: "10.3"
   title: Audit log tamper protection and restricted log access
   hub: audit-and-logging
@@ -127,7 +136,7 @@
   hub: runtime-threat-detection
   relation: intersects
   resolution: via-product
-  resolution_note: "Included File Integrity Operator (AIDE) checks RHCOS host files periodically, while network IDS/IPS (11.5.1) and payment-page HTTP header/script monitoring (11.5.2) require external tooling."
+  resolution_note: "Included File Integrity Operator (AIDE) checks RHCOS host files periodically (supporting 11.5.2 on cluster nodes), while network IDS/IPS (11.5.1), non-OpenShift FIM, and payment-page HTTP header/script monitoring (11.6.1) require external tooling."
 - key: "12.1"
   title: Organizational information security policy governance
   hub: platform-compliance

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: RHCOS node vulnerability scanning
-summary: Scans OpenShift RHCOS cluster nodes for host operating system CVEs using ACS Scanner V4.
+summary: Scans OpenShift RHCOS cluster nodes for host operating system CVEs using RHACS Scanner V4.
 stages:
   - platform
 maturity: ga

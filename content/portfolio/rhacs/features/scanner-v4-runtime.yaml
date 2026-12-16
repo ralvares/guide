@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: ACS Scanner V4 continuous image scanning
+name: RHACS Scanner V4 continuous image scanning
 summary: >-
   Scans images used by active deployments and continuously rescans as vulnerability feeds and Red Hat CSAF VEX
   data update.

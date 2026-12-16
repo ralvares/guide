@@ -13,9 +13,9 @@ capabilities:
 intent: how-to-prove
 why_they_ask: Paper exit plans are no longer accepted by financial and public-sector auditors.
 say_it_like_this: >-
-  Paper exit plans fail audits. Standardizing on OpenShift, included GitOps, and included OADP — while avoiding
-  proprietary cloud PaaS lock-in — lets you actually rehearse moving live apps and data from a hyperscaler to a
-  local sovereign cloud.
+  Paper exit plans fail audits. Standardizing on OpenShift, included OpenShift GitOps, and included OpenShift API
+  for Data Protection (OADP) — while avoiding proprietary cloud services — lets you rehearse moving live apps and
+  data from a hyperscaler to a local sovereign cloud.
 variants:
   - DORA exit strategy OpenShift
   - avoid cloud vendor lock-in

@@ -12,6 +12,10 @@ answer: >-
 capabilities:
   - federated-authentication
 intent: comparison
+why_they_ask: >-
+  Identity architects face three different Red Hat authentication patterns and want to pick the right one
+  before building production clusters. Making the wrong choice up front can force a disruptive authentication
+  migration later or add unnecessary infrastructure to operate.
 say_it_like_this: >-
   Use built-in External OIDC for direct modern OIDC with short-lived tokens, or
   built-in OpenShift OAuth for LDAP and multi-IdP setups — and only add optional

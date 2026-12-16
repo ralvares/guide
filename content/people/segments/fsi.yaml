@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schemas/segment.schema.json
 name: Financial Services
 hint: Banks, insurers, central banks, capital markets, payments
-classification: Classified by business activity, not legal form. A central bank or payment processor is FSI.
+classification: Classified by business activity, not legal form. Covers banks, insurers, central banks, capital markets, and payment processors subject to EU DORA, PCI DSS, EBA ICT guidelines, and national financial supervisors.
 owner: ralvares
 status: draft

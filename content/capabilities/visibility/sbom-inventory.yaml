@@ -33,5 +33,5 @@ solution_layers:
     Require every CI/CD release pipeline to generate and publish an SPDX or CycloneDX SBOM so zero-day
     library impact queries run in minutes instead of manual team surveys.
   products: >-
-    Red Hat Trusted Profile Analyzer (TPA) stores, indexes, and searches SBOMs continuously against live
+    Red Hat Trusted Profile Analyzer (RHTPA) stores, indexes, and searches SBOMs continuously against live
     CSAF VEX and CVE feeds for EU CRA and zero-day response.

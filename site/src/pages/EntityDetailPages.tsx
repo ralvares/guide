@@ -327,6 +327,7 @@ const HIGHLIGHT_KIND_COLOR: Record<string, 'blue' | 'green' | 'purple' | 'orange
   enhanced: 'green',
   security: 'purple',
   'tech-preview': 'orange',
+  'dev-preview': 'orange',
   deprecated: 'red',
   removed: 'red',
 };

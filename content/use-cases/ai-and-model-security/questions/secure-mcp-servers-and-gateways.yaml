@@ -11,6 +11,10 @@ capabilities:
   - agent-sandboxing-and-mcp-security
   - ai-inference-guardrails-and-rag
 intent: how-it-works
+why_they_ask: >-
+  Teams are rapidly connecting LLMs to internal databases and APIs through MCP servers that often ship without
+  built-in authentication or least-privilege guardrails. Security leads want to stop shadow or exposed MCP
+  endpoints from becoming unauthenticated backdoors into enterprise data.
 say_it_like_this: >-
   An unprotected MCP server is like leaving an unlocked company phone plugged into your database — OpenShift
   enforces non-root containers by default and lets you add read-only filesystems and strict NetworkPolicies

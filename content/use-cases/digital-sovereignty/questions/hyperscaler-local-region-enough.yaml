@@ -2,7 +2,7 @@
 text: We already use a hyperscaler region inside our country — why is that not enough for sovereignty?
 answer: >-
   A local region only addresses where disks physically sit. Under frameworks like the EU Cloud Sovereignty
-  Framework (SEAL), UAE National Cloud Policy v2.0 and SAMA, auditors also check extraterritorial legal
+  Framework (SEAL), UAE National Cloud Security Policy v2.0 and SAMA, auditors also check extraterritorial legal
   access, who holds encryption keys, whether SaaS control planes or logs leave the country, and whether you
   can exit the cloud without rewriting apps.
 capabilities:

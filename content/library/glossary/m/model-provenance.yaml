@@ -6,7 +6,7 @@ aliases:
 definition: >-
   Cryptographic proof of where an AI model came from, which version was approved, and that its weights were
   not altered — achieved by packaging models as OCI container artifacts (ModelCars) and signing them with
-  Sigstore/RHTAS.
+  Sigstore / optional Red Hat Trusted Artifact Signer (RHTAS).
 analogy: >-
   Like a sealed pharmacy vial with a verifiable manufacturer barcode and lot number so doctors know the
   medicine was never swapped in transit.

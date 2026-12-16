@@ -2,11 +2,11 @@
 # source_version: 2.17
 # imported: 2026-12-16
 # license: Apache-2.0 (Red Hat Documentation)
-# checksum: sha256:9158e8760c6c03c2b4ad49b5f08f2ef381520a8d9cad8810e4bd38e13cfd7aea
+# checksum: sha256:aa9c6735728c282d2b964ec91bdc71bb752c927b9ac1965284a2e8e029ecbca9
 - id: governance/add_policy_policy_set
   title: Add a policy to a policy set
   headings: []
-  summary: .Procedure
+  summary: Add a policy to a policy set
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/governance/add_policy_policy_set
 - id: governance/adv_template_process
@@ -20,7 +20,7 @@
 - id: governance/ansible_grc
   title: Integrate with governance
   headings: []
-  summary: .Prerequisites
+  summary: Integrate with governance
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/governance/ansible_grc
 - id: governance/cert_policy_ctrl
@@ -73,7 +73,7 @@
 - id: governance/create_policy_automation_cli
   title: Create a policy violation automation from the command line interface
   headings: []
-  summary: .Prerequisites
+  summary: Create a policy violation automation from the command line interface
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/governance/create_policy_automation_cli
 - id: governance/create_policy_automation_console
@@ -85,9 +85,9 @@
 - id: governance/create_policy_console
   title: Create a cluster security policy from the console
   headings: []
-  summary: .Procedure . Log in to your Red Hat Advanced Cluster Management. . Go to the Governance page and click Create
-    policy. As you create your new policy from the console, a YAML file is also created in the YAML editor. . To view
-    the YAML editor, select the toggle at the beginning of t
+  summary: . Log in to your Red Hat Advanced Cluster Management. . Go to the Governance page and click Create policy. As
+    you create your new policy from the console, a YAML file is also created in the YAML editor. . To view the YAML
+    editor, select the toggle at the beginning of t
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/governance/create_policy_console
 - id: governance/create_policy_set
@@ -106,19 +106,19 @@
 - id: governance/delete_policy
   title: Delete a security policy
   headings: []
-  summary: .Procedure
+  summary: Delete a security policy
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/governance/delete_policy
 - id: governance/delete_policy_set
   title: Delete policy sets
   headings: []
-  summary: .Procedure
+  summary: Delete policy sets
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/governance/delete_policy_set
 - id: governance/disable_policy
   title: Disable security policies
   headings: []
-  summary: .Procedure
+  summary: Disable security policies
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/governance/disable_policy
 - id: governance/e8_scan_policy
@@ -188,7 +188,7 @@
 - id: governance/gatekeeper_operator/gk_policy_constraints
   title: Integrate Gatekeeper constraints and constraint templates
   headings: []
-  summary: .Procedure
+  summary: Integrate Gatekeeper constraints and constraint templates
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/governance/gatekeeper_operator/gk_policy_constraints
 - id: governance/gatekeeper_operator/manage_gk
@@ -230,7 +230,7 @@
 - id: governance/generate_pol_operator_install
   title: Generate a policy that installs the Compliance Operator
   headings: []
-  summary: .Procedure
+  summary: Generate a policy that installs the Compliance Operator
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/governance/generate_pol_operator_install
 - id: governance/granting_addon_permissions
@@ -291,13 +291,13 @@
 - id: governance/install_operator
   title: Create an operator policy to install an operator
   headings: []
-  summary: .Procedure
+  summary: Create an operator policy to install an operator
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/governance/install_operator
 - id: governance/integrate_policy_generator
   title: Policy Generator integration
   headings: []
-  summary: .Additional resources
+  summary: Policy Generator integration
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/governance/integrate_policy_generator
 - id: governance/main
@@ -309,7 +309,7 @@
 - id: governance/manage_operator
   title: Deploy operators using policies
   headings: []
-  summary: .Prerequisites
+  summary: Deploy operators using policies
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/governance/manage_operator
 - id: governance/manage_policies
@@ -367,7 +367,7 @@
 - id: governance/opp_policyset_install
   title: Red Hat OpenShift Platform Plus installation
   headings: []
-  summary: .Procedure
+  summary: Red Hat OpenShift Platform Plus installation
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/governance/opp_policyset_install
 - id: governance/pod_policy
@@ -423,7 +423,7 @@
 - id: governance/policy_adv_config_verify_changes
   title: Verify configuration changes
   headings: []
-  summary: .Procedure
+  summary: Verify configuration changes
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/governance/policy_adv_config_verify_changes
 - id: governance/policy_cli_tool
@@ -444,7 +444,7 @@
 - id: governance/policy_ctrl_adv_config
   title: Policy controller advanced configuration
   headings: []
-  summary: .Additional resources
+  summary: Policy controller advanced configuration
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/governance/policy_ctrl_adv_config
 - id: governance/policy_dependencies
@@ -653,13 +653,13 @@
 - id: governance/view_policy_cli
   title: View your security policy from the command line
   headings: []
-  summary: ".Procedure . View details for a specific security policy by running the following command:"
+  summary: ". View details for a specific security policy by running the following command:"
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/governance/view_policy_cli
 - id: governance/view_policy_console
   title: View your security policy from the console
   headings: []
-  summary: ".Procedure . Navigate to the Governance page to view a table list of your policies. Note: You can filter the
-    table list of your policies by selecting the Policies tab or Cluster violations tab."
+  summary: ". Navigate to the Governance page to view a table list of your policies. Note: You can filter the table list
+    of your policies by selecting the Policies tab or Cluster violations tab."
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/governance/view_policy_console

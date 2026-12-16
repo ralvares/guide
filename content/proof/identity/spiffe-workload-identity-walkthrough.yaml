@@ -25,7 +25,7 @@ steps:
     expect: Valid short-lived X.509 SVID without any static Kubernetes Secret.
 proof: Workloads and AI agents authenticate to SPIFFE-aware services and federated cloud APIs with short-lived, cryptographically attested SPIFFE identities — eliminating static API keys for those paths (legacy DBs/SaaS APIs still use Vault + ESO/CSI).
 if_it_fails:
-  - "SPIRE agent socket missing in pod: verify the workload pod spec mounts the CSI SPIRE volume (`csi.spiffe.io`) and matches a `ClusterSPIFFEID` selector."
+  - "SPIRE agent socket missing in pod: verify the workload pod spec mounts the CSI SPIRE volume (csi.spiffe.io) and matches a ClusterSPIFFEID selector."
 evidence: ClusterSPIFFEID definitions and attested SVID expiry configuration.
 sources:
   - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index

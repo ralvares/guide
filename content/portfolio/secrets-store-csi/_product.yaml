@@ -2,8 +2,8 @@
 name: Secrets Store CSI Driver Operator
 short: Secrets Store CSI
 summary: >-
-  Mounts secrets directly from external vaults into pods as ephemeral volumes with automatic rotation, keeping
-  secret values out of etcd.
+  Mounts secrets directly from external vaults into pods as ephemeral volumes with optional automatic rotation
+  (enabled via enableSecretRotation=true), keeping secret values out of etcd.
 upstream:
   - secrets-store-csi-driver
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index

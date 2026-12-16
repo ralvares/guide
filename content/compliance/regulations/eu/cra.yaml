@@ -7,7 +7,7 @@ kind: binding-regulation
 summary: >-
   Applies to manufacturers, importers, and distributors placing products with digital elements on
   the EU market (and open-source stewards), mandating vulnerability handling, SBOMs, and
-  secure-by-design lifecycles; medical devices under MDR/IVDR are exempt under Art. 2(2)(a).
+  secure-by-design lifecycles; medical devices under MDR and IVDR are exempt under Art. 2(2)(a)–(b).
 enforcement_note: >-
   Entered into force 2024-12-10 · Art. 14 vulnerability/incident reporting applies 2026-09-11 ·
   Full obligations apply 2027-12-11

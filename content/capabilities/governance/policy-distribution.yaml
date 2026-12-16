@@ -16,7 +16,7 @@ hubs:
 outcomes:
   risk: Prevents clusters across clouds, datacenters and edge sites from drifting out of security baseline.
   metric: Percentage of managed clusters compliant with central PolicySets.
-  effort: Define once on ACM hub; roll out safely from inform to enforce.
+  effort: Define once on RHACM hub; roll out safely from inform to enforce.
   money: Scales security operations to dozens or hundreds of clusters without linear headcount growth.
 gaps:
   - cloud-account-cspm
@@ -40,5 +40,5 @@ solution_layers:
     Optional RHACM adds centralized multi-cluster PolicySets from a single hub across large hybrid cloud and
     edge fleets, reporting compliance drift and enforcing remediation automatically.
   partners: >-
-    CSPM tools complement ACM by governing cloud-provider account configurations (IAM, buckets, VPCs) outside
+    CSPM tools complement RHACM by governing cloud-provider account configurations (IAM, buckets, VPCs) outside
     the Kubernetes fleet.

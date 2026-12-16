@@ -8,8 +8,9 @@ countries:
 kind: national-standard
 summary: >-
   Saudi Central Bank (SAMA) Cyber Security Framework mandatory for all SAMA-regulated banks,
-  insurers, and financial institutions in Saudi Arabia covering asset management, vulnerability
-  handling, cryptography, logging, and third-party risk.
+  financing companies, payment providers, and financial institutions in Saudi Arabia (and carried
+  over under Insurance Authority oversight for Saudi insurers) covering asset management,
+  vulnerability handling, cryptography, logging, and third-party risk.
 enforcement_note: In force since May 2017 for all SAMA-regulated financial institutions
 segments:
   - fsi

@@ -34,7 +34,7 @@ releases:
       - title: "Global v2 UI Notification Drawer & Large-Layer Push Reliability"
         kind: enhanced
         what_changed: >
-          Added a global notification drawer in the v2 navigation bar, refined GCS compressed build
+          Added a global notification drawer in the v2 navigation bar, refined Google Cloud Storage (GCS) compressed build
           log handling, and exposed configurable route timeouts and automated secret garbage
           collection in the Quay Operator (introduced in 3.14+).
         why_it_matters: >

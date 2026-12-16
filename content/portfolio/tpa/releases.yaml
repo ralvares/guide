@@ -19,7 +19,7 @@ releases:
           cryptographic algorithms discovered across ingested SBOMs against post-quantum readiness
           policies.
         why_it_matters: >
-          European banks and governments now face formal PQC inventory deadlines — TPA lets them
+          European banks and governments now face formal PQC inventory deadlines — RHTPA lets them
           spot weak legacy algorithms across their software supply chain automatically.
         source: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/html/release_notes/index
       - title: "CycloneDX v1.7 SBOM & HTTP Pulp Manifest Ingestion"
@@ -30,7 +30,7 @@ releases:
           advisories).
         why_it_matters: >
           Directly streamlines EU Cyber Resilience Act (CRA) SBOM + VEX reporting pipelines across
-          internal builds and Red Hat trusted libraries.
+          internal builds and Red Hat Trusted Libraries.
         source: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/html/release_notes/index
       - title: "Enterprise OIDC & Microsoft Entra ID OAuth 2.0 Integration"
         kind: security
@@ -39,7 +39,7 @@ releases:
           client-credentials callbacks for the Exploit Intelligence Operator, and unifies Basic,
           Bearer, and API-key credential resolution with external secrets for Quay imports.
         why_it_matters: >
-          Eliminates long-lived static service tokens when connecting TPA to enterprise identity
+          Eliminates long-lived static service tokens when connecting RHTPA to enterprise identity
           providers and private Quay registries.
         source: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/html/release_notes/index
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/html/release_notes/index

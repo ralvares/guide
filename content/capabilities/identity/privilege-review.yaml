@@ -16,7 +16,7 @@ hubs:
 outcomes:
   risk: Stops silent privilege creep and over-permissioned administrative bindings.
   metric: Number of unauthorized cluster-admin bindings detected and removed.
-  effort: Continuous ACS RBAC visibility plus automated CustomRule allow-list checks.
+  effort: Continuous RHACS RBAC visibility plus automated CustomRule allow-list checks.
   money: Cuts quarterly access-review audit effort dramatically.
 mitigates:
   - T1078

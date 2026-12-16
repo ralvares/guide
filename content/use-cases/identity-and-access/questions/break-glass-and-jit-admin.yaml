@@ -10,6 +10,10 @@ capabilities:
   - api-audit-policy
   - api-activity-detection
 intent: limits
+why_they_ask: >-
+  Auditors flag standing cluster-admin privileges as a major finding, and enterprises already investing in PAM
+  or Entra PIM want to know how OpenShift fits into their existing approval workflows. CISOs appreciate an
+  honest answer on what the platform enforces versus what stays in their PAM tool.
 say_it_like_this: >-
   OpenShift locks the doors and logs every badge swipe; your PAM or Entra PIM tool decides who gets a temporary
   2-hour emergency keycard.
@@ -20,9 +24,9 @@ variants:
 difficulty: intermediate
 audiences:
   ciso: >-
-    Position OpenShift as a clean partner to your existing PAM investment: remove permanent cluster-admin
-    bindings, map a dedicated break-glass IdP group governed by Entra PIM or CyberArk, alert natively by
-    forwarding built-in API audit logs to your SIEM, and optionally add RHACS for real-time cluster alerts
-    the second that group is used.
+    OpenShift complements your existing PAM investment rather than replacing it: eliminate standing cluster-admin
+    bindings, map a dedicated emergency group governed by Microsoft Entra PIM or CyberArk, forward built-in API
+    audit logs straight to your SIEM for alerting, and optionally add Red Hat Advanced Cluster Security (RHACS)
+    for real-time cluster alerts the moment emergency access is used.
 owner: ralvares
 status: draft

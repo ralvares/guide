@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: TrustyAI & FMS safety guardrails
+name: TrustyAI & Foundation Model Stack (FMS) safety guardrails
 summary: >-
   Inspects LLM prompts and responses in the inference path for PII leakage, toxicity, bias and policy
   violations before answers reach users.

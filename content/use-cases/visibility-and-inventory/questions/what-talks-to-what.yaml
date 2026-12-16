@@ -3,11 +3,14 @@ text: What talks to what inside our clusters?
 answer: "Two complementary tools answer this — and you can use either or both:
   Network Observability (included with OpenShift at no extra cost) captures live
   eBPF packet flows and policy drops across pods and nodes, while Red Hat
-  Advanced Cluster Security (ACS, optional add-on) maps observed-vs-allowed
+  Advanced Cluster Security (RHACS, optional add-on) maps observed-vs-allowed
   service graphs and auto-generates least-privilege NetworkPolicies."
 capabilities:
   - network-flow-map
 intent: how-it-works
+why_they_ask: >-
+  Without live visibility into pod-to-pod traffic, teams cannot spot unauthorized lateral connections,
+  troubleshoot blocked flows, or safely design network segmentation policies.
 say_it_like_this: Network Observability (included with OpenShift) shows live
   traffic flows and dropped packets at no extra SKU once enabled; adding
   optional RHACS turns those flows into an interactive security map that drafts

@@ -15,12 +15,16 @@ capabilities:
   - signature-verification-at-admission
   - trusted-rebuild-artifacts
 intent: how-to-prove
+why_they_ask: >-
+  Rushing to restore services after a breach risks redeploying compromised or backdoored container images and
+  immediately re-infecting the fresh cluster. Security teams want cryptographic verification at pull and deploy
+  time so only trusted, signed artifacts start during recovery.
 say_it_like_this: >-
-  Once configured, built-in OpenShift registry allow-lists and native
-  ClusterImagePolicy signature checks verify images in CRI-O at pull time so
-  tampered or untrusted images do not sneak back in during recovery — optional
-  RHTAS, Conforma, and RHACS add enterprise signing and attestation checks,
-  backed by your own clean CI and signing-key governance.
+  Once configured, built-in OpenShift registry allowlists and native image signature checks verify every image at
+  pull time with no extra add-on so tampered or untrusted images do not sneak back in during recovery. Optional
+  add-ons extend this independently — Red Hat Trusted Artifact Signer (RHTAS) for keyless signing, Red Hat
+  Conforma for build attestation gates, and Red Hat Advanced Cluster Security (RHACS) for deploy-time
+  vulnerability and signature checks — all backed by your own clean CI and signing-key governance.
 variants:
   - verify clean images after ransomware
   - signed rebuild artifacts

@@ -9,10 +9,14 @@ answer: Yes — the Secrets Store CSI Driver Operator (included with OpenShift a
 capabilities:
   - mounted-secrets
 intent: compliance
-say_it_like_this: Included with OpenShift, the Secrets Store CSI Driver pulls
-  passwords straight from your corporate vault into running pod memory with
-  secretObjects mirroring off so nothing lands in etcd — just make sure apps
-  reload mounted files on rotation since environment variables cannot hot-reload.
+why_they_ask: >-
+  Strict financial and public-sector policies sometimes forbid storing sensitive credentials inside the cluster
+  datastore at all, even when etcd encryption is turned on.
+say_it_like_this: >-
+  OpenShift's included Secrets Store CSI Driver mounts passwords straight from your corporate vault into running
+  container memory — with Kubernetes secret mirroring turned off, nothing is ever written to the cluster
+  database. Just make sure apps reload mounted files when secrets rotate, because environment variables do not
+  update on the fly.
 variants:
   - secrets store csi driver no etcd
   - mount vault secrets ephemeral volume

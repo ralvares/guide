@@ -107,7 +107,8 @@ function parseAdocTopic(rootDir, filePath, product, version, attrs) {
         !p.startsWith('include::') &&
         !p.startsWith('ifdef::') &&
         !p.startsWith('ifndef::') &&
-        !p.startsWith('endif::'),
+        !p.startsWith('endif::') &&
+        !/^\.[A-Z]/.test(p),
     );
 
   let summary = cleanAdocText(summaryMatch || title, attrs).slice(0, 280) || title;

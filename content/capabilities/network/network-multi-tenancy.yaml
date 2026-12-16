@@ -5,8 +5,8 @@ concept: >-
   applying consistently across both containers and virtual machines.
 features:
   - ocp/user-defined-networks
-  - openshift-virtualization/vm-security-isolation
   - ocp/hosted-control-planes
+  - openshift-virtualization/vm-security-isolation
 hubs:
   - hub: network-segmentation
     coverage: partial

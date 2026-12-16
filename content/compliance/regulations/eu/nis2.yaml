@@ -32,7 +32,7 @@ hubs:
   - asset-inventory
   - configuration-hardening
 resolution: process
-in_force: '2024-10-17'
+in_force: '2024-10-18'
 url: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32022L2555
 links:
   - type: blog

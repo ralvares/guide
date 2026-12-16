@@ -7,6 +7,9 @@ capabilities:
   - risk-based-prioritization
   - workload-inventory
 intent: why-it-matters
+why_they_ask: >-
+  Security teams have limited engineering hours and need to focus first on the few running apps that combine
+  severe flaws, elevated privileges, and external network exposure.
 say_it_like_this: Built-in OpenShift shows which workloads are exposed or privileged per cluster, and optional RHACS
   combines CVEs, exposure, privileges, and runtime behavior into one clear Monday-morning priority queue.
 variants:

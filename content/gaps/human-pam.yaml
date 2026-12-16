@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/gap.schema.json
 name: Privileged access management (PAM) for human users
-statement: Session recording and just-in-time human privilege elevation are handled by PAM tools, not OpenShift OAuth.
-mitigation: Enforce MFA at the corporate IdP, audit cluster-admin bindings via CustomRules and log every API call.
+statement: Session recording and just-in-time human privilege elevation are handled by PAM tools, not OpenShift authentication (OAuth/OIDC).
+mitigation: Enforce MFA at the corporate IdP, audit cluster-admin bindings via Compliance Operator CustomRules, and log every API call.
 who_does_it: Customer Privileged Access Management (PAM) platform.
 owner: ralvares
 status: draft

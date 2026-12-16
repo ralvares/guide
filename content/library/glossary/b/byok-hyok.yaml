@@ -6,8 +6,9 @@ aliases:
   - Hold Your Own Key
 definition: >-
   Two levels of encryption key control. With BYOK you generate keys on-premises and upload them to a cloud
-  KMS; with HYOK the root keys never leave your own in-country HSM, so a cloud provider mathematically cannot
-  decrypt your data even if legally compelled.
+  KMS; with HYOK the root keys never leave your own in-country HSM, so a cloud provider cannot decrypt stored
+  data at rest without your HSM releasing keys (pair HYOK with hardware Confidential Computing / TEEs when
+  data in memory must also be protected from host admins).
 see_also:
   - digital-sovereignty
   - confidential-computing

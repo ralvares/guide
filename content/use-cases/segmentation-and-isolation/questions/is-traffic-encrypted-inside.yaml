@@ -13,6 +13,9 @@ capabilities:
   - encryption-in-transit
   - network-flow-map
 intent: how-it-works
+why_they_ask: >-
+  Regulators and Zero Trust programs expect east-west traffic between services to be encrypted in transit, not
+  sent in clear text across shared network infrastructure.
 say_it_like_this: Once you enable them, built-in OVN-Kubernetes IPsec locks
   the highway between servers and included OpenShift Service Mesh mTLS locks the
   private conversation between apps — both included at no extra SKU, and

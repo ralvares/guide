@@ -11,6 +11,9 @@ answer: >-
 capabilities:
   - behavioral-baselines
 intent: why-it-matters
+why_they_ask: >-
+  Signature-based detection misses novel exploits and requires constant rule tuning across fast-changing
+  microservices, overwhelming lean security teams with maintenance work.
 say_it_like_this: If only two employees ever enter a vault, you do not need a wanted poster for every criminal on earth
   — optional RHACS locks each container's normal process baseline so any unexpected process triggers an alarm.
 variants:

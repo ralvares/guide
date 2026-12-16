@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: ACM PolicySets and configuration governance
+name: RHACM PolicySets and configuration governance
 summary: >-
   Defines security and configuration policies once on the hub and distributes them across cluster sets with
   drift detection and enforce mode.

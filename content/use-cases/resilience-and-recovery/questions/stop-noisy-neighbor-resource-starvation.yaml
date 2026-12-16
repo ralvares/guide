@@ -14,12 +14,10 @@ why_they_ask: >-
   Multi-tenant teams worry that one runaway pod or resource-exhaustion attack
   can take down neighboring business apps.
 say_it_like_this: >-
-  Built-in OpenShift ResourceQuotas and LimitRanges (configured per namespace)
-  and the included VPA Operator (once installed) keep every team inside strict
-  CPU and memory budgets — start VPA in recommendation mode first before turning
-  on automated restarts on critical apps, and pair with dedicated node pools
-  where disk I/O or network bandwidth isolation is needed so one runaway
-  workload stays contained.
+  OpenShift's built-in namespace quotas and container limits — paired with the included Vertical Pod Autoscaler
+  once installed — keep every team inside strict CPU and memory budgets. Start autoscaling in recommendation mode
+  before turning on automated restarts for critical apps, and add dedicated node pools where disk or network
+  bandwidth isolation is needed so one runaway workload never starves its neighbors.
 variants:
   - Vertical Pod Autoscaler VPA OpenShift security
   - prevent noisy neighbor denial of service

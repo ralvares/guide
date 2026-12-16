@@ -11,6 +11,10 @@ capabilities:
   - benchmark-scanning
   - platform-vulnerability-management
 intent: how-to-roll-out
+why_they_ask: >-
+  CISOs and vulnerability managers face strict SLA clocks when critical Linux or Kubernetes CVEs drop, while
+  operations teams worry about destabilizing production with rushed patches. They want to know how rapidly
+  security updates ship and how benchmark conformance is verified afterward.
 say_it_like_this: >-
   Built-in OpenShift update channels and the included Compliance Operator keep nodes patched and checked
   against CIS and STIG, optional RHACS adds continuous node CVE visibility, and your chosen update channel and

@@ -10,6 +10,10 @@ answer: >-
 capabilities:
   - validated-cryptography
 intent: compliance
+why_they_ask: >-
+  Public-sector procurement rules and regulated financial or healthcare audits often mandate NIST FIPS
+  140-validated cryptographic modules across production infrastructure. Architects ask early because FIPS mode
+  must be enabled at cluster installation and cannot be toggled on later.
 say_it_like_this: >-
   OpenShift runs the platform and supported Red Hat operators on government-validated encryption when FIPS mode
   is enabled at install time — just remember it cannot be flipped on later, and your own apps and third-party

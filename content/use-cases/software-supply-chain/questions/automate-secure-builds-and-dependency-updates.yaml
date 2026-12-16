@@ -22,9 +22,10 @@ why_they_ask: >-
   Security alerts that arrive weeks after deployment create massive developer friction, and manually chasing
   nested library patches across hundreds of repositories stalls remediation SLAs.
 say_it_like_this: >-
-  Included OpenShift Pipelines handles CI provenance at no extra SKU — and optionally adding RHDA catches bad
-  libraries right in the developer's editor, Konflux-powered RHADS runs hermetic SLSA Level 3 builds, and
-  Renovate opens automated pull requests the moment an optional Lightwell security backport lands.
+  Included OpenShift Pipelines records build provenance at no extra license. From there, you can add optional
+  tools independently: Red Hat Dependency Analytics flags vulnerable libraries right in the developer's editor,
+  Red Hat Advanced Developer Suite runs isolated, verifiable builds, and automated pull-request bots like Mend
+  Renovate pick up optional Red Hat Lightwell security backports as soon as they publish.
 variants:
   - red hat dependency analytics rhda ide scanning
   - konflux downstream red hat software factory

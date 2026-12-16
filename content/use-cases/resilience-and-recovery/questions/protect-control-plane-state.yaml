@@ -7,10 +7,16 @@ answer: >-
   off-cluster to immutable storage, and test restores periodically.
 capabilities:
   - control-plane-backup
+  - application-backup
 intent: how-it-works
+why_they_ask: >-
+  Backing up application data alone leaves teams stranded if cluster metadata, RBAC rules, or etcd state are
+  corrupted during an outage or attack. Platform engineers need a clear separation between control-plane backup
+  procedures and application-level backup tooling.
 say_it_like_this: >-
-  Built-in OpenShift etcd snapshots protect the cluster's brain alongside included OADP for app data — just be
-  sure snapshots are scheduled, encrypted, stored off-cluster on immutable storage, and restore-tested regularly.
+  Built-in OpenShift etcd snapshots protect the cluster's control plane alongside included OpenShift API for Data
+  Protection (OADP) for application data — just make sure snapshots are scheduled, encrypted, stored off-cluster
+  on immutable storage, and restore-tested regularly.
 variants:
   - etcd backup and restore openshift
 difficulty: basic

@@ -8,6 +8,10 @@ answer: >-
 capabilities:
   - workload-privilege-guardrails
 intent: how-it-works
+why_they_ask: >-
+  Containers running as root dramatically increase the blast radius of an application exploit or container
+  breakout, yet developers and third-party vendors frequently ship images expecting root access. Platform teams
+  need enforced non-root defaults with an auditable exception path when legacy apps require tuning.
 say_it_like_this: When a vendor image fails because it wants root, OpenShift is protecting your host — any business
   exception becomes explicit and auditable.
 variants:

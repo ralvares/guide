@@ -404,6 +404,19 @@ export function CvePage() {
         <div className="spk-container">
           <Stack hasGutter>
         <StackItem>
+          <Alert isInline isPlain variant="info" title={strings.today.areWeAffectedScopeTitle}>
+            {strings.today.areWeAffectedScopeBody}{' '}
+            <a
+              href={strings.today.areWeAffectedCveDbUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {strings.today.areWeAffectedCveDbLink} <ExternalLinkAltIcon />
+            </a>
+            .
+          </Alert>
+        </StackItem>
+        <StackItem>
           <CveCard cve={cve} showMeta />
         </StackItem>
         {cve.news.length > 0 && (

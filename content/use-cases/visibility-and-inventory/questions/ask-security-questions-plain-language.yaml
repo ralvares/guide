@@ -8,11 +8,14 @@ answer: >-
 capabilities:
   - assisted-triage
 intent: whats-new
+why_they_ask: >-
+  Navigating complex query filters and dashboards across clusters slows down incident triage, especially for busy
+  operators or managers who need quick answers during an escalation.
 say_it_like_this: >-
-  Optional OpenShift Lightspeed with optional RHACS AI workflows is currently
-  Technology Preview (evaluate today; do not commit for production SLAs
-  until GA) — it acts as a plain-English triage helper, while deterministic
-  OpenShift and RHACS dashboards stay your system of record.
+  Optional OpenShift Lightspeed paired with optional Red Hat Advanced Cluster Security (RHACS) AI workflows is
+  available in Technology Preview to evaluate today ahead of general availability — it acts as a plain-English
+  triage helper, while your deterministic OpenShift and RHACS dashboards remain the system of record for
+  production.
 variants:
   - ai security assistant openshift lightspeed
   - natural language query acs

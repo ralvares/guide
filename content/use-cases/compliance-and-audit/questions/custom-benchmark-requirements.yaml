@@ -8,6 +8,10 @@ answer: >-
 capabilities:
   - custom-controls
 intent: how-it-works
+why_they_ask: >-
+  Most regulated enterprises have internal security standards or national regulator rules that go beyond
+  generic CIS or NIST checklists. Platform teams want to automate those organization-specific checks in the
+  same workflow instead of tracking them in spreadsheets.
 say_it_like_this: >-
   Need a technical check that isn't in a standard checklist? With OpenShift's included Compliance Operator,
   you can turn off rules that do not apply and add lightweight custom expression rules for your company's own

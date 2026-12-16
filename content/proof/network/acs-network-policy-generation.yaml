@@ -11,14 +11,14 @@ audiences:
   - risk-compliance
 minutes: 5
 environment:
-  needs: OpenShift cluster with ACS Network Graph, Network Observability Operator (NetObserv), and a multi-tier sample namespace.
+  needs: OpenShift cluster with RHACS Network Graph, Network Observability Operator (NetObserv), and a multi-tier sample namespace.
 steps:
-  - say: By default any pod can talk to any pod. Here is the live traffic map ACS observes in the namespace.
-    do: ACS console → Network Graph → select cluster and demo namespace
+  - say: By default any pod can talk to any pod. Here is the live traffic map RHACS observes in the namespace.
+    do: RHACS console → Network Graph → select cluster and demo namespace
     show: Observed active flows alongside missing network policy indicators.
     expect: Graph of deployments with observed ingress/egress edges.
   - say: Instead of hand-writing YAML from scratch, generate and simulate policies directly from observed traffic.
-    do: ACS console → Network Graph → Network Policy Generator → Generate and simulate network policies
+    do: RHACS console → Network Graph → Network Policy Generator → Generate and simulate network policies
     show: Auto-generated least-privilege NetworkPolicy YAML and simulated diff.
     expect: Per-deployment NetworkPolicies restricting traffic strictly to observed peers.
   - say: Inspect packet drops and policy decisions in Network Observability to prove enforcement to auditors.
@@ -27,9 +27,9 @@ steps:
     expect: Live eBPF flow telemetry confirming segmentation.
 proof: You move from open pod networking to enforced, auditor-provable micro-segmentation without guessing firewall rules.
 if_it_fails:
-  - "No traffic edges appear in ACS Network Graph: send a couple of live requests between pods in the demo namespace and wait 30 seconds for Collector flow aggregation."
-  - "Observe → Network Traffic tab missing: confirm the Network Observability Operator and `FlowCollector` CR are installed."
-evidence: ACS Network Graph baseline export and NetObserv policy drop telemetry.
+  - "No traffic edges appear in RHACS Network Graph: send a couple of live requests between pods in the demo namespace and wait 30 seconds for Collector flow aggregation."
+  - "Observe → Network Traffic tab missing: confirm the Network Observability Operator and FlowCollector CR are installed."
+evidence: RHACS Network Graph baseline export and NetObserv policy drop telemetry.
 sources:
   - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
 owner: ralvares

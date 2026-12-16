@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: ACM multi-site placement and disaster recovery orchestration
+name: RHACM multi-site placement and disaster recovery orchestration
 summary: >-
   Orchestrates multi-site application placement, GitOps pull-model delivery, and PolicySet/VolSync
   disaster recovery workflows across managed OpenShift clusters.

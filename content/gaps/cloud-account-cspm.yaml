@@ -2,7 +2,7 @@
 name: Cloud account posture outside clusters (IAM, buckets, VPCs)
 statement: Cloud account posture checks for cloud IAM, object storage buckets and cloud VPCs outside clusters belong to
   CSPM tools.
-mitigation: Use ACM and ACS for multi-cluster Kubernetes posture while keeping CSPM for cloud account configuration.
+mitigation: Use RHACM and RHACS for multi-cluster Kubernetes posture while keeping CSPM for cloud account configuration.
 who_does_it: Cloud Security Posture Management (CSPM) platforms.
 owner: ralvares
 status: draft

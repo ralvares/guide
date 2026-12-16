@@ -13,7 +13,7 @@ minutes: 5
 environment:
   needs: Any OpenShift 4.x or 5.0 cluster with cluster-admin read access.
 steps:
-  - say: Let's verify that data stored inside Kubernetes etcd — including all Secrets and ConfigMaps — is encrypted at rest.
+  - say: Let's verify that sensitive Kubernetes resources stored in etcd — Secrets, ConfigMaps, Routes, and OAuth tokens — are encrypted at rest (full etcd disk encryption comes from RHCOS LUKS or encrypted cloud node volumes in Step 3).
     do: oc get apiserver cluster -o jsonpath='{.spec.encryption.type}'; echo ""
     show: Output displays aesgcm or aescbc (external KMS/HSM applies to cloud-encrypted volumes or External Secrets Operator / Secrets Store CSI).
     expect: Encryption type returned immediately (non-empty when etcd encryption is enabled).
@@ -29,8 +29,8 @@ steps:
     expect: IPsec mode (or Service Mesh mTLS PeerAuthentication STRICT) and LUKS MachineConfig entries displayed.
 proof: OpenShift verifies encryption both at rest (etcd + RHCOS LUKS) and in transit (TLS profiles, OVN-Kubernetes IPsec, Service Mesh mTLS) with auditable cluster API state.
 if_it_fails:
-  - If `spec.encryption.type` is blank on a lab cluster, explain how enabling `aesgcm` or `aescbc` encryption is a single declarative `APIServer` configuration change with zero application code impact (external KMS/HSM applies to cloud-encrypted volumes or External Secrets Operator / Secrets Store CSI).
-  - If `spec.tlsSecurityProfile.type` prints blank, clarify that OpenShift enforces the `Intermediate` TLS profile (TLS 1.2+) by default when no custom override is set.
+  - If spec.encryption.type is blank on a lab cluster, explain how enabling aesgcm or aescbc encryption is a single declarative APIServer configuration change with zero application code impact (external KMS/HSM applies to cloud-encrypted volumes or External Secrets Operator / Secrets Store CSI).
+  - If spec.tlsSecurityProfile.type prints blank, clarify that OpenShift enforces the Intermediate TLS profile (TLS 1.2+) by default when no custom override is set.
   - If no LUKS MachineConfig appears on a cloud lab cluster, explain that RHCOS LUKS/NBDE is configured at install time via MachineConfig or backed by cloud KMS-encrypted node volumes.
 evidence: API outputs showing etcd encryption type, IngressController TLS security profile, and OVN-Kubernetes IPsec configuration.
 sources:

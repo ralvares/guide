@@ -14,6 +14,10 @@ capabilities:
   - workload-and-fleet-compliance
   - vulnerability-evidence
 intent: how-to-prove
+why_they_ask: >-
+  Auditors ask for concrete, timestamped artifacts rather than verbal assurances or live console screenshots.
+  Compliance leads want to know which exportable logs and benchmark reports they can archive off-cluster for
+  formal audit evidence.
 say_it_like_this: >-
   Even with OpenShift alone, built-in audit logs and the included Compliance Operator hand auditors scheduled
   benchmark proof — optional RHACS or RHACM layer on container CVE trends and fleet rollups, while your GRC

@@ -9,6 +9,10 @@ answer: >-
 capabilities:
   - agent-sandboxing-and-mcp-security
 intent: whats-new
+why_they_ask: >-
+  Autonomous coding and operations agents read untrusted repositories, emails, and tickets where hidden prompt
+  injections can hijack their tool calls. CISOs and platform leads want kernel- and container-level containment
+  so a tricked agent cannot exfiltrate credentials or execute arbitrary commands.
 say_it_like_this: >-
   Prompt filters are polite reminders that a clever prompt can talk around — once configured, built-in OpenShift
   network guardrails, included OpenShift Sandboxed Containers (Kata), and OpenShell (Developer Preview in optional
@@ -21,8 +25,9 @@ variants:
 difficulty: intermediate
 audiences:
   ciso: >-
-    Position layered agent defense honestly: OpenShift SCCs, NetworkPolicies, and Kata Sandboxed Containers are
-    GA today to contain blast radius, while OpenShell agent sandboxing is Developer Preview in optional OpenShift
-    AI 3.5 for kernel-level tool-call and proxy containment.
+    Autonomous AI agents need OS-level containment, not prompt filters alone. OpenShift's built-in non-root
+    guardrails, network policies, and included Sandboxed Containers are generally available today to limit blast
+    radius, while OpenShell adds kernel-level tool-call and outbound-proxy containment in Developer Preview inside
+    optional OpenShift AI 3.5.
 owner: ralvares
 status: draft

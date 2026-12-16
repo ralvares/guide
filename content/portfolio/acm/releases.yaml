@@ -44,13 +44,13 @@ releases:
     deprecations:
       - item: "Legacy subscription-based application delivery"
         impact: "Phased out across RHACM 2.16–5.0 in favor of declarative GitOps delivery."
-        replacement: "OpenShift GitOps (Argo CD ApplicationSets with ACM pull model)"
+        replacement: "OpenShift GitOps (Argo CD ApplicationSets with RHACM pull model)"
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/index
 
   - version: "2.17 & 2.16"
     status: previous
     released: "2026"
-    headline: "Stricter MulticlusterRoleAssignment RBAC, Global Hub fleet visibility, VM & VolSync DR, and GitOps-first delivery."
+    headline: "Scoped multi-cluster RBAC placement governance, Global Hub fleet compliance visibility, VM & VolSync disaster recovery, and GitOps-first delivery."
     summary: >
       RHACM 2.16 and 2.17 tightened multi-cluster identity governance (making placement selectors
       mandatory on `MulticlusterRoleAssignment`), expanded Multicluster Global Hub compliance
@@ -90,7 +90,7 @@ releases:
     deprecations:
       - item: "Legacy subscription-based application delivery"
         impact: "Being phased out across 2.16–5.0 in favor of declarative GitOps."
-        replacement: "OpenShift GitOps (Argo CD ApplicationSets with ACM pull model)"
+        replacement: "OpenShift GitOps (Argo CD ApplicationSets with RHACM pull model)"
       - item: "Unscoped MulticlusterRoleAssignment CRDs (pre-2.16)"
         impact: "Upgrades from 2.15 to 2.16+ require recreating CRs missing clusterSelection.placements."
         replacement: "MulticlusterRoleAssignment with explicit clusterSelection.placements"

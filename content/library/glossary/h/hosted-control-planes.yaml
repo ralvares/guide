@@ -4,7 +4,7 @@ aliases:
   - HCP
   - HyperShift
 definition: >-
-  An OpenShift architecture that runs each tenant’s Kubernetes API server and etcd database as isolated pods
+  An OpenShift architecture that runs each tenant's Kubernetes API server and etcd database as isolated pods
   on a management cluster, giving regulated workloads hard control-plane separation at a fraction of full
   dedicated-cluster cost.
 analogy: >-

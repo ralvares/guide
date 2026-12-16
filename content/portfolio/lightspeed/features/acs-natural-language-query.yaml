@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: OpenShift Lightspeed querying ACS security data
+name: OpenShift Lightspeed querying RHACS security data
 summary: Allows teams to query cluster security posture and vulnerability data in plain language.
 stages:
   - runtime

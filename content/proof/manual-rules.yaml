@@ -3,5 +3,5 @@
   resolution: via-product
   capability: privilege-review
   note: >-
-    Covered continuously via ACS effective RBAC analysis and a Compliance Operator CEL CustomRule allow-list
+    Covered continuously via RHACS effective RBAC analysis and a Compliance Operator CEL CustomRule allow-list
     for cluster-admin; periodic human approval and recertification of the allow-list remain customer IAM governance.

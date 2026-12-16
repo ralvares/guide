@@ -13,11 +13,14 @@ capabilities:
   - signing-and-provenance
   - signature-verification-at-admission
 intent: how-to-prove
-say_it_like_this: Included OpenShift Pipelines (once installed with Tekton
-  Chains enabled) records the build provenance, optional Red Hat Trusted
-  Artifact Signer applies a keyless tamper-evident factory seal, and configured
-  built-in OpenShift ClusterImagePolicy (or optional RHACS) checks that seal
-  before anything runs.
+why_they_ask: >-
+  After high-profile build-pipeline attacks, auditors and customers ask for cryptographic proof that a deployed
+  container came from an authorized CI pipeline and was not altered after build.
+say_it_like_this: >-
+  Once installed and configured, included OpenShift Pipelines records tamper-evident proof of how each image was
+  built, optional Red Hat Trusted Artifact Signer applies a keyless factory seal without long-lived developer
+  keys, and OpenShift's built-in image signature policy — or optional Red Hat Advanced Cluster Security (RHACS) —
+  checks that seal before any container starts.
 variants:
   - sigstore keyless container signing
   - prove build provenance

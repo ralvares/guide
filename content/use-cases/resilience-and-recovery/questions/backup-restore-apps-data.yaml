@@ -8,11 +8,14 @@ answer: >-
 capabilities:
   - application-backup
 intent: how-it-works
+why_they_ask: >-
+  Rebuilding stateless manifests from Git is not enough when business-critical applications store state in
+  persistent volumes and cluster objects. Operations and resilience leads want reliable scheduled backups
+  paired with tamper-resistant storage so data survives ransomware or accidental deletion.
 say_it_like_this: >-
-  Git rebuilds the app blueprints while OpenShift's included OADP (once
-  installed and scheduled) restores your application data from external storage
-  — paired with your immutable WORM object-lock storage and regular restore
-  drills to protect recovery copies from tampering or deletion.
+  Git rebuilds your app blueprints, while OpenShift's included OpenShift API for Data Protection (OADP) — once
+  installed and scheduled — restores your application data from external storage. Pair it with immutable
+  write-once storage and regular restore drills so recovery copies stay safe from tampering or deletion.
 variants:
   - oadp velero backup persistent volumes
   - kubernetes application backup

@@ -6,8 +6,8 @@ quote: Our teams want to deploy AI fast, but how do we stop data leaks, poisoned
 primer: >-
   Securing AI is like running a high-security research kitchen: you have to
   check **where the ingredients came from** (model weights & training data),
-  keep **secret recipes locked while cooking** (Confidential GPUs & private
-  hosting), **taste-test every dish before serving** (runtime guardrails
+  keep **secret recipes locked while cooking** (private hosting & Confidential
+  GPUs — Tech Preview), **taste-test every dish before serving** (runtime guardrails
   blocking Personally Identifiable Information (PII) leaks or prompt injection), and **limit what the kitchen robots
   can touch** (least-privilege identities for Retrieval-Augmented Generation (RAG) pipelines and AI agents).
 
@@ -63,10 +63,14 @@ story:
     model introduces a backdoor, or an over-privileged AI agent accesses
     restricted internal systems.
   after: >-
-    OpenShift's built-in air-gap, Zero Trust, and included operator foundation
-    keeps AI workloads and logs inside your sovereign boundary, while optional
-    OpenShift AI, RHTAS, Quay, and RHACS add signed ModelCar provenance, inline
-    TrustyAI guardrails, and Confidential GPUs (Tech Preview).
+    OpenShift's built-in air-gap controls, Zero Trust defaults, and included
+    security operators keep AI workloads and logs inside your sovereign boundary
+    with no extra license. Optional add-ons then layer on independently where
+    needed: Red Hat OpenShift AI for private model serving, inline TrustyAI
+    guardrails, and Confidential GPUs (Tech Preview); Red Hat Quay for private
+    model and container registry storage; Red Hat Trusted Artifact Signer
+    (RHTAS) for keyless ModelCar signing; and Red Hat Advanced Cluster Security
+    (RHACS) for deploy-time policy and runtime checks.
 discovery:
   - ask: Where are your teams running LLMs and AI agents today — and how do you
       guarantee proprietary European customer data and prompts never leave your

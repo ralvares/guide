@@ -10,6 +10,9 @@ answer: >-
 capabilities:
   - cluster-wide-network-guardrails
 intent: how-it-works
+why_they_ask: >-
+  In standard Kubernetes, namespace owners can accidentally weaken or delete their own NetworkPolicies, leaving
+  security teams unable to enforce a non-negotiable isolation baseline.
 say_it_like_this: Built right into OpenShift with no add-on required, AdminNetworkPolicy acts as the building perimeter
   locks owned by Security, while app teams manage the interior doors inside their own suite.
 variants:

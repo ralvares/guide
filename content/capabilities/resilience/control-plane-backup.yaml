@@ -19,7 +19,7 @@ mitigates:
   - T1490
 owner: ralvares
 status: draft
-delivery_mode: architecture
+delivery_mode: platform
 solution_layers:
   process: >-
     Test etcd restore runbooks periodically in a non-production cluster — an untested backup is not a recovery

@@ -12,6 +12,10 @@ capabilities:
   - api-audit-policy
   - workload-and-fleet-compliance
 intent: compliance
+why_they_ask: >-
+  Organizations operating under overlapping regional mandates like DORA, NIS2, or national cybersecurity
+  frameworks dread building separate compliance tooling for each regulator. Risk and platform leaders want to
+  map one technical control baseline across multiple laws while keeping legal boundaries clear.
 say_it_like_this: >-
   Start with OpenShift's built-in audit controls and included Compliance Operator to prove technical readiness
   once across DORA, NIS2, PCI and local regulators — optionally add RHACS or RHACM for workloads and fleets —

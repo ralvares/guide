@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schemas/product.schema.json
 name: Red Hat Advanced Cluster Management for Kubernetes
-short: ACM
+short: RHACM
 summary: >-
   Multi-cluster governance, policy distribution, drift detection, fleet search and application lifecycle
   management across hybrid clouds.

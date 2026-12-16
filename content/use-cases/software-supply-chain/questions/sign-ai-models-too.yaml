@@ -9,9 +9,14 @@ capabilities:
   - model-provenance
   - signature-verification-at-admission
 intent: whats-new
-say_it_like_this: Packaging AI models like container images (OCI / ModelCar) lets optional Trusted Artifact Signer
-  apply the exact same tamper-evident seal and configured built-in ClusterImagePolicy (or optional RHACS) verify it — proving
-  origin and integrity, though you still need separate AI guardrails for training data and output safety.
+why_they_ask: >-
+  AI model weights are large external artifacts often downloaded from public hubs, raising concerns that a
+  tampered or swapped model could slip into production undetected.
+say_it_like_this: >-
+  When you package AI models as standard container artifacts, optional Red Hat Trusted Artifact Signer seals them
+  with the same keyless signature used for apps, and OpenShift's built-in image signature checks — or optional
+  Red Hat Advanced Cluster Security (RHACS) — verify that seal before serving. That proves origin and integrity,
+  though you still need separate AI guardrails for training data and model outputs.
 variants:
   - ai model signing oci sigstore
   - prevent ai model tampering

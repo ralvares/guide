@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: ACS Network Graph and policy generator
+name: RHACS Network Graph and policy generator
 summary: >-
   Visualizes observed vs allowed pod traffic, flags anomalous flows outside baseline and generates simulated
   Kubernetes NetworkPolicies.

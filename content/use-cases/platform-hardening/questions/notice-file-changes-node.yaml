@@ -7,12 +7,17 @@ answer: >-
   into your existing SIEM and incident-response process so security teams investigate tampering quickly.
 capabilities:
   - host-file-integrity
+  - api-audit-policy
 intent: compliance
+why_they_ask: >-
+  PCI DSS, DISA STIG, and internal security baselines explicitly require file integrity monitoring to catch
+  unauthorized host tampering or persistence mechanisms. Security teams want to know how node file changes are
+  detected and fed into their existing SIEM alerting workflow.
 say_it_like_this: >-
-  Once installed and configured, OpenShift's included File Integrity Operator runs periodic AIDE hash checks on
-  node files for PCI DSS and DISA STIG — detecting unexpected changes periodically rather than blocking them
-  inline — and routes alerts via Alertmanager or OpenShift Logging into your existing SIEM and incident-response
-  workflow.
+  Once installed and configured, OpenShift's included File Integrity Operator runs scheduled file-integrity scans
+  on every node to support PCI DSS and DISA STIG requirements. It detects unexpected host file changes on a
+  regular interval rather than blocking them inline, and forwards alerts through Alertmanager or included
+  OpenShift Logging straight into your existing SIEM and incident-response workflow.
 variants:
   - file integrity monitoring aide openshift
   - pci fim requirement nodes

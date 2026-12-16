@@ -7,6 +7,9 @@ answer: Built-in OpenShift automatically rotates internal cluster and service-CA
 capabilities:
   - certificate-lifecycle-automation
 intent: why-it-matters
+why_they_ask: >-
+  Manual certificate tracking in spreadsheets inevitably leads to surprise outages, weekend fire drills, and
+  customer-facing downtime when a key TLS certificate expires unnoticed.
 say_it_like_this: >-
   Built-in OpenShift already renews internal service-CA certs automatically, and
   once installed and configured, the included cert-manager Operator automates

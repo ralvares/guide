@@ -7,6 +7,9 @@ capabilities:
   - policy-gate-on-promotion
   - signing-and-provenance
 intent: compliance
+why_they_ask: >-
+  Manual release checklists and ticket approvals do not scale across dozens of pipelines, making it hard to
+  verify that every production release passed the same build and security standards.
 say_it_like_this: Included OpenShift Pipelines records how every artifact was built, and optional Red Hat Conforma
   acts as an automated quality inspector before production — no signed provenance and passing policy checks, no
   promotion.

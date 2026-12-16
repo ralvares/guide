@@ -9,6 +9,7 @@ answer: >-
   governance or CVE/signature checks.
 capabilities:
   - native-admission-guardrails
+  - fleet-admission-control
 intent: how-it-works
 why_they_ask: Platform teams have been burned by external admission webhooks
   timing out or blocking cluster upgrades.

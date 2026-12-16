@@ -25,9 +25,9 @@
   relation: subset
 - key: "CNTR-OS-000110"
   title: Enforce namespace isolation and authorized information flow
-  hub: configuration-hardening
-  relation: intersects
-  resolution_note: "Automated Compliance Operator SCC checks verify container capability/privilege isolation; network information flow is enforced separately via configured NetworkPolicies and AdminNetworkPolicies (CNTR-OS-000100)."
+  hub: network-segmentation
+  relation: subset
+  resolution_note: "Verified by configuring a cluster project-request template with a default NetworkPolicy (plus AdminNetworkPolicy for cluster-wide east-west information flow guardrails)."
 - key: "CNTR-OS-000150"
   title: Generate Kubernetes API and platform audit logs
   hub: audit-and-logging

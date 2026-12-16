@@ -18,7 +18,7 @@ what_happened: >-
   versions — complete with CycloneDX SBOMs, CSAF VEX advisories, Lightwell Lens visibility, and both
   self-service (Lightwell Network) and high-touch (Lightwell Clearinghouse) tiers.
 why_customers_care: >-
-  With AI accelerating vulnerability discovery and EU CRA / DORA enforcing strict patching SLAs, enterprises
+  With AI accelerating vulnerability discovery and EU CRA / DORA tightening vulnerability-handling and risk-based remediation expectations, enterprises
   face an impossible choice: leave critical CVEs open in nested third-party libraries or force breaking major
   upgrades that crash production apps and trigger costly recertification. Lightwell removes that trade-off.
 they_will_ask:

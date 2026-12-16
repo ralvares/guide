@@ -38,7 +38,9 @@
 - key: "AC-4"
   title: Information Flow Enforcement
   hub: network-segmentation
-  relation: equal
+  relation: superset
+  resolution: via-product
+  resolution_note: "Automated Compliance Operator checks verify namespace NetworkPolicies inside OpenShift; enterprise cross-domain and non-OpenShift information-flow enforcement remains customer-owned."
 - key: "AC-5"
   title: Separation of Duties
   hub: identity-and-access-control
@@ -212,7 +214,9 @@
 - key: "AU-2"
   title: Event Logging
   hub: audit-and-logging
-  relation: equal
+  relation: superset
+  resolution: process
+  resolution_note: "Defining organization-wide auditable event types and reviewing them periodically is customer-owned governance; automated Compliance Operator checks cover the OpenShift API audit profile slice only."
 - key: "AU-3"
   title: Content of Audit Records
   hub: audit-and-logging
@@ -285,6 +289,8 @@
   title: Audit Record Generation
   hub: audit-and-logging
   relation: subset
+  resolution: via-product
+  resolution_note: "Automated Compliance Operator checks verify Kubernetes API audit record generation on OpenShift; audit generation across application workloads, databases, and external systems remains customer-owned."
 - key: "CA-2"
   title: Control Assessments
   hub: platform-compliance
@@ -300,7 +306,9 @@
 - key: "CA-7"
   title: Continuous Monitoring
   hub: platform-compliance
-  relation: equal
+  relation: superset
+  resolution: process
+  resolution_note: "Establishing an organization-wide continuous monitoring (ISCM) strategy, metrics, non-technical control reviews, and Authorizing Official reporting are customer governance duties; Compliance Operator and optional RHACS automate technical cluster checks only."
 - key: "CA-9"
   title: Internal System Connections
   hub: network-segmentation
@@ -316,7 +324,7 @@
 - key: "CM-2"
   title: Baseline Configuration
   hub: configuration-hardening
-  relation: equal
+  relation: superset
 - key: "CM-3"
   title: Configuration Change Control
   hub: multi-cluster-governance
@@ -331,6 +339,8 @@
   title: Configuration Settings
   hub: configuration-hardening
   relation: superset
+  resolution: via-product
+  resolution_note: "Automated Compliance Operator rules verify select OpenShift API and SCC baselines; enterprise configuration standards, deviation approvals, and non-OpenShift systems remain customer-owned."
 - key: "CM-7"
   title: Least Functionality
   hub: configuration-hardening
@@ -352,7 +362,9 @@
 - key: "CM-8"
   title: System Component Inventory
   hub: asset-inventory
-  relation: equal
+  relation: superset
+  resolution: process
+  resolution_note: "Maintaining an authoritative enterprise hardware, network, license, and asset-owner inventory is a customer CMDB/ITAM responsibility; OpenShift, optional RHACS, and optional RHACM inventory clusters, workloads, images, and SBOMs only."
 - key: "CM-8(1)"
   title: "System Component Inventory | Updates During Installation and Removal"
   hub: asset-inventory
@@ -477,6 +489,8 @@
   title: Authenticator Management
   hub: identity-and-access-control
   relation: subset
+  resolution: process
+  resolution_note: "Enterprise identity proofing, authenticator issuance, password/token lifecycle rules, and revocation live in the corporate IdP/IAM; OpenShift federates human logins and automates in-cluster service-account tokens and certificates only."
 - key: "IA-5(1)"
   title: "Authenticator Management | Password-based Authentication"
   hub: identity-and-access-control
@@ -662,7 +676,7 @@
 - key: "RA-5"
   title: Vulnerability Monitoring and Scanning
   hub: vulnerability-management
-  relation: equal
+  relation: superset
 - key: "RA-5(2)"
   title: "Vulnerability Monitoring and Scanning | Update Vulnerabilities to Be Scanned"
   hub: vulnerability-management
@@ -748,7 +762,9 @@
 - key: "SC-7"
   title: Boundary Protection
   hub: network-segmentation
-  relation: equal
+  relation: superset
+  resolution: via-product
+  resolution_note: "Automated Compliance Operator checks verify intra-cluster namespace NetworkPolicies; perimeter firewalls, DMZs, and external boundary protection remain customer-owned."
 - key: "SC-7(3)"
   title: "Boundary Protection | Access Points"
   hub: network-segmentation
@@ -773,6 +789,8 @@
   title: Transmission Confidentiality and Integrity
   hub: secrets-and-cryptography
   relation: subset
+  resolution: via-product
+  resolution_note: "Automated Compliance Operator checks verify OpenShift API and ingress TLS profiles; east-west encryption (Service Mesh or OVN IPsec) and external transmission channels require additional configuration and customer controls."
 - key: "SC-8(1)"
   title: "Transmission Confidentiality and Integrity | Cryptographic Protection"
   hub: secrets-and-cryptography
@@ -787,10 +805,14 @@
   title: Cryptographic Key Establishment and Management
   hub: secrets-and-cryptography
   relation: subset
+  resolution: process
+  resolution_note: "Enterprise cryptographic key-management policies, physical HSM/KMS custody, key ceremonies, and escrow/recovery are customer responsibilities; OpenShift automates internal cluster PKI and etcd encryption-key rotation only."
 - key: "SC-13"
   title: Cryptographic Protection
   hub: secrets-and-cryptography
   relation: subset
+  resolution: via-product
+  resolution_note: "Automated Compliance Operator checks verify OpenShift API and ingress TLS cipher suites; FIPS 140-3 cluster mode, application cryptographic modules, and enterprise algorithm governance require additional platform and customer controls."
 - key: "SC-17"
   title: Public Key Infrastructure Certificates
   hub: secrets-and-cryptography
@@ -827,6 +849,8 @@
   title: Protection of Information at Rest
   hub: secrets-and-cryptography
   relation: subset
+  resolution: via-product
+  resolution_note: "Automated Compliance Operator checks verify opt-in etcd encryption for Kubernetes Secrets only; encrypting databases, persistent volumes, object storage, and non-OpenShift data at rest requires storage/KMS controls and customer processes."
 - key: "SC-28(1)"
   title: "Protection of Information at Rest | Cryptographic Protection"
   hub: secrets-and-cryptography
@@ -852,7 +876,7 @@
 - key: "SI-4"
   title: System Monitoring
   hub: runtime-threat-detection
-  relation: equal
+  relation: superset
 - key: "SI-4(2)"
   title: "System Monitoring | Automated Tools and Mechanisms for Real-time Analysis"
   hub: runtime-threat-detection

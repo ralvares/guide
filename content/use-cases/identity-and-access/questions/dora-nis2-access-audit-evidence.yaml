@@ -14,6 +14,10 @@ capabilities:
   - api-audit-policy
   - api-activity-detection
 intent: compliance
+why_they_ask: >-
+  Under DORA, NIS2, and ISO 27001, regulators expect recurring proof that administrative access is minimized,
+  reviewed on schedule, and tied to named individuals. Risk and IAM teams want automated technical evidence
+  that reduces manual spreadsheet gathering every quarter.
 say_it_like_this: >-
   OpenShift logs every admin action natively and the included Compliance Operator
   (once configured with a cluster-admin allow-list) verifies privileged bindings

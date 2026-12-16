@@ -20,7 +20,7 @@ what_happened: >-
   dependency trees.
 why_customers_care: >-
   Security and development teams are drowning in CVEs inside nested Java, Python, and container dependencies
-  (such as Ultralytics and JAXB supply-chain paths) while EU CRA and DORA tighten remediation SLAs. Customers
+  (such as Ultralytics and JAXB supply-chain paths) with EU CRA and DORA tightening vulnerability-handling and risk-based remediation expectations. Customers
   want to know how to prioritize what is truly exploited and fix high-leverage dependencies without breaking
   production applications.
 they_will_ask:
@@ -40,13 +40,14 @@ answer_with:
 talk_track_30s: >-
   Red Hat's Q3 2026 Open Source Security Signals report makes one thing clear: counting raw CVSS scores cannot
   keep up with AI-speed vulnerabilities. On OpenShift, customers can layer optional add-ons independently:
-  RHACS 5.0 (CISA KEV + Red Hat VEX) to prioritize what is exploitable, Red Hat Trusted Profile Analyzer
-  (RHTPA) for SBOM/VEX tracking, and Red Hat Lightwell for backported fixes on pinned Java (Maven) and
-  Python (PyPI) dependencies without breaking upgrades.
+  RHACS 5.0 with CISA Known Exploited Vulnerabilities (KEV) and Red Hat VEX to prioritize what is exploitable,
+  Red Hat Trusted Profile Analyzer (RHTPA) for SBOM and VEX tracking, and Red Hat Lightwell for backported fixes
+  on pinned Java (Maven) and Python (PyPI) dependencies without breaking upgrades.
 audiences:
   ciso: >-
     Use the Q3 2026 Security Signals report to shift board reporting from "total CVE count" to "exploited and
-    reachable exposure" — backed by CISA KEV policies in RHACS 5.0 and SBOM/VEX proof in RHTPA.
+    reachable exposure" — backed by CISA Known Exploited Vulnerabilities (KEV) policies in optional RHACS 5.0 and
+    SBOM/VEX proof in optional Red Hat Trusted Profile Analyzer (RHTPA).
   devsecops-engineer: >-
     Focus on high-leverage dependency remediation: identify shared transitive libraries via RHTPA SBOM graphs,
     drop in Red Hat Lightwell backported fixes without risky major version jumps, and gate CI builds on

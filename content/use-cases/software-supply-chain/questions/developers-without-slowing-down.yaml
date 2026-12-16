@@ -8,6 +8,9 @@ capabilities:
   - signing-and-provenance
   - declarative-rebuild
 intent: how-to-roll-out
+why_they_ask: >-
+  When security adds slow manual review gates and complex pipeline setup, developers work around controls or miss
+  delivery deadlines.
 say_it_like_this: Included OpenShift Pipelines and OpenShift GitOps automate the security checks behind the scenes,
   and optional Red Hat Developer Hub wraps them in self-service templates — far faster than waiting two weeks for a manual
   security ticket.

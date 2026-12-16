@@ -18,7 +18,7 @@ solution_layers:
     OpenShift enforces ValidatingAdmissionPolicy (CEL) and Pod Security
     Admission natively inside kube-apiserver.
   products: >-
-    ACM distributes policies consistently across fleets; RHACS adds CVE,
+    RHACM distributes policies consistently across fleets; RHACS adds CVE,
     signature and runtime-aware admission gates.
 features:
   - ocp/validating-admission-policy

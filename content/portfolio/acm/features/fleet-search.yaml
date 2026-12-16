@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: ACM multi-cluster resource search
+name: RHACM multi-cluster resource search
 summary: Searches any Kubernetes resource kind across the entire managed cluster fleet from one hub console.
 stages:
   - platform

@@ -2,7 +2,7 @@
 # source_version: 4.22
 # imported: 2026-12-16
 # license: Apache-2.0 (Red Hat Documentation)
-# checksum: sha256:5c4585fefc95779c58171de33612e4e2e2bae61375ce2e0779d3c0cabc31aea4
+# checksum: sha256:228332227d55e0713ff19a8fd067c60280e42c68f7b69bdbae70c7a4fe4efae4
 - id: security/allowing-javascript-access-api-server
   title: Allowing JavaScript-based access to the API server from additional hosts
   headings: []
@@ -1312,7 +1312,7 @@
 - id: networking/network_security/AdminNetworkPolicy/ovn-k-anp
   title: OVN-Kubernetes AdminNetworkPolicy
   headings: []
-  summary: .Additional resources Network Policy API Working Group
+  summary: OVN-Kubernetes AdminNetworkPolicy
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/networking/network_security/AdminNetworkPolicy/ovn-k-anp
 - id: networking/network_security/AdminNetworkPolicy/ovn-k-banp
@@ -1699,7 +1699,7 @@
 - id: backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-creating-backup-cr
   title: Creating a Backup CR
   headings: []
-  summary: .Prerequisites
+  summary: Creating a Backup CR
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-creating-backup-cr
 - id: backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-creating-backup-hooks-doc
@@ -1719,8 +1719,7 @@
 - id: backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-enabling-parallel-backup-processing
   title: Enabling parallel backup processing
   headings: []
-  summary: .Prerequisites You must be logged in as a user with cluster-admin privileges. You must have a DPA CR configured
-    and deployed in your cluster.
+  summary: . You must have a DPA CR configured and deployed in your cluster.
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-enabling-parallel-backup-processing
 - id: backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-parallel-backup-processing-in-oadp

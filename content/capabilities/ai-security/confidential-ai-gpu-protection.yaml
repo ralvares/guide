@@ -30,9 +30,10 @@ hubs:
   - hub: ai-governance
     coverage: partial
     coverage_note: >-
-      Protects AI model weights and inference prompts in hardware-encrypted CPU and GPU memory with remote
-      attestation; pair with model provenance, runtime guardrails, and organizational AI risk governance for
-      full coverage.
+      Covered: hardware-encrypted CPU and GPU memory with remote attestation for AI weights and prompts in use
+      (Confidential GPUs remain Technology Preview). Still needed: supported TEE CPU/GPU hardware, customer-hosted
+      Trustee KBS, model provenance, runtime guardrails, EU AI Act risk classification, and GA validation before
+      production SLAs.
   - hub: digital-sovereignty
     coverage: partial
     coverage_note: "Covered: hardware memory encryption and remote attestation for AI

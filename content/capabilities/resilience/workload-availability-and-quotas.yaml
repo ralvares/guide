@@ -40,6 +40,8 @@ outcomes:
   effort: Automated via project templates and VPA custom resources in minutes.
   money: Included with OpenShift and lowers wasted cloud/compute spend by
     right-sizing over-provisioned pods.
+labs:
+  - quotas-and-limits
 tags:
   - containers
 owner: ralvares

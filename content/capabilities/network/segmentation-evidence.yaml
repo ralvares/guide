@@ -12,18 +12,19 @@ hubs:
   - hub: network-segmentation
     coverage: partial
     coverage_note: >-
-      Provides auditable evidence that network segmentation rules exist and actively block unauthorized flows;
-      pair with enforced NetworkPolicies, AdminNetworkPolicies, and egress controls for complete segmentation.
+      Covered: auditable flow and policy evidence showing in-cluster NetworkPolicies exist and drop unauthorized pod
+      traffic. Still needed: enforced NetworkPolicies and AdminNetworkPolicies, egress controls, perimeter
+      firewalls/WAF, and independent PCI segmentation testing.
   - hub: platform-compliance
     coverage: partial
-    coverage_note: "Covered: auditable proof of network isolation across namespaces and pods.
-      Still needed: full CIS/NIST/PCI platform benchmark scanning and
+    coverage_note: "Covered: auditable evidence of in-cluster network isolation across namespaces and pods.
+      Still needed: full CIS/NIST/PCI platform benchmark scanning, independent segmentation testing, and
       organizational audit sign-off."
 outcomes:
   risk: Provides verifiable proof that segmentation policies exist and actively
     block unauthorized flows.
   metric: Audit evidence readiness across PCI 1.3 and NIST SC-7 requirements.
-  effort: Continuous telemetry from NetObserv, ACS and Compliance Operator.
+  effort: Continuous telemetry from NetObserv, RHACS and Compliance Operator.
   money: Eliminates manual penetration-test screenshots for every audit cycle.
 labs:
   - openshift-networking-demo-flow

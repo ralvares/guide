@@ -6,7 +6,7 @@ summary: >-
 stages:
   - deploy
   - runtime
-maturity: ga
+maturity: verify
 since: '0.4'
 support: >-
   CPU TEE remote attestation support varies by cloud and bare-metal hardware matrix (verify target

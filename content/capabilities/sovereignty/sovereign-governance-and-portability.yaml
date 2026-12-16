@@ -26,10 +26,10 @@ hubs:
   - hub: digital-sovereignty
     coverage: partial
     coverage_note: >-
-      Provides sovereign data-classification governance, legal-jurisdiction assessment, and open-Kubernetes
+      Covered: sovereign data-classification governance, legal-jurisdiction assessment, and open-Kubernetes
       cloud-exit architecture guidance (paired with declarative GitOps rebuild and OADP backup/restore for
-      actual workload and data migration); sovereign hosting facilities and legal sign-off remain with
-      customer and sovereign cloud partners.
+      migration). Still needed: in-jurisdiction sovereign hosting facilities, customer-owned HSMs, rehearsed exit
+      drills, and legal counsel sign-off.
 gaps:
   - sovereign-cloud-hosting
 outcomes:

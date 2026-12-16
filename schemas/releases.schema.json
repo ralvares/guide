@@ -83,6 +83,7 @@
                     "enhanced",
                     "security",
                     "tech-preview",
+                    "dev-preview",
                     "deprecated",
                     "removed"
                   ]

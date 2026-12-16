@@ -28,6 +28,7 @@ import {
   Title,
   type LabelProps,
 } from '@patternfly/react-core';
+import { ExternalLinkAltIcon } from '@patternfly/react-icons';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { CveCard } from '../components/CveCard';
@@ -297,8 +298,21 @@ export function TodayPage() {
                   <>
                     <StackItem style={{ marginTop: 'var(--pf-t--global--spacer--md)' }}>
                       <Title headingLevel="h2" size="xl">
-                        {strings.today.areWeAffectedHeading} ({sortedCves.length})
+                        {strings.today.areWeAffectedHeading}
                       </Title>
+                    </StackItem>
+                    <StackItem>
+                      <Alert isInline isPlain variant="info" title={strings.today.areWeAffectedScopeTitle}>
+                        {strings.today.areWeAffectedScopeBody}{' '}
+                        <a
+                          href={strings.today.areWeAffectedCveDbUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {strings.today.areWeAffectedCveDbLink} <ExternalLinkAltIcon />
+                        </a>
+                        .
+                      </Alert>
                     </StackItem>
                     <StackItem>
                       <Accordion asDefinitionList={false} isBordered displaySize="lg">

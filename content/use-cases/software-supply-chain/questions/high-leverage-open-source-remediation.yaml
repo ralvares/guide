@@ -12,6 +12,9 @@ capabilities:
   - backported-remediation
   - sbom-management
 intent: how-it-works
+why_they_ask: >-
+  Many severe CVEs sit inside indirect libraries buried several levels deep in a dependency tree, where bumping a
+  major version risks breaking production apps and burning sprints on rewrites.
 say_it_like_this: >-
   Optional Red Hat Trusted Profile Analyzer shows which nested/indirect
   open-source library fix removes the most risk across your portfolio, and

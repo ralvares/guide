@@ -12,13 +12,13 @@ segments:
   - telco
   - energy-and-utilities
 what_happened: >-
-  European (EU Cloud Sovereignty Framework / SEAL, DORA) and GCC regulators (UAE National Cloud Security
+  European procurement and regulatory frameworks (the non-binding European Commission Cloud Sovereignty Framework / SEAL and binding DORA rules) alongside GCC regulators (UAE National Cloud Security
   Policy v2.0, CBUAE Sovereign Financial Cloud, Saudi SAMA/CST, Qatar NCSA) have tightened sovereignty criteria
   beyond simple in-country server hosting to demand verifiable legal, cryptographic and operational autonomy.
 why_customers_care: >-
   Customers who assumed a local hyperscaler region made them compliant are now being asked by auditors to
-  prove HYOK key control, zero silent cross-border log/telemetry leakage, disconnected continuity and real
-  cloud-exit portability.
+  prove Hold Your Own Key (HYOK) encryption control, zero silent cross-border log/telemetry leakage, disconnected
+  continuity, and real cloud-exit portability.
 they_will_ask:
   - Our hyperscaler has a local region in our country — why is that not enough?
   - How do we prevent logs, SSO or vulnerability feeds from leaking outside our borders?
@@ -34,17 +34,19 @@ answer_with:
     - sovereign-key-and-data-control
     - sovereign-telemetry-and-logging
 talk_track_30s: >-
-  Sovereignty is no longer a zip code — it is verifiable control over your data, keys, operations and exit
-  path. OpenShift gives you one open platform that runs consistently on-prem, in a local sovereign cloud, or
-  100% air-gapped, with customer-held keys, while remaining portable across clouds and on-premises using open Kubernetes
-  APIs.
+  Sovereignty is no longer just a server location — it is verifiable control over your data, encryption keys,
+  operations, and exit path. OpenShift gives you one open platform that runs consistently on-premises, in a local
+  sovereign cloud, or 100% air-gapped with customer-held keys, while remaining portable across clouds and
+  on-premises environments using open Kubernetes APIs.
 audiences:
   ciso: >-
     Lead with the four sovereignty pillars (Data, Operational, Technological, Assurance) and be transparent
     about what Process, Architecture, OpenShift and Partners each solve.
   security-architect: >-
     Focus on eliminating silent SaaS leaks (logs, telemetry, IdP, registries), integrating local HSM/HYOK and
-    Confidential Containers with Trustee, and testing GitOps exit portability.
+    Confidential Containers with Trustee (on supported Intel TDX or AMD SEV-SNP CPU TEE hardware matrices, with
+    Trustee hosted in a separate customer-controlled trusted/sovereign zone), and testing GitOps exit
+    portability.
 sources:
   - https://www.redhat.com/en/topics/cloud-computing/what-is-digital-sovereignty
   - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/disconnected_environments/index

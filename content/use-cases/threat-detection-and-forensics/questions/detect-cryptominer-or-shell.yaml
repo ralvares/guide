@@ -8,6 +8,9 @@ capabilities:
   - workload-privilege-guardrails
   - runtime-threat-detection
 intent: how-it-works
+why_they_ask: >-
+  Attackers who exploit a running web app typically launch a reverse shell or cryptominer inside the container,
+  and traditional host tools often miss activity hidden inside short-lived pods.
 say_it_like_this: >-
   Built-in OpenShift non-root SCCs, opt-in read-only root filesystems, and
   minimal images stop most attacker tools from installing at all — and optional

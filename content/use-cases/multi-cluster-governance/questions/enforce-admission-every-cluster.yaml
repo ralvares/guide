@@ -12,6 +12,10 @@ capabilities:
   - declarative-rebuild
   - fleet-admission-control
 intent: how-it-works
+why_they_ask: >-
+  If one cluster relaxes admission checks, misconfigured or vulnerable workloads inevitably slip into
+  production through the weakest environment. Security architects want consistent deploy-time guardrails
+  enforced across every cluster without maintaining policy copies by hand.
 say_it_like_this: >-
   OpenShift already enforces built-in SCCs and native admission guardrails synced via included OpenShift GitOps
   — and optional RHACM or RHACS independently add central fleet Gatekeeper policies and deploy-time CVE or

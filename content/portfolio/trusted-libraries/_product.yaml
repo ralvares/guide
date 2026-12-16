@@ -15,9 +15,6 @@ sku:
     - Red Hat Trusted Libraries
   notes: Technology Preview starting with curated Python packages (such as NumPy, Pandas, and Flask) built from source with SLSA Level 3 attestations and SBOMs.
 links:
-  - type: docs
-    title: Red Hat Trusted Libraries Index (packages.redhat.com)
-    url: https://packages.redhat.com/trusted-libraries
   - type: blog
     title: Red Hat Developer — Security Topics
     url: https://developers.redhat.com/topics/security

@@ -3,8 +3,8 @@ term: Container vs. Virtual Machine (VM) Security
 definition: Virtual machines each run their own full operating system kernel on
   a hypervisor, giving strong hardware isolation. Containers share the host
   Linux kernel — making them fast and lightweight — which is why OpenShift
-  protects them with SELinux, non-root SCCs, and optional Kata Sandboxed
-  Containers.
+  protects them with SELinux, non-root SCCs, and opt-in included OpenShift Sandboxed
+  Containers (Kata).
 analogy: VMs are separate detached houses with their own plumbing; containers
   are apartments sharing the building foundation — so you put solid fireproof
   walls and locked doors between every unit.

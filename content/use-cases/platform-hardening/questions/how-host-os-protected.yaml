@@ -8,7 +8,12 @@ answer: >-
   remain the responsibility of your infrastructure or cloud provider.
 capabilities:
   - immutable-managed-os
+  - host-file-integrity
 intent: what-is-it
+why_they_ask: >-
+  Traditional Linux servers accumulate configuration drift, unpatched packages, and ad-hoc SSH changes that
+  widen the attack surface and complicate audits. Infrastructure and security leads want to understand how an
+  immutable container host reduces OS tampering and maintenance risk.
 say_it_like_this: >-
   Nobody SSHs into nodes to tweak packages by hand — the host OS is sealed and updated as one tested unit,
   while physical host and hypervisor security stays with your infrastructure or cloud provider.

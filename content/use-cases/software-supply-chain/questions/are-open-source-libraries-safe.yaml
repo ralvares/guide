@@ -12,11 +12,16 @@ answer: >-
 capabilities:
   - trusted-dependencies
 intent: why-it-matters
+why_they_ask: >-
+  Modern applications rely heavily on third-party open-source packages pulled from public repositories, creating
+  exposure to supply-chain tampering, unmaintained dependencies, and hidden CVEs.
 say_it_like_this: >-
-  Optional RHDA and RHTPA use SBOMs and vendor VEX advisories to separate real library risk from noise, optional
-  Red Hat Trusted Libraries (Tech Preview, starting with Python) provides verifiably built SLSA Level 3 packages
-  from source, and optional Red Hat Lightwell backports fixes for pinned legacy Java and Python apps — while your
-  SAST scanner stays complementary for custom code.
+  Each optional Red Hat supply-chain tool handles a distinct piece independently: Red Hat Dependency Analytics
+  (RHDA) flags risky libraries in the developer's editor, Red Hat Trusted Profile Analyzer (RHTPA) evaluates SBOMs
+  with vendor VEX verdicts to cut false alarms, Red Hat Trusted Libraries (Technology Preview, starting with
+  Python) delivers verifiably built open-source packages from source, and Red Hat Lightwell backports security
+  fixes for pinned legacy Java and Python apps — while your SAST scanner stays complementary for custom source
+  code.
 variants:
   - open source dependency security
   - trusted content libraries

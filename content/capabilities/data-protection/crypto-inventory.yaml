@@ -9,9 +9,9 @@ hubs:
   - hub: secrets-and-cryptography
     coverage: partial
     coverage_note: >-
-      Guides a cryptographic inventory (CBOM) process and OpenShift TLS profile audit to prioritize long-lived
-      regulated data; optional RHTPA SBOM checks help inspect container dependencies, while proprietary app
-      and database crypto discovery stays with customer processes and specialized CBOM scanners.
+      Covered: cryptographic inventory (CBOM) process guidance, OpenShift TLS profile audits, and optional RHTPA
+      SBOM checks for container dependencies. Still needed: specialized CBOM scanners and customer discovery
+      processes for proprietary application code, databases, and non-cluster systems.
 outcomes:
   risk: Pinpoints legacy TLS paths and long-lived secrets that still require
     migration.

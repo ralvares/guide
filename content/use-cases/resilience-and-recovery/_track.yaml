@@ -13,7 +13,7 @@ primer: >-
   cluster rapidly; the stateful data that cannot be rebuilt lives safely in
   **off-cluster application backups and control-plane snapshots** outside the
   attacker's reach; and **cryptographic image signature checks** verify only
-  untrampered, trusted software starts during recovery.
+  untampered, trusted software starts during recovery.
 featured_for:
   - fsi
   - healthcare
@@ -36,10 +36,14 @@ story:
   if_nothing_changes: A ransomware event or datacenter outage causes prolonged
     downtime and regulatory penalties.
   after: >-
-    Included OpenShift controls (OpenShift GitOps, OADP, built-in etcd snapshots,
-    and native ClusterImagePolicy signature checks) deliver repeatable recovery
-    with no extra SKU, while optional RHACM, RHTAS, and RHACS add multi-site
-    orchestration, keyless signing, and deploy-time policy enforcement.
+    Built-in OpenShift recovery controls — OpenShift GitOps for clean cluster
+    rebuilds, OpenShift API for Data Protection (OADP) for application backups,
+    native control-plane snapshots, and built-in image signature checks —
+    deliver repeatable recovery with no extra license. Optional add-ons extend
+    this independently when needed: Red Hat Advanced Cluster Management (RHACM)
+    for multi-site failover, Red Hat Trusted Artifact Signer (RHTAS) for
+    keyless signing, and Red Hat Advanced Cluster Security (RHACS) for
+    deploy-time policy enforcement.
 discovery:
   - ask: If ransomware wiped a primary cluster or data center tonight, how long
       would it take to rebuild clean clusters and verify every redeployed

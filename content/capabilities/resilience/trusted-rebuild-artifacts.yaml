@@ -5,6 +5,8 @@ concept: >-
   cryptographically signed and passes admission policy so attackers cannot
   persist inside restored workloads.
 features:
+  - ocp/allowed-registries
+  - ocp/cluster-image-policy
   - tas/keyless-sigstore-signing
   - rhacs/signature-verification
   - rhacs/admission-controller
@@ -25,11 +27,11 @@ outcomes:
   risk: Prevents re-infection during recovery by blocking unsigned or tampered
     images.
   metric: 100% of redeployed recovery workloads signature-verified.
-  effort: Enforced automatically by ACS admission and Conforma policies.
+  effort: Enforced natively via OpenShift ClusterImagePolicy and allowed-registries, optionally extended with RHACS admission and Conforma release policies.
   money: Protects recovery investment from immediate re-compromise.
 owner: ralvares
 status: draft
-delivery_mode: product
+delivery_mode: hybrid
 solution_layers:
   process: >-
     Require disaster recovery runbooks to pull only verified, signed image digests rather than mutable tags so

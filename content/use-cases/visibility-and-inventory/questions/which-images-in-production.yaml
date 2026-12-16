@@ -10,6 +10,9 @@ capabilities:
   - image-inventory
   - trusted-sources
 intent: how-it-works
+why_they_ask: >-
+  Mutable image tags and unapproved external registries make it hard to know exactly what code is running in
+  production or whether a team bypassed approved build pipelines.
 say_it_like_this: >-
   Built-in OpenShift already shows running image digests per cluster and lets
   you configure opt-in registry allow-lists, while optional RHACS and optional

@@ -12,11 +12,16 @@ answer: >-
 capabilities:
   - confidential-containers
 intent: whats-new
+why_they_ask: >-
+  Sovereign, defense, and highly regulated workloads face strict legal or intellectual-property rules against
+  exposing sensitive plaintext in memory to public cloud operators or hypervisor admins. Leaders want to
+  understand whether hardware confidential computing is practical today and what operational trade-offs come
+  with it.
 say_it_like_this: >-
-  Classify the few truly sensitive pods and put them in an armored hardware envelope using OpenShift's included
-  Sandboxed Containers and Trustee operators (with Trustee in your own trusted zone + your HSM) on supported
-  TDX or SEV-SNP hardware (verify target cloud/bare-metal support matrix) — factoring in performance, storage,
-  availability, and metadata trade-offs up front.
+  Start by identifying the few workloads that genuinely need in-memory protection, then place them inside an
+  armored hardware envelope using OpenShift's included Sandboxed Containers and Trustee operators — with Trustee
+  hosted in your own trusted zone alongside your HSM on supported Intel TDX or AMD SEV-SNP cloud and bare-metal
+  hardware — while planning up front for performance, encrypted-storage, availability, and metadata trade-offs.
 variants:
   - confidential computing coco trustee openshift
   - protect data in use public cloud

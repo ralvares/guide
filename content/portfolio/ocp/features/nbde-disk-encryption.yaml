@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: RHCOS disk encryption with TPM or NBDE Tang
 summary: >-
-  Encrypts cluster node disks at rest using TPM2 or Network-Bound Disk Encryption (NBDE Tang Server Operator)
-  so stolen disks stay locked.
+  Opt-in, install-time RHCOS node disk encryption using LUKS with TPM2 or Network-Bound Disk Encryption (NBDE
+  Tang servers hosted externally — optionally via the included NBDE Tang Server Operator on a separate
+  management cluster) so stolen disks stay locked.
 stages:
   - platform
 maturity: ga

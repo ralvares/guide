@@ -3,7 +3,7 @@ name: In-jurisdiction telemetry, logs, backups & local identity
 concept: >-
   One of the most common sovereignty audit failures is "silent data leakage": workloads sit in-country, while
   logs, metrics, SSO logins or backups quietly stream to overseas SaaS tools.
-delivery_mode: architecture
+delivery_mode: hybrid
 solution_layers:
   process: >-
     Audit every SaaS integration (APM, logging, SIEM, IdP, backup targets) during architecture review to
@@ -15,7 +15,7 @@ solution_layers:
     OpenShift disables external Insights telemetry in sovereign/disconnected mode, captures Kubernetes API
     audit logs, routes logs locally via OpenShift Logging, and stores application backups in-country via OADP.
   products: >-
-    Red Hat build of Keycloak delivers sovereign on-prem SSO/MFA, while ACM manages the cluster fleet from an
+    Red Hat build of Keycloak delivers sovereign on-prem SSO/MFA, while RHACM manages the cluster fleet from an
     in-country hub.
 features:
   - ocp/disconnected-oc-mirror

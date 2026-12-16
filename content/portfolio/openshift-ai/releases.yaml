@@ -5,17 +5,17 @@ releases:
   - version: "3.5"
     status: current
     released: "2026"
-    headline: "OpenShell kernel-level AI agent sandboxing (Dev Preview), Confidential GPU inference (Tech Preview), MCP Gateway with Connectivity Link (Kuadrant), TrustyAI Guardrails + Llama Stack, and OCI ModelCar sovereign serving."
+    headline: "OpenShell kernel-level AI agent sandboxing (Dev Preview), Confidential GPU inference (Tech Preview), MCP Gateway with Red Hat Connectivity Link (Kuadrant) (Tech Preview), TrustyAI Guardrails + Llama Stack (Tech Preview), and OCI ModelCar sovereign serving."
     summary: >
       Red Hat OpenShift AI 3.5 makes agentic AI and sovereign LLM hosting genuinely enterprise-safe:
       it introduces OpenShell kernel-level agent sandboxing (built with NVIDIA as part of the Open
       Agent Safety Platform) to contain autonomous AI coding/tool agents at the OS kernel boundary,
       advances hardware-backed Confidential GPU memory encryption (Technology Preview on supported
-      TEE hardware), secures Model Context Protocol (MCP) gateways with Kuadrant/Connectivity Link,
-      and integrates TrustyAI Guardrails with Llama Stack.
+      TEE hardware), secures Model Context Protocol (MCP) gateways with Red Hat Connectivity Link (Kuadrant)
+      (Technology Preview), and integrates TrustyAI Guardrails with Llama Stack (Technology Preview).
     highlights:
       - title: "OpenShell Kernel-Level AI Agent Sandboxing (Developer Preview)"
-        kind: tech-preview
+        kind: dev-preview
         what_changed: >
           Embeds OpenShell (Linux Landlock LSM, seccomp filters, network namespaces, and default-deny
           outbound proxies) alongside Red Hat build of Agent Sandbox in OpenShift AI 3.5 — creating an
@@ -38,10 +38,10 @@ releases:
           protection for sensitive AI workloads on supported confidential hardware without committing
           prematurely to production SLAs.
         source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest/html/release_notes/index
-      - title: "MCP Gateway Security (Kuadrant / Connectivity Link) & TrustyAI Guardrails"
+      - title: "MCP Gateway Security (Red Hat Connectivity Link / Kuadrant) & TrustyAI Guardrails"
         kind: tech-preview
         what_changed: >
-          Integrates Model Context Protocol (MCP) gateways with Kuadrant/Red Hat Connectivity Link for
+          Integrates Model Context Protocol (MCP) gateways with Red Hat Connectivity Link (Kuadrant) for
           OIDC authentication, rate limiting, and egress control, while pairing TrustyAI Guardrails
           Orchestrator with Llama Stack (Tech Preview) to block prompt injections and PII leaks.
         why_it_matters: >

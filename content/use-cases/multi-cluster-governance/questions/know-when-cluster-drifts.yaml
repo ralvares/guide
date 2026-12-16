@@ -11,6 +11,10 @@ capabilities:
   - declarative-rebuild
   - policy-distribution
 intent: how-to-roll-out
+why_they_ask: >-
+  Emergency manual changes during an outage often leave security settings weakened long after the incident
+  ends. Operations and security teams want continuous drift visibility and safe remediation that respects
+  change-control and break-glass workflows.
 say_it_like_this: >-
   Included OpenShift GitOps flags and reconciles drift against Git, and optional RHACM lets you track fleet
   drift safely in inform mode before enabling enforce mode under clear break-glass rules.

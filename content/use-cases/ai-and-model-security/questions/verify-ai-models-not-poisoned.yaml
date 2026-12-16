@@ -15,10 +15,12 @@ capabilities:
 intent: how-it-works
 why_they_ask: Open-weight models and pickle files can carry hidden malicious code or unauthorized licenses.
 say_it_like_this: >-
-  Treat every AI model like a production container image: configure built-in OpenShift registry allow-lists and
-  native ClusterImagePolicy manifest signature checks on pull, layer optional OpenShift AI Model Registry, Quay,
-  RHTAS, and RHACS as needed, and keep human vetting and red-teaming in place to catch training-data bias or
-  backdoors.
+  Treat every AI model like a production container image: configure built-in OpenShift registry allowlists and
+  native image signature checks at pull time with no extra add-on. Layer optional add-ons independently where
+  needed — Red Hat OpenShift AI Model Registry for model lineage, private Red Hat Quay for registry storage and
+  scanning, Red Hat Trusted Artifact Signer (RHTAS) for keyless signing, and Red Hat Advanced Cluster Security
+  (RHACS) for deploy-time policy gates — while keeping human vetting and red-teaming in place for training-data
+  safety and backdoors.
 variants:
   - AI model supply chain security
   - sign AI models Sigstore

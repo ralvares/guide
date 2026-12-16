@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: SBOM dependency and package impact search
-summary: Searches across the organization SBOM inventory by package name or PURL to locate every affected artifact rapidly.
+summary: Searches across the organization's SBOM inventory by package name or PURL to locate every affected artifact rapidly.
 stages:
   - source
   - at-rest

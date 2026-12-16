@@ -11,9 +11,9 @@ hubs:
   - hub: identity-and-access-control
     coverage: partial
     coverage_note: >-
-      Provides short-lived bound service account tokens and cryptographically attested SPIFFE/SPIRE machine
-      identities for workloads and AI agents; pair with federated human SSO, RBAC least privilege, and access
-      reviews for full identity coverage.
+      Covered: short-lived bound service account tokens and cryptographically attested SPIFFE/SPIRE machine identities
+      for workloads and AI agents. Still needed: federated human SSO/MFA, RBAC least privilege, HR lifecycle access
+      reviews, and external PAM for break-glass sessions.
   - hub: secrets-and-cryptography
     coverage: partial
     coverage_note: "Covered: short-lived cryptographically attested SPIFFE/SPIRE machine

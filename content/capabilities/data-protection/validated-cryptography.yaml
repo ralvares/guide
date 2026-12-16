@@ -9,10 +9,12 @@ hubs:
   - hub: secrets-and-cryptography
     coverage: partial
     coverage_note: >-
-      Ensures cluster control planes, RHCOS nodes, and supported operators run exclusively on FIPS-validated
-      cryptographic modules; pair with TLS profiles, secret encryption, and external key management.
+      Covered: install-time opt-in FIPS mode configuring cluster control planes, RHCOS nodes, and supported Red Hat
+      operators to use FIPS-validated cryptographic modules. Still needed: FIPS-validated application workloads and
+      libraries, TLS cipher profiles, opt-in etcd encryption, external HSM/KMS governance, and formal auditor
+      validation.
 outcomes:
-  risk: Meets public sector and regulated cryptographic validation requirements.
+  risk: Supports public sector and regulated cryptographic validation requirements.
   metric: Regulated clusters installed and verified in FIPS mode.
   effort: Chosen at cluster installation time.
   money: Native platform capability across OpenShift clusters and included operators.

@@ -16,7 +16,7 @@ hubs:
 outcomes:
   risk: Eliminates blind spots where unmanaged or shadow workloads run without security controls.
   metric: Percentage of clusters and deployments inventoried continuously.
-  effort: Automated by ACS Secured Cluster services and ACM hub search.
+  effort: Automated by RHACS Secured Cluster services and RHACM hub search.
   money: Replaces manual spreadsheet inventories and redundant cluster discovery scripts.
 gaps:
   - external-cmdb-cspm
@@ -32,7 +32,7 @@ solution_layers:
     Enforce mandatory owner and cost-center labels on namespaces and deployments so every inventoried
     workload maps clearly to an accountable team.
   products: >-
-    RHACS continuously inventories running workloads with privilege and exposure context, while ACM Fleet
+    RHACS continuously inventories running workloads with privilege and exposure context, while RHACM Fleet
     Search indexes Kubernetes resources across every managed cluster.
   partners: >-
     Enterprise CMDB and CSPM platforms track assets outside Kubernetes clusters (external VMs, SaaS, and

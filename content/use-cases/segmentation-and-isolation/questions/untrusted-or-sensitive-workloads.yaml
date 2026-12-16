@@ -4,15 +4,21 @@ answer: Start with built-in OpenShift pod hardening (non-root SCCs, SELinux, and
   the included OpenShift Sandboxed Containers (Kata) to run sensitive or untrusted pods inside lightweight per-pod VM
   kernels (apply selectively due to modest memory/CPU overhead); and where hardware-encrypted memory is required, add
   Confidential Containers with Trustee remote attestation on supported TEE hardware (AMD SEV-SNP or Intel TDX — confirm
-  your target release support matrix).
+  your target release support matrix), hosting Trustee on a separate customer-controlled trusted/sovereign cluster paired
+  with your HSM.
 capabilities:
   - workload-privilege-guardrails
   - stronger-runtime-isolation
   - confidential-containers
 intent: limits
-say_it_like_this: Every workload starts with built-in OpenShift non-root SCCs, SELinux, and seccomp; for riskier code,
-  included Sandboxed Containers (Kata) move that pod into its own VM house with a separate kernel, and Confidential
-  Containers with Trustee (verify target cloud/bare-metal support matrix) add hardware-encrypted memory on supported TEE servers.
+why_they_ask: >-
+  Standard containers share the host Linux kernel, which makes security teams nervous when running third-party,
+  untrusted, or highly regulated code on multi-tenant nodes.
+say_it_like_this: >-
+  Every workload starts with built-in OpenShift non-root guardrails, SELinux, and seccomp. For riskier or
+  untrusted code, included OpenShift Sandboxed Containers isolate each pod inside its own lightweight VM kernel,
+  and Confidential Containers — paired with included Trustee hosted in your own separate trusted cluster
+  alongside your HSM — add hardware-encrypted memory on supported confidential cloud or bare-metal servers.
 variants:
   - kata containers sandboxed pods
   - vm level isolation per pod

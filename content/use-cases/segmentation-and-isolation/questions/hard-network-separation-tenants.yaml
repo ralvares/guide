@@ -2,15 +2,18 @@
 text: We need hard network separation between tenants — including VMs and containers.
 answer: >-
   Built-in OpenShift User-Defined Networks (UDN) create dedicated L2/L3 virtual networks and VLAN attachments for
-  both containers and OpenShift Virtualization VMs, with VM and platform CIS posture verified by the included Compliance Operator. Honest
+  both containers and OpenShift Virtualization VMs, with OpenShift Virtualization and platform CIS posture verified by the included Compliance Operator (via the CIS VM Extension profile; guest VM OS CIS hardening remains scanned inside the VM). Honest
   architectural limit: UDN isolates the **data plane**, so pair it with Hosted Control Planes or separate clusters when
   tenants also require control-plane isolation.
 capabilities:
   - network-multi-tenancy
   - benchmark-scanning
 intent: comparison
+why_they_ask: >-
+  Organizations running multiple business units or migrating VMs alongside containers worry that a flat shared pod
+  network could let a breach in one tenant spill into another.
 say_it_like_this: Built-in User-Defined Networks give containers and OpenShift Virtualization VMs the same isolated
-  virtual networks, with VM and platform CIS posture verified by the included Compliance Operator — and when tenants also need separate control planes,
+  virtual networks, with OpenShift Virtualization and platform CIS posture verified by the included Compliance Operator (via the CIS VM Extension profile; guest VM OS CIS hardening remains scanned inside the VM) — and when tenants also need separate control planes,
   pair that with Hosted Control Planes or dedicated clusters.
 variants:
   - user defined networks multi tenancy

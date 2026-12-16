@@ -75,4 +75,5 @@
   title: Internal Network Security Monitoring (INSM) for east-west traffic
   hub: runtime-threat-detection
   relation: intersects
+  resolution: process
   resolution_note: "Included Network Observability and optional RHACS monitor intra-cluster east-west flows; physical ESP LAN TAP/NIDS sensors and SOC correlation remain utility responsibilities."

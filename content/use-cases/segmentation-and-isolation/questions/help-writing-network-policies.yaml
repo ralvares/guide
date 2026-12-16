@@ -8,6 +8,9 @@ capabilities:
   - network-flow-map
   - policy-generation-from-traffic
 intent: how-to-roll-out
+why_they_ask: >-
+  Teams often stall on micro-segmentation because hand-writing YAML network rules for complex microservices risks
+  breaking production traffic if a single port or dependency is missed.
 say_it_like_this: Instead of guessing port numbers and breaking apps, start by watching real flows with the included
   Network Observability Operator and built-in AdminNetworkPolicy — and add optional RHACS Network Graph if you want
   policies drafted and simulated for you.

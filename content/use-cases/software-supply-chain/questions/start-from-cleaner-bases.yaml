@@ -6,10 +6,13 @@ answer: Start right away with freely available Red Hat Universal Base Images —
 capabilities:
   - minimal-base-images
 intent: how-to-roll-out
-say_it_like_this: Cleaner building blocks mean fewer security alerts from day one — start with free Red Hat UBI
-  Minimal or UBI Micro bases, and add optional Red Hat Hardened Images (confirm
-  target release/catalog compatibility) where you want the tightest possible
-  package footprint.
+why_they_ask: >-
+  Bloated general-purpose base images ship hundreds of unused OS utilities that trigger constant CVE alerts and
+  give attackers extra tools if a container is breached.
+say_it_like_this: >-
+  Cleaner building blocks mean fewer security alerts from day one. Start right away with free Red Hat UBI Minimal
+  or UBI Micro base images, and add optional Red Hat Hardened Images where you want the leanest possible package
+  footprint, subject to catalog and release coverage.
 variants:
   - hardened minimal base containers
 difficulty: basic

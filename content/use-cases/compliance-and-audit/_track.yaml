@@ -82,8 +82,10 @@ objections:
       - platform-engineer
       - it-director
     reply: >-
-      Remediation is opt-in and reviewable. Teams start in scan-only mode, tailor exceptions cleanly with
-      TailoredProfile, and apply approved ComplianceRemediation objects via GitOps change control.
+      Remediation is always opt-in and human-reviewed. Teams start in scan-only
+      mode, document approved rule exceptions in a custom tailored profile, and
+      roll out only the fixes they approve through standard GitOps change
+      control.
   - they_say: We already use another vulnerability scanner — can we still use Compliance Operator?
     audiences:
       - security-architect

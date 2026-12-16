@@ -39,11 +39,12 @@ story:
   if_nothing_changes: Teams waste hours rotating credentials manually and risk
     credential exposure during audits or incidents.
   after: >-
-    Built-in opt-in etcd encryption, included External Secrets Operator, Secrets
-    Store CSI, cert-manager, and Zero Trust Workload Identity Manager
-    (SPIFFE/SPIRE) eliminate static secret sprawl and expiry outages for modern
-    services — while any legacy databases or third-party SaaS APIs that still
-    require static keys pull them safely from your enterprise vault.
+    Built-in opt-in cluster secret encryption plus OpenShift's included External
+    Secrets Operator, Secrets Store CSI Driver, cert-manager, and Zero Trust
+    Workload Identity Manager automate certificate renewal and remove static
+    secret sprawl for modern services — while legacy databases or external APIs
+    that still need static keys pull them safely from your existing enterprise
+    vault.
 discovery:
   - ask: When was the last time an expired TLS certificate caused an unplanned
       outage or a 2 a.m. incident page?
@@ -105,12 +106,13 @@ objections:
     reply: >-
       For modern cloud, Kubernetes, mesh, and Vault authentication, yes —
       built-in OpenShift uses short-lived Bound ServiceAccount OIDC tokens and
-      Cloud Credential Operator STS tokens, and the included Zero Trust Workload
-      Identity Manager (SPIFFE/SPIRE) extends short-lived attested identities
-      across clusters and AI agents. Honest limit: legacy databases or
-      third-party SaaS APIs that only accept static passwords or API keys still
-      need those credentials stored in your vault and delivered via included ESO
-      or Secrets Store CSI.
+      install-time Cloud Credential Operator STS workload identity, and the
+      included Zero Trust Workload Identity Manager (SPIFFE/SPIRE) extends
+      short-lived attested identities across clusters and AI agents. Honest
+      limit: legacy databases or third-party SaaS APIs that only accept static
+      passwords or API keys still need those credentials stored in your vault
+      and delivered via the included External Secrets Operator or Secrets Store
+      CSI Driver.
 owner: ralvares
 status: draft
 category: protect-and-isolate

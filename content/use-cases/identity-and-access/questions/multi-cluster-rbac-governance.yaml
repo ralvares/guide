@@ -13,6 +13,10 @@ capabilities:
   - policy-distribution
   - privilege-review
 intent: how-to-roll-out
+why_they_ask: >-
+  As cluster fleets grow, ad-hoc RoleBindings and lingering accounts for departing employees quickly turn into
+  audit findings and insider-risk exposure. Platform and IAM leads want centralized, declarative access
+  governance so offboarding takes effect consistently across every cluster.
 say_it_like_this: >-
   Remove kubeadmin, grant access to corporate IdP groups with short token
   lifetimes or External OIDC so offboarding ends access promptly, use included

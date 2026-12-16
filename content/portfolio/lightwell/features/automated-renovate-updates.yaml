@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Automated Lightwell patch pull requests (Mend Renovate)
 summary: >-
-  Uses shareable Mend Renovate presets that understand Lightwell `.rhlw-*` backport version suffixes so
+  Uses shareable Mend Renovate presets that understand Lightwell .rhlw-* backport version suffixes so
   repositories automatically open pull requests for pinned security patches without triggering risky major
   version upgrades.
 stages:

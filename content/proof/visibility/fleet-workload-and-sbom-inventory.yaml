@@ -11,20 +11,20 @@ audiences:
   - ciso
 minutes: 4
 environment:
-  needs: ACS Central and Trusted Profile Analyzer populated with sample SBOMs.
+  needs: RHACS Central and Trusted Profile Analyzer populated with sample SBOMs.
 steps:
   - say: Start with a live view of every deployment and image running across secured clusters.
-    do: ACS console → Dashboard / Risk → filter by Cluster or Namespace
+    do: RHACS console → Dashboard / Risk → filter by Cluster or Namespace
     show: Live workload inventory enriched with privileges, exposure and image digest.
     expect: Complete list of active deployments and backing images.
-  - say: Inspect what open source packages live inside each application via TPA SBOM inventory.
-    do: TPA Console → SBOMs → open application SBOM → inspect packages and linked advisories
+  - say: Inspect what open source packages live inside each application via RHTPA SBOM inventory.
+    do: RHTPA Console → SBOMs → open application SBOM → inspect packages and linked advisories
     show: SPDX/CycloneDX component tree mapped to CVEs and VEX status.
     expect: Searchable bill of materials ready for CRA and zero-day queries.
 proof: You get one live source of truth for every running workload, image, and software component across the fleet.
 if_it_fails:
-  - "TPA shows no SBOMs: upload a sample CycloneDX or SPDX SBOM via the TPA UI or CLI before the session."
-evidence: ACS inventory export and TPA SBOM package report.
+  - "RHTPA shows no SBOMs: upload a sample CycloneDX or SPDX SBOM via the RHTPA UI or CLI before the session."
+evidence: RHACS inventory export and RHTPA SBOM package report.
 sources:
   - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
   - https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/

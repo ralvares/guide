@@ -13,12 +13,14 @@ capabilities:
   - trusted-sources
   - signature-verification-at-admission
 intent: how-it-works
+why_they_ask: >-
+  Without automated signature checks before containers start, a compromised registry credential or hurried manual
+  push can land unverified code directly in production.
 say_it_like_this: >-
-  Signing without verification is like locking a door and never checking the key
-  — once configured, built-in OpenShift ClusterImagePolicy checks image
-  signatures natively in CRI-O on pull with no extra add-ons, and optional RHACS
-  adds Kubernetes API admission blocking, centralized multi-cluster policy
-  dashboards, and CI checks.
+  Signing without verification is like locking a door and never checking the key. Once you configure OpenShift's
+  built-in image signature policy for your app registries, every node verifies signatures at pull time with no
+  extra add-on — and optional Red Hat Advanced Cluster Security (RHACS) adds deploy-time API blocking, pipeline
+  checks, and multi-cluster visibility.
 variants:
   - enforce signed containers admission
   - block unsigned deployments

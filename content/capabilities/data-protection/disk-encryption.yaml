@@ -9,8 +9,9 @@ hubs:
   - hub: secrets-and-cryptography
     coverage: partial
     coverage_note: >-
-      Encrypts host node root and ephemeral storage at rest using LUKS with TPM2 or unattended network-bound
-      unlock; pair with etcd secret encryption, TLS in transit, and external key management for full coverage.
+      Covered: opt-in host node root and ephemeral disk encryption at rest via LUKS with TPM2 or Tang/NBDE. Still
+      needed: opt-in etcd secret encryption, storage/PV and database encryption, TLS in transit, external KMS/HSM
+      key custody, and media sanitization processes.
 outcomes:
   risk: Protects cluster node storage at rest in edge, datacenter and regulated environments.
   metric: 100% of bare-metal and edge nodes using LUKS disk encryption.

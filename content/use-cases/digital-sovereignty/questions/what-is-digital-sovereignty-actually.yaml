@@ -22,8 +22,9 @@ variants:
 difficulty: basic
 audiences:
   ciso: >-
-    Frame sovereignty as verifiable control across Data, Operations, Technology and Assurance — reducing both
-    geopolitical and vendor concentration risk.
+    Digital sovereignty gives your board verifiable control across four measurable pillars — Data, Operations,
+    Technology, and Assurance — reducing both geopolitical exposure and single-vendor concentration risk without
+    locking workloads into one cloud provider.
   risk-compliance: >-
     Map directly to EU Cloud Sovereignty (SEAL), DORA exit requirements, UAE National Cloud Security Policy
     and SAMA/CST data tiers.

@@ -9,6 +9,10 @@ capabilities:
   - benchmark-scanning
   - workload-and-fleet-compliance
 intent: why-it-matters
+why_they_ask: >-
+  Annual audit scrambles consume weeks of engineering time and still miss configuration drift that happens the
+  day after an auditor leaves. Risk leaders want continuous visibility so regressions are caught early instead
+  of surfacing during a formal assessment.
 say_it_like_this: >-
   Instead of once-a-year audit scrambles, once installed and scheduled, the included OpenShift Compliance
   Operator (no extra SKU) runs continuous platform scans automatically — and optional RHACS and RHACM extend

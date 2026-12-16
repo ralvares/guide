@@ -64,11 +64,15 @@ async function visitAndAssert(page, url, expectedSubstring, { checkA11y = false 
     const h1Text = (await page.locator('h1').first().textContent())?.trim() || '';
     if (!h1Text) throw new Error(`Empty <h1> on ${url}`);
     if (expectedSubstring) {
-      await page.waitForFunction(
-        (sub) => document.body.innerText.includes(sub),
-        expectedSubstring,
-        { timeout: 10000 },
-      );
+      try {
+        await page.waitForFunction(
+          (sub) => document.body.innerText.includes(sub),
+          expectedSubstring,
+          { timeout: 10000 },
+        );
+      } catch (err) {
+        throw new Error(`Timed out waiting for "${expectedSubstring}" on ${url}`);
+      }
     }
     if (checkA11y) {
       const results = await new AxeBuilder({ page })
@@ -105,7 +109,7 @@ async function runPageChecks() {
 
     // 1. Check every primary route + WCAG 2.1 AA on core screens
     const routes = [
-      { hash: '#/', expect: 'Today', a11y: true },
+      { hash: '#/', expect: 'Media-trending CVEs only', a11y: true },
       { hash: '#/tracks', expect: 'Vulnerability Management', a11y: true },
       { hash: '#/practice', expect: 'What is Risk (Security Risk)?', a11y: true },
       { hash: '#/labs', expect: 'Hands-on Labs', a11y: true },
@@ -122,7 +126,7 @@ async function runPageChecks() {
       { hash: '#/prep/vulnerability-management?segment=fsi&aud=ciso', expect: 'Meeting prep sheet', a11y: true },
       { hash: '#/news', expect: 'All news & history', a11y: true },
       { hash: '#/news/copy-fail', expect: 'Copy Fail', a11y: false },
-      { hash: '#/cve/CVE-2026-31431', expect: 'CVE-2026-31431', a11y: false },
+      { hash: '#/cve/CVE-2026-31431', expect: 'Media-trending CVEs only', a11y: false },
       { hash: '#/cve/CVE-2024-21626', expect: 'Red Hat OpenShift Container Platform', a11y: false },
       { hash: '#/topic/post-quantum-readiness', expect: 'Post-quantum readiness', a11y: false },
       { hash: '#/frameworks', expect: 'PCI DSS v4.0.1', a11y: true },

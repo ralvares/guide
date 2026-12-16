@@ -24,13 +24,15 @@ answer_with:
   capabilities:
     - behavioral-baselines
     - platform-vulnerability-management
-    - policy-distribution
+    - stronger-runtime-isolation
     - workload-privilege-guardrails
 talk_track_30s: >-
-  Always split the answer in two: first check the official Red Hat CSAF VEX verdict for your OpenShift
-  release, then distinguish built-in OpenShift defenses (immutable RHCOS patching, non-root SCCs, SELinux,
-  and included Sandboxed Containers/Kata isolation) from optional add-on Red Hat Advanced Cluster Security
-  (RHACS) node scanning and runtime process baselines.
+  Split the answer in two: first check the official Red Hat CSAF VEX verdict for your OpenShift release, then
+  explain each defense layer clearly. Built-in OpenShift defaults — immutable RHCOS patching, non-root SCCs, and
+  SELinux — protect every cluster out of the box, while opt-in included OpenShift Sandboxed Containers (Kata VM
+  isolation, no extra SKU once installed and assigned via RuntimeClass) add a dedicated kernel boundary for
+  high-risk workloads. Separately, optional add-on Red Hat Advanced Cluster Security (RHACS) adds node scanning
+  and runtime process baselines.
 sources:
   - https://access.redhat.com/security/cve/CVE-2026-31431
   - https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-31431.json

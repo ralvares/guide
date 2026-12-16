@@ -26,8 +26,11 @@ labs:
   - rebuilding-images-for-openshift
 segment_notes:
   fsi: >-
-    EU DORA, CRA and NIS2 explicitly require software supply-chain integrity,
-    SBOM availability and third-party dependency controls.
+    EU DORA (and NIS2 for non-FSI critical entities) requires software
+    supply-chain risk controls, ICT software inventories, and vulnerability
+    handling — while the EU CRA explicitly mandates machine-readable SBOMs for
+    products with digital elements placed on the EU market (making SBOMs and
+    provenance strong evidence across both).
   public-sector: >-
     Emphasize SLSA provenance, keyless Sigstore signing (Trusted Artifact
     Signer) and Conforma OPA/Rego release gates.
@@ -40,15 +43,15 @@ story:
     A poisoned dependency or swapped image can reach production undetected and
     fail EU CRA or supply-chain audits.
   after: >-
-    Built-in OpenShift (allowedRegistries, native ClusterImagePolicy, and
-    free UBI Minimal/Micro bases) plus included OpenShift Pipelines (Tekton
-    Chains) establish approved registries, cleaner bases, build provenance, and
-    signature enforcement at no extra SKU; modular optional add-ons then layer
-    on keyless enterprise signing (Trusted Artifact Signer), automated promotion
-    gates (Conforma), centralized SBOM and VEX tracking (RHTPA), ultra-lean
-    bases (optional Hardened Images — confirm release/catalog coverage),
-    backported library fixes (Lightwell), and self-service golden paths
-    (Developer Hub).
+    Built-in OpenShift controls — configured registry allowlists, native image
+    signature checks, free minimal Universal Base Images, and included OpenShift
+    Pipelines for build provenance — establish a verified baseline with no extra
+    license. From there, you can adopt optional add-ons independently: Red Hat
+    Trusted Artifact Signer for keyless signing, Red Hat Conforma for promotion
+    gates, Red Hat Trusted Profile Analyzer (RHTPA) for SBOM and VEX tracking,
+    Red Hat Hardened Images for ultra-lean bases (subject to catalog coverage),
+    Red Hat Lightwell for pinned library backports, and Red Hat Developer Hub
+    for golden templates.
 discovery:
   - ask: Today, what physically stops someone from deploying an unsigned container
       image pulled straight from a random public internet registry?

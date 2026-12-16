@@ -9,13 +9,13 @@ hubs:
   - hub: secrets-and-cryptography
     coverage: partial
     coverage_note: >-
-      Enforces approved TLS protocol versions and cipher suites centrally across the API server, ingress
-      controllers, and kubelets; pair with certificate automation, etcd encryption, and external vaults for
-      full cryptographic coverage.
+      Covered: centralized TLS protocol and cipher-suite profiles across the API server, ingress controllers, and
+      kubelets. Still needed: automated certificate rotation, opt-in etcd and disk encryption at rest, external
+      HSM/vault key custody, and application/endpoint cryptographic governance.
 outcomes:
   risk: Eliminates weak ciphers and deprecated TLS 1.0/1.1 protocols across platform endpoints.
   metric: 100% of control-plane and ingress endpoints enforcing Intermediate or Modern TLS.
-  effort: One cluster-wide TLS security profile setting.
+  effort: Declarative TLS security profiles on APIServer, IngressController, and KubeletConfig resources.
   money: Simplifies regulatory cryptography audits.
 labs:
   - enforcing-tls-end-to-end
@@ -27,5 +27,6 @@ solution_layers:
     Standardize on Intermediate or Modern TLS profiles across environments and validate legacy client
     compatibility before retiring TLS 1.2 ciphers.
   platform: >-
-    OpenShift enforces cluster-wide TLS Security Profiles natively across the Kubernetes API server, ingress
-    controllers, and kubelets from one declarative setting.
+    OpenShift enforces declarative TLS Security Profiles natively across the Kubernetes API server
+    (APIServer/cluster), ingress routers (IngressController), and node kubelets (KubeletConfig) using a
+    consistent Intermediate, Modern, or Custom profile model.

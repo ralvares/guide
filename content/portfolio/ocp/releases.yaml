@@ -5,12 +5,12 @@ releases:
   - version: "5.0"
     status: current
     released: "2026"
-    headline: "Kubernetes 1.36 & CRI-O 1.36 baseline, zero-trust & PQC confidential computing readiness, mandatory shift from runC to crun, and OLM v1 least-privilege operator isolation."
+    headline: "Kubernetes 1.36 & CRI-O 1.36 baseline, zero-trust & PQC confidential computing readiness, mandatory shift from runc to crun, and OLM v1 least-privilege operator isolation."
     summary: >
       Red Hat OpenShift Container Platform 5.0 establishes the next-generation enterprise Kubernetes
       baseline (Kubernetes 1.36 and CRI-O 1.36) with stronger zero-trust defaults, post-quantum
       readiness for confidential computing, and tighter operator privilege boundaries under OLM v1.
-      Platform teams planning upgrades must verify clusters have transitioned from legacy runC to
+      Platform teams planning upgrades must verify clusters have transitioned from legacy runc to
       crun and migrated away from deprecated SQLite operator catalogs and DeploymentConfigs.
     highlights:
       - title: "Kubernetes 1.36 & CRI-O 1.36 Security Baseline"
@@ -43,20 +43,20 @@ releases:
           Reduces over-privileged operator blast radius and simplifies auditing what permissions
           each installed operator holds.
         source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/release_notes/ocp-5-0-release-notes
-      - title: "Container Runtime Transition: runC Deprecated in Favor of crun"
+      - title: "Container Runtime Transition: runc Deprecated in Favor of crun"
         kind: deprecated
         what_changed: >
-          `runC` is formally deprecated in OpenShift 5.0 in favor of `crun` (the faster, lighter
+          `runc` is formally deprecated in OpenShift 5.0 in favor of `crun` (the faster, lighter
           OCI container runtime written in C with lower memory footprint and faster container
-          startup). Clusters still configured to use `runC` cannot update underlying RHCOS node
+          startup). Clusters still configured to use `runc` cannot update underlying RHCOS node
           versions until switched to `crun`.
         why_it_matters: >
           A must-know upgrade check for SAs advising existing OpenShift 4.x customers: `crun` is
           faster, lowers memory overhead, and avoids recurring Go-runtime container escape pitfalls.
         source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/release_notes/ocp-5-0-release-notes
     deprecations:
-      - item: "runC container runtime"
-        impact: "Clusters still using runC cannot update RHCOS nodes on OpenShift 5.0."
+      - item: "runc container runtime"
+        impact: "Clusters still using runc cannot update RHCOS nodes on OpenShift 5.0."
         replacement: "crun (default OpenShift container runtime)"
       - item: "SQLite operator catalog format"
         impact: "Disconnected and custom operator catalogs using legacy SQLite indexes are deprecated."

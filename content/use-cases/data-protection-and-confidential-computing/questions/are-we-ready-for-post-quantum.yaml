@@ -13,7 +13,12 @@ capabilities:
   - crypto-agility
   - crypto-inventory
   - sbom-inventory
+  - certificate-lifecycle-automation
 intent: whats-new
+why_they_ask: >-
+  Regulated industries and government agencies are facing harvest-now, decrypt-later threats and early
+  regulatory timelines to inventory classical cryptography. CISOs want to know what the platform already
+  upgrades today and what cryptographic migration work still sits with their teams.
 say_it_like_this: >-
   OpenShift 4.22+ and 5.0 already protect TLS 1.3 key exchange with hybrid post-quantum crypto out of the box —
   your real work is customer cryptographic inventory (CBOM), retiring legacy TLS 1.2 apps, and planning

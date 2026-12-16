@@ -13,6 +13,10 @@ answer: >-
 capabilities:
   - privilege-review
 intent: how-to-prove
+why_they_ask: >-
+  Standing cluster-admin privileges tend to accumulate quietly during early rollouts and emergency
+  troubleshooting, creating an immediate audit finding. Security leads want a fast, repeatable way to inventory
+  effective admin permissions across users, groups, and service accounts.
 say_it_like_this: >-
   Once configured, OpenShift's included Compliance Operator continuously checks
   who holds cluster-admin against an approved list — and optional RHACS adds a

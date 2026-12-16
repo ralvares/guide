@@ -60,6 +60,7 @@ const navItems = [
   { path: '/', label: strings.nav.today },
   { path: '/tracks', label: strings.nav.tracks },
   { path: '/practice', label: strings.nav.practice },
+  { path: '/labs', label: strings.nav.labs },
   { path: '/portfolio', label: strings.nav.portfolio },
   { path: '/frameworks', label: strings.nav.frameworks },
   { path: '/glossary', label: strings.nav.glossary },
@@ -70,6 +71,9 @@ function isNavItemActive(itemPath: string, currentPath: string): boolean {
   if (itemPath === '/') return currentPath === '/' || currentPath === '/news' || currentPath.startsWith('/news/');
   if (itemPath === '/tracks') {
     return currentPath === '/tracks' || currentPath.startsWith('/track/') || currentPath.startsWith('/prep');
+  }
+  if (itemPath === '/labs') {
+    return currentPath === '/labs' || currentPath.startsWith('/lab/');
   }
   if (itemPath === '/portfolio') {
     return currentPath === '/portfolio' || currentPath.startsWith('/product/') || currentPath.startsWith('/feature/');

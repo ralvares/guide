@@ -18,11 +18,11 @@ why_they_ask: >-
   Regulators and CISOs worry about foreign subpoenas or insider cloud admins accessing sensitive citizen or
   financial records.
 say_it_like_this: >-
-  You keep root keys in your own physical hardware security module (HSM), enable built-in opt-in etcd encryption
-  and install-time node disk encryption (LUKS/NBDE with Tang), connect external vault secrets through the
-  included External Secrets Operator, and protect server memory for sensitive workloads with included OpenShift
-  Sandboxed Containers and Red Hat build of Trustee (hosted in your own trusted sovereign zone on supported
-  confidential CPU hardware; verify target cloud/bare-metal support matrix).
+  You keep your root keys in your own in-country hardware security module, turn on OpenShift's opt-in cluster
+  secret-store encryption and install-time node disk encryption, and pull vault secrets through the included
+  External Secrets Operator. For your most sensitive workloads, included OpenShift Sandboxed Containers and Red
+  Hat build of Trustee — hosted inside your own trusted sovereign zone on supported confidential CPU hardware —
+  protect data even while it is in memory.
 variants:
   - BYOK vs HYOK on OpenShift
   - protect data from cloud provider admin

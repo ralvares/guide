@@ -11,10 +11,12 @@ kind: national-standard
 summary: >-
   Mandatory minimum cybersecurity controls issued by the Saudi National Cybersecurity Authority
   (NCA) for government agencies and critical national infrastructure organizations in Saudi Arabia
-  across governance, defense, resilience, third-party/cloud, and ICS security.
+  across 4 domains: governance, defense, resilience, and third-party/cloud security (OT/ICS
+  controls moved to NCA OTCC).
 enforcement_note: "In force for Saudi government entities and critical national infrastructure (ECC-2:2024)"
 segments:
   - public-sector
+  - fsi
   - energy-and-utilities
   - telco
   - healthcare

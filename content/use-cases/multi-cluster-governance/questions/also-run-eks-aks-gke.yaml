@@ -10,6 +10,10 @@ answer: >-
 capabilities:
   - cross-platform-security-view
 intent: comparison
+why_they_ask: >-
+  Most large enterprises operate a mix of on-premises OpenShift and public-cloud managed Kubernetes and cannot
+  afford siloed security consoles for every cloud. CISOs want unified workload visibility and policy governance
+  across their estate while knowing honestly where platform-level boundaries sit.
 say_it_like_this: >-
   Optional RHACS watches workloads across OpenShift, EKS, AKS, and GKE from one screen, and optional RHACM can
   govern their cluster policies — while staying honest that OpenShift-native controls like immutable host OS (RHCOS) and Compliance

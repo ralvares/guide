@@ -64,14 +64,20 @@ story:
     on foreign SaaS control planes, cloud-managed KMS keys and proprietary APIs
     they cannot exit.
   if_nothing_changes: >-
-    A regulatory audit (EU SEAL, DORA, UAE National Cloud Policy, SAMA) or
-    geopolitical disruption exposes hidden cross-border log leaks, key-custody
-    gaps and impossible cloud lock-in.
+    A regulatory audit (DORA, UAE National Cloud Security Policy, SAMA) or EU
+    Cloud Sovereignty (SEAL) procurement assessment or geopolitical disruption
+    exposes hidden cross-border log leaks, key-custody gaps and impossible cloud
+    lock-in.
   after: >-
-    OpenShift anchors a consistent open-source platform that runs identically
-    on-prem, in a local sovereign cloud, or completely air-gapped with any local
-    OCI registry, customer-held keys (HYOK), and zero hidden telemetry — with
-    optional self-hosted Quay, RHACS, and RHTAS layering cleanly on top.
+    OpenShift and its included security operators (such as Compliance Operator,
+    OpenShift GitOps, OpenShift Logging, External Secrets Operator, and Trustee)
+    anchor a consistent open-source platform that runs identically on-premises,
+    in a local sovereign cloud, or completely air-gapped with any local
+    container registry, customer-held keys (HYOK), and external telemetry turned
+    off. Optional self-hosted add-ons layer on independently when needed: Red
+    Hat Quay for a private registry, Red Hat Advanced Cluster Security (RHACS)
+    for offline vulnerability and runtime security, and Red Hat Trusted Artifact
+    Signer (RHTAS) for private artifact signing.
 discovery:
   - ask: When your board or regulator asks for "digital sovereignty," which pillar
       is driving the urgency — data residency, operational control, exit
@@ -108,11 +114,11 @@ objections:
     audiences:
       - ciso
       - it-director
-    reply: A local zip code is only step one. EU Cloud Sovereignty (SEAL), DORA, and
-      GCC regulators increasingly require customer-held keys (HYOK), zero
-      foreign SaaS control planes, operational autonomy, and a proven exit path
-      — OpenShift runs identically on-prem, in local sovereign clouds, or
-      air-gapped.
+    reply: A local zip code is only step one. EU Cloud Sovereignty (SEAL)
+      procurement assessments, DORA, and GCC regulators increasingly expect
+      customer-held keys (HYOK), zero foreign SaaS control planes, operational
+      autonomy, and a proven exit path — OpenShift runs identically on-prem, in
+      local sovereign clouds, or air-gapped.
   - they_say: Can Red Hat certify us as "sovereign" under EU SEAL or national law?
     audiences:
       - risk-compliance

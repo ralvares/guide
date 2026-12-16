@@ -14,7 +14,7 @@ outcomes:
   risk: Shortens investigation time for operators who do not memorize complex
     query syntax.
   metric: Time from question to actionable cluster security summary.
-  effort: Optional AI assistant (Technology Preview) layered on existing ACS security telemetry.
+  effort: Optional AI assistant (Technology Preview) layered on existing RHACS security telemetry.
   money: Improves analyst productivity without replacing core security engines.
 owner: ralvares
 status: draft

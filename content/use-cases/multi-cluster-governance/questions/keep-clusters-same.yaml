@@ -9,6 +9,10 @@ capabilities:
   - declarative-rebuild
   - policy-distribution
 intent: how-it-works
+why_they_ask: >-
+  Hand-configuring security baselines works for two clusters but breaks down rapidly at fleet scale, creating
+  inconsistent posture between regions and environments. Platform leads want a single declarative source of
+  truth that scales cleanly as cluster counts grow.
 say_it_like_this: >-
   Define your security baseline once in Git and let included OpenShift GitOps apply it — then optionally add
   RHACM PolicySets when you need central fleet rollups and governance across dozens of clusters.

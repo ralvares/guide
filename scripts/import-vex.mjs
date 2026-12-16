@@ -71,7 +71,8 @@ function parseCsafVex(cveId, json) {
       const base = baseProductMap.get(pid);
       const name = rel?.parentName || base?.name || pid;
       const cpe = rel?.parentCpe || base?.cpe || pid;
-      const versionMatch = name.match(/\b(\d+(?:\.\d+)?)\s*$/);
+      const cleanedName = name.replace(/\s+for\s+RHEL\s+\d+(?:\.\d+)*\s*$/i, '');
+      const versionMatch = cleanedName.match(/(?:^|\s|v\.?\s*)(\d+(?:\.\d+)*)\s*$/);
       const version = versionMatch ? versionMatch[1] : '';
       const groupKey = `${name}||${cpe}||${st}`;
 

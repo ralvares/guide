@@ -26,15 +26,15 @@ releases:
       - title: Drop-In pip & uv Compatibility with Continuous Rebuilds
         kind: tech-preview
         what_changed: >-
-          Exposes curated packages via standard index URLs (`packages.redhat.com/trusted-libraries`) so developers
-          and CI pipelines can consume trusted wheels directly using `pip` or `uv` without local compilation
+          Exposes curated packages via standard index URLs (packages.redhat.com/trusted-libraries) so developers
+          and CI pipelines can consume trusted wheels directly using pip or uv without local compilation
           friction, while Red Hat continuously monitors and rebuilds packages as upstream patches publish.
         why_it_matters: >-
           Gives security teams verifiable supply-chain provenance without slowing down Python application and AI
           data-science teams.
         source: https://packages.redhat.com/trusted-libraries
       - title: Complements Red Hat Lightwell & Red Hat Advanced Developer Suite
-        kind: security
+        kind: tech-preview
         what_changed: >-
           Pairs cleanly with Red Hat Lightwell (pinned-version backported CVE fixes for legacy libraries), Red Hat
           Dependency Analytics (IDE scanning), and Red Hat Trusted Profile Analyzer (SBOM/VEX governance) inside

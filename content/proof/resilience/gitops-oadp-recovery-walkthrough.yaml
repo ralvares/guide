@@ -22,13 +22,13 @@ steps:
     show: Recent completed backups stored on external object storage (configured with customer-enabled S3 Object Lock/WORM immutability).
     expect: Backup phase Completed with recent timestamp.
   - say: Confirm restored images pass signature verification before starting (via OpenShift built-in ClusterImagePolicy using oc get clusterimagepolicy or optional RHACS signature verification).
-    do: ACS console → Platform Configuration → Policy Management → filter Image Signature Verification
+    do: RHACS console → Platform Configuration → Policy Management → filter Image Signature Verification
     show: Admission blocks any tampered image during rebuild (verify built-in policies with oc get clusterimagepolicy or RHACS Image Signature Verification policies).
     expect: Enforced signature policy active across recovery clusters.
 proof: Platform config rebuilds declaratively from Git, stateful data restores from OADP backups, and only signed images
   run during recovery.
 if_it_fails:
-  - "No Velero Backup resources appear: check the `DataProtectionApplication` status in `openshift-adp` and confirm object storage credentials are valid."
+  - "No Velero Backup resources appear: check the DataProtectionApplication status in openshift-adp and confirm object storage credentials are valid."
   - "Argo CD shows OutOfSync: inspect the live diff to show how GitOps detects unauthorized drift immediately."
 evidence: GitOps commit history, OADP backup/restore report, and active image signature verification policy.
 sources:

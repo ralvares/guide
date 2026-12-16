@@ -9,6 +9,10 @@ answer: >-
 capabilities:
   - workload-restriction-profiles
 intent: how-it-works
+why_they_ask: >-
+  Internet-facing or highly regulated workloads face heightened concern over kernel zero-days and
+  container-escape exploits. Security architects want a maintainable way to tighten seccomp and SELinux
+  profiles beyond defaults without hand-writing brittle low-level policies.
 say_it_like_this: OpenShift locks down every container by default — and the
   included Security Profiles Operator lets you remove even more unused system
   controls for ultra-sensitive apps without writing complex rules by hand.

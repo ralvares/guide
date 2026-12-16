@@ -2,7 +2,7 @@
 name: Organizational GRC controls and formal audit certification
 statement: Compliance Operator verifies technical platform controls; it is not an auditor and cannot certify
   organizational policies or training.
-mitigation: Export automated compliance and vulnerability evidence into the organization GRC system.
+mitigation: Export automated compliance and vulnerability evidence into the organization's GRC system.
 who_does_it: Accredited external auditors and customer GRC platforms.
 owner: ralvares
 status: draft

@@ -11,6 +11,9 @@ answer: >-
 capabilities:
   - investigation-trail
 intent: how-to-prove
+why_they_ask: >-
+  Containers can be deleted or rescheduled in seconds, so without centralized audit, network, and process
+  records, responders cannot answer what an attacker touched during a breach or regulator inquiry.
 say_it_like_this: >-
   Built-in OpenShift API audit logs with included OpenShift Logging (for
   off-cluster retention) and included Network Observability (once enabled)

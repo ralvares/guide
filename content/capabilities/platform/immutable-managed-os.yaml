@@ -30,8 +30,9 @@ solution_layers:
     Prohibit ad-hoc SSH changes on worker nodes and establish predictable rolling upgrade cadences aligned
     with OpenShift update channels (Fast, Stable, EUS).
   architecture: >-
-    Manage all host-level configuration (kernel sysctls, chrony, FIPS, disk encryption) declaratively in Git
-    rather than via post-install host scripts.
+    Manage host-level configuration declaratively in Git — setting install-time-only controls (FIPS mode, RHCOS
+    LUKS disk encryption) in install manifests before provisioning, and managing day-2 host settings (kernel
+    sysctls, chrony) via MachineConfigs rather than ad-hoc SSH scripts.
   platform: >-
     OpenShift runs nodes on immutable Red Hat Enterprise Linux CoreOS (RHCOS) and applies atomic over-the-air
     updates via the Machine Config Operator.

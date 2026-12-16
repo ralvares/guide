@@ -8,6 +8,10 @@ answer: >-
 capabilities:
   - security-tooling-as-policy
 intent: how-to-roll-out
+why_they_ask: >-
+  Newly provisioned clusters often go live before security operators, logging, or scanning agents are manually
+  installed, leaving dangerous blind spots on day one. Platform teams want the entire security baseline
+  bootstrapped automatically whenever a cluster is created.
 say_it_like_this: >-
   Included OpenShift GitOps gives every new cluster the same included security operators on day one — and
   optional RHACM PolicySets layer on optional add-ons like RHACS and Quay across the fleet automatically.

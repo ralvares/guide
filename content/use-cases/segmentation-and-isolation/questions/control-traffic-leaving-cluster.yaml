@@ -11,6 +11,9 @@ answer: >-
 capabilities:
   - egress-control
 intent: how-it-works
+why_they_ask: >-
+  Unrestricted outbound internet access lets a compromised pod download exploit tools or exfiltrate data, while
+  unpredictable node IPs frustrate firewall teams trying to allowlist partner traffic.
 say_it_like_this: Built right into OpenShift with no extra add-on, EgressIP lets every tenant leave the cluster through
   one predictable front door instead of random node IPs, while EgressFirewall and AdminNetworkPolicy restrict where they
   can go.

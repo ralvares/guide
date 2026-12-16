@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schemas/product.schema.json
 name: Red Hat Advanced Cluster Security for Kubernetes
-short: ACS
+short: RHACS
 summary: >-
   Kubernetes-native security platform covering vulnerability management, admission control, runtime threat
   detection, network segmentation and compliance.

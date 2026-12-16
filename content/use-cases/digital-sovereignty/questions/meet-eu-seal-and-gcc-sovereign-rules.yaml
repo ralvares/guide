@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
-text: How does this map to EU Cloud Sovereignty (SEAL), UAE National Cloud Policy, Saudi SAMA/CST and Qatar NIA?
+text: How does this map to EU Cloud Sovereignty (SEAL), UAE National Cloud Security Policy, Saudi SAMA/CST and Qatar NIA?
 answer: >-
   Every one of those frameworks asks for tiered data classification, local residency for workloads and logs,
   customer-controlled encryption keys, and operational autonomy. OpenShift's built-in sovereign controls and
@@ -14,7 +14,7 @@ capabilities:
 intent: compliance
 why_they_ask: EMEA and GCC customers face overlapping sovereign cloud regulations with strict classification tiers.
 say_it_like_this: >-
-  Whether your auditor cites EU SEAL, UAE National Cloud Policy v2.0, SAMA/CST or Qatar NIA, the architecture
+  Whether your auditor cites EU SEAL, UAE National Cloud Security Policy v2.0, SAMA/CST or Qatar NIA, the architecture
   checklist is the same: classify data first, keep keys and telemetry local, and avoid proprietary lock-in.
 variants:
   - UAE sovereign cloud OpenShift

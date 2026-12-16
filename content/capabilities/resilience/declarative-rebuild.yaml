@@ -33,5 +33,5 @@ solution_layers:
     failover topology and defined RPO/RTO targets.
   platform: OpenShift GitOps (Argo CD) continuously reconciles cluster and app configuration from Git.
   products: >-
-    ACM coordinates multi-cluster placement and fleet-wide policy re-application across replacement or DR
+    RHACM coordinates multi-cluster placement and fleet-wide policy re-application across replacement or DR
     clusters.

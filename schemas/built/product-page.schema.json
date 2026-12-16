@@ -544,7 +544,7 @@
                 "title": { "type": "string" },
                 "kind": {
                   "type": "string",
-                  "enum": ["new", "enhanced", "security", "tech-preview", "deprecated", "removed"]
+                  "enum": ["new", "enhanced", "security", "tech-preview", "dev-preview", "deprecated", "removed"]
                 },
                 "what_changed": { "type": "string" },
                 "why_it_matters": { "type": "string" },

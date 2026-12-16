@@ -11,10 +11,16 @@ capabilities:
   - application-backup
   - declarative-rebuild
 intent: compliance
+why_they_ask: >-
+  Regulations like DORA and NIS2 require financial and essential entities to prove tested operational
+  resilience and measured recovery targets, not just shelfware disaster-recovery plans. Risk and operations
+  leaders want concrete technical artifacts and repeatable failover drills they can present during regulatory
+  reviews.
 say_it_like_this: >-
-  Built-in etcd snapshots guard the control plane, included OADP restores app data, and included OpenShift
-  GitOps proves repeatable rebuilds — optional RHACM adds multi-site failover, and your rehearsed DR drill logs
-  give DORA and NIS2 regulators hard RTO/RPO proof.
+  Built-in etcd snapshots guard the control plane, included OpenShift API for Data Protection (OADP) restores app
+  data, and included OpenShift GitOps demonstrates repeatable cluster rebuilds. Optional Red Hat Advanced Cluster
+  Management (RHACM) adds multi-site failover, and your rehearsed recovery drill logs give DORA and NIS2
+  regulators concrete recovery-time evidence.
 variants:
   - dora resilience testing evidence
   - multi site disaster recovery acm

@@ -21,10 +21,14 @@
   title: Role-based access control enforcement
   hub: identity-and-access-control
   relation: intersects
+  resolution: process
+  resolution_note: "Enterprise physical and logical access-control policies, business access rules, and periodic access reviews are organizational IAM duties; OpenShift RBAC and SCCs enforce logical least privilege inside clusters only."
 - key: "A.5.17"
   title: Credential, secret, and token lifecycle handling
   hub: secrets-and-cryptography
   relation: intersects
+  resolution: process
+  resolution_note: "Organizational password policies, initial credential distribution, and user authentication-secret handling live in corporate IdP/IAM processes; OpenShift manages workload tokens, opt-in etcd encryption, and external vault integration only."
 - key: "A.5.19"
   title: Supplier and software vendor risk governance
   hub: supply-chain-integrity
@@ -53,6 +57,8 @@
   title: Continuous compliance checking against security policies
   hub: platform-compliance
   relation: intersects
+  resolution: process
+  resolution_note: "Periodic management review and internal audit of compliance with all organizational security policies are ISMS governance duties; Compliance Operator and optional RHACS supply automated technical cluster evidence only."
 - key: "A.8.1"
   title: Endpoint and operator workstation security
   hub: configuration-hardening
@@ -78,11 +84,11 @@
 - key: "A.8.8"
   title: Technical vulnerability discovery and patching
   hub: vulnerability-management
-  relation: equal
+  relation: intersects
 - key: "A.8.9"
   title: Baseline hardening and drift management
   hub: configuration-hardening
-  relation: equal
+  relation: intersects
 - key: "A.8.12"
   title: Data leakage and exfiltration prevention
   hub: network-segmentation
@@ -97,7 +103,7 @@
 - key: "A.8.15"
   title: Audit and security event logging
   hub: audit-and-logging
-  relation: equal
+  relation: intersects
 - key: "A.8.16"
   title: Continuous runtime and anomaly monitoring
   hub: runtime-threat-detection
@@ -109,11 +115,11 @@
 - key: "A.8.22"
   title: Network segmentation and tenant isolation
   hub: network-segmentation
-  relation: equal
+  relation: intersects
 - key: "A.8.24"
   title: Cryptographic protection and key lifecycle
   hub: secrets-and-cryptography
-  relation: equal
+  relation: intersects
 - key: "A.8.25"
   title: Secure build and release lifecycle
   hub: supply-chain-integrity

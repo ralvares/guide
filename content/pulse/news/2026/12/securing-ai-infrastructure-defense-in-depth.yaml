@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../../../../schemas/news.schema.json
-title: "Securing Enterprise AI Infrastructure: why guardrails and MaaS gateways still need OpenShift defense-in-depth"
+title: "Securing Enterprise AI Infrastructure: why guardrails and Models-as-a-Service (MaaS) gateways still need OpenShift defense-in-depth"
 date: '2026-12-12'
 shelf_life_days: 120
 heat: high
@@ -14,9 +14,10 @@ segments:
   - telco
 what_happened: >-
   Enterprise AI adoption in 2026 proved that AI security is not just prompt filtering: real-world advisories
-  across AI serving layers — including SSRF risks in detector services, gateway isolation boundaries, and
-  training operator RBAC permissions — showed why AI platforms must sit on hardened Kubernetes isolation,
-  strict NetworkPolicies, non-root SCCs, and signed OCI ModelCar supply chains.
+  across AI serving layers — including Server-Side Request Forgery (SSRF) risks in detector services,
+  Models-as-a-Service (MaaS) gateway isolation boundaries, and training operator RBAC permissions — showed why AI
+  platforms must sit on hardened Kubernetes isolation, strict NetworkPolicies, non-root SCCs, and signed OCI
+  ModelCar supply chains.
 why_customers_care: >-
   European CISOs rolling out OpenShift AI under the EU AI Act and DORA worry that connecting LLMs and AI
   agents to internal corporate data opens brand-new SSRF, prompt-leakage, or privilege-escalation paths if
@@ -34,16 +35,23 @@ answer_with:
     - ai-inference-guardrails-and-rag
     - sovereign-model-supply-chain
     - cluster-wide-network-guardrails
+    - egress-control
     - workload-privilege-guardrails
+    - runtime-threat-detection
 talk_track_30s: >-
-  Never rely on a single prompt filter to protect enterprise AI. Start with built-in OpenShift defense-in-depth
-  (Layer 3)—default-deny egress NetworkPolicies to block SSRF, strict RBAC/OIDC multitenancy, and non-root
-  SCCs—then layer optional add-ons (Layer 4) as needed: OpenShift AI with TrustyAI Guardrails, RHTAS-signed
-  OCI ModelCars, and RHACS runtime detection so one component flaw never becomes a data breach.
+  Never rely on a single prompt filter to protect enterprise AI. Start with built-in OpenShift defense-in-depth —
+  default non-root Security Context Constraints (SCCs) combined with explicitly configured opt-in default-deny
+  egress NetworkPolicies and AdminNetworkPolicies (blocking cloud metadata IPs and internal CIDRs; add an egress
+  proxy or the included Service Mesh egress gateway for Layer-7 URL Server-Side Request Forgery (SSRF) protection)
+  and strict RBAC/OIDC multitenancy — then layer optional add-ons as needed: Red Hat OpenShift AI with TrustyAI
+  Guardrails, Red Hat Trusted Artifact Signer (RHTAS) signed OCI ModelCars, and Red Hat Advanced Cluster Security
+  (RHACS) runtime detection so one component flaw never becomes a data breach.
 audiences:
   ciso: >-
-    Explain AI security as layered defense-in-depth aligned with the EU AI Act: prompt safety via TrustyAI,
-    provenance via RHTAS-signed ModelCars, and blast-radius containment via OpenShift isolation and RHACS.
+    Explain AI security as layered defense-in-depth aligned with the EU AI Act: start with built-in OpenShift
+    isolation and RBAC, then layer optional add-ons as needed — prompt safety via optional OpenShift AI (TrustyAI
+    Guardrails), model provenance via optional Red Hat Trusted Artifact Signer (RHTAS) signed ModelCars, and
+    runtime threat detection via optional RHACS.
   platform-engineer: >-
     Lock down AI serving namespaces with default-deny egress AdminNetworkPolicies (blocking cloud metadata and
     lateral SSRF), dedicated non-privileged ServiceAccounts, and OIDC-authenticated MaaS gateways.

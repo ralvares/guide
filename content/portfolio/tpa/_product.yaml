@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schemas/product.schema.json
 name: Red Hat Trusted Profile Analyzer
-short: TPA
+short: RHTPA
 summary: >-
   Ingests, stores and analyzes SPDX and CycloneDX SBOMs, cross-referencing packages against CVEs, advisories
   and VEX statements.

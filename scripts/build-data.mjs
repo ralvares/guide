@@ -1505,12 +1505,14 @@ export function buildData({
   }
   if (!fixedMeta) {
     for (const prod of [...store.products.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+      const strippedShort = /^RH[A-Z]{2,}/i.test(prod.data.short) ? prod.data.short.replace(/^RH/i, '') : '';
+      const aliasParts = [prod.id, prod.data.short, ...(strippedShort ? [strippedShort] : []), prod.data.name];
       searchDocs.push({
         id: `product:${prod.id}`,
         type: 'product',
         title: `${prod.data.name} (${prod.data.short})`,
         text: `${prod.data.summary} ${(prod.data.upstream ?? []).join(' ')}`,
-        aliases: `${prod.id} | ${prod.data.short} | ${prod.data.name}`,
+        aliases: aliasParts.join(' | '),
         tags: (prod.data.tags ?? []).join(' '),
         route: `/product/${prod.id}`,
         official_url: prod.data.docs,
@@ -1664,12 +1666,13 @@ export function buildData({
         const depText = (rel.deprecations ?? [])
           .map((d) => `${d.item} ${d.impact} ${d.replacement}`)
           .join(' ');
+        const strippedRelShort = /^RH[A-Z]{2,}/i.test(prod.data.short) ? prod.data.short.replace(/^RH/i, '') : '';
         searchDocs.push({
           id: `release:${prodId}:${rel.version}`,
           type: 'product',
           title: `${prod.data.name} ${rel.version} — What's new`,
           text: `${rel.headline} ${rel.summary} ${hlText} ${depText}`,
-          aliases: `${prod.data.short} ${rel.version} | ${prodId} ${rel.version} | whats new | release notes`,
+          aliases: `${prod.data.short} ${rel.version}${strippedRelShort ? ` | ${strippedRelShort} ${rel.version}` : ''} | ${prodId} ${rel.version} | whats new | release notes`,
           tags: `release ${rel.version} ${rel.status}`,
           route: `/product/${prodId}?tab=whats-new&v=${encodeURIComponent(rel.version)}`,
           official_url: rel.release_notes_url,

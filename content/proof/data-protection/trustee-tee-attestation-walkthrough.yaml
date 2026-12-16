@@ -10,9 +10,9 @@ minutes: 5
 environment:
   needs: OpenShift cluster with OpenShift Sandboxed Containers (Confidential Containers on supported SEV-SNP / TDX nodes — verify the current cloud/bare-metal TEE platform matrix and feature maturity) and Red Hat build of Trustee deployed. In production, Trustee KBS must run on a separate customer-controlled trusted/sovereign cluster/zone (single-cluster deployment is lab-only).
 steps:
-  - say: Before a sensitive workload or AI model receives decryption keys, Red Hat build of Trustee verifies cryptographic proof directly from the CPU hardware that the enclave is genuine and untampered. In production, Trustee KBS must run on a separate customer-controlled trusted/sovereign cluster/zone (single-cluster deployment is lab-only).
+  - say: Before a sensitive workload or AI model receives decryption keys, Red Hat build of Trustee verifies cryptographic proof directly from the CPU hardware that the enclave is genuine and untampered — running in a separate customer-controlled trusted zone in production so the host cloud never holds the keys.
     do: oc get pods -n trustee-operator-system && oc get kbsconfig -n trustee-operator-system
-    show: Trustee Key Broker Service and Attestation Service running under customer control (in production, hosted on a separate customer-controlled trusted/sovereign cluster/zone — single-cluster deployment is lab-only, never owned by the cloud hoster).
+    show: Trustee Key Broker Service and Attestation Service operating under customer control (this single-cluster setup is for demo labs; production deployments host Trustee in a separate trusted or sovereign zone outside the cloud hoster's control).
     expect: Running Trustee pods and active KbsConfig resource.
   - say: Verify that the kata-remote RuntimeClass is registered on the cluster so confidential pods can run with hardware-encrypted memory inaccessible even to the hypervisor or cloud administrator.
     do: oc get runtimeclass | grep kata
@@ -25,7 +25,7 @@ steps:
 proof: Confidential Containers plus Red Hat build of Trustee mathematically verify hardware enclave integrity before releasing a single secret or AI model key — protecting data even while in use in memory.
 if_it_fails:
   - On clusters without SEV-SNP/TDX hardware, walk through the Trustee KBS policy and RuntimeClass YAML to show how the attestation gate works before releasing keys, and verify the supported cloud/bare-metal TEE platform matrix and current feature maturity before sizing production deployments.
-evidence: Running Trustee KBS pods, `kata-remote` RuntimeClass, and declarative hardware attestation policy.
+evidence: Running Trustee KBS pods, kata-remote RuntimeClass, and declarative hardware attestation policy.
 sources:
   - https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/
 owner: ralvares
