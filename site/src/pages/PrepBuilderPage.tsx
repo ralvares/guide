@@ -561,7 +561,7 @@ export function PrepBuilderPage() {
                           <FlexItem>
                             <Button
                               size="sm"
-                              variant={excludedProducts.size === 0 ? 'primary' : 'tertiary'}
+                              variant={excludedProducts.size === 0 ? 'primary' : 'secondary'}
                               onClick={() => setExcludedProducts(new Set())}
                             >
                               {strings.trackPage.customerStack.allStack}
@@ -571,7 +571,17 @@ export function PrepBuilderPage() {
                             <FlexItem>
                               <Button
                                 size="sm"
-                                variant="tertiary"
+                                variant={
+                                  excludedProducts.size > 0 &&
+                                  stackProducts
+                                    .filter((p) => p.tier === 'add-on-product' || p.tier === 'partner-ecosystem')
+                                    .every((p) => excludedProducts.has(p.id)) &&
+                                  stackProducts
+                                    .filter((p) => p.tier === 'core-platform' || p.tier === 'included-operator')
+                                    .every((p) => !excludedProducts.has(p.id))
+                                    ? 'primary'
+                                    : 'secondary'
+                                }
                                 onClick={() =>
                                   setExcludedProducts(
                                     new Set(
@@ -817,76 +827,87 @@ export function PrepBuilderPage() {
                           </StackItem>
                         )}
 
-                        {/* 7. Full Customer Q&A Cheat Sheet (ALL questions!) */}
-                        <StackItem>
-                          <Title headingLevel="h3" size="lg" style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
-                            {strings.prepSheet.questionsHeading} ({brief.questions.length})
-                          </Title>
-                          <Stack hasGutter>
-                            {brief.questions.map((q) => {
-                              const audOverride = filters.audiences.find((aid) => q.audiences?.[aid]);
-                              return (
-                                <StackItem key={q.id}>
-                                  <Card isCompact>
-                                    <CardTitle>
-                                      <Link to={buildHref(`/track/${t.id}`, { q: q.slug })}>{q.text}</Link>
-                                    </CardTitle>
-                                    <CardBody>
-                                      <Stack hasGutter>
-                                        {q.say_it_like_this && (
-                                          <StackItem>
-                                            <div className="spk-callout">
-                                              <strong>{strings.trackPage.sayItLikeThis}:</strong> {q.say_it_like_this}
-                                            </div>
-                                          </StackItem>
-                                        )}
-                                        <StackItem>
-                                          <MarkdownText text={q.answer} />
-                                        </StackItem>
-                                        {audOverride && q.audiences?.[audOverride] && (
-                                          <StackItem>
-                                            <Alert
-                                              isInline
-                                              variant="info"
-                                              title={audienceMap.get(audOverride)?.name ?? audOverride}
-                                            >
-                                              {q.audiences[audOverride]}
-                                            </Alert>
-                                          </StackItem>
-                                        )}
-                                        {q.features.length > 0 && (
-                                          <StackItem>
-                                            <ProductBreakdown features={q.features} excludedProducts={excludedProducts} />
-                                          </StackItem>
-                                        )}
-                                      </Stack>
-                                    </CardBody>
-                                  </Card>
-                                </StackItem>
-                              );
-                            })}
-                          </Stack>
-                        </StackItem>
+                        {/* 7. Full Customer Q&A Cheat Sheet (filtered live by Customer Stack!) */}
+                        {(() => {
+                          const activeQuestions = brief.questions.filter(
+                            (q) => q.features.length === 0 || q.features.some((f) => !excludedProducts.has(f.product)),
+                          );
+                          const activeFeaturesList = brief.features.filter((f) => !excludedProducts.has(f.product));
+                          return (
+                            <>
+                              <StackItem>
+                                <Title headingLevel="h3" size="lg" style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
+                                  {strings.prepSheet.questionsHeading} ({activeQuestions.length}
+                                  {activeQuestions.length !== brief.questions.length ? ` / ${brief.questions.length}` : ''})
+                                </Title>
+                                <Stack hasGutter>
+                                  {activeQuestions.map((q) => {
+                                    const audOverride = filters.audiences.find((aid) => q.audiences?.[aid]);
+                                    return (
+                                      <StackItem key={q.id}>
+                                        <Card isCompact>
+                                          <CardTitle>
+                                            <Link to={buildHref(`/track/${t.id}`, { q: q.slug })}>{q.text}</Link>
+                                          </CardTitle>
+                                          <CardBody>
+                                            <Stack hasGutter>
+                                              {q.say_it_like_this && (
+                                                <StackItem>
+                                                  <div className="spk-callout">
+                                                    <strong>{strings.trackPage.sayItLikeThis}:</strong> {q.say_it_like_this}
+                                                  </div>
+                                                </StackItem>
+                                              )}
+                                              <StackItem>
+                                                <MarkdownText text={q.answer} />
+                                              </StackItem>
+                                              {audOverride && q.audiences?.[audOverride] && (
+                                                <StackItem>
+                                                  <Alert
+                                                    isInline
+                                                    variant="info"
+                                                    title={audienceMap.get(audOverride)?.name ?? audOverride}
+                                                  >
+                                                    {q.audiences[audOverride]}
+                                                  </Alert>
+                                                </StackItem>
+                                              )}
+                                              {q.features.length > 0 && (
+                                                <StackItem>
+                                                  <ProductBreakdown features={q.features} excludedProducts={excludedProducts} />
+                                                </StackItem>
+                                              )}
+                                            </Stack>
+                                          </CardBody>
+                                        </Card>
+                                      </StackItem>
+                                    );
+                                  })}
+                                </Stack>
+                              </StackItem>
 
-                        {/* 8. Key Red Hat Features & Maturity */}
-                        {brief.features.length > 0 && (
-                          <StackItem>
-                            <Title headingLevel="h3" size="lg" style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
-                              {strings.portfolioPage.heading} ({brief.features.length} {strings.portfolioPage.featuresSuffix})
-                            </Title>
-                            <List>
-                              {brief.features.map((f) => (
-                                <ListItem key={f.id}>
-                                  <Link to={buildHref(`/product/${f.product}`)}>
-                                    <strong>{f.product_short}</strong>
-                                  </Link>{' '}
-                                  — {f.name}: {f.summary}{' '}
-                                  <MaturityLabel maturityKey={f.maturity} />
-                                </ListItem>
-                              ))}
-                            </List>
-                          </StackItem>
-                        )}
+                              {/* 8. Key Red Hat Features & Maturity (filtered live by Customer Stack!) */}
+                              {activeFeaturesList.length > 0 && (
+                                <StackItem>
+                                  <Title headingLevel="h3" size="lg" style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
+                                    {strings.portfolioPage.heading} ({activeFeaturesList.length} {strings.portfolioPage.featuresSuffix})
+                                  </Title>
+                                  <List>
+                                    {activeFeaturesList.map((f) => (
+                                      <ListItem key={f.id}>
+                                        <Link to={buildHref(`/product/${f.product}`)}>
+                                          <strong>{f.product_short}</strong>
+                                        </Link>{' '}
+                                        — {f.name}: {f.summary}{' '}
+                                        <MaturityLabel maturityKey={f.maturity} />
+                                      </ListItem>
+                                    ))}
+                                  </List>
+                                </StackItem>
+                              )}
+                            </>
+                          );
+                        })()}
 
                         {/* 9. What to Show & Prove (Demos & Hands-on Labs) */}
                         {(brief.demos.length > 0 || brief.labs.length > 0) && (

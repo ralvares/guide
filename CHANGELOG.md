@@ -4,6 +4,18 @@ Living record of implemented architecture, content, skills, and UX milestones.
 
 ---
 
+## 2026-12-16 (v1.8) — Track & Prep Builder UX Overhaul (Working Customer Stack Filter, Active-Only Lifecycle Flow & Decluttered Q&A)
+
+- **Customer Stack Filter Actually Filters Everything Live** ([TrackPage.tsx](site/src/pages/TrackPage.tsx), [PrepBuilderPage.tsx](site/src/pages/PrepBuilderPage.tsx)):
+  - Moved the **Customer stack** bar to the top of the Track workspace so switching between `All Red Hat stack` and `OpenShift + Included Operators only` (or toggling any individual product) updates **all tabs live** (`1. Learn the basics`, `3. Customer Q&A`, and `4. Show & prove`) and clearly highlights the active preset button.
+  - Clicking `OpenShift + Included Operators only` (or excluding add-ons) now **immediately filters the Q&A list**, updates the live counter (`Showing X of Y questions covered by your selected stack`), hides excluded product chips, updates the 4-layer breakdown & lifecycle cards, and tucks excluded add-on-only questions into a collapsible `Requires excluded add-on products (N)` disclosure.
+  - Applied the same live filtering to both Q&As and Features inside **5-Minute Prep Builder** ([PrepBuilderPage.tsx](site/src/pages/PrepBuilderPage.tsx)).
+- **Redesigned "Where this protects your delivery lifecycle"** (`1. Learn the basics`): Replaced the 7-column box of empty `—` dashes with a clean active-only gallery showing each active stage's plain-English description and clickable, tier-colored product chips.
+- **Decluttered `3. Customer Q&A` & Human-Readable Discovery Links**:
+  - Replaced the 360px 3-row audience wall with a calm 2-line filter bar (`Search + Difficulty` and compact `Talking to:` chips with `+ More roles` toggle).
+  - Removed noisy 4-layer colored pills from collapsed Q&A headers and removed the redundant duplicate `<FeaturesTable />` inside expanded Q&As (already rendered modularly in `<ProductBreakdown />`).
+  - Resolved raw file slugs in `2. Pitch & objections` (`Leads to`) to real clickable customer question text that jumps straight into `3. Customer Q&A` with that question open.
+
 ## 2026-12-16 (v1.7) — Universal Compliance & Audits 101 Flashcards, RHDA, Konflux Downstream (RHADS-SSC), Mend Renovate + Lightwell, Hardened Images (`images.redhat.com`) & Hard-Coded Red Hat Sources
 
 - **Upgraded `Compliance & Audits 101` Flashcards Deck** ([build-data.mjs](scripts/build-data.mjs), [strings.ts](site/src/strings.ts)): Removed country-specific regional regulation spam (`AE`/`QA`/`SA`/`GB`/`DE` stay searchable on `#/frameworks`) and replaced the deck with **33 globally useful flashcards**: **12 universal Compliance & Audit 101 concepts** (10 new glossary terms with vivid everyday analogies in `content/library/glossary/`, e.g., *Regulation vs. Framework vs. Benchmark*, *Continuous Compliance*, *Objective Audit Evidence*, *Compensating Control*, *GRC*, *Segregation of Duties*, *Remediation SLA*, *Data Residency vs. Sovereignty*, *Control Mapping*, *Management Audits vs. Technical Scans*) + **14 Shared Control Hub Full-Compliance Blueprints** + **7 Global Frameworks**.
