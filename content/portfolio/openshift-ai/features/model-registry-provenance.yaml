@@ -8,7 +8,7 @@ stages:
   - at-rest
   - deploy
 maturity: ga
-since: '2.13'
-docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest
+since: '2.25'
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/
 owner: ralvares
 status: draft

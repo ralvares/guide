@@ -3,8 +3,9 @@ name: Red Hat build of Trustee
 short: Trustee
 tier: included-operator
 summary: >-
-  Remote attestation and Key Broker Service (KBS) that verifies hardware Trusted Execution Environments (Intel
-  TDX, AMD SEV-SNP, Confidential GPUs) before releasing decryption keys.
+  Remote attestation and Key Broker Service (KBS) that verifies hardware Trusted Execution Environments —
+  including Intel TDX, AMD SEV-SNP, and Confidential GPUs (Technology Preview) — before releasing decryption
+  keys.
 upstream:
   - Confidential Containers Trustee / KBS
 docs: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/

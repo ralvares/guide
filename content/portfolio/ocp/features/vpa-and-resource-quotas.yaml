@@ -10,6 +10,6 @@ stages:
   - platform
 maturity: ga
 since: '4.12'
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/nodes/automatically-adjusting-pod-resource-levels-with-the-vertical-pod-autoscaler
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/nodes/working-with-pods#nodes-pods-vertical-autoscaler-about
 owner: ralvares
 status: draft

@@ -64,7 +64,7 @@ releases:
           enforcement and audit exports under strict human control.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/release_notes/50-release-notes
     deprecations:
-      - item: "Legacy StackRox Scanner (Clair v2/v3)"
+      - item: "Legacy StackRox Scanner (Clair v2 fork)"
         impact: "New installations use Scanner V4 by default; older upgrades must migrate to Scanner V4 for Red Hat VEX and hardened image accuracy."
         replacement: "RHACS Scanner V4 (Claircore-based)"
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/release_notes/50-release-notes

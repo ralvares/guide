@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Signature verification at admission
-concept: Block unsigned or tampered container images automatically at Kubernetes admission before pods can schedule.
+concept: Verify container image signatures before containers start — via opt-in runtime image-pull verification on worker nodes or Kubernetes API admission blocking before pods schedule.
 features:
   - ocp/cluster-image-policy
   - rhacs/signature-verification

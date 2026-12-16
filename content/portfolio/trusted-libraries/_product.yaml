@@ -11,9 +11,8 @@ upstream:
 docs: https://packages.redhat.com/trusted-libraries
 sku:
   offerings:
-    - Red Hat Advanced Developer Suite
     - Red Hat Trusted Libraries
-  notes: Technology Preview starting with curated Python packages (such as NumPy, Pandas, and Flask) built from source with SLSA Level 3 attestations and SBOMs.
+  notes: Technology Preview starting with curated Python packages (such as NumPy, Pandas, and Flask) built from source with SLSA Level 3 attestations and SBOMs; complements Red Hat Advanced Developer Suite and Red Hat Lightwell.
 links:
   - type: blog
     title: Red Hat Developer — Security Topics

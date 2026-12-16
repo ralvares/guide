@@ -6,4 +6,4 @@ stages:
 maturity: ga
 owner: ralvares
 status: draft
-docs_ref: acm-5.0:governance/compliance_operator_policy
+docs_ref: acm-5.0:governance/opp_policyset

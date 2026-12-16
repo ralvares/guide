@@ -36,5 +36,6 @@ solution_layers:
     Design stateless workloads so terminating a compromised pod does not take down critical customer
     operations.
   products: >-
-    RHACS runtime policies detect anomalous process execution and can alert, isolate via network policy, or
-    kill the offending pod automatically (paired with admission/patch workflows to stop RCE recurrence).
+    RHACS runtime policies detect anomalous process execution and can alert or perform asynchronous
+    detect-and-terminate (kill pod or scale deployment to zero; network quarantine is applied separately via
+    GitOps/SOAR NetworkPolicies), paired with admission/patch workflows to stop RCE recurrence.

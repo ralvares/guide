@@ -12,7 +12,7 @@ capabilities:
   - sovereign-telemetry-and-logging
   - disconnected-airgapped-operations
 intent: compliance
-why_they_ask: EMEA and GCC customers face overlapping sovereign cloud regulations with strict classification tiers.
+why_they_ask: EMEA and GCC customers face overlapping sovereign cloud regulations and non-binding procurement frameworks (such as EU SEAL) with strict classification tiers.
 say_it_like_this: >-
   Whether your auditor cites EU SEAL, UAE National Cloud Security Policy v2.0, SAMA/CST or Qatar NIA, the architecture
   checklist is the same: classify data first, keep keys and telemetry local, and avoid proprietary lock-in.

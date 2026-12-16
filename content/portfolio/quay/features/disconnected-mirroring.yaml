@@ -8,6 +8,6 @@ stages:
   - deploy
 maturity: ga
 since: '3.6'
-docs: https://docs.redhat.com/en/documentation/red_hat_quay/latest
+docs: https://docs.redhat.com/en/documentation/red_hat_quay/
 owner: ralvares
 status: draft

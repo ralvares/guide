@@ -17,6 +17,8 @@ outcomes:
   metric: 100% of bare-metal and edge nodes using LUKS disk encryption.
   effort: Configured at install with Tang Server Operator for unattended trusted unlock.
   money: Avoids manual passphrase entry during node reboots.
+gaps:
+  - data-classification-dlp
 owner: ralvares
 status: draft
 delivery_mode: platform

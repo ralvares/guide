@@ -5,7 +5,7 @@ stages:
   - build
   - at-rest
 maturity: ga
-since: "4.8"
+since: "4.9"
 owner: ralvares
 status: draft
 docs_ref: rhacs-5.0:operating/manage-vulnerabilities/scanner-generate-sbom

@@ -5,7 +5,8 @@ answer: >-
   Yes. OpenShift includes Kubernetes-native ValidatingAdmissionPolicy (using
   CEL) and Pod Security Admission directly inside the API server — letting you
   block unsafe pod specs, missing labels or forbidden volumes with zero external
-  webhook latency, and optionally layer add-on RHACM or RHACS when you need fleet-wide
+  webhook latency, and optionally layer add-on RHACM (including OPA Gatekeeper when you need complex
+  multi-object or existing Rego policies) or RHACS when you need fleet-wide
   governance or CVE/signature checks.
 capabilities:
   - native-admission-guardrails

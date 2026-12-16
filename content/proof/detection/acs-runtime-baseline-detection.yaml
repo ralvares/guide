@@ -21,7 +21,7 @@ steps:
     show: Only the expected application binary is approved.
     expect: Baseline status changes to Locked.
   - say: Now simulate an attacker opening an interactive shell and running an unexpected binary inside the pod.
-    do: oc exec -n <demo-ns> deploy/sample-app -- /bin/sh -c "id; whoami"
+    do: oc exec -n <demo-ns> deploy/sample-app -- /bin/sh -c "id; uname -a"
     show: RHACS detects both the Kubernetes exec event and the unexpected shell process.
     expect: Runtime violation appears within seconds with process arguments and ancestor tree.
   - say: Show the full forensic timeline ready for the SOC and SIEM.

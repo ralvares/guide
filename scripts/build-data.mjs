@@ -1682,6 +1682,15 @@ export function buildData({
     }
   }
 
+  if (!fixedMeta) {
+    for (const doc of searchDocs) {
+      doc.text = String(doc.text ?? '')
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/(^|[^*\w])\*([^*\n]+)\*(?!\*)/g, '$1$2')
+        .replace(/`([^`]+)`/g, '$1');
+    }
+  }
+
   const miniSearch = new MiniSearch({
     fields: ['title', 'aliases', 'tags', 'text'],
     storeFields: ['title', 'type', 'route', 'official_url', 'segments', 'text'],
@@ -1994,11 +2003,11 @@ ${rssItems}
     flashcards.push({
       id: `comp:fw:${fw.id}`,
       deck: 'compliance',
-      prompt: `What is ${fw.data.name}${verSuffix} and how does OpenShift support technical evidence for it?`,
+      prompt: `How does OpenShift support technical evidence for ${fw.data.name}${verSuffix}?`,
       answer: `Published by ${fw.data.publisher}. ${profs.length > 0 ? `Once installed and scheduled, the included OpenShift Compliance Operator scans technical platform rules using profiles (${profs.join(', ')}), while manual and organizational controls stay with process and GRC.` : 'Mapped across shared technical control hubs on OpenShift so built-in platform controls (and optional add-ons where chosen) supply objective technical evidence while people and GRC complete formal audit sign-off.'}`,
       talk_track: profs.length > 0
         ? `Instead of annual manual checklists, the included OpenShift Compliance Operator runs ${profs[0]} on schedule to produce audit-ready technical evidence.`
-        : `Because related controls map into shared hubs, technical evidence collected once on OpenShift supports ${fw.data.name} alongside CIS, NIST, and PCI.`,
+        : `Because related controls map into shared hubs, technical evidence collected once on OpenShift supports ${fw.data.name} alongside other mapped benchmarks and regulations.`,
       hint: `Global framework · ${fw.data.publisher}`,
       difficulty: 'basic',
       route: `/framework/${fw.id}`,

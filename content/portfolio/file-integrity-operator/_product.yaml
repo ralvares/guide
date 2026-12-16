@@ -2,8 +2,8 @@
 name: File Integrity Operator
 short: File Integrity
 summary: >-
-  Runs continuous AIDE-based file integrity checks across OpenShift cluster nodes to detect unauthorized host
-  file modifications.
+  Runs periodic (scheduled) AIDE-based file integrity scans (every 15 minutes by default, not real-time inline
+  blocking) across OpenShift cluster nodes to detect unauthorized host file modifications.
 upstream:
   - AIDE
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index

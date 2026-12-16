@@ -30,7 +30,7 @@ releases:
           advisories).
         why_it_matters: >
           Directly streamlines EU Cyber Resilience Act (CRA) SBOM + VEX reporting pipelines across
-          internal builds and Red Hat Trusted Libraries.
+          internal builds and Red Hat Trusted Libraries (Technology Preview).
         source: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/html/release_notes/index
       - title: "Enterprise OIDC & Microsoft Entra ID OAuth 2.0 Integration"
         kind: security

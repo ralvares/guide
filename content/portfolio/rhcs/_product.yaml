@@ -8,7 +8,7 @@ summary: >-
   root or subordinate CA backing cert-manager.
 upstream:
   - Dogtag PKI
-docs: https://docs.redhat.com/en/documentation/red_hat_certificate_system/latest
+docs: https://docs.redhat.com/en/documentation/red_hat_certificate_system/
 sku:
   offerings:
     - Red Hat Certificate System

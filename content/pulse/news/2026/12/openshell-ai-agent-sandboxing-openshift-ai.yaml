@@ -5,7 +5,7 @@ shelf_life_days: 150
 heat: high
 topics:
   - sovereign-ai-security
-  - ai-found-vulnerabilities
+  - zero-trust-workload-identity
   - container-escape-mitigation
 segments:
   - fsi

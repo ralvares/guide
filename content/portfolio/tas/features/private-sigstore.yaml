@@ -9,6 +9,6 @@ stages:
   - evidence
 maturity: ga
 since: '1.0'
-docs: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/latest
+docs: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/
 owner: ralvares
 status: draft

@@ -5,12 +5,11 @@ answer: >-
   policies for application registry scopes that verify Sigstore or public-key
   image manifest signatures natively in CRI-O at image pull time on worker
   nodes (while OpenShift release payloads are verified automatically in
-  OpenShift 4.21/4.22+) with zero extra add-ons, blocking unsigned or tampered
+  OpenShift 4.20+ / 5.0) with zero extra add-ons, blocking unsigned or tampered
   images before a container starts. Optional RHACS then adds Kubernetes API
   admission blocking, centralized multi-cluster signature policies, CI checks
   via `roxctl`, and fleet-wide compliance dashboards.
 capabilities:
-  - trusted-sources
   - signature-verification-at-admission
 intent: how-it-works
 why_they_ask: >-

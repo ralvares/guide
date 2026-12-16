@@ -1151,7 +1151,11 @@ export function TrackPage() {
                                           <strong>{q.text}</strong>
                                           <div>
                                             <small style={{ color: 'var(--pf-t--global--text--color--subtle)' }}>
-                                              {q.say_it_like_this ?? q.answer}
+                                              {q.say_it_like_this ? (
+                                                q.say_it_like_this
+                                              ) : (
+                                                <MarkdownText text={q.answer} highlightGlossary={false} />
+                                              )}
                                             </small>
                                           </div>
                                         </FlexItem>

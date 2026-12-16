@@ -29,15 +29,18 @@ steps:
     show: Auditors can verify zero silent cross-border log or metadata leakage to external SaaS endpoints.
     expect: Insights condition status True for type Disabled, and ClusterLogForwarder outputs pointing solely to in-country SIEM endpoints.
   - say: Third, confirm RHACS runs in offline mode with locally imported vulnerability definitions.
-    do: RHACS Central → Platform Configuration → System Configuration → Offline Mode
+    do: |
+      oc get central -n stackrox -o jsonpath='{.items[0].spec.egress.connectivityPolicy}'; echo ""
+      # RHACS Central UI: Platform Configuration → System Health → Vulnerability Definitions
     show: Full vulnerability and runtime policy enforcement works with zero outbound internet connectivity.
-    expect: Offline Mode toggle enabled alongside the timestamp of the latest locally imported Red Hat CVE bundle.
+    expect: Central CR reports Offline connectivity policy, and RHACS System Health displays the timestamp of the latest locally imported Scanner vulnerability definitions bundle.
 if_it_fails:
   - "registrySources is empty on a connected lab cluster: walk through the Image cluster config YAML to show how allowedRegistries locks pulls to the local mirror."
   - "ClusterLogForwarder not found: verify the Red Hat OpenShift Logging Operator is installed and configured."
-evidence: Image registrySources configuration, Insights Disabled condition, ClusterLogForwarder outputs, and RHACS Offline Mode status.
+  - "Central connectivityPolicy is Online or blank on a connected lab cluster: explain that RHACS offline mode is configured at installation via spec.egress.connectivityPolicy set to Offline on the Central CR."
+evidence: Image registrySources configuration, Insights Disabled condition, ClusterLogForwarder outputs, and RHACS Central Offline connectivity policy plus System Health vulnerability bundle timestamp.
 sources:
   - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/disconnected_environments/index
-  - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/configuration/enable-offline-mode
+  - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/configuring/enabling-offline-mode
 owner: ralvares
 status: draft

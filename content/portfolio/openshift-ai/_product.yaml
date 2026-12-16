@@ -4,12 +4,12 @@ short: OpenShift AI
 tier: add-on-product
 summary: >-
   Enterprise AI/ML platform on OpenShift for sovereign model hosting, fine-tuning, Model Registry governance,
-  Confidential GPUs and TrustyAI safety guardrails.
+  Confidential GPUs (Technology Preview), and TrustyAI safety guardrails.
 upstream:
   - Open Data Hub
   - KServe
   - TrustyAI
-docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/
 sku:
   offerings:
     - Red Hat OpenShift AI

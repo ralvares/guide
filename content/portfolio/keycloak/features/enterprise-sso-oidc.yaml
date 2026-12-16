@@ -8,6 +8,6 @@ stages:
   - runtime
 maturity: ga
 since: '24.0'
-docs: https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/latest
+docs: https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/
 owner: ralvares
 status: draft

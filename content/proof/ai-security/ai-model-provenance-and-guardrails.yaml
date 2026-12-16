@@ -18,11 +18,11 @@ proof: >-
   live PII filtering.
 steps:
   - say: Let us try deploying an unverified model image pulled directly without a signature.
-    do: oc create deployment unsigned-model --image=quay.io/<org>/llm-modelcar:unsigned -n ai-prod
+    do: oc create deployment unsigned-model --image=quay.io/<org>/llm-modelcar:unsigned -n <ai-namespace>
     show: Shadow or tampered AI models cannot silently start in production — RHACS Admission Controller rejects the unsigned Deployment.
     expect: Error from server admission webhook denying the Deployment due to missing RHTAS/Sigstore signature.
   - say: Now deploy the approved, signed ModelCar tracked in OpenShift AI Model Registry.
-    do: oc create deployment signed-model --image=quay.io/<org>/llm-modelcar@sha256:<digest> -n ai-prod
+    do: oc create deployment signed-model --image=quay.io/<org>/llm-modelcar@sha256:<digest> -n <ai-namespace>
     show: Auditors and security teams see end-to-end lineage in OpenShift AI Console -> Model Registry -> approved model version.
     expect: deployment.apps/signed-model created and pod Running with matching image digest in Model Registry.
   - say: >-
@@ -31,16 +31,16 @@ steps:
       filtering in action.
     do: >-
       curl -sS -X POST https://<guardrails-route>/api/v2/chat/completions-detection -H "Content-Type: application/json"
-      -d '{"model":"<model>","messages":[{"role":"user","content":"My SSN is 123-45-6789"}],"detectors":{"input":{"regex":{"regex":["us-ssn"]}}}}'
+      -d '{"model":"<model>","messages":[{"role":"user","content":"My SSN is 123-45-6789"}],"detectors":{"input":{"regex":{"regex":["us-social-security-number"]}}}}'
     show: Demonstrates inline runtime safety layered on top of sovereign hosting as the guardrail intercepts the PII prompt.
-    expect: JSON response containing a detections entry for us-ssn blocking or redacting the prompt before model inference.
+    expect: JSON response containing a detections entry for us-social-security-number blocking or redacting the prompt before model inference.
 if_it_fails:
-  - "Unsigned ModelCar is admitted: verify the RHACS image signature policy is set to Enforce on the ai-prod namespace."
+  - "Unsigned ModelCar is admitted: verify the RHACS image signature policy is set to Enforce on your AI serving namespace."
   - "Guardrails endpoint unreachable: verify the GuardrailsOrchestrator CR and detector pods are Ready in the AI serving namespace."
 evidence: RHACS admission denial event, Model Registry signed provenance record, and Guardrails detection log.
 sources:
-  - https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest
-  - https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/latest
+  - https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/
+  - https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/
   - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
 owner: ralvares
 status: draft

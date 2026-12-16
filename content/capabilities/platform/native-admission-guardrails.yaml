@@ -15,8 +15,9 @@ solution_layers:
     Kubernetes rules; reserve external admission engines (Gatekeeper/RHACS) for
     fleet-wide compliance reporting or CVE/signature checks.
   platform: >-
-    OpenShift enforces ValidatingAdmissionPolicy (CEL) and Pod Security
-    Admission natively inside kube-apiserver.
+    OpenShift runs ValidatingAdmissionPolicy (CEL) and Pod Security Admission
+    (warn/audit synced by default; opt-in enforce per namespace) natively inside
+    kube-apiserver.
   products: >-
     RHACM distributes policies consistently across fleets; RHACS adds CVE,
     signature and runtime-aware admission gates.

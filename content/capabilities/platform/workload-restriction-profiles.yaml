@@ -34,4 +34,5 @@ solution_layers:
     staging, review generated profiles, and promote them into production via GitOps.
   platform: >-
     OpenShift Security Profiles Operator (included operator) records, validates, and distributes custom
-    seccomp and SELinux profiles alongside native Pod Security Admission enforcement.
+    seccomp and SELinux profiles alongside built-in Pod Security Admission (warn/audit synced by default; opt-in
+    enforce per namespace).

@@ -7,7 +7,7 @@ summary: >-
   fully on-premises or in sovereign clouds.
 upstream:
   - Keycloak
-docs: https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/latest
+docs: https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/
 sku:
   offerings:
     - Red Hat build of Keycloak (Red Hat Application Foundations)

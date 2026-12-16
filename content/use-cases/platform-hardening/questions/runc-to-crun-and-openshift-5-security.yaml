@@ -13,7 +13,6 @@ capabilities:
   - post-quantum-key-exchange
   - tls-policy
   - workload-privilege-guardrails
-  - trusted-sources
   - signature-verification-at-admission
 intent: whats-new
 why_they_ask: >-

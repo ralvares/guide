@@ -110,7 +110,7 @@
   hub: runtime-threat-detection
   relation: intersects
   resolution: process
-  resolution_note: "Automated monitoring and session control for corporate remote access run in external VPN, ZTNA, and bastion infrastructure; cluster node mTLS and workload SPIFFE cover in-cluster paths only."
+  resolution_note: "Automated monitoring and session control for corporate remote access run in external VPN, ZTNA, and bastion infrastructure; OpenShift API audit logging and OAuth token timeouts cover cluster API/console sessions only."
 - key: "AC-17(2)"
   title: "Remote Access | Protection of Confidentiality and Integrity Using Encryption"
   hub: secrets-and-cryptography
@@ -850,7 +850,7 @@
   hub: secrets-and-cryptography
   relation: subset
   resolution: via-product
-  resolution_note: "Automated Compliance Operator checks verify opt-in etcd encryption for Kubernetes Secrets only; encrypting databases, persistent volumes, object storage, and non-OpenShift data at rest requires storage/KMS controls and customer processes."
+  resolution_note: "Automated Compliance Operator checks verify opt-in etcd encryption for Kubernetes Secrets, ConfigMaps, Routes, and OAuth tokens in etcd only; encrypting databases, persistent volumes, object storage, and non-OpenShift data at rest requires storage/KMS controls and customer processes."
 - key: "SC-28(1)"
   title: "Protection of Information at Rest | Cryptographic Protection"
   hub: secrets-and-cryptography

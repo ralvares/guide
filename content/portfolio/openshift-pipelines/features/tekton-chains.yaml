@@ -8,6 +8,6 @@ stages:
   - evidence
 maturity: ga
 since: '1.12'
-docs: https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/latest
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/
 owner: ralvares
 status: draft

@@ -35,6 +35,7 @@ question_order:
   - isolate-shared-gpus-between-teams
   - prepare-for-eu-ai-act-and-ai-limits
 gaps:
+  - sovereign-cloud-hosting
   - llm-prompt-injection-advanced
   - confidential-tee-hardware-limits
 labs:

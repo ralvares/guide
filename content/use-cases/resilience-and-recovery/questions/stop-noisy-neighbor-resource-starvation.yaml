@@ -9,6 +9,7 @@ answer: >-
   trapped inside one small budget.
 capabilities:
   - workload-availability-and-quotas
+  - dedicated-compute-pools
 intent: how-it-works
 why_they_ask: >-
   Multi-tenant teams worry that one runaway pod or resource-exhaustion attack

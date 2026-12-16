@@ -20,6 +20,7 @@ featured_for:
   - healthcare
 gaps:
   - external-vault-hsm
+  - git-secret-scanning
 labs:
   - managing-secrets-right-way
   - external-secrets-operator-declarative

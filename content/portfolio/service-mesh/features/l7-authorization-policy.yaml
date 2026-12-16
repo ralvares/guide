@@ -7,6 +7,6 @@ stages:
   - runtime
 maturity: ga
 since: '3.0'
-docs: https://docs.redhat.com/en/documentation/red_hat_openshift_service_mesh/latest
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_service_mesh/
 owner: ralvares
 status: draft

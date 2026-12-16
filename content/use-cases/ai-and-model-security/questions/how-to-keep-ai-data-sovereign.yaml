@@ -9,6 +9,7 @@ answer: >-
   registry (such as optional Red Hat Quay) let teams host and fine-tune open models so prompts, RAG documents,
   and weights remain inside your jurisdiction when backed by those egress and hosting controls.
 capabilities:
+  - egress-control
   - sovereign-governance-and-portability
   - disconnected-airgapped-operations
   - sovereign-telemetry-and-logging

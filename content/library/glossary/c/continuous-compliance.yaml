@@ -2,7 +2,6 @@
 term: Continuous Compliance
 aliases:
   - continuous monitoring
-  - point-in-time audit
 definition: Checking technical security baselines automatically on a recurring schedule instead of scrambling
   once a year before an auditor visits, so configuration drift is caught and fixed in hours rather than
   months.

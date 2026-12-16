@@ -18,7 +18,8 @@ outcomes:
   effort: Cluster-wide Image configuration and native CEL ValidatingAdmissionPolicy, with optional RHACS registry policies across clusters.
   money: Enforced natively without third-party proxy appliances.
 mitigates:
-  - T1525
+  - T1204.003
+  - T1610
 labs:
   - trusted-sources-allowed-registries
 owner: ralvares

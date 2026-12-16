@@ -119,7 +119,7 @@ objections:
       customer-held keys (HYOK), zero foreign SaaS control planes, operational
       autonomy, and a proven exit path — OpenShift runs identically on-prem, in
       local sovereign clouds, or air-gapped.
-  - they_say: Can Red Hat certify us as "sovereign" under EU SEAL or national law?
+  - they_say: Can Red Hat certify us as 'sovereign' under EU SEAL or national law?
     audiences:
       - risk-compliance
       - ciso

@@ -37,9 +37,9 @@ status: draft
 delivery_mode: platform
 solution_layers:
   architecture: >-
-    Decide whether you need node-to-node transport encryption (IPsec across all
-    pod/VM traffic) or identity-aware service-to-service mTLS + L7 Zero Trust
-    authorization.
+    Decide whether you need node-to-node transport encryption (inter-node IPsec
+    across pod/VM traffic crossing nodes — not same-node pod-to-pod flows) or
+    identity-aware service-to-service mTLS + L7 Zero Trust authorization.
   platform: >-
     OpenShift enforces cluster-wide TLS Security Profiles on ingress and API servers; OVN-Kubernetes IPsec
     (opt-in cluster configuration) encrypts east-west node traffic transparently, and OpenShift Service Mesh

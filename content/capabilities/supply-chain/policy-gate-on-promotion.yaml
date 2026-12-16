@@ -18,7 +18,8 @@ outcomes:
   effort: Declarative Rego policies evaluated automatically in CI/CD.
   money: Automates release compliance sign-off.
 mitigates:
-  - T1612
+  - T1525
+  - T1204.003
 tags:
   - supply-chain
   - compliance

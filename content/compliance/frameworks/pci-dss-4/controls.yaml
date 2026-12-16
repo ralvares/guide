@@ -26,7 +26,7 @@
   hub: secrets-and-cryptography
   relation: subset
   resolution: process
-  resolution_note: "Protecting stored Primary Account Numbers (PAN) via truncation, tokenization, or payment-database encryption is application/database-owned; OpenShift opt-in etcd encryption covers Kubernetes Secrets at rest only."
+  resolution_note: "Protecting stored Primary Account Numbers (PAN) via truncation, tokenization, or payment-database encryption is application/database-owned; OpenShift opt-in etcd encryption covers Kubernetes Secrets, ConfigMaps, Routes, and OAuth tokens in etcd only (not application databases, persistent volumes, or PAN stores)."
 - key: "3.6"
   title: Cryptographic key lifecycle and KMS/HSM protection
   hub: secrets-and-cryptography

@@ -1,17 +1,20 @@
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildData } from './build-data.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
 function safeBuild() {
-  try {
-    buildData();
-  } catch (err) {
-    console.error(`[dev] build:data failed: ${err.message}`);
+  const res = spawnSync(process.execPath, [path.join(__dirname, 'build-data.mjs')], {
+    cwd: ROOT,
+    stdio: 'inherit',
+  });
+  if (res.error) {
+    console.error(`[dev] build:data failed: ${res.error.message}`);
+  } else if (res.status !== 0) {
+    console.error(`[dev] build:data exited with code ${res.status}`);
   }
 }
 

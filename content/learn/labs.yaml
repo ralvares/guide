@@ -157,8 +157,8 @@
         EOF
       expect: All unapproved inbound traffic to pods in the namespace is now blocked.
     - title: Verify unauthorized traffic is blocked
-      why: Prove segmentation works instead of assuming it does.
-      command: oc exec client-pod -- curl -m 3 http://backend-svc:8080
+      why: Prove segmentation works instead of assuming it does (using an existing client pod and backend service in the namespace).
+      command: oc exec <client-pod> -- curl -m 3 http://<backend-svc>:8080
       expect: Connection times out cleanly.
     - title: Inspect active NetworkPolicies in the namespace
       why: Verify the default-deny policy is active before adding minimal allow rules for authorized frontend labels.
@@ -188,11 +188,12 @@
     - title: Mount the Secret as a read-only tmpfs volume
       why: Mounted files avoid accidental leaks in crash dumps or `env` output.
       command: >-
+        oc create deployment demo-app --image=registry.access.redhat.com/ubi9/ubi-minimal -- sleep 300 &&
         oc set volume deployment/demo-app --add --name=creds --mount-path=/etc/creds
         --secret-name=app-db-creds --read-only
       expect: The app reads `/etc/creds/password` from memory without writing plaintext to disk.
     - title: Verify RBAC restricts Secret reads
-      why: Least privilege ensures developers cannot read production secrets unnecessarily.
+      why: Least privilege ensures developers cannot read production secrets unnecessarily (impersonation with `--as` requires `cluster-admin` or `impersonate` RBAC).
       command: oc auth can-i get secrets --as=system:serviceaccount:default:default
       expect: Returns `no` for standard unprivileged service accounts.
 - key: trusted-sources-allowed-registries
@@ -215,14 +216,18 @@
       command: oc get image.config.openshift.io/cluster -o yaml
       expect: Shows `spec.registrySources` (or empty if unrestricted).
     - title: Block unapproved public registries safely (without breaking Red Hat system pulls)
-      why: Eliminates shadow pulls from unverified public registries like Docker Hub without risking cluster operator pulls from `quay.io` or `registry.redhat.io`.
+      why: >-
+        Eliminates shadow pulls from unverified public registries like Docker Hub without risking cluster
+        operator pulls from `quay.io` or `registry.redhat.io`. Requires `cluster-admin` and triggers a node
+        Machine Config rollout — run in a sandbox or non-production cluster only, note that `blockedRegistries`
+        is mutually exclusive with `allowedRegistries`, and revert the patch after completing the lab.
       command: >-
         oc patch image.config.openshift.io/cluster --type=merge -p
         '{"spec":{"registrySources":{"blockedRegistries":["docker.io"]}}}'
-      expect: Machine Config Operator updates container runtime policy across nodes cleanly.
+      expect: Machine Config Operator updates container runtime policy across nodes cleanly (wait for `oc get mcp` to report `UPDATED=True` and `UPDATING=False`).
     - title: Test pulling from an unapproved registry
-      why: Confirm the guardrail blocks unauthorized images immediately.
-      command: oc run blocked-test --image=docker.io/library/alpine -- sleep 60
+      why: After confirming the MCO rollout completed with `oc get mcp`, verify the guardrail blocks unauthorized images and inspect pod events.
+      command: oc run blocked-test --image=docker.io/library/alpine -- sleep 60 && sleep 10 && oc describe pod blocked-test | tail -n 15
       expect: Pod fails with `ImagePullBackOff` citing blocked registry policy.
 - key: audit-forensics-who-did-what
   title: Logs Don't Lie – Tracing Who Did What (Audit Forensics)
@@ -331,8 +336,11 @@
       command: oc get ingresscontroller default -n openshift-ingress-operator -o jsonpath='{.spec.tlsSecurityProfile}'; echo ""
       expect: Displays `Intermediate`, `Modern` or custom TLS profile (empty output = default Intermediate TLS 1.2+ profile).
     - title: Create a re-encrypt TLS Route with HTTP→HTTPS redirect
-      why: Re-encrypt protects traffic both outside the cluster and internally to the pod (uses OpenShift service-ca by default; pass --dest-ca-cert for custom backend CAs).
-      command: oc create route reencrypt secure-app --service=demo-svc --insecure-policy=Redirect
+      why: >-
+        Re-encrypt protects traffic both outside the cluster and internally to the pod (`<tls-service-name>`
+        must already exist and serve HTTPS via OpenShift service-ca by default, or pass `--dest-ca-cert` for
+        custom backend CAs).
+      command: oc create route reencrypt secure-app --service=<tls-service-name> --insecure-policy=Redirect
       expect: Plain HTTP requests automatically redirect to HTTPS.
     - title: Verify TLS version and certificate
       why: Confirm weak protocols (TLS 1.0/1.1) are rejected.
@@ -389,9 +397,9 @@
       command: oc create rolebinding support-logs --role=log-reader --group=app-support
       expect: RoleBinding links the SSO group to the narrow role.
     - title: Prove Secret access is denied
-      why: Verify negative test cases, not just positive ones.
+      why: Verify negative test cases, not just positive ones (impersonation with `--as` requires `cluster-admin` or `impersonate` RBAC).
       command: oc auth can-i get secrets --as=alice --as-group=app-support
-      expect: Outputs no while oc auth can-i get pods/log --as=alice --as-group=app-support outputs yes.
+      expect: Outputs `no` while `oc auth can-i get pods --subresource=log --as=alice --as-group=app-support` outputs `yes`.
 - key: workload-hardening-scc-seccomp-selinux
   title: Putting Guardrails to Work – Workload Hardening (Custom SCC, Seccomp, SELinux)
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
@@ -444,7 +452,9 @@
     recognize and allow only authorized calls.
   steps:
     - title: Label egress-capable worker nodes
-      why: Designates which nodes host the deterministic outbound IP addresses.
+      why: >-
+        Designates which nodes host the deterministic outbound IP addresses (requires `cluster-admin` to label
+        nodes; revert after testing with `oc label nodes <node-name> k8s.ovn.org/egress-assignable-`).
       command: oc label nodes <node-name> k8s.ovn.org/egress-assignable=""
       expect: Node is marked ready to host EgressIPs.
     - title: Inspect active EgressIP assignments
@@ -453,7 +463,7 @@
       expect: Shows the assigned IP mapped to the target namespace.
     - title: Verify outbound source IP from a test pod
       why: Confirms external firewalls see the dedicated namespace IP rather than random node IPs.
-      command: oc exec -n <namespace> test-pod -- curl -s https://ifconfig.me
+      command: oc exec -n <namespace> <test-pod> -- curl -s https://ifconfig.me
       expect: Returns the exact configured EgressIP.
 - key: three-tier-admin-baseline-network-policy
   title: The Three Tiers – Admin vs Developer vs Baseline NetworkPolicy
@@ -511,11 +521,11 @@
       expect: Lists active outbound allow/deny rules.
     - title: Test an allowed destination
       why: Verify legitimate APIs and local registries remain reachable.
-      command: oc exec test-pod -- curl -I -m 3 https://access.redhat.com
+      command: oc exec -n <namespace> <test-pod> -- curl -I -m 3 https://access.redhat.com
       expect: Returns an HTTP response code.
     - title: Test a blocked outbound destination
       why: Prove data exfiltration or rogue command-and-control domains are dropped.
-      command: oc exec test-pod -- curl -I -m 3 https://example.org
+      command: oc exec -n <namespace> <test-pod> -- curl -I -m 3 https://example.org
       expect: Connection is refused or times out cleanly.
 - key: vlan-dedicated-nodes-multus
   title: Wired for Trust – Binding VLAN Networks to Dedicated Nodes (Multus)
@@ -691,7 +701,7 @@
       expect: RHACS → Risk → select deployment → Process Discovery shows the deployment's approved process baseline.
     - title: Trigger a safe shell-exec test in a sandbox pod
       why: Verify real-time detection and optional pod isolation/SIEM alert.
-      command: oc run test-shell --image=registry.access.redhat.com/ubi9/ubi-minimal -- sleep 300 && oc wait --for=condition=Ready pod/test-shell --timeout=60s && oc exec test-shell -- /bin/sh -c "whoami"
+      command: oc run test-shell --image=registry.access.redhat.com/ubi9/ubi-minimal -- sleep 300 && oc wait --for=condition=Ready pod/test-shell --timeout=60s && oc exec test-shell -- /bin/sh -c "id"
       expect: RHACS flags an interactive shell or unexpected process violation within seconds.
 - key: compliance-operator-tailoring-profile
   title: Meaningful Compliance – Tailoring a Profile
@@ -892,7 +902,9 @@
     every time someone walks in.
   steps:
     - title: Create a ValidatingAdmissionPolicy with a CEL expression
-      why: Runs natively inside kube-apiserver with millisecond latency and zero webhook downtime risk.
+      why: >-
+        Runs natively inside kube-apiserver with millisecond latency and zero webhook downtime risk
+        (`ValidatingAdmissionPolicy` is cluster-scoped and requires `cluster-admin`).
       command: |-
         oc apply -f - <<EOF
         apiVersion: admissionregistration.k8s.io/v1
@@ -913,7 +925,10 @@
         EOF
       expect: Policy is registered directly inside the API server.
     - title: Bind the policy in Deny mode to your test namespace
-      why: A ValidatingAdmissionPolicyBinding activates the rule (use `Warn` during rollout, then `Deny` for enforcement).
+      why: >-
+        A ValidatingAdmissionPolicyBinding activates the rule (use `Warn` during rollout, then `Deny` for
+        enforcement). Create or switch to a fresh sandbox project first (`oc new-project lab-vap`) so you do
+        not enforce `Deny` on an active namespace.
       command: |-
         oc apply -f - <<EOF
         apiVersion: admissionregistration.k8s.io/v1
@@ -932,7 +947,9 @@
     - title: Test creating a Deployment without the label
       why: Confirm instant in-process rejection with a helpful developer error message.
       command: oc create deployment bad-deploy --image=registry.access.redhat.com/ubi9/ubi-minimal
-      expect: API server immediately rejects with `Every Deployment must include a team label.`
+      expect: >-
+        API server immediately rejects with `Every Deployment must include a team label.` Clean up afterwards
+        with `oc delete validatingadmissionpolicybinding require-team-label-binding && oc delete validatingadmissionpolicy require-team-label`.
 - key: vpa-and-quotas-availability
   title: Protect Availability – Vertical Pod Autoscaler (VPA) & Quotas
   level: basic

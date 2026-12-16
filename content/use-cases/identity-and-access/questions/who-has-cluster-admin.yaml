@@ -12,6 +12,8 @@ answer: >-
   account across all clusters.
 capabilities:
   - privilege-review
+  - native-admission-guardrails
+  - declarative-rebuild
 intent: how-to-prove
 why_they_ask: >-
   Standing cluster-admin privileges tend to accumulate quietly during early rollouts and emergency

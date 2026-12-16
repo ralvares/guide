@@ -24,7 +24,6 @@ outcomes:
   money: Eliminates manual signing key rotation and HSM key-management overhead.
 mitigates:
   - T1525
-  - T1612
 labs:
   - shift-left-cicd-scanning-signing
 tags:

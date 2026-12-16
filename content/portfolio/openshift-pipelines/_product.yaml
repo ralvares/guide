@@ -8,7 +8,7 @@ summary: >-
 upstream:
   - Tekton
   - Tekton Chains
-docs: https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/latest
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/
 sku:
   offerings:
     - Included with Red Hat OpenShift Container Platform

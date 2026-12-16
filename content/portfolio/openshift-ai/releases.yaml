@@ -8,7 +8,7 @@ releases:
     headline: "OpenShell kernel-level AI agent sandboxing (Dev Preview), Confidential GPU inference (Tech Preview), MCP Gateway with Red Hat Connectivity Link (Kuadrant) (Tech Preview), TrustyAI Guardrails + Llama Stack (Tech Preview), and OCI ModelCar sovereign serving."
     summary: >
       Red Hat OpenShift AI 3.5 makes agentic AI and sovereign LLM hosting genuinely enterprise-safe:
-      it introduces OpenShell kernel-level agent sandboxing (built with NVIDIA as part of the Open
+      it introduces OpenShell kernel-level agent sandboxing (Developer Preview, built with NVIDIA as part of the Open
       Agent Safety Platform) to contain autonomous AI coding/tool agents at the OS kernel boundary,
       advances hardware-backed Confidential GPU memory encryption (Technology Preview on supported
       TEE hardware), secures Model Context Protocol (MCP) gateways with Red Hat Connectivity Link (Kuadrant)
@@ -25,7 +25,7 @@ releases:
           OpenShell (agent tool/secret exoskeleton) with OpenShift Sandboxed Containers (Kata VM kernel
           isolation) adds minimal latency overhead while stopping indirect prompt injections from
           stealing keys.
-        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/release_notes/index
       - title: "Confidential GPU & Confidential Containers Inference (Technology Preview)"
         kind: tech-preview
         what_changed: >
@@ -37,7 +37,7 @@ releases:
           Lets regulated European banking, healthcare, and public-sector teams evaluate in-memory
           protection for sensitive AI workloads on supported confidential hardware without committing
           prematurely to production SLAs.
-        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/release_notes/index
       - title: "MCP Gateway Security (Red Hat Connectivity Link / Kuadrant) & TrustyAI Guardrails"
         kind: tech-preview
         what_changed: >
@@ -47,7 +47,7 @@ releases:
         why_it_matters: >
           Prevents unauthenticated AI tool exposure ("NeighborJack"-style MCP risks) and delivers
           auditable technical controls for EU AI Act high-risk system safety.
-        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/release_notes/index
       - title: "OCI ModelCar Distribution for Sovereign & Disconnected AI"
         kind: enhanced
         what_changed: >
@@ -57,5 +57,5 @@ releases:
         why_it_matters: >
           Solves sovereign AI provenance: run approved models strictly inside national or on-premises
           boundaries with zero public internet HuggingFace dependencies.
-        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest/html/release_notes/index
-    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/latest/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/release_notes/index
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/release_notes/index

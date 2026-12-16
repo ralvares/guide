@@ -1,10 +1,6 @@
 # yaml-language-server: $schema=../../../../schemas/term.schema.json
 term: OpenShift Security vs. DIY Upstream Kubernetes
-definition: "Upstream Kubernetes ships as a flexible toolkit with permissive
-  defaults (root containers allowed, no built-in image registry, manual OS
-  patching). OpenShift ships secure-by-default: non-root SCCs, SELinux,
-  immutable RHCOS, built-in OAuth/OIDC, TLS profiles, and 16 included security
-  operators supported by Red Hat."
+definition: "Upstream Kubernetes ships as a flexible toolkit with permissive defaults (root containers allowed, no built-in image registry, manual OS patching). OpenShift ships secure-by-default with non-root SCCs, SELinux, immutable RHCOS, built-in OAuth/OIDC, and TLS profiles — plus 16 opt-in Red Hat-supported security and platform operators included at no extra SKU."
 analogy: Upstream Kubernetes is buying car parts in crates and wiring the
   airbags yourself; OpenShift is a crash-tested car rolling off the factory
   floor with seatbelts, airbags, and ABS already installed and warrantied.

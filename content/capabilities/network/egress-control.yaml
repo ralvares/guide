@@ -17,6 +17,8 @@ outcomes:
   metric: Percentage of namespaces with enforced egress policies and mapped EgressIPs.
   effort: Declarative EgressFirewall, ANP egress and EgressIP objects.
   money: Integrates cleanly with existing enterprise perimeter firewalls.
+gaps:
+  - perimeter-waf-ids
 labs:
   - outbound-identity-egress-ip
   - network-policy-egress-verification

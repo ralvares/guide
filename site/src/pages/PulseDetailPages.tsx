@@ -213,12 +213,19 @@ export function NewsPage() {
                       </CardTitle>
                       <CardBody>
                         {blocks.length > 0 ? (
-                          blocks.map((b) => (
-                            <div key={b.audience.id}>
-                              <strong>{b.audience.name}:</strong>{' '}
-                              {b.overrideText ?? b.defaultAnswer ?? b.outcomes?.map((o) => o.risk).join(' ')}
-                            </div>
-                          ))
+                          blocks.map((b) => {
+                            const mdText = b.overrideText ?? b.defaultAnswer;
+                            return (
+                              <div key={b.audience.id}>
+                                <strong>{b.audience.name}:</strong>{' '}
+                                {mdText ? (
+                                  <MarkdownText text={mdText} />
+                                ) : (
+                                  b.outcomes?.map((o) => o.risk).join(' ')
+                                )}
+                              </div>
+                            );
+                          })
                         ) : (
                           <MarkdownText text={q.answer} />
                         )}
@@ -526,7 +533,7 @@ export function TopicPage() {
                   <Link to={buildHref(`/track/${q.track}`, { q: q.slug })}>
                     <strong>{q.text}</strong>
                   </Link>
-                  <p>{q.answer}</p>
+                  <MarkdownText text={q.answer} />
                 </ListItem>
               ))}
             </List>

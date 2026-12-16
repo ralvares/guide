@@ -20,8 +20,6 @@ outcomes:
   money: Replaces manual spreadsheet inventories and redundant cluster discovery scripts.
 gaps:
   - external-cmdb-cspm
-mitigates:
-  - T1613
 labs:
   - threat-modeling-control-mapping
 owner: ralvares

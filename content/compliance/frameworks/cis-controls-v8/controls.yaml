@@ -752,7 +752,7 @@
   hub: supply-chain-integrity
   relation: intersects
   resolution: process
-  resolution_note: "Application-developer reuse of vetted custom code modules is an engineering SDLC process complemented by optional Red Hat Trusted Libraries and Conforma."
+  resolution_note: "Application-developer reuse of vetted custom code modules is an engineering SDLC process complemented by optional Red Hat Trusted Libraries (Technology Preview) and Conforma."
 - key: "16.12"
   title: Run automated static and dynamic code security checks in CI/CD
   hub: supply-chain-integrity
