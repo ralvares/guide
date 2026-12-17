@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import type { BuiltCatalog, BuiltGlossary, BuiltMeta } from '../types/generated';
 import { loadCatalog, loadGlossary, loadMeta, SUPPORTED_SCHEMA_VERSION } from './data';
@@ -71,6 +71,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const audiences = audParam !== null ? audParam.split(',').filter(Boolean) : stored.audiences;
     return { segment, region, audiences };
   });
+  const filtersRef = useRef<FilterState>(filters);
+  filtersRef.current = filters;
 
   // Load initial meta, catalog, and glossary
   useEffect(() => {
@@ -115,6 +117,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         region: hasReg ? (qs.get('region') ?? '') : prev.region,
         audiences: hasAud ? (qs.get('aud') ?? '').split(',').filter(Boolean) : prev.audiences,
       };
+      filtersRef.current = next;
       writeStoredFilters(next);
       return next;
     });
@@ -122,7 +125,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const updateFilters = useCallback(
     (updater: (prev: FilterState) => FilterState) => {
-      const next = updater(filters);
+      const next = updater(filtersRef.current);
+      filtersRef.current = next;
       setFilters(next);
       writeStoredFilters(next);
       const qs = new URLSearchParams(location.search);
@@ -135,7 +139,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const searchStr = qs.toString();
       navigate(`${location.pathname}${searchStr ? `?${searchStr}` : ''}`, { replace: true });
     },
-    [filters, location.pathname, location.search, navigate],
+    [location.pathname, location.search, navigate],
   );
 
   const setSegment = useCallback(

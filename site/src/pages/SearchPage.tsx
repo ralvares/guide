@@ -69,16 +69,33 @@ const ALL_TYPES = [
   'resource',
 ] as const;
 
+function isExactProductMatch(id: string, title: string, qNorm: string): boolean {
+  if (!qNorm || !id.startsWith('product:')) return false;
+  const prodId = id.slice('product:'.length).toLowerCase();
+  if (qNorm === prodId) return true;
+  const shortMatch = /\(([^)]+)\)\s*$/.exec(title);
+  if (!shortMatch) return false;
+  const prodShort = shortMatch[1].trim().toLowerCase();
+  if (qNorm === prodShort) return true;
+  if (/^rh[a-z]{2,}$/.test(prodShort) && qNorm === prodShort.slice(2)) return true;
+  return false;
+}
+
 let cachedIndexPromise: Promise<MiniSearch<SearchDoc>> | null = null;
 
 function getSearchIndex(): Promise<MiniSearch<SearchDoc>> {
   if (!cachedIndexPromise) {
-    cachedIndexPromise = loadSearchIndexJson().then((raw) =>
-      MiniSearch.loadJSON<SearchDoc>(JSON.stringify(raw), {
-        fields: ['title', 'aliases', 'tags', 'text'],
-        storeFields: ['title', 'type', 'route', 'official_url', 'segments', 'text'],
-      }),
-    );
+    cachedIndexPromise = loadSearchIndexJson()
+      .then((raw) =>
+        MiniSearch.loadJSON<SearchDoc>(JSON.stringify(raw), {
+          fields: ['title', 'aliases', 'tags', 'text'],
+          storeFields: ['title', 'type', 'route', 'official_url', 'segments', 'text'],
+        }),
+      )
+      .catch((err) => {
+        cachedIndexPromise = null;
+        throw err;
+      });
   }
   return cachedIndexPromise;
 }
@@ -119,20 +136,26 @@ export function SearchPage() {
   const results = useMemo<SearchDoc[]>(() => {
     if (!index || !queryParam.trim()) return [];
     const effSeg = isEffectiveSegment(filters.segment) ? filters.segment : '';
+    const qNorm = queryParam.trim().toLowerCase();
+    const boostDocument = (id: unknown, _term: string, stored?: Record<string, unknown>) => {
+      const strId = String(id);
+      if (stored?.type === 'product' && strId.startsWith('product:')) {
+        if (isExactProductMatch(strId, String(stored.title ?? ''), qNorm)) return 2.5;
+        return 1.25;
+      }
+      if (stored?.type === 'regulation' || stored?.type === 'track') return 1.15;
+      if (effSeg && stored?.type === 'question') {
+        const segs = String(stored.segments ?? '').split(',').filter(Boolean);
+        if (segs.includes(effSeg)) return 1.5;
+      }
+      return 1;
+    };
     const hits = index.search(queryParam.trim(), {
       boost: { title: 4, aliases: 5, tags: 2, text: 1 },
       prefix: (term) => term.length >= 3,
       fuzzy: (term) => (term.length <= 4 ? false : 0.2),
       combineWith: 'AND',
-      boostDocument: (id, _term, stored) => {
-        if (stored?.type === 'product' && String(id).startsWith('product:')) return 1.25;
-        if (stored?.type === 'regulation' || stored?.type === 'track') return 1.15;
-        if (effSeg && stored?.type === 'question') {
-          const segs = String(stored.segments ?? '').split(',').filter(Boolean);
-          if (segs.includes(effSeg)) return 1.5;
-        }
-        return 1;
-      },
+      boostDocument,
     }) as unknown as SearchDoc[];
     // Fallback to OR only when AND returns zero hits for multi-word queries
     const finalHits =
@@ -142,6 +165,7 @@ export function SearchPage() {
             boost: { title: 4, aliases: 5, tags: 2, text: 1 },
             prefix: (term) => term.length >= 3,
             fuzzy: (term) => (term.length <= 4 ? false : 0.2),
+            boostDocument,
           }) as unknown as SearchDoc[]);
     return finalHits.filter((h) => selectedTypes.has(h.type));
   }, [index, queryParam, filters.segment, selectedTypes]);
@@ -171,8 +195,12 @@ export function SearchPage() {
   const newsGroup = results.filter((r) => r.type === 'news' || r.type === 'cve');
   const otherGroup = results.filter((r) => ['track', 'topic', 'term', 'resource'].includes(r.type));
   const topScore = results[0]?.score ?? 0;
+  const qNorm = queryParam.trim().toLowerCase();
+  const hasExactProductMatch = productsGroup.some((p) => isExactProductMatch(p.id, p.title, qNorm));
   const bestControl =
-    controlsGroup[0] && controlsGroup[0].score >= topScore * 0.65 ? controlsGroup[0] : undefined;
+    !hasExactProductMatch && controlsGroup[0] && controlsGroup[0].score >= topScore * 0.65
+      ? controlsGroup[0]
+      : undefined;
 
   const snippet = (txt: string, max = 220) => (txt.length > max ? `${txt.slice(0, max).trim()}…` : txt);
 

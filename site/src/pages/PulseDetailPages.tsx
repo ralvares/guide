@@ -44,6 +44,7 @@ export function NewsPage() {
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setError(null);
     loadNewsPage(id)
       .then((d) => {
         if (active) {
@@ -146,7 +147,8 @@ export function NewsPage() {
               <MarkdownText text={news.what_happened} />
               <MarkdownText text={news.why_customers_care} />
             <div className="spk-callout">
-              <strong>{strings.today.sayPrefix}</strong> {news.talk_track_30s}
+              <strong>{strings.today.sayPrefix}</strong>{' '}
+              <MarkdownText text={news.talk_track_30s} highlightGlossary={false} />
             </div>
             </CardBody>
           </Card>
@@ -355,6 +357,7 @@ export function CvePage() {
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setError(null);
     loadCvePage(cveId)
       .then((d) => {
         if (active) {
@@ -459,6 +462,7 @@ export function TopicPage() {
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setError(null);
     loadTopicPage(id)
       .then((d) => {
         if (active) {
@@ -551,7 +555,7 @@ export function TopicPage() {
                   <Link to={buildHref(`/capability/${c.id}`)}>
                     <strong>{c.name}</strong>
                   </Link>
-                  : {c.concept}
+                  <MarkdownText text={c.concept} />
                 </ListItem>
               ))}
             </List>
@@ -569,7 +573,8 @@ export function TopicPage() {
                   <Link to={buildHref(`/news/${n.id}`)}>
                     <strong>{n.title}</strong>
                   </Link>{' '}
-                  ({n.date}) — {n.talk_track_30s}
+                  ({n.date})
+                  <MarkdownText text={n.talk_track_30s} highlightGlossary={false} />
                 </ListItem>
               ))}
             </List>

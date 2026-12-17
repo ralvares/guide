@@ -115,4 +115,8 @@ question_order:
   - stop-containers-running-as-root
   - strong-tls-and-audit-logs
   - native-admission-policies-without-webhooks
+  - restrict-syscalls-selinux
+  - notice-file-changes-node
+  - how-fast-platform-fixes
+  - runc-to-crun-and-openshift-5-security
 category: protect-and-isolate

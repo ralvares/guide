@@ -66,6 +66,23 @@ function writeYamlFile(relPath, schemaRel, data) {
   return relPath;
 }
 
+function resolveTrackSlug(trackName) {
+  const useCasesDir = path.join(ROOT, 'content', 'use-cases');
+  if (fs.existsSync(useCasesDir)) {
+    const entries = fs.readdirSync(useCasesDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
+    for (const entry of entries) {
+      if (!entry.isDirectory()) continue;
+      const trackFile = path.join(useCasesDir, entry.name, '_track.yaml');
+      if (!fs.existsSync(trackFile)) continue;
+      const parsed = parseStrictYaml(trackFile);
+      if (parsed.data && parsed.data.name === trackName) {
+        return entry.name;
+      }
+    }
+  }
+  return slugify(trackName);
+}
+
 async function handleFromIssue(issueNum, owner) {
   const jsonText = execFileSync('gh', ['issue', 'view', String(issueNum), '--json', 'body,title'], {
     cwd: ROOT,
@@ -80,7 +97,7 @@ async function handleFromIssue(issueNum, owner) {
   const questionText = getSection("The question, in the customer's words") || issue.title;
   const trackName = getSection('Track') || 'Vulnerability Management';
   const answerText = getSection('Suggested answer \\(optional\\)') || '[DRAFT] Add grounded 1-3 sentence answer.';
-  const trackSlug = slugify(trackName);
+  const trackSlug = resolveTrackSlug(trackName);
   const qSlug = slugify(questionText).split('-').slice(0, 6).join('-') || `issue-${issueNum}`;
   const defaultCap = firstExistingId(path.join(ROOT, 'content', 'capabilities')) || 'risk-based-prioritization';
 

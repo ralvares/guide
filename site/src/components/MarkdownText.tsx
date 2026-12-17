@@ -22,7 +22,7 @@ function GlossaryHighlight({ text, entries }: { text: string; entries: TermEntry
   const parts = useMemo(() => {
     if (!text || entries.length === 0) return [text];
     const pattern = entries.map((e) => escapeRegex(e.matchText)).join('|');
-    const re = new RegExp(`\\b(${pattern})\\b`, 'gi');
+    const re = new RegExp(`(?<![A-Za-z0-9_])(${pattern})(?![A-Za-z0-9_])`, 'gi');
     const out: ReactNode[] = [];
     let lastIndex = 0;
     let match: RegExpExecArray | null;

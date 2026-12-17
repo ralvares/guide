@@ -117,5 +117,10 @@ objections:
 owner: ralvares
 status: draft
 question_order:
+  - how-fast-rebuild
+  - backup-restore-apps-data
+  - protect-control-plane-state
+  - know-redeployed-images-clean
+  - prove-resilience-regulator
   - stop-noisy-neighbor-resource-starvation
 category: sovereignty-resilience-ai

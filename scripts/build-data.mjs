@@ -1506,7 +1506,7 @@ export function buildData({
   if (!fixedMeta) {
     for (const prod of [...store.products.values()].sort((a, b) => a.id.localeCompare(b.id))) {
       const strippedShort = /^RH[A-Z]{2,}/i.test(prod.data.short) ? prod.data.short.replace(/^RH/i, '') : '';
-      const aliasParts = [prod.id, prod.data.short, ...(strippedShort ? [strippedShort] : []), prod.data.name];
+      const aliasParts = [prod.id, prod.data.short, ...(strippedShort ? [strippedShort] : [])];
       searchDocs.push({
         id: `product:${prod.id}`,
         type: 'product',

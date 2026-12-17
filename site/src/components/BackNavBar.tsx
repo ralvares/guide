@@ -29,7 +29,8 @@ export function BackNavBar({
           size="sm"
           icon={<ArrowLeftIcon />}
           onClick={() => {
-            if (window.history.length > 1) navigate(-1);
+            const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;
+            if (idx > 0) navigate(-1);
             else navigate(buildHref(parentPath));
           }}
         >

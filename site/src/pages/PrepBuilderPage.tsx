@@ -89,20 +89,6 @@ export function PrepBuilderPage() {
     [catalog],
   );
 
-  if (!catalog) return null;
-
-  const effSeg = isEffectiveSegment(filters.segment) ? filters.segment : '';
-  const segObj = effSeg ? catalog.segments.find((s) => s.id === effSeg) : undefined;
-  const audiencesByGroup = {
-    executive: catalog.audiences.filter((a) => a.group === 'executive'),
-    manager: catalog.audiences.filter((a) => a.group === 'manager'),
-    practitioner: catalog.audiences.filter((a) => a.group === 'practitioner'),
-  };
-
-  const applyPreset = (ids: string[]) => {
-    setAudiences(ids.filter((id) => audienceMap.has(id)));
-  };
-
   // Unique products across selected tracks for live Customer Stack filtering
   const stackProducts = useMemo(() => {
     const map = new Map<string, { id: string; short: string; name: string; tier: string }>();
@@ -123,6 +109,29 @@ export function PrepBuilderPage() {
     const rank: Record<string, number> = { 'core-platform': 0, 'included-operator': 1, 'add-on-product': 2, 'partner-ecosystem': 3 };
     return [...map.values()].sort((a, b) => (rank[a.tier] ?? 9) - (rank[b.tier] ?? 9) || a.short.localeCompare(b.short));
   }, [loadedTracks]);
+
+  const effectiveExcludedProducts = useMemo(() => {
+    const activeIds = new Set(stackProducts.map((p) => p.id));
+    const next = new Set<string>();
+    for (const id of excludedProducts) {
+      if (activeIds.has(id)) next.add(id);
+    }
+    return next;
+  }, [excludedProducts, stackProducts]);
+
+  if (!catalog) return null;
+
+  const effSeg = isEffectiveSegment(filters.segment) ? filters.segment : '';
+  const segObj = effSeg ? catalog.segments.find((s) => s.id === effSeg) : undefined;
+  const audiencesByGroup = {
+    executive: catalog.audiences.filter((a) => a.group === 'executive'),
+    manager: catalog.audiences.filter((a) => a.group === 'manager'),
+    practitioner: catalog.audiences.filter((a) => a.group === 'practitioner'),
+  };
+
+  const applyPreset = (ids: string[]) => {
+    setAudiences(ids.filter((id) => audienceMap.has(id)));
+  };
 
   const toggleExcludedProduct = (prodId: string) => {
     setExcludedProducts((prev) => {
@@ -252,9 +261,12 @@ export function PrepBuilderPage() {
         for (const o of b.objections) lines.push(`- **They say:** "${o.they_say}" → **Reply:** ${o.reply}`);
         lines.push('');
       }
-      if (b.questions.length) {
+      const activeQuestions = b.questions.filter(
+        (q) => q.features.length === 0 || q.features.some((f) => !effectiveExcludedProducts.has(f.product)),
+      );
+      if (activeQuestions.length) {
         lines.push('### Customer Q&A Cheat Sheet');
-        for (const q of b.questions) {
+        for (const q of activeQuestions) {
           lines.push(`- **${q.text}**`);
           if (q.say_it_like_this) lines.push(`  - *Say it like this:* ${q.say_it_like_this}`);
           lines.push(`  - ${q.answer}`);
@@ -561,7 +573,7 @@ export function PrepBuilderPage() {
                           <FlexItem>
                             <Button
                               size="sm"
-                              variant={excludedProducts.size === 0 ? 'primary' : 'secondary'}
+                              variant={effectiveExcludedProducts.size === 0 ? 'primary' : 'secondary'}
                               onClick={() => setExcludedProducts(new Set())}
                             >
                               {strings.trackPage.customerStack.allStack}
@@ -572,13 +584,13 @@ export function PrepBuilderPage() {
                               <Button
                                 size="sm"
                                 variant={
-                                  excludedProducts.size > 0 &&
+                                  effectiveExcludedProducts.size > 0 &&
                                   stackProducts
                                     .filter((p) => p.tier === 'add-on-product' || p.tier === 'partner-ecosystem')
-                                    .every((p) => excludedProducts.has(p.id)) &&
+                                    .every((p) => effectiveExcludedProducts.has(p.id)) &&
                                   stackProducts
                                     .filter((p) => p.tier === 'core-platform' || p.tier === 'included-operator')
-                                    .every((p) => !excludedProducts.has(p.id))
+                                    .every((p) => !effectiveExcludedProducts.has(p.id))
                                     ? 'primary'
                                     : 'secondary'
                                 }
@@ -601,7 +613,7 @@ export function PrepBuilderPage() {
                     </Flex>
                     <LabelGroup numLabels={24}>
                       {stackProducts.map((p) => {
-                        const ex = excludedProducts.has(p.id);
+                        const ex = effectiveExcludedProducts.has(p.id);
                         const color = ex
                           ? 'grey'
                           : p.tier === 'core-platform'
@@ -830,9 +842,9 @@ export function PrepBuilderPage() {
                         {/* 7. Full Customer Q&A Cheat Sheet (filtered live by Customer Stack!) */}
                         {(() => {
                           const activeQuestions = brief.questions.filter(
-                            (q) => q.features.length === 0 || q.features.some((f) => !excludedProducts.has(f.product)),
+                            (q) => q.features.length === 0 || q.features.some((f) => !effectiveExcludedProducts.has(f.product)),
                           );
-                          const activeFeaturesList = brief.features.filter((f) => !excludedProducts.has(f.product));
+                          const activeFeaturesList = brief.features.filter((f) => !effectiveExcludedProducts.has(f.product));
                           return (
                             <>
                               <StackItem>
@@ -874,7 +886,7 @@ export function PrepBuilderPage() {
                                               )}
                                               {q.features.length > 0 && (
                                                 <StackItem>
-                                                  <ProductBreakdown features={q.features} excludedProducts={excludedProducts} />
+                                                  <ProductBreakdown features={q.features} excludedProducts={effectiveExcludedProducts} />
                                                 </StackItem>
                                               )}
                                             </Stack>

@@ -93,6 +93,12 @@ export function TrackPage() {
     let active = true;
     setLoading(true);
     setError(null);
+    setQaFilter('');
+    setDifficultyFilter('');
+    setExcludedProducts(new Set());
+    setActiveTabByQ({});
+    setShowExcludedQuestions(false);
+    setMainTab(searchParams.get('q') ? 2 : 0);
     loadTrackPage(trackId)
       .then((data) => {
         if (active) {
@@ -109,6 +115,7 @@ export function TrackPage() {
     return () => {
       active = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [trackId]);
 
   const audienceMap = useMemo(
@@ -1207,6 +1214,33 @@ export function TrackPage() {
                           <DemoViewer demo={d} />
                         </StackItem>
                       ))
+                    )}
+
+                    {goDeeperLabs.length > 0 && (
+                      <StackItem>
+                        <Card>
+                          <CardTitle>
+                            {strings.labsPage.heading} ({goDeeperLabs.length})
+                          </CardTitle>
+                          <CardBody>
+                            <List>
+                              {goDeeperLabs.map((l) => (
+                                <ListItem key={l.key}>
+                                  <Link to={buildHref(`/lab/${l.key}`)}>
+                                    <strong>{l.title}</strong>
+                                  </Link>{' '}
+                                  <Label isCompact color="blue">
+                                    {strings.enums.level[l.level]}
+                                  </Label>{' '}
+                                  <Label isCompact color={l.lab_status === 'ready' ? 'green' : 'orange'}>
+                                    {strings.enums.labStatus[l.lab_status]}
+                                  </Label>
+                                </ListItem>
+                              ))}
+                            </List>
+                          </CardBody>
+                        </Card>
+                      </StackItem>
                     )}
 
                     {allTrackControls.length > 0 && (

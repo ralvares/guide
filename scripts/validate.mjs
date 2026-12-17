@@ -376,6 +376,11 @@ export function validateRepository({
   for (const rec of store.segments.values()) checkCommon(rec);
   for (const rec of store.audiences.values()) checkCommon(rec);
   for (const rec of store.products.values()) checkCommon(rec);
+  for (const [prodId, rec] of store.releases.entries()) {
+    if (!productIds.has(prodId)) {
+      addError(rec.file, 1, `releases.yaml belongs to unknown product folder "${prodId}" (missing _product.yaml)`);
+    }
+  }
 
   // Features
   for (const rec of store.features.values()) {

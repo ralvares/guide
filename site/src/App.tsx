@@ -117,7 +117,7 @@ function AppMasthead() {
       <MastheadContent>
         <Toolbar isFullHeight isStatic>
           <ToolbarContent>
-            <ToolbarItem>
+            <ToolbarItem className="spk-masthead-nav-item">
               <Nav variant="horizontal" aria-label={strings.nav.label}>
                 <NavList>
                   {navItems.map((item) => {

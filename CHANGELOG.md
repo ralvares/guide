@@ -4,6 +4,18 @@ Living record of implemented architecture, content, skills, and UX milestones.
 
 ---
 
+## 2026-12-17 (v2.3) — 10-Gate Fixed-Point Convergence Skill Standard, Final Rounds 13–15 (0/580 YAML Defects) & Full-Stack UX Polish
+
+- **Permanent 10-Gate Fixed-Point Anti-Infinite-Loop Convergence Protocol in Skill** ([SKILL.md](skills/security-prep-kit/SKILL.md), [AGENTS.md](AGENTS.md)):
+  - Replaced the earlier 6-gate check with a deterministic **10-Gate Fixed-Point Convergence Protocol** (Objective Defect Bar only, Orthogonal Lenses → Blind Hostile Convergence → Immediate Stop at 0 defects, hard 10-round cap, anti-oscillation guard) codifying every hard-won YAML, compliance, technical, URL/slug, MITRE, live-CLI, flashcard, and compiled-JSON rule from Rounds 1–15.
+- **Final YAML Content Fixes (Rounds 13–15 → `0/580` Objective Defects)**:
+  - Updated the sole remaining standalone `ACS` reference in [rules.yaml](imported/compliance-operator/rules.yaml) (`optional RHACS RBAC view.` + `OCP 4.20-5.0` header + recomputed SHA-256 checksum).
+  - Completed `question_order:` across 100% of questions in [resilience-and-recovery/_track.yaml](content/use-cases/resilience-and-recovery/_track.yaml) (putting ransomware rebuild/backup first ahead of VPA noisy-neighbor) and [platform-hardening/_track.yaml](content/use-cases/platform-hardening/_track.yaml) (all 8 questions).
+  - Removed the last remaining `"SLA proof"` / `"prove SLA adherence"` wording in [vulnerability-evidence.yaml](content/capabilities/vulnerability/vulnerability-evidence.yaml) (`SLA-tracking evidence`).
+  - Verified **10/10 Gates PASS — 0 objective defects** across all **580 raw YAML files** and **202 compiled JSON files** (`353` flashcards, `0` `comp:reg:*`, `0` raw Markdown in `search-index.json`, `15` OpenShift-only `automatic` / `231` `via-product` / `291` `process`, `537` blueprints with `0` overlaps).
+- **UI, Search Ranking & Script Reliability Fixes**:
+  - Fixed `ProductDetailPage` tab switching from `?tab=whats-new`, `FlashcardsPage` Space double-flip and `Review missed only` skipping, `PrepBuilderPage` Rules-of-Hooks and Markdown export honoring the Customer Stack filter, `TrackPage` state reset across track navigation + Tab 3 Hands-on Labs section, `GlossaryPage` deep-link scroll/highlight, `BackNavBar` React Router history index, `MarkdownText` glossary matching for terms ending in `)`, `PulseDetailPages` defensive `<MarkdownText>`, stale `error` reset on 11 detail pages, 1280px/375px zero horizontal overflow in [app.css](site/src/styles/app.css), `#1` search ranking for `ocp` and `acs` in [SearchPage.tsx](site/src/pages/SearchPage.tsx)/[build-data.mjs](scripts/build-data.mjs), plus orphan `releases.yaml` validation ([validate.mjs](scripts/validate.mjs)), exact track matching ([new.mjs](scripts/new.mjs)), and child-ID/letter-folder renames ([rename.mjs](scripts/rename.mjs)).
+
 ## 2026-12-16 (v2.2) — Fixed-Point Convergence Audit (Rounds 6–12) Reaching 0 Objective Defects
 
 - **Anti-Infinite-Loop Fixed-Point Convergence Sweep (7 Additional Orthogonal + Blind Rounds, stopping cleanly at 0 objective defects)**:

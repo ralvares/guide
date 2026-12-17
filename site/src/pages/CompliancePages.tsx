@@ -647,6 +647,7 @@ export function FrameworkDetailPage() {
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setError(null);
     loadFrameworkPage(id)
       .then((d) => {
         if (active) {
@@ -773,7 +774,6 @@ export function FrameworkDetailPage() {
 
 export function ControlDetailPage() {
   const { frameworkId = '', key = '' } = useParams();
-  const decodedKey = decodeURIComponent(key);
   const { catalog, buildHref } = useApp();
   const navigate = useNavigate();
   const [fw, setFw] = useState<BuiltFrameworkPage | null>(null);
@@ -783,6 +783,7 @@ export function ControlDetailPage() {
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setError(null);
     loadFrameworkPage(frameworkId)
       .then((d) => {
         if (active) {
@@ -808,7 +809,14 @@ export function ControlDetailPage() {
       </PageSection>
     );
   }
-  const control = fw?.controls.find((c) => c.key === decodedKey);
+  const control = fw?.controls.find((c) => {
+    if (c.key === key) return true;
+    try {
+      return c.key === decodeURIComponent(key);
+    } catch {
+      return false;
+    }
+  });
   if (error || !fw || !control) {
     return (
       <PageSection>
@@ -1003,6 +1011,7 @@ export function RegulationDetailPage() {
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setError(null);
     loadRegulationRegion(region)
       .then((d) => {
         if (active) {

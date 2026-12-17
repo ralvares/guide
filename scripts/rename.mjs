@@ -8,15 +8,21 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const CONTENT_DIR = path.join(ROOT, 'content');
 
-function replaceInValue(val, oldId, newId) {
+function replaceInValue(val, oldId, newId, { rewriteChildPrefix = false, rewriteColonPrefix = false } = {}) {
   let changed = false;
   if (typeof val === 'string') {
     if (val === oldId) return { val: newId, changed: true };
+    if (rewriteChildPrefix && val.startsWith(`${oldId}/`)) {
+      return { val: `${newId}/${val.slice(oldId.length + 1)}`, changed: true };
+    }
+    if (rewriteColonPrefix && val.startsWith(`${oldId}:`)) {
+      return { val: `${newId}:${val.slice(oldId.length + 1)}`, changed: true };
+    }
     return { val, changed: false };
   }
   if (Array.isArray(val)) {
     const out = val.map((item) => {
-      const r = replaceInValue(item, oldId, newId);
+      const r = replaceInValue(item, oldId, newId, { rewriteChildPrefix, rewriteColonPrefix });
       if (r.changed) changed = true;
       return r.val;
     });
@@ -25,9 +31,12 @@ function replaceInValue(val, oldId, newId) {
   if (val && typeof val === 'object') {
     const out = {};
     for (const [k, v] of Object.entries(val)) {
-      const newKey = k === oldId ? newId : k;
+      let newKey = k;
+      if (k === oldId) newKey = newId;
+      else if (rewriteChildPrefix && k.startsWith(`${oldId}/`)) newKey = `${newId}/${k.slice(oldId.length + 1)}`;
+      else if (rewriteColonPrefix && k.startsWith(`${oldId}:`)) newKey = `${newId}:${k.slice(oldId.length + 1)}`;
       if (newKey !== k) changed = true;
-      const r = replaceInValue(v, oldId, newId);
+      const r = replaceInValue(v, oldId, newId, { rewriteChildPrefix, rewriteColonPrefix });
       if (r.changed) changed = true;
       out[newKey] = r.val;
     }
@@ -46,22 +55,46 @@ function main() {
   const files = walkYamlFiles(CONTENT_DIR);
   let movedFile = null;
   let newFilePath = null;
+  let renameKind = 'other';
 
   // Locate matching file for oldId
   for (const full of files) {
     const rel = path.relative(CONTENT_DIR, full).split(path.sep).join('/');
     const base = path.basename(rel, '.yaml');
     let id = base;
-    if (/^portfolio\/([^/]+)\/_product\.yaml$/.test(rel)) id = rel.split('/')[1];
-    else if (/^portfolio\/([^/]+)\/features\/([^/]+)\.yaml$/.test(rel)) id = `${rel.split('/')[1]}/${base}`;
-    else if (/^compliance\/frameworks\/([^/]+)\/_framework\.yaml$/.test(rel)) id = rel.split('/')[2];
-    else if (/^compliance\/regulations\/([^/]+)\/([^/]+)\.yaml$/.test(rel)) id = `${rel.split('/')[2]}/${base}`;
-    else if (/^use-cases\/([^/]+)\/_track\.yaml$/.test(rel)) id = rel.split('/')[1];
-    else if (/^use-cases\/([^/]+)\/questions\/([^/]+)\.yaml$/.test(rel)) id = `${rel.split('/')[1]}/${base}`;
+    let kind = 'other';
+    if (/^portfolio\/([^/]+)\/_product\.yaml$/.test(rel)) {
+      id = rel.split('/')[1];
+      kind = 'product';
+    } else if (/^portfolio\/([^/]+)\/features\/([^/]+)\.yaml$/.test(rel)) {
+      id = `${rel.split('/')[1]}/${base}`;
+      kind = 'feature';
+    } else if (/^compliance\/frameworks\/([^/]+)\/_framework\.yaml$/.test(rel)) {
+      id = rel.split('/')[2];
+      kind = 'framework';
+    } else if (/^compliance\/regulations\/([^/]+)\/([^/]+)\.yaml$/.test(rel)) {
+      id = `${rel.split('/')[2]}/${base}`;
+      kind = 'regulation';
+    } else if (/^use-cases\/([^/]+)\/_track\.yaml$/.test(rel)) {
+      id = rel.split('/')[1];
+      kind = 'track';
+    } else if (/^use-cases\/([^/]+)\/questions\/([^/]+)\.yaml$/.test(rel)) {
+      id = `${rel.split('/')[1]}/${base}`;
+      kind = 'question';
+    } else if (/^library\/glossary\/([^/]+)\/([^/]+)\.yaml$/.test(rel)) {
+      id = base;
+      kind = 'glossary';
+    }
 
     if (id === oldId) {
       movedFile = full;
-      if (oldId.includes('/') && newId.includes('/')) {
+      renameKind = kind;
+      if (kind === 'glossary') {
+        const first = newId[0] ?? '';
+        const newLetter = /[0-9]/.test(first) ? '0-9' : first;
+        newFilePath = path.join(CONTENT_DIR, 'library', 'glossary', newLetter, `${newId}.yaml`);
+        fs.mkdirSync(path.dirname(newFilePath), { recursive: true });
+      } else if (oldId.includes('/') && newId.includes('/')) {
         const [, newSlug] = newId.split('/');
         newFilePath = path.join(path.dirname(full), `${newSlug}.yaml`);
       } else if (base === '_track' || base === '_product' || base === '_framework') {
@@ -87,8 +120,11 @@ function main() {
 
   // Rewrite all references across content/
   let updatedCount = 0;
+  const oldParent = oldId.includes('/') ? oldId.split('/')[0] : '';
   const oldSlug = oldId.includes('/') ? oldId.split('/')[1] : oldId;
   const newSlug = newId.includes('/') ? newId.split('/')[1] : newId;
+  const rewriteChildPrefix = renameKind === 'product' || renameKind === 'track' || renameKind === 'framework';
+  const rewriteColonPrefix = renameKind === 'framework';
 
   for (const full of walkYamlFiles(CONTENT_DIR)) {
     const raw = fs.readFileSync(full, 'utf8');
@@ -96,9 +132,14 @@ function main() {
     const parsed = parseStrictYaml(full, raw);
     if (!parsed.data) continue;
 
-    let { val, changed } = replaceInValue(parsed.data, oldId, newId);
-    // Also update track question_order if a question was renamed
-    if (path.basename(full) === '_track.yaml' && oldId.includes('/') && Array.isArray(val.question_order)) {
+    let { val, changed } = replaceInValue(parsed.data, oldId, newId, { rewriteChildPrefix, rewriteColonPrefix });
+    // Scope track question_order rewrite strictly to the renamed question's own track
+    if (
+      renameKind === 'question' &&
+      path.basename(full) === '_track.yaml' &&
+      path.basename(path.dirname(full)) === oldParent &&
+      Array.isArray(val.question_order)
+    ) {
       const nextOrder = val.question_order.map((s) => (s === oldSlug ? newSlug : s));
       if (JSON.stringify(nextOrder) !== JSON.stringify(val.question_order)) {
         val.question_order = nextOrder;

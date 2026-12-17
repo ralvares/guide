@@ -1,8 +1,8 @@
 # source: https://github.com/ComplianceAsCode/content
-# source_version: Compliance Operator (OCP 4.20-4.22)
+# source_version: Compliance Operator (OCP 4.20-5.0)
 # imported: 2026-12-16
 # license: BSD-3-Clause (ComplianceAsCode)
-# checksum: sha256:c201379a32804ecdd691d1814943479cffe3255dbf056ac58dfb45ca01271d8a
+# checksum: sha256:59ea2b3aa8178aa0cd8f070971d04c34e64b827297eda39bb2e34d0e2d78519f
 - name: ocp4-api-server-api-priority-gate-enabled
   title: Enable API priority and fairness gate on the API server
   severity: medium
@@ -171,4 +171,4 @@
     DISA-STIG:
       - CNTR-OS-000090
   instructions: Inspect clusterrolebindings for cluster-admin or enforce an approved allow-list via Compliance Operator
-    CustomRule and ACS RBAC view.
+    CustomRule and optional RHACS RBAC view.

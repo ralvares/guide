@@ -75,6 +75,7 @@ export function CapabilityDetailPage() {
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setError(null);
     loadCapabilityPage(id)
       .then((d) => {
         if (active) {
@@ -344,9 +345,13 @@ export function ProductDetailPage() {
   const [selectedVersion, setSelectedVersion] = useState<string>(() => searchParams.get('v') ?? '');
   const [expandedQ, setExpandedQ] = useState('');
 
+  const tabParam = searchParams.get('tab');
+  const versionParam = searchParams.get('v') ?? '';
+
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setError(null);
     setActiveTab(searchParams.get('tab') === 'whats-new' ? 4 : 0);
     setSelectedVersion(searchParams.get('v') ?? '');
     setExpandedQ('');
@@ -366,7 +371,15 @@ export function ProductDetailPage() {
     return () => {
       active = false;
     };
-  }, [id, searchParams]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
+
+  useEffect(() => {
+    if (tabParam === 'whats-new') {
+      setActiveTab(4);
+      if (versionParam) setSelectedVersion(versionParam);
+    }
+  }, [tabParam, versionParam]);
 
   if (loading) {
     return (
@@ -828,6 +841,7 @@ export function FeatureDetailPage() {
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setError(null);
     loadProductPage(product)
       .then((d) => {
         if (active) {
@@ -949,6 +963,7 @@ export function DemoDetailPage() {
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setError(null);
     loadDemoPage(id)
       .then((d) => {
         if (active) {
@@ -1026,6 +1041,30 @@ export function GlossaryPage() {
     });
   }, [glossary, termFilter, categoryFilter]);
 
+  useEffect(() => {
+    if (!activeTermId || !glossary) return;
+    const target = glossary.terms.find((t) => t.id === activeTermId);
+    if (!target) return;
+    const q = termFilter.trim().toLowerCase();
+    const hiddenByCategory = Boolean(categoryFilter && target.category !== categoryFilter);
+    const hiddenByQuery = Boolean(
+      q &&
+        !(
+          target.term.toLowerCase().includes(q) ||
+          target.definition.toLowerCase().includes(q) ||
+          (target.analogy ?? '').toLowerCase().includes(q) ||
+          (target.aliases ?? []).some((a) => a.toLowerCase().includes(q))
+        ),
+    );
+    if (hiddenByCategory) setCategoryFilter('');
+    if (hiddenByQuery) setTermFilter('');
+    const timer = window.setTimeout(() => {
+      document.getElementById(`glossary-${activeTermId}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 0);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTermId, glossary]);
+
   if (!glossary) return null;
 
   const categories = ['fundamentals', 'platform', 'architecture', 'compliance'] as const;
@@ -1099,7 +1138,12 @@ export function GlossaryPage() {
             ) : (
               filteredTerms.map((t) => (
                 <StackItem key={t.id}>
-                  <Card isCompact isSelected={activeTermId === t.id}>
+                  <Card
+                    id={`glossary-${t.id}`}
+                    isCompact
+                    isSelected={activeTermId === t.id}
+                    className={activeTermId === t.id ? 'spk-hero-card' : undefined}
+                  >
                     <CardTitle>
                       <Flex
                         justifyContent={{ default: 'justifyContentSpaceBetween' }}
@@ -1263,6 +1307,7 @@ export function MarkdownPage({ page }: { page: 'contribute' | 'journey' }) {
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setError(null);
     loadMarkdownPage(page)
       .then((d) => {
         if (active) {
@@ -1323,11 +1368,13 @@ export function MarkdownPage({ page }: { page: 'contribute' | 'journey' }) {
                   {strings.resourcesPage.heading}
                 </Button>
               </FlexItem>
-              <FlexItem>
-                <Button variant="link" component="a" href="./offline/security-kit-offline.zip">
-                  {strings.contributePage.offlineZipLink}
-                </Button>
-              </FlexItem>
+              {!window.__PREPKIT_OFFLINE_DATA__ && (
+                <FlexItem>
+                  <Button variant="link" component="a" href="./offline/security-kit-offline.zip">
+                    {strings.contributePage.offlineZipLink}
+                  </Button>
+                </FlexItem>
+              )}
             </Flex>
           </StackItem>
         )}

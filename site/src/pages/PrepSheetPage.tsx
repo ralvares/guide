@@ -45,6 +45,7 @@ export function PrepSheetPage() {
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setError(null);
     loadTrackPage(trackId)
       .then((d) => {
         if (active) {

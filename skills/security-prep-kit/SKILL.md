@@ -200,30 +200,66 @@ Before finishing any track, product, Q&A, lab, or Pulse briefing, verify every i
 
 ---
 
-## Mandatory Adversarial Red-Team & Multi-Agent Scrutiny Gate (Never Ship Unchallenged Content)
+## Mandatory Adversarial Red-Team & Fixed-Point Convergence Protocol (100% Content Accuracy, Zero Infinite Loops)
 
-Before finalizing ANY new or modified content (tracks, Q&As, capabilities, products, release notes, frameworks, controls, regulations, walkthroughs, labs, Pulse news, or glossary terms), **actively challenge every claim and every mapping** — never rubber-stamp your own edits. For broad updates or full-section edits, **spin up independent read-only review/challenger subagents** (who did NOT author the edits) to scrutinize the compiled output in `site/public/data/`.
+Before finalizing ANY new or modified content (tracks, Q&As, capabilities, products, release notes, frameworks, controls, regulations, walkthroughs, labs, Pulse news, or glossary terms), **actively challenge every claim and every mapping** — never rubber-stamp your own edits. For broad updates or full-corpus audits, run **independent read-only challenger subagents** (who did NOT author the edits) under an explicit **Fixed-Point Anti-Infinite-Loop Convergence Protocol**:
 
-Every piece of content MUST pass these **6 adversarial challenges** with zero room for misinterpretation:
-1. **Challenge Absolutes & Legal Overclaims (QSA / Regulator Lens):**
-   - Hunt down and eliminate words like `"achieves full compliance"`, `"guarantees"`, `"eliminates all"`, `"prevents every"`, `"certifies"`, `"tamper-evident"` (on local unforwarded logs), or `"automatic"` / `"out of the box"` on anything requiring installation or opt-in config.
-   - Always clarify shared responsibility: platform capabilities provide technical enforcement and objective evidence; customer policies, external enterprise systems (IdP, SIEM/WORM, HSM, WAF, DLP), and accredited auditor sign-off remain customer-owned.
-2. **Challenge Every Default vs. Opt-In & Operator Boundary (OpenShift Core Engineer Lens):**
-   - Verify whether each cited feature is genuinely **on by default** (e.g., RHCOS immutability, `restricted-v2` SCC non-root, bound ServiceAccount tokens, hybrid PQC TLS 1.3 in 4.22+/5.0) vs. **opt-in / install-time / configurable** (e.g., etcd encryption, OVN-Kubernetes IPsec, Service Mesh mTLS, install-time FIPS, LUKS/NBDE, `readOnlyRootFilesystem`, `allowedRegistries`, `ClusterImagePolicy` for app images) vs. **included operator requiring install & config** (Compliance Operator, NetObserv, FIO, SPO, OADP, GitOps, OpenShift Logging, ZTWIM, ESO, Secrets Store CSI, cert-manager, Sandboxed Containers, Trustee).
-3. **Challenge Every Included vs. Add-On & Maturity Boundary (Skeptical Competitor Lens):**
-   - Cross-check every prose mention against `content/portfolio/<product>/_product.yaml` (`tier`) and `features/*.yaml` (`maturity`).
-   - NEVER frame an `add-on-product` as included, NEVER let an add-on leak into `Included with the platform` in a blueprint or flashcard, and NEVER describe a `tech-preview`, `dev-preview`, or `verify` feature as GA without an explicit maturity caveat.
-4. **Challenge Every Graph Mapping (`Question → Capability → Feature → Product` & `Control → Hub → Resolution`):**
-   - Ask on EVERY Q&A: *"Does the answer mention any product/capability NOT in its `capabilities:` list, or attach an irrelevant capability?"*
-   - Ask on EVERY Capability: *"Is `concept:` 100% vendor-neutral? Are core-platform/included-operator features listed BEFORE add-ons? Does `delivery_mode` match the actual `features:` tiers? Does this capability genuinely belong in each mapped `hub`?"*
-   - Ask on EVERY Compliance Control: *"If an auditor clicks this control and sees `Resolution: Via product`, is that truly defensible — or is it organizational, physical, HR/training, legal, endpoint/MDM, email, WAF, or custom app code (`resolution: process` + `resolution_note:`)? Is the same requirement mapped consistently across NIST, CIS, PCI, ISO, STIG, and NERC?"*
-   - Ask on EVERY Regulation: *"Are `kind`, `summary`, staggered `enforcement_note` dates (e.g., DORA 4h-from-classification vs. NIS2 24h/72h; CRA Sept 2026 vs. Dec 2027), `segments`, and `hubs` 100% legally accurate?"*
-5. **Challenge Every Technical Detail & CLI Command:**
-   - Verify exact mechanics (e.g., `ClusterImagePolicy` verifies OCI manifest/digest signatures, not "per-layer"; `crun` is written in C, not "memory-safe C"; File Integrity Operator runs periodic AIDE scans, not real-time immediate blocking; RHACS Vulnerability Reports export CSV while Compliance Reports export PDF/CSV; Trustee KBS runs in a separate customer-trusted zone in production; OpenShift Logging handles logs while Cluster Monitoring handles metrics).
-   - Verify every CLI command in `proof/` and `learn/labs.yaml` against multi-master clusters, exact namespaces, env vars, and expected empty/default outputs.
-6. **Challenge Built Output & Visual Rendering (End-User Lens):**
-   - Inspect compiled `site/public/data/*.json` (especially `flashcards.json`, `controls/*.json`, `tracks/*.json`, `catalog.json`) for raw backticks in plain-text fields, duplicate version strings (`vV2R6`), glossary alias collisions, or missing `sources:`.
-   - Fix every verified challenge, re-run the full verification suite, and confirm zero regressions before committing.
+### Anti-Infinite-Loop Convergence Rules
+1. **Objective Defect Bar Only (No Stylistic Churn):** A finding triggers a fix and another pass **only** if it is a verifiable objective defect in one of the 10 gates below (contradiction, factual/technical/regulatory error, wrong CLI/CRD/API/URL/slug, missing/wrong mapping, legal overclaim, or rendering leak). Purely subjective wording preferences are **disallowed** so passes never oscillate or churn forever.
+2. **Orthogonal Deep-Dive Lenses First, Then Blind Convergence:**
+   - First run targeted orthogonal passes across distinct failure modes (Gates 1–10 below) rather than repeating the same generic checklist.
+   - After fixing all findings and rebuilding `site/public/data/`, run a **fresh blind hostile convergence pass** across both raw YAML (`content/` + `imported/`) AND compiled `site/public/data/*.json`.
+3. **Dual-Guard Termination (Fixed-Point Stop + Hard Cap):**
+   - **Fixed-Point Stop:** Terminate immediately as soon as a full blind hostile pass returns **0 objective defects**.
+   - **Hard Round Cap:** Never exceed **10 consecutive audit rounds** in a single session (report any unresolved blockers instead of looping indefinitely).
+   - **Anti-Oscillation Guard:** Never revert or flip-flop a verified fix from an earlier round; always confirm `npm run validate && npm run test` after each fix wave.
+
+### The 10 Mandatory Content Accuracy Gates
+Every piece of content MUST pass all **10 adversarial gates** with zero room for misinterpretation:
+1. **Gate 1 — Structural, Schema, Quoting & Plain-Text Hygiene:**
+   - Strict YAML 1.2 parse (`uniqueKeys: true`, no anchors/aliases/merge keys/tags), line-1 `$schema` resolving to `schemas/`, valid SHA-256 checksums on all generated `imported/` snapshots.
+   - Quote all numeric versions (`"5.0"`, `"4.9"`), dates (`'2026-12-16'`), and numeric control keys (`"6.3"`).
+   - Zero curly/smart quotes (`‘’“”`), zero non-breaking hyphens (`U+2011`), zero double spaces or duplicate words, zero `TODO`/`FIXME`/placeholders.
+   - Zero raw Markdown (`` `backticks` ``, `**bold**`, `*italic*`) in plain-text-rendered UI fields (`say_it_like_this`, `why_they_ask`, `story.*`, `objections[].reply`, `discovery.*`, `segment_notes.*`, `talk_track_30s`, `they_will_ask`, `solution_layers.*`, `outcomes.*`, `coverage_note`, `feature.summary`, `lab.summary`, `lab.steps[].title`, `demo.steps[].say/show/expect`, `demo.if_it_fails`, `demo.evidence`, `controls[].title/resolution_note`, `news.audiences`, `question.audiences`).
+2. **Gate 2 — Absolutes, Legal Overclaims & Shared Responsibility (QSA / Regulatory Counsel Lens):**
+   - Eliminate absolutes: `"achieves full compliance"`, `"makes you compliant"`, `"guarantees"`, `"eliminates all"`, `"prevents every"`, `"certifies"` (use `"validates"` for NIST CMVP FIPS 140-3; distinguish **ISO 27001 certification** vs. **SOC 2 CPA attestation report**), `"tamper-evident"` on local unforwarded logs, or `"SLA proof"` (use `"SLA-tracking evidence"`).
+   - Every capability `hubs[].coverage_note` MUST use `"Covered: ... Still needed: ..."` with `coverage: partial`.
+   - Every regulation MUST verify exact statutory vs. non-binding status (`EU SEAL` is non-binding *Sovereignty Effectiveness Assurance Level* with NO statutory `in_force` badge; `EU CRA` Art. 14 reporting `2026-09-11` / full `2027-12-11` / MDR+IVDR exemption `Art. 2(2)(a)–(b)`; `EU DORA` `2025-01-17` + 4h-from-classification/72h reporting + entity-defined RTO/RPO drills; `EU NIS2` application `2024-10-18`; Germany `§§ 30, 31, and 39 BSIG` + IT-Grundschutz++; Saudi `NCA ECC-2:2024` 4 domains + CNI `fsi` dual-regulation; Saudi `SAMA CSF` noting Insurance Authority oversight; retired `PCI DSS 3.2.1` never cited as active).
+3. **Gate 3 — Cross-File Technical & Default-vs.-Opt-In Accuracy (OpenShift Core Engineer Lens):**
+   - Cross-check EVERY repeated technical claim across all files so zero contradictions exist:
+     - **Default-on:** RHCOS immutability (`/usr` read-only, `/etc` & `/var` writable), `restricted-v2` SCC non-root, bound ServiceAccount tokens, hybrid PQC TLS 1.3 (`X25519MLKEM768`) in OCP 4.22+/5.0 (**TLS 1.3 only with peer support, key exchange only — not TLS 1.2 or ML-DSA certs, subject to FIPS-mode constraints**).
+     - **Opt-in / Install-time / Multi-CR:** etcd encryption (**opt-in**; encrypts `Secrets`, `ConfigMaps`, `Routes`, and `OAuth tokens` — cluster-managed keys on standalone OCP, external KMS supported on models like Hosted Control Planes); FIPS 140-3 (**install-time only**); RHCOS LUKS/NBDE (**install-time opt-in**, Tang hosted externally); OVN-Kubernetes IPsec (**opt-in, inter-node overlay only — not same-node pod-to-pod**); Service Mesh mTLS (`STRICT` opt-in, covers same-node + inter-node); Pod Security Admission (**`warn`/`audit` synced by default; `enforce=restricted` opt-in per namespace**); TLS Security Profiles (**3 separate CRs**: `APIServer/cluster`, `IngressController`, `KubeletConfig`); Secrets Store CSI rotation (**opt-in `enableSecretRotation=true`**); OpenShift built-in OAuth (**OIDC/LDAP native; SAML 2.0 is NOT native and must be brokered via OIDC / Keycloak**); `ClusterImagePolicy`/`ImagePolicy` (**opt-in CRI-O pull-time manifest/digest signature check — not per-layer and not Kubernetes API admission**); `EgressFirewall` (**L3/L4 CIDR & DNS-name only — not L7/URL filtering**).
+     - **Included Operators (require OperatorHub install & config):** File Integrity Operator (**periodic scheduled AIDE scans, 15 min default — not real-time inline blocking**), OpenShift Logging (**SIEM forwarding via `ClusterLogForwarder` — core OCP writes API audit logs locally only**), Compliance Operator (CIS VM Extension scans OpenShift Virtualization platform/node posture, not inside guest VM OSes), Sandboxed Containers (opt-in Kata `RuntimeClass`), Trustee (**must run in a separate customer-controlled trusted/sovereign cluster/zone in production**).
+     - **Add-On Internals:** RHACS runtime enforcement is **asynchronous detect-and-terminate** (kill pod / scale deployment to zero — not synchronous kernel syscall blocking, not dynamic NetworkPolicy quarantine); RHACS Vulnerability Reports export CSV while Compliance Reports export PDF/CSV; RHACS offline mode is install-time `Central` CR `spec.egress.connectivityPolicy: Offline` + `System Health → Vulnerability Definitions` (no UI toggle); HYOK protects stored data at rest (pair with hardware TEEs for data in memory).
+4. **Gate 4 — Included vs. Add-On, Maturity & SKU Consistency (Skeptical Competitor Lens):**
+   - Cross-check every prose mention against `_product.yaml` (`tier`, `sku.offerings`), `features/*.yaml` (`maturity`, `since`, `support`), and `releases.yaml` (`kind`, `status`, `deprecations`).
+   - Flagship short codes are consistently `RHACS`, `RHACM`, `RHTPA`, `RHTAS` (zero bare `ACS`/`ACM`/`TPA`/`TAS` in prose, while `build-data.mjs` indexes stripped aliases for search). Use lowercase `runc` / `crun`.
+   - Never omit preview/verify caveats: OpenShell (`dev-preview` in OpenShift AI 3.5), Confidential GPUs (`tech-preview` in 3.5), MCP Gateway / Kuadrant (`tech-preview`), Llama Stack Guardrails (`tech-preview`; `trustyai-guardrails` `verify`), Trusted Libraries (`tech-preview`), Lightspeed/RHACS (`tech-preview`), External Secrets Console Plug-in (`tech-preview` in OpenShift 4.22–5.0), CoCo/Trustee (`verify` target TEE matrix).
+   - Keep `sku.offerings` 100% consistent across sibling products (e.g., `rhda` / `tpa` / `rhads-ssc` / `trusted-libraries` and OPP bundle membership).
+5. **Gate 5 — Logical Completeness & Graph Wiring (`Question → Capability → Feature → Product`):**
+   - Every Q&A MUST have `why_they_ask`, `say_it_like_this`, `difficulty`, and `variants`; `answer` MUST directly answer `text` AND every paraphrase in `variants:` (no unaddressed comparisons like `BYOK vs HYOK` or `CEL vs OPA Gatekeeper`).
+   - Every product/feature recommended in `answer` or `say_it_like_this` MUST be backed by a linked capability in `capabilities:`, and irrelevant capabilities MUST be removed.
+   - Every track with `question_order:` MUST enumerate **100%** of its question slugs in intentional pedagogical order (never letting a secondary question float to #1); every `discovery[].leads_to` MUST target a semantically matched same-track question; every track `gaps:` MUST include applicable existing gaps.
+   - Every capability MUST have product-neutral `concept:`, strict `core-platform → included-operator → add-on-product` `features:` order, matching `delivery_mode`, zero orphans, and applicable `gaps:` links.
+6. **Gate 6 — Official Red Hat URLs, Chapter Slugs & Release Metadata:**
+   - Zero deprecated `/latest` segments on `docs.redhat.com` URLs (use trailing `/` for unversioned product hubs and explicit `/<version>/` for versioned release notes).
+   - Verify exact published `docs.redhat.com` book & chapter slugs (never upstream AsciiDoc git paths or raw section titles), exact `docs_ref:` topic matches against `imported/docs/`, realistic GA `since:` versions, single `current` release ordered newest-first, and accurate `links[].type` (`docs` vs. `blog`).
+7. **Gate 7 — Compliance Controls, Rules & MITRE ATT&CK Accuracy:**
+   - Every `mitigates:` technique ID MUST technically match the capability against `imported/mitre/attack-containers.yaml` (e.g., never map `T1612` Build Image on Host to CI-only scanners or `T1613` adversary Discovery to defender inventories).
+   - Every Compliance Operator rule mapping in `imported/compliance-operator/rules.yaml` MUST match the exact target control (never map API-server TLS rules to kubelet CIS `4.2.12` or SCC rules to STIG `CNTR-OS-000110`), and enterprise-wide NIST/PCI/ISO/CIS/NERC controls MUST NOT compute as green `Automatic` or `relation: equal`.
+   - Every organizational/HR/physical/external/policy control MUST set `resolution: process` + accurate, non-copy-pasted `resolution_note:` (verify exact sub-requirement numbers like PCI `11.5.1` IDS/IPS, `11.5.2` FIM, `11.6.1` payment-page script monitoring).
+8. **Gate 8 — Live-Cluster Lab & Demo Dry-Run Verification:**
+   - Mentally execute every command in `content/learn/labs.yaml` and `content/proof/**/*.yaml` sequentially on OpenShift 4.22/5.0:
+     - Never reference an undefined pod/deployment/service/namespace without creating it earlier, documenting it in `environment.needs`, or wrapping it in `<placeholders>`.
+     - Use `oc auth can-i get pods --subresource=log` (NEVER `pods/log`, which parses as pod name `log`); note `cluster-admin` / `impersonate` RBAC for `--as=` and cluster-scoped mutations + cleanup commands.
+     - Never run `whoami` inside `ubi9` containers under default `restricted-v2` arbitrary UIDs (exits 1 — use `id` or `id; uname -a`).
+     - Use exact TrustyAI built-in regex IDs (`"us-social-security-number"`, not `"us-ssn"`), exact `ExternalSecret` Ready/SecretSynced condition wording, multi-master `oc adm node-logs` loops, concrete CLI/API output in `expect:`, and verify `bash -n` + no YAML `>-` folding merging separate commands.
+9. **Gate 9 — Glossary & Flashcard Pedagogy:**
+   - Never list an antonym (`point-in-time audit`) or a different product (`Trustee`) as a glossary `alias`; distinguish non-root vs. rootless containers; verify every compiled flashcard's `prompt` matches its `answer`, has zero self-referential talk tracks, zero nested double quotes, zero single-country regulation trivia cards, and zero compliance overclaims.
+10. **Gate 10 — Compiled Output (`site/public/data/*.json`) & UI Rendering Integrity:**
+    - Rebuild via `npm run build:data` AFTER `npm run test` (and keep `scripts/dev.mjs` invoking `build-data.mjs` as a fresh subprocess).
+    - Verify `site/public/data/` stays `< 30 MB`, zero `owner` UI leaks, zero blueprint overlaps, zero raw Markdown (`**`, `*`, `` ` ``) in `search-index.json` snippets or plain-text UI surfaces, `<MarkdownText>` on every Markdown-capable UI field (`TrackPage`, `TopicPage`, `NewsPage`, `FlashcardsPage`, `PrepBuilderPage`, `PrepSheetPage`), and exact VEX version parsing (no truncated multi-part versions in `imported/vex/`).
+    - Run the full verification suite below and confirm zero regressions before committing.
 
 ## Finish: Always Validate, Test & Build
 

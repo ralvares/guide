@@ -150,7 +150,13 @@ export function FlashcardsPage() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
-      if (target && ['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON', 'A'].includes(target.tagName)) return;
+      if (
+        target &&
+        (['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON', 'A'].includes(target.tagName) ||
+          Boolean(target.closest?.('[role="button"]')))
+      ) {
+        return;
+      }
       if (e.code === 'Space') {
         e.preventDefault();
         setFlipped((f) => !f);
@@ -357,6 +363,7 @@ export function FlashcardsPage() {
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
+                          e.stopPropagation();
                           setFlipped((f) => !f);
                         }
                       }}
@@ -524,7 +531,12 @@ export function FlashcardsPage() {
                               icon={<CheckCircleIcon />}
                               onClick={() => {
                                 markCard(currentCard.id, 'mastered');
-                                goNext();
+                                if (reviewOnly) {
+                                  setFlipped(false);
+                                  setCardIdx((i) => (filteredCards.length <= 1 ? 0 : i >= filteredCards.length - 1 ? 0 : i));
+                                } else {
+                                  goNext();
+                                }
                               }}
                             >
                               {strings.practice.gotIt}
