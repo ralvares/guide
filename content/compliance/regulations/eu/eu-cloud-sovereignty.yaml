@@ -24,7 +24,7 @@ auditor_guidance:
   what_auditors_ask:
     - Which target SEAL level (SEAL-0 to SEAL-4) does the tender require, and how do your hosting provider's legal domicile, ownership structure, and operator citizenship satisfy SOV-1 and SOV-2?
     - Show me cryptographic proof that keys reside exclusively in a customer-controlled EU HSM (HYOK) and that external telemetry, support bundles, registries, IdP, and SIEM never egress outside the EU.
-    - Show me a rehearsed, time-boxed exit and portability test proving workloads can move off a hyperscaler to an EU sovereign datacenter without vendor lock-in (SOV-7/SOV-8).
+    - Show me a rehearsed, time-boxed exit and portability test proving workloads can move off a hyperscaler to an EU sovereign datacenter without vendor lock-in (SOV-4/SOV-6).
   dont_say_this:
     - Do not refer to SEAL as an EU law or claim OpenShift is SEAL-4 certified.
     - Do not claim running OpenShift on a non-EU hyperscaler achieves legal/jurisdictional sovereignty (SOV-1/SOV-2) against extraterritorial access laws purely through software encryption.

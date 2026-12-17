@@ -131,12 +131,12 @@ const deckRows = deckNames.map((d) => ({ deck: d, count: flashcards.cards.filter
 
 // Print concise console dashboard
 console.log('\n=== RED HAT SECURITY FIELD GUIDE — LIVE CROSS-GRAPH MATRIX ===\n');
-console.log('1. FRAMEWORKS (7):');
+console.log(`1. FRAMEWORKS (${fwRows.length}):`);
 for (const r of fwRows) {
   console.log(`  [${r.ok ? 'OK' : '!!'}] ${r.id.padEnd(16)} total=${String(r.total).padStart(3)}  auto=${String(r.auto).padStart(2)}  via=${String(r.via).padStart(3)}  proc=${String(r.proc).padStart(3)}  co_rules=${String(r.coRules).padStart(2)}  profiles=${r.profiles}  auditor_lens=${r.hasAG}`);
 }
 console.log(`\n2. REGULATIONS (${regRows.length}): ${regRows.filter((r) => r.ok).length}/${regRows.length} OK (100% Auditor's Lens + Process)`);
-console.log('\n3. CONVERSATION TRACKS (14):');
+console.log(`\n3. CONVERSATION TRACKS (${trackRows.length}):`);
 for (const r of trackRows) {
   console.log(`  [${r.ok ? 'OK' : '!!'}] ${r.id.padEnd(42)} Q=${String(r.questions).padStart(2)}  demos=${String(r.demos).padStart(2)}  labs=${r.labs}  disc=${r.discovery}  obj=${r.objections}`);
 }
@@ -147,12 +147,14 @@ console.log(`7. PRACTICE FLASHCARDS (${flashcards.cards.length} across 7 decks):
 
 if (WRITE_CHECKLIST) {
   const cb = (ok) => (ok ? '[x]' : '[ ]');
+  const glossaryOk = glossary.terms.every((t) => Boolean(t.category && t.analogy?.length > 10));
+  const labsReadyCount = labsData.labs.filter((l) => l.lab_status === 'ready' && (l.steps?.length ?? 0) > 0).length;
   const lines = [
     '# Red Hat Security Field Guide — Master Accuracy Spec & Tracked Checklist',
     '',
     '> **Zero-Memory-Reliance Tracking Spec:** Auto-generated from live compiled repo state by `npm run audit:checklist` (`scripts/audit-matrix.mjs --write-checklist`) and enforced deterministically by `npm run audit:strict` (`scripts/audit-strict.mjs`). Never check off an item from memory — re-run `npm run audit:strict && npm run audit:checklist` after every change.',
     '',
-    `- **Last synced:** \`${meta.built_date}\` (\`schema_version: ${meta.schema_version}\`)`,
+    `- **Last synced:** \`${meta.built}\` (\`schema_version: ${meta.schema_version}\`)`,
     `- **Total compiled nodes:** ${catalog.tracks.length} tracks · ${trackRows.reduce((s, r) => s + r.questions, 0)} Q&As · ${prodRows.length} OpenShift-ecosystem products · ${capRows.length} capabilities · ${fwRows.length} frameworks (${fwRows.reduce((s, r) => s + r.total, 0)} controls) · ${regRows.length} regulations · ${labsData.labs.length} hands-on labs · ${demoFiles.length} walkthroughs · ${newsRows.length} Pulse briefings · ${cveRows.length} CVEs · ${flashcards.cards.length} flashcards · ${glossary.terms.length} glossary terms`,
     '',
     '---',
@@ -175,13 +177,13 @@ if (WRITE_CHECKLIST) {
     '- **`via-product` + mandatory Auditor Scope Note**: Shared-responsibility technical controls where OpenShift, Compliance Operator profiles (`ocp4-nerc-cip`, `ocp4-pci-dss-4-0`, `ocp4-moderate`, etc.), or add-ons actively scan/enforce the cluster slice while customer infrastructure/process owns the rest. **Invariant:** zero controls with mapped Compliance Operator rules may ever be labeled `process`.',
     '- **`process` + mandatory Auditor Scope Note**: Purely organizational, HR, physical, legal, WAN, recovery-plan, procurement, or external-only controls.',
     '',
-    '### Frameworks (7 / 7)',
+    `### Frameworks (${fwRows.filter((r) => r.ok).length} / ${fwRows.length})`,
     '',
     '| Status | Framework | Version | Controls | Automatic | Via product | Process | CO Rules | Profiles | Auditor Lens |',
     '| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |',
     ...fwRows.map((r) => `| ${cb(r.ok)} | \`${r.id}\` — ${r.name} | ${r.version} | ${r.total} | ${r.auto} | ${r.via} | ${r.proc} | ${r.coRules} | ${r.profiles} | ${r.hasAG ? 'Yes' : 'MISSING'} |`),
     '',
-    '### Regulations (13 / 13)',
+    `### Regulations (${regRows.filter((r) => r.ok).length} / ${regRows.length})`,
     '',
     '| Status | Regulation | Region | Kind | Effective / Status | Hubs | Auditor Lens |',
     '| --- | --- | --- | --- | --- | ---: | --- |',
@@ -189,7 +191,7 @@ if (WRITE_CHECKLIST) {
     '',
     '---',
     '',
-    '## 3. Conversation Tracks & Customer Q&As (14 / 14)',
+    `## 3. Conversation Tracks & Customer Q&As (${trackRows.filter((r) => r.ok).length} / ${trackRows.length})`,
     '',
     '| Status | Track | Q&As | Q&As w/ Proof | Walkthroughs | Labs | Discovery | Objections | Scoped Products |',
     '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |',
@@ -197,7 +199,7 @@ if (WRITE_CHECKLIST) {
     '',
     '---',
     '',
-    '## 4. Portfolio Products & "What\'s New" Releases (34 / 34 OpenShift-Only)',
+    `## 4. Portfolio Products & "What's New" Releases (${prodRows.filter((r) => r.ok).length} / ${prodRows.length} OpenShift-Only)`,
     '',
     '| Status | Product | Tier | Features | Capabilities | Linked Q&As | Releases | Latest |',
     '| --- | --- | --- | ---: | ---: | ---: | ---: | --- |',
@@ -207,13 +209,13 @@ if (WRITE_CHECKLIST) {
     '',
     '## 5. Today, Pulse News & Media-Trending CVEs',
     '',
-    '### Pulse News Briefings (All `they_will_ask` Answered)',
+    `### Pulse News Briefings (${newsRows.filter((r) => r.ok).length} / ${newsRows.length} — All \`they_will_ask\` Answered)`,
     '',
     '| Status | Date | Briefing ID | Answered Q&As |',
     '| --- | --- | --- | ---: |',
     ...newsRows.map((r) => `| ${cb(r.ok)} | ${r.date} | \`${r.id}\` | ${r.qaPairs}/${r.totalAsk} |`),
     '',
-    '### Media-Trending CVEs (Live CSAF 2.0 VEX)',
+    `### Media-Trending CVEs (${cveRows.filter((r) => r.ok).length} / ${cveRows.length} — Live CSAF 2.0 VEX)`,
     '',
     '| Status | CVE ID | Live VEX Found | Product Verdicts |',
     '| --- | --- | --- | ---: |',
@@ -221,31 +223,31 @@ if (WRITE_CHECKLIST) {
     '',
     '---',
     '',
-    '## 6. Practice Flashcards (7 Decks) & Glossary',
+    `## 6. Practice Flashcards (${deckRows.length} Decks) & Glossary`,
     '',
     '| Status | Deck | Cards |',
     '| --- | --- | ---: |',
     ...deckRows.map((r) => `| ${cb(r.count > 0)} | \`${r.deck}\` | ${r.count} |`),
     '',
-    `- [x] Glossary terms: **${glossary.terms.length}** terms (100% with \`category\` and \`analogy\`, 0 inverted aliases)`,
+    `- ${cb(glossaryOk)} Glossary terms: **${glossary.terms.length}** terms (100% with \`category\` and \`analogy\`, 0 inverted aliases)`,
     '',
     '---',
     '',
-    '## 7. Capabilities Proof Coverage (81 / 81), Hands-on Labs (34) & Walkthroughs (29)',
+    `## 7. Capabilities Proof Coverage (${capRows.filter((r) => r.ok).length} / ${capRows.length}), Hands-on Labs (${labsData.labs.length}) & Walkthroughs (${demoFiles.length})`,
     '',
     '| Status | Domain | Capability | Mode | Features | Walkthroughs | Not Demonstrable |',
     '| --- | --- | --- | --- | ---: | ---: | --- |',
     ...capRows.map((r) => `| ${cb(r.ok)} | ${r.domain} | \`${r.id}\` | ${r.mode} | ${r.features} | ${r.demos} | ${r.notDemonstrable ? 'Explicit' : '-'} |`),
     '',
-    '### Hands-on Labs Inventory (34 / 34 — All `bash -n` Verified)',
+    `### Hands-on Labs Inventory (${labsReadyCount} / ${labsData.labs.length} Ready — All \`bash -n\` Verified)`,
     '',
-    ...labsData.labs.map((l) => `- [x] \`${l.key}\` (${l.level}, ${l.minutes ?? '-'} min, ${(l.steps ?? []).length} steps) — ${l.title}`),
+    ...labsData.labs.map((l) => `- ${cb(l.lab_status === 'ready' && (l.steps?.length ?? 0) > 0)} \`${l.key}\` (${l.level}, ${l.minutes ?? '-'} min, ${(l.steps ?? []).length} steps) — ${l.title}`),
     '',
     '---',
     '',
     '## 8. Live-Environment Verification Items (Explicitly Tracked — Never Faked)',
     '',
-    '- [ ] Rehearse the 29 walkthroughs and 34 hands-on labs on a live OpenShift 5.0 cluster and promote `rehearsed:` dates + `status: reviewed`',
+    `- [ ] Rehearse the ${demoFiles.length} walkthroughs and ${labsData.labs.length} hands-on labs on a live OpenShift 5.0 cluster and promote \`rehearsed:\` dates + \`status: reviewed\``,
     '- [ ] Re-verify `public.cyber.mil/stigs/downloads/` and `ncsc.gov.uk/collection/cyber-assessment-framework` in interactive browser when approving external domain navigation (verified canonical via web search; Docs 2.0 URLs verified HTTP 200 live in Chrome)',
     '',
   ];

@@ -15,13 +15,13 @@ enforcement_note: In force since May 2017 for all SAMA-regulated financial insti
 auditor_guidance:
   scope_and_isolation: >-
     The Saudi Central Bank (SAMA) Cyber Security Framework (in force since May 2017; carried over
-    under Insurance Authority oversight for Saudi insurers) is mandatory across 4 domains and 29
+    under Insurance Authority oversight for Saudi insurers) is mandatory across 4 domains and 32
     subdomains for all SAMA-regulated financial institutions. SAMA audits require reaching Maturity
     Level 3 (Defined) as the mandatory minimum across all applicable controls, strict in-Kingdom data
     residency, prior SAMA no-objection/approval for cloud outsourcing and material third-party changes,
     and independent annual maturity assessments.
   what_auditors_ask:
-    - Show me your latest independent annual SAMA CSF maturity assessment proving Maturity Level 3 (Defined) or higher across all 4 domains and 29 subdomains, with Board Cyber Security Committee sign-off.
+    - Show me your latest independent annual SAMA CSF maturity assessment proving Maturity Level 3 (Defined) or higher across all 4 domains and 32 subdomains, with Board Cyber Security Committee sign-off.
     - Show me your SAMA no-objection/approval records for cloud or third-party hosting, proof of strict in-Kingdom hosting and HSM key custody, and documented exit plans.
     - Show me proof of continuous SOC monitoring, vulnerability remediation within SAMA SLAs, segregation of duties, and tested SAMA cyber-incident notification procedures.
   dont_say_this:

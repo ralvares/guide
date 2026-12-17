@@ -25,7 +25,7 @@ auditor_guidance:
   what_auditors_ask:
     - Show me your Strukturanalyse, Schutzbedarfsfeststellung (normal, high, or very high protection needs), and complete Baustein Modellierung across ORP, CON, OPS, DER, NET, SYS.1.6, and APP.4.4.
     - Show me every unfulfilled Basis- or Standard-Anforderung in APP.4.4 and SYS.1.6, your formal Risikoanalyse (BSI-Standard 200-3) for deviations, and where clusters require dedicated separation for very high Schutzbedarf.
-    - For KRITIS or federal agencies, show me your BSI-certified audit readiness, C5 attestation for any cloud IaaS layer, and Section 39 BSIG attack-detection (SzA) telemetry integration.
+    - For KRITIS or federal agencies, show me your BSI-certified audit readiness (Section 39 BSIG), C5 attestation for any cloud IaaS layer, and Section 31 BSIG attack-detection (SzA) telemetry integration.
   dont_say_this:
     - Do not claim OpenShift is BSI IT-Grundschutz certified or that passing Compliance Operator CIS scans automatically fulfills APP.4.4 and SYS.1.6 requirements.
     - Do not ignore Schutzbedarfsfeststellung (High/Very High protection needs demand additional erhoehter Schutzbedarf measures such as dedicated clusters, HSM-backed keys, and formal risk analyses).

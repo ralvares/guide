@@ -153,7 +153,7 @@
   title: Isolation of dev, test, and production environments
   hub: network-segmentation
   relation: intersects
-  resolution: via-product
+  resolution: process
   resolution_note: "Strict A.8.31 separation requires dedicated clusters/infrastructure, separate databases and credentials, anonymized test data, and formal promotion approvals; namespaces inside one shared cluster do not substitute for hard environment separation."
 - key: "A.8.32"
   title: Controlled configuration and release change management

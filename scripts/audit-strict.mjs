@@ -41,7 +41,7 @@ function readJson(relPath) {
 
 function hasRawMarkdown(str) {
   if (typeof str !== 'string') return false;
-  return /\*\*[^*\n]+\*\*|`[^`\n]+`|(^|[^*\w])\*[^*\s\n][^*\n]*\*(?!\*)/.test(str);
+  return /\*\*[^*\n]+\*\*|`[^`\n]+`|\[[^\]]+\]\(https?:\/\/|(^|[^*\w])\*[^*\s\n][^*\n]*\*(?!\*)/.test(str);
 }
 
 function hasBadTypography(str) {
@@ -139,7 +139,13 @@ for (const full of allYamlFiles) {
         rel === 'content/learn/labs.yaml' && (leafKey === 'summary' || /\.steps\[\d+\]\.title$/.test(trail));
       const isPlainDemoField =
         rel.startsWith('content/proof/') &&
-        (/\.(say|show|expect)$/.test(trail) || trail.startsWith('if_it_fails'));
+        (/\.(say|show|expect)$/.test(trail) ||
+          trail.startsWith('if_it_fails') ||
+          trail === 'environment.needs' ||
+          trail === 'proof');
+      const isPlainGapStatement = rel.startsWith('content/gaps/') && leafKey === 'statement';
+      const isPlainReleaseDeprecation = rel.endsWith('/releases.yaml') && trail.includes('.deprecations[');
+      const isPlainProductSummary = rel.endsWith('/_product.yaml') && leafKey === 'summary';
       const isPlainSolutionLayer = trail.startsWith('solution_layers.');
       const isPlainStory = trail.startsWith('story.');
       const isPlainSegNote = trail.startsWith('segment_notes.');
@@ -152,6 +158,9 @@ for (const full of allYamlFiles) {
         isPlainFeatureSummary ||
         isPlainLabSummaryOrStepTitle ||
         isPlainDemoField ||
+        isPlainGapStatement ||
+        isPlainReleaseDeprecation ||
+        isPlainProductSummary ||
         isPlainSolutionLayer ||
         isPlainStory ||
         isPlainSegNote ||
@@ -485,10 +494,19 @@ for (const df of demoFiles) {
   if (demo.lab) allDemoLabRefs.add(demo.lab);
   check('Pillar 6: Proofs', `${rel}:minutes`, typeof demo.minutes === 'number' && demo.minutes > 0, 'Demo missing minutes');
   check('Pillar 6: Proofs', `${rel}:if_it_fails`, (demo.if_it_fails?.length ?? 0) >= 1, 'Demo missing if_it_fails');
+  if (demo.setup?.length) {
+    const setupText = demo.setup.join('\n');
+    if (/^(oc|kubectl|cosign|roxctl|curl|helm|podman|skopeo|openssl|cat |jq |tufcli|ec |conforma|velero|argocd|kbs-client|for |#|export |echo |sleep |[A-Z_][A-Z0-9_]*=)/m.test(setupText)) {
+      checkShellBlock(`${rel}:setup`, setupText);
+    }
+  }
+  if (demo.cleanup?.length) {
+    checkShellBlock(`${rel}:cleanup`, demo.cleanup.join('\n'));
+  }
   for (let i = 0; i < (demo.steps ?? []).length; i++) {
     const stepDo = demo.steps[i].do;
     // Check commands that start with CLI tools
-    if (/^(oc|kubectl|cosign|roxctl|curl|helm|podman|skopeo|for |#|export |echo |sleep )/m.test(stepDo)) {
+    if (/^(oc|kubectl|cosign|roxctl|curl|helm|podman|skopeo|openssl|cat |jq |tufcli|ec |conforma|velero|argocd|kbs-client|for |#|export |echo |sleep |[A-Z_][A-Z0-9_]*=)/m.test(stepDo)) {
       checkShellBlock(`${rel}:steps[${i}].do`, stepDo);
     }
   }
@@ -529,14 +547,22 @@ for (const cf of capFiles) {
     capHasDemo.has(cid) || Boolean(cap.not_demonstrable?.length > 10),
     `Capability "${cid}" has NEITHER a demo/walkthrough NOR not_demonstrable`,
   );
-  // Feature tier order & add-on backing consistency
+  check(
+    'Pillar 6: Capabilities',
+    `cap:${cid}:not_both_demo_and_not_demonstrable`,
+    !(capHasDemo.has(cid) && Boolean(cap.not_demonstrable)),
+    `Capability "${cid}" has BOTH a linked demo AND not_demonstrable`,
+  );
+  // Feature tier order & delivery_mode <-> feature-tier consistency
   let maxRank = -1;
+  let hasPlatformFeature = false;
   let hasAddonFeature = false;
   for (const fid of cap.features ?? []) {
     linkedFeatureIds.add(fid);
     const pid = fid.split('/')[0];
     const t = prodTierById.get(pid);
     const r = tierRank[t] ?? 9;
+    if (r === 0 || r === 1) hasPlatformFeature = true;
     if (r === 2) hasAddonFeature = true;
     check(
       'Pillar 6: Capabilities',
@@ -546,13 +572,22 @@ for (const cf of capFiles) {
     );
     maxRank = Math.max(maxRank, r);
   }
-  if (cap.delivery_mode === 'platform' && !hasAddonFeature) {
-    check(
-      'Pillar 6: Capabilities',
-      `cap:${cid}:platform_no_unbacked_products_layer`,
-      !cap.solution_layers?.products,
-      `delivery_mode: platform capability defines solution_layers.products with no add-on feature mapped`,
-    );
+  if (cap.delivery_mode === 'process') {
+    check('Pillar 6: Capabilities', `cap:${cid}:process_no_features`, (cap.features ?? []).length === 0, 'delivery_mode: process capability should not map product features');
+    check('Pillar 6: Capabilities', `cap:${cid}:process_no_products_layer`, !cap.solution_layers?.products, 'delivery_mode: process capability defines unbacked solution_layers.products');
+  }
+  if (cap.delivery_mode === 'architecture' && !hasAddonFeature) {
+    check('Pillar 6: Capabilities', `cap:${cid}:arch_no_unbacked_products_layer`, !cap.solution_layers?.products, 'delivery_mode: architecture capability defines solution_layers.products with no add-on feature mapped');
+  }
+  if (cap.delivery_mode === 'platform') {
+    check('Pillar 6: Capabilities', `cap:${cid}:platform_has_no_addon_feature`, !hasAddonFeature, 'delivery_mode: platform capability maps an add-on feature (use hybrid or product)');
+    check('Pillar 6: Capabilities', `cap:${cid}:platform_no_unbacked_products_layer`, !cap.solution_layers?.products, 'delivery_mode: platform capability defines solution_layers.products with no add-on feature mapped');
+  }
+  if (cap.delivery_mode === 'product') {
+    check('Pillar 6: Capabilities', `cap:${cid}:product_has_addon_feature`, hasAddonFeature, 'delivery_mode: product capability has 0 add-on features mapped');
+  }
+  if (cap.delivery_mode === 'hybrid') {
+    check('Pillar 6: Capabilities', `cap:${cid}:hybrid_has_both_tiers`, hasPlatformFeature && hasAddonFeature, 'delivery_mode: hybrid capability must map both platform/included-operator and add-on features');
   }
   for (const h of cap.hubs ?? []) {
     check(

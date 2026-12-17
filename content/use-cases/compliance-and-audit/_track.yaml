@@ -53,6 +53,7 @@ discovery:
   - ask: When a cluster drifts out of compliance between annual audits, how quickly do you find out?
     listen_for: Only at the next audit, manual scripts, no automated remediation or GitOps enforcement
     leads_to:
+      - compliance-and-audit/continuous-or-snapshot
       - compliance-and-audit/fix-failed-checks-automatically
   - ask: Do you have internal security rules beyond standard benchmarks, or an existing third-party scanner you need to keep?
     listen_for: Custom company controls, exception tracking, existing vulnerability or CSPM tools already paid for

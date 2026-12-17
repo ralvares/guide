@@ -111,7 +111,7 @@
   title: Audit log tamper protection and restricted log access
   hub: audit-and-logging
   relation: subset
-  resolution: via-product
+  resolution: process
   resolution_note: "Local OpenShift node audit logs (/var/log/kube-apiserver/, /var/log/audit/) are NOT tamper-proof because cluster-admins or a compromised node can alter/delete local logs or modify ClusterLogForwarder; Req. 10.3.1-10.3.4 require immediate off-cluster forwarding via OpenShift Logging to an external WORM/immutable SIEM with separation of duties (cluster-admins cannot modify SIEM logs), strict RBAC protecting log-collector pods/configs, and FIM on log files."
 - key: "10.4"
   title: Automated daily review of security and audit logs
@@ -129,7 +129,7 @@
   title: Synchronized cluster clock sources across nodes
   hub: audit-and-logging
   relation: subset
-  resolution: via-product
+  resolution: process
   resolution_note: "Req. 10.6.1-10.6.3 require syncing all critical clocks from designated internal authoritative enterprise NTP/PTP time servers (not random public internet NTP pools from CDE nodes), protecting time configurations from tampering, and logging changes; OpenShift RHCOS chronyd via MachineConfig is a client consumer only and does not operate authoritative time servers or sync non-OpenShift CDE systems."
 - key: "11.3"
   title: Recurring internal and external vulnerability scanning

@@ -2,7 +2,7 @@
 
 > **Zero-Memory-Reliance Tracking Spec:** Auto-generated from live compiled repo state by `npm run audit:checklist` (`scripts/audit-matrix.mjs --write-checklist`) and enforced deterministically by `npm run audit:strict` (`scripts/audit-strict.mjs`). Never check off an item from memory — re-run `npm run audit:strict && npm run audit:checklist` after every change.
 
-- **Last synced:** `undefined` (`schema_version: 1.0`)
+- **Last synced:** `2026-12-17T10:50:47.618Z` (`schema_version: 1.0`)
 - **Total compiled nodes:** 14 tracks · 108 Q&As · 34 OpenShift-ecosystem products · 81 capabilities · 7 frameworks (541 controls) · 13 regulations · 34 hands-on labs · 29 walkthroughs · 11 Pulse briefings · 4 CVEs · 353 flashcards · 69 glossary terms
 
 ---
@@ -32,10 +32,10 @@
 | [x] | `cis-controls-v8` — CIS Critical Security Controls v8.1 | 8.1 | 153 | 0 | 12 | 141 | 0 | 0 | Yes |
 | [x] | `cis-ocp` — CIS Red Hat OpenShift Container Platform Benchmark | 1.8 | 115 | 6 | 108 | 1 | 12 | 4 | Yes |
 | [x] | `disa-stig-ocp` — DISA STIG for Red Hat OpenShift | V2R6 | 21 | 4 | 12 | 5 | 5 | 4 | Yes |
-| [x] | `iso-27001-2022` — ISO/IEC 27001:2022 Annex A | 2022 | 27 | 0 | 10 | 17 | 0 | 0 | Yes |
-| [x] | `nerc-cip` — NERC CIP Reliability Standards | 2026 | 13 | 0 | 4 | 9 | 8 | 3 | Yes |
+| [x] | `iso-27001-2022` — ISO/IEC 27001:2022 Annex A | 2022 | 27 | 0 | 9 | 18 | 0 | 0 | Yes |
+| [x] | `nerc-cip` — NERC CIP Reliability Standards | 2026 | 13 | 0 | 4 | 9 | 7 | 3 | Yes |
 | [x] | `nist-800-53-r5` — NIST SP 800-53 Rev 5 | 5.2.0 | 182 | 0 | 40 | 142 | 13 | 6 | Yes |
-| [x] | `pci-dss-4` — PCI DSS v4.0.1 | 4.0.1 | 30 | 0 | 11 | 19 | 7 | 4 | Yes |
+| [x] | `pci-dss-4` — PCI DSS v4.0.1 | 4.0.1 | 30 | 0 | 9 | 21 | 7 | 4 | Yes |
 
 ### Regulations (13 / 13)
 
@@ -121,7 +121,7 @@
 
 ## 5. Today, Pulse News & Media-Trending CVEs
 
-### Pulse News Briefings (All `they_will_ask` Answered)
+### Pulse News Briefings (11 / 11 — All `they_will_ask` Answered)
 
 | Status | Date | Briefing ID | Answered Q&As |
 | --- | --- | --- | ---: |
@@ -137,7 +137,7 @@
 | [x] | 2026-10-15 | `open-source-security-signals-q3-2026` | 3/3 |
 | [x] | 2026-04-30 | `copy-fail` | 3/3 |
 
-### Media-Trending CVEs (Live CSAF 2.0 VEX)
+### Media-Trending CVEs (4 / 4 — Live CSAF 2.0 VEX)
 
 | Status | CVE ID | Live VEX Found | Product Verdicts |
 | --- | --- | --- | ---: |
@@ -250,7 +250,7 @@
 | [x] | vulnerability | `shift-left-scanning` | product | 2 | 1 | - |
 | [x] | vulnerability | `vulnerability-evidence` | product | 1 | 1 | - |
 
-### Hands-on Labs Inventory (34 / 34 — All `bash -n` Verified)
+### Hands-on Labs Inventory (34 / 34 Ready — All `bash -n` Verified)
 
 - [x] `least-privilege-in-action` (basic, 15 min, 3 steps) — Least Privilege in Action (Why "It Works on My Laptop" Fails Here)
 - [x] `rbac-built-in-roles` (basic, 20 min, 3 steps) — Who Really Has Access? (Default RBAC in Action)

@@ -4,6 +4,16 @@ Living record of implemented architecture, content, skills, and UX milestones.
 
 ---
 
+## 2026-12-17 (v2.8) — Post-v2.7 3-Pillar Blind Re-Audit (15 Fixes → 0 Objective Defects), Hardened 5,514-Check `audit:strict` & OWASP-Hardened GitHub Pages CI/CD
+
+- **OWASP-Hardened GitHub Actions & Live GitHub Pages Deployment** ([pages.yml](.github/workflows/pages.yml), [validate.yml](.github/workflows/validate.yml)):
+  - Hardened both workflows per OWASP GitHub Actions Security Cheat Sheet: workflow-level `permissions: {}`, least-privilege job-level permissions (`build`: `contents: read`; `deploy`: `pages: write` + `id-token: write`), full commit-SHA pinned actions, `persist-credentials: false`, no npm cache in the publishing pipeline, `cancel-in-progress: false` on Pages concurrency, `actions/configure-pages`, `.nojekyll`, `npm run audit:strict`, and `npm run build:offline` executed before `npm run page-check`.
+  - Enabled GitHub Pages (`build_type: workflow`, HTTPS enforced) at `https://ralvares.github.io/guide/`.
+- **Post-v2.7 3-Pillar Blind Re-Audit Fixes (15 Objective Defects Resolved → Blind Pass 2 Certified `0 OBJECTIVE DEFECTS`)**:
+  - **Compliance & CO Rules (9)**: Removed inaccurate `CIP-010-4` mapping on `ocp4-api-server-api-priority-gate-enabled` and corrected `ocp4-api-server-encryption-provider-cipher` (`severity: medium`, `remediation: false`) in [rules.yaml](imported/compliance-operator/rules.yaml); moved `pci-dss-4:10.3`, `pci-dss-4:10.6`, and `iso-27001-2022:A.8.31` to `process` for cross-framework parity (`AU-9`, `AU-8`, `CIS 16.8`); corrected exact regulatory citations in [ncsc-caf.yaml](content/compliance/regulations/gb/ncsc-caf.yaml) (`A3`/`B4`/`B5`/`D1`/`D2`), [eu-cloud-sovereignty.yaml](content/compliance/regulations/eu/eu-cloud-sovereignty.yaml) (`SOV-4`/`SOV-6`), [sama-csf.yaml](content/compliance/regulations/sa/sama-csf.yaml) (`32` subdomains), and [bsi-grundschutz.yaml](content/compliance/regulations/de/bsi-grundschutz.yaml) (`Section 31 BSIG` SzA).
+  - **Tracks & Proofs (2)**: Added `compliance-and-audit/continuous-or-snapshot` ahead of `fix-failed-checks-automatically` in [compliance-and-audit/_track.yaml](content/use-cases/compliance-and-audit/_track.yaml) `discovery[2]`, and aligned [etcd-backup-and-quotas-walkthrough.yaml](content/proof/resilience/etcd-backup-and-quotas-walkthrough.yaml) to GA production `oc get etcd cluster` + `cluster-backup.sh` while explicitly qualifying `EtcdBackup`/`Backup` CRs as Technology Preview (`TechPreviewNoUpgrade`, non-production only).
+  - **Audit Engine & Checklist Hardening (4)**: Fixed `meta.built` timestamp, dynamic computed counts, and live computed checkboxes in [scripts/audit-matrix.mjs](scripts/audit-matrix.mjs); expanded CLI/setup/cleanup shell checking (`openssl`, `cat`, `jq`, `tufcli`, etc.), plain-text raw-Markdown + link checks, and full `delivery_mode` ↔ feature-tier & mutual-exclusivity checks in [scripts/audit-strict.mjs](scripts/audit-strict.mjs) (**5,514 deterministic checks, 0 violations**).
+
 ## 2026-12-17 (v2.7) — Deterministic Zero-Memory Invariant Engine (`audit:strict`), Cross-Graph Matrix (`audit:checklist`), Tracked Accuracy Spec & Uniform 3-Tier Framework Rebalance
 
 - **Deterministic Zero-Memory Audit Engine & Tracked Checklist**:

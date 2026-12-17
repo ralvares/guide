@@ -2,7 +2,7 @@
 # source_version: Compliance Operator (OCP 4.20-5.0)
 # imported: 2026-12-16
 # license: BSD-3-Clause (ComplianceAsCode)
-# checksum: sha256:9ad4bad4a197e93504135e9aefad7724f996f1158f7fe3f62cc7b21f3e83cfbd
+# checksum: sha256:b8a6764a34d83f8f8363f96b7ada26161f8595c919eb491de8f798eeb557ff55
 - name: ocp4-api-server-api-priority-gate-enabled
   title: Enable API priority and fairness gate on the API server
   severity: medium
@@ -15,7 +15,6 @@
     - ocp4-moderate
     - ocp4-pci-dss-4-0
     - ocp4-pci-dss
-    - ocp4-nerc-cip
   controls:
     CIS-OCP:
       - "1.2.7"
@@ -23,8 +22,6 @@
       - CM-6
     PCI-DSS:
       - Req-2.2
-    NERC-CIP:
-      - CIP-010-4
 - name: ocp4-configure-network-policies-namespaces
   title: Ensure that all non-system namespaces define NetworkPolicies
   severity: medium
@@ -53,11 +50,11 @@
       - CIP-005-7
 - name: ocp4-api-server-encryption-provider-cipher
   title: Ensure etcd data is encrypted at rest
-  severity: high
+  severity: medium
   description: Verifies that the APIServer encryption configuration uses AES-CBC or AES-GCM for etcd.
   rationale: Protects stored Kubernetes secrets and sensitive objects on disk.
   manual: false
-  remediation: true
+  remediation: false
   profiles:
     - ocp4-cis
     - ocp4-moderate

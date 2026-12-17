@@ -16,14 +16,16 @@ environment:
     optional Vertical Pod Autoscaler (VPA) Operator installed for right-sizing recommendations.
 steps:
   - say: >-
-      Control-plane state lives in etcd. Check etcd operator health and inspect automated EtcdBackup resources
-      (complementing cluster-backup.sh snapshots stored off-cluster for disaster recovery, while OADP backs up app
-      workloads and persistent volumes separately).
+      Control-plane state lives in etcd. Check etcd operator and cluster health first; on GA production clusters,
+      capture recurring etcd snapshots via cluster-backup.sh and copy them to off-cluster immutable storage (while
+      OADP backs up application workloads and persistent volumes separately). Declarative EtcdBackup
+      (operator.openshift.io/v1alpha1, single on-demand snapshot) and Backup (backups.config.openshift.io/v1alpha1,
+      recurring schedule) CRs remain Technology Preview under TechPreviewNoUpgrade for non-production testing only.
     do: |
       oc get clusteroperator etcd
-      oc get etcdbackups -n openshift-etcd || true
-    show: Healthy etcd control-plane status and declarative EtcdBackup schedule/status protecting cluster configuration state.
-    expect: etcd ClusterOperator Available=True and active EtcdBackup records when automated etcd backups are configured.
+      oc get etcd cluster -o jsonpath='{.status.conditions[?(@.type=="Available")]}'; echo ""
+    show: Healthy etcd control-plane operator and Available cluster status underpinning scheduled cluster-backup.sh off-cluster snapshots.
+    expect: etcd ClusterOperator Available=True and etcd cluster Available condition True, confirming control-plane readiness for cluster-backup.sh snapshots.
   - say: >-
       Inspect existing namespace ResourceQuotas, LimitRanges, and optional Vertical Pod Autoscaler (VPA) objects that
       stop a compromised or runaway workload from starving neighboring apps.
@@ -60,7 +62,7 @@ proof: >-
   Control-plane state is protected by off-cluster etcd backups while namespace ResourceQuotas, LimitRanges, and VPA
   protect shared cluster availability against runaway or compromised workloads.
 if_it_fails:
-  - "EtcdBackup resource type missing or empty: explain that control-plane etcd snapshots can be captured via cluster-backup.sh on control-plane nodes or via scheduled EtcdBackup CRs and copied to off-cluster immutable storage."
+  - "Cluster lacks cluster-admin permissions for etcd CR inspection: explain that production control-plane etcd snapshots are taken via cluster-backup.sh on control-plane nodes and copied to off-cluster immutable storage (declarative EtcdBackup single-snapshot and Backup recurring-schedule CRs require TechPreviewNoUpgrade on non-production clusters only)."
   - "VPA resource type missing: explain that Vertical Pod Autoscaler is an opt-in included operator installed via OperatorHub."
 cleanup:
   - oc delete project lab-quota-demo --wait=false
