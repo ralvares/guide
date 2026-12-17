@@ -204,15 +204,14 @@ Before finishing any track, product, Q&A, lab, or Pulse briefing, verify every i
 
 Before finalizing ANY new or modified content (tracks, Q&As, capabilities, products, release notes, frameworks, controls, regulations, walkthroughs, labs, Pulse news, or glossary terms), **actively challenge every claim and every mapping** — never rubber-stamp your own edits. For broad updates or full-corpus audits, run **independent read-only challenger subagents** (who did NOT author the edits) under an explicit **Fixed-Point Anti-Infinite-Loop Convergence Protocol**:
 
-### Anti-Infinite-Loop Convergence Rules
-1. **Objective Defect Bar Only (No Stylistic Churn):** A finding triggers a fix and another pass **only** if it is a verifiable objective defect in one of the 10 gates below (contradiction, factual/technical/regulatory error, wrong CLI/CRD/API/URL/slug, missing/wrong mapping, legal overclaim, or rendering leak). Purely subjective wording preferences are **disallowed** so passes never oscillate or churn forever.
+### Unbounded Fixed-Point Convergence Rules (Loop Until 100% Accuracy — No Arbitrary Round Cap)
+1. **Objective Defect Bar Only (No Stylistic Churn):** A finding triggers a fix and another pass **only** if it is a verifiable objective defect in one of the 10 gates below (contradiction, factual/technical/regulatory error, wrong CLI/CRD/API/URL/slug, missing/wrong mapping, legal overclaim, or rendering leak). Purely subjective wording preferences are **disallowed** so passes never churn on opinions.
 2. **Orthogonal Deep-Dive Lenses First, Then Blind Convergence:**
-   - First run targeted orthogonal passes across distinct failure modes (Gates 1–10 below) rather than repeating the same generic checklist.
+   - First run targeted orthogonal passes across distinct failure modes (Gates 1–10 below, including live web fact-checking and live HTTP URL checks) rather than repeating the same generic checklist.
    - After fixing all findings and rebuilding `site/public/data/`, run a **fresh blind hostile convergence pass** across both raw YAML (`content/` + `imported/`) AND compiled `site/public/data/*.json`.
-3. **Dual-Guard Termination (Fixed-Point Stop + Hard Cap):**
-   - **Fixed-Point Stop:** Terminate immediately as soon as a full blind hostile pass returns **0 objective defects**.
-   - **Hard Round Cap:** Never exceed **10 consecutive audit rounds** in a single session (report any unresolved blockers instead of looping indefinitely).
-   - **Anti-Oscillation Guard:** Never revert or flip-flop a verified fix from an earlier round; always confirm `npm run validate && npm run test` after each fix wave.
+3. **Loop Until 0 Objective Defects (No Fixed Round Limit) + Anti-Oscillation Guard:**
+   - **Fixed-Point Stop (100% Accuracy):** Keep looping as many rounds as needed — with **no arbitrary round cap** — as long as each round uncovers and fixes new objective defects. Stop **only** when a fresh blind hostile pass across all raw YAML, live external URLs, and compiled `site/public/data/*.json` returns **0 objective defects**.
+   - **Anti-Oscillation & Blocker Circuit-Breaker (Prevents Infinite Loops Without Cutting Off Real Fixes):** Track every fixed `(file, field, defect_signature)` across rounds. Never revert or flip-flop a verified fix from an earlier round. Only pause and escalate to the user if the **exact same defect recurs after being fixed** (indicating conflicting rules or an external blocker that requires a human decision), or if an external source is unreachable. Always confirm `npm run validate && npm run test` after each fix wave.
 
 ### The 10 Mandatory Content Accuracy Gates
 Every piece of content MUST pass all **10 adversarial gates** with zero room for misinterpretation:
