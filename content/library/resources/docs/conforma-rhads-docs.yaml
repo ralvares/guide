@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../schemas/resource.schema.json
 title: Managing Software Supply Chain Compliance with Conforma
-url: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.8/html/managing_compliance_with_conforma/conforma-for-rhads_conforma-rhads
+url: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.8/html/managing_compliance/con_conforma-for-rhtap_conforma-rhads
 read_this_if: Official guide to SLSA provenance verification and OPA/Rego release gates in Red Hat Advanced Developer Suite.
 tracks:
   - software-supply-chain

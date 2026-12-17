@@ -2,7 +2,7 @@
 name: Red Hat OpenShift Lightspeed
 short: Lightspeed
 summary: AI-assisted operational interface for querying OpenShift cluster and security data in plain language.
-docs: https://docs.redhat.com/en/documentation/openshift_lightspeed/
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_lightspeed/
 sku:
   offerings:
     - Red Hat OpenShift Lightspeed

@@ -28,7 +28,7 @@ if_it_fails:
   - Confirm the OpenShift Lightspeed Operator is configured with an approved enterprise LLM endpoint (or sovereign on-prem vLLM endpoint) and confirm the current RHACS integration maturity for your target version.
 evidence: Live walkthrough showing OpenShift Lightspeed answering workload security questions alongside deterministic RHACS compliance reports.
 sources:
-  - https://docs.redhat.com/en/documentation/openshift_lightspeed/
+  - https://docs.redhat.com/en/documentation/red_hat_openshift_lightspeed/
   - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
 owner: ralvares
 status: draft

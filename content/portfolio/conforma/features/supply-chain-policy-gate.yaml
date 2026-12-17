@@ -6,6 +6,6 @@ stages:
   - build
   - deploy
 maturity: ga
-docs: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.8/html/managing_compliance_with_conforma/conforma-for-rhads_conforma-rhads
+docs: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.8/html/managing_compliance/con_conforma-for-rhtap_conforma-rhads
 owner: ralvares
 status: draft

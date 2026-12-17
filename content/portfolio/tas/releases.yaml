@@ -21,7 +21,7 @@ releases:
         why_it_matters: >
           Auditors and security leads can visually inspect signing provenance and certificate health
           without running raw CLI queries against Rekor transparency logs.
-        source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/whats_new-release_notes_for_red_hat_trusted_artifact_signer
       - title: "tufcli Replaces tuftool with Enterprise Signing Backends (PQC-Ready)"
         kind: security
         what_changed: >
@@ -31,7 +31,7 @@ releases:
         why_it_matters: >
           Meets strict European financial and government key-protection policies where root trust
           material must never sit as flat files on disk.
-        source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/whats_new-release_notes_for_red_hat_trusted_artifact_signer
       - title: "Cosign v3 Bundle Verification in Policy Controllers"
         kind: enhanced
         what_changed: >
@@ -41,7 +41,7 @@ releases:
         why_it_matters: >
           Simplifies enterprise admission enforcement for container images and AI model artifacts
           while aligning OpenShift policy checks with modern Sigstore v3 attestation bundles.
-        source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/whats_new-release_notes_for_red_hat_trusted_artifact_signer
       - title: "AI Agent Card Signing & PKCS#11 HSM Support"
         kind: tech-preview
         what_changed: >
@@ -51,9 +51,9 @@ releases:
         why_it_matters: >
           Addresses two emerging European CISO priorities at once: hardware-backed sovereign signing
           keys and cryptographic trust for agentic AI workflows.
-        source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/whats_new-release_notes_for_red_hat_trusted_artifact_signer
     deprecations:
       - item: "Legacy Rekor Search UI & tuftool CLI"
         impact: "Superseded by the new GA RHTAS Console and native Go tufcli."
         replacement: "RHTAS Console & tufcli"
-    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/html/release_notes/index
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/whats_new-release_notes_for_red_hat_trusted_artifact_signer

@@ -21,7 +21,7 @@ releases:
         why_it_matters: >
           European banks and governments now face formal PQC inventory deadlines — RHTPA lets them
           spot weak legacy algorithms across their software supply chain automatically.
-        source: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/whats_new-release_notes_for_red_hat_trusted_profile_analyzer
       - title: "CycloneDX v1.7 SBOM & HTTP Pulp Manifest Ingestion"
         kind: enhanced
         what_changed: >
@@ -31,7 +31,7 @@ releases:
         why_it_matters: >
           Directly streamlines EU Cyber Resilience Act (CRA) SBOM + VEX reporting pipelines across
           internal builds and Red Hat Trusted Libraries (Technology Preview).
-        source: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/whats_new-release_notes_for_red_hat_trusted_profile_analyzer
       - title: "Enterprise OIDC & Microsoft Entra ID OAuth 2.0 Integration"
         kind: security
         what_changed: >
@@ -41,5 +41,5 @@ releases:
         why_it_matters: >
           Eliminates long-lived static service tokens when connecting RHTPA to enterprise identity
           providers and private Quay registries.
-        source: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/html/release_notes/index
-    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/whats_new-release_notes_for_red_hat_trusted_profile_analyzer
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/whats_new-release_notes_for_red_hat_trusted_profile_analyzer

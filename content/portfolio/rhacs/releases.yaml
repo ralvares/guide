@@ -87,7 +87,7 @@ releases:
         why_it_matters: >
           When a new regulated namespace or cluster is spun up via GitOps with the right labels,
           strict enforcement automatically attaches on day one without manual ticket handoffs.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/release_notes/411-release-notes
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/release_notes/release-notes-411
       - title: "Refined Red Hat Hardened Image Scanning"
         kind: enhanced
         what_changed: >
@@ -96,7 +96,7 @@ releases:
         why_it_matters: >
           Gives customers immediate proof in their compliance dashboard that adopting Red Hat
           Hardened Images dramatically shrinks their patch backlog.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/release_notes/411-release-notes
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/release_notes/release-notes-411
       - title: "Enhanced Vulnerability Management Reporting"
         kind: enhanced
         what_changed: >
@@ -105,8 +105,8 @@ releases:
         why_it_matters: >
           Makes weekly remediation meetings and auditor evidence requests take minutes instead of
           custom spreadsheet scripts.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/release_notes/411-release-notes
-    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/release_notes/411-release-notes
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/release_notes/release-notes-411
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/release_notes/release-notes-411
 
   - version: "4.8"
     status: previous
@@ -125,7 +125,7 @@ releases:
         why_it_matters: >
           Delivers faster CI/CD pipeline gates and enterprise-grade database performance out of the
           box.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.8/html/release_notes/48-release-notes
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.8/html/release_notes/release-notes-48
       - title: "Policy as Code & OpenShift Infrastructure Compliance (GA)"
         kind: new
         what_changed: >
@@ -135,5 +135,5 @@ releases:
         why_it_matters: >
           Security teams can version-control every RHACS policy in Git alongside application code
           and prove CIS/NIST/PCI infrastructure compliance from the same dashboard.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.8/html/release_notes/48-release-notes
-    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.8/html/release_notes/48-release-notes
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.8/html/release_notes/release-notes-48
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.8/html/release_notes/release-notes-48

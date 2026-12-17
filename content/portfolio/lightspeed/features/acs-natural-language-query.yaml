@@ -5,6 +5,6 @@ stages:
   - runtime
 maturity: tech-preview
 support: AI-assisted security workflows in RHACS 5.0 are Technology Preview; confirm availability for your target release.
-docs: https://docs.redhat.com/en/documentation/openshift_lightspeed/
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_lightspeed/
 owner: ralvares
 status: draft

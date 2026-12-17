@@ -97,7 +97,7 @@ One single skill handles every task in this repository:
        - **Red Hat Trusted Profile Analyzer (`tpa`)**: `https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/`
        - **Red Hat Dependency Analytics (`rhda`)**: `https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/`
        - **Red Hat Advanced Developer Suite — Software Supply Chain / Konflux (`rhads-ssc`)**: `https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/`
-       - **Red Hat Conforma (`conforma`)**: `https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.8/html/managing_compliance_with_conforma/conforma-for-rhads_conforma-rhads`
+       - **Red Hat Conforma (`conforma`)**: `https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.8/html/managing_compliance/con_conforma-for-rhtap_conforma-rhads`
        - **Red Hat Developer Hub (`rhdh`)**: `https://docs.redhat.com/en/documentation/red_hat_developer_hub/`
        - **Red Hat Hardened Images (`hardened-images`)**: `https://images.redhat.com/`
        - **Red Hat Trusted Libraries (`trusted-libraries`)**: `https://packages.redhat.com/trusted-libraries`
@@ -106,7 +106,7 @@ One single skill handles every task in this repository:
        - **Red Hat Connectivity Link / Kuadrant (`connectivity-link`)**: `https://docs.redhat.com/en/documentation/red_hat_connectivity_link/`
        - **Red Hat build of Keycloak (`keycloak`)**: `https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/latest`
        - **Red Hat Certificate System (`rhcs`)**: `https://docs.redhat.com/en/documentation/red_hat_certificate_system/latest`
-       - **Red Hat OpenShift Lightspeed (`lightspeed`)**: `https://docs.redhat.com/en/documentation/openshift_lightspeed/`
+       - **Red Hat OpenShift Lightspeed (`lightspeed`)**: `https://docs.redhat.com/en/documentation/red_hat_openshift_lightspeed/`
 
    - **Never invent third-party blog citations or personal GitHub `.adoc` links.** Every regulation page, product feature, release note, lab reference, resource, and Today Pulse briefing MUST link to the official Red Hat sources above (plus official EUR-Lex/regulator portals for law text).
    - **Mandatory human check for non-Red Hat sources:** If the user explicitly provides a non-Red Hat article, analyst report, or vendor link:
