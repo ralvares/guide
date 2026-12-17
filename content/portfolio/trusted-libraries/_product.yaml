@@ -8,7 +8,7 @@ summary: >-
 upstream:
   - Konflux
   - Sigstore
-docs: https://packages.redhat.com/trusted-libraries
+docs: https://packages.redhat.com/
 sku:
   offerings:
     - Red Hat Trusted Libraries

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../../schemas/news.schema.json
 title: "Copy Fail (CVE-2026-31431): how to answer kernel privilege-escalation headlines calmly"
-date: '2026-04-15'
+date: '2026-04-30'
 shelf_life_days: 300
 topics:
   - ai-found-vulnerabilities

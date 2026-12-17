@@ -90,8 +90,11 @@ objections:
       - it-director
       - platform-engineer
     reply: Keep your existing vault as the single source of truth. OpenShift
-      includes External Secrets Operator and Secrets Store CSI Driver at no
-      extra cost to sync and refresh rotated secrets directly from your vault.
+      includes External Secrets Operator (officially supporting HashiCorp Vault,
+      AWS Secrets Manager, Azure Key Vault, Google Secret Manager, and IBM Cloud
+      Secrets Manager) and Secrets Store CSI Driver at no extra cost — while
+      vaults such as CyberArk Conjur integrate via partner operators or CSI
+      providers.
   - they_say: Do we need to buy an add-on just to automate TLS certificates?
     audiences:
       - platform-engineer

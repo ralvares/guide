@@ -15,7 +15,7 @@
   url: https://images.redhat.com/
   kind: page
 - name: Red Hat Trusted Libraries Index
-  url: https://packages.redhat.com/trusted-libraries
+  url: https://packages.redhat.com/
   kind: page
 - name: Red Hat Product Documentation
   url: https://docs.redhat.com/

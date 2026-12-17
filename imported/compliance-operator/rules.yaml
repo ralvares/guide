@@ -2,14 +2,14 @@
 # source_version: Compliance Operator (OCP 4.20-5.0)
 # imported: 2026-12-16
 # license: BSD-3-Clause (ComplianceAsCode)
-# checksum: sha256:59ea2b3aa8178aa0cd8f070971d04c34e64b827297eda39bb2e34d0e2d78519f
+# checksum: sha256:80a224b6dfaeb38ab5c57604f1b411e327f6ba1a6d08fde4943233037c6fd550
 - name: ocp4-api-server-api-priority-gate-enabled
   title: Enable API priority and fairness gate on the API server
   severity: medium
   description: Ensures the Kubernetes API server priority and fairness gate is enabled.
   rationale: Protects API server stability and enforces secure baseline configuration.
   manual: false
-  remediation: true
+  remediation: false
   profiles:
     - ocp4-cis
     - ocp4-moderate
@@ -112,12 +112,13 @@
     NIST-800-53:
       - CM-6
 - name: ocp4-api-server-tls-cipher-suites
-  title: Ensure strong TLS security profile is configured on ingress and API server
+  title: Ensure strong TLS security profile is configured on the API server
   severity: high
-  description: Checks that TLS profiles enforce strong ciphers and TLS 1.2 or 1.3.
-  rationale: Protects cluster control plane and application traffic in transit.
+  description: Checks that the Kubernetes API server TLS profile enforces strong ciphers and TLS 1.2 or 1.3 (ingress TLS
+    ciphers are checked separately by ocp4-ingress-controller-tls-cipher-suites).
+  rationale: Protects cluster control-plane API traffic in transit.
   manual: false
-  remediation: true
+  remediation: false
   profiles:
     - ocp4-cis
     - ocp4-moderate

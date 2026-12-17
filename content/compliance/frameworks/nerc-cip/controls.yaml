@@ -59,7 +59,7 @@
   relation: intersects
   resolution: process
   resolution_note: BCSI classification, access governance, and physical asset disposal are utility-owned processes supported by OpenShift encryption in transit and at rest.
-- key: "CIP-012-1"
+- key: "CIP-012-2"
   title: Cryptographic protection of Control Center communications
   hub: secrets-and-cryptography
   relation: intersects

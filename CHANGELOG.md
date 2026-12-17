@@ -4,6 +4,18 @@ Living record of implemented architecture, content, skills, and UX milestones.
 
 ---
 
+## 2026-12-17 (v2.4) — Live Web & Live HTTP Convergence (Rounds 16–18 → 0/580 YAML Defects & 0 Broken Links)
+
+- **Live Web Fact-Check & Live HTTP Link Verification (Rounds 16–18 → Fixed-Point Convergence)**:
+  - **EU AI Act** ([eu-ai-act.yaml](content/compliance/regulations/eu/eu-ai-act.yaml)): Updated high-risk deadlines per **Reg. (EU) 2026/1744** (Digital Omnibus on AI): Annex III postponed to `2027-12-02`, Annex I embedded AI to `2028-08-02`, with Art. 50 transparency & enforcement on `2026-08-02`.
+  - **CVE-2026-31431 ("Copy Fail")** ([CVE-2026-31431.yaml](content/pulse/cves/2026/CVE-2026-31431.yaml), [copy-fail.yaml](content/pulse/news/2026/04/copy-fail.yaml)): Corrected `known_exploited: true` (CISA KEV May 1, 2026), fixed root cause from `use-after-free` to **CWE-669** incorrect in-place operation in `crypto/algif_aead` (`AF_ALG` + `splice()` page-cache overwrite), and updated briefing date to `'2026-04-30'` (post April 29 disclosure).
+  - **Red Hat Connectivity Link** ([connectivity-link/_product.yaml](content/portfolio/connectivity-link/_product.yaml)): Corrected upstream from `Envoy Gateway` to `Kuadrant` + `Istio` + `Envoy` (Kubernetes Gateway API).
+  - **NERC CIP 2026** ([nerc-cip/controls.yaml](content/compliance/frameworks/nerc-cip/controls.yaml)): Updated `CIP-012-1` → `CIP-012-2` (effective July 1, 2026).
+  - **External Secrets Operator Provider Matrix** ([keep-secrets-in-existing-vault.yaml](content/use-cases/secrets-and-certificates/questions/keep-secrets-in-existing-vault.yaml), [secrets-and-certificates/_track.yaml](content/use-cases/secrets-and-certificates/_track.yaml), [external-secret-sync.yaml](content/capabilities/secrets/external-secret-sync.yaml)): Scoped Red Hat's 5 officially supported ESO providers (`HashiCorp Vault`, `AWS Secrets Manager`, `Azure Key Vault`, `Google Secret Manager`, `IBM Cloud Secrets Manager`) vs. partner operators/CSI for CyberArk Conjur.
+  - **Compliance Operator Rule Metadata** ([rules.yaml](imported/compliance-operator/rules.yaml)): Set `remediation: false` on `ocp4-api-server-api-priority-gate-enabled` and `ocp4-api-server-tls-cipher-suites`, scoped `ocp4-api-server-tls-cipher-suites` strictly to the API server, and recomputed SHA-256 checksum.
+  - **Live HTTP Link Audit (All 96 Unique External URLs → `0` 404/5xx)**: Replaced all 5 live 404/500 URLs (`cis-ocp`, `eu-cloud-sovereignty`, `uae-ia`, `sovereign-cloud-mandates`, `packages.redhat.com`) with verified HTTP `200` canonical URLs and added live HTTP reachability verification to Gate 6 of [SKILL.md](skills/security-prep-kit/SKILL.md).
+  - **Round 18 Independent Web-Verified 10-Gate Sign-Off**: **0 objective defects across all 580/580 raw YAML files** and **0 broken links across all 96 live URLs**.
+
 ## 2026-12-17 (v2.3) — 10-Gate Fixed-Point Convergence Skill Standard, Final Rounds 13–15 (0/580 YAML Defects) & Full-Stack UX Polish
 
 - **Permanent 10-Gate Fixed-Point Anti-Infinite-Loop Convergence Protocol in Skill** ([SKILL.md](skills/security-prep-kit/SKILL.md), [AGENTS.md](AGENTS.md)):

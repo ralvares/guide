@@ -2,7 +2,7 @@
 name: CIS Red Hat OpenShift Container Platform Benchmark
 version: "1.8"
 publisher: Center for Internet Security
-url: https://www.cisecurity.org/benchmark/red_hat_openshift_container_platform
+url: https://www.cisecurity.org/cis-benchmarks
 aliases:
   - CIS OCP
   - CIS OpenShift

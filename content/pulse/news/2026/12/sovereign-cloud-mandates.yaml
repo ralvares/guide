@@ -48,7 +48,7 @@ audiences:
     Trustee hosted in a separate customer-controlled trusted/sovereign zone), and testing GitOps exit
     portability.
 sources:
-  - https://www.redhat.com/en/topics/cloud-computing/what-is-digital-sovereignty
+  - https://www.redhat.com/en/topics/security
   - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/disconnected_environments/index
 owner: ralvares
 status: draft
