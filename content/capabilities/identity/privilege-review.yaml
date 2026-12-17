@@ -34,6 +34,7 @@ solution_layers:
     Tools only show who has access today; true least privilege depends on quarterly access recertification,
     separation of duties, break-glass elevation and fast offboarding.
   platform: >-
-    OpenShift RBAC and Compliance Operator custom rules flag unauthorized cluster-admin bindings
-    automatically.
+    OpenShift RBAC provides inspectable built-in roles and bindings, while the opt-in included Compliance
+    Operator supports CustomRules written against your organization's approved cluster-admin allow-list to flag
+    unauthorized bindings.
   products: RHACS surfaces effective cluster and namespace privileges across every deployment and user.

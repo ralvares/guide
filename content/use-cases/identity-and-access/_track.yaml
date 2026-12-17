@@ -23,7 +23,6 @@ gaps:
 labs:
   - rbac-built-in-roles
   - custom-rbac-in-action
-  - least-privilege-in-action
   - audit-forensics-who-did-what
 segment_notes:
   fsi: >-

@@ -42,6 +42,7 @@ outcomes:
     right-sizing over-provisioned pods.
 labs:
   - quotas-and-limits
+  - vpa-and-quotas-availability
 tags:
   - containers
 owner: ralvares

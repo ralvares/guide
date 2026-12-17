@@ -31,5 +31,7 @@ solution_layers:
     Define objective release-readiness rules (signature present, SBOM attached, critical CVE threshold met)
     and enforce them consistently across every production promotion pipeline.
   products: >-
-    Red Hat Conforma (Red Hat Advanced Developer Suite) evaluates artifact signatures, Tekton Chains
-    attestations, and OPA/Rego release policies automatically during CI/CD promotion.
+    Red Hat Conforma 0.7 (Red Hat Advanced Developer Suite — Software Supply Chain 1.9) evaluates artifact
+    signatures, Tekton Chains and in-toto SBOM attestations, and centralized OPA/Rego release policies
+    automatically during CI/CD promotion. Note: RHADS-SSC 1.9 does not support air-gapped environments or
+    OpenShift FIPS mode.

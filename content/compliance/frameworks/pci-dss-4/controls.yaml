@@ -9,18 +9,20 @@
   title: Inbound and outbound CDE traffic isolation
   hub: network-segmentation
   relation: subset
-  resolution: via-product
-  resolution_note: "Automated Compliance Operator rules verify namespace NetworkPolicies inside OpenShift; perimeter CDE firewalls, routers, and non-OpenShift network segmentation remain customer-owned."
+  resolution: process
+  resolution_note: "Kubernetes NetworkPolicy alone does NOT isolate the CDE on a shared cluster or shrink PCI scope because pods share the Linux kernel, container runtime, CNI, etcd, and control plane (pulling the entire shared cluster into CDE scope); run CDE workloads on dedicated clusters behind external stateful Network Security Controls (NSCs) validated by Req. 11.4.5 segmentation penetration testing (annually for merchants, every 6 months for service providers)."
 - key: "1.4"
   title: Boundary filtering between trusted and untrusted zones
   hub: network-segmentation
   relation: subset
+  resolution: process
+  resolution_note: "Req. 1.4 requires external stateful perimeter NSCs/DMZ firewalls between untrusted networks and trusted/CDE zones, prohibiting direct inbound/outbound connections between untrusted networks and CHD storage, plus anti-spoofing and RFC1918 hiding; OpenShift Routes and NetworkPolicies are not perimeter DMZ NSCs and require dedicated CDE clusters validated via Req. 11.4.5 segmentation testing."
 - key: "2.2"
   title: Secure baseline hardening for platform components
   hub: configuration-hardening
   relation: intersects
   resolution: via-product
-  resolution_note: "Automated Compliance Operator rules verify select OpenShift configuration baselines; enterprise system hardening across non-OpenShift servers, network devices, and databases remains customer-owned."
+  resolution_note: "Automated Compliance Operator rules verify select OpenShift configuration baselines; Req. 2.2.1 documented configuration standards, 2.2.2 removing all vendor defaults (including manual kubeadmin deletion), 2.2.3 single primary function per component (requiring formal isolation justification if mixing functions), and hardening non-OpenShift servers, network devices, and databases remain customer-owned."
 - key: "3.5"
   title: Encryption and protection of stored payment data
   hub: secrets-and-cryptography
@@ -38,13 +40,13 @@
   hub: secrets-and-cryptography
   relation: subset
   resolution: via-product
-  resolution_note: "Automated Compliance Operator rules verify OpenShift API and ingress TLS cipher profiles; protecting payment data across external networks, payment gateways, and end-user messaging remains customer-owned."
+  resolution_note: "Automated Compliance Operator rules check kube-apiserver TLS cipher profiles only; in-cluster east-west PAN transit requires opt-in Service Mesh mTLS or OVN-Kubernetes IPsec, Req. 4.2.1.1 (mandatory March 31, 2025) requires maintaining an inventory of all trusted keys and certificates protecting PAN in transit, and external networks and end-user messaging (4.2.2) remain customer-owned."
 - key: "5.2"
   title: Malware and unauthorized runtime execution protection
   hub: runtime-threat-detection
   relation: intersects
   resolution: process
-  resolution_note: "Endpoint anti-malware/AV and PCI 5.2 Targeted Risk Analysis are customer-owned; RHCOS immutability, restricted SCCs, and optional RHACS behavioral runtime policies act as compensating container defenses."
+  resolution_note: "Endpoint anti-malware/AV and the Req. 5.2.3.1 Targeted Risk Analysis for systems not commonly affected by malware are customer-owned; RHCOS immutability, restricted SCCs, and optional RHACS behavioral runtime policies act as compensating container defenses."
 - key: "6.2"
   title: Secure software development and code verification
   hub: supply-chain-integrity
@@ -55,6 +57,8 @@
   title: Software vulnerability tracking and timely patching
   hub: vulnerability-management
   relation: intersects
+  resolution: process
+  resolution_note: "Req. 6.3 mandates customer vulnerability risk-ranking methodology (6.3.1), bespoke/custom/third-party software component inventory (6.3.2, mandatory March 31, 2025), and patching all Critical vulnerabilities within one month / 30 days (6.3.3) across all CDE OS, firmware, database, application, network, and container systems; optional RHACS and Quay cover container/node scanning only."
 - key: "6.4"
   title: Public-facing web application attack protection
   hub: network-segmentation
@@ -71,6 +75,8 @@
   title: Least-privilege role definition and assignment
   hub: identity-and-access-control
   relation: subset
+  resolution: process
+  resolution_note: "Req. 7.2 mandates documented access approval (7.2.2-7.2.3), semi-annual (6-month) human user access recertification with management sign-off (7.2.4, mandatory March 31, 2025), Targeted Risk Analysis periodic review of application/system accounts (7.2.5.1, mandatory March 31, 2025), and restricting direct query access to CHD databases (7.2.6); OpenShift RBAC enforces cluster roles only."
 - key: "8.2"
   title: Unique user identities and account lifecycle control
   hub: identity-and-access-control
@@ -93,16 +99,20 @@
   title: Non-human service account credential hygiene and rotation
   hub: identity-and-access-control
   relation: subset
+  resolution: process
+  resolution_note: "All of Req. 8.6 became mandatory March 31, 2025: 8.6.1 exceptional, approved, attributed interactive use of system accounts; 8.6.2 prohibiting hard-coded passwords/passphrases in scripts, config files, or source code; and 8.6.3 Targeted Risk Analysis-governed periodic rotation and complexity of application/system passwords. OpenShift projected ServiceAccount JWTs, External Secrets Operator, and ZTWIM assist with Kubernetes/vault credentials, while custom app DB/API secrets and TRA schedules remain customer AppSec/PAM processes."
 - key: "10.2"
   title: Security and API audit log generation
   hub: audit-and-logging
   relation: subset
   resolution: via-product
-  resolution_note: "Automated Compliance Operator rules verify Kubernetes API audit logging on OpenShift; audit logging across non-OpenShift CDE servers, databases, and network devices remains customer-owned."
+  resolution_note: "Automated Compliance Operator rules verify Kubernetes API audit logging on OpenShift only; Kubernetes API audit logs do NOT record individual user access to Cardholder Data (CHD) inside applications or databases (Req. 10.2.1.1), and IdP, non-OpenShift CDE server, database, and network audit logging remain customer-owned."
 - key: "10.3"
   title: Audit log tamper protection and restricted log access
   hub: audit-and-logging
   relation: subset
+  resolution: process
+  resolution_note: "Local OpenShift node audit logs (/var/log/kube-apiserver/, /var/log/audit/) are NOT tamper-proof because cluster-admins or a compromised node can alter/delete local logs or modify ClusterLogForwarder; Req. 10.3.1-10.3.4 require immediate off-cluster forwarding via OpenShift Logging to an external WORM/immutable SIEM with separation of duties (cluster-admins cannot modify SIEM logs), strict RBAC protecting log-collector pods/configs, and FIM on log files."
 - key: "10.4"
   title: Automated daily review of security and audit logs
   hub: audit-and-logging
@@ -119,6 +129,8 @@
   title: Synchronized cluster clock sources across nodes
   hub: audit-and-logging
   relation: subset
+  resolution: process
+  resolution_note: "Req. 10.6.1-10.6.3 require syncing all critical clocks from designated internal authoritative enterprise NTP/PTP time servers (not random public internet NTP pools from CDE nodes), protecting time configurations from tampering, and logging changes; OpenShift RHCOS chronyd via MachineConfig is a client consumer only and does not operate authoritative time servers or sync non-OpenShift CDE systems."
 - key: "11.3"
   title: Recurring internal and external vulnerability scanning
   hub: vulnerability-management
@@ -130,13 +142,13 @@
   hub: platform-compliance
   relation: intersects
   resolution: process
-  resolution_note: Independent penetration testing is conducted by accredited testers under customer governance.
+  resolution_note: "Independent penetration testing is conducted by accredited testers under customer governance, including Req. 11.4.5 segmentation penetration testing (every 12 months for merchants, every 6 months for service providers, and after any segmentation change)."
 - key: "11.5"
   title: Intrusion detection and file integrity monitoring
   hub: runtime-threat-detection
   relation: intersects
-  resolution: via-product
-  resolution_note: "Included File Integrity Operator (AIDE) checks RHCOS host files periodically (supporting 11.5.2 on cluster nodes), while network IDS/IPS (11.5.1), non-OpenShift FIM, and payment-page HTTP header/script monitoring (11.6.1) require external tooling."
+  resolution: process
+  resolution_note: "Req. 11.5.1 network IDS/IPS is 100% external, and 11.5.2 mandates at-least-weekly critical file change-detection alerting and response across all CDE systems; included opt-in File Integrity Operator (AIDE) covers RHCOS host files on cluster nodes only, while non-OpenShift FIM and Req. 11.6.1 payment-page HTTP header/script monitoring require external tooling."
 - key: "12.1"
   title: Organizational information security policy governance
   hub: platform-compliance

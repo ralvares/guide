@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+title: Enforce trusted image registries, golden paths, Conforma promotion gates, and curated dependencies
+capabilities:
+  - trusted-sources
+  - golden-paths
+  - policy-gate-on-promotion
+  - trusted-dependencies
+lab: trusted-sources-allowed-registries
+audiences:
+  - devsecops-engineer
+  - security-architect
+  - developer
+  - ciso
+minutes: 6
+environment:
+  needs: >-
+    OpenShift 4.x or 5.0 cluster with cluster-admin read access, plus optional Red Hat Developer Hub (RHDH),
+    RHADS-SSC 1.9 (Konflux downstream with Conforma 0.7 - note RHADS-SSC 1.9 does not support air-gapped or FIPS
+    clusters), and RHTPA 3.2 / RHDA / Red Hat Trusted Libraries (Tech Preview) / Lightwell for full software supply
+    chain inspection.
+steps:
+  - say: >-
+      Start at the cluster boundary by inspecting OpenShift built-in registry source controls that lock nodes to
+      approved private registries and block shadow pulls from public internet registries.
+    do: oc get image.config.openshift.io/cluster -o jsonpath='{.spec.registrySources}'; echo ""
+    show: Cluster-level allowedRegistries or blockedRegistries configuration (mutually exclusive) enforced directly by CRI-O on every node.
+    expect: JSON showing configured trusted registry rules (or empty on unrestricted lab clusters before opt-in configuration).
+  - say: >-
+      Move upstream to how apps are built and promoted: developers scaffold secure services from Red Hat Developer
+      Hub golden paths backed by RHADS-SSC hermetic SLSA Level 3 pipelines, and Conforma enforces declarative release
+      policy gates before promotion to production.
+    do: |
+      # RHDH Console -> Create -> select hardened Golden Path Software Template
+      oc get enterprisecontractpolicy,releaseplanadmission -A || true
+    show: Pre-vetted developer golden path templates paired with centralized Conforma 0.7 policy-as-code checks validating signatures, SLSA provenance, and in-toto SBOM attestations before release promotion.
+    expect: Active Conforma policy and release admission resources (or RHDH template catalog) demonstrating automated promotion gating.
+  - say: >-
+      Close the loop on open-source dependencies: inspect RHTPA SBOM and VEX context alongside Red Hat Dependency
+      Analytics (IDE/CI), Red Hat Trusted Libraries (Tech Preview SLSA L3 curated packages), and Lightwell Renovate
+      automation so developers consume vetted dependencies from day one.
+    do: RHTPA Console -> SBOMs -> select application SBOM -> inspect package VEX advisories and remediation guidance
+    show: Curated dependency provenance, VEX exploitability status, and automated dependency update guidance across open-source packages.
+    expect: Searchable package dependency tree with VEX verdicts distinguishing actionable vulnerabilities from unaffected components.
+proof: >-
+  Teams build from vetted golden paths and trusted dependencies, pass automated Conforma promotion gates, and run
+  images pulled strictly from approved registries.
+if_it_fails:
+  - "registrySources is empty on a connected lab cluster: walk through how blockedRegistries or allowedRegistries (including quay.io and registry.redhat.io on connected clusters) restricts pulls at the node runtime."
+  - "EnterpriseContractPolicy resource type missing: explain that Conforma ships inside RHADS-SSC 1.9 (optional add-on; confirm non-FIPS and connected topology requirements before deployment)."
+evidence: Cluster registrySources configuration, RHDH golden path template catalog, Conforma release policy gate status, and RHTPA SBOM/VEX dependency report.
+sources:
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
+  - https://docs.redhat.com/en/documentation/red_hat_developer_hub/
+  - https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.9/html/managing_compliance/index
+  - https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/
+  - https://www.redhat.com/en/lightwell
+owner: ralvares
+status: draft

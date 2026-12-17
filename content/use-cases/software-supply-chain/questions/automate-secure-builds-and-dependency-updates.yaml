@@ -5,7 +5,9 @@ answer: >-
   UBI bases (no extra SKU). Then layer modular optional Red Hat add-ons depending on what you need: Red Hat
   Dependency Analytics (RHDA) flags vulnerable libraries directly inside VS Code, IntelliJ, or OpenShift Dev
   Spaces backed by Trusted Profile Analyzer (RHTPA) and Red Hat VEX; Red Hat Advanced Developer Suite — Software
-  Supply Chain (powered downstream by Konflux) runs hermetic SLSA Level 3 builds with Conforma promotion gates;
+  Supply Chain (RHADS-SSC 1.9, powered downstream by Konflux) runs hermetic SLSA Level 3 builds with Conforma
+  promotion gates (note honestly that RHADS-SSC 1.9 does not support air-gapped environments or OpenShift FIPS
+  mode);
   and Mend Renovate (a third-party/open-source tool configured with Red Hat
   Lightwell / RHADS-SSC presets, or MintMaker inside RHADS-SSC) automatically
   opens pull requests for base images and pinned Red Hat Lightwell (`.rhlw-*`)
@@ -17,6 +19,7 @@ capabilities:
   - signing-and-provenance
   - golden-paths
   - policy-gate-on-promotion
+  - minimal-base-images
 intent: how-it-works
 why_they_ask: >-
   Security alerts that arrive weeks after deployment create massive developer friction, and manually chasing

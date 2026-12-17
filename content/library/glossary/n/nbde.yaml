@@ -3,7 +3,7 @@ term: NBDE
 aliases:
   - Network-Bound Disk Encryption
   - Tang
-definition: Automatic disk encryption that unlocks cluster servers only when they boot inside your trusted network — if
+definition: Install-time opt-in LUKS disk encryption that automatically unlocks cluster servers only when they boot inside your trusted network via an external Tang server — if
   a physical disk is stolen, it stays locked.
 analogy: >-
   Like a smart briefcase that only opens while it is inside your office Wi-Fi perimeter — if someone steals it

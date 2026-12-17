@@ -12,9 +12,11 @@ hubs:
   - hub: supply-chain-integrity
     coverage: partial
     coverage_note: >-
-      Covered: keyless Sigstore artifact signing and SLSA build provenance generation in connected or private
-      air-gapped environments. Still needed: cluster-side admission signature verification, trusted registry
-      allow-lists, promotion policy gates, and SBOM/VEX lifecycle tracking.
+      Covered: keyless Sigstore artifact signing and SLSA build provenance generation (RHADS-SSC 1.9
+      orchestrates hermetic SLSA Level 3 builds in connected non-FIPS clusters; air-gapped or FIPS-enabled
+      clusters use standalone OpenShift Pipelines with Tekton Chains plus private RHTAS). Still needed:
+      cluster-side admission signature verification, trusted registry allow-lists, promotion policy gates,
+      and SBOM/VEX lifecycle tracking.
 outcomes:
   risk: >-
     Proves every artifact came from an authorized CI pipeline without managing long-lived signing keys on
@@ -37,7 +39,9 @@ solution_layers:
     laptop.
   platform: OpenShift Pipelines with Tekton Chains automatically generates SLSA provenance attestations during build.
   products: >-
-    Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC, powered by Konflux) orchestrates
-    hermetic SLSA Level 3 builds while Red Hat Trusted Artifact Signer (RHTAS / Sigstore) signs artifacts
+    Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC 1.9, powered by Konflux) orchestrates
+    hermetic SLSA Level 3 builds in connected non-FIPS clusters (RHADS-SSC 1.9 does not support air-gapped
+    environments or OpenShift FIPS mode; air-gapped or FIPS clusters use standalone OpenShift Pipelines with
+    Tekton Chains plus private RHTAS). Red Hat Trusted Artifact Signer (RHTAS / Sigstore) signs artifacts
     keylessly with short-lived OIDC identities and logs them in a private, enterprise-hosted Rekor
     transparency log for connected or air-gapped clusters.

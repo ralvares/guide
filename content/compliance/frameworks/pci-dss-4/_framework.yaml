@@ -11,13 +11,33 @@ aliases:
   - PCI DSS 4.0
   - PCI DSS 4.0.1
 scannable_by:
-  - ocp4-pci-dss
-  - ocp4-pci-dss-node
   - ocp4-pci-dss-4-0
   - ocp4-pci-dss-node-4-0
+  - ocp4-pci-dss
+  - ocp4-pci-dss-node
 co_annotation:
   name: PCI-DSS
   strip_prefix: Req-
 license_note: Paraphrased short control summaries only; consult the official PCI DSS v4.0.1 standard from the PCI Security Standards Council for authoritative requirements.
+auditor_guidance:
+  scope_and_isolation: >-
+    PCI DSS v4.0.1 applies to the Cardholder Data Environment (CDE) and every connected-to or
+    security-impacting system component. Kubernetes NetworkPolicy alone does NOT shrink PCI CDE scope
+    on a shared cluster because pods share the Linux kernel, runtime, etcd, and control plane; run CDE
+    workloads on dedicated OpenShift clusters behind external stateful Network Security Controls
+    (NSCs) and validate segmentation via Req. 11.4.5 penetration testing every 12 months (every 6
+    months for service providers).
+  what_auditors_ask:
+    - Show me your CDE network and cardholder data-flow diagram, proof that non-CDE workloads cannot reach CDE nodes or control planes, and your latest Req. 11.4.5 segmentation penetration test report.
+    - Show me proof that OpenShift audit logs are forwarded in real time to an external WORM SIEM that cluster-admins cannot alter (Req. 10.3), plus application and database logs recording user access to PAN (Req. 10.2.1.1).
+    - Show me your Req. 6.3.3 evidence that critical vulnerabilities were patched within 30 days, your Req. 7.2.4 six-month user access recertification sign-offs, and your Req. 8.6.2/8.6.3 service-account credential controls.
+  dont_say_this:
+    - Do not claim Kubernetes NetworkPolicies isolate a PCI CDE on a shared cluster without dedicated clusters or QSA-validated hard isolation and Req. 11.4.5 segmentation testing.
+    - Do not claim local OpenShift node audit logs satisfy Req. 10.3 tamper protection or that Kubernetes API audit logs satisfy Req. 10.2.1.1 cardholder data access logging.
+    - Do not claim OpenShift etcd encryption satisfies Req. 3.5 for stored PAN (etcd encryption covers Kubernetes Secrets, ConfigMaps, Routes, and OAuth tokens only, never application databases or persistent volumes).
+  evidence_artifacts:
+    - Signed annual CDE scope validation (Req. 12.5), external NSC/firewall ruleset reviews (Req. 1.2), and independent Req. 11.4.5 segmentation penetration test results.
+    - Immutable WORM SIEM archive showing 12-month log retention (Req. 10.5), ClusterLogForwarder RBAC lockdown configs, chrony MachineConfig pointing to internal NTP servers (Req. 10.6), and weekly File Integrity Operator AIDE reports (Req. 11.5.2).
+    - Timestamped Compliance Operator ocp4-pci-dss-4-0 ARF bundles, quarterly PCI SSC ASV external scan reports (Req. 11.3.2), Req. 4.2.1.1 trusted certificate inventory, and signed 6-month RBAC/IdP recertification records (Req. 7.2.4).
 owner: ralvares
 status: draft

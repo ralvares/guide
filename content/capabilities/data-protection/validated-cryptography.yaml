@@ -18,6 +18,7 @@ outcomes:
   metric: Regulated clusters installed and verified in FIPS mode.
   effort: Chosen at cluster installation time.
   money: Native platform capability across OpenShift clusters and included operators.
+not_demonstrable: FIPS mode is an install-time-only cluster setting that cannot be toggled live on a standard lab cluster (verified post-install via oc get node and fips-mode-setup --check on a FIPS-installed cluster).
 tags:
   - compliance
 owner: ralvares

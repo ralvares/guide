@@ -41,6 +41,7 @@ hubs:
       residency, and customer-held HSM keys."
 gaps:
   - confidential-tee-hardware-limits
+not_demonstrable: Technology Preview requiring specialized confidential GPU hardware such as bare-metal NVIDIA H100 or B200 Confidential Computing nodes alongside CPU TEEs.
 outcomes:
   risk: >-
     Protects proprietary AI weights and live prompts in use against hypervisor,

@@ -1181,6 +1181,12 @@ export interface BuiltFrameworkPage {
   aliases: string[];
   scannable_by?: string[];
   license_note?: string;
+  auditor_guidance?: {
+    scope_and_isolation: string;
+    what_auditors_ask: string[];
+    dont_say_this: string[];
+    evidence_artifacts: string[];
+  };
   controls: {
     id: string;
     key: string;
@@ -1306,6 +1312,12 @@ export interface BuiltFrameworkPage {
         title: string;
         url: string;
       }[]
+    | {
+        scope_and_isolation: string;
+        what_auditors_ask: string[];
+        dont_say_this: string[];
+        evidence_artifacts: string[];
+      }
     | {
         id: string;
         key: string;
@@ -1569,7 +1581,13 @@ export interface BuiltNewsPage {
   heat: 'high' | 'medium' | 'low';
   what_happened: string;
   why_customers_care: string;
-  they_will_ask: string[];
+  they_will_ask: (
+    | string
+    | {
+        ask: string;
+        answer: string;
+      }
+  )[];
   talk_track_30s: string;
   sources: string[];
   topics?: string[];
@@ -2752,6 +2770,13 @@ export interface BuiltNewsPage {
     | 'high'
     | 'medium'
     | 'low'
+    | (
+        | string
+        | {
+            ask: string;
+            answer: string;
+          }
+      )[]
     | {
         [k: string]: string;
       }
@@ -4096,7 +4121,7 @@ export interface BuiltProductPage {
     summary: string;
     highlights: {
       title: string;
-      kind: 'new' | 'enhanced' | 'security' | 'tech-preview' | 'deprecated' | 'removed';
+      kind: 'new' | 'enhanced' | 'security' | 'tech-preview' | 'dev-preview' | 'deprecated' | 'removed';
       what_changed: string;
       why_it_matters: string;
       source: string;
@@ -4251,7 +4276,7 @@ export interface BuiltProductPage {
         summary: string;
         highlights: {
           title: string;
-          kind: 'new' | 'enhanced' | 'security' | 'tech-preview' | 'deprecated' | 'removed';
+          kind: 'new' | 'enhanced' | 'security' | 'tech-preview' | 'dev-preview' | 'deprecated' | 'removed';
           what_changed: string;
           why_it_matters: string;
           source: string;
@@ -4331,6 +4356,12 @@ export interface BuiltRegulationRegionPage {
     kind?: string;
     summary?: string;
     enforcement_note?: string;
+    auditor_guidance?: {
+      scope_and_isolation: string;
+      what_auditors_ask: string[];
+      dont_say_this: string[];
+      evidence_artifacts: string[];
+    };
     in_force?: string;
     url: string;
     /**
@@ -4389,6 +4420,12 @@ export interface BuiltRegulationRegionPage {
             customer_responsibility?: string;
           };
         }[]
+      | {
+          scope_and_isolation: string;
+          what_auditors_ask: string[];
+          dont_say_this: string[];
+          evidence_artifacts: string[];
+        }
       | undefined;
   }[];
 }
@@ -4754,7 +4791,13 @@ export interface TodayNewsItem {
   heat: 'high' | 'medium' | 'low';
   what_happened: string;
   why_customers_care: string;
-  they_will_ask: string[];
+  they_will_ask: (
+    | string
+    | {
+        ask: string;
+        answer: string;
+      }
+  )[];
   talk_track_30s: string;
   sources: string[];
   topics?: string[];
@@ -4809,6 +4852,13 @@ export interface TodayNewsItem {
     | 'high'
     | 'medium'
     | 'low'
+    | (
+        | string
+        | {
+            ask: string;
+            answer: string;
+          }
+      )[]
     | {
         [k: string]: string;
       }

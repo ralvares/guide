@@ -5,6 +5,6 @@ stages:
   - deploy
   - platform
 maturity: ga
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
 owner: ralvares
 status: draft

@@ -6,7 +6,7 @@ summary: >-
   workflows.
 upstream:
   - Velero
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/index
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/administer-oadp_intro
 sku:
   offerings:
     - Included with Red Hat OpenShift Container Platform

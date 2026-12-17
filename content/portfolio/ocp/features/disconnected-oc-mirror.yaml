@@ -8,6 +8,6 @@ stages:
   - deploy
 maturity: ga
 since: '4.10'
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/disconnected_environments/index
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/install-installation_about_restricted_networks_install_on_bare_metal_in_a_disconnected_environment_upi
 owner: ralvares
 status: draft

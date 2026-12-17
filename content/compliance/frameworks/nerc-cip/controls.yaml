@@ -10,7 +10,7 @@
   hub: platform-compliance
   relation: intersects
   resolution: process
-  resolution_note: Effective April 1, 2026; organizational cyber security policies and senior-manager approvals are utility-owned governance duties.
+  resolution_note: "Effective April 1, 2026 (adding Low-Impact BES vendor electronic remote access supply chain controls under Attachment 1, Section 6); organizational cyber security policies and senior-manager approvals are utility-owned governance duties."
 - key: "CIP-004-7"
   title: Personnel security training, risk checks, and access revocation
   hub: identity-and-access-control
@@ -22,7 +22,7 @@
   hub: network-segmentation
   relation: intersects
   resolution: process
-  resolution_note: "NERC Electronic Security Perimeter, Electronic Access Points, and Interactive Remote Access jump hosts are utility network infrastructure; OpenShift NetworkPolicies govern intra-cluster pod traffic only."
+  resolution_note: "High- and Medium-Impact BES workloads require dedicated OpenShift clusters and hardware inside a physical and firewall-enforced Electronic Security Perimeter (ESP) behind an Electronic Access Point (EAP); co-tenanting BES and non-BES workloads via Kubernetes NetworkPolicy alone is NOT an EAP and pulls the entire cluster, hypervisor, storage, and management plane into ESP/CIP scope. CIP-005-7 R2 Intermediate Systems (jump hosts), MFA for Interactive Remote Access, and R2.4/R2.5 vendor remote-access session monitoring and termination live in utility network and PAM infrastructure."
 - key: "CIP-006-6"
   title: Physical security perimeters for BES Cyber Systems
   hub: platform-compliance
@@ -34,13 +34,13 @@
   hub: vulnerability-management
   relation: intersects
   resolution: process
-  resolution_note: "Formal 35-day BES security patch assessment, mitigation plan tracking, and port-justification workflows are utility compliance processes supported by RHCOS and optional RHACS vulnerability data."
+  resolution_note: "Spans all five mandatory requirements across BES Cyber Systems, EACMS, PACS, and PCAs: R1 physical ports (USB, unused NICs, BMC/iLO/iDRAC) and logical ports; R2 formal 35-day security patch evaluation and apply-or-mitigation plans across firmware, hypervisors, network gear, RHCOS, and containers; R3 malicious code prevention (including Transient Cyber Assets/USB; RHCOS immutability, restricted-v2 SCC, and RHACS require a documented utility technical rationale); R4 event monitoring, 90-day minimum log retention in external WORM/SIEM (local node logs rotate quickly), and mandatory documented human review at least every 15 calendar days; R5 removing default passwords (including manual kubeadmin deletion), restricting/justifying shared accounts, password rotation, and failed-login lockout in corporate IdP/PAM."
 - key: "CIP-008-6"
-  title: Cyber security incident response planning and E-ISAC reporting
+  title: Cyber security incident response planning and E-ISAC/CISA reporting
   hub: runtime-threat-detection
   relation: intersects
   resolution: process
-  resolution_note: Mandatory 1-hour E-ISAC reporting, IR plans, and drills are customer SOC/compliance duties supported by SIEM-forwarded alerts.
+  resolution_note: "Mandatory R4.1 reporting of Reportable Cyber Security Incidents within 1 hour (and attempted compromises by end of next calendar day) to BOTH E-ISAC and CISA, plus IR plans and drills, are customer SOC/compliance duties supported by SIEM-forwarded alerts."
 - key: "CIP-009-6"
   title: Recovery Plans for BES Cyber Systems
   hub: resilience-and-recovery
@@ -52,7 +52,7 @@
   hub: configuration-hardening
   relation: intersects
   resolution: process
-  resolution_note: "NERC CIP-010-4 spans configuration change testing, transient cyber assets, and 15-month vulnerability assessments; automated Compliance Operator checks verify one OpenShift API baseline slice only."
+  resolution_note: "Spans R1 five-element baseline records (OS/firmware, software, logical ports, patches, updated within 30 calendar days plus pre-production change testing for High-Impact BES), R2 unauthorized baseline change monitoring every 35 calendar days for High-Impact, R3 15-month paper/active and 36-month active vulnerability assessments plus pre-deployment assessment, and R4 Transient Cyber Assets and Removable Media (entirely outside OpenShift); automated Compliance Operator checks verify one OpenShift API baseline slice only."
 - key: "CIP-011-3"
   title: BES Cyber System Information (BCSI) protection and disposal
   hub: secrets-and-cryptography
@@ -60,11 +60,11 @@
   resolution: process
   resolution_note: BCSI classification, access governance, and physical asset disposal are utility-owned processes supported by OpenShift encryption in transit and at rest.
 - key: "CIP-012-2"
-  title: Cryptographic protection of Control Center communications
+  title: Confidentiality, integrity, and availability of Control Center communications
   hub: secrets-and-cryptography
   relation: intersects
   resolution: process
-  resolution_note: "Cryptographic protection of inter-Control-Center SCADA/EMS WAN communications is utility WAN infrastructure; OpenShift TLS and opt-in IPsec protect cluster traffic only."
+  resolution_note: "Effective July 1, 2026; mandates protecting confidentiality, integrity, and availability of Real-time Assessment and Real-time Monitoring data and inter-Control-Center SCADA/EMS communication links (including WAN carrier diversity, redundant links, and failover) in utility WAN infrastructure; OpenShift TLS and opt-in IPsec protect cluster traffic only."
 - key: "CIP-013-2"
   title: Supply Chain Risk Management
   hub: supply-chain-integrity
@@ -76,4 +76,4 @@
   hub: runtime-threat-detection
   relation: intersects
   resolution: process
-  resolution_note: "Included Network Observability and optional RHACS monitor intra-cluster east-west flows; physical ESP LAN TAP/NIDS sensors and SOC correlation remain utility responsibilities."
+  resolution_note: "Applies to High-Impact BES and Medium-Impact BES with External Routable Connectivity (FERC-approved June 2025, effective September 2, 2025, mandatory October 1, 2028) covering R1 anomalous east-west traffic collection/detection/evaluation, R2 protection of INSM data from unauthorized modification/deletion, and R3 retention for investigation; included Network Observability (IPFIX/eBPF L3/L4 flows) and optional RHACS do not perform OT/SCADA protocol deep packet inspection (DNP3, IEC 61850, ICCP/TASE.2, Modbus) and do not replace out-of-band ESP LAN TAP/SPAN + OT-aware NIDS sensors or external R2/R3 immutable storage."

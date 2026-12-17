@@ -7,6 +7,6 @@ stages:
   - platform
   - evidence
 maturity: ga
-docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/index
+docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/configure-grc_intro
 owner: ralvares
 status: draft

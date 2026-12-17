@@ -13,8 +13,20 @@ what_happened: With EU CRA vulnerability reporting obligations now in effect sin
 why_customers_care: Boards remember the weeks of spreadsheet fire drills during Log4Shell — and regulators now mandate
   rapid vulnerability reporting backed by accurate SBOMs.
 they_will_ask:
-  - How quickly can we find every workload using a vulnerable open source library?
-  - How do we avoid chasing false positives when a library is present but not exploitable?
+  - ask: "How quickly can we find every workload using a vulnerable open source library?"
+    answer: >-
+      Built-in OpenShift lists every running container image digest per cluster right away. When container images and
+      SBOMs are indexed ahead of time, optional Red Hat Advanced Cluster Security (RHACS) searches every running
+      deployment across clusters by CVE or component in seconds, and optional Red Hat Trusted Profile Analyzer
+      (RHTPA) searches all stored SBOMs by package name - including deep transitive libraries and apps not currently
+      running.
+  - ask: "How do we avoid chasing false positives when a library is present but not exploitable?"
+    answer: >-
+      Use machine-readable Vulnerability Exploitability eXchange (VEX) feeds, including Red Hat's public CSAF 2.0 VEX
+      advisories, which state when a shipped package is not affected or already fixed via backport. Optional RHACS
+      Scanner V4 applies VEX to running images and optional RHTPA applies VEX across stored SBOMs, while remembering
+      honestly that VEX reflects vendor-confirmed package status rather than static source-code call-graph
+      reachability inside custom code.
 answer_with:
   questions:
     - vulnerability-management/new-critical-cve

@@ -1,10 +1,13 @@
 # yaml-language-server: $schema=../../../schemas/hub.schema.json
 name: Network segmentation and boundary protection
-summary: Enforce default-deny east-west segmentation, egress controls, multi-tenant isolation and encrypted
-  network flows.
+summary: Enforce opt-in default-deny east-west segmentation, egress controls, multi-tenant isolation and
+  opt-in encrypted network flows.
 customer_responsibility: North-south perimeter firewalls, Layer-7 WAF/IDS/IPS, volumetric ISP/CDN DDoS
   scrubbing, corporate VPN and NERC ESP perimeter gateways, email/URL filtering, network-zone taxonomy
-  design, and corporate DNS/egress proxy governance.
+  design, corporate DNS/egress proxy governance, configuring opt-in per-namespace default-deny
+  NetworkPolicies, and running dedicated clusters/hardware for PCI DSS CDE, NERC CIP High/Medium BES,
+  and strict dev/prod isolation (software NetworkPolicies alone do not shrink PCI/NERC scope or replace
+  hardware/kernel isolation).
 nist_pivot:
   - AC-4
   - SC-7

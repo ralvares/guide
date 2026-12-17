@@ -7,6 +7,7 @@ answer: >-
   as a triage helper alongside deterministic OpenShift and RHACS dashboards.
 capabilities:
   - assisted-triage
+  - workload-inventory
 intent: whats-new
 why_they_ask: >-
   Navigating complex query filters and dashboards across clusters slows down incident triage, especially for busy

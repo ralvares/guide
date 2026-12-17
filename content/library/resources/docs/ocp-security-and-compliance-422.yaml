@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../schemas/resource.schema.json
 title: OpenShift 5.0 Security and Compliance Documentation
-url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
 read_this_if: Authoritative product documentation for SCCs, Compliance Operator, FIO, SPO, ESO, cert-manager, ZTWIM,
   NBDE, audit logs, and TLS profiles on OpenShift 5.0.
 tracks:

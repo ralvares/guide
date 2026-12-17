@@ -31,6 +31,8 @@ outcomes:
   risk: Eliminates blind spots on who changed cluster permissions, secrets or workloads.
   metric: 100% of control-plane API events captured with tamper-resistant forwarding to the SOC SIEM.
   effort: API audit logging is enabled out of the box; off-cluster forwarding requires installing and configuring the included OpenShift Logging operator (ClusterLogForwarder).
-  money: Included with OpenShift — no separate host-agent license needed for Kubernetes API audit trails.
+  money: Included with OpenShift - no separate host-agent license needed for Kubernetes API audit trails.
+labs:
+  - audit-forensics-who-did-what
 owner: ralvares
 status: draft

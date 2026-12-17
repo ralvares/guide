@@ -4,7 +4,7 @@ aliases:
   - audit trail
   - compliance evidence
 definition: Timestamped, tamper-resistant proof generated directly by systems — such as scan reports,
-  immutable API audit logs, signed build attestations, and DR drill records — showing a security control
+  API audit logs forwarded off-cluster to immutable WORM/SIEM storage, signed build attestations, and DR drill records — showing a security control
   actually operated over time rather than just existing on paper.
 analogy: Showing a bank statement and timestamped receipts to a tax auditor instead of saying "trust me, I
   spent the money responsibly."

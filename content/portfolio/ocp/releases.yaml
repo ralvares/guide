@@ -23,7 +23,7 @@ releases:
         why_it_matters: >
           Gives customers built-in API guardrails and hardened container execution with zero extra
           add-on licenses required.
-        source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/release_notes/ocp-5-0-release-notes
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/whats_new-rn_ocp_about_this_release
       - title: "Zero-Trust Controls & Post-Quantum Confidential Computing Readiness"
         kind: security
         what_changed: >
@@ -35,7 +35,7 @@ releases:
         why_it_matters: >
           Directly answers European CISO questions on sovereign cloud protection, "harvest now,
           decrypt later" quantum risk, and protecting sensitive AI/FSI workloads in memory.
-        source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/release_notes/ocp-5-0-release-notes
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/whats_new-rn_ocp_about_this_release
       - title: "OLM v1 Declarative ClusterExtension GA & Privilege Governance"
         kind: security
         what_changed: >
@@ -47,7 +47,7 @@ releases:
           Simplifies declarative operator lifecycle management while making it critical for platform
           teams to govern who can create or modify ClusterExtension resources using Kubernetes RBAC
           and ValidatingAdmissionPolicies.
-        source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/release_notes/ocp-5-0-release-notes
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/whats_new-rn_ocp_about_this_release
       - title: "Container Runtime Transition: runc Deprecated in Favor of crun"
         kind: deprecated
         what_changed: >
@@ -58,7 +58,7 @@ releases:
         why_it_matters: >
           A must-know upgrade check for SAs advising existing OpenShift 4.x customers: `crun` is
           faster, lowers memory overhead, and avoids recurring Go-runtime container escape pitfalls.
-        source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/release_notes/ocp-5-0-release-notes
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/whats_new-rn_ocp_about_this_release
     deprecations:
       - item: "runc container runtime"
         impact: "Clusters still using runc cannot update RHCOS nodes on OpenShift 5.0."
@@ -67,12 +67,12 @@ releases:
         impact: "Disconnected and custom operator catalogs using legacy SQLite indexes are deprecated."
         replacement: "File-Based Catalogs (FBC) with oc-mirror v2"
       - item: "Red Hat Marketplace integration"
-        impact: "Removed completely in OpenShift 5.0."
+        impact: "Removed in OpenShift 4.22 and absent in OpenShift 5.0."
         replacement: "Red Hat Ecosystem Catalog / OperatorHub"
       - item: "DeploymentConfig workload objects"
         impact: "Continues deprecation path; new workloads should not use DeploymentConfig."
         replacement: "Standard Kubernetes Deployments (with GitOps / Argo CD)"
-    release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/release_notes/ocp-5-0-release-notes
+    release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/whats_new-rn_ocp_about_this_release
 
   - version: "4.22"
     status: previous
@@ -95,7 +95,7 @@ releases:
           Delivers built-in container provenance enforcement with zero extra add-on licenses —
           helping stop tampered or unapproved images from reaching nodes and supporting EU CRA and
           NIS2 software integrity evidence.
-        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/release_notes/ocp-4-22-release-notes
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/whats_new-rn_ocp_about_this_release
       - title: "Tightened Default Operator RBAC & Certificate Lifecycle"
         kind: enhanced
         what_changed: >
@@ -104,12 +104,15 @@ releases:
         why_it_matters: >
           Demonstrates OpenShift's "secure by default" engineering posture — security improves
           automatically with every minor platform upgrade.
-        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/release_notes/ocp-4-22-release-notes
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/whats_new-rn_ocp_about_this_release
     deprecations:
+      - item: "Red Hat Marketplace integration"
+        impact: "Removed in OpenShift 4.22."
+        replacement: "Red Hat Ecosystem Catalog / OperatorHub"
       - item: "Red Hat Quay Container Security Operator (deprecated since 4.20)"
         impact: "Legacy inline image vulnerability console widget is being phased out."
         replacement: "Red Hat Advanced Cluster Security for Kubernetes (RHACS)"
-    release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/release_notes/ocp-4-22-release-notes
+    release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/whats_new-rn_ocp_about_this_release
 
   - version: "4.21"
     status: previous
@@ -130,8 +133,8 @@ releases:
         why_it_matters: >
           Gives teams tracking current minor releases continuous Kubernetes CVE remediation and an
           incremental upgrade path from 4.20 EUS toward 4.22 and 5.0.
-        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/html/release_notes/ocp-4-21-release-notes
-    release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/html/release_notes/ocp-4-21-release-notes
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/whats_new-rn_ocp_about_this_release
+    release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/whats_new-rn_ocp_about_this_release
 
   - version: "4.20"
     status: eus
@@ -152,7 +155,7 @@ releases:
         why_it_matters: >
           Prevents air-gapped European defense, banking, and telco clusters from hitting broken
           signature trust chains mid-maintenance window.
-        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/release_notes/ocp-4-20-release-notes
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/whats_new-rn_ocp_release_notes_about_this_release
       - title: "Bare Metal Operator Read-Only Root Filesystem Default"
         kind: security
         what_changed: >
@@ -161,5 +164,5 @@ releases:
         why_it_matters: >
           Reinforces immutable-infrastructure guarantees even on sovereign on-premises bare-metal
           clusters.
-        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/release_notes/ocp-4-20-release-notes
-    release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/release_notes/ocp-4-20-release-notes
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/whats_new-rn_ocp_release_notes_about_this_release
+    release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/whats_new-rn_ocp_release_notes_about_this_release

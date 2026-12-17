@@ -4,6 +4,6 @@ summary: Searches any Kubernetes resource kind across the entire managed cluster
 stages:
   - platform
 maturity: ga
-docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/search/index
+docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/observe-search_intro
 owner: ralvares
 status: draft

@@ -1,26 +1,38 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we keep PCI or regulated workloads separate from everything else?
-answer: Built right into OpenShift, dedicated worker node pools (configured with MachineSets, taints, tolerations, and
-  node selectors) keep regulated apps on their own servers, paired with built-in `AdminNetworkPolicy` or User-Defined
-  Networks (UDN) for network separation; when auditors also demand control-plane isolation, use Hosted Control Planes or
-  dedicated clusters.
+answer: >-
+  Built right into OpenShift, dedicated worker node pools (configured with MachineSets, taints, tolerations, and
+  node selectors) paired with built-in `AdminNetworkPolicy` (ANP) or User-Defined Networks (UDN) separate
+  regulated workloads and host kernels on a shared cluster, **but they do not by themselves shrink PCI DSS
+  cardholder data environment (CDE) audit scope** because etcd, the Kubernetes API control plane, ingress, and
+  cluster-wide operators remain shared (keeping the cluster in PCI connected-to scope). Hard PCI CDE scope
+  reduction requires dedicated OpenShift clusters (or QSA-validated Hosted Control Planes) behind external
+  stateful Network Security Controls plus PCI DSS Requirement 11.4.5 segmentation testing.
 capabilities:
   - dedicated-compute-pools
   - cluster-wide-network-guardrails
   - network-multi-tenancy
 intent: compliance
 why_they_ask: >-
-  Running regulated applications on the same shared nodes as general workloads expands audit scope to the entire
-  cluster, driving up assessment cost and compliance friction.
+  Regulated teams often assume placing PCI workloads on dedicated worker nodes removes the rest of a shared
+  cluster from PCI DSS CDE audit scope, when shared control-plane services actually keep connected-to systems in
+  scope unless hard cluster and external network boundaries are validated by a QSA.
 say_it_like_this: >-
-  Built-in OpenShift dedicated worker node pools paired with cluster-wide network guardrails or isolated virtual
-  networks keep regulated apps on their own floor so your audit scope stays small — and Hosted Control Planes or
-  dedicated clusters separate the control plane too when auditors require it.
+  Built-in OpenShift dedicated worker node pools paired with AdminNetworkPolicy or User-Defined Networks separate
+  workloads and host kernels on a shared cluster, but they do not shrink PCI DSS CDE audit scope on their own
+  because etcd, the Kubernetes API control plane, ingress, and cluster-wide operators remain shared. Hard PCI CDE
+  scope reduction requires dedicated OpenShift clusters -- or QSA-validated Hosted Control Planes -- behind
+  external stateful Network Security Controls plus Requirement 11.4.5 segmentation testing.
 variants:
   - isolate pci workloads dedicated nodes
   - shrink pci audit scope openshift
 difficulty: basic
 segment_notes:
-  fsi: Directly reduces PCI DSS cardholder data environment (CDE) node scope.
+  fsi: >-
+    Dedicated worker node pools plus ANP/UDN separate workloads and host kernels on a shared cluster but do not
+    shrink PCI DSS CDE audit scope on their own because etcd, the API control plane, ingress, and cluster-wide
+    operators remain shared; hard CDE scope reduction requires dedicated OpenShift clusters (or QSA-validated
+    Hosted Control Planes) behind external stateful Network Security Controls plus Req. 11.4.5 segmentation
+    testing.
 owner: ralvares
 status: draft

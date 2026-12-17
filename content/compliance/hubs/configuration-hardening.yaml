@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../schemas/hub.schema.json
 name: Platform and workload configuration hardening
-summary: Enforce immutable host OS, non-root restricted pod security, seccomp/SELinux profiles and host file
-  integrity.
+summary: Enforce immutable host OS, non-root restricted pod security, seccomp/SELinux profiles and opt-in
+  host file integrity via the File Integrity Operator (AIDE).
 customer_responsibility: Physical datacenter and hypervisor security, change-control maintenance windows,
   formal exception approvals for legacy applications, corporate endpoint and mobile hardening (MDM), and
   custom application input validation.

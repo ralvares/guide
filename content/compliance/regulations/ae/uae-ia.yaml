@@ -6,14 +6,39 @@ aliases:
   - SIA
   - CSC
   - UAE IA Regulation
+  - NIAF
 countries:
   - ae
 kind: national-standard
 summary: >-
-  United Arab Emirates Information Assurance Standards (evolved from NESA/SIA under the UAE Cyber
-  Security Council) establishing baseline cybersecurity controls for UAE government entities and
-  critical infrastructure sectors.
-enforcement_note: In force for UAE government and designated critical-sector entities
+  United Arab Emirates Information Assurance (IA) Standard v2 / v2.1 under the National Information
+  Assurance Framework (NIAF), issued by the UAE Cyber Security Council (CSC) (134 controls across 15
+  families), updating the legacy TDRA UAE IA Regulation v1.1 (2020) and NESA/SIA baselines for UAE
+  government entities and critical infrastructure sectors.
+enforcement_note: >-
+  UAE IA Standard v2 / v2.1 under NIAF issued by the UAE Cyber Security Council (2025-2026; 134
+  controls across 15 families), updating legacy TDRA UAE IA Regulation v1.1 (2020) for UAE
+  government and designated critical-sector entities
+auditor_guidance:
+  scope_and_isolation: >-
+    UAE IA Standard v2/v2.1 under the National Information Assurance Framework (NIAF, issued by the UAE
+    Cyber Security Council with 134 controls across 15 families) applies organization-wide to UAE
+    government entities and designated critical-sector operators, often alongside sector regulators
+    such as CBUAE, ADHICS, or DESC ISR. OpenShift provides technical platform controls inside
+    UAE-hosted infrastructure only; data residency, governance, physical security, and accredited local
+    compliance audits remain customer responsibilities.
+  what_auditors_ask:
+    - Show me your NIAF/UAE IA v2.1 applicability assessment, risk register, and proof that restricted or citizen data and its SIEM, IdP, and backup copies stay inside approved UAE sovereign regions.
+    - Show me your UAE CSC / sector-regulator incident notification procedures, privileged access recertification logs, and cryptographic key custody inside UAE-hosted HSMs or KMS.
+    - Show me continuous vulnerability remediation SLAs and independent penetration test results covering both infrastructure and hosted applications.
+  dont_say_this:
+    - Do not claim OpenShift makes a deployment UAE IA compliant or satisfies UAE data-residency laws if telemetry, backups, container registries, or SIEM logs replicate outside the UAE.
+    - Do not conflate legacy TDRA UAE IA v1.1 / NESA control numbers with current UAE CSC IA Standard v2/v2.1 controls without checking the entity's applicable version and sector mandate.
+    - Do not claim Kubernetes software controls cover physical datacenter security, local entity governance, or sector-specific approvals (CBUAE/ADHICS/DESC).
+  evidence_artifacts:
+    - Formal UAE IA v2.1 Statement of Applicability, risk assessment, and UAE sovereign hosting/data-residency architecture diagrams (including SIEM, backups, and KMS locations).
+    - Timestamped Compliance Operator, RHACS/Quay vulnerability SLA reports, and immutable UAE-hosted SIEM audit logs with access-review sign-offs.
+    - Independent penetration test reports, disaster-recovery drill records, and documented UAE CSC / sector-regulator incident notification playbooks.
 segments:
   - fsi
   - public-sector
@@ -34,6 +59,6 @@ hubs:
   - platform-compliance
   - supply-chain-integrity
 resolution: process
-url: https://tdra.gov.ae/en
+url: https://csc.gov.ae
 owner: ralvares
 status: draft

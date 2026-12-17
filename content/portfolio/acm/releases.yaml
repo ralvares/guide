@@ -21,7 +21,7 @@ releases:
         why_it_matters: >
           Platform engineers and auditors get one consistent pane of glass across on-premises
           sovereign clusters, edge sites, and public cloud clusters.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/whats_new-acm_release_notes
       - title: "Standardized Fleet Governance & Policy Replication Guardrails"
         kind: security
         what_changed: >
@@ -31,7 +31,7 @@ releases:
         why_it_matters: >
           Prevents silent policy propagation failures when rolling out CIS, DORA, or NIS2 baseline
           guardrails across dozens or hundreds of clusters.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/whats_new-acm_release_notes
       - title: "FIPS-Ready Fleet Control Plane & Continuous Security Errata"
         kind: security
         what_changed: >
@@ -40,12 +40,12 @@ releases:
         why_it_matters: >
           Required by European financial and defense customers operating multi-cluster fleets under
           strict cryptographic mandates.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/whats_new-acm_release_notes
     deprecations:
       - item: "Legacy subscription-based application delivery"
         impact: "Phased out across RHACM 2.16–5.0 in favor of declarative GitOps delivery."
         replacement: "OpenShift GitOps (Argo CD ApplicationSets with RHACM pull model)"
-    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/index
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/whats_new-acm_release_notes
 
   - version: "2.17 & 2.16"
     status: previous
@@ -66,7 +66,7 @@ releases:
         why_it_matters: >
           Stops accidental fleet-wide privilege sprawl — admins can grant access only to "EU-FSI-Prod"
           or "Dev-Sandbox" cluster sets with full auditability.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/whats_new-acm_release_notes
       - title: "Global Hub Fleet Governance & VolSync VM Disaster Recovery"
         kind: enhanced
         what_changed: >
@@ -76,7 +76,7 @@ releases:
         why_it_matters: >
           Directly supports EU DORA ICT operational resilience testing by proving both compliance
           history and cross-site workload recovery across clusters.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/whats_new-acm_release_notes
       - title: "OpenShift Lightspeed Integration & OPA Gatekeeper Governance"
         kind: new
         what_changed: >
@@ -86,7 +86,7 @@ releases:
         why_it_matters: >
           Helps operators diagnose cross-cluster policy violations faster without risking accidental
           lockout of core platform namespaces.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/whats_new-acm_release_notes
     deprecations:
       - item: "Legacy subscription-based application delivery"
         impact: "Being phased out across 2.16–5.0 in favor of declarative GitOps."
@@ -94,4 +94,4 @@ releases:
       - item: "Unscoped MulticlusterRoleAssignment CRDs (pre-2.16)"
         impact: "Upgrades from 2.15 to 2.16+ require recreating CRs missing clusterSelection.placements."
         replacement: "MulticlusterRoleAssignment with explicit clusterSelection.placements"
-    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/index
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/whats_new-acm_release_notes

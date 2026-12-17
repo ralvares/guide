@@ -3,7 +3,6 @@ title: Block an unsigned image at admission, then admit it once signed
 capabilities:
   - signing-and-provenance
   - signature-verification-at-admission
-  - trusted-sources
 lab: shift-left-cicd-scanning-signing
 audiences:
   - devsecops-engineer
@@ -34,7 +33,7 @@ if_it_fails:
   - "cosign sign/verify fails to reach Fulcio/Rekor: verify TUF initialization (cosign initialize) and COSIGN_FULCIO_URL / COSIGN_REKOR_URL point to your RHTAS endpoints."
   - "Unsigned image is admitted: verify the RHACS image signature policy is in Enforce mode and scoped to the target namespace."
 cleanup:
-  - 'oc delete deployment signed-app -n "<protected-ns>"'
+  - 'oc delete deployment signed-app unsigned-app -n "<protected-ns>" --ignore-not-found'
 evidence: RHACS admission denial event plus Rekor transparency log entry.
 sources:
   - https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/

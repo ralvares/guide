@@ -414,6 +414,7 @@ One folder per major version (`pci-dss-4`, `nist-800-53-r5`, `iso-27001-2022`, `
 | `scannable_by` | list of text | no | Compliance Operator profile names that check it |
 | `co_annotation` | block | no | How Compliance Operator rules name this framework: `name`, the suffix of the rule annotation (`PCI-DSS` in `control.compliance.openshift.io/PCI-DSS`), and `strip_prefix`, the text removed from each annotation value before it is matched to a control `key` (`Req-` for PCI DSS, so `Req-6.3` matches `"6.3"`). Without it, no rule maps to this framework |
 | `license_note` | text | no | When control titles must stay short for licensing (ISO) |
+| `auditor_guidance` | block | no | Auditor's Lens card rendered on the Framework detail page: `scope_and_isolation` (hard-isolation & audit-scope boundary), `what_auditors_ask` (list), `dont_say_this` (list of SA traps to avoid), and `evidence_artifacts` (list of artifacts to prepare) |
 
 ### Controls · `content/compliance/frameworks/<framework>/controls.yaml`
 
@@ -426,7 +427,7 @@ A list; one entry per control. Only keys and short titles, never the licensed te
 | `hub` | hub ID | yes | The one hub it maps to. A control that fits two hubs is mapped to the closer one |
 | `relation` | `equal` \| `subset` \| `superset` \| `intersects` | yes | How the control relates to the hub (NIST IR 8477) |
 | `resolution` | `automatic` \| `via-product` \| `process` | no | Optional override when the control itself is organizational, legal, physical, HR/training, or outside container scope (`process`), even if its hub has technical capabilities |
-| `resolution_note` | text | no | Optional plain-English explanation of why this control is customer-owned / procedural (shown in the Control Detail alert) |
+| `resolution_note` | text | no | Optional plain-English auditor scope/evidence note (shown as a warning alert on `process` controls and an info scope alert on `via-product`/`automatic` controls) |
 
 ```yaml
 - key: "6.3"
@@ -451,6 +452,7 @@ A list; one entry per control. Only keys and short titles, never the licensed te
 | `resolution` | resolution key | yes | Always `process` for laws, directives, national standards, and assessment frameworks |
 | `in_force` | date | no | Primary effective or full-application date |
 | `enforcement_note` | text | no | Staggered enforcement milestones, reporting deadlines, or revision context |
+| `auditor_guidance` | block | no | Auditor's Lens card rendered on the Regulation detail page: `scope_and_isolation`, `what_auditors_ask`, `dont_say_this`, and `evidence_artifacts` |
 | `url` | URL | yes | Official journal or regulator page only |
 
 ## 11. Layer 6 · Capabilities and gaps
@@ -698,7 +700,7 @@ status: draft
 | `heat` | `high` \| `medium` \| `low` | yes | How often customers will raise it |
 | `what_happened` | text | yes | Facts only, with dates |
 | `why_customers_care` | text | yes |  |
-| `they_will_ask` | list of text | yes | Two to five questions in the customer's words |
+| `they_will_ask` | list of `{ask, answer}` (or legacy text) | yes | Two to five customer questions paired with direct plain-English SA answers so no question is left unanswered |
 | `answer_with` | block | yes | `questions` and `capabilities`: lists of IDs. At least one of the two. The answers come from these, never copied |
 | `talk_track_30s` | text | yes | What to say in thirty seconds |
 | `sources` | list of URLs | yes | At least one primary source |

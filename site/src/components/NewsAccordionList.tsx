@@ -95,9 +95,22 @@ export function NewsAccordionList({
                     <Title headingLevel="h3" size="md">
                       {strings.today.theyWillAsk}
                     </Title>
-                    <List>
+                    <List isPlain>
                       {item.they_will_ask.map((q, idx) => (
-                        <ListItem key={idx}>{q}</ListItem>
+                        <ListItem key={idx} style={{ marginBottom: 'var(--pf-t--global--spacer--sm)' }}>
+                          {typeof q === 'string' ? (
+                            <span>{q}</span>
+                          ) : (
+                            <div>
+                              <div>
+                                <strong>{q.ask}</strong>
+                              </div>
+                              <div style={{ color: 'var(--pf-t--global--text--color--subtle)', marginTop: '2px' }}>
+                                {q.answer}
+                              </div>
+                            </div>
+                          )}
+                        </ListItem>
                       ))}
                     </List>
                   </StackItem>

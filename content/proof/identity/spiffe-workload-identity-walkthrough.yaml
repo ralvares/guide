@@ -3,7 +3,6 @@ title: Authenticate workloads without static API keys using SPIFFE/SPIRE
 capabilities:
   - workload-identity
   - workload-least-privilege
-lab: least-privilege-in-action
 audiences:
   - security-architect
   - platform-engineer
@@ -28,6 +27,6 @@ if_it_fails:
   - "SPIRE agent socket missing in pod: verify the workload pod spec mounts the CSI SPIRE volume (csi.spiffe.io) and matches a ClusterSPIFFEID selector."
 evidence: ClusterSPIFFEID definitions and attested SVID expiry configuration.
 sources:
-  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
 owner: ralvares
 status: draft

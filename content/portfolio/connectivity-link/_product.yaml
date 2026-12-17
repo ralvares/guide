@@ -3,8 +3,7 @@ name: Red Hat Connectivity Link (Kuadrant)
 short: Connectivity Link
 summary: >-
   OpenShift-native multicluster ingress, DNS, TLS, rate limiting, OIDC authentication, and Model Context
-  Protocol (MCP) Gateway security (Technology Preview) built on Kubernetes Gateway API, Istio/Envoy proxies,
-  and CNCF Kuadrant.
+  Protocol (MCP) Gateway 1.0 security built on Kubernetes Gateway API, Istio/Envoy proxies, and CNCF Kuadrant.
 upstream:
   - Kuadrant
   - Istio

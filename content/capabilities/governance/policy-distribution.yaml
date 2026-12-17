@@ -4,6 +4,7 @@ concept: >-
   Define security and configuration policies once on a central hub, distribute them declaratively across
   clusters, detect drift in inform mode, and enforce remediation automatically.
 features:
+  - gitops/declarative-cluster-rebuild
   - acm/governance-policy-distribution
   - acm/multi-site-placement
 hubs:
@@ -24,7 +25,7 @@ tags:
   - multi-cluster
 owner: ralvares
 status: draft
-delivery_mode: product
+delivery_mode: hybrid
 solution_layers:
   process: >-
     Manage security policy bundles in Git with peer review and roll out changes gradually from non-production

@@ -208,54 +208,75 @@ export function buildData({
     const ocpMatch = /^https:\/\/docs\.redhat\.com\/en\/documentation\/openshift_container_platform\/([^/]+)\/html\/(.+)$/.exec(rawUrl);
     if (ocpMatch) {
       const [, ver, rel] = ocpMatch;
-      // Map raw openshift-docs Git subpaths to real docs.redhat.com book indexes
+      // Map raw openshift-docs Git subpaths & legacy /html/ links to live Docs 2.0 URLs
       if (rel.startsWith('security/') || rel.startsWith('security_and_compliance/')) {
         if (rel.includes('compliance_operator')) {
-          return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/security_and_compliance/compliance-operator`;
+          return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/secure-scan_and_remediate_compliance_issues_by_using_the_compliance_operator_con`;
         }
-        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/security_and_compliance/index`;
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/secure-security_platform_authentication`;
       }
       if (rel.startsWith('authentication/')) {
-        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/authentication_and_authorization/index`;
+        if (rel.includes('security-context-constraints') || rel.includes('scc')) {
+          return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/secure-control_pod_privileges_with_security_context_constraints_con`;
+        }
+        if (rel.includes('rbac')) {
+          return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/secure-post_install_using_rbac_to_define_and_apply_permissions`;
+        }
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/secure-security_platform_authentication`;
       }
       if (rel.startsWith('observability/network_observability/')) {
-        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/network_observability/index`;
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/networking-network_observability_con`;
       }
       if (rel.startsWith('networking/')) {
-        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/networking/index`;
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/networking-understand_ovn_kubernetes_network_plugin_con`;
+      }
+      if (rel.startsWith('backup_and_restore/control_plane_backup_and_restore')) {
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/backup_and_restore/control-plane-backup-and-restore`;
       }
       if (rel.startsWith('backup_and_restore/')) {
-        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/backup_and_restore/index`;
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/administer-oadp_intro`;
       }
-      if (rel.startsWith('virt/')) {
-        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/virtualization/index`;
+      if (rel.startsWith('hosted_control_planes/')) {
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/discover-hosted_control_planes_overview`;
       }
-      if (rel.startsWith('updating/')) {
-        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/updating_clusters/index`;
+      if (rel.startsWith('disconnected_environments/')) {
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/install-installation_about_restricted_networks_install_on_bare_metal_in_a_disconnected_environment_upi`;
       }
       if (rel.startsWith('nodes/')) {
-        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/nodes/index`;
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/optimize-nodes_pods_vertical_autoscaler_about`;
       }
-      if (rel.startsWith('post_installation_configuration/')) {
-        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/postinstallation_configuration/index`;
+      if (rel.startsWith('sandboxed_containers/')) {
+        return fallbackUrl;
+      }
+      if (rel.startsWith('virt/') || rel.startsWith('virtualization/')) {
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/install-virt_planning_bare_metal_cluster_for_ocp_virt_prepare_to_install_on_bare_metal`;
+      }
+      if (rel.startsWith('updating/') || rel.startsWith('post_installation_configuration/')) {
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/secure-security_platform_authentication`;
       }
       if (rel.split('/').length > 2) return fallbackUrl;
     }
     const rhacsMatch = /^https:\/\/docs\.redhat\.com\/en\/documentation\/red_hat_advanced_cluster_security_for_kubernetes\/([^/]+)\/html\/(.+)$/.exec(rawUrl);
     if (rhacsMatch) {
       const [, ver, rel] = rhacsMatch;
-      if (rel === 'configuration/enable-offline-mode') {
-        return `https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/${ver}/html/configuring/enabling-offline-mode`;
+      if (rel === 'configuration/enable-offline-mode' || rel.startsWith('configuration/') || rel.startsWith('configuring/')) {
+        return `https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/${ver}/configure-enable_offline_mode_for_air_gapped_deployments`;
       }
-      if (rel.startsWith('configuration/')) {
-        return `https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/${ver}/html/configuring/index`;
+      if (rel.startsWith('integrating/')) {
+        return `https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/${ver}/discover-welcome_integrating_with_other_products`;
+      }
+      if (rel.startsWith('operating/')) {
+        return `https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/${ver}/discover-welcome_operating_acs`;
       }
     }
     const acmMatch = /^https:\/\/docs\.redhat\.com\/en\/documentation\/red_hat_advanced_cluster_management_for_kubernetes\/([^/]+)\/html\/(.+)$/.exec(rawUrl);
     if (acmMatch) {
       const [, ver, rel] = acmMatch;
-      if (rel.startsWith('governance/') && rel.includes('_')) {
-        return `https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/${ver}/html/governance/index`;
+      if (rel.startsWith('governance/')) {
+        return `https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/${ver}/configure-grc_intro`;
+      }
+      if (rel.startsWith('search/')) {
+        return `https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/${ver}/observe-search_intro`;
       }
     }
     const prodSubpathMatch = /^https:\/\/docs\.redhat\.com\/en\/documentation\/([^/]+)\/([^/]+)\/html\/(.+)$/.exec(rawUrl);
@@ -1069,7 +1090,7 @@ export function buildData({
         const rawHubRegs = regsByHub.get(c.hub) ?? [];
         const hubRegs = fixedMeta
           ? rawHubRegs
-          : rawHubRegs.map(({ summary: _s, enforcement_note: _e, links: _l, tags: _t, ...compactReg }) => compactReg);
+          : rawHubRegs.map(({ summary: _s, enforcement_note: _e, auditor_guidance: _ag, links: _l, tags: _t, ...compactReg }) => compactReg);
         const hubCaps = capsByHub.get(c.hub) ?? [];
         const qSeen = new Set();
         const ctrlQuestions = [];
@@ -1123,6 +1144,7 @@ export function buildData({
     };
     if (fw.data.scannable_by) fwPage.scannable_by = fw.data.scannable_by;
     if (fw.data.license_note) fwPage.license_note = fw.data.license_note;
+    if (fw.data.auditor_guidance) fwPage.auditor_guidance = fw.data.auditor_guidance;
     writeOutJson(`controls/${fw.id}.json`, fwPage);
   }
 
@@ -1133,20 +1155,24 @@ export function buildData({
     regsByRegion.get(reg.region).push(reg);
   }
   for (const [region, regs] of [...regsByRegion.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
-    const enriched = regs.map((r) => ({
-      ...r,
-      hub_details: r.hubs.map((hid) => {
-        const h = store.hubs.get(hid);
-        return {
-          id: hid,
-          name: h?.data.name ?? hid,
-          summary: h?.data.summary ?? '',
-          controls: controlsByHub.get(hid) ?? [],
-          capabilities: capsByHub.get(hid) ?? [],
-          ...(!fixedMeta ? { compliance_blueprint: buildHubBlueprint(hid) } : {}),
-        };
-      }),
-    }));
+    const enriched = regs.map((r) => {
+      const regRec = store.regulations.get(r.id);
+      return {
+        ...r,
+        ...(regRec?.data.auditor_guidance ? { auditor_guidance: regRec.data.auditor_guidance } : {}),
+        hub_details: r.hubs.map((hid) => {
+          const h = store.hubs.get(hid);
+          return {
+            id: hid,
+            name: h?.data.name ?? hid,
+            summary: h?.data.summary ?? '',
+            controls: controlsByHub.get(hid) ?? [],
+            capabilities: capsByHub.get(hid) ?? [],
+            ...(!fixedMeta ? { compliance_blueprint: buildHubBlueprint(hid) } : {}),
+          };
+        }),
+      };
+    });
     writeOutJson(`regulations/${region}.json`, { region, regulations: enriched });
   }
 
@@ -1523,7 +1549,12 @@ export function buildData({
   if (!fixedMeta) {
     for (const prod of [...store.products.values()].sort((a, b) => a.id.localeCompare(b.id))) {
       const strippedShort = /^RH[A-Z]{2,}/i.test(prod.data.short) ? prod.data.short.replace(/^RH/i, '') : '';
-      const aliasParts = [prod.id, prod.data.short, ...(strippedShort ? [strippedShort] : [])];
+      const aliasParts = [
+        prod.id,
+        prod.data.short,
+        ...(strippedShort ? [strippedShort] : []),
+        ...(prod.data.upstream ?? []),
+      ];
       searchDocs.push({
         id: `product:${prod.id}`,
         type: 'product',
@@ -1619,11 +1650,16 @@ export function buildData({
     });
   }
   for (const n of sortedNews) {
+    const qaText = fixedMeta
+      ? ''
+      : (n.data.they_will_ask ?? [])
+          .map((item) => (typeof item === 'string' ? item : `${item.ask} ${item.answer}`))
+          .join(' ');
     searchDocs.push({
       id: `news:${n.id}`,
       type: 'news',
       title: n.data.title,
-      text: `${n.data.what_happened} ${n.data.why_customers_care} ${n.data.talk_track_30s}`,
+      text: `${n.data.what_happened} ${n.data.why_customers_care} ${n.data.talk_track_30s}${qaText ? ` ${qaText}` : ''}`,
       aliases: (n.data.cves ?? []).join(' | '),
       tags: (n.data.tags ?? []).join(' '),
       route: `/news/${n.id}`,
@@ -1711,6 +1747,15 @@ export function buildData({
   const miniSearch = new MiniSearch({
     fields: ['title', 'aliases', 'tags', 'text'],
     storeFields: ['title', 'type', 'route', 'official_url', 'segments', 'text'],
+    ...(!fixedMeta
+      ? {
+          tokenize: (text) =>
+            text
+              .toLowerCase()
+              .split(/[^a-z0-9.]+|(?<!\d)\.(?!\d)/)
+              .filter(Boolean),
+        }
+      : {}),
   });
   miniSearch.addAll(searchDocs);
   writeOutJson('search-index.json', miniSearch.toJSON());
@@ -2023,7 +2068,7 @@ ${rssItems}
       prompt: `How does OpenShift support technical evidence for ${fw.data.name}${verSuffix}?`,
       answer: `Published by ${fw.data.publisher}. ${profs.length > 0 ? `Once installed and scheduled, the included OpenShift Compliance Operator scans technical platform rules using profiles (${profs.join(', ')}), while manual and organizational controls stay with process and GRC.` : 'Mapped across shared technical control hubs on OpenShift so built-in platform controls (and optional add-ons where chosen) supply objective technical evidence while people and GRC complete formal audit sign-off.'}`,
       talk_track: profs.length > 0
-        ? `Instead of annual manual checklists, the included OpenShift Compliance Operator runs ${profs[0]} on schedule to produce audit-ready technical evidence.`
+        ? `Instead of annual manual checklists, the included OpenShift Compliance Operator runs ${profs.slice(0, 2).join(' and ')} on schedule to produce repeatable technical platform and node evidence alongside your manual and organizational controls.`
         : `Because related controls map into shared hubs, technical evidence collected once on OpenShift supports ${fw.data.name} alongside other mapped benchmarks and regulations.`,
       hint: `Global framework · ${fw.data.publisher}`,
       difficulty: 'basic',

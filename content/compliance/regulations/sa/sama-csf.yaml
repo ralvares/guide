@@ -12,6 +12,26 @@ summary: >-
   over under Insurance Authority oversight for Saudi insurers) covering asset management,
   vulnerability handling, cryptography, logging, and third-party risk.
 enforcement_note: In force since May 2017 for all SAMA-regulated financial institutions
+auditor_guidance:
+  scope_and_isolation: >-
+    The Saudi Central Bank (SAMA) Cyber Security Framework (in force since May 2017; carried over
+    under Insurance Authority oversight for Saudi insurers) is mandatory across 4 domains and 29
+    subdomains for all SAMA-regulated financial institutions. SAMA audits require reaching Maturity
+    Level 3 (Defined) as the mandatory minimum across all applicable controls, strict in-Kingdom data
+    residency, prior SAMA no-objection/approval for cloud outsourcing and material third-party changes,
+    and independent annual maturity assessments.
+  what_auditors_ask:
+    - Show me your latest independent annual SAMA CSF maturity assessment proving Maturity Level 3 (Defined) or higher across all 4 domains and 29 subdomains, with Board Cyber Security Committee sign-off.
+    - Show me your SAMA no-objection/approval records for cloud or third-party hosting, proof of strict in-Kingdom hosting and HSM key custody, and documented exit plans.
+    - Show me proof of continuous SOC monitoring, vulnerability remediation within SAMA SLAs, segregation of duties, and tested SAMA cyber-incident notification procedures.
+  dont_say_this:
+    - Do not claim deploying OpenShift or RHACS satisfies SAMA Maturity Level 3 (Level 3 requires documented, board-approved, consistently operated enterprise processes with repeatable evidence).
+    - Do not propose offshore cloud management planes, SaaS security consoles, or cross-border log/telemetry egress for SAMA-regulated banking workloads.
+    - Do not overlook SAMA governance requirements (independent Cyber Security function, Saudi citizen CISO/leadership mandates, and prior SAMA approval for material outsourcing).
+  evidence_artifacts:
+    - Independent annual SAMA CSF Maturity Level 3+ assessment report, Board Cyber Security Committee minutes, and SAMA outsourcing/cloud no-objection documentation.
+    - In-Kingdom architecture proof showing disconnected/local Quay registry, Telemetry disabled, local HSM/KMS integration, and immutable in-Kingdom SIEM/SOC log ingestion.
+    - Timestamped Compliance Operator and RHACS vulnerability/configuration evidence, signed privileged-access and segregation-of-duties reviews, independent pen-test reports, and tested DR/backup restore logs.
 segments:
   - fsi
 hubs:
@@ -28,7 +48,7 @@ hubs:
   - platform-compliance
   - supply-chain-integrity
 resolution: process
-in_force: '2017-05-01'
+in_force: '2017-05-24'
 url: https://rulebook.sama.gov.sa/
 owner: ralvares
 status: draft

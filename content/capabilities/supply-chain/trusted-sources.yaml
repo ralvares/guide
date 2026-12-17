@@ -15,7 +15,7 @@ hubs:
 outcomes:
   risk: Stops developers or attackers from pulling arbitrary public images from untrusted internet registries.
   metric: Zero deployments pulling from unapproved registries.
-  effort: Cluster-wide Image configuration and native CEL ValidatingAdmissionPolicy, with optional RHACS registry policies across clusters.
+  effort: Cluster-wide Image configuration and native CEL ValidatingAdmissionPolicy enforced declaratively via GitOps.
   money: Enforced natively without third-party proxy appliances.
 mitigates:
   - T1204.003
@@ -32,6 +32,3 @@ solution_layers:
   platform: >-
     OpenShift enforces cluster-wide allowed-registries at the node runtime level and supports native
     ValidatingAdmissionPolicy (CEL) rules to block unapproved image sources at the API server.
-  products: >-
-    Optional RHACS Admission Controller adds namespace-scoped registry policies, audit reporting, and continuous
-    drift detection across clusters.

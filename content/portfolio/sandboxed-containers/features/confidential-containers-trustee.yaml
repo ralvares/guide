@@ -5,8 +5,12 @@ summary: Runs workloads inside hardware TEEs (Intel TDX, AMD SEV-SNP) and verifi
 stages:
   - runtime
 maturity: verify
-since: "1.12"
-support: Platform and cloud TEE support varies by release; confirm target cloud or bare-metal matrix.
+since: "1.14"
+support: >-
+  OpenShift Sandboxed Containers 1.14 delivers GA milestones including Red Hat build of Agent Sandbox 1.0,
+  AWS STS and GCP WIF short-lived tokens, OSC on Hosted Control Planes, disconnected Azure/ARO Confidential
+  Containers, and mixed-node clusters. Confidential GPU (KATA-4784) remains Technology Preview; confirm
+  the target cloud or bare-metal TEE support matrix.
 docs: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/
 owner: ralvares
 status: draft

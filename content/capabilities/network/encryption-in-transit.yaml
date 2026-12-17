@@ -26,7 +26,7 @@ outcomes:
   metric: Percentage of service-to-service and node-to-node flows encrypted and
     verified.
   effort: Cluster-wide IPsec and declarative Service Mesh mTLS policies.
-  money: Meets PCI, DORA and Zero Trust encryption mandates without app rewrites.
+  money: Supports PCI DSS, DORA, and Zero Trust encryption-in-transit controls without application rewrites.
 labs:
   - enforcing-tls-end-to-end
 tags:

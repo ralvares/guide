@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Immutable, managed host OS
 concept: >-
-  Run cluster nodes on a read-only, container-optimized Linux host operating system updated atomically through
-  managed cluster update channels.
+  Run cluster nodes on a container-optimized Linux host operating system with a read-only /usr filesystem (while
+  /etc and /var remain writable and declaratively managed) updated atomically through managed cluster update
+  channels.
 features:
   - ocp/rhcos-immutable-os
   - ocp/update-channels
@@ -10,9 +11,10 @@ hubs:
   - hub: configuration-hardening
     coverage: partial
     coverage_note: >-
-      Covered: eliminating host OS configuration drift via immutable, read-only RHCOS nodes updated atomically
-      through managed channels. Still needed: workload privilege/admission guardrails (SCCs, CEL, seccomp),
-      host file integrity monitoring, and infrastructure/hypervisor hardening.
+      Covered: eliminating host OS configuration drift via immutable RHCOS nodes with a read-only /usr filesystem
+      (and declaratively governed writable /etc and /var) updated atomically through managed channels. Still
+      needed: workload privilege/admission guardrails (SCCs, CEL, seccomp), host file integrity monitoring, and
+      infrastructure/hypervisor hardening.
 outcomes:
   risk: Prevents host configuration drift and persistent unauthorized tampering on cluster nodes.
   metric: Zero manual SSH host configuration drift across cluster nodes.

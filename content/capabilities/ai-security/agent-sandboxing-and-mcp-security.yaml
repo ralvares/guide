@@ -22,29 +22,35 @@ solution_layers:
   platform: >-
     OpenShift enforces non-root restricted-v2 SCCs out of the box and supports configurable default-deny
     AdminNetworkPolicies alongside EgressFirewall/EgressIP controls, while OpenShift Sandboxed Containers
-    (included operator) runs untrusted AI-generated code inside dedicated Kata VM kernels.
+    1.14 (included operator) runs untrusted AI-generated code inside dedicated Kata VM kernels and includes
+    Red Hat build of Agent Sandbox 1.0 (GA).
   products: >-
-    Red Hat OpenShift AI 3.5 adds OpenShell kernel-level agent sandboxing (Developer Preview — Landlock LSM,
-    seccomp, and default-deny proxies), and Red Hat Connectivity Link (Kuadrant) adds OIDC authentication and
-    rate limiting for MCP gateways (Tech Preview).
+    Red Hat OpenShift AI 3.6 graduates OpenShell kernel-level agent sandboxing to Technology Preview
+    (standalone Helm deployment requiring GA Red Hat build of Agent Sandbox 1.0, customer-managed OIDC,
+    and PostgreSQL), and Red Hat Connectivity Link 1.5 delivers GA MCP Gateway 1.0 (with OIDC, OAuth 2.0
+    client credentials in 1.5.1, rate limiting, NeMo Guardrails tool-call inspection, and audit trails;
+    OpenShift AI spec.gateway and AI Hub MCP Catalog integration remains Tech Preview).
   partners: >-
     Enterprise SIEM/SOAR for cross-domain incident response and human governance frameworks for EU AI Act sign-off.
 hubs:
   - hub: ai-governance
     coverage: partial
     coverage_note: >-
-      Covered: kernel-enforced agent isolation (OpenShell + Kata), non-root SCCs, and authenticated MCP tool
-      gateways. Still needed: EU AI Act risk classification, human-in-the-loop approval policies, and production
-      GA verification for Dev/Tech Preview components.
+      Covered: kernel-enforced agent isolation (GA Agent Sandbox 1.0 and Kata, plus Tech Preview OpenShell),
+      non-root SCCs, and GA Red Hat Connectivity Link 1.5 MCP tool gateways. Still needed: EU AI Act risk
+      classification, human-in-the-loop approval policies, and GA verification for Tech Preview components
+      (OpenShell and OpenShift AI spec.gateway integration).
 outcomes:
   risk: Stops indirect prompt injection from turning an autonomous AI agent into credential theft or host compromise.
   metric: 100% of autonomous AI agents isolated with non-root/VM boundaries and zero unauthenticated MCP endpoints.
   effort: Enforced declaratively via OpenShift RuntimeClass, AdminNetworkPolicy, and OpenShell/Kuadrant policies.
-  money: Prevents costly AI data breaches while adding under 5% latency overhead for production agent pipelines.
+  money: Reduces AI agent breach blast radius with minimal runtime overhead compared to building custom isolation infrastructure.
 mitigates:
   - T1059
   - T1611
 gaps:
   - llm-prompt-injection-advanced
+labs:
+  - ai-agent-sandboxing-kata-egress
 owner: ralvares
 status: draft

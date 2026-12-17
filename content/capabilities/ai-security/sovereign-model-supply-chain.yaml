@@ -47,6 +47,8 @@ outcomes:
     signatures.
   effort: Reuses the exact same Sigstore/OCI signing workflow your DevSecOps team already runs for containers.
   money: Avoids buying a disconnected point tool by unifying container and AI model supply-chain security.
+labs:
+  - ai-modelcar-provenance-signing
 tags:
   - ai-workloads
   - supply-chain

@@ -32,6 +32,7 @@ hubs:
       drills, and legal counsel sign-off.
 gaps:
   - sovereign-cloud-hosting
+not_demonstrable: Process-led legal jurisdiction review, data classification, and multi-provider exit governance cannot be demonstrated as a single live cluster command.
 outcomes:
   risk: Prevents vendor lock-in and avoids accidental legal exposure to
     extraterritorial data demands.

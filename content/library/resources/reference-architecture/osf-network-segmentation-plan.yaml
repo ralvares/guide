@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../schemas/resource.schema.json
 title: OpenShift 5.0 Three-Tier Network Segmentation Guide (ANP, NetworkPolicy, BANP)
-url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/index
+url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/networking-understand_ovn_kubernetes_network_plugin_con
 read_this_if: Official OpenShift 5.0 networking reference for combining AdminNetworkPolicy perimeter locks, team NetworkPolicies, and default-deny baselines.
 tracks:
   - segmentation-and-isolation

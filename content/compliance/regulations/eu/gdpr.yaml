@@ -10,6 +10,27 @@ summary: >-
   Platform encryption, RBAC, audit logs, and sovereignty controls support Art. 32 technical
   measures while legal basis, DPIAs, and data-subject rights remain controller responsibilities.
 enforcement_note: Applicable across the EU/EEA since 2018-05-25
+auditor_guidance:
+  scope_and_isolation: >-
+    Regulation (EU) 2016/679 (GDPR, applicable since May 25, 2018) governs the processing of personal
+    data by Controllers and Processors. OpenShift technical controls (encryption, RBAC, audit logging,
+    network isolation, sovereignty options) support Art. 32 security of processing and Art. 25 privacy
+    by design at the platform tier only; lawful basis (Art. 6), Records of Processing Activities (Art.
+    30), DPIAs (Art. 35), data-subject rights including erasure (Art. 17), DPAs (Art. 28), 72-hour
+    breach notification (Art. 33), and Ch. V international transfers remain Controller/Processor legal
+    obligations.
+  what_auditors_ask:
+    - Show me your Record of Processing Activities (Art. 30), Data Protection Impact Assessment (Art. 35) for high-risk workloads, and exact map of every database, PV, log, and backup storing personal data.
+    - Show me how you execute Art. 17 right-to-erasure requests across application databases, persistent volumes, backups, and SIEM logs without violating retention obligations.
+    - Show me your Art. 33 breach-detection and 72-hour Supervisory Authority notification workflow, plus Ch. V transfer mechanisms (SCCs/TIAs) if any support telemetry, sub-processor, or cloud service touches personal data outside the EEA.
+  dont_say_this:
+    - Do not claim OpenShift makes an application GDPR-compliant or that Kubernetes etcd encryption protects personal data stored inside PostgreSQL/Oracle databases, persistent volumes, or object storage.
+    - Do not claim OpenShift Logging automatically strips personal data (PII) from application logs before forwarding to a SIEM or cross-border SOC.
+    - Do not confuse Red Hat's role for self-managed software (not a GDPR Processor of customer workload PII unless explicitly engaged via a managed service/support transfer) with a SaaS Data Processor.
+  evidence_artifacts:
+    - Current Record of Processing Activities (Art. 30), signed DPIAs (Art. 35), Data Processing Agreements (Art. 28), and Ch. V Transfer Impact Assessments where applicable.
+    - "Technical Art. 32 evidence pack: TLS/mTLS and storage/database encryption configs, least-privilege RBAC/IdP reviews, NetworkPolicies, and regular RHACS/Compliance Operator security testing records."
+    - Documented Art. 33 72-hour breach-notification playbook with tabletop drill logs, SIEM detection timelines, and verified PII erasure/anonymization procedures across databases and backups.
 segments:
   - fsi
   - healthcare

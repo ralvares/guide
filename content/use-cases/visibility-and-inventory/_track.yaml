@@ -91,16 +91,16 @@ objections:
     reply: Nor should they — optional OpenShift Lightspeed (with RHACS AI
       security workflows in Technology Preview) is strictly a fast plain-English
       triage assistant for humans, while official audit exports always come from
-      deterministic OpenShift, Compliance Operator, optional RHACS, or optional
-      RHTPA reports.
+      deterministic OpenShift, optional RHACS, or optional RHTPA reports (and
+      platform benchmark scans covered in the Compliance & Audit track).
   - they_say: Collecting SBOMs for every app sounds like huge extra work for developers.
     audiences:
       - developer
       - devsecops-engineer
-    reply: Developers never write SBOMs by hand — included OpenShift Pipelines
-      build tasks generate CycloneDX or SPDX SBOMs automatically in CI during
-      every build, and optional Red Hat Trusted Profile Analyzer indexes them
-      centrally.
+    reply: Developers never write SBOMs by hand — configured CI/CD build
+      pipelines (covered in the Software Supply Chain track) generate CycloneDX
+      or SPDX SBOMs automatically in CI during every build, and optional Red
+      Hat Trusted Profile Analyzer indexes them centrally.
 owner: ralvares
 status: draft
 question_order:

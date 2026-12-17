@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+title: Inspect workload and multi-cluster fleet compliance posture across OpenShift, RHACS, and RHACM
+capabilities:
+  - workload-and-fleet-compliance
+audiences:
+  - risk-compliance
+  - security-architect
+  - platform-engineer
+  - ciso
+minutes: 5
+environment:
+  needs: >-
+    OpenShift cluster with Compliance Operator installed, RHACS Central connected to managed clusters, and an RHACM
+    hub managing one or more OpenShift clusters.
+steps:
+  - say: >-
+      Start at the cluster and node layer with the included Compliance Operator, which continuously scans OpenShift
+      and RHCOS against CIS, NIST 800-53, PCI DSS, and DISA STIG profiles.
+    do: oc get compliancesuites,compliancescans -n openshift-compliance
+    show: Scheduled ComplianceSuites reporting DONE status for platform and node benchmark scans.
+    expect: Active ComplianceSuites and ComplianceScans showing DONE phase with aggregated compliance status.
+  - say: >-
+      Layer workload-level security compliance across clusters in RHACS to inspect deployment misconfigurations,
+      privilege escalation risks, and standard coverage mapped to frameworks such as PCI DSS, NIST, and CIS.
+    do: RHACS console -> Compliance -> Coverage -> select Compliance Standard and inspect Cluster and Deployment pass rates
+    show: Per-cluster and per-deployment compliance percentages alongside exportable CSV and PDF compliance reports.
+    expect: Compliance dashboard breaking down passing and failing checks by cluster, namespace, and standard.
+  - say: >-
+      Roll up compliance across the entire fleet on the RHACM hub using Governance PolicySets annotated by standard
+      and control so leadership sees drift across every managed cluster in one view.
+    do: oc get policyset,policy -A
+    show: Fleet-wide Compliant and NonCompliant counts across managed cluster sets.
+    expect: PolicySets and Policies listing compliance status per managed cluster with drift audit history.
+proof: >-
+  Platform benchmark scans (Compliance Operator), workload checks (RHACS), and fleet governance rollups (RHACM) give
+  auditors continuous, exportable compliance visibility across every cluster.
+if_it_fails:
+  - "No ComplianceSuites appear: confirm the opt-in included Compliance Operator is installed in openshift-compliance and a ScanSettingBinding has been applied."
+  - "No PolicySets appear: run the third command on the RHACM hub cluster where Governance policies are hosted."
+evidence: ComplianceSuite status output, RHACS Compliance CSV/PDF report export, and RHACM PolicySet fleet compliance summary.
+sources:
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-scan_and_remediate_compliance_issues_by_using_the_compliance_operator_con
+  - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
+  - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/configure-grc_intro
+owner: ralvares
+status: draft

@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/labs.schema.json
 - key: least-privilege-in-action
   title: Least Privilege in Action (Why "It Works on My Laptop" Fails Here)
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication_and_authorization/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-control_pod_privileges_with_security_context_constraints_con
   level: basic
   audiences:
     - platform-engineer
@@ -36,7 +36,7 @@
       expect: The pod starts cleanly and `id` shows a high random UID (not 0).
 - key: rbac-built-in-roles
   title: Who Really Has Access? (Default RBAC in Action)
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication_and_authorization/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-post_install_using_rbac_to_define_and_apply_permissions
   level: basic
   audiences:
     - platform-engineer
@@ -68,7 +68,7 @@
       expect: Only explicitly authorized break-glass/platform identities appear.
 - key: scc-non-root
   title: Why This Third-Party App Fails (SCC & Non-Root Realities)
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication_and_authorization/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-control_pod_privileges_with_security_context_constraints_con
   level: basic
   audiences:
     - platform-engineer
@@ -102,7 +102,7 @@
         relaxing cluster security.
 - key: quotas-and-limits
   title: No Free Lunch – Controlling Resource Usage (Quotas & Limits)
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/nodes/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/discover-nodes_overview_about_nodes
   level: basic
   audiences:
     - platform-engineer
@@ -115,28 +115,47 @@
     Like circuit breakers in a house — one overloaded toaster trips its own breaker instead of blacking out
     the whole neighborhood.
   steps:
-    - title: Create a namespace ResourceQuota
-      why: Caps total CPU, memory and pod count a team can consume.
-      command: oc create quota team-cap --hard=cpu=2,memory=2Gi,pods=10
-      expect: ResourceQuota `team-cap` is active immediately.
+    - title: Create a sandbox project and namespace ResourceQuota
+      why: Isolates the test in a dedicated project and caps total CPU, memory and pod count a team can consume.
+      command: |-
+        oc new-project lab-quotas
+        oc create quota team-cap -n lab-quotas --hard=cpu=2,memory=2Gi,pods=10
+      expect: Sandbox project `lab-quotas` and ResourceQuota `team-cap` are active immediately.
     - title: Inspect namespace LimitRanges
       why: >-
         Ensures every pod gets sane default CPU/memory limits even if a developer forgets to set them (fresh
         projects have no LimitRange by default unless stamped by a project template).
-      command: oc describe limitrange
+      command: oc describe limitrange -n lab-quotas
       expect: >-
         Displays default CPU/memory requests and limits inherited by new pods (if `No resources found`, create a
         LimitRange first — fresh projects have no LimitRange by default unless stamped by a project template).
-    - title: Inspect live quota usage
-      why: Confirm how much of the tenant resource budget is used versus the hard cap.
+    - title: Test an over-sized pod, inspect quota usage, and clean up
+      why: Proves OpenShift blocks pods exceeding the namespace budget immediately, then removes the temporary sandbox project.
       command: |-
-        oc describe quota team-cap
+        oc apply -n lab-quotas -f - <<'EOF' || true
+        apiVersion: v1
+        kind: Pod
+        metadata:
+          name: too-big
+        spec:
+          containers:
+            - name: too-big
+              image: registry.access.redhat.com/ubi9/ubi-minimal
+              command: ["sleep", "60"]
+              resources:
+                requests:
+                  cpu: "4"
+                  memory: "4Gi"
+        EOF
+        oc describe quota team-cap -n lab-quotas
         # Cleanup when finished:
-        oc delete quota team-cap --ignore-not-found
-      expect: Displays live `Used` vs `Hard` resource usage, and removes the temporary lab quota cleanly afterward.
+        oc delete project lab-quotas --wait=false
+      expect: >-
+        OpenShift rejects `too-big` with an `exceeded quota: team-cap` error, `describe quota` displays live
+        `Used` vs `Hard` caps, and cleanup deletes `lab-quotas`.
 - key: network-policies-pod-segmentation
   title: You Shall Not Pass – Segmenting Pod Traffic with NetworkPolicies
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/networking-understand_ovn_kubernetes_network_plugin_con
   level: basic
   audiences:
     - network-engineer
@@ -148,10 +167,11 @@
   goal: Lock down pod-to-pod traffic so only the frontend can talk to the backend database.
   analogy: Like adding keycard doors between office departments so a visitor in the lobby cannot stroll into payroll.
   steps:
-    - title: Apply a default-deny ingress policy
-      why: Zero Trust networking starts by closing all unapproved pod-to-pod paths (run inside a sandbox project such as `oc new-project lab-netpol` so existing namespace traffic is unaffected).
+    - title: Create a sandbox project and apply a default-deny ingress policy
+      why: Zero Trust networking starts by closing all unapproved pod-to-pod paths inside a dedicated sandbox namespace so existing namespace traffic is unaffected.
       command: |-
-        oc apply -f - <<EOF
+        oc new-project lab-netpol
+        oc apply -n lab-netpol -f - <<'EOF'
         apiVersion: networking.k8s.io/v1
         kind: NetworkPolicy
         metadata:
@@ -160,21 +180,21 @@
           podSelector: {}
           policyTypes: [Ingress]
         EOF
-      expect: All unapproved inbound traffic to pods in the namespace is now blocked.
+      expect: Sandbox project lab-netpol is created and all unapproved inbound traffic to pods in the namespace is blocked.
     - title: Verify unauthorized traffic is blocked
-      why: Prove segmentation works instead of assuming it does (using an existing client pod and backend service in the namespace).
-      command: oc exec "<client-pod>" -- curl -m 3 "http://<backend-svc>:8080"
+      why: Prove segmentation works instead of assuming it does (using a test client pod and backend service deployed in lab-netpol).
+      command: oc exec -n lab-netpol "<client-pod>" -- curl -m 3 "http://<backend-svc>:8080"
       expect: Connection times out cleanly.
-    - title: Inspect active NetworkPolicies in the namespace
-      why: Verify the default-deny policy is active before adding minimal allow rules for authorized frontend labels.
+    - title: Inspect active NetworkPolicies and clean up the sandbox
+      why: Verify the default-deny policy is active before adding minimal allow rules for authorized frontend labels, then remove the temporary sandbox project.
       command: |-
-        oc get networkpolicy
+        oc get networkpolicy -n lab-netpol
         # Cleanup when finished:
-        oc delete networkpolicy default-deny-all --ignore-not-found
-      expect: Lists `default-deny-all` (and any explicit allow NetworkPolicies applied for authorized peers), then removes the temporary policy when done.
+        oc delete project lab-netpol --wait=false
+      expect: Lists default-deny-all (and any explicit allow NetworkPolicies applied for authorized peers), then deletes lab-netpol cleanly.
 - key: managing-secrets-right-way
   title: Don't Hardcode – Managing Secrets the Right Way
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
   level: basic
   audiences:
     - developer
@@ -189,27 +209,28 @@
     Handing a cashier a locked cash drawer at the start of their shift instead of writing the vault code on
     the wall.
   steps:
-    - title: Create a Secret outside Git
-      why: Credentials must never be committed in plaintext source repositories.
-      command: oc create secret generic app-db-creds --from-literal=password=example-only
-      expect: Secret `app-db-creds` is stored encrypted in etcd (when etcd encryption is enabled).
-    - title: Mount the Secret as a read-only tmpfs volume
-      why: Mounted files avoid accidental leaks in crash dumps or `env` output.
-      command: >-
-        oc create deployment demo-app --image=registry.access.redhat.com/ubi9/ubi-minimal -- sleep 300 &&
-        oc set volume deployment/demo-app --add --name=creds --mount-path=/etc/creds
-        --secret-name=app-db-creds --read-only
-      expect: The app reads `/etc/creds/password` from memory without writing plaintext to disk.
-    - title: Verify RBAC restricts Secret reads
-      why: Least privilege ensures developers cannot read production secrets unnecessarily (impersonation with `--as` requires `cluster-admin` or `impersonate` RBAC).
+    - title: Create a sandbox project and Secret outside Git
+      why: Isolating the test in a disposable project keeps existing namespaces untouched while ensuring credentials are never committed in plaintext source repositories.
       command: |-
-        oc auth can-i get secrets --as=system:serviceaccount:default:default
+        oc new-project lab-secrets
+        oc create secret generic app-db-creds -n lab-secrets --from-literal=password=example-only
+      expect: Sandbox project lab-secrets and Secret app-db-creds are created (stored encrypted in etcd when opt-in etcd encryption is enabled).
+    - title: Mount the Secret as a read-only tmpfs volume
+      why: Mounted files avoid accidental leaks in crash dumps or env output.
+      command: |-
+        oc create deployment demo-app -n lab-secrets --image=registry.access.redhat.com/ubi9/ubi-minimal -- sleep 300
+        oc set volume deployment/demo-app -n lab-secrets --add --name=creds --type=secret --mount-path=/etc/creds --secret-name=app-db-creds --read-only
+      expect: The app reads /etc/creds/password from memory without writing plaintext to disk.
+    - title: Verify RBAC restricts Secret reads and clean up
+      why: Least privilege ensures standard service accounts cannot read secrets unnecessarily (impersonation with --as requires cluster-admin or impersonate RBAC).
+      command: |-
+        oc auth can-i get secrets -n lab-secrets --as=system:serviceaccount:lab-secrets:default
         # Cleanup when finished:
-        oc delete deployment demo-app --ignore-not-found && oc delete secret app-db-creds --ignore-not-found
-      expect: Returns `no` for standard unprivileged service accounts, then removes the temporary lab deployment and secret.
+        oc delete project lab-secrets --wait=false
+      expect: Returns no for the unprivileged service account, then deletes the temporary lab-secrets project.
 - key: trusted-sources-allowed-registries
   title: Trusted Sources Only – Guardrails Against Unapproved Images
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
   level: basic
   audiences:
     - devsecops-engineer
@@ -236,23 +257,27 @@
         oc patch image.config.openshift.io/cluster --type=merge -p
         '{"spec":{"registrySources":{"blockedRegistries":["docker.io"]}}}'
       expect: Machine Config Operator updates container runtime policy across nodes cleanly (wait for `oc get mcp` to report `UPDATED=True` and `UPDATING=False`).
-    - title: Test pulling from an unapproved registry
-      why: After confirming the MCO rollout completed with `oc get mcp`, verify the guardrail blocks unauthorized images, inspect pod events, and revert the cluster-scoped registry patch.
+    - title: Test pulling from an unapproved registry in a sandbox and clean up
+      why: After confirming the MCO rollout completed with oc get mcp, test the blocked pull inside a disposable lab-registry-test project, inspect pod events, and revert both the project and the cluster-scoped registry patch.
       command: |-
-        oc run blocked-test --image=docker.io/library/alpine -- sleep 60 && sleep 10 && oc describe pod blocked-test | tail -n 15
-        # Cleanup when finished (reverts cluster-wide blockedRegistries patch):
-        oc delete pod blocked-test --ignore-not-found && oc patch image.config.openshift.io/cluster --type=json -p='[{"op":"remove","path":"/spec/registrySources/blockedRegistries"}]'
-      expect: Pod fails with `ImagePullBackOff` citing blocked registry policy, and cleanup removes the test pod and cluster-wide `blockedRegistries` patch.
+        oc new-project lab-registry-test
+        oc run blocked-test -n lab-registry-test --image=docker.io/library/alpine -- sleep 60
+        sleep 10
+        oc describe pod blocked-test -n lab-registry-test | tail -n 15
+        # Cleanup when finished (deletes sandbox project and reverts cluster-wide blockedRegistries patch):
+        oc delete project lab-registry-test --wait=false
+        oc patch image.config.openshift.io/cluster --type=json -p='[{"op":"remove","path":"/spec/registrySources/blockedRegistries"}]'
+      expect: Pod fails with ImagePullBackOff citing blocked registry policy, and cleanup removes lab-registry-test and the cluster-wide blockedRegistries patch.
 - key: audit-forensics-who-did-what
   title: Logs Don't Lie – Tracing Who Did What (Audit Forensics)
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
   level: basic
   audiences:
     - security-engineer
     - risk-compliance
   minutes: 20
   lab_status: ready
-  summary: Trace who changed a Secret, RoleBinding or Pod using OpenShift immutable Kubernetes API audit logs.
+  summary: Trace who changed a Secret, RoleBinding or Pod using structured Kubernetes API audit logs and verify off-cluster forwarding to an immutable SIEM.
   goal: Query API audit logs to reconstruct a timeline of sensitive cluster actions.
   analogy: Like security-camera footage with timestamps showing exactly whose badge opened the server room door.
   steps:
@@ -261,19 +286,19 @@
       command: oc get apiserver/cluster -o jsonpath='{.spec.audit.profile}'; echo ""
       expect: Outputs the configured audit profile (empty = Default; or WriteRequestBodies / AllRequestBodies when customized).
     - title: Inspect recent audit entries on control-plane nodes
-      why: Verify every API call records username, source IP, timestamp and HTTP status.
+      why: Verify every API call records username, source IP, timestamp and HTTP status (requires `cluster-admin` to run `oc adm node-logs`).
       command: oc adm node-logs --role=master --path=kube-apiserver/audit.log | tail -n 5
       expect: >-
         Structured JSON audit events showing user, verb, resource and response code (note: `--role=master`
         prefixes lines with `<node-name>` across multi-master nodes — use the per-node loop in
         `advanced-audit-logs-threat-detection` for `jq` parsing).
     - title: Forward logs to a central SIEM via OpenShift Logging
-      why: Off-cluster forwarding ensures an attacker cannot erase local tracks.
+      why: Off-cluster forwarding ensures an attacker cannot erase local tracks (requires the opt-in included Red Hat OpenShift Logging Operator).
       command: oc get clusterlogforwarder -A
-      expect: Shows active mTLS log forwarding to your SIEM.
+      expect: Shows active mTLS log forwarding to your SIEM (or `No resources found` if OpenShift Logging is not installed or configured yet).
 - key: security-compliance-addons-layered-defense
   title: Security & Compliance Add-Ons – Building the Layered Defense
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
   level: basic
   audiences:
     - security-architect
@@ -300,7 +325,7 @@
       expect: Confirms RHACS Central is healthy and protecting workloads.
 - key: rebuilding-images-for-openshift
   title: Secure by Design – Rebuilding Images for OpenShift
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
   level: basic
   audiences:
     - developer
@@ -329,7 +354,7 @@
       expect: Clean scan showing minimal packages and zero critical fixable CVEs.
 - key: enforcing-tls-end-to-end
   title: Friends Don't Let Friends Use HTTP – Enforcing TLS End-to-End
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
   level: basic
   audiences:
     - network-engineer
@@ -365,7 +390,7 @@
       expect: Outputs TLSv1.2 or TLSv1.3 `Protocol` and a strong negotiated `Cipher` matching the cluster TLS Security Profile, then removes the temporary route.
 - key: threat-modeling-control-mapping
   title: See the Attack Surface – Threat Modeling & Control Mapping
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
   level: intermediate
   audiences:
     - security-architect
@@ -392,7 +417,7 @@
       expect: Clear traceability from threat → capability → audit evidence.
 - key: custom-rbac-in-action
   title: Write Your Own Keycard – Custom RBAC in Action
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication_and_authorization/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-post_install_using_rbac_to_define_and_apply_permissions
   level: intermediate
   audiences:
     - platform-engineer
@@ -403,24 +428,27 @@
   goal: Grant a support team read-only permission to inspect pods and read pod logs without reading Secrets.
   analogy: Printing a custom keycard that opens the equipment room for maintenance without opening the safe inside.
   steps:
-    - title: Define a minimal Role YAML (pods/log only, no secrets)
-      why: Scoping a Role strictly to the minimum required verbs and resources enforces least privilege and keeps Secrets off-limits.
-      command: oc create role log-reader --verb=get,list,watch --resource=pods,pods/log
-      expect: Role `log-reader` created in the namespace.
+    - title: Create a sandbox project and define a minimal Role (pods/log only, no secrets)
+      why: Running inside a disposable project keeps existing namespaces untouched while scoping a Role strictly to the minimum required verbs and resources keeps Secrets off-limits.
+      command: |-
+        oc new-project lab-custom-rbac
+        oc create role log-reader -n lab-custom-rbac --verb=get,list,watch --resource=pods,pods/log
+      expect: Sandbox project lab-custom-rbac and Role log-reader are created.
     - title: Bind the Role to a specific group
       why: Always bind roles to enterprise SSO groups rather than individual usernames.
-      command: oc create rolebinding support-logs --role=log-reader --group=app-support
-      expect: RoleBinding links the SSO group to the narrow role.
-    - title: Prove Secret access is denied
-      why: Verify negative test cases, not just positive ones (impersonation with `--as` requires `cluster-admin` or `impersonate` RBAC).
+      command: oc create rolebinding support-logs -n lab-custom-rbac --role=log-reader --group=app-support
+      expect: RoleBinding links the SSO group to the narrow role in lab-custom-rbac.
+    - title: Prove pod logs are allowed, Secrets are denied, and clean up
+      why: Verify both positive and negative test cases before cleanup (impersonation with --as requires cluster-admin or impersonate RBAC).
       command: |-
-        oc auth can-i get secrets --as=alice --as-group=app-support
+        oc auth can-i get pods --subresource=log -n lab-custom-rbac --as=alice --as-group=app-support
+        oc auth can-i get secrets -n lab-custom-rbac --as=alice --as-group=app-support
         # Cleanup when finished:
-        oc delete rolebinding support-logs --ignore-not-found && oc delete role log-reader --ignore-not-found
-      expect: Outputs `no` while `oc auth can-i get pods --subresource=log --as=alice --as-group=app-support` outputs `yes`, then cleans up the lab RoleBinding and Role.
+        oc delete project lab-custom-rbac --wait=false
+      expect: Outputs yes for pods/log and no for secrets, then deletes the temporary lab-custom-rbac project.
 - key: workload-hardening-scc-seccomp-selinux
   title: Putting Guardrails to Work – Workload Hardening (Custom SCC, Seccomp, SELinux)
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-control_pod_privileges_with_security_context_constraints_con
   level: intermediate
   audiences:
     - platform-engineer
@@ -454,7 +482,7 @@
         policy).
 - key: outbound-identity-egress-ip
   title: Who Am I on the Outside? – Controlling Outbound Identity with EgressIP
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/networking-understand_ovn_kubernetes_network_plugin_con
   level: intermediate
   audiences:
     - network-engineer
@@ -464,7 +492,7 @@
   summary: >-
     Assign deterministic outbound source IPs to specific namespaces so external firewalls can enforce strict
     allow-lists.
-  goal: Bind a dedicated EgressIP to a regulated namespace and verify outbound connections use that exact IP.
+  goal: Inspect and verify a dedicated EgressIP bound to a regulated namespace so outbound connections use that exact IP.
   analogy: >-
     Giving the finance department its own dedicated outbound phone number so partner banks immediately
     recognize and allow only authorized calls.
@@ -472,20 +500,28 @@
     - title: Label egress-capable worker nodes
       why: >-
         Designates which nodes host the deterministic outbound IP addresses (requires `cluster-admin` to label
-        nodes; revert after testing with `oc label nodes <node-name> k8s.ovn.org/egress-assignable-`).
+        nodes; Step 3 reverts this label during cleanup).
       command: oc label nodes "<node-name>" k8s.ovn.org/egress-assignable=""
       expect: Node is marked ready to host EgressIPs.
     - title: Inspect active EgressIP assignments
-      why: Verifies which deterministic outbound IPs are mapped to target namespaces.
+      why: >-
+        Verifies which deterministic outbound IPs are mapped to target namespaces (requires a pre-existing
+        `EgressIP` CR configured by a `cluster-admin` for `<namespace>`).
       command: oc get egressip
-      expect: Shows the assigned IP mapped to the target namespace.
-    - title: Verify outbound source IP from a test pod
-      why: Confirms external firewalls see the dedicated namespace IP rather than random node IPs.
-      command: oc exec -n "<namespace>" "<test-pod>" -- curl -s https://ifconfig.me
-      expect: Returns the exact configured EgressIP.
+      expect: Shows the assigned IP mapped to the target namespace (or `No resources found` until an `EgressIP` CR is created).
+    - title: Verify outbound source IP from a test pod and clean up
+      why: >-
+        Confirms external firewalls see the dedicated namespace IP rather than random node IPs (requires connected
+        outbound egress to reach `https://ifconfig.me`; substitute an internal echo endpoint in disconnected
+        environments), then reverts the node label.
+      command: |-
+        oc exec -n "<namespace>" "<test-pod>" -- curl -s https://ifconfig.me
+        # Cleanup when finished (reverts node label):
+        oc label nodes "<node-name>" k8s.ovn.org/egress-assignable-
+      expect: Returns the exact configured EgressIP, then removes the temporary egress-assignable label from `<node-name>`.
 - key: three-tier-admin-baseline-network-policy
   title: The Three Tiers – Admin vs Developer vs Baseline NetworkPolicy
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/networking-understand_ovn_kubernetes_network_plugin_con
   level: intermediate
   audiences:
     - network-engineer
@@ -496,16 +532,20 @@
     Understand the 3-tier OVN-Kubernetes network model: AdminNetworkPolicy (top override) → developer
     NetworkPolicy → BaselineAdminNetworkPolicy (fallback default-deny).
   goal: >-
-    Configure cluster-wide guardrails that developers cannot accidentally weaken while still giving teams
+    Inspect cluster-wide guardrails that developers cannot accidentally weaken while still giving teams
     self-service inside their namespace.
   analogy: >-
     City building codes (AdminNetworkPolicy) override everything, homeowners decorate inside their rooms
     (NetworkPolicy), and default locks keep doors shut if nobody sets a rule (Baseline).
   steps:
     - title: Check AdminNetworkPolicy (Tier 1 — highest priority)
-      why: Platform/Security admins enforce non-bypassable rules such as blocking cross-tenant PCI traffic.
+      why: >-
+        Platform/Security admins enforce non-bypassable rules such as blocking cross-tenant PCI traffic
+        (`AdminNetworkPolicy` is an opt-in cluster-scoped resource that must be created by a `cluster-admin`).
       command: oc get adminnetworkpolicy
-      expect: Lists cluster-scoped AdminNetworkPolicies evaluated before any namespace rule.
+      expect: >-
+        Lists cluster-scoped AdminNetworkPolicies evaluated before any namespace rule (outputs `No resources found`
+        on fresh clusters until an admin creates one).
     - title: Review developer NetworkPolicy (Tier 2 — namespace level)
       why: App teams define fine-grained allow rules between their own microservices.
       command: oc get networkpolicy -A
@@ -513,12 +553,15 @@
     - title: Confirm BaselineAdminNetworkPolicy (Tier 3 — safety net)
       why: >-
         Catches any namespace where a developer forgot to write a NetworkPolicy by denying unapproved
-        cross-namespace traffic by default.
+        cross-namespace traffic by default (`BaselineAdminNetworkPolicy` with `metadata.name: default` is an
+        opt-in cluster-scoped resource created by a `cluster-admin`).
       command: oc get baselineadminnetworkpolicy
-      expect: Shows the cluster-wide default-deny safety net.
+      expect: >-
+        Shows the cluster-wide `default` BaselineAdminNetworkPolicy safety net (outputs `No resources found` on
+        fresh clusters until created by an admin).
 - key: network-policy-egress-verification
   title: Controlling Outbound Destinations – EgressFirewall Verification
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/networking-understand_ovn_kubernetes_network_plugin_con
   level: intermediate
   audiences:
     - network-engineer
@@ -527,27 +570,53 @@
   lab_status: ready
   summary: Verify outbound EgressFirewall rules so compromised pods cannot phone home to unapproved internet hosts.
   goal: >-
-    Apply an EgressFirewall allowing only approved DNS domains and test that unauthorized outbound
+    Apply a namespace EgressFirewall allowing only approved DNS domains and verify that unauthorized outbound
     destinations are dropped.
   analogy: >-
     Like a company phone system that lets staff dial approved suppliers but automatically blocks unknown
     international numbers.
   steps:
-    - title: Inspect namespace EgressFirewall rules
-      why: Controls which external IPs or DNS domains pods in a namespace may contact.
-      command: oc get egressfirewall -A
-      expect: Lists active outbound allow/deny rules.
-    - title: Test an allowed destination
-      why: Verify legitimate APIs and local registries remain reachable.
-      command: oc exec -n "<namespace>" "<test-pod>" -- curl -I -m 3 https://access.redhat.com
-      expect: Returns an HTTP response code.
-    - title: Test a blocked outbound destination
-      why: Prove data exfiltration or rogue command-and-control domains are dropped.
-      command: oc exec -n "<namespace>" "<test-pod>" -- curl -I -m 3 https://example.org
-      expect: Connection is refused or times out cleanly.
+    - title: Create a sandbox project and apply an EgressFirewall
+      why: >-
+        OVN-Kubernetes `EgressFirewall` (always named `default` per namespace; requires `cluster-admin` or
+        `egressfirewalls` RBAC) controls which external IPs or DNS domains pods in the namespace may contact.
+      command: |-
+        oc new-project lab-egress-fw
+        oc apply -n lab-egress-fw -f - <<'EOF'
+        apiVersion: k8s.ovn.org/v1
+        kind: EgressFirewall
+        metadata:
+          name: default
+        spec:
+          egress:
+            - type: Allow
+              to:
+                dnsName: access.redhat.com
+            - type: Deny
+              to:
+                cidrSelector: 0.0.0.0/0
+        EOF
+        oc get egressfirewall -n lab-egress-fw
+      expect: Lists the `default` EgressFirewall with `EgressFirewall Rules applied` status in `lab-egress-fw`.
+    - title: Deploy a test pod and verify an allowed destination
+      why: >-
+        Confirms legitimate external domains remain reachable (requires connected egress; substitute an internal
+        domain in disconnected clusters).
+      command: |-
+        oc run egress-test -n lab-egress-fw --image=registry.access.redhat.com/ubi9/ubi-minimal -- sleep 300
+        oc wait -n lab-egress-fw --for=condition=Ready pod/egress-test --timeout=60s
+        oc exec -n lab-egress-fw egress-test -- curl -I -m 3 https://access.redhat.com
+      expect: Returns an HTTP response code from `https://access.redhat.com`.
+    - title: Verify a blocked outbound destination and clean up
+      why: Proves unapproved outbound domains are dropped before deleting the temporary sandbox project.
+      command: |-
+        oc exec -n lab-egress-fw egress-test -- curl -I -m 3 https://example.org || echo "Outbound destination blocked as expected"
+        # Cleanup when finished:
+        oc delete project lab-egress-fw --wait=false
+      expect: Connection to `example.org` is refused or times out cleanly, and cleanup deletes `lab-egress-fw`.
 - key: vlan-dedicated-nodes-multus
   title: Wired for Trust – Binding VLAN Networks to Dedicated Nodes (Multus)
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/networking-understand_ovn_kubernetes_network_plugin_con
   level: intermediate
   audiences:
     - network-engineer
@@ -565,16 +634,21 @@
       command: oc get network-attachment-definitions,userdefinednetworks -A
       expect: Displays isolated VLAN/UDN definitions.
     - title: Pin regulated workloads to dedicated nodes
-      why: Ensures sensitive VLAN interfaces exist only on approved hardware.
+      why: >-
+        Ensures sensitive VLAN interfaces exist only on approved hardware (`node-role.kubernetes.io/regulated=`
+        is an example custom node label — substitute your cluster's dedicated worker pool label).
       command: oc get nodes -l node-role.kubernetes.io/regulated=
-      expect: Lists dedicated worker nodes.
+      expect: Lists dedicated worker nodes matching your regulated pool label.
     - title: Confirm secondary interface inside the pod
-      why: Verifies isolated traffic flows over the dedicated VLAN.
+      why: >-
+        Verifies isolated traffic flows over the dedicated VLAN (`net1` applies to secondary Multus
+        `NetworkAttachmentDefinition` attachments — primary `UserDefinedNetwork` interfaces use `ovn-udn1`
+        instead — and requires `iproute` / `ip` installed in the pod image).
       command: oc exec "<pod-name>" -- ip addr show net1
       expect: Shows the dedicated VLAN interface and IP.
 - key: shift-left-cicd-scanning-signing
   title: Shift Left – CI/CD Scanning & Signing Pipeline
-  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/operating/index
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/discover-welcome_operating_acs
   level: intermediate
   audiences:
     - devsecops-engineer
@@ -594,7 +668,11 @@
       command: roxctl image check --image "<registry>/<app>:<tag>" -e "$ROX_ENDPOINT"
       expect: Evaluates your exact RHACS build-time policies and highlights any failing policy.
     - title: Sign the verified digest with RHTAS / Cosign
-      why: Creates cryptographic proof that the artifact came from your trusted pipeline.
+      why: >-
+        Creates cryptographic proof that the artifact came from your trusted pipeline. Bare `cosign` defaults to
+        public `sigstore.dev` — to target private Red Hat Trusted Artifact Signer (RHTAS), first initialize TUF
+        (`cosign initialize --mirror "$TUF_URL" --root "$TUF_URL/root.json"`) and point `COSIGN_FULCIO_URL`,
+        `COSIGN_REKOR_URL`, and `--oidc-issuer` to your enterprise RHTAS endpoints.
       command: cosign sign "<registry>/<app>@sha256:<digest>"
       expect: Signature is stored alongside the image and recorded in the Rekor transparency log.
     - title: Verify signature at deploy time
@@ -605,7 +683,7 @@
       expect: Confirms valid cryptographic provenance.
 - key: vault-csi-ephemeral-secrets
   title: Secrets Without Static Copies – Vault CSI Integration
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
   level: intermediate
   audiences:
     - platform-engineer
@@ -621,7 +699,9 @@
     desk drawers.
   steps:
     - title: Check Secrets Store CSI Driver installation
-      why: Enables direct vault-to-pod tmpfs mounts.
+      why: >-
+        Enables direct vault-to-pod tmpfs mounts (requires the opt-in included Secrets Store CSI Driver Operator
+        paired with your external vault's CSI provider).
       command: oc get csidrivers | grep secrets-store
       expect: Shows `secrets-store.csi.k8s.io` active.
     - title: Inspect the SecretProviderClass
@@ -634,7 +714,7 @@
       expect: Secret file is present inside tmpfs and disappears when the pod terminates.
 - key: external-secrets-operator-declarative
   title: Declarative Distribution – External Secrets Operator (ESO)
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
   level: intermediate
   audiences:
     - platform-engineer
@@ -650,9 +730,11 @@
     passwords by hand.
   steps:
     - title: Verify External Secrets Operator status
-      why: Included with OpenShift for enterprise vault integration.
-      command: oc get pods -n external-secrets-operator
-      expect: Operator controller pods are `Running`.
+      why: >-
+        Opt-in included External Secrets Operator for Red Hat OpenShift bridges enterprise vaults cleanly (check
+        both the operator namespace and operand namespace).
+      command: oc get pods -n external-secrets-operator && oc get pods -n external-secrets
+      expect: Operator pods in `external-secrets-operator` and operand pods in `external-secrets` are `Running`.
     - title: Check SecretStore connection health
       why: Confirms authenticated connectivity to your external vault.
       command: oc get secretstore,clustersecretstore -A
@@ -663,7 +745,7 @@
       expect: Status shows `SecretSynced`.
 - key: audit-log-monitoring-correlation
   title: See the Story – Audit Log & Monitoring Correlation
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
   level: intermediate
   audiences:
     - security-engineer
@@ -694,7 +776,7 @@
         configured; cluster-wide routing lives in openshift-monitoring/alertmanager-main).
 - key: anomaly-and-alerting-rules
   title: Catch the Oddities – Anomaly & Alerting Rules
-  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/operating/index
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/discover-welcome_operating_acs
   level: intermediate
   audiences:
     - security-engineer
@@ -717,16 +799,19 @@
     - title: Inspect a deployment's learned process baseline
       why: Baselines record normal processes so unexpected commands stand out immediately.
       expect: RHACS → Risk → select deployment → Process Discovery shows the deployment's approved process baseline.
-    - title: Trigger a safe shell-exec test in a sandbox pod
-      why: Verify real-time detection and optional pod isolation/SIEM alert.
+    - title: Trigger a safe shell-exec test in a disposable sandbox project
+      why: Verify real-time detection and optional asynchronous pod termination or SIEM alert inside a disposable project.
       command: |-
-        oc run test-shell --image=registry.access.redhat.com/ubi9/ubi-minimal -- sleep 300 && oc wait --for=condition=Ready pod/test-shell --timeout=60s && oc exec test-shell -- /bin/sh -c "id"
+        oc new-project lab-runtime-alert
+        oc run test-shell -n lab-runtime-alert --image=registry.access.redhat.com/ubi9/ubi-minimal -- sleep 300
+        oc wait -n lab-runtime-alert --for=condition=Ready pod/test-shell --timeout=60s
+        oc exec -n lab-runtime-alert test-shell -- /bin/sh -c "id"
         # Cleanup when finished:
-        oc delete pod test-shell --ignore-not-found
-      expect: RHACS flags an interactive shell or unexpected process violation within seconds, and the sandbox pod is cleaned up afterward.
+        oc delete project lab-runtime-alert --wait=false
+      expect: RHACS flags an interactive shell or unexpected process violation within seconds, and cleanup deletes lab-runtime-alert cleanly.
 - key: compliance-operator-tailoring-profile
   title: Meaningful Compliance – Tailoring a Profile
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-scan_and_remediate_compliance_issues_by_using_the_compliance_operator_con
   level: intermediate
   audiences:
     - platform-engineer
@@ -736,13 +821,15 @@
   summary: >-
     Customize an official CIS, NIST or PCI compliance profile with a TailoredProfile so scans match your
     real environment without false alarms.
-  goal: Create a TailoredProfile documenting an approved organizational variable or exception.
+  goal: Inspect available Compliance Operator profiles, TailoredProfiles, and check results.
   analogy: >-
     Adjusting a standard airplane checklist for a seaplane — every tweak is written down and signed off for
     the inspector.
   steps:
     - title: List available out-of-the-box compliance profiles
-      why: Compliance Operator ships CIS, NIST 800-53, PCI DSS, STIG, NERC CIP, E8 and BSI profiles.
+      why: >-
+        The opt-in included Compliance Operator (installed in `openshift-compliance`) ships CIS, NIST 800-53, PCI
+        DSS, STIG, NERC CIP, E8 and BSI profiles.
       command: oc get profiles.compliance -n openshift-compliance
       expect: Lists available platform and node compliance profiles.
     - title: Inspect or create a TailoredProfile
@@ -771,25 +858,30 @@
     with their own plumbing.
   steps:
     - title: Verify the kata RuntimeClass is available
-      why: OpenShift Sandboxed Containers registers the kata runtime class cleanly.
+      why: >-
+        OpenShift Sandboxed Containers (opt-in included operator, configured via a `KataConfig` CR on target
+        worker nodes) registers the `kata` runtime class cleanly.
       command: oc get runtimeclass
       expect: Shows `kata` (and `kata-remote` for Confidential Containers where configured).
-    - title: 'Deploy a pod with runtimeClassName: kata'
-      why: Only workloads needing hardware VM isolation opt in — zero rewrite to app code.
-      command: >-
-        oc run kata-demo --image=registry.access.redhat.com/ubi9/ubi-minimal
-        --overrides='{"spec":{"runtimeClassName":"kata"}}' -- sleep 300
-      expect: Pod starts inside its own lightweight micro-VM.
-    - title: Compare pod kernel vs host kernel
-      why: Proves the workload has a separate kernel boundary.
+    - title: 'Create a sandbox project and deploy a pod with runtimeClassName: kata'
+      why: Only workloads needing hardware VM isolation opt in with zero rewrite to app code, tested safely inside a disposable project.
       command: |-
-        oc wait --for=condition=Ready pod/kata-demo --timeout=90s && oc exec kata-demo -- uname -r
+        oc new-project lab-kata
+        oc run kata-demo -n lab-kata --image=registry.access.redhat.com/ubi9/ubi-minimal \
+          --overrides='{"spec":{"runtimeClassName":"kata"}}' -- sleep 300
+      expect: Sandbox project lab-kata is created and the pod starts inside its own lightweight micro-VM.
+    - title: Compare pod kernel vs host kernel and clean up
+      why: Proves the workload has a separate kernel boundary by printing the Kata guest kernel alongside the worker node host kernels before deleting the sandbox project.
+      command: |-
+        oc wait -n lab-kata --for=condition=Ready pod/kata-demo --timeout=90s
+        oc exec -n lab-kata kata-demo -- uname -r
+        oc get nodes -o custom-columns=NAME:.metadata.name,KERNEL:.status.nodeInfo.kernelVersion
         # Cleanup when finished:
-        oc delete pod kata-demo --ignore-not-found
-      expect: Displays the isolated Kata guest kernel version, then removes the temporary demo pod.
+        oc delete project lab-kata --wait=false
+      expect: Displays the isolated Kata guest kernel alongside worker host kernels so you can compare the separate kernel boundary, then deletes lab-kata cleanly.
 - key: seccomp-selinux-security-profiles-operator
   title: Safer by Default – Seccomp & SELinux With Security Profiles Operator (SPO)
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
   level: intermediate
   audiences:
     - platform-engineer
@@ -805,7 +897,9 @@
     outside that safe path.
   steps:
     - title: Check Security Profiles Operator status
-      why: SPO automates creating, distributing and enforcing custom Seccomp and SELinux profiles across nodes.
+      why: >-
+        The opt-in included Security Profiles Operator (installed in `openshift-security-profiles`) automates
+        creating, distributing and enforcing custom Seccomp and SELinux profiles across nodes.
       command: oc get pods -n openshift-security-profiles
       expect: SPO daemonset and controller pods are `Running`.
     - title: List managed Seccomp and SELinux profiles
@@ -817,7 +911,7 @@
       expect: Pod runs cleanly while unauthorized syscalls are blocked by the kernel.
 - key: admission-governance-gatekeeper
   title: Policy at the Front Door – Admission Governance (Gatekeeper)
-  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/index
+  url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/configure-grc_intro
   level: intermediate
   audiences:
     - platform-engineer
@@ -832,11 +926,13 @@
   analogy: Sending one updated traffic rule from city hall to every neighborhood intersection automatically.
   steps:
     - title: Inspect RHACM governance policies on the hub
-      why: RHACM tracks compliance across every managed cluster from one dashboard.
+      why: RHACM (optional add-on hub) tracks compliance across every managed cluster from one dashboard.
       command: oc get policy -A
       expect: Lists policies with `Compliant` / `NonCompliant` status per cluster.
     - title: Inspect Gatekeeper ConstraintTemplates
-      why: Defines reusable Rego admission rules for complex cross-object checks.
+      why: >-
+        Defines reusable Rego admission rules for complex cross-object checks (requires the opt-in Gatekeeper
+        Operator installed on the target cluster).
       command: oc get constrainttemplates
       expect: Lists active Gatekeeper templates.
     - title: Test dry-run (warn) before switching to enforce
@@ -844,7 +940,7 @@
       expect: Violations surface in audit dashboards before hard blocking is turned on.
 - key: advanced-audit-logs-threat-detection
   title: Using OpenShift Audit Logs for Threat Detection and Incident Response
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
   level: advanced
   audiences:
     - security-engineer
@@ -860,7 +956,7 @@
     - title: Filter audit logs for interactive pods/exec sessions
       why: >-
         Interactive exec into production pods is a prime indicator of live attacker hands-on-keyboard
-        activity.
+        activity (requires `cluster-admin` for `oc adm node-logs` and local `jq` installed).
       command: >-
         for n in $(oc get nodes -l node-role.kubernetes.io/control-plane -o jsonpath='{.items[*].metadata.name}'); do
         oc adm node-logs "$n" --path=kube-apiserver/audit.log; done | jq -r
@@ -868,7 +964,7 @@
         [.requestReceivedTimestamp,.user.username,.objectRef.namespace,.objectRef.name] | @tsv' | tail -n 10
       expect: Lists exact timestamps, users and target pods for exec activity.
     - title: Hunt for bulk Secret reads or RoleBinding changes
-      why: Catches credential harvesting and persistence attempts early.
+      why: Catches credential harvesting and persistence attempts early (requires `cluster-admin` and local `jq`).
       command: >-
         for n in $(oc get nodes -l node-role.kubernetes.io/control-plane -o jsonpath='{.items[*].metadata.name}'); do
         oc adm node-logs "$n" --path=kube-apiserver/audit.log; done | jq -r
@@ -880,7 +976,7 @@
       expect: Complete end-to-end attack timeline for SOC incident response.
 - key: openshift-networking-demo-flow
   title: OpenShift Networking Demo Flow (From Default OVN to Advanced Controls)
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/networking-understand_ovn_kubernetes_network_plugin_con
   level: intermediate
   audiences:
     - network-engineer
@@ -904,7 +1000,9 @@
       command: oc get adminnetworkpolicy,networkpolicy -A
       expect: Clear separation between admin guardrails and app rules.
     - title: Open NetObserv in the OpenShift Console
-      why: Visualizes live pod-to-pod flows and dropped packets for auditors and troubleshooting.
+      why: >-
+        Visualizes live pod-to-pod flows and dropped packets for auditors and troubleshooting (requires the opt-in
+        included Network Observability Operator installed and configured with a `FlowCollector` CR).
       expect: Observe → Network Traffic shows live flow graph and dropped packet proof.
 - key: validating-admission-policy-cel
   title: Zero-Webhook Guardrails – Native ValidatingAdmissionPolicy (CEL)
@@ -915,7 +1013,7 @@
     - devsecops-engineer
   minutes: 15
   lab_status: ready
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
   summary: >-
     Write a 15-line Kubernetes-native ValidatingAdmissionPolicy using CEL — zero external webhook servers
     needed.
@@ -948,13 +1046,14 @@
               message: "Every Deployment must include a team label."
         EOF
       expect: Policy is registered directly inside the API server.
-    - title: Bind the policy in Deny mode to your test namespace
+    - title: Bind the policy in Deny mode to an isolated sandbox project
       why: >-
         A ValidatingAdmissionPolicyBinding activates the rule (use `Warn` during rollout, then `Deny` for
-        enforcement). Create or switch to a fresh sandbox project first (`oc new-project lab-vap`) so you do
-        not enforce `Deny` on an active namespace.
+        enforcement). Creating a dedicated `lab-vap` project ensures you never enforce `Deny` on an active
+        namespace.
       command: |-
-        oc apply -f - <<EOF
+        oc new-project lab-vap
+        oc apply -f - <<'EOF'
         apiVersion: admissionregistration.k8s.io/v1
         kind: ValidatingAdmissionPolicyBinding
         metadata:
@@ -965,15 +1064,20 @@
           matchResources:
             namespaceSelector:
               matchLabels:
-                kubernetes.io/metadata.name: $(oc project -q)
+                kubernetes.io/metadata.name: lab-vap
         EOF
-      expect: Binding activates `require-team-label` in the current project.
-    - title: Test creating a Deployment without the label
-      why: Confirm instant in-process rejection with a helpful developer error message.
-      command: oc create deployment bad-deploy --image=registry.access.redhat.com/ubi9/ubi-minimal
+      expect: Creates project `lab-vap` and activates `require-team-label` strictly in that sandbox namespace.
+    - title: Test creating a Deployment without the label and clean up
+      why: Confirm instant in-process rejection with a helpful developer error message, then remove the cluster-scoped policy, binding, and sandbox project.
+      command: |-
+        oc create deployment bad-deploy -n lab-vap --image=registry.access.redhat.com/ubi9/ubi-minimal || true
+        # Cleanup when finished:
+        oc delete validatingadmissionpolicybinding require-team-label-binding --ignore-not-found
+        oc delete validatingadmissionpolicy require-team-label --ignore-not-found
+        oc delete project lab-vap --wait=false
       expect: >-
-        API server immediately rejects with `Every Deployment must include a team label.` Clean up afterwards
-        with `oc delete validatingadmissionpolicybinding require-team-label-binding && oc delete validatingadmissionpolicy require-team-label`.
+        API server immediately rejects `bad-deploy` with `Every Deployment must include a team label.`, and
+        cleanup removes the binding, policy, and `lab-vap` project.
 - key: vpa-and-quotas-availability
   title: Protect Availability – Vertical Pod Autoscaler (VPA) & Quotas
   level: basic
@@ -982,7 +1086,7 @@
     - developer
   minutes: 15
   lab_status: ready
-  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/nodes/index
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/optimize-nodes_pods_vertical_autoscaler_about
   summary: Use Vertical Pod Autoscaler (VPA) alongside ResourceQuotas to keep workloads available and right-sized.
   goal: Inspect VPA CPU/memory recommendations and verify namespace quotas prevent resource-exhaustion outages.
   analogy: >-
@@ -990,7 +1094,9 @@
     budget (VPA) so nobody runs out of cash.
   steps:
     - title: Check Vertical Pod Autoscaler Operator health
-      why: VPA continuously observes real pod CPU/memory usage and calculates safe bounds.
+      why: >-
+        VPA (opt-in included Vertical Pod Autoscaler Operator) continuously observes real pod CPU/memory usage and
+        calculates safe bounds.
       command: oc get pods -n openshift-vertical-pod-autoscaler
       expect: VPA recommender, updater and admission controller pods are `Running`.
     - title: Inspect VPA recommendations in Off mode
@@ -1000,7 +1106,9 @@
     - title: Inspect namespace ResourceQuotas and LimitRanges
       why: Helps prevent a compromised or buggy workload from exhausting shared CPU, memory, or object capacity needed by neighboring apps.
       command: oc get resourcequota,limitrange -A
-      expect: Confirms every tenant namespace has hard availability ceilings.
+      expect: >-
+        Lists active ResourceQuotas and LimitRanges across namespaces (note: fresh namespaces have no
+        ResourceQuota or LimitRange by default unless created explicitly or stamped by a project template).
 - key: ai-modelcar-provenance-signing
   title: AI ModelCar Provenance – Sign & Enforce With RHTAS and ClusterImagePolicy
   url: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/
@@ -1016,7 +1124,12 @@
   analogy: Sealing a pharmaceutical shipment with a tamper-evident holographic stamp at the factory and configuring the hospital loading dock to reject any box with a missing or broken seal.
   steps:
     - title: Sign and verify the OCI ModelCar digest with RHTAS cosign
-      why: Keyless Sigstore signing via Red Hat Trusted Artifact Signer binds the exact OCI ModelCar digest to a short-lived OIDC identity recorded in Rekor without managing long-lived signing keys.
+      why: >-
+        Keyless Sigstore signing via Red Hat Trusted Artifact Signer binds the exact OCI ModelCar digest to a
+        short-lived OIDC identity recorded in Rekor without managing long-lived signing keys. Bare `cosign`
+        defaults to public `sigstore.dev` — to target private RHTAS, first initialize TUF (`cosign initialize
+        --mirror "$TUF_URL" --root "$TUF_URL/root.json"`) and point `COSIGN_FULCIO_URL`, `COSIGN_REKOR_URL`, and
+        `--oidc-issuer` to your enterprise RHTAS endpoints.
       command: |-
         cosign sign "quay.io/<org>/llm-modelcar@sha256:<digest>"
         cosign verify \
@@ -1062,7 +1175,7 @@
       expect: Pod image pull fails with a signature verification error in namespace events after the wait, and cleanup removes both the temporary project and lab ClusterImagePolicy.
 - key: ai-nemo-guardrails-safety
   title: AI Inference Safety – Deploy & Test NVIDIA NeMo Guardrails on OpenShift AI
-  url: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/
+  url: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/
   level: intermediate
   audiences:
     - security-architect
@@ -1070,12 +1183,12 @@
     - developer
   minutes: 20
   lab_status: ready
-  summary: Inspect NVIDIA NeMo Guardrails managed via the TrustyAI Operator on OpenShift AI 3.5 and test safe versus blocked prompts against the guardrails endpoint.
+  summary: Inspect NVIDIA NeMo Guardrails managed via the TrustyAI Operator on OpenShift AI 3.6 and test safe versus blocked prompts against the guardrails endpoint.
   goal: Verify that inline NeMo Guardrails intercept prompt-injection or PII payloads before they reach or leave your private LLM.
   analogy: Placing a trained compliance reviewer at the call-center microphone who lets normal customer questions pass through while immediately blocking requests that expose personal data or try to trick the agent.
   steps:
     - title: Inspect the NeMo Guardrails custom resource and pods managed by TrustyAI
-      why: In OpenShift AI 3.5, NVIDIA NeMo Guardrails (GA, managed by the TrustyAI Operator) is the recommended safety framework replacing the deprecated legacy FMS Guardrails Orchestrator.
+      why: In OpenShift AI 3.6, NVIDIA NeMo Guardrails (GA since 3.4, managed by the TrustyAI Operator, with bidirectional fail-closed MaaS gateway enforcement GA in 3.6 and preconfigured disconnected safety profiles) is the sole supported safety framework after FMS Guardrails Orchestrator removal.
       command: |-
         oc get nemoguardrails -n "<ai-namespace>"
         oc get pods,svc,routes -n "<ai-namespace>"

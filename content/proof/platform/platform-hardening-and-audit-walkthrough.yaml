@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+title: Verify immutable RHCOS nodes, host file integrity, API audit trails, and native admission guardrails
+capabilities:
+  - api-audit-policy
+  - host-file-integrity
+  - immutable-managed-os
+  - native-admission-guardrails
+  - workload-restriction-profiles
+lab: validating-admission-policy-cel
+audiences:
+  - platform-engineer
+  - security-architect
+  - security-engineer
+  - risk-compliance
+minutes: 6
+environment:
+  needs: >-
+    OpenShift 4.x or 5.0 cluster with cluster-admin read access; optional included File Integrity Operator,
+    Security Profiles Operator, and OpenShift Logging Operator installed for full host-integrity, profile, and SIEM
+    forwarding visibility.
+steps:
+  - say: >-
+      Verify that every cluster node runs immutable, declaratively managed Red Hat Enterprise Linux CoreOS (read-only
+      /usr with /etc and /var governed by Machine Config Operator) and check scheduled host File Integrity Operator
+      AIDE scan status.
+    do: |
+      oc get clusterversion
+      oc get nodes -o custom-columns=NAME:.metadata.name,OS:.status.nodeInfo.osImage
+      oc get fileintegrities,fileintegritynodestatuses -n openshift-file-integrity || true
+    show: Managed RHCOS OS version and update channel across every node plus periodic AIDE host file integrity status (scheduled checks, 15 min default - not inline blocking).
+    expect: Consistent RHCOS node images, Healthy ClusterVersion, and Succeeded FileIntegrityNodeStatuses when File Integrity Operator is installed.
+  - say: >-
+      Next, inspect the Kubernetes API audit logging profile and verify off-cluster forwarding to an external SIEM via
+      OpenShift Logging so local cluster admins cannot erase audit history.
+    do: |
+      oc get apiserver cluster -o jsonpath='{.spec.audit.profile}'; echo ""
+      oc get clusterlogforwarder -A || true
+    show: Active API audit profile (empty equals Default; WriteRequestBodies captures full mutation payloads) and ClusterLogForwarder pipelines delivering audit logs off-cluster.
+    expect: Configured API audit profile and active ClusterLogForwarder outputs pointing to your external immutable SIEM.
+  - say: >-
+      Finally, verify built-in native Kubernetes ValidatingAdmissionPolicies (CEL), Pod Security Admission namespace
+      labels, and Security Profiles Operator Seccomp or SELinux workload restriction profiles.
+    do: |
+      oc get validatingadmissionpolicy,validatingadmissionpolicybinding
+      oc get namespaces --show-labels | grep -i pod-security | head -n 10 || true
+      oc get seccompprofile,selinuxprofile -A || true
+    show: Zero-webhook in-process CEL admission guardrails, namespace Pod Security Admission enforcement labels, and recorded Seccomp/SELinux profiles locking down container syscalls.
+    expect: Active ValidatingAdmissionPolicies, Pod Security Admission labels, and SPO Seccomp or SELinux profiles where configured.
+proof: >-
+  OpenShift hardens the host OS, monitors node file integrity, records and forwards API audit trails, and enforces
+  native CEL admission and Seccomp/SELinux workload restrictions out of the box with included operators.
+if_it_fails:
+  - "FileIntegrity, ClusterLogForwarder, or SeccompProfile resource type missing: explain that File Integrity Operator, OpenShift Logging, and Security Profiles Operator are opt-in included operators installed via OperatorHub at no extra SKU."
+  - "No ValidatingAdmissionPolicies listed: walk through applying a 15-line CEL ValidatingAdmissionPolicy + ValidatingAdmissionPolicyBinding from the linked lab."
+evidence: ClusterVersion and RHCOS node OS inventory, FileIntegrityNodeStatus results, API audit profile and ClusterLogForwarder config, and ValidatingAdmissionPolicy plus SPO profile listings.
+sources:
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
+  - https://docs.redhat.com/en/documentation/red_hat_openshift_logging/
+owner: ralvares
+status: draft

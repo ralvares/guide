@@ -9,7 +9,7 @@ upstream:
   - Clair
 docs: https://docs.redhat.com/en/documentation/red_hat_quay/
 vex_match:
-  - cpe:/a:redhat:quay:3
+  - "cpe:/a:redhat:quay:"
   - Red Hat Quay
 sku:
   offerings:

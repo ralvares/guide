@@ -2,7 +2,7 @@
 name: DISA STIG for Red Hat OpenShift
 version: "V2R6"
 publisher: Defense Information Systems Agency (DISA)
-url: https://public.cyber.mil/stigs/
+url: https://public.cyber.mil/stigs/downloads/
 aliases:
   - STIG
   - DISA STIG
@@ -16,6 +16,26 @@ scannable_by:
   - rhcos4-stig
 co_annotation:
   name: DISA-STIG
-license_note: Concise summaries of public DISA OpenShift STIG V2R6 controls; consult public.cyber.mil and OpenShift Compliance Operator SCAP content for full check and fix text.
+license_note: "Concise summaries of public DISA OpenShift STIG V2R6 controls (catalogued baseline matching Red Hat Compliance Operator ocp4-stig, ocp4-stig-node, and ocp4-stig-vm-extension profiles tracking V2R6 from July 1, 2026; DISA published OpenShift 4.x STIG V2R7 on September 30, 2026); consult public.cyber.mil and OpenShift Compliance Operator SCAP content for full check and fix text."
+auditor_guidance:
+  scope_and_isolation: >-
+    The DISA STIG for Red Hat OpenShift Container Platform applies strictly to the OpenShift cluster
+    plane and RHCOS nodes (paired with rhcos4-stig / ocp4-stig-node and, if running VMs,
+    ocp4-stig-vm-extension). It is one component inside a DoD RMF/ATO package alongside host/hypervisor
+    STIGs, network/firewall STIGs, database/application STIGs, and DoD PKI/CAC IdP controls. Note
+    version delta: Compliance Operator profiles track V2R6 (July 2026) while DISA published V2R7 in
+    September 2026; DoD AOs require scanning against the latest STIG or documenting delta mitigations.
+  what_auditors_ask:
+    - Show me your CKL/CKLB STIG checklist covering BOTH cluster (ocp4-stig) and node (ocp4-stig-node/rhcos4-stig) rules, with signed CAT I/II/III mitigation statements for every Open or Not Reviewed finding.
+    - Show me install-time FIPS 140-3 mode verification on every node AND proof that customer workload containers are not shipping non-FIPS statically linked crypto binaries (CNTR-OS-000510).
+    - Show me proof that kubeadmin is deleted (CNTR-OS-000040), sshd is disabled via MachineConfig and oc debug node is RBAC-restricted (CNTR-OS-001010), CAC/PIV MFA is enforced in the IdP (CNTR-OS-000430), and audit logs land in an immutable external SIEM (CNTR-OS-000310).
+  dont_say_this:
+    - Do not claim FIPS mode can be enabled after OpenShift installation or that cluster FIPS mode automatically makes non-Red Hat container binaries FIPS-compliant.
+    - Do not claim sshd is disabled by default on RHCOS nodes (disabling sshd requires an explicit MachineConfig or rhcos4-stig remediation, plus RBAC restrictions on oc debug node).
+    - Do not claim automated pass on CNTR-OS-000020 or CNTR-OS-000100 proves full platform TLS or default-deny isolation without also inspecting IngressController TLS, east-west encryption, and actual NetworkPolicy YAML.
+  evidence_artifacts:
+    - Signed DISA STIG Viewer CKL/CKLB checklists and Compliance Operator ARF exports from ocp4-stig, ocp4-stig-node, and rhcos4-stig with explicit V2R6-to-V2R7 delta review.
+    - Node FIPS verification output (fips-mode-setup --check), MachineConfig exports disabling sshd and enforcing auditd -e 2 immutable rules, and oc delete secret kubeadmin verification log.
+    - OAuth CR showing 15-minute inactivity and token lifetime limits (CNTR-OS-000400/000760), external WORM SIEM ingestion proof (CNTR-OS-000220/000310), and IAVA/CAT I patching SLA records (CNTR-OS-000900).
 owner: ralvares
 status: draft

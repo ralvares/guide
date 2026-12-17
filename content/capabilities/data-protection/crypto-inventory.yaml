@@ -21,6 +21,7 @@ outcomes:
   money: Focuses migration budget on long-lived regulated data first.
 gaps:
   - application-crypto-inventory
+not_demonstrable: Process-led enterprise cryptographic inventory (CBOM) spanning business owners, proprietary code, and non-cluster systems cannot be demonstrated live inside a single cluster walkthrough.
 tags:
   - pqc
 owner: ralvares

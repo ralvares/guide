@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: ClusterLogForwarder to sovereign SIEMs
 summary: >-
-  Routes immutable API audit, security and application logs via mTLS to local SIEMs and in-country archives
-  without streaming regulated logs to external SaaS.
+  Routes API audit, security and application logs via mTLS to local SIEMs and in-country tamper-resistant
+  archives without streaming regulated logs to external SaaS.
 stages:
   - platform
   - evidence

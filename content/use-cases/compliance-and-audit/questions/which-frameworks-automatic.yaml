@@ -5,8 +5,8 @@ answer: >-
   ready-to-run platform and node profiles for CIS OpenShift (plus VM extension), NIST 800-53 Moderate/High,
   PCI DSS 4.0/4.0.1, DISA STIG, NERC CIP, ACSC Essential Eight, and BSI IT-Grundschutz
   (`ocp4-bsi` / `rhcos4-bsi`). These profiles automate technical platform and node checks, still include manual
-  rules that need product or process evidence, and do not auto-certify management frameworks like ISO 27001,
-  DORA, or NIS2.
+  rules that need product or process evidence, and do not auto-certify management standards like ISO 27001
+  or establish legal compliance with binding regulations like DORA or NIS2.
 capabilities:
   - benchmark-scanning
 intent: compliance
@@ -16,8 +16,9 @@ why_they_ask: >-
   standards that still require organizational evidence.
 say_it_like_this: >-
   OpenShift's included Compliance Operator automatically checks hundreds of technical CIS, PCI, NIST, and STIG
-  platform and node rules in minutes — while clearly flagging manual rules and leaving formal ISO 27001, DORA,
-  or NIS2 certification to your GRC team and auditor.
+  platform and node rules in minutes — while clearly flagging manual rules and leaving formal ISO 27001
+  certification and regulatory compliance sign-off for DORA or NIS2 to your GRC team, auditors, and competent
+  authorities.
 variants:
   - compliance operator supported profiles
   - automated cis pci nist stig scan

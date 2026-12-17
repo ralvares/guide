@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schemas/demo.schema.json
 title: Show that the cluster already speaks post-quantum
-capabilities: [post-quantum-key-exchange]
+capabilities: [post-quantum-key-exchange, crypto-agility]
 minutes: 5
 audiences: [ciso, security-architect, platform-engineer]
 environment:

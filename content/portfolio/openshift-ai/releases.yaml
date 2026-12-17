@@ -1,9 +1,80 @@
 # yaml-language-server: $schema=../../../schemas/releases.schema.json
 product: openshift-ai
-updated: "2026-12-16"
+updated: "2026-12-17"
 releases:
-  - version: "3.5"
+  - version: "3.6"
     status: current
+    released: "2026"
+    headline: "Runtime-reconciled operand NetworkPolicies, central OCP TLS profile inheritance, GA MaaS bidirectional NeMo Guardrails, GA DataScienceCluster v3 API, OpenShell graduated to Tech Preview, and removal of FMS Guardrails Orchestrator and Llama Stack Operator."
+    summary: >
+      Red Hat OpenShift AI 3.6 hardens enterprise AI infrastructure by default and consolidates runtime
+      safety onto GA NVIDIA NeMo Guardrails. It adds runtime-reconciled least-privilege NetworkPolicies
+      across all RHOAI operands, fail-closed central OpenShift TLS profile inheritance with ML-KEM PQC
+      readiness, KServe structured JSON client audit logging, GA Models-as-a-Service (MaaS) bidirectional
+      guardrails enforcement, GA DataScienceCluster v3 API, and graduates OpenShell agent sandboxes to
+      Technology Preview while removing FMS Guardrails Orchestrator, Llama Stack Operator, and Training Operator.
+    highlights:
+      - title: "Operand NetworkPolicies, Central OCP TLS Inheritance (PQC-Ready) & KServe Audit Logging"
+        kind: security
+        what_changed: >
+          Enforces runtime-reconciled least-privilege NetworkPolicies across all OpenShift AI operands
+          (supporting CIS Kubernetes 5.3.2), inherits the central OpenShift cluster TLS security profile
+          fail-closed with ML-KEM post-quantum readiness, and adds structured JSON client request audit
+          logging in KServe.
+        why_it_matters: >
+          Closes common enterprise audit gaps in AI platforms by isolating control-plane and serving
+          traffic automatically, honoring cluster-wide cryptography policies without manual drift, and
+          providing structured inference request logs for forensic review.
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/whats_new-red_hat_openshift_ai_3_6_release_notes
+      - title: "GA MaaS Bidirectional NeMo Guardrails, ExternalModel Egress, Gen AI Studio, DSC v3 & MCP Lifecycle Operator"
+        kind: new
+        what_changed: >
+          Graduates Models-as-a-Service (MaaS) bidirectional fail-closed guardrails enforcement via GA
+          NVIDIA NeMo Guardrails (/v1/checks), ships preconfigured disconnected-ready NeMo safety profiles
+          with spec.exposeRoute, adds ExternalModel CR egress governance, and reaches GA for Gen AI Studio
+          Playground with inline RAG, the DataScienceCluster v3 API, and the MCP Lifecycle Operator
+          (lifecycle management only).
+        why_it_matters: >
+          Gives regulated AI teams a single production-supported guardrailing architecture that works in
+          disconnected clusters, enforces egress rules on external model endpoints, and provides a stable
+          v3 cluster API for GitOps automation.
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/whats_new-red_hat_openshift_ai_3_6_release_notes
+      - title: "OpenShell Agent Sandboxes, MaaS Multi-Tenancy, Confidential Model Serving & AI Hub MCP Catalog (Technology Preview)"
+        kind: tech-preview
+        what_changed: >
+          Graduates OpenShell isolated AI agent sandboxes from Developer Preview to Technology Preview
+          as a standalone Helm deployment requiring GA Red Hat build of Agent Sandbox 1.0, customer-managed
+          OIDC, and PostgreSQL. Also provides Technology Preview for MaaS flexible multi-tenancy (AITenant
+          and MaaS Portal), Confidential model serving with TEE weight decryption, and AI Hub MCP Catalog
+          with spec.gateway integration.
+        why_it_matters: >
+          Advances autonomous agent containment closer to production readiness on top of GA Agent Sandbox 1.0
+          while keeping clear Technology Preview boundaries for multi-tenant MaaS, confidential TEE model
+          decryption, and AI Hub MCP gateway integration.
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/whats_new-red_hat_openshift_ai_3_6_release_notes
+    deprecations:
+      - item: "FMS Guardrails Orchestrator"
+        impact: "Removed in OpenShift AI 3.6; NVIDIA NeMo Guardrails is now the sole supported guardrailing solution."
+        replacement: "NVIDIA NeMo Guardrails managed via the TrustyAI Operator (GA)"
+      - item: "Llama Stack Operator"
+        impact: "Removed from DataScienceCluster v3 in OpenShift AI 3.6."
+        replacement: "OpenShift Gen AI Experience (OGX, GA)"
+      - item: "Kubeflow Training Operator"
+        impact: "Removed in OpenShift AI 3.6."
+        replacement: "Kubeflow Trainer"
+      - item: "DataScienceCluster v1 (retired) and v2 (deprecated) APIs"
+        impact: "DataScienceCluster v1 is retired and v2 is deprecated in OpenShift AI 3.6; GitOps manifests must migrate to v3."
+        replacement: "DataScienceCluster v3 API (migrate using rhai-cli)"
+      - item: "Intel Gaudi accelerator support and five legacy workbench images"
+        impact: "Intel Gaudi support is deprecated with planned removal in OpenShift AI 3.7, and five legacy workbench images enter Stage 1 deprecation."
+        replacement: "Supported GPU/accelerator matrices and current OpenShift AI workbench images"
+      - item: "Known security caveats (vLLM-Omni FIPS limitation & RHCL MissingDependency fail-open)"
+        impact: "vLLM-Omni is not supported on FIPS-enabled OpenShift clusters, and a MissingDependency condition in Red Hat Connectivity Link can fail open if required dependencies are absent."
+        replacement: "Use FIPS-supported serving runtimes on FIPS clusters and monitor Connectivity Link gateway dependency health so enforcement never fails open."
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/whats_new-red_hat_openshift_ai_3_6_release_notes
+
+  - version: "3.5"
+    status: previous
     released: "2026"
     headline: "OpenShell kernel-level AI agent sandboxing (Dev Preview), Confidential GPU inference (Tech Preview), NVIDIA NeMo Guardrails via TrustyAI Operator (GA since 3.4; replacing deprecated FMS Guardrails Orchestrator), MCP Gateway and Llama Stack integration (Tech Preview), and OCI ModelCar sovereign serving."
     summary: >
@@ -27,7 +98,7 @@ releases:
           OpenShell (agent tool/secret exoskeleton) with OpenShift Sandboxed Containers (Kata VM kernel
           isolation) adds minimal latency overhead while stopping indirect prompt injections from
           stealing keys.
-        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.5/html/release_notes/index
       - title: "Confidential GPU & Confidential Containers Inference (Technology Preview)"
         kind: tech-preview
         what_changed: >
@@ -39,7 +110,7 @@ releases:
           Lets regulated European banking, healthcare, and public-sector teams evaluate in-memory
           protection for sensitive AI workloads on supported confidential hardware without committing
           prematurely to production SLAs.
-        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.5/html/release_notes/index
       - title: "NVIDIA NeMo Guardrails via TrustyAI Operator (GA since 3.4)"
         kind: security
         what_changed: >
@@ -49,7 +120,7 @@ releases:
         why_it_matters: >
           Gives regulated AI teams a production-supported runtime safety layer and auditable technical
           controls for EU AI Act high-risk system safety.
-        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.5/html/release_notes/index
       - title: "MCP Gateway Security (Red Hat Connectivity Link / Kuadrant) & Llama Stack Integration (Technology Preview)"
         kind: tech-preview
         what_changed: >
@@ -59,7 +130,7 @@ releases:
         why_it_matters: >
           Prevents unauthenticated AI tool exposure ("NeighborJack"-style MCP risks) while letting teams
           evaluate unified Llama Stack agent and guardrails workflows ahead of GA.
-        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.5/html/release_notes/index
       - title: "OCI ModelCar Distribution for Sovereign & Disconnected AI"
         kind: enhanced
         what_changed: >
@@ -69,7 +140,7 @@ releases:
         why_it_matters: >
           Solves sovereign AI provenance: run approved models strictly inside national or on-premises
           boundaries with zero public internet HuggingFace dependencies.
-        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.5/html/release_notes/index
     deprecations:
       - item: "FMS Guardrails Orchestrator"
         impact: "Officially deprecated in OpenShift AI 3.5; new guardrail deployments should standardize on NVIDIA NeMo Guardrails."
@@ -77,4 +148,4 @@ releases:
       - item: "Standalone LM-Eval"
         impact: "Officially deprecated in OpenShift AI 3.5 in favor of unified model evaluation workflows."
         replacement: "EvalHub"
-    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/release_notes/index
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.5/html/release_notes/index

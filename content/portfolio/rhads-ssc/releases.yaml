@@ -1,9 +1,57 @@
 # yaml-language-server: $schema=../../../schemas/releases.schema.json
 product: rhads-ssc
-updated: "2026-12-16"
+updated: "2026-12-17"
 releases:
-  - version: "1.8"
+  - version: "1.9"
     status: current
+    released: "2026"
+    headline: "Conforma 0.7 centralized policies, in-toto SBOM attestations replacing Cosign attachments, PAT-free GitHub App setup, optional deployment without RHDH, and TSSC MCP Server topology tool."
+    summary: >-
+      Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC) 1.9 streamlines secure
+      software factory governance with Conforma 0.7 centralized policies (defaulting to non-blocking
+      build violations), migrates SBOM storage to signed in-toto attestations, removes static GitHub
+      Personal Access Tokens via GitHub App setup, supports optional installation without Red Hat
+      Developer Hub, and introduces the TSSC MCP Server topology tool alongside standardized CI
+      variables and runners. Teams planning regulated deployments should note that RHADS-SSC 1.9 does
+      not support air-gapped environments or OpenShift FIPS mode.
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.9/html/release_notes_for_red_hat_advanced_developer_suite_-_software_supply_chain_1.9/index
+    highlights:
+      - title: "Conforma 0.7 Centralized Policies & In-Toto SBOM Attestations"
+        kind: security
+        what_changed: >-
+          Upgrades to Conforma 0.7 with centralized supply-chain policy management and a non-blocking
+          build violation default so teams can onboard visibility before switching to strict blocking
+          gates, and shifts SBOM publishing to signed in-toto SBOM attestations replacing deprecated
+          Cosign SBOM attachments.
+        why_it_matters: >-
+          Lets platform teams roll out uniform SLSA and EU CRA policy baselines across repositories
+          without breaking developer velocity on day one, while aligning SBOM provenance with modern
+          Sigstore attestation standards.
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.9/html/release_notes_for_red_hat_advanced_developer_suite_-_software_supply_chain_1.9/index
+      - title: "PAT-Free GitHub App Setup, Optional RHDH-Free Deployment & TSSC MCP Server Topology Tool"
+        kind: new
+        what_changed: >-
+          Eliminates long-lived GitHub Personal Access Tokens (PATs) by configuring repository access
+          through a GitHub App, allows deploying RHADS-SSC optionally without Red Hat Developer Hub
+          (RHDH), adds a TSSC MCP Server topology tool for inspecting supply-chain resources, and
+          standardizes CI variables and pipeline runners.
+        why_it_matters: >-
+          Cuts static credential risk in CI/CD integrations and lowers infrastructure footprint for
+          teams that want the trusted software factory without deploying a full developer portal.
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.9/html/release_notes_for_red_hat_advanced_developer_suite_-_software_supply_chain_1.9/index
+    deprecations:
+      - item: "Cosign SBOM attachments"
+        impact: "Deprecated in RHADS-SSC 1.9 in favor of standard in-toto SBOM attestations."
+        replacement: "Signed in-toto SBOM attestations"
+      - item: "MSSV plugin RBAC incompatibility"
+        impact: "Known compatibility limit: the MSSV plugin is incompatible with RBAC configurations in RHADS-SSC 1.9."
+        replacement: "Review RHADS-SSC 1.9 release notes and avoid pairing the MSSV plugin with incompatible RBAC setups."
+      - item: "Air-gapped environments and OpenShift FIPS mode (unsupported in 1.9)"
+        impact: "RHADS-SSC 1.9 does not support air-gapped (disconnected) environments or OpenShift clusters running in FIPS mode."
+        replacement: "For air-gapped or FIPS-mandated clusters, assemble disconnected supply-chain controls using standalone RHTAS, RHTPA, OpenShift Pipelines, and Red Hat Quay."
+
+  - version: "1.8"
+    status: previous
     released: "2026"
     headline: Konflux-powered trusted software factory with Conforma policy gates, Renovate automation, and unified SBOM/signing guardrails (RHTPA/RHTAS)
     summary: >-
@@ -27,7 +75,7 @@ releases:
         kind: enhanced
         what_changed: >-
           Integrates Renovate dependency automation with shareable Red Hat presets (handling container digest
-          pinning and Red Hat Lightwell `.rhlw-*` backported security suffixes) to open clean pull/merge requests
+          pinning and Red Hat Lightwell .rhlw-* backported security suffixes) to open clean pull/merge requests
           automatically as soon as patched dependencies or base images publish.
         why_it_matters: >-
           Shrinks patch-to-production time from weeks of manual developer tickets to automated, tested pull

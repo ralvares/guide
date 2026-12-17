@@ -23,9 +23,10 @@ steps:
     do: |
       oc delete rolebinding dev-view
       oc create rolebinding dev-edit --clusterrole=edit --user=dev-user
+      oc auth can-i create deployment --as=dev-user
       oc auth can-i create rolebinding --as=dev-user
-    show: The escalation path stops before permissions can be changed.
-    expect: "no"
+    show: Application deployment is allowed, while the privilege escalation path stops before permissions can be changed.
+    expect: "yes, then no"
   - say: Service accounts start with nothing.
     do: |
       oc create sa app-sa
@@ -37,8 +38,8 @@ if_it_fails:
   - "'Forbidden' creating the binding: your own user lacks admin on the project; use a project you created."
 cleanup:
   - oc delete project rbac-demo --wait=false
-evidence: "'oc auth can-i' shows view read-only, edit mutates without RBAC changes, admin adds RoleBinding and secret management."
+evidence: "'oc auth can-i' shows view is read-only, edit can create deployments without creating RoleBindings, and app-sa cannot list Secrets."
 sources:
-  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication_and_authorization/using-rbac
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-post_install_using_rbac_to_define_and_apply_permissions
 owner: ralvares
 status: draft

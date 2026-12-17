@@ -1,18 +1,22 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Dedicated compute pools
 concept: >-
-  Schedule regulated workloads onto isolated worker node pools using dedicated
-  compute pools, taints, tolerations, and node selectors to shrink compliance
-  audit scope.
+  Schedule regulated workloads onto isolated worker node pools using dedicated compute pools, taints, tolerations,
+  and node selectors to separate host kernels - while recognizing that shared etcd, control-plane APIs, ingress,
+  and cluster-wide operators keep a shared cluster in connected-to compliance scope and hard audit boundaries
+  require isolated control planes or dedicated clusters validated by an auditor.
 features:
   - ocp/dedicated-compute-pools
   - ocp/hosted-control-planes
 hubs:
   - hub: network-segmentation
     coverage: partial
-    coverage_note: "Covered: physical/node-level workload separation using dedicated
-      worker pools. Still needed: pod-to-pod Kubernetes NetworkPolicies,
-      AdminNetworkPolicies, and egress firewalls."
+    coverage_note: >-
+      Covered: physical/node-level workload separation using dedicated worker pools and control-plane isolation via
+      Hosted Control Planes. Still needed: pod-to-pod NetworkPolicies, AdminNetworkPolicies, egress firewalls,
+      dedicated clusters or Hosted Control Planes plus formal QSA/auditor validation for hard PCI DSS CDE scope
+      boundaries (shared etcd, control plane, ingress, and cluster-wide operators keep a shared cluster in
+      connected-to scope).
   - hub: configuration-hardening
     coverage: partial
     coverage_note: "Covered: isolating sensitive workloads onto dedicated hardened nodes.
@@ -21,10 +25,9 @@ hubs:
 outcomes:
   risk: Prevents regulated cardholder or classified workloads from sharing host
     kernels with general applications.
-  metric: Reduction in number of cluster nodes inside PCI or regulatory audit scope.
-  effort: Declarative MachineConfigPool and taint configuration.
-  money: Lowers compliance audit and licensing scope without building separate
-    physical clusters.
+  metric: Percentage of regulated workloads isolated onto dedicated worker node pools or Hosted Control Planes (subject to QSA/auditor scope sign-off).
+  effort: Declarative MachineConfigPool and taint configuration, or Hosted Control Planes for control-plane separation.
+  money: Consolidates node management with declarative pools while preserving clear architectural boundaries for Hosted Control Planes or dedicated clusters when auditors require hard scope isolation.
 labs:
   - vlan-dedicated-nodes-multus
 owner: ralvares

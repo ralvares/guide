@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+title: Sandbox an autonomous AI agent with Kata micro-VMs, default-deny egress, and MCP Gateway controls
+capabilities:
+  - agent-sandboxing-and-mcp-security
+lab: ai-agent-sandboxing-kata-egress
+audiences:
+  - security-architect
+  - platform-engineer
+  - security-engineer
+  - ciso
+minutes: 6
+environment:
+  needs: >-
+    OpenShift 4.22+ or 5.0 cluster with OpenShift Sandboxed Containers 1.14 (Kata RuntimeClass and GA Agent Sandbox
+    1.0) and optional Red Hat Connectivity Link 1.5 (GA MCP Gateway 1.0) for tool-call auth and rate limiting.
+    OpenShell on OpenShift AI 3.6 is Technology Preview (standalone Helm requiring GA Agent Sandbox 1.0, OIDC, and
+    PostgreSQL).
+steps:
+  - say: >-
+      Prompt injection can trick an autonomous AI agent into running shell commands. Isolate the agent inside a
+      dedicated Kata micro-VM kernel via OpenShift Sandboxed Containers so container escapes hit a VM boundary.
+    do: |
+      oc new-project lab-agent-demo
+      oc get runtimeclass kata
+      oc run agent-sandbox -n lab-agent-demo --image=registry.access.redhat.com/ubi9/ubi-minimal \
+        --overrides='{"spec":{"runtimeClassName":"kata"}}' -- sleep 600
+      oc wait -n lab-agent-demo --for=condition=Ready pod/agent-sandbox --timeout=120s
+      oc exec -n lab-agent-demo agent-sandbox -- sh -c 'id; uname -a'
+    show: The agent runs non-root under restricted-v2 SCC inside its own Kata guest Linux kernel separate from the worker host kernel.
+    expect: Non-root UID printed by id and isolated Kata guest kernel reported by uname -a.
+  - say: >-
+      Next, enforce a default-deny egress NetworkPolicy so even a prompt-injected agent cannot exfiltrate prompts,
+      source code, or credentials to external endpoints.
+    do: |
+      oc apply -n lab-agent-demo -f - <<'EOF'
+      apiVersion: networking.k8s.io/v1
+      kind: NetworkPolicy
+      metadata:
+        name: deny-agent-egress
+      spec:
+        podSelector: {}
+        policyTypes:
+          - Egress
+      EOF
+      oc exec -n lab-agent-demo agent-sandbox -- curl -I --max-time 3 https://example.org || echo "Outbound egress blocked as expected"
+    show: Hard network containment blocks unauthorized outbound traffic regardless of what the LLM or prompt instructs.
+    expect: Outbound curl times out or fails and prints Outbound egress blocked as expected.
+  - say: >-
+      Finally, govern every tool call an agent is allowed to invoke through Red Hat Connectivity Link 1.5 MCP Gateway
+      (GA) so authentication, rate limits, and guardrails sit outside the agent container.
+    do: |
+      oc get authpolicy,ratelimitpolicy -A || true
+      oc get httproute -A | head -n 15
+    show: Declarative Gateway API routes, AuthPolicy, and RateLimitPolicy objects mediating MCP tool access with audit logging (OpenShift AI spec.gateway and AI Hub MCP Catalog remain Tech Preview).
+    expect: Active Gateway API routes and Connectivity Link authentication and rate-limit policies governing MCP endpoints.
+proof: >-
+  Autonomous AI agents run inside hardware-isolated Kata micro-VMs with default-deny egress and governed MCP tool-call
+  gateways that prompt injection cannot bypass.
+if_it_fails:
+  - "RuntimeClass kata not found: confirm OpenShift Sandboxed Containers Operator and a KataConfig CR are installed on target worker nodes."
+  - "AuthPolicy or RateLimitPolicy resource type missing: explain that Red Hat Connectivity Link 1.5 is an optional add-on delivering GA MCP Gateway 1.0 for centralized tool authentication, rate limiting, and audit trails."
+cleanup:
+  - oc delete project lab-agent-demo --wait=false
+evidence: Kata RuntimeClass pod kernel output, default-deny egress NetworkPolicy drop verification, and Connectivity Link MCP AuthPolicy and RateLimitPolicy listings.
+sources:
+  - https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/
+  - https://docs.redhat.com/en/documentation/red_hat_connectivity_link/
+  - https://docs.redhat.com/en/documentation/red_hat_openshift_ai/
+owner: ralvares
+status: draft

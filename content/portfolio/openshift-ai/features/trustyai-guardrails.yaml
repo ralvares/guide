@@ -10,9 +10,11 @@ stages:
 maturity: ga
 since: "3.4"
 support: >-
-  NVIDIA NeMo Guardrails (managed via the TrustyAI Operator) reached GA in OpenShift AI 3.4+ (replacing
-  the deprecated FMS Guardrails Orchestrator in OpenShift AI 3.5); Llama Stack and MCP Gateway
-  integrations remain Technology Preview in OpenShift AI 3.5.
-docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/
+  NVIDIA NeMo Guardrails (managed via the TrustyAI Operator, GA since OpenShift AI 3.4, with MaaS
+  bidirectional gateway enforcement GA in 3.6) is the sole supported guardrailing solution — FMS
+  Guardrails Orchestrator and Llama Stack Operator are removed in OpenShift AI 3.6 (Llama Stack
+  Operator replaced by GA OGX). OpenShift AI spec.gateway and AI Hub MCP Catalog integrations remain
+  Technology Preview in 3.6.
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/
 owner: ralvares
 status: draft

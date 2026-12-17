@@ -14,25 +14,25 @@ audiences:
   - security-architect
 minutes: 5
 environment:
-  needs: OpenShift cluster with RHACS Secured Cluster runtime collector enabled and a sample web deployment.
+  needs: OpenShift cluster with RHACS Secured Cluster runtime collector enabled and a sample web deployment named sample-app running in <demo-ns>.
 steps:
   - say: Containers run a tiny, predictable set of processes. Lock the learned baseline for this deployment.
-    do: RHACS console → Risk → select deployment → Process Discovery → Lock process baseline
+    do: RHACS console -> Risk -> select sample-app in <demo-ns> -> Process Discovery -> Lock process baseline
     show: Only the expected application binary is approved.
     expect: Baseline status changes to Locked.
   - say: Now simulate an attacker opening an interactive shell and running an unexpected binary inside the pod.
     do: oc exec -n "<demo-ns>" deploy/sample-app -- /bin/sh -c "id; uname -a"
     show: RHACS detects both the Kubernetes exec event and the unexpected shell process.
     expect: Runtime violation appears within seconds with process arguments and ancestor tree.
-  - say: Show the full forensic timeline ready for the SOC and SIEM.
-    do: RHACS console → Violations → click the new violation → Enforcement / Process details
-    show: User attribution, pod, container image, command line and parent process.
-    expect: Actionable alert ready to forward to Splunk/SOAR or auto-terminate the pod.
+  - say: Show the full forensic timeline and inspect the policy's asynchronous runtime Enforcement action ready for the SOC.
+    do: RHACS console -> Violations -> click the new violation -> Process details -> open linked Policy -> Policy Behavior -> Enforcement (Kill Pod / Scale Deployment to Zero)
+    show: User attribution, pod, container image, command line, parent process, and the policy's asynchronous runtime enforcement action (Kill Pod or Scale Deployment to Zero).
+    expect: Actionable alert ready to forward to Splunk/SOAR, plus visible runtime enforcement settings showing how RHACS asynchronously terminates offending pods or scales deployments to zero.
 proof: Unexpected shells, miners or privilege escalations inside containers trigger immediate, high-fidelity runtime
-  alerts with full process lineage.
+  alerts with full process lineage and optional asynchronous containment.
 if_it_fails:
   - "No runtime violation appears after oc exec: confirm Collector eBPF/core-bpf runtime collection is healthy on the node and the process baseline is set to Locked."
-  - "Deployment missing: create a quick sample web deployment (oc create deployment sample-app --image=registry.access.redhat.com/ubi9/httpd-24) before locking its baseline."
+  - "Deployment missing: create a quick sample web deployment (oc create deployment sample-app --image=registry.access.redhat.com/ubi9/httpd-24 -n \"<demo-ns>\") before locking its baseline."
 evidence: RHACS violation forensic record and SIEM notifier payload.
 sources:
   - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/

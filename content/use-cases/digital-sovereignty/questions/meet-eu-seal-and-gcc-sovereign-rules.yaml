@@ -1,11 +1,16 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How does this map to EU Cloud Sovereignty (SEAL), UAE National Cloud Security Policy, Saudi SAMA/CST and Qatar NIA?
 answer: >-
-  Every one of those frameworks asks for tiered data classification, local residency for workloads and logs,
-  customer-controlled encryption keys, and operational autonomy. OpenShift's built-in sovereign controls and
-  optional self-hosted add-ons map cleanly to those shared technical controls, while legal data classification,
-  national hosting contracts, physical HSMs, and formal regulator sign-off stay with your organization and
-  sovereign hosting partner.
+  Distinguish the mandate types first: EU SEAL is a non-binding European Commission Cloud Sovereignty
+  procurement assurance framework (scoring operational, legal, and technical independence), whereas GCC rules
+  -- including UAE National Cloud Security Policy v2.0, Saudi SAMA, CST, and SDAIA, and Qatar NIA -- are binding
+  national regulations enforcing strict data-classification tiers, local residency, and key custody. Across both,
+  OpenShift maps concrete technical controls (no extra SKU): air-gapped `oc-mirror` v2 for disconnected updates,
+  explicit telemetry opt-out plus included local OpenShift Logging and built-in cluster monitoring for in-country
+  observability, customer-owned HYOK/HSM integration plus included Trustee Confidential Containers for key and
+  in-memory protection, and included OpenShift GitOps and OADP for repeatable cloud-exit portability -- alongside
+  optional self-hosted add-ons where needed. Legal data classification, national hosting contracts, physical
+  HSMs, and formal regulator sign-off remain with your organization and sovereign hosting partner.
 capabilities:
   - sovereign-governance-and-portability
   - sovereign-key-and-data-control

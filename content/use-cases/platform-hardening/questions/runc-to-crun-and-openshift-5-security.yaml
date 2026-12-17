@@ -17,6 +17,7 @@ capabilities:
   - post-quantum-key-exchange
   - tls-policy
   - workload-privilege-guardrails
+  - native-admission-guardrails
 intent: whats-new
 why_they_ask: >-
   Major platform upgrades stall when teams discover deprecated runtimes, legacy workload APIs, or tightened

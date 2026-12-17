@@ -181,6 +181,9 @@ export const strings = {
     officialRefLabel: 'Official Red Hat reference documentation',
     allLabsLink: 'Browse all hands-on labs',
     markStepDone: 'Done',
+    openLab: 'Open lab',
+    noMatches: 'No labs match that filter.',
+    clearFilters: 'Clear filters',
   },
   portfolioPage: {
     heading: 'Security Portfolio',
@@ -445,6 +448,14 @@ export const strings = {
     disclaimerBody: 'Informational reference only — not legal advice, compliance certification, or a formal audit attestation. Platform capabilities provide technical enforcement and evidence for part of a control; customer organizational policies, external enterprise systems, and independent assessor sign-off remain your responsibility.',
     processControlTitle: 'Organizational / procedural control (customer-owned)',
     processControlBody: 'This control is primarily governed by organizational policy, human processes, physical/facility controls, or non-container enterprise systems rather than cluster software alone. Platform capabilities in the same control hub below provide supporting context where applicable.',
+    auditorScopeNoteTitle: 'Auditor scope & evidence note',
+    auditorLens: {
+      heading: "Auditor's lens",
+      scopeLabel: 'Scope & hard isolation',
+      asksLabel: 'What auditors ask first',
+      dontSayLabel: "Don't say this to an auditor",
+      evidenceLabel: 'Evidence artifacts to prepare',
+    },
   },
   complianceBlueprint: {
     heading: 'Shared responsibility blueprint',

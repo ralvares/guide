@@ -17,10 +17,12 @@ steps:
     do: RHACM Console → Governance → Policy sets → open your security PolicySet (for example, an OpenShift Platform Plus or CIS PolicySet)
     show: Fleet-wide compliance status across managed cluster sets.
     expect: Compliant / Non-compliant breakdown per cluster.
-  - say: Start in inform mode to prove drift detection without disrupting workloads.
-    do: oc get policy -A
-    show: Violation history pinpointing exactly which cluster drifted and why.
-    expect: Policy status showing Inform and exact non-compliant cluster details.
+  - say: Start in inform mode to prove drift detection and verify operator-rollout PolicySets deploying security tooling across managed clusters.
+    do: |
+      oc get policyset -A
+      oc get policy -A
+    show: PolicySets managing security operator subscriptions (such as RHACS or Compliance Operator) alongside per-policy violation history pinpointing exactly which cluster drifted and why.
+    expect: PolicySets showing security operator rollouts plus Policy status showing Inform and exact non-compliant cluster details.
   - say: Switch a vetted policy to enforce mode so RHACM reconciles drift automatically.
     do: oc patch policy "<policy-name>" -n "<ns>" --type=merge -p '{"spec":{"remediationAction":"enforce"}}'
     show: The drifted cluster returns to Compliant automatically.
@@ -33,6 +35,6 @@ cleanup:
   - 'oc patch policy "<policy-name>" -n "<ns>" --type=merge -p ''{"spec":{"remediationAction":"inform"}}'''
 evidence: RHACM Governance compliance history export annotated by standard and control.
 sources:
-  - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/index
+  - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/configure-grc_intro
 owner: ralvares
 status: draft

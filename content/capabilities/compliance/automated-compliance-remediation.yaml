@@ -35,6 +35,3 @@ solution_layers:
   platform: >-
     OpenShift Compliance Operator (included operator) translates failing platform and RHCOS node checks into
     declarative ComplianceRemediation and MachineConfig updates applied safely by the Machine Config Operator.
-  products: >-
-    Red Hat Advanced Cluster Management (optional) rolls out approved remediation policies consistently across
-    multi-cluster fleets.

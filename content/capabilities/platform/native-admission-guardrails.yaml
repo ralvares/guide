@@ -18,9 +18,6 @@ solution_layers:
     OpenShift runs ValidatingAdmissionPolicy (CEL) and Pod Security Admission
     (warn/audit synced by default; opt-in enforce per namespace) natively inside
     kube-apiserver.
-  products: >-
-    RHACM distributes policies consistently across fleets; RHACS adds CVE,
-    signature and runtime-aware admission gates.
 features:
   - ocp/validating-admission-policy
   - ocp/pod-security-admission
@@ -44,8 +41,10 @@ outcomes:
     external webhook latency.
   effort: Standard Kubernetes YAML + CEL expressions managed cleanly via GitOps.
   money: >-
-    Included natively in OpenShift — eliminates separate webhook infrastructure
+    Included natively in OpenShift - eliminates separate webhook infrastructure
     for standard Kubernetes guardrails.
+labs:
+  - validating-admission-policy-cel
 tags:
   - compliance
   - containers

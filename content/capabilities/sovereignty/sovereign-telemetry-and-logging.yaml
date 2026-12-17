@@ -12,8 +12,10 @@ solution_layers:
     Terminate authentication, log aggregation, monitoring and backup storage strictly inside the sovereign
     network boundary.
   platform: >-
-    OpenShift disables external Insights telemetry in sovereign/disconnected mode, captures Kubernetes API
-    audit logs, routes logs locally via OpenShift Logging, and stores application backups in-country via OADP.
+    OpenShift Telemetry and Insights are enabled by default on connected clusters and explicitly disabled by
+    removing cloud.openshift.com from the pull secret (paired with egress blocking or disconnected operation);
+    core OpenShift captures Kubernetes API audit logs locally, while opt-in included OpenShift Logging forwards
+    logs to an in-jurisdiction SIEM and opt-in included OADP stores application backups in-country.
   products: >-
     Red Hat build of Keycloak delivers sovereign on-prem SSO/MFA, while RHACM manages the cluster fleet from an
     in-country hub.

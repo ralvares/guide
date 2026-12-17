@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../../../schemas/releases.schema.json
+product: connectivity-link
+updated: '2026-12-17'
+releases:
+  - version: "1.5"
+    status: current
+    released: "2026-12"
+    headline: "MCP Gateway 1.0 GA with NeMo Guardrails tool-call inspection, OAuth 2.0 client credentials (1.5.1), AI TokenRateLimitPolicy, and disconnected install GA."
+    summary: >
+      Red Hat Connectivity Link 1.5 (including 1.5.1, December 2026) graduates Model Context Protocol (MCP) Gateway
+      1.0 to General Availability on Kubernetes Gateway API, Istio/Envoy, and CNCF Kuadrant. It brings GA NeMo
+      Guardrails inspection, blocking, and masking of MCP tool calls, audit trails, OAuth 2.0 client credentials
+      for upstream MCP backends, multi-provider AI token rate limiting, and disconnected deployment support.
+    highlights:
+      - title: "Model Context Protocol (MCP) Gateway 1.0 with NeMo Guardrails & OAuth 2.0 (GA)"
+        kind: new
+        what_changed: >
+          Graduates MCP Gateway 1.0 to General Availability with support for the stateless MCP protocol, structured
+          audit trail configuration, and NVIDIA NeMo Guardrails integration for inspecting, blocking, and masking
+          MCP tool calls. The 1.5.1 update adds OAuth 2.0 client credentials flow for authenticating upstream MCP
+          backends plus NeMo Guardrails tracing and metrics.
+        why_it_matters: >
+          Gives security teams a single authenticated, auditable policy gateway in front of enterprise MCP servers
+          so autonomous AI agents cannot invoke unauthorized tools or leak sensitive data.
+        source: https://docs.redhat.com/en/documentation/red_hat_connectivity_link/1.5/whats_new-ref_relnotes_intro
+      - title: "AI Gateway TokenRateLimitPolicy and Disconnected Installation (GA)"
+        kind: security
+        what_changed: >
+          TokenRateLimitPolicy reaches GA with support for OpenAI, Google Gemini, and AWS Bedrock APIs, JSON
+          Pointer extraction, and token reservation. Disconnected (air-gapped) installation, GRPCRoute policy
+          attachment, IBM Power/LinuxONE support, and the Red Hat Developer Hub plugin are also GA.
+        why_it_matters: >
+          Prevents runaway token spend and denial-of-wallet abuse across sovereign and air-gapped Model-as-a-Service
+          deployments without writing custom proxy plugins.
+        source: https://docs.redhat.com/en/documentation/red_hat_connectivity_link/1.5/whats_new-ref_relnotes_intro
+      - title: "Egress Gateway management, Extension SDK, and OCP Console MCP UI (Preview)"
+        kind: tech-preview
+        what_changed: >
+          Egress Gateway management (requiring OpenShift Service Mesh), Extension SDK, and DNS failover with groups
+          are Technology Preview in 1.5; the MCP Gateway integration in the OpenShift web console is Developer
+          Preview (and OpenShift AI 3.6 spec.gateway / AI Hub MCP Catalog integration remains Technology Preview).
+        why_it_matters: >
+          Allows architects to enforce production MCP Gateway and AuthPolicy via declarative Kubernetes CRs today
+          while clearly distinguishing preview console and egress extensions.
+        source: https://docs.redhat.com/en/documentation/red_hat_connectivity_link/1.5/whats_new-ref_relnotes_intro
+    deprecations:
+      - item: "MissingDependency fail-open monitoring caveat on Gateway policies"
+        impact: "If a required external auth or guardrail dependency is missing, AuthPolicy or gateway enforcement can report MissingDependency; operators must monitor policy status conditions so enforcement does not silently fail open."
+        replacement: "Alert on Connectivity Link AuthPolicy and Kuadrant CR status conditions in Prometheus/Alertmanager and validate fail-closed policy enforcement in staging."
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_connectivity_link/1.5/whats_new-ref_relnotes_intro

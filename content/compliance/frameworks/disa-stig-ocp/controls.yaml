@@ -7,22 +7,29 @@
   title: Enforce TLS 1.2+ across platform communications
   hub: secrets-and-cryptography
   relation: subset
+  resolution_note: "Automated Compliance Operator rule (ocp4-api-server-tls-cipher-suites) checks kube-apiserver TLS only, NOT IngressController TLS, route re-encrypt, or east-west mTLS/IPsec."
 - key: "CNTR-OS-000030"
   title: Integrate centralized enterprise identity provider
   hub: identity-and-access-control
   relation: subset
+  resolution: process
+  resolution_note: "DoD STIG mandates federating an enterprise DoD PKI / CAC / PIV-capable identity provider via OAuth/OIDC; IdP operation and organizational identity lifecycle remain customer-owned."
 - key: "CNTR-OS-000040"
   title: Disable and remove default kubeadmin account
   hub: identity-and-access-control
   relation: subset
+  resolution: process
+  resolution_note: "kubeadmin is enabled at cluster installation and requires manual Day-2 deletion (oc delete secret kubeadmin -n kube-system) once enterprise IdP and cluster-admin access are verified."
 - key: "CNTR-OS-000090"
   title: Enforce least-privilege RBAC and limit cluster-admin
   hub: identity-and-access-control
   relation: subset
+  resolution_note: "Mapped to manual rule ocp4-rbac-limit-cluster-admin; periodic human RBAC recertification and break-glass cluster-admin governance are customer IAM duties."
 - key: "CNTR-OS-000100"
   title: Enforce namespace NetworkPolicies for pod traffic isolation
   hub: network-segmentation
   relation: subset
+  resolution_note: "Automated Compliance Operator rule (ocp4-configure-network-policies-namespaces) checks ONLY that at least one NetworkPolicy object exists per namespace, NOT default-deny effectiveness; auditors inspect actual YAML rules and test connectivity."
 - key: "CNTR-OS-000110"
   title: Enforce namespace isolation and authorized information flow
   hub: network-segmentation
@@ -32,26 +39,34 @@
   title: Generate Kubernetes API and platform audit logs
   hub: audit-and-logging
   relation: subset
+  resolution_note: "Automated cluster check verifies Kubernetes API audit profiles only; host-level auditd rules are assessed separately via ocp4-stig-node and rhcos4-stig."
 - key: "CNTR-OS-000220"
   title: Forward audit logs to a central enterprise repository
   hub: audit-and-logging
   relation: subset
+  resolution_note: "Requires configuring the opt-in OpenShift Logging operator (ClusterLogForwarder) to forward audit logs to a customer-operated external enterprise SIEM."
 - key: "CNTR-OS-000310"
   title: Protect audit logs and rules with immutable configuration
   hub: audit-and-logging
   relation: subset
+  resolution: process
+  resolution_note: "Local OpenShift node audit logs are NOT immutable to cluster-admin; satisfying this STIG requires real-time forwarding to an external WORM SIEM with separation of duties plus RHCOS auditd -e 2 immutable rules via rhcos4-stig."
 - key: "CNTR-OS-000400"
   title: Disable direct root login and enforce session timeouts
   hub: configuration-hardening
   relation: intersects
+  resolution_note: "Opt-in Day-2 configuration combining RHCOS host SSH hardening via MachineConfig with OAuth inactivity timeout limits (not set to 15 minutes out of the box)."
 - key: "CNTR-OS-000430"
   title: Support enterprise MFA-capable authentication
   hub: identity-and-access-control
   relation: subset
+  resolution: process
+  resolution_note: "DoD STIG mandates DoD PKI / CAC / PIV phishing-resistant MFA enforced by the enterprise IdP federated via OAuth/OIDC; OpenShift does not issue or validate CAC/PIV credentials natively."
 - key: "CNTR-OS-000510"
   title: Enforce FIPS 140-2/140-3 validated cryptography
   hub: secrets-and-cryptography
   relation: subset
+  resolution_note: "FIPS mode (fips: true) MUST be enabled at cluster install time and cannot be enabled retroactively; cluster FIPS mode validates Red Hat OS and platform crypto modules only, NOT third-party or customer statically linked non-FIPS binaries inside containers."
 - key: "CNTR-OS-000740"
   title: Verify digital signatures on platform patches and OS updates
   hub: supply-chain-integrity
@@ -60,18 +75,22 @@
   title: Restrict API and OAuth token maximum lifetime
   hub: identity-and-access-control
   relation: subset
+  resolution_note: "Opt-in Day-2 OAuth configuration required to restrict access token maximum lifetime to DoD STIG limits (default OpenShift token lifetime is 24 hours)."
 - key: "CNTR-OS-000780"
   title: Encrypt sensitive etcd cluster data at rest
   hub: secrets-and-cryptography
   relation: subset
+  resolution_note: "Opt-in etcd encryption covers Kubernetes Secrets, ConfigMaps, Routes, and OAuth tokens in etcd only (not persistent volumes or external databases); pair with install-time FIPS mode."
 - key: "CNTR-OS-000800"
   title: Apply default namespace ResourceQuotas against DoS
   hub: configuration-hardening
   relation: subset
+  resolution_note: "Opt-in Day-2 configuration via a cluster project-request template or GitOps/RHACM to enforce default ResourceQuotas across application namespaces."
 - key: "CNTR-OS-000890"
   title: Restrict container image imports to trusted registries
   hub: supply-chain-integrity
   relation: subset
+  resolution_note: "Opt-in Day-2 configuration via cluster Image allowedRegistries, ClusterImagePolicy, or RHACS/admission policy to restrict container image sources."
 - key: "CNTR-OS-000900"
   title: Apply runtime and image updates within mandated timelines
   hub: vulnerability-management
@@ -82,7 +101,9 @@
   title: Configure Compliance Operator for continuous monitoring
   hub: platform-compliance
   relation: equal
+  resolution_note: "Opt-in Day-2 installation of the included Compliance Operator plus scheduled ScanSettingBinding profiles covering ocp4-stig, ocp4-stig-node, and rhcos4-stig."
 - key: "CNTR-OS-001010"
   title: Disable SSH daemon on immutable RHCOS cluster nodes
   hub: configuration-hardening
   relation: subset
+  resolution_note: "sshd is NOT disabled by default on RHCOS; disabling it requires an explicit MachineConfig or rhcos4-stig remediation, AND oc debug node access must also be restricted via RBAC and SCCs."

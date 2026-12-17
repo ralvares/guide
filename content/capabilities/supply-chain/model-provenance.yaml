@@ -23,6 +23,8 @@ outcomes:
   metric: Percentage of deployed OCI AI models cryptographically signed and verified.
   effort: Uses built-in OpenShift ClusterImagePolicy verification paired with Trusted Artifact Signer keyless signing.
   money: Reuses container supply-chain tooling for AI governance.
+labs:
+  - ai-modelcar-provenance-signing
 tags:
   - ai-workloads
   - supply-chain

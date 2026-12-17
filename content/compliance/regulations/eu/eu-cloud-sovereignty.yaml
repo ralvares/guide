@@ -6,12 +6,33 @@ aliases:
   - Sovereignty Effectiveness Assurance Level
 kind: procurement-framework
 summary: >-
-  Non-binding European Commission procurement and assessment methodology (8 sovereignty objectives
-  SOV-1 to SOV-8 and SEAL-0 to SEAL-4 assurance levels) used to evaluate cloud operational,
-  cryptographic, telemetry, and exit sovereignty — not a binding statute.
+  Non-binding European Commission procurement and assessment methodology (Version 1.2.1; 8
+  sovereignty objectives SOV-1 to SOV-8 and SEAL-0 to SEAL-4 assurance levels) used to evaluate
+  cloud operational, cryptographic, telemetry, and exit sovereignty - not a binding statute.
 enforcement_note: >-
-  Published October 2025 (non-binding EU procurement & assessment methodology, not a statutory
-  enforcement date)
+  Version 1.2.1 published October 2025 (non-binding EU procurement and assessment methodology, not a
+  statutory enforcement date)
+auditor_guidance:
+  scope_and_isolation: >-
+    The European Commission Cloud Sovereignty Framework v1.2.1 (Oct 2025, objectives SOV-1 to SOV-8 and
+    assurance levels SEAL-0 to SEAL-4) is a NON-BINDING EU procurement and assessment methodology, NOT
+    a binding statute or software certification. OpenShift strengthens technical sovereignty pillars
+    (open-source supply chain, workload portability/exit, disconnected operation, HYOK/external HSM,
+    and telemetry disablement), while legal and jurisdictional sovereignty (SOV-1/SOV-2: EU entity
+    control and immunity from non-EU extraterritorial laws) depend on hosting provider ownership,
+    datacenter jurisdiction, operator citizenship, and legal contracts.
+  what_auditors_ask:
+    - Which target SEAL level (SEAL-0 to SEAL-4) does the tender require, and how do your hosting provider's legal domicile, ownership structure, and operator citizenship satisfy SOV-1 and SOV-2?
+    - Show me cryptographic proof that keys reside exclusively in a customer-controlled EU HSM (HYOK) and that external telemetry, support bundles, registries, IdP, and SIEM never egress outside the EU.
+    - Show me a rehearsed, time-boxed exit and portability test proving workloads can move off a hyperscaler to an EU sovereign datacenter without vendor lock-in (SOV-7/SOV-8).
+  dont_say_this:
+    - Do not refer to SEAL as an EU law or claim OpenShift is SEAL-4 certified.
+    - Do not claim running OpenShift on a non-EU hyperscaler achieves legal/jurisdictional sovereignty (SOV-1/SOV-2) against extraterritorial access laws purely through software encryption.
+    - Do not overlook OpenShift Telemetry/Insights opt-out, disconnected registry mirroring, and hosting Trustee KBS inside the customer's sovereign trust zone.
+  evidence_artifacts:
+    - Sovereign architecture assessment mapped across SOV-1 to SOV-8 documenting legal entity ownership, EU datacenter locations, operator citizenship, and contractual jurisdiction clauses.
+    - Verified disconnected/air-gapped OpenShift configuration showing Telemetry disabled, mirrored local Quay registry, EU-hosted HSM/KMS HYOK integration, and in-jurisdiction SIEM/IdP/backup targets.
+    - Dated workload-portability and exit-rehearsal report demonstrating declarative cluster and application reconstruction on an alternate EU sovereign substrate via OpenShift GitOps and OADP.
 segments:
   - public-sector
   - fsi
@@ -27,6 +48,6 @@ hubs:
   - identity-and-access-control
   - network-segmentation
 resolution: process
-url: https://digital-strategy.ec.europa.eu/en/policies/cloud-computing
+url: https://commission.europa.eu/document/download/09579818-64a6-4dd5-9577-446ab6219113_en?filename=Cloud-Sovereignty-Framework.pdf
 owner: ralvares
 status: draft

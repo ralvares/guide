@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+title: Enforce fleet-wide admission guardrails and inspect cross-platform security posture
+capabilities:
+  - fleet-admission-control
+  - cross-platform-security-view
+lab: admission-governance-gatekeeper
+audiences:
+  - platform-engineer
+  - security-architect
+  - it-director
+  - ciso
+minutes: 5
+environment:
+  needs: >-
+    RHACM hub managing multiple OpenShift or external Kubernetes clusters (such as EKS, AKS, or GKE), with native
+    ValidatingAdmissionPolicy (CEL) or optional Gatekeeper policies and RHACS Central connected across the fleet.
+steps:
+  - say: >-
+      Start with built-in Kubernetes ValidatingAdmissionPolicy (CEL) for fast in-process admission rules, and inspect
+      optional Gatekeeper ConstraintTemplates distributed by RHACM where custom cross-object Rego rules are needed.
+    do: |
+      oc get validatingadmissionpolicy,validatingadmissionpolicybinding
+      oc get constrainttemplates || true
+    show: Native zero-webhook CEL admission policies running inside kube-apiserver alongside any fleet-distributed Gatekeeper templates.
+    expect: Active ValidatingAdmissionPolicies and bindings, plus any Gatekeeper ConstraintTemplates deployed across managed clusters.
+  - say: >-
+      Inspect deploy-time admission policies in RHACS that block critical fixable CVEs, privileged containers, or
+      unsigned images consistently across OpenShift and external Kubernetes clusters.
+    do: RHACS console -> Platform Configuration -> Policy Management -> filter Lifecycle Stage by Deploy and Enforcement by Enabled
+    show: Declarative deploy-time admission policies enforced uniformly across all secured clusters.
+    expect: List of enforced deploy-stage policies with cluster scope and violation history.
+  - say: >-
+      Finally, show how security and platform teams get one cross-platform view across OpenShift and third-party
+      Kubernetes clusters using RHACM Fleet Search and RHACS cluster dashboards.
+    do: RHACM Console -> Search -> query kind:Policy or kind:Deployment across all managed clusters -> compare with RHACS console -> Dashboard -> Cluster filter
+    show: Single searchable inventory of workloads, configuration policies, and security risk across hybrid multi-cluster fleets.
+    expect: Unified search results spanning OpenShift and external managed Kubernetes clusters with live risk and policy status.
+proof: >-
+  You enforce consistent admission guardrails from native CEL to Gatekeeper and RHACS while maintaining one unified
+  security view across OpenShift and non-OpenShift Kubernetes fleets.
+if_it_fails:
+  - "No ValidatingAdmissionPolicies or ConstraintTemplates appear: explain that both are opt-in guardrails; walk through how RHACM PolicySets distribute ValidatingAdmissionPolicy or Gatekeeper resources from Git across all clusters."
+  - "Only one cluster appears in RHACM Search: note that external EKS, AKS, and GKE clusters can be imported into RHACM and connected to RHACS Central for unified fleet posture."
+evidence: ValidatingAdmissionPolicy and ConstraintTemplate listings, RHACS enforced deploy-stage policy export, and RHACM multi-cluster Search query results.
+sources:
+  - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/configure-grc_intro
+  - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
+owner: ralvares
+status: draft

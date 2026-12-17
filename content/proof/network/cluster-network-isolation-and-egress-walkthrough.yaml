@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+title: Inspect 3-tier network guardrails, egress controls, tenant networks, dedicated nodes, and Kata isolation
+capabilities:
+  - cluster-wide-network-guardrails
+  - egress-control
+  - network-multi-tenancy
+  - dedicated-compute-pools
+  - stronger-runtime-isolation
+lab: three-tier-admin-baseline-network-policy
+audiences:
+  - network-engineer
+  - security-architect
+  - platform-engineer
+  - ciso
+minutes: 6
+environment:
+  needs: >-
+    OpenShift 4.x or 5.0 cluster (OVN-Kubernetes) with cluster-admin read access; optional OpenShift Sandboxed
+    Containers (Kata) installed for Step 3 micro-VM isolation verification.
+steps:
+  - say: >-
+      Start with OVN-Kubernetes 3-tier network guardrails and outbound egress controls: AdminNetworkPolicy sets
+      non-bypassable cluster rules, BaselineAdminNetworkPolicy enforces default-deny fallback, and EgressFirewall
+      plus EgressIP govern L3/L4 outbound destinations and source IPs.
+    do: |
+      oc get adminnetworkpolicy,baselineadminnetworkpolicy
+      oc get egressfirewall -A
+      oc get egressip
+    show: Cluster-scoped admin network guardrails separate from developer NetworkPolicies, alongside L3/L4 CIDR/DNS EgressFirewalls and deterministic EgressIPs (L7 URL filtering remains an external proxy or gateway control).
+    expect: Configured AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, and EgressIP resources (or empty on fresh clusters before opt-in configuration).
+  - say: >-
+      Next, inspect tenant-isolated User-Defined Networks / Multus VLAN attachments and dedicated worker node pools
+      that pin regulated workloads to isolated compute hardware.
+    do: |
+      oc get userdefinednetworks,clusteruserdefinednetworks,network-attachment-definitions -A || true
+      oc get machineconfigpool
+    show: Isolated L2/L3 tenant network definitions (UDN/Multus) and dedicated MachineConfigPools separating regulated worker nodes (note that hard audit-scope boundaries such as PCI CDE still require Hosted Control Planes or dedicated clusters because shared clusters share etcd and control-plane components).
+    expect: Tenant network definitions (where configured) and MachineConfigPools separating worker node roles.
+  - say: >-
+      Finally, verify stronger hardware-virtualized runtime isolation for untrusted or high-sensitivity pods via
+      OpenShift Sandboxed Containers (Kata micro-VMs).
+    do: oc get runtimeclass
+    show: Registered kata (and optional kata-remote or kata-cc for Confidential Containers) RuntimeClasses providing dedicated micro-VM kernels per pod.
+    expect: RuntimeClass list displaying kata (when OpenShift Sandboxed Containers is installed).
+proof: >-
+  OpenShift layers non-bypassable cluster network guardrails, deterministic L3/L4 egress controls, isolated tenant
+  networks, dedicated compute pools, and Kata micro-VM runtime isolation natively in one platform.
+if_it_fails:
+  - "AdminNetworkPolicy, BaselineAdminNetworkPolicy, or EgressFirewall returns No resources found: explain that these built-in OVN-Kubernetes controls are opt-in and deployed declaratively via GitOps by cluster administrators."
+  - "No kata RuntimeClass appears: explain that OpenShift Sandboxed Containers is an opt-in included operator that registers the kata RuntimeClass on labeled worker nodes."
+evidence: AdminNetworkPolicy, BaselineAdminNetworkPolicy, EgressFirewall, EgressIP, UserDefinedNetwork, MachineConfigPool, and RuntimeClass API outputs.
+sources:
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/networking-understand_ovn_kubernetes_network_plugin_con
+  - https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/
+owner: ralvares
+status: draft

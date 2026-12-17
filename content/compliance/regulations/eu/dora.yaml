@@ -10,6 +10,26 @@ summary: >-
   24h-from-detection) initial and 72h intermediate major incident reporting (supersedes NIS2 as
   lex specialis for covered FSI entities).
 enforcement_note: Applies from 2025-01-17 across all EU Member States (entered into force 2023-01-16)
+auditor_guidance:
+  scope_and_isolation: >-
+    Regulation (EU) 2022/2554 (DORA, in force since Jan 17, 2025) is directly binding across all EU
+    financial entities and supersedes NIS2 as lex specialis. DORA audits the entire ICT risk management
+    framework, ICT third-party risk (including sub-contractors supporting Critical or Important
+    Functions [CIFs]), resilience testing, and major ICT incident reporting. OpenShift supports the
+    platform tier only; financial entities own governance, Register of Information, Art. 30 vendor
+    contracts, exit plans, and Threat-Led Penetration Testing (TLPT).
+  what_auditors_ask:
+    - Show me your complete DORA Register of Information (RoI) mapping all ICT third-party providers and sub-contractors supporting Critical or Important Functions, plus your documented exit strategies and rehearsed exit tests.
+    - Show me your major ICT incident classification and reporting runbooks proving 4-hour-from-classification (max 24h from detection) initial, 72-hour intermediate, and 1-month final reporting to your national Competent Authority.
+    - Show me your ICT business continuity and recovery tests (Art. 11/12) using isolated/immutable backups, plus your annual resilience testing and 3-year TLPT (TIBER-EU) results if designated as significant.
+  dont_say_this:
+    - Do not claim OpenShift makes a bank DORA-compliant or satisfies Art. 28-30 ICT third-party contractual clauses, audit rights, or exit-strategy testing.
+    - Do not confuse DORA major ICT incident timelines (4h from classification / max 24h from detection) with NIS2 (24h) or GDPR (72h).
+    - Do not claim OpenShift multi-AZ scheduling alone satisfies Art. 12 backup and recovery (DORA requires physically and logically segregated/immutable backup copies and tested clean-room restoration).
+  evidence_artifacts:
+    - Current DORA Register of Information (RoI) in ESA-mandated reporting format, Art. 30 contractual addenda, and dated exit-strategy test reports demonstrating portable cluster/workload rebuilds via GitOps.
+    - Dated ICT recovery and failover drill reports proving RPO/RTO achievement from immutable off-site OADP/etcd backups, plus independent annual vulnerability/pen-test and TLPT reports (Art. 24-26).
+    - Immutable SIEM logs, major ICT incident classification/notification timestamps (4h/72h/1m), and continuous Compliance Operator/RHACS/RHTPA asset and vulnerability inventories (Art. 8-10).
 segments:
   - fsi
 hubs:

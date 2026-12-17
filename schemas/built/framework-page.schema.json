@@ -132,6 +132,22 @@
     "license_note": {
       "type": "string"
     },
+    "auditor_guidance": {
+      "type": "object",
+      "required": [
+        "scope_and_isolation",
+        "what_auditors_ask",
+        "dont_say_this",
+        "evidence_artifacts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scope_and_isolation": { "type": "string" },
+        "what_auditors_ask": { "type": "array", "items": { "type": "string" } },
+        "dont_say_this": { "type": "array", "items": { "type": "string" } },
+        "evidence_artifacts": { "type": "array", "items": { "type": "string" } }
+      }
+    },
     "controls": {
       "type": "array",
       "items": {

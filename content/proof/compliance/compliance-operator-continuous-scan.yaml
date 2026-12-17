@@ -3,6 +3,7 @@ title: Run an automated CIS / PCI compliance scan and inspect remediations
 capabilities:
   - benchmark-scanning
   - automated-compliance-remediation
+  - custom-controls
 lab: compliance-operator-tailoring-profile
 audiences:
   - risk-compliance
@@ -13,10 +14,12 @@ minutes: 5
 environment:
   needs: OpenShift cluster with Compliance Operator installed.
 steps:
-  - say: List the official compliance benchmarks available out of the box.
-    do: oc get profiles.compliance -n openshift-compliance
-    show: CIS OpenShift, NIST 800-53, PCI DSS, DISA STIG, NERC CIP, Essential Eight, and BSI profiles (organization-specific overrides are created via TailoredProfile).
-    expect: List of platform and node compliance profiles.
+  - say: List the official compliance benchmarks available out of the box alongside any organization-specific TailoredProfiles and CustomRules.
+    do: |
+      oc get profiles.compliance -n openshift-compliance
+      oc get tailoredprofile,customrule -n openshift-compliance
+    show: CIS OpenShift, NIST 800-53, PCI DSS, DISA STIG, NERC CIP, Essential Eight, and BSI profiles plus custom TailoredProfiles and CustomRules.
+    expect: List of built-in platform/node profiles and any tailored or custom compliance controls configured for your organization.
   - say: Show continuous scheduled scan results and mapped framework controls.
     do: oc get compliancesuites,compliancecheckresults -n openshift-compliance | head -n 20
     show: Automated PASS/FAIL/MANUAL status per control rule.
@@ -32,6 +35,6 @@ if_it_fails:
   - "No ComplianceSuite results yet: trigger a scan with a ScanSettingBinding or wait 2–3 minutes for the initial scan pod to complete."
 evidence: ComplianceSuite results and raw ARF/OpenSCAP scan reports.
 sources:
-  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/compliance-operator
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-scan_and_remediate_compliance_issues_by_using_the_compliance_operator_con
 owner: ralvares
 status: draft

@@ -76,11 +76,11 @@ discovery:
       - software-supply-chain/prove-image-not-tampered
       - software-supply-chain/sign-ai-models-too
   - ask: Do developers have golden templates that wire in scanning, SBOMs, and
-      signing automatically — or does every team reinvent CI security?
+      signing automatically -- or does every team reinvent CI security?
     listen_for: Inconsistent team pipelines, developers bypassing slow security checks
     leads_to:
       - software-supply-chain/developers-without-slowing-down
-      - software-supply-chain/start-from-cleaner-bases
+      - software-supply-chain/automate-secure-builds-and-dependency-updates
 objections:
   - they_say: Adding image signing, SBOMs, and release gates will slow our
       developers down.

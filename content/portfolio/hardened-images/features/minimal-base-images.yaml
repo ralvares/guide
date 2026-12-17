@@ -3,8 +3,9 @@ name: Red Hat Hardened Images catalog
 summary: Minimal, frequently rebuilt base container images that shrink attack surface and reduce baseline vulnerability noise.
 stages:
   - build
-maturity: verify
-support: Confirm RHACS vulnerability reporting compatibility notes for your target release.
+maturity: ga
+since: "2026"
+support: Generally available since May 2026; RHACS 5.0 resolves the temporary RHACS 4.11 VEX vulnerability-reporting suspension for Red Hat Hardened Images.
 docs: https://images.redhat.com/
 owner: ralvares
 status: draft

@@ -7,7 +7,7 @@ summary: >-
   encrypted VM disks and unified backup.
 upstream:
   - KubeVirt
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/virtualization/index
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/install-virt_planning_bare_metal_cluster_for_ocp_virt_prepare_to_install_on_bare_metal
 vex_match:
   - "cpe:/a:redhat:container_native_virtualization:"
   - OpenShift Virtualization

@@ -1,14 +1,19 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: MCP Gateway & AI API Auth / Rate Limiting (Kuadrant)
 summary: >-
-  Enforces OIDC authentication, fine-grained authorization, rate limiting, and egress policies in front of
-  Model Context Protocol (MCP) servers and AI inference endpoints on OpenShift, preventing unauthenticated
-  tool exposure.
+  Enforces OIDC authentication, OAuth 2.0 client credentials, fine-grained authorization, rate limiting,
+  NeMo Guardrails tool-call inspection, and audit trails in front of Model Context Protocol (MCP) servers
+  and AI inference endpoints on OpenShift, preventing unauthenticated tool exposure.
 stages:
   - runtime
   - deploy
-maturity: tech-preview
-support: Core Red Hat Connectivity Link (Kuadrant) auth and rate limiting is GA; MCP Gateway integration is Technology Preview.
+maturity: ga
+since: "1.5"
+support: >-
+  MCP gateway 1.0 reached GA in Red Hat Connectivity Link 1.5 with NeMo Guardrails tool-call inspection,
+  blocking, and masking, audit trails, and OAuth 2.0 client credentials in 1.5.1. OpenShift AI
+  spec.gateway and AI Hub MCP Catalog integration remains Technology Preview, and the OpenShift web
+  console UI is Developer Preview.
 docs: https://docs.redhat.com/en/documentation/red_hat_connectivity_link/
 owner: ralvares
 status: draft

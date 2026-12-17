@@ -6,6 +6,6 @@ summary: >-
 stages:
   - evidence
 maturity: ga
-docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/integrating/index
+docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/discover-welcome_integrating_with_other_products
 owner: ralvares
 status: draft

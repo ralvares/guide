@@ -22,9 +22,30 @@ why_customers_care: >-
   agents to internal corporate data opens brand-new SSRF, prompt-leakage, or privilege-escalation paths if
   only an application-level filter stands in the way.
 they_will_ask:
-  - What happens if an attacker targets our AI guardrails detector, MaaS gateway, or training operator directly?
-  - How do we stop an AI workload from making unauthorized outbound calls or reading another tenant's prompts?
-  - How do OpenShift AI, TrustyAI, RHTAS, and RHACS work together for EU AI Act readiness?
+  - ask: "What happens if an attacker targets our AI guardrails detector, MaaS gateway, or training operator directly?"
+    answer: >-
+      Because guardrails detectors, gateways, and operators are network-facing services, built-in OpenShift
+      defense-in-depth contains the blast radius if any component has a flaw: default non-root restricted-v2 SCCs,
+      explicitly configured opt-in AdminNetworkPolicy and EgressFirewall rules (paired with an included Service Mesh
+      egress gateway or L7 proxy for HTTP/URL SSRF filtering), short-lived Bound ServiceAccount Tokens, and dedicated
+      least-privilege RBAC. For high-risk agent or untrusted code execution, opt-in included OpenShift Sandboxed
+      Containers 1.14 (Kata VMs and Agent Sandbox 1.0 GA) adds kernel-level VM separation.
+  - ask: "How do we stop an AI workload from making unauthorized outbound calls or reading another tenant's prompts?"
+    answer: >-
+      Combine namespace isolation and strict OIDC/RBAC multitenancy with opt-in default-deny egress NetworkPolicies,
+      AdminNetworkPolicies, and EgressFirewall rules blocking cloud metadata IPs and internal CIDRs, plus an included
+      OpenShift Service Mesh egress gateway or explicit L7 egress proxy to filter outbound URLs against SSRF. On the
+      inference path, optional OpenShift AI 3.6 enforces OIDC-authenticated Models-as-a-Service (MaaS) gateways with
+      GA bidirectional fail-closed NVIDIA NeMo Guardrails via the TrustyAI Operator (legacy FMS Guardrails
+      Orchestrator and DSC v3 Llama Stack Operator are removed in 3.6).
+  - ask: "How do OpenShift AI, TrustyAI, RHTAS, and RHACS work together for EU AI Act readiness?"
+    answer: >-
+      Each product covers a distinct technical control slice while legal risk classification, human oversight, and
+      governance documentation remain customer-owned: built-in OpenShift provides isolation and audit logging,
+      optional OpenShift AI 3.6 with TrustyAI Operator runs GA NVIDIA NeMo Guardrails (and optional Connectivity Link
+      1.5 MCP Gateway 1.0 GA governs tool calls), optional RHTAS signs and verifies OCI ModelCar artifacts, and
+      optional RHACS scans images and monitors cluster runtime anomalies. Combining these technical controls with
+      organizational governance supports EU AI Act readiness without claiming any single tool certifies compliance.
 answer_with:
   questions:
     - ai-and-model-security/harden-ai-gateways-and-guardrails
@@ -42,20 +63,25 @@ talk_track_30s: >-
   default non-root Security Context Constraints (SCCs) combined with explicitly configured opt-in default-deny
   egress NetworkPolicies and AdminNetworkPolicies (blocking cloud metadata IPs and internal CIDRs; add an egress
   proxy or the included Service Mesh egress gateway for Layer-7 URL Server-Side Request Forgery (SSRF) protection)
-  and strict RBAC/OIDC multitenancy — then layer optional add-ons as needed: Red Hat OpenShift AI with TrustyAI
-  Guardrails, Red Hat Trusted Artifact Signer (RHTAS) signed OCI ModelCars, and Red Hat Advanced Cluster Security
+  and strict RBAC/OIDC multitenancy — then layer optional add-ons as needed: Red Hat OpenShift AI 3.6 with NVIDIA
+  NeMo Guardrails (GA via the TrustyAI Operator, including bidirectional fail-closed MaaS gateway enforcement;
+  legacy FMS Guardrails Orchestrator is removed in 3.6), optional Red Hat Connectivity Link 1.5 MCP gateway 1.0
+  (GA), Red Hat Trusted Artifact Signer (RHTAS) signed OCI ModelCars, and Red Hat Advanced Cluster Security
   (RHACS) runtime detection so one component flaw never becomes a data breach.
 audiences:
   ciso: >-
     Explain AI security as layered defense-in-depth aligned with the EU AI Act: start with built-in OpenShift
-    isolation and RBAC, then layer optional add-ons as needed — prompt safety via optional OpenShift AI (TrustyAI
-    Guardrails), model provenance via optional Red Hat Trusted Artifact Signer (RHTAS) signed ModelCars, and
-    runtime threat detection via optional RHACS.
+    isolation and RBAC, then layer optional add-ons as needed — prompt safety via optional OpenShift AI 3.6
+    (NVIDIA NeMo Guardrails with fail-closed MaaS gateway enforcement GA via the TrustyAI Operator), GA tool
+    governance via optional Connectivity Link 1.5 MCP gateway 1.0, model provenance via optional Red Hat Trusted
+    Artifact Signer (RHTAS) signed ModelCars, and runtime threat detection via optional RHACS.
   platform-engineer: >-
     Lock down AI serving namespaces with default-deny egress AdminNetworkPolicies (blocking cloud metadata and
-    lateral SSRF), dedicated non-privileged ServiceAccounts, and OIDC-authenticated MaaS gateways.
+    lateral SSRF), dedicated non-privileged ServiceAccounts, OIDC-authenticated MaaS gateways with NeMo Guardrails
+    bidirectional fail-closed enforcement (GA in OpenShift AI 3.6), and Connectivity Link 1.5 MCP gateway 1.0
+    (GA; OpenShift AI 3.6 spec.gateway / AI Hub MCP Catalog integration remains Tech Preview).
 sources:
   - https://www.redhat.com/en/blog/channel/security
-  - https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/
+  - https://docs.redhat.com/en/documentation/red_hat_openshift_ai/
 owner: ralvares
 status: draft

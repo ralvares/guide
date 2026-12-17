@@ -758,7 +758,23 @@
         "heat": { "type": "string", "enum": ["high", "medium", "low"] },
         "what_happened": { "type": "string" },
         "why_customers_care": { "type": "string" },
-        "they_will_ask": { "type": "array", "items": { "type": "string" } },
+        "they_will_ask": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "type": "string" },
+              {
+                "type": "object",
+                "required": ["ask", "answer"],
+                "additionalProperties": false,
+                "properties": {
+                  "ask": { "type": "string" },
+                  "answer": { "type": "string" }
+                }
+              }
+            ]
+          }
+        },
         "talk_track_30s": { "type": "string" },
         "sources": { "type": "array", "items": { "type": "string" } },
         "topics": { "type": "array", "items": { "type": "string" } },

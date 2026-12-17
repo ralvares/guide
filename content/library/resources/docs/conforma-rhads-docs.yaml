@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../../schemas/resource.schema.json
 title: Managing Software Supply Chain Compliance with Conforma
-url: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.8/html/managing_compliance/con_conforma-for-rhtap_conforma-rhads
-read_this_if: Official guide to SLSA provenance verification and OPA/Rego release gates in Red Hat Advanced Developer Suite.
+url: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.9/html/managing_compliance/index
+read_this_if: Official RHADS-SSC 1.9 guide to SLSA provenance verification and OPA/Rego release gates with Conforma (note that RHADS-SSC 1.9 does not support air-gapped environments or OpenShift FIPS mode).
 tracks:
   - software-supply-chain
 topics:

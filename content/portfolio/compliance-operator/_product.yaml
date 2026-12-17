@@ -7,7 +7,7 @@ summary: >-
 upstream:
   - ComplianceAsCode
   - OpenSCAP
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/compliance-operator
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-scan_and_remediate_compliance_issues_by_using_the_compliance_operator_con
 sku:
   offerings:
     - Included with Red Hat OpenShift Container Platform

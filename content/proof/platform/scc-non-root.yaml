@@ -37,6 +37,6 @@ cleanup:
   - oc delete project scc-demo --wait=false
 evidence: "Port 80 bind and runAsUser=0 fail under the default restricted-v2 SCC, and any approved risk acceptance is recorded transparently on the namespace via auditable annotations."
 sources:
-  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication_and_authorization/index
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-control_pod_privileges_with_security_context_constraints_con
 owner: ralvares
 status: draft

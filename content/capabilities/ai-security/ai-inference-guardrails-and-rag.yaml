@@ -18,10 +18,13 @@ solution_layers:
     cryptographically attested agent identities, and Service Mesh L7 AuthorizationPolicies restrict exactly
     which APIs an agent can call.
   products: >-
-    OpenShift AI TrustyAI Operator with NVIDIA NeMo Guardrails (GA in OpenShift AI 3.4+, replacing
-    deprecated FMS Guardrails Orchestrator in 3.5; Llama Stack integration remains Tech Preview) detects PII,
-    toxicity and policy violations in prompts and responses, while Red Hat Connectivity Link (Kuadrant)
-    enforces OIDC auth and rate limiting on MCP tool gateways (Tech Preview in 3.5).
+    OpenShift AI 3.6 TrustyAI Operator with NVIDIA NeMo Guardrails (GA since 3.4, with MaaS bidirectional
+    fail-closed gateway enforcement GA in 3.6; FMS Guardrails Orchestrator and Llama Stack Operator removed
+    in 3.6, with Llama Stack Operator replaced by GA OGX) detects PII, toxicity and policy violations in
+    prompts and responses, while Red Hat Connectivity Link 1.5 MCP Gateway 1.0 (GA, with OAuth 2.0 client
+    credentials in 1.5.1, NeMo Guardrails tool-call inspection, and audit trails; OpenShift AI spec.gateway
+    and AI Hub MCP Catalog integration remains Tech Preview) enforces auth and rate limiting on MCP tool
+    gateways.
   partners: Specialized AI firewall and red-teaming partners add deeper
     adversarial prompt-injection defenses.
 features:
@@ -48,6 +51,8 @@ outcomes:
     and data owners.
   money: Built into OpenShift AI and included OpenShift Zero Trust operators,
     reducing separate proxy sprawl.
+labs:
+  - ai-nemo-guardrails-safety
 tags:
   - ai-workloads
   - zero-trust

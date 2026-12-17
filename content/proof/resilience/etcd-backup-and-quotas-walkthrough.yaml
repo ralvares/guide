@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+title: Verify etcd control-plane backup readiness and enforce namespace resource quotas
+capabilities:
+  - control-plane-backup
+  - workload-availability-and-quotas
+lab: quotas-and-limits
+audiences:
+  - platform-engineer
+  - it-director
+  - security-architect
+  - risk-compliance
+minutes: 5
+environment:
+  needs: >-
+    OpenShift 4.x or 5.0 cluster with cluster-admin read access and permission to create a temporary sandbox project;
+    optional Vertical Pod Autoscaler (VPA) Operator installed for right-sizing recommendations.
+steps:
+  - say: >-
+      Control-plane state lives in etcd. Check etcd operator health and inspect automated EtcdBackup resources
+      (complementing cluster-backup.sh snapshots stored off-cluster for disaster recovery, while OADP backs up app
+      workloads and persistent volumes separately).
+    do: |
+      oc get clusteroperator etcd
+      oc get etcdbackups -n openshift-etcd || true
+    show: Healthy etcd control-plane status and declarative EtcdBackup schedule/status protecting cluster configuration state.
+    expect: etcd ClusterOperator Available=True and active EtcdBackup records when automated etcd backups are configured.
+  - say: >-
+      Inspect existing namespace ResourceQuotas, LimitRanges, and optional Vertical Pod Autoscaler (VPA) objects that
+      stop a compromised or runaway workload from starving neighboring apps.
+    do: |
+      oc get resourcequota,limitrange -A | head -n 20
+      oc get vpa -A || true
+    show: Hard namespace CPU/memory/pod ceilings alongside VPA right-sizing recommendations.
+    expect: Active ResourceQuotas and LimitRanges across application namespaces (plus VPA recommendations if the VPA Operator is installed).
+  - say: >-
+      Prove quota enforcement live in a disposable sandbox project by setting a strict CPU/memory cap and attempting
+      to launch an over-sized pod.
+    do: |
+      oc new-project lab-quota-demo
+      oc create quota team-cap -n lab-quota-demo --hard=cpu=2,memory=2Gi,pods=5
+      oc apply -n lab-quota-demo -f - <<'EOF' || true
+      apiVersion: v1
+      kind: Pod
+      metadata:
+        name: too-big
+      spec:
+        containers:
+          - name: too-big
+            image: registry.access.redhat.com/ubi9/ubi-minimal
+            command: ["sleep", "60"]
+            resources:
+              requests:
+                cpu: "4"
+                memory: "4Gi"
+      EOF
+      oc describe quota team-cap -n lab-quota-demo
+    show: OpenShift immediately blocks the over-sized pod at API admission before it can consume node capacity.
+    expect: Admission error citing exceeded quota team-cap and describe quota showing Used versus Hard limits.
+proof: >-
+  Control-plane state is protected by off-cluster etcd backups while namespace ResourceQuotas, LimitRanges, and VPA
+  protect shared cluster availability against runaway or compromised workloads.
+if_it_fails:
+  - "EtcdBackup resource type missing or empty: explain that control-plane etcd snapshots can be captured via cluster-backup.sh on control-plane nodes or via scheduled EtcdBackup CRs and copied to off-cluster immutable storage."
+  - "VPA resource type missing: explain that Vertical Pod Autoscaler is an opt-in included operator installed via OperatorHub."
+cleanup:
+  - oc delete project lab-quota-demo --wait=false
+evidence: Healthy etcd operator status and backup records, namespace ResourceQuota/LimitRange inventory, and live quota rejection output.
+sources:
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/discover-nodes_overview_about_nodes
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/optimize-nodes_pods_vertical_autoscaler_about
+owner: ralvares
+status: draft

@@ -47,6 +47,71 @@ function formatFwHeading(name: string, version: string): string {
   return name.includes(version) ? name : `${name} (${version})`;
 }
 
+type AuditorGuidance = NonNullable<BuiltFrameworkPage['auditor_guidance']>;
+
+function AuditorLensCard({ guidance }: { guidance: AuditorGuidance }) {
+  const { auditorLens } = strings.frameworksPage;
+  return (
+    <Card>
+      <CardTitle>{auditorLens.heading}</CardTitle>
+      <CardBody>
+        <Stack hasGutter>
+          <StackItem>
+            <Content>
+              <p style={{ marginBottom: 0 }}>
+                <strong>{auditorLens.scopeLabel}:</strong> {guidance.scope_and_isolation}
+              </p>
+            </Content>
+          </StackItem>
+          {guidance.dont_say_this.length > 0 && (
+            <StackItem>
+              <Alert isInline variant="warning" title={auditorLens.dontSayLabel}>
+                <List>
+                  {guidance.dont_say_this.map((item, i) => (
+                    <ListItem key={i}>{item}</ListItem>
+                  ))}
+                </List>
+              </Alert>
+            </StackItem>
+          )}
+          <StackItem>
+            <Gallery hasGutter minWidths={{ default: '300px' }}>
+              {guidance.what_auditors_ask.length > 0 && (
+                <GalleryItem>
+                  <Content>
+                    <p style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
+                      <strong>{auditorLens.asksLabel}</strong>
+                    </p>
+                  </Content>
+                  <List>
+                    {guidance.what_auditors_ask.map((item, i) => (
+                      <ListItem key={i}>{item}</ListItem>
+                    ))}
+                  </List>
+                </GalleryItem>
+              )}
+              {guidance.evidence_artifacts.length > 0 && (
+                <GalleryItem>
+                  <Content>
+                    <p style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
+                      <strong>{auditorLens.evidenceLabel}</strong>
+                    </p>
+                  </Content>
+                  <List>
+                    {guidance.evidence_artifacts.map((item, i) => (
+                      <ListItem key={i}>{item}</ListItem>
+                    ))}
+                  </List>
+                </GalleryItem>
+              )}
+            </Gallery>
+          </StackItem>
+        </Stack>
+      </CardBody>
+    </Card>
+  );
+}
+
 export function FrameworksPage() {
   const { catalog, buildHref } = useApp();
   const navigate = useNavigate();
@@ -740,6 +805,12 @@ export function FrameworkDetailPage() {
               </Alert>
             </StackItem>
 
+            {fw.auditor_guidance && (
+              <StackItem>
+                <AuditorLensCard guidance={fw.auditor_guidance} />
+              </StackItem>
+            )}
+
         {[...byHub.entries()].map(([hubId, group]) => (
           <StackItem key={hubId}>
             <Card>
@@ -888,6 +959,14 @@ export function ControlDetailPage() {
               <StackItem>
                 <Alert isInline variant="warning" title={strings.frameworksPage.processControlTitle}>
                   {control.resolution_note ?? strings.frameworksPage.processControlBody}
+                </Alert>
+              </StackItem>
+            )}
+
+            {control.resolution !== 'process' && control.resolution_note && (
+              <StackItem>
+                <Alert isInline variant="info" title={strings.frameworksPage.auditorScopeNoteTitle}>
+                  {control.resolution_note}
                 </Alert>
               </StackItem>
             )}
@@ -1116,6 +1195,12 @@ export function RegulationDetailPage() {
                 {strings.frameworksPage.disclaimerBody}
               </Alert>
             </StackItem>
+
+            {reg.auditor_guidance && (
+              <StackItem>
+                <AuditorLensCard guidance={reg.auditor_guidance} />
+              </StackItem>
+            )}
 
         {reg.hub_details.map((h) => (
           <StackItem key={h.id}>

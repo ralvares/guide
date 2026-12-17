@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../schemas/resource.schema.json
 title: OpenShift 5.0 Compliance Operator Tailoring & CEL CustomRules Guide
-url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security_and_compliance/compliance-operator
+url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-scan_and_remediate_compliance_issues_by_using_the_compliance_operator_con
 read_this_if: Official guide to configuring Compliance Operator scans, TailoredProfiles, and CEL CustomRules on OpenShift 5.0.
 tracks:
   - compliance-and-audit

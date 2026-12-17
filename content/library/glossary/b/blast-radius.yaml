@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../../schemas/term.schema.json
 term: Blast Radius
 aliases:
-  - Containment
-  - Fault Isolation
+  - Impact Scope
+  - Compromise Scope
 category: fundamentals
 definition: >-
   How much of your business gets hurt if one container, account or cluster is compromised. Network

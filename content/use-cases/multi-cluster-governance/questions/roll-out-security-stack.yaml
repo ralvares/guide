@@ -4,7 +4,8 @@ answer: >-
   Included OpenShift GitOps (no extra SKU) declaratively bootstraps OpenShift's included security operators
   (such as Compliance Operator, File Integrity Operator, and Logging) from Git on every new cluster. When you
   manage a larger fleet or optional add-ons, optional RHACM PolicySets (such as the OpenShift Platform Plus
-  PolicySet) roll out optional products like RHACS and Quay consistently alongside those baselines.
+  PolicySet) roll out optional products like RHACS and Quay consistently alongside those baselines (detailed in
+  the Compliance & Audit, Platform Hardening, Vulnerability Management, and Software Supply Chain tracks).
 capabilities:
   - security-tooling-as-policy
 intent: how-to-roll-out

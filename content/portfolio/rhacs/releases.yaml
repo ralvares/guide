@@ -22,7 +22,7 @@ releases:
         why_it_matters: >
           Customers migrating VMs from VMware onto OpenShift Virtualization no longer need two
           separate vulnerability tools for VMs and containers — one security console covers both.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/release_notes/50-release-notes
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-new_features_and_enhancements
       - title: "CISA Known Exploited Vulnerabilities (KEV) Integration"
         kind: security
         what_changed: >
@@ -33,7 +33,7 @@ releases:
           Instead of drowning developers in thousands of theoretical CVEs, security teams can
           enforce strict remediation SLAs on the handful of flaws attackers are actively exploiting
           today — a huge win for DORA, NIS2, and FSI audits.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/release_notes/50-release-notes
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-new_features_and_enhancements
       - title: "Authoritative Red Hat VEX Security Data Integration"
         kind: enhanced
         what_changed: >
@@ -43,7 +43,7 @@ releases:
         why_it_matters: >
           Eliminates false-positive arguments with auditors and application teams when Red Hat has
           backported a fix or confirmed a Red Hat image is not affected by an upstream CVE.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/release_notes/50-release-notes
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-new_features_and_enhancements
       - title: "Aligned OpenShift Support Lifecycle (Up to 3-Year ELS)"
         kind: enhanced
         what_changed: >
@@ -53,7 +53,7 @@ releases:
         why_it_matters: >
           Banks, public sector agencies, and telcos with strict change-freeze windows can plan
           security upgrades on the same multi-year schedule as their OpenShift platform.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/release_notes/50-release-notes
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-new_features_and_enhancements
       - title: "AI-Assisted Security Workflows"
         kind: tech-preview
         what_changed: >
@@ -62,21 +62,25 @@ releases:
         why_it_matters: >
           Speeds up triage for junior operators and SOC analysts while keeping deterministic policy
           enforcement and audit exports under strict human control.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/release_notes/50-release-notes
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-new_features_and_enhancements
     deprecations:
       - item: "Legacy StackRox Scanner (Clair v2 fork)"
         impact: "Removed completely in RHACS 5.0 (Scanner V4 became default for new installs in 4.8); all upgrading clusters must migrate to Scanner V4."
         replacement: "RHACS Scanner V4 (Claircore-based)"
-    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/release_notes/50-release-notes
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-new_features_and_enhancements
 
   - version: "4.11"
     status: previous
     released: "2026"
-    headline: "Sharper Red Hat Hardened Image scanning, dynamic label-based policy scoping, and streamlined CVE reporting."
+    headline: "UBI 9 Minimal base images, oc debug and pods attach policy enforcement, dynamic label-based policy scoping, and CRS/admission hardening."
     summary: >
-      RHACS 4.11 focused on day-2 operational precision for large multi-tenant OpenShift estates:
-      accurate vulnerability reporting for Red Hat Hardened Images, flexible cluster and namespace
-      label scoping on security policies, and faster vulnerability management views.
+      RHACS 4.11 focused on day-2 operational precision and reduced platform attack surface for large
+      multi-tenant OpenShift estates: migrating all RHACS Operator and operand images to UBI 9 Minimal,
+      adding policy-based detection and enforcement for `oc debug` and `pods attach`, introducing dynamic
+      cluster and namespace label policy scoping, adding Cluster Registration Secret (CRS) expiration and
+      limit controls, and improving admission controller caching and memory (`1 Gi`) efficiency. Note that
+      RHACS 4.11 temporarily suspended vulnerability reporting for Red Hat Hardened Images due to a VEX
+      feed data gap, which is resolved via RHACS 5.0 authoritative Red Hat VEX matching.
     highlights:
       - title: "Dynamic Cluster & Namespace Label Policy Scoping"
         kind: new
@@ -88,23 +92,28 @@ releases:
           When a new regulated namespace or cluster is spun up via GitOps with the right labels,
           strict enforcement automatically attaches on day one without manual ticket handoffs.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/release_notes/release-notes-411
-      - title: "Refined Red Hat Hardened Image Scanning"
-        kind: enhanced
+      - title: "UBI 9 Minimal Base Images, oc debug / pods attach Enforcement & CRS/Admission Hardening"
+        kind: security
         what_changed: >
-          Improved package and advisory matching for Red Hat Hardened Images and minimal UBI base
-          images so zero-CVE / minimal-surface images report cleanly without false noise.
+          Migrated all RHACS Operator and operand images to UBI 9 Minimal base images, added policy-based
+          detection and enforcement for `oc debug` and `pods attach` events, introduced Cluster
+          Registration Secret (CRS) expiration and usage-limit controls, and improved admission controller
+          caching and memory (`1 Gi`) behavior.
         why_it_matters: >
-          Gives customers immediate proof in their compliance dashboard that adopting Red Hat
-          Hardened Images dramatically shrinks their patch backlog.
+          Shrinks RHACS's own base-image vulnerability footprint while giving security teams enforceable
+          guardrails over interactive container debugging and attach sessions, tighter cluster onboarding
+          credentials, and more predictable admission controller resource usage.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/release_notes/release-notes-411
-      - title: "Enhanced Vulnerability Management Reporting"
+      - title: "Enhanced Vulnerability Management Reporting & Hardened Images VEX Caveat"
         kind: enhanced
         what_changed: >
           Upgraded vulnerability filtering, fixable-CVE views, and exportable compliance reports so
           platform teams can slice exposure by image, deployment, namespace, or cluster in seconds.
+          Note that RHACS 4.11 temporarily suspended vulnerability reporting for Red Hat Hardened Images
+          due to a VEX feed data gap (resolved in RHACS 5.0 via authoritative Red Hat VEX matching).
         why_it_matters: >
-          Makes weekly remediation meetings and auditor evidence requests take minutes instead of
-          custom spreadsheet scripts.
+          Makes weekly remediation meetings and auditor evidence requests take minutes while giving teams
+          an accurate upgrade trigger to RHACS 5.0 when scanning Red Hat Hardened Images.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/release_notes/release-notes-411
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/release_notes/release-notes-411
 

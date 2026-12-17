@@ -12,10 +12,31 @@ what_happened: On 30 November 2026 Anthropic published four theoretical papers o
 why_customers_care: Boards read "encryption broken" headlines, regulators are bringing migration deadlines forward, and
   data stolen today can be decrypted later (harvest now, decrypt later).
 they_will_ask:
-  - Is RSA broken? Are we exposed right now?
-  - What is Red Hat's post-quantum status?
-  - Do we need to change anything on OpenShift?
-  - Where do we even start?
+  - ask: "Is RSA broken? Are we exposed right now?"
+    answer: >-
+      No. Anthropic's November 2026 papers explored theoretical lattice cryptography research, not a practical break of
+      RSA or NIST's standardized ML-KEM and ML-DSA algorithms. National cryptography authorities confirmed deployed
+      standards stand, while the NSA urged staying on schedule to mitigate long-term harvest-now, decrypt-later
+      interception risk.
+  - ask: "What is Red Hat's post-quantum status?"
+    answer: >-
+      OpenShift 4.22+ and 5.0 already negotiate NIST FIPS 203 hybrid post-quantum TLS 1.3 key exchange
+      (X25519MLKEM768) by default on non-FIPS clusters whenever both peers support it (covering key exchange only,
+      not ML-DSA certificates, and excluded when strict FIPS mode is enabled). Optional RHTPA 3.2 adds a built-in
+      PQC cryptography assessment across SBOMs, and optional RHTAS 1.5 delivers Go-based, PQC-ready tufcli
+      foundations.
+  - ask: "Do we need to change anything on OpenShift?"
+    answer: >-
+      On non-FIPS OpenShift 4.22+ and 5.0 clusters, TLS 1.3 hybrid key exchange works automatically with supporting
+      peers without rewriting applications. Your main cluster actions are auditing legacy TLS 1.2 clients and routes,
+      configuring OpenShift TLS Security Profiles across all three separate CRs (APIServer, IngressController, and
+      KubeletConfig) as apps modernize, and accounting for FIPS-mode exclusions on strict FIPS clusters.
+  - ask: "Where do we even start?"
+    answer: >-
+      Start with discovery and crypto-agility rather than emergency rewrites: classify long-lived sensitive data at
+      risk of harvest-now, decrypt-later capture, build a cryptographic bill of materials (CBOM) using optional RHTPA
+      3.2 SBOM crypto assessment alongside application and database audits, and automate certificate rotation with
+      included cert-manager Operator so future algorithm migrations stay routine.
 answer_with:
   questions:
     - data-protection-and-confidential-computing/are-we-ready-for-post-quantum

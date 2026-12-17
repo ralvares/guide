@@ -100,12 +100,17 @@ discovery:
       - digital-sovereignty/prove-cloud-exit-portability
       - digital-sovereignty/meet-eu-seal-and-gcc-sovereign-rules
   - ask: Do any defense, banking, or critical-infrastructure environments need to
-      run 100% air-gapped — including registries, updates, vulnerability feeds,
+      run 100% air-gapped -- including registries, updates, vulnerability feeds,
       and artifact signing?
     listen_for: Disconnected or Denied, Disrupted, Intermittent, and Limited
       (DDIL) clusters where SaaS security tools break completely
     leads_to:
       - digital-sovereignty/run-completely-air-gapped
+  - ask: Who holds your root HSM/HYOK encryption keys today, and how do you prove
+      that even your cloud or infrastructure provider cannot read sensitive data?
+    listen_for: Reliance on cloud-managed KMS or BYOK keys, foreign subpoena
+      exposure, insider cloud-admin access concerns
+    leads_to:
       - digital-sovereignty/hold-our-own-encryption-keys-hyok
 objections:
   - they_say: Our hyperscaler already opened a local region in our country — isn't

@@ -178,9 +178,22 @@ export function NewsPage() {
           <Card isCompact>
             <CardTitle>{strings.today.theyWillAsk}</CardTitle>
             <CardBody>
-              <List>
+              <List isPlain>
                 {news.they_will_ask.map((q, i) => (
-                  <ListItem key={i}>{q}</ListItem>
+                  <ListItem key={i} style={{ marginBottom: 'var(--pf-t--global--spacer--sm)' }}>
+                    {typeof q === 'string' ? (
+                      <span>{q}</span>
+                    ) : (
+                      <div>
+                        <div>
+                          <strong>{q.ask}</strong>
+                        </div>
+                        <div style={{ color: 'var(--pf-t--global--text--color--subtle)', marginTop: '2px' }}>
+                          {q.answer}
+                        </div>
+                      </div>
+                    )}
+                  </ListItem>
                 ))}
               </List>
             </CardBody>

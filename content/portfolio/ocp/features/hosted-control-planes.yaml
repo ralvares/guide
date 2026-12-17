@@ -7,6 +7,6 @@ stages:
   - platform
 maturity: ga
 since: '4.14'
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/hosted_control_planes/index
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/discover-hosted_control_planes_overview
 owner: ralvares
 status: draft

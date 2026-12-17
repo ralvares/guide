@@ -6,6 +6,8 @@ statement: >-
 who_does_it: Customer-owned HSM and sovereign KMS hardware partners.
 mitigation: >-
   Keep root encryption keys inside your own in-country HSM or HYOK KMS (for example Thales, Fortanix, Entrust
-  or Utimaco) and integrate via KMIP/PKCS#11, External Secrets Operator and Trustee.
+  or Utimaco) and integrate via KMIP/PKCS#11, External Secrets Operator, and Trustee. Because HYOK protects stored
+  data at rest rather than active memory, pair it with hardware TEEs (Confidential Containers plus
+  customer-hosted Trustee) whenever workloads also need data-in-use protection in memory.
 owner: ralvares
 status: draft

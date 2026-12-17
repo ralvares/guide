@@ -20,9 +20,29 @@ why_customers_care: >-
   prove Hold Your Own Key (HYOK) encryption control, zero silent cross-border log/telemetry leakage, disconnected
   continuity, and real cloud-exit portability.
 they_will_ask:
-  - Our hyperscaler has a local region in our country — why is that not enough?
-  - How do we prevent logs, SSO or vulnerability feeds from leaking outside our borders?
-  - Can we run OpenShift and AI models completely offline or move them out of a cloud if required?
+  - ask: "Our hyperscaler has a local region in our country - why is that not enough?"
+    answer: >-
+      A local region only addresses where disks physically sit. Under frameworks such as the non-binding EU Cloud
+      Sovereignty Framework (SEAL), binding DORA rules, UAE National Cloud Security Policy v2.0, and Saudi SAMA/CST
+      mandates, assessors also scrutinize extraterritorial legal access, who controls encryption keys (HYOK), whether
+      SaaS control planes or logs cross borders, and whether you have a tested exit path without rewriting apps.
+  - ask: "How do we prevent logs, SSO or vulnerability feeds from leaking outside our borders?"
+    answer: >-
+      Built-in OpenShift lets you disable external Telemetry/Insights (by removing cloud.openshift.com from the pull
+      secret and blocking outbound egress) and run included OpenShift Logging locally into your in-country SIEM via
+      ClusterLogForwarder. For identity and security tooling, deploy self-hosted optional add-ons inside your
+      sovereign enclave - such as Red Hat build of Keycloak or an in-country OIDC IdP, private Red Hat Quay, and
+      optional RHACS configured in install-time offline mode (spec.egress.connectivityPolicy: Offline) with signed
+      offline vulnerability bundles.
+  - ask: "Can we run OpenShift and AI models completely offline or move them out of a cloud if required?"
+    answer: >-
+      Yes. Built-in OpenShift supports fully disconnected installs and upgrades via oc-mirror v2 into any private OCI
+      registry (such as optional Quay) and runs consistently across on-premises, local sovereign clouds, or
+      hyperscalers using standard Kubernetes APIs and included OpenShift GitOps for repeatable exit portability.
+      Optional self-hosted OpenShift AI, private RHTAS, and offline RHACS run in the same air-gapped enclave (noting
+      honestly that optional RHADS-SSC 1.9 does not support air-gapped environments, and Confidential Containers with
+      Trustee require supported Intel TDX or AMD SEV-SNP hardware with Trustee hosted in a separate
+      customer-controlled sovereign zone).
 answer_with:
   questions:
     - digital-sovereignty/what-is-digital-sovereignty-actually
@@ -49,6 +69,6 @@ audiences:
     portability.
 sources:
   - https://www.redhat.com/en/topics/security
-  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/disconnected_environments/index
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/pdfs/ocp-disconnected-environments-5-0-pdf.pdf
 owner: ralvares
 status: draft

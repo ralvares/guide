@@ -15,7 +15,7 @@ hubs:
 outcomes:
   risk: Protects cluster node storage at rest in edge, datacenter and regulated environments.
   metric: 100% of bare-metal and edge nodes using LUKS disk encryption.
-  effort: Configured at install with Tang Server Operator for unattended trusted unlock.
+  effort: Configured at install time with hardware TPM2 or NBDE Tang Server Operator hosted externally outside the encrypted cluster for unattended trusted unlock.
   money: Avoids manual passphrase entry during node reboots.
 gaps:
   - data-classification-dlp
@@ -30,5 +30,6 @@ solution_layers:
     Deploy redundant Tang key-binding servers on a protected management network segment so encrypted edge or
     bare-metal nodes unlock automatically only inside trusted sites.
   platform: >-
-    OpenShift enables LUKS disk encryption on RHCOS nodes at install time with hardware TPM2 or Network-Bound
-    Disk Encryption via the Tang Server Operator.
+    OpenShift supports opt-in LUKS disk encryption on RHCOS nodes configured at install time (cannot be enabled
+    post-install) with hardware TPM2 or Network-Bound Disk Encryption via the NBDE Tang Server Operator running
+    externally on a trusted management network.

@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../../schemas/demo.schema.json
 title: Generate and verify least-privilege NetworkPolicies from observed traffic
 capabilities:
+  - network-flow-map
   - policy-generation-from-traffic
   - segmentation-evidence
 lab: network-policies-pod-segmentation
@@ -11,24 +12,32 @@ audiences:
   - risk-compliance
 minutes: 5
 environment:
-  needs: OpenShift cluster with RHACS Network Graph, Network Observability Operator (NetObserv), and a multi-tier sample namespace.
+  needs: OpenShift cluster with RHACS Network Graph, Network Observability Operator (NetObserv), and a multi-tier sample namespace (<demo-ns>) with at least one unauthorized client deployment and a backend target service.
 steps:
   - say: By default any pod can talk to any pod. Here is the live traffic map RHACS observes in the namespace.
-    do: RHACS console → Network Graph → select cluster and demo namespace
+    do: RHACS console -> Network Graph -> select cluster and demo namespace
     show: Observed active flows alongside missing network policy indicators.
     expect: Graph of deployments with observed ingress/egress edges.
   - say: Instead of hand-writing YAML from scratch, generate and simulate policies directly from observed traffic.
-    do: RHACS console → Network Graph → Network Policy Generator → Generate and simulate network policies
+    do: RHACS console -> Network Graph -> Network Policy Generator -> Generate and simulate network policies -> Download YAML
     show: Auto-generated least-privilege NetworkPolicy YAML and simulated diff.
     expect: Per-deployment NetworkPolicies restricting traffic strictly to observed peers.
+  - say: Apply the generated NetworkPolicy to the namespace and send a blocked test request from an unauthorized client pod.
+    do: |
+      oc apply -f "<generated-netpol.yaml>" -n "<demo-ns>"
+      oc exec -n "<demo-ns>" "deploy/<unauthorized-client>" -- curl -sS --max-time 3 "http://<target-service>:<port>" || true
+    show: The generated NetworkPolicy takes effect immediately and drops unauthorized lateral connections.
+    expect: NetworkPolicy applied and the unauthorized curl probe times out or fails to connect.
   - say: Inspect packet drops and policy decisions in Network Observability to prove enforcement to auditors.
-    do: OpenShift Console → Observe → Network Traffic → Filter by namespace and Dropped packets
+    do: OpenShift Console -> Observe -> Network Traffic -> Filter by namespace and Dropped packets
     show: Exact flow records showing which NetworkPolicy allowed or dropped packets.
-    expect: Live eBPF flow telemetry confirming segmentation.
+    expect: Live eBPF flow telemetry confirming dropped packets from the unauthorized client.
 proof: You move from open pod networking to enforced, auditor-provable micro-segmentation without guessing firewall rules.
 if_it_fails:
   - "No traffic edges appear in RHACS Network Graph: send a couple of live requests between pods in the demo namespace and wait 30 seconds for Collector flow aggregation."
-  - "Observe → Network Traffic tab missing: confirm the Network Observability Operator and FlowCollector CR are installed."
+  - "Observe -> Network Traffic tab missing: confirm the Network Observability Operator and FlowCollector CR are installed."
+cleanup:
+  - 'oc delete -f "<generated-netpol.yaml>" -n "<demo-ns>" --ignore-not-found'
 evidence: RHACS Network Graph baseline export and NetObserv policy drop telemetry.
 sources:
   - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/

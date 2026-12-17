@@ -139,7 +139,27 @@
     "they_will_ask": {
       "type": "array",
       "items": {
-        "type": "string"
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "required": [
+              "ask",
+              "answer"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "ask": {
+                "type": "string"
+              },
+              "answer": {
+                "type": "string"
+              }
+            }
+          }
+        ]
       }
     },
     "talk_track_30s": {

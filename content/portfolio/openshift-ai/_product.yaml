@@ -9,7 +9,7 @@ upstream:
   - Open Data Hub
   - KServe
   - TrustyAI
-docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/
 sku:
   offerings:
     - Red Hat OpenShift AI

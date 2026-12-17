@@ -1,9 +1,11 @@
 # yaml-language-server: $schema=../../../schemas/topic.schema.json
 name: Sovereign AI & LLM Guardrails
 summary: >-
-  Running private AI models securely inside sovereign boundaries using signed OCI ModelCars, TrustyAI
-  Guardrails, Confidential GPUs (Technology Preview) with Trustee, and OpenShift defense-in-depth against SSRF
-  and data leaks.
+  Running private AI models and autonomous agents securely inside sovereign boundaries using signed OCI ModelCars,
+  NVIDIA NeMo Guardrails (GA via TrustyAI Operator with fail-closed MaaS gateway enforcement in OpenShift AI 3.6),
+  OpenShell agent sandboxing (Tech Preview in OpenShift AI 3.6 with Agent Sandbox 1.0 GA in OSC 1.14), Connectivity
+  Link 1.5 MCP gateway 1.0 (GA), Confidential GPUs (Technology Preview) with Trustee, and OpenShift defense-in-depth
+  against SSRF and data leaks.
 questions:
   - ai-and-model-security/how-to-keep-ai-data-sovereign
   - ai-and-model-security/protect-model-weights-and-prompts-in-gpu

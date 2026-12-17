@@ -2,8 +2,8 @@
 text: Is cluster API traffic using strong TLS, and do we log enough?
 answer: >-
   OpenShift defaults to the built-in `Intermediate` TLS profile (TLS 1.2+) and `Default` Kubernetes API audit
-  profile (`Metadata`), with opt-in `Modern` TLS 1.3-only configurable separately on `APIServer` and
-  `IngressController` alongside higher-detail audit profiles. Test legacy clients before switching to `Modern`
+  profile (`Metadata`), with opt-in `Modern` TLS 1.3-only configurable separately on `APIServer`,
+  `IngressController`, and `KubeletConfig` alongside higher-detail audit profiles. Test legacy clients before switching to `Modern`
   so older TLS 1.2 integrations do not break, and install and configure included OpenShift Logging to forward
   audit logs off-cluster to your existing SIEM for long-term tamper-resistant retention.
 capabilities:

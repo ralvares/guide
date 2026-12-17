@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+title: Verify enterprise IdP federation and short-lived cloud STS credentials
+capabilities:
+  - federated-authentication
+  - cloud-credential-hygiene
+audiences:
+  - security-architect
+  - platform-engineer
+  - risk-compliance
+  - ciso
+minutes: 5
+environment:
+  needs: >-
+    OpenShift 4.x or 5.0 cluster with cluster-admin read access, configured with an enterprise OIDC or LDAP identity
+    provider (or Red Hat build of Keycloak brokering SAML 2.0) and Cloud Credential Operator (CCO) on cloud clusters.
+steps:
+  - say: >-
+      Confirm cluster logins federate directly to your corporate identity provider rather than local static accounts,
+      and verify the bootstrap kubeadmin secret has been removed after setup.
+    do: |
+      oc get oauth cluster -o jsonpath='{.spec.identityProviders[*].name}'; echo ""
+      oc get oauth cluster -o jsonpath='{.spec.identityProviders[*].type}'; echo ""
+      oc get secret kubeadmin -n kube-system || echo "kubeadmin secret removed as recommended"
+    show: Configured enterprise IdP (OIDC or LDAP; SAML 2.0 is brokered via OIDC such as Red Hat build of Keycloak) and absence of the temporary bootstrap kubeadmin account.
+    expect: Enterprise identity provider name and type printed, and kubeadmin secret reported NotFound.
+  - say: >-
+      Next, verify how OpenShift authenticates to underlying cloud provider APIs using the Cloud Credential Operator
+      (CCO) mode - confirming whether short-lived STS or Workload Identity Federation replaces long-lived cloud keys.
+    do: oc get cloudcredential cluster -o jsonpath='{.spec.credentialsMode}'; echo ""
+    show: Manual mode on AWS STS, Azure Workload Identity, or GCP WIF clusters means no static cloud admin credentials are stored inside the cluster.
+    expect: Credentials mode displayed (Manual for STS/Workload Identity clusters, or Mint/Passthrough on legacy setups).
+  - say: >-
+      Inspect component CredentialsRequest objects to show that each platform operator receives only the narrow cloud
+      IAM permissions it needs rather than shared cloud administrator rights.
+    do: oc get credentialsrequest -n openshift-cloud-credential-operator | head -n 15
+    show: Per-component cloud permission requests scoped to individual operators such as ingress, image registry, or storage drivers.
+    expect: Scoped CredentialsRequest objects with Provisioned status for each cluster operator.
+proof: >-
+  Human access federates through your enterprise IdP without kubeadmin, and cloud operators consume short-lived,
+  least-privilege STS tokens instead of static cloud administrator keys.
+if_it_fails:
+  - "spec.identityProviders is empty on a fresh lab cluster: explain how adding an OIDC provider (or Keycloak brokering SAML 2.0) is a declarative OAuth CR update followed by deleting kubeadmin once a cluster-admin group is verified."
+  - "credentialsMode is empty or Mint on a lab or bare-metal cluster: explain that Manual STS / Workload Identity mode is selected at cloud install time via ccoctl so root cloud credentials never enter the cluster."
+evidence: OAuth identityProviders configuration, kubeadmin removal check, CloudCredential mode output, and scoped CredentialsRequest listing.
+sources:
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
+  - https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/
+owner: ralvares
+status: draft

@@ -1,18 +1,46 @@
 # yaml-language-server: $schema=../../../../schemas/regulation.schema.json
-name: Qatar National Information Assurance (NIA) Policy
+name: Qatar National Information Assurance (NIA) Standard v2.1 (NIAS v2.1)
 aliases:
   - NIA
   - Qatar NIA
   - NCSA
   - Qatar NCSA
+  - NIAS v2.1
+  - NISCF
+  - Qatar NIA Policy
+  - NIA Policy
+  - NIAP
 countries:
   - qa
 kind: national-standard
 summary: >-
-  Qatar National Information Assurance (NIA) Policy published by the National Cyber Security Agency
-  (NCSA) setting cybersecurity governance and technical protection baselines for government and
-  Critical Information Infrastructure entities.
-enforcement_note: In force for Qatar government and Critical Information Infrastructure (CII) sectors
+  Qatar National Information Assurance Standard v2.1 (NIAS v2.1), issued by the National Cyber
+  Security Agency (NCSA) in May 2023 under the National Information Security Compliance Framework
+  (NISCF), establishing 356 cybersecurity controls (including a 166-control mandatory baseline) for
+  government and Critical Information Infrastructure entities, replacing legacy NIA Policy v2.0.
+enforcement_note: >-
+  NIAS v2.1 issued May 2023 under NISCF (356 controls, 166 mandatory baseline); legacy NIA Policy
+  v2.0 certifications retired December 31, 2023; mandatory for Qatar government and CII sectors
+auditor_guidance:
+  scope_and_isolation: >-
+    Qatar National Information Assurance Standard v2.1 (NIAS v2.1, issued May 2023 by Qatar NCSA under
+    NISCF; 356 controls with a 166-control mandatory baseline; legacy NIA Policy v2.0 retired Dec 31,
+    2023) is mandatory for Qatar government entities and Critical Information Infrastructure (CII)
+    sectors. Compliance requires formal NCSA-accredited auditing across the entire entity, strict Qatar
+    data-classification and sovereign hosting controls for Restricted/Secret data, and NCSA incident
+    reporting.
+  what_auditors_ask:
+    - Show me your NIAS v2.1 Statement of Applicability covering all 166 mandatory baseline controls and applicable risk-based controls, plus your NCSA-accredited audit schedule.
+    - Show me your Qatar data-classification register and proof that Restricted and Secret data, along with associated backups, HSM keys, and SIEM logs, remain hosted inside Qatar.
+    - Show me your NCSA incident notification procedures, privileged access governance, and independent annual vulnerability and penetration testing reports.
+  dont_say_this:
+    - Do not reference retired Qatar NIA Policy v2.0 certifications or claim OpenShift is pre-certified under NIAS v2.1.
+    - Do not propose offshore cloud telemetry, support-bundle uploads, or cross-border SIEM replication for Restricted/Secret Qatar government or CII workloads.
+    - Do not claim Kubernetes NetworkPolicies or container scanning cover the full 166-control NIAS v2.1 organizational, physical, HR, and third-party baseline.
+  evidence_artifacts:
+    - Signed NIAS v2.1 Statement of Applicability (166 mandatory controls + risk-treated controls), risk register, and Qatar data-classification/residency architecture diagrams.
+    - Timestamped Compliance Operator, RHACS/Quay vulnerability management SLA records, Qatar-hosted immutable SIEM logs, and signed IAM/RBAC periodic access reviews.
+    - NCSA-accredited auditor reports, independent penetration test remediation sign-offs, and dated disaster-recovery and NCSA incident-escalation drill records.
 segments:
   - public-sector
   - fsi

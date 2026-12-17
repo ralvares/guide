@@ -40,7 +40,7 @@ if_it_fails:
   - "Central connectivityPolicy is Online or blank on a connected lab cluster: explain that RHACS offline mode is configured at installation via spec.egress.connectivityPolicy set to Offline on the Central CR."
 evidence: Image registrySources configuration, Insights Disabled condition, ClusterLogForwarder outputs, and RHACS Central Offline connectivity policy plus System Health vulnerability bundle timestamp.
 sources:
-  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/disconnected_environments/index
-  - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/configuring/enabling-offline-mode
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/install-installation_about_restricted_networks_install_on_bare_metal_in_a_disconnected_environment_upi
+  - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/configure-enable_offline_mode_for_air_gapped_deployments
 owner: ralvares
 status: draft

@@ -24,6 +24,7 @@ labs:
   - network-policies-pod-segmentation
   - three-tier-admin-baseline-network-policy
   - outbound-identity-egress-ip
+  - network-policy-egress-verification
   - vlan-dedicated-nodes-multus
   - sandboxed-workloads-kata
   - openshift-networking-demo-flow
@@ -101,10 +102,15 @@ objections:
     audiences:
       - risk-compliance
       - ciso
-    reply: OpenShift supports dedicated worker compute pools (taints/tolerations +
-      MachineSets), User-Defined Networks for isolated tenant routing, and
-      OpenShift Sandboxed Containers (Kata VM kernels) so you match the exact
-      isolation tier auditors demand.
+    reply: >-
+      Dedicated worker compute pools (taints/tolerations and MachineSets),
+      User-Defined Networks for isolated tenant routing, and OpenShift Sandboxed
+      Containers (Kata VM kernels) isolate workloads and host kernels on a shared
+      cluster. When PCI DSS CDE or sovereign auditors require hard control-plane
+      and audit-scope boundaries -- because a shared cluster still shares etcd,
+      the Kubernetes API server, ingress, and cluster-wide operators -- step up
+      to QSA-validated Hosted Control Planes or dedicated clusters behind
+      external stateful firewalls.
   - they_say: Does OpenShift replace our corporate perimeter firewall or WAF?
     audiences:
       - network-engineer

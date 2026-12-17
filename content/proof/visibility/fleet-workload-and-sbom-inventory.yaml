@@ -4,6 +4,7 @@ capabilities:
   - workload-inventory
   - image-inventory
   - sbom-inventory
+  - sbom-management
 audiences:
   - security-architect
   - platform-engineer

@@ -11,6 +11,27 @@ summary: >-
 enforcement_note: >-
   Entered into force 2024-12-10 · Art. 14 vulnerability/incident reporting applies 2026-09-11 ·
   Full obligations apply 2027-12-11
+auditor_guidance:
+  scope_and_isolation: >-
+    Regulation (EU) 2024/2847 (CRA) regulates manufacturers, importers, and distributors placing
+    Products with Digital Elements (PDEs) on the EU market (Art. 14 reporting applies from Sept 11,
+    2026; full obligations apply Dec 11, 2027; MDR/IVDR medical devices are exempt under Art. 2(2)).
+    Red Hat's own CRA compliance covers Red Hat products only; if a customer builds and ships a
+    commercial software or connected device product using OpenShift, the CUSTOMER is the legal
+    manufacturer owning Annex I essential requirements, conformity assessment, CE marking, support
+    period, and Art. 14 reporting.
+  what_auditors_ask:
+    - Are you acting as a CRA manufacturer, importer, distributor, or open-source steward, and is your product Default, Important (Class I/II), or Critical requiring third-party Notified Body assessment?
+    - Show me your Art. 14 workflow proving you can report actively exploited vulnerabilities and severe incidents to the designated CSIRT and ENISA single reporting platform within 24 hours (early warning) and 72 hours (notification).
+    - Show me your Annex I cybersecurity risk assessment, machine-readable SBOMs (SPDX/CycloneDX), coordinated vulnerability disclosure policy, and security update plan covering the full declared support period (minimum 5 years unless expected lifetime is shorter).
+  dont_say_this:
+    - Do not tell a customer that building their product on OpenShift or using Red Hat UBI/RHTPA transfers their legal CRA manufacturer or CE-marking liability to Red Hat.
+    - Do not confuse internal enterprise IT use of OpenShift (not placed on the EU market as a PDE) with commercial products placed on the EU market.
+    - Do not claim SBOM generation alone satisfies CRA Annex I (manufacturers must also prove secure-by-default design, vulnerability handling, timely free security updates, technical documentation, and Art. 14 24h/72h reporting).
+  evidence_artifacts:
+    - EU Declaration of Conformity, Annex VII technical documentation file, CRA product risk assessment, and conformity-assessment certificates (including Notified Body files for Important/Critical classes).
+    - Machine-readable SPDX/CycloneDX SBOMs and CSAF/VEX advisories generated and archived via RHTPA/Conforma/OpenShift Pipelines for every released PDE version.
+    - Documented Coordinated Vulnerability Disclosure (CVD) policy, Art. 14 CSIRT/ENISA 24h/72h incident-reporting playbook with drill logs, and signed release provenance records (RHTAS).
 segments:
   - fsi
   - public-sector

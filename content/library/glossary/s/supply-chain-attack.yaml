@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../../schemas/term.schema.json
 term: Software Supply Chain Attack
 aliases:
-  - Supply Chain Security
+  - Build Pipeline Compromise
   - Poisoned Dependency
 category: fundamentals
 definition: >-

@@ -6,6 +6,6 @@ stages:
   - platform
   - runtime
 maturity: ga
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/index
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/networking-understand_ovn_kubernetes_network_plugin_con
 owner: ralvares
 status: draft

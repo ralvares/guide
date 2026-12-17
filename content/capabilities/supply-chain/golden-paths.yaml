@@ -29,7 +29,9 @@ solution_layers:
     signing) are automatic rather than ad-hoc tickets.
   products: >-
     Red Hat Developer Hub delivers self-service golden path templates wired into Red Hat Advanced Developer
-    Suite — Software Supply Chain (RHADS-SSC, powered by Konflux) for hermetic SLSA builds, CI scanning, SBOM
-    generation, Sigstore signing, and supply-chain policy checks.
+    Suite — Software Supply Chain (RHADS-SSC 1.9, powered by Konflux) for hermetic SLSA builds, CI scanning,
+    in-toto SBOM attestations, Sigstore signing, and Conforma 0.7 supply-chain policy checks. Note: RHADS-SSC
+    1.9 does not support air-gapped environments or OpenShift FIPS mode (use standalone RHTAS, RHTPA,
+    OpenShift Pipelines, and Red Hat Quay for air-gapped or FIPS clusters).
   partners: >-
     Existing enterprise SAST/DAST AppSec scanners plug directly into Developer Hub templates and scorecards.

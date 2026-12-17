@@ -159,6 +159,7 @@
   title: Forward cluster audit logs off-cluster for durable retention
   hub: audit-and-logging
   relation: intersects
+  resolution_note: "Requires configuring the opt-in OpenShift Logging operator (ClusterLogForwarder) to ship audit logs to an external customer SIEM for durable, tamper-evident retention."
 - key: "1.2.20"
   title: Retain at least ten rotated API server audit log files
   hub: audit-and-logging
@@ -199,10 +200,12 @@
   title: Enable strong encryption at rest for etcd secrets
   hub: secrets-and-cryptography
   relation: subset
+  resolution_note: "etcd encryption is opt-in and covers Kubernetes Secrets, ConfigMaps, Routes, and OAuth tokens in etcd only (not persistent volumes or external databases)."
 - key: "1.2.30"
   title: Restrict API server TLS to approved strong cipher suites
   hub: secrets-and-cryptography
   relation: subset
+  resolution_note: "Automated Compliance Operator check verifies kube-apiserver TLS cipher suites only (not IngressController TLS or east-west mTLS/IPsec)."
 - key: "1.2.31"
   title: Prohibit unsupported API server configuration overrides
   hub: configuration-hardening
@@ -263,14 +266,18 @@
   title: Avoid static client certificates for routine human user logins
   hub: identity-and-access-control
   relation: subset
+  resolution: process
+  resolution_note: "CIS Manual check; human IdP federation governance and break-glass kubeconfig control are customer IAM processes."
 - key: "3.2.1"
   title: Define baseline cluster API audit logging policy
   hub: audit-and-logging
   relation: subset
+  resolution_note: "Automated Compliance Operator check verifies the cluster API audit profile only (not off-cluster SIEM forwarding or log retention)."
 - key: "3.2.2"
   title: Capture security-relevant API events in cluster audit policy
   hub: audit-and-logging
   relation: subset
+  resolution_note: "Automated Compliance Operator check verifies the cluster API audit profile only (not off-cluster SIEM forwarding or analyst review)."
 - key: "4.1.1"
   title: Kubelet systemd unit file permissions (0644 or stricter)
   hub: configuration-hardening
@@ -363,26 +370,32 @@
   title: Restrict cluster-admin bindings to approved break-glass accounts
   hub: identity-and-access-control
   relation: subset
+  resolution_note: "CIS Manual check; least-privilege cluster-admin approval and periodic RBAC recertification are customer IAM governance supported by RHACS and CEL CustomRule checks."
 - key: "5.1.2"
   title: Limit RBAC read and list permissions on Kubernetes Secrets
   hub: identity-and-access-control
   relation: subset
+  resolution_note: "CIS Manual check; least-privilege Secret RBAC approval and periodic recertification are customer IAM governance supported by RHACS and CEL CustomRule checks."
 - key: "5.1.3"
   title: Avoid wildcard verbs and resources in Roles and ClusterRoles
   hub: identity-and-access-control
   relation: subset
+  resolution_note: "CIS Manual check; prohibiting wildcard RBAC definitions requires customer IAM review and admission/GitOps/RHACS policy governance."
 - key: "5.1.4"
   title: Restrict RBAC permissions allowing pod creation to needed roles
   hub: identity-and-access-control
   relation: subset
+  resolution_note: "CIS Manual check; scoping pod-creation RBAC permissions requires customer IAM review and periodic recertification supported by RHACS."
 - key: "5.1.5"
   title: Avoid binding permissions to default namespace service accounts
   hub: identity-and-access-control
   relation: subset
+  resolution_note: "CIS Manual check; tenant RBAC hygiene preventing bindings on default ServiceAccounts is enforced via GitOps, admission policies, and periodic customer review."
 - key: "5.1.6"
   title: Mount service account tokens only in pods requiring API access
   hub: identity-and-access-control
   relation: subset
+  resolution_note: "CIS Manual check; setting automountServiceAccountToken to false where API access is unneeded is a tenant manifest hygiene practice enforced via GitOps, admission policies, or RHACS."
 - key: "5.2.1"
   title: Block or tightly restrict admission of privileged containers
   hub: configuration-hardening
@@ -423,6 +436,7 @@
   title: Limit RBAC access to privileged Security Context Constraints
   hub: identity-and-access-control
   relation: subset
+  resolution_note: "CIS Manual check; restricting privileged SCC bindings is workload/tenant governance enforced via RBAC reviews, GitOps, and RHACS/admission policies, not an automatic Day-1 guarantee."
 - key: "5.3.1"
   title: Use a cluster CNI plugin enforcing Kubernetes NetworkPolicies
   hub: network-segmentation
@@ -431,22 +445,27 @@
   title: Define explicit NetworkPolicies isolating every application namespace
   hub: network-segmentation
   relation: subset
+  resolution_note: "Automated Compliance Operator rule (ocp4-configure-network-policies-namespaces) checks ONLY that at least one NetworkPolicy object exists per non-system namespace (an allow-all policy passes); auditors inspect actual default-deny YAML rules and run negative connectivity tests."
 - key: "5.4.1"
   title: Mount Kubernetes Secrets as files rather than environment variables
   hub: secrets-and-cryptography
   relation: subset
+  resolution_note: "Workload/tenant manifest hygiene practice enforced via admission policies, GitOps reviews, or RHACS, not an automatic Day-1 default."
 - key: "5.4.2"
   title: Integrate external secrets management vaults for sensitive credentials
   hub: secrets-and-cryptography
   relation: intersects
+  resolution_note: "Requires an external customer vault (such as HashiCorp Vault, AWS Secrets Manager, Azure Key Vault, or CyberArk) integrated via External Secrets Operator or Secrets Store CSI Driver."
 - key: "5.5.1"
   title: Restrict allowed container registries through image policy settings
   hub: supply-chain-integrity
   relation: subset
+  resolution_note: "CIS Manual/opt-in Day-2 check; OpenShift allows pulls from any reachable registry by default and requires configuring cluster Image allowedRegistries, ClusterImagePolicy, or RHACS/admission policies."
 - key: "5.7.1"
   title: Separate tenant workloads using dedicated Kubernetes namespaces
   hub: configuration-hardening
   relation: subset
+  resolution_note: "Workload/tenant governance practice enforced via project onboarding, GitOps, and RBAC policies, not an automatic Day-1 default."
 - key: "5.7.2"
   title: Enforce RuntimeDefault or custom seccomp profile on pods
   hub: configuration-hardening
@@ -455,7 +474,9 @@
   title: Define hardened SecurityContext fields on pods and containers
   hub: configuration-hardening
   relation: subset
+  resolution_note: "Workload/tenant manifest hygiene practice enforced via restricted-v2 SCC, admission policies, GitOps, or RHACS, not automatically populated in custom manifests."
 - key: "5.7.4"
   title: Avoid deploying application workloads into the default namespace
   hub: configuration-hardening
   relation: subset
+  resolution_note: "Workload/tenant governance practice enforced via RBAC, admission policies, GitOps, or RHACS, not an automatic Day-1 default."

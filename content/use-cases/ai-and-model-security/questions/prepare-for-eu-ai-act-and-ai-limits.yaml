@@ -4,7 +4,8 @@ answer: >-
   Built-in OpenShift controls (registry allowlists, opt-in `ClusterImagePolicy` signature checks, and short-lived
   workload tokens, plus included ZTWIM and Service Mesh L7 authorization — no extra SKU) anchor model supply-chain
   integrity and least-privilege inference access, while optional OpenShift AI (Model Registry and NVIDIA NeMo
-  Guardrails managed via the TrustyAI Operator in 3.5, replacing the deprecated FMS Guardrails Orchestrator) and
+  Guardrails managed via the TrustyAI Operator — GA with bidirectional fail-closed MaaS enforcement in OpenShift
+  AI 3.6, now the sole supported guardrails solution after FMS Guardrails Orchestrator removal) and
   optional supply-chain add-ons (RHTAS, Quay, RHACS) add auditable model lineage, signed ModelCar provenance, and
   inline runtime safety guardrails. For cluster API audit logging and immutable SIEM retention, see the Compliance
   & Audit track — and stay honest about the limits: AI risk classification, dataset legality, human oversight

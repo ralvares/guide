@@ -20,11 +20,12 @@ hubs:
       identities. Still needed: encryption at rest, certificate management for
       external endpoints, and corporate vault/HSM."
 outcomes:
-  risk: Eliminates static API keys and long-lived service tokens across
-    microservices and AI agents.
+  risk: >-
+    Replaces static API keys and long-lived service tokens across SPIFFE/OIDC-capable microservices and AI
+    agents (legacy databases and external SaaS APIs still require Vault with ESO/CSI).
   metric: Share of workloads using short-lived attested SPIFFE identities.
   effort: Managed operator integrating with Service Mesh, cert-manager and Vault.
-  money: Eliminates secret sprawl and credential-rotation outages.
+  money: Reduces static secret sprawl and credential-rotation outages across modern workloads.
 mitigates:
   - T1552
   - T1078

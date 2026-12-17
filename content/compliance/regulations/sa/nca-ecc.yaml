@@ -14,6 +14,26 @@ summary: >-
   across 4 domains: governance, defense, resilience, and third-party/cloud security (OT/ICS
   controls moved to NCA OTCC).
 enforcement_note: "In force for Saudi government entities and critical national infrastructure (ECC-2:2024)"
+auditor_guidance:
+  scope_and_isolation: >-
+    Saudi NCA Essential Cybersecurity Controls (ECC-2:2024) are mandatory minimum baselines for Saudi
+    government agencies and critical national infrastructure across 4 domains (Governance, Defense,
+    Resilience, Third-Party/Cloud; OT/ICS moved to NCA OTCC; cloud hosting also invokes NCA CCC;
+    critical systems invoke NCA CSCC). OpenShift covers technical controls inside in-Kingdom
+    infrastructure only; NCA governance, Saudi cybersecurity personnel/nationalization rules,
+    in-Kingdom data residency, Haseen reporting, and NCA-accredited audits stay customer-owned.
+  what_auditors_ask:
+    - Which overlapping NCA frameworks apply to this system (ECC-2:2024, CCC for cloud, CSCC for critical systems, OTCC for OT/ICS), and show me your latest NCA Haseen compliance assessment?
+    - Show me proof of strict in-Kingdom hosting for all production workloads, container registries, backups, KMS/HSM keys, SIEM logs, and remote administrative/SOC operations.
+    - Show me compliance with NCA cryptographic standards, quarterly vulnerability assessments, annual penetration testing, and NCA cybersecurity governance roles (including Saudi national/resident staffing mandates).
+  dont_say_this:
+    - Do not confuse NCA ECC-2:2024 with NCA CCC (Cloud Cybersecurity Controls), NCA CSCC, NCA OTCC, or SAMA CSF (banks must satisfy SAMA CSF alongside applicable NCA mandates).
+    - Do not allow OpenShift Telemetry, external SaaS scanners, or cross-border SIEM/backup replication outside Saudi Arabia without explicit regulatory clearance.
+    - Do not claim OpenShift technical features satisfy NCA governance, Saudization/staffing rules, physical security, or formal Haseen compliance attestation.
+  evidence_artifacts:
+    - Signed NCA ECC-2:2024 (and CCC/CSCC where applicable) compliance matrix, Haseen submission records, and in-Kingdom hosting/data-residency diagrams (including disconnected Quay, SIEM, and HSM).
+    - Timestamped Compliance Operator, RHACS/Quay quarterly vulnerability assessment reports, independent penetration test closures, and approved cryptographic/TLS configuration exports.
+    - Immutable in-Kingdom SIEM logs, signed privileged-access recertification records, and dated OADP/GitOps backup restoration and incident-response drill reports.
 segments:
   - public-sector
   - fsi

@@ -10,6 +10,10 @@ import {
   CodeBlockAction,
   CodeBlockCode,
   Content,
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateBody,
+  EmptyStateFooter,
   Flex,
   FlexItem,
   Gallery,
@@ -138,48 +142,67 @@ export function LabsIndexPage() {
 
       <PageSection className="spk-page-canvas">
         <div className="spk-container">
-          <Gallery hasGutter minWidths={{ default: '310px' }}>
-            {filtered.map((l) => (
-              <GalleryItem key={l.key}>
-                <Card isFullHeight>
-                  <CardTitle>
-                    <Link to={buildHref(`/lab/${l.key}`)}>{l.title}</Link>
-                  </CardTitle>
-                  <CardBody>
-                    <Stack hasGutter>
-                      {l.summary && (
+          {filtered.length === 0 ? (
+            <EmptyState titleText={strings.labsPage.noMatches} headingLevel="h2">
+              <EmptyStateBody>{strings.labsPage.subtitle}</EmptyStateBody>
+              <EmptyStateFooter>
+                <EmptyStateActions>
+                  <Button
+                    variant="secondary"
+                    onClick={() => {
+                      setFilterText('');
+                      setLevelFilter('');
+                    }}
+                  >
+                    {strings.labsPage.clearFilters}
+                  </Button>
+                </EmptyStateActions>
+              </EmptyStateFooter>
+            </EmptyState>
+          ) : (
+            <Gallery hasGutter minWidths={{ default: '310px' }}>
+              {filtered.map((l) => (
+                <GalleryItem key={l.key}>
+                  <Card isFullHeight>
+                    <CardTitle>
+                      <Link to={buildHref(`/lab/${l.key}`)}>{l.title}</Link>
+                    </CardTitle>
+                    <CardBody>
+                      <Stack hasGutter>
+                        {l.summary && (
+                          <StackItem>
+                            <Content>
+                              <p>{l.summary}</p>
+                            </Content>
+                          </StackItem>
+                        )}
                         <StackItem>
-                          <Content>
-                            <p>{l.summary}</p>
-                          </Content>
+                          <LabelGroup>
+                            <Label isCompact color="blue">
+                              {strings.enums.level[l.level]}
+                            </Label>
+                            {l.minutes && (
+                              <Label isCompact variant="outline">
+                                {l.minutes} {strings.common.minutesShort}
+                              </Label>
+                            )}
+                            {l.steps && (
+                              <Label isCompact variant="outline">
+                                {l.steps.length} {strings.demo.steps.toLowerCase()}
+                              </Label>
+                            )}
+                          </LabelGroup>
                         </StackItem>
-                      )}
-                      <StackItem>
-                        <LabelGroup>
-                          <Label isCompact color="blue">
-                            {strings.enums.level[l.level]}
-                          </Label>
-                          {l.minutes && (
-                            <Label isCompact variant="outline">
-                              {l.minutes} {strings.common.minutesShort}
-                            </Label>
-                          )}
-                          {l.steps && (
-                            <Label isCompact variant="outline">
-                              {l.steps.length} {strings.demo.steps.toLowerCase()}
-                            </Label>
-                          )}
-                        </LabelGroup>
-                      </StackItem>
-                    </Stack>
-                  </CardBody>
-                  <CardFooter>
-                    <Link to={buildHref(`/lab/${l.key}`)}>{strings.common.openFullAnswer} →</Link>
-                  </CardFooter>
-                </Card>
-              </GalleryItem>
-            ))}
-          </Gallery>
+                      </Stack>
+                    </CardBody>
+                    <CardFooter>
+                      <Link to={buildHref(`/lab/${l.key}`)}>{strings.labsPage.openLab} →</Link>
+                    </CardFooter>
+                  </Card>
+                </GalleryItem>
+              ))}
+            </Gallery>
+          )}
         </div>
       </PageSection>
     </>
@@ -217,6 +240,7 @@ export function LabDetailPage() {
 
   useEffect(() => {
     setDoneSteps([]);
+    setCopiedIdx(null);
   }, [key]);
 
   if (loading) {
@@ -245,9 +269,28 @@ export function LabDetailPage() {
   };
 
   const copyCommand = (idx: number, cmd: string) => {
-    void navigator.clipboard?.writeText(cmd);
+    const fallbackCopy = () => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = cmd;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch {
+        // Ignore clipboard errors in restricted offline views
+      }
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(cmd).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
     setCopiedIdx(idx);
-    setTimeout(() => setCopiedIdx(null), 1500);
+    setTimeout(() => setCopiedIdx((prev) => (prev === idx ? null : prev)), 1500);
   };
 
   return (

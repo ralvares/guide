@@ -90,6 +90,11 @@ function getSearchIndex(): Promise<MiniSearch<SearchDoc>> {
         MiniSearch.loadJSON<SearchDoc>(JSON.stringify(raw), {
           fields: ['title', 'aliases', 'tags', 'text'],
           storeFields: ['title', 'type', 'route', 'official_url', 'segments', 'text'],
+          tokenize: (text) =>
+            text
+              .toLowerCase()
+              .split(/[^a-z0-9.]+|(?<!\d)\.(?!\d)/)
+              .filter(Boolean),
         }),
       )
       .catch((err) => {

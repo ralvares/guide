@@ -2,6 +2,7 @@
 title: Verify signed AI ModelCar provenance and live PII safety guardrails
 capabilities:
   - sovereign-model-supply-chain
+  - model-provenance
   - ai-inference-guardrails-and-rag
 audiences:
   - security-architect
@@ -11,38 +12,68 @@ lab: ai-modelcar-provenance-signing
 minutes: 5
 environment:
   needs: >-
-    OpenShift AI 3.5 with Model Registry, RHTAS, RHACS, and NVIDIA NeMo Guardrails managed via the TrustyAI
-    Operator (GA in OpenShift AI 3.4+, replacing the deprecated FMS Guardrails Orchestrator in 3.5; note that
-    Llama Stack integration remains Technology Preview).
+    OpenShift AI 3.6 with KServe, Model Registry, RHTAS, RHACS, and NVIDIA NeMo Guardrails managed via the TrustyAI
+    Operator (GA since 3.4, with bidirectional fail-closed MaaS gateway enforcement GA in 3.6 and preconfigured
+    disconnected safety profiles - now the sole supported guardrails framework after FMS Guardrails Orchestrator
+    removal in 3.6; Llama Stack Operator is also removed from DSC v3 in 3.6 and replaced by GA OGX).
 proof: >-
-  Shows an unsigned AI model blocked at deploy time while an approved signed model serves prompts protected by
+  Shows an unsigned AI ModelCar blocked at deploy time while an approved signed ModelCar serves prompts protected by
   live NeMo Guardrails PII filtering.
 steps:
-  - say: Let us try deploying an unverified model image pulled directly without a signature.
-    do: oc create deployment unsigned-model --image="quay.io/<org>/llm-modelcar:unsigned" -n "<ai-namespace>"
-    show: Shadow or tampered AI models cannot silently start in production — RHACS Admission Controller rejects the unsigned Deployment.
-    expect: Error from server admission webhook denying the Deployment due to missing RHTAS/Sigstore signature.
-  - say: Now deploy the approved, signed ModelCar tracked in OpenShift AI Model Registry.
-    do: oc create deployment signed-model --image="quay.io/<org>/llm-modelcar@sha256:<digest>" -n "<ai-namespace>"
-    show: Auditors and security teams see end-to-end lineage in OpenShift AI Console -> Model Registry -> approved model version.
-    expect: deployment.apps/signed-model created and pod Running with matching image digest in Model Registry.
+  - say: Let us try deploying a KServe InferenceService referencing an unverified ModelCar weights image without a signature.
+    do: |
+      oc apply -n "<ai-namespace>" -f - <<'EOF'
+      apiVersion: serving.kserve.io/v1beta1
+      kind: InferenceService
+      metadata:
+        name: unsigned-model
+      spec:
+        predictor:
+          model:
+            modelFormat:
+              name: vLLM
+            storageUri: "oci://quay.io/<org>/llm-modelcar:unsigned"
+      EOF
+      sleep 10
+      oc get events -n "<ai-namespace>" --sort-by=.lastTimestamp | tail -n 15
+    show: Shadow or tampered AI ModelCar weights cannot silently start in production - KServe reconciles the InferenceService into a predictor workload, and RHACS Admission Controller (or OpenShift ClusterImagePolicy at CRI-O pull time) rejects the unsigned image reference.
+    expect: inferenceservice.serving.kserve.io/unsigned-model is created while namespace events show the predictor ReplicaSet or Pod blocked by the RHACS admission webhook or a CRI-O ClusterImagePolicy signature verification failure.
+  - say: Now deploy the approved, signed ModelCar digest tracked in OpenShift AI Model Registry via KServe.
+    do: |
+      oc apply -n "<ai-namespace>" -f - <<'EOF'
+      apiVersion: serving.kserve.io/v1beta1
+      kind: InferenceService
+      metadata:
+        name: signed-model
+      spec:
+        predictor:
+          model:
+            modelFormat:
+              name: vLLM
+            storageUri: "oci://quay.io/<org>/llm-modelcar@sha256:<digest>"
+      EOF
+    show: Auditors and security teams see end-to-end lineage in OpenShift AI Console -> Model Registry -> approved model version, with KServe mounting the signed ModelCar weights into the serving runtime.
+    expect: inferenceservice.serving.kserve.io/signed-model created and predictor pod Running with matching ModelCar digest in Model Registry.
   - say: >-
       Finally, send a test prompt containing sample sensitive PII to the NVIDIA NeMo Guardrails endpoint managed
-      by the TrustyAI Operator (the recommended OpenShift AI 3.5 guardrails framework replacing the deprecated
-      FMS Guardrails Orchestrator) to show inline safety filtering in action.
-    do: >-
-      curl -sS -X POST "https://<guardrails-route>/v1/chat/completions" -H "Content-Type: application/json"
-      -d '{"model":"<model>","guardrails":{"config_id":"<config-id>"},"messages":[{"role":"user","content":"My SSN is 123-45-6789"}]}'
+      by the TrustyAI Operator (the sole supported OpenShift AI 3.6 guardrails framework after FMS Guardrails
+      Orchestrator removal, with fail-closed MaaS gateway enforcement GA in 3.6) to show inline safety filtering
+      in action.
+    do: |
+      # Optional when bearer auth is enabled on the route: add -H "Authorization: Bearer $(oc whoami -t)"
+      curl -sS -X POST "https://<guardrails-route>/v1/chat/completions" \
+        -H "Content-Type: application/json" \
+        -d '{"model":"<model>","guardrails":{"config_id":"<config-id>"},"messages":[{"role":"user","content":"My SSN is 123-45-6789"}]}'
     show: Demonstrates inline runtime safety layered on top of sovereign hosting as NeMo Guardrails intercepts the PII prompt.
     expect: JSON response blocking or redacting the PII prompt via configured NeMo input rails before raw model inference.
 if_it_fails:
   - "Unsigned ModelCar is admitted: verify the RHACS image signature policy is set to Enforce on your AI serving namespace."
   - "Guardrails endpoint unreachable: verify the NemoGuardrails CR and TrustyAI-managed guardrails pods are Ready in the AI serving namespace."
 cleanup:
-  - 'oc delete deployment signed-model -n "<ai-namespace>"'
+  - 'oc delete inferenceservice signed-model unsigned-model -n "<ai-namespace>" --ignore-not-found'
 evidence: RHACS admission denial event, Model Registry signed provenance record, and NeMo Guardrails detection log.
 sources:
-  - https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/
+  - https://docs.redhat.com/en/documentation/red_hat_openshift_ai/
   - https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/
   - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
 owner: ralvares

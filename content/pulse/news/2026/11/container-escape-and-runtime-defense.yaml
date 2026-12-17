@@ -15,9 +15,27 @@ what_happened: Security reviews and customer RFPs routinely ask how OpenShift de
 why_customers_care: CISOs and architects use real past container escapes as a litmus test for whether a platform relies
   on a single control or genuine defense-in-depth.
 they_will_ask:
-  - Were OpenShift and RHEL fixed for Leaky Vessels and regreSSHion?
-  - Why does OpenShift default SELinux + non-root SCC matter during a container escape?
-  - How do we detect an escape attempt in real time?
+  - ask: "Were OpenShift and RHEL fixed for Leaky Vessels and regreSSHion?"
+    answer: >-
+      Yes. Red Hat published official CSAF 2.0 VEX advisories for both flaws: Leaky Vessels (CVE-2024-21626, runc)
+      was fixed via backported runc errata across affected OpenShift and RHEL streams, and regreSSHion
+      (CVE-2024-6387, OpenSSH) was fixed in RHEL 9 (RHSA-2024:4312) and affected OpenShift 4.13-4.16 RHCOS errata
+      while RHEL 6, 7, 8, and 10 were marked not affected. Always check the live CSAF 2.0 VEX record for your exact
+      product stream.
+  - ask: "Why does OpenShift default SELinux + non-root SCC matter during a container escape?"
+    answer: >-
+      Built-in OpenShift runs workloads under default non-root restricted-v2 Security Context Constraints (SCCs) with
+      enforcing SELinux labels and immutable RHCOS (/usr read-only) out of the box. Even if a runtime bug leaks
+      access toward the host, SELinux confinement and non-root UIDs restrict what the escaped process can read or
+      modify, and opt-in included OpenShift Sandboxed Containers (Kata VMs) add a separate micro-VM kernel boundary
+      for high-risk workloads.
+  - ask: "How do we detect an escape attempt in real time?"
+    answer: >-
+      Built-in OpenShift writes Kubernetes API audit logs locally (and included OpenShift Logging forwards them to
+      your SIEM via ClusterLogForwarder), while optional Red Hat Advanced Cluster Security (RHACS) monitors container
+      runtime activity against locked process baselines and behavioral policies. When an unexpected process or
+      privilege-escalation pattern appears, optional RHACS alerts immediately and can trigger asynchronous
+      enforcement (killing the pod or scaling the deployment to zero, not synchronous kernel syscall blocking).
 answer_with:
   questions:
     - platform-hardening/stop-containers-running-as-root

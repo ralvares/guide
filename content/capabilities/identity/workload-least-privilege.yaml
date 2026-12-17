@@ -16,7 +16,7 @@ hubs:
 outcomes:
   risk: Limits blast radius if an application container is compromised.
   metric: Reduction in workloads running with automounted or privileged service accounts.
-  effort: Built-in projected tokens and restricted-v2 SCCs, optionally paired with RHACS deploy-time policies.
+  effort: Built-in projected tokens and restricted-v2 SCCs enforced declaratively per namespace and service account.
   money: Prevents lateral cluster takeover without extra agents.
 mitigates:
   - T1552
@@ -33,6 +33,3 @@ solution_layers:
   platform: >-
     OpenShift enforces non-root restricted-v2 SCCs and projects short-lived, audience-bound service account
     tokens automatically instead of static forever tokens.
-  products: >-
-    Optional RHACS flags deployments mounting unnecessary service account tokens or bound to over-privileged
-    ClusterRoles at deploy time.

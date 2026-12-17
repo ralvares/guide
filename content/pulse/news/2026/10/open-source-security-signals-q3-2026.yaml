@@ -24,9 +24,27 @@ why_customers_care: >-
   want to know how to prioritize what is truly exploited and fix high-leverage dependencies without breaking
   production applications.
 they_will_ask:
-  - AI is finding vulnerabilities faster than we can patch — why aren't CVSS severity scores enough anymore?
-  - How do we fix deep transitive open-source libraries without breaking legacy Java or Python apps?
-  - How do CISA KEV, Red Hat VEX, and Lightwell shrink our CVE backlog in practice?
+  - ask: "AI is finding vulnerabilities faster than we can patch - why aren't CVSS severity scores enough anymore?"
+    answer: >-
+      CVSS scores measure theoretical worst-case severity in isolation, not whether a flaw is actively exploited or
+      reachable in your environment. AI-speed discovery floods teams with high-CVSS findings buried in unaffected or
+      unused transitive dependencies, so prioritizing by active exploitation (CISA KEV), vendor VEX verdicts, and
+      live runtime exposure focuses patching on real risk.
+  - ask: "How do we fix deep transitive open-source libraries without breaking legacy Java or Python apps?"
+    answer: >-
+      Instead of forcing disruptive major framework upgrades across working apps, optional Red Hat Trusted Profile
+      Analyzer (RHTPA) maps shared transitive dependencies across your stored SBOMs so you can target high-leverage
+      libraries first. Optional Red Hat Lightwell then provides SLSA Level 3 signed, backported security fixes pinned
+      to your existing Java (Maven) or Python (PyPI) versions for eligible curated packages, closing CVEs without
+      risky rewrites.
+  - ask: "How do CISA KEV, Red Hat VEX, and Lightwell shrink our CVE backlog in practice?"
+    answer: >-
+      Each optional add-on cuts a different slice of backlog noise independently: optional RHACS 5.0 prioritizes
+      actively exploited runtime flaws using CISA KEV and Red Hat CSAF 2.0 VEX verdicts, while optional RHTPA filters
+      stored SBOMs with vendor VEX data (noting honestly that VEX reflects vendor-confirmed package status rather
+      than custom source-code call-graph reachability). For eligible pinned Java and Python packages that remain
+      vulnerable, optional Red Hat Lightwell delivers drop-in backported patches with CycloneDX SBOMs and VEX
+      advisories.
 answer_with:
   questions:
     - vulnerability-management/ai-speed-cves-and-deep-dependencies

@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../../../schemas/releases.schema.json
+product: sandboxed-containers
+updated: '2026-12-17'
+releases:
+  - version: "1.14"
+    status: current
+    released: "2026"
+    headline: "Agent Sandbox 1.0 GA, Hosted Control Planes, AWS STS / GCP WIF short-lived cloud credentials, and disconnected Azure/ARO Confidential Containers."
+    summary: >
+      OpenShift Sandboxed Containers 1.14 (Kata Containers 3.32.0, included with OpenShift with no extra SKU)
+      graduates Red Hat build of Agent Sandbox 1.0 to General Availability for running untrusted and AI-generated
+      code inside isolated micro-VM kernels. It also delivers GA short-lived cloud credentials (AWS STS and GCP
+      WIF), Hosted Control Planes support, disconnected Azure/ARO Confidential Containers, and mixed-node
+      clusters while keeping Confidential GPUs in Technology Preview.
+    highlights:
+      - title: "Red Hat build of Agent Sandbox 1.0 (GA)"
+        kind: new
+        what_changed: >
+          Graduates Red Hat build of Agent Sandbox from 0.9 Technology Preview to 1.0 General Availability
+          (opt-in via agentSandbox=true). Introduces Sandbox, SandboxTemplate, SandboxWarmPool, and SandboxClaim
+          custom resources with managed default NetworkPolicies permitting ingress only from the sandbox router
+          and Kata / kata-remote micro-VM isolation for untrusted or AI-generated code and MCP code-execution
+          workloads.
+        why_it_matters: >
+          Platform teams can isolate autonomous AI coding agents and untrusted tool execution in dedicated
+          micro-VM kernels with warm pools for fast startup today using an included OpenShift operator.
+        source: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/1.14/whats_new-osc_1_14_release_notes
+      - title: "Short-lived cloud credentials (AWS STS & GCP WIF) and Hosted Control Planes (GA)"
+        kind: security
+        what_changed: >
+          Adds General Availability support for short-lived cloud identity tokens via AWS Security Token Service
+          (STS) and Google Cloud Workload Identity Federation (WIF) for peer-pod provisioning, eliminating static
+          cloud IAM keys. Also adds GA support for running OpenShift Sandboxed Containers on Hosted Control
+          Planes (bare metal, Azure, and AWS in DaemonSet mode) and mixed-node clusters via Node Feature
+          Discovery (enableMixedCluster: true).
+        why_it_matters: >
+          Removes static cloud credentials from sandboxed container infrastructure and lets regulated enterprises
+          combine Hosted Control Planes isolation with selective Kata VM worker nodes.
+        source: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/1.14/whats_new-osc_1_14_release_notes
+      - title: "Disconnected Azure/ARO Confidential Containers and IBM Secure Execution images (GA)"
+        kind: security
+        what_changed: >
+          Delivers General Availability support for Confidential Containers in disconnected Azure and Azure Red Hat
+          OpenShift (ARO) environments, pre-built IBM Secure Execution images for IBM Z and LinuxONE, nested
+          virtualization on GCP/AWS/Azure, and Intel TDX UDS by default alongside the Red Hat build of Trustee
+          Operator (TrusteeConfig Permissive and Restrictive profiles).
+        why_it_matters: >
+          Enables air-gapped financial, public-sector, and mainframe-adjacent customers to deploy hardware-attested
+          confidential workloads without external internet dependencies.
+        source: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/1.14/whats_new-osc_1_14_release_notes
+      - title: "Confidential GPU workloads & Console dynamic plugins (Technology Preview)"
+        kind: tech-preview
+        what_changed: >
+          Confidential GPU protection (NVIDIA H100 GPU with Confidential Containers on Azure peer pods, AMD
+          SEV-SNP, and Red Hat build of Trustee GPU verifier) and OpenShift web console dynamic plugins for
+          Sandboxed Containers, Confidential Containers, and Trustee remain Technology Preview in 1.14.
+        why_it_matters: >
+          Lets AI security teams pilot encrypted GPU memory and hardware-attested inference today while setting
+          honest production expectations that Confidential GPUs are not yet GA.
+        source: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/1.14/whats_new-osc_1_14_release_notes
+    deprecations:
+      - item: "Red Hat build of Agent Sandbox 0.9 Technology Preview"
+        impact: "Replaced by Agent Sandbox 1.0 GA custom resources and managed sandbox router policies."
+        replacement: "Adopt opt-in Red Hat build of Agent Sandbox 1.0 GA (agentSandbox=true) in OpenShift Sandboxed Containers 1.14."
+    release_notes_url: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/1.14/whats_new-osc_1_14_release_notes

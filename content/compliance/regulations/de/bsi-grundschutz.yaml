@@ -11,8 +11,29 @@ summary: >-
   Kubernetes/container building blocks (APP.4.4, SYS.1.6), mandatory for German federal agencies and widely
   used to evidence KRITIS (§§ 30, 31, and 39 BSIG, formerly § 8a BSIG) and ISO 27001 on the basis of IT-Grundschutz.
 enforcement_note: >-
-  BSI IT-Grundschutz Compendium (Edition 2023 active alongside transition to IT-Grundschutz++;
-  mandatory for German federal administration via UP Bund)
+  BSI-Standard 300-1 ("Methodik Grundschutz++") published October 2026 with certifications opening
+  January 1, 2027, while the classic IT-Grundschutz Compendium Edition 2023 remains certifiable
+  through November 30, 2031 (mandatory for German federal administration via UP Bund)
+auditor_guidance:
+  scope_and_isolation: >-
+    BSI IT-Grundschutz (Compendium Edition 2023 certifiable through Nov 30, 2031, alongside
+    BSI-Standard 300-1 Methodik Grundschutz++ opening Jan 1, 2027) and KRITIS (Sections 30, 31, and 39
+    BSIG) audit the customer's entire Informationsverbund (information domain), not just container
+    Bausteine APP.4.4 (Kubernetes) and SYS.1.6 (Containerization). Every upstream Baustein (ISMS, ORP,
+    CON, OPS, DER, INF, NET, SYS) must be modeled, risk-assessed, and audited by a BSI-certified
+    auditor; hyperscaler deployments also trigger BSI C5 attestation scrutiny.
+  what_auditors_ask:
+    - Show me your Strukturanalyse, Schutzbedarfsfeststellung (normal, high, or very high protection needs), and complete Baustein Modellierung across ORP, CON, OPS, DER, NET, SYS.1.6, and APP.4.4.
+    - Show me every unfulfilled Basis- or Standard-Anforderung in APP.4.4 and SYS.1.6, your formal Risikoanalyse (BSI-Standard 200-3) for deviations, and where clusters require dedicated separation for very high Schutzbedarf.
+    - For KRITIS or federal agencies, show me your BSI-certified audit readiness, C5 attestation for any cloud IaaS layer, and Section 39 BSIG attack-detection (SzA) telemetry integration.
+  dont_say_this:
+    - Do not claim OpenShift is BSI IT-Grundschutz certified or that passing Compliance Operator CIS scans automatically fulfills APP.4.4 and SYS.1.6 requirements.
+    - Do not ignore Schutzbedarfsfeststellung (High/Very High protection needs demand additional erhoehter Schutzbedarf measures such as dedicated clusters, HSM-backed keys, and formal risk analyses).
+    - Do not omit KRITIS Systeme zur Angriffserkennung (SzA) requirements (requires SIEM/SOC correlation and anomaly detection beyond raw cluster logs).
+  evidence_artifacts:
+    - Complete BSI IT-Grundschutz Modellierung and Basis-/Standard-Check tracking for APP.4.4 and SYS.1.6 with documented BSI 200-3 risk analyses for any deviations.
+    - Timestamped Compliance Operator, GitOps/RHACM declarative hardening baselines, RHCOS immutable OS proof, and RHACS/NetObserv SzA telemetry feeds into the customer SIEM.
+    - BSI C5 cloud attestation (if cloud-hosted), signed emergency/BCM test logs (DER.4), and prior BSI-certified auditor or KRITIS Section 39 audit reports.
 segments:
   - public-sector
   - fsi

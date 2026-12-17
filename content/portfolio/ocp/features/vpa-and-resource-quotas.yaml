@@ -10,6 +10,6 @@ stages:
   - platform
 maturity: ga
 since: '4.8'
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/nodes/working-with-pods#nodes-pods-vertical-autoscaler-about
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/optimize-nodes_pods_vertical_autoscaler_about
 owner: ralvares
 status: draft

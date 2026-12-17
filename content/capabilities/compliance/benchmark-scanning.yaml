@@ -21,6 +21,7 @@ gaps:
   - grc-audit-certification
 labs:
   - security-compliance-addons-layered-defense
+  - compliance-operator-tailoring-profile
 tags:
   - compliance
 owner: ralvares

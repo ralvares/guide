@@ -6,7 +6,7 @@ summary: >-
   network-policy allow/deny evidence.
 upstream:
   - NetObserv
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/network_observability/index
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/networking-network_observability_con
 sku:
   offerings:
     - Included with Red Hat OpenShift Container Platform
