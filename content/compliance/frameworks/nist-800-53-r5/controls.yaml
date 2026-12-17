@@ -230,7 +230,7 @@
   title: Event Logging
   hub: audit-and-logging
   relation: superset
-  resolution: process
+  resolution: via-product
   resolution_note: "Defining organization-wide auditable event types and reviewing them periodically is customer-owned governance; automated Compliance Operator checks cover the OpenShift API audit profile slice only."
 - key: "AU-3"
   title: Content of Audit Records

@@ -69,7 +69,7 @@
   title: Privileged administrative access restriction
   hub: identity-and-access-control
   relation: subset
-  resolution: process
+  resolution: via-product
   resolution_note: "Enterprise privileged access allocation, PAM break-glass, and periodic recertification across Active Directory, cloud IAM, hypervisors, and databases are customer ISMS duties; OpenShift RBAC, SCCs, and optional RHACS cover cluster privileges only."
 - key: "A.8.5"
   title: Strong authentication and MFA enforcement
@@ -87,13 +87,13 @@
   title: Technical vulnerability discovery and patching
   hub: vulnerability-management
   relation: intersects
-  resolution: process
+  resolution: via-product
   resolution_note: "Enterprise vulnerability intelligence, remediation SLAs, risk acceptance, and non-OpenShift assets (endpoints, hypervisors, network devices, databases, SaaS) are customer ISMS duties; RHCOS updates, Quay, and optional RHACS cover cluster and container layers only."
 - key: "A.8.9"
   title: Baseline hardening and drift management
   hub: configuration-hardening
   relation: intersects
-  resolution: process
+  resolution: via-product
   resolution_note: "OpenShift MachineConfigs, Compliance Operator, GitOps, and optional RHACM manage cluster and RHCOS baselines only; enterprise configuration standards, deviation approvals, and non-OpenShift hardware, networks, and endpoints remain customer ISMS duties."
 - key: "A.8.12"
   title: Data leakage and exfiltration prevention
@@ -105,37 +105,37 @@
   title: Control-plane and workload data backups
   hub: resilience-and-recovery
   relation: subset
-  resolution: process
+  resolution: via-product
   resolution_note: "Included OADP and etcd snapshots provide technical cluster/PV backups; enterprise non-cluster database and SaaS backups, immutable off-site WORM storage, periodic restore-verification drills, and alignment to the topic-specific backup policy and SoA remain customer ISMS responsibilities."
 - key: "A.8.15"
   title: Audit and security event logging
   hub: audit-and-logging
   relation: intersects
-  resolution: process
+  resolution: via-product
   resolution_note: "OpenShift API/node audit logging and forwarding cover the cluster tier only; immutable SIEM storage, tamper protection, analyst review, clock sync (A.8.17), legal/privacy logging limits, and non-OpenShift, application, and database logs are customer ISMS duties."
 - key: "A.8.16"
   title: Continuous runtime and anomaly monitoring
   hub: runtime-threat-detection
   relation: intersects
-  resolution: process
+  resolution: via-product
   resolution_note: "Enterprise 24x7 SOC monitoring, SIEM anomaly baselines, and incident evaluation across all ISMS assets are customer operations; OpenShift telemetry, Network Observability, and optional RHACS supply cluster signals only."
 - key: "A.8.20"
   title: Network boundary and traffic protection
   hub: network-segmentation
   relation: intersects
-  resolution: process
+  resolution: via-product
   resolution_note: "Corporate LAN/WAN, perimeter firewalls, routers/switches, and Wi-Fi security are customer network-operations duties; OpenShift NetworkPolicies, ingress TLS, and opt-in OVN IPsec or Service Mesh secure intra-cluster traffic only."
 - key: "A.8.22"
   title: Network segmentation and tenant isolation
   hub: network-segmentation
   relation: intersects
-  resolution: process
+  resolution: via-product
   resolution_note: "Enterprise network zoning (VLANs, VRFs, DMZs, and firewalls) is customer network architecture; OpenShift namespaces and NetworkPolicies govern intra-cluster pod traffic only."
 - key: "A.8.24"
   title: Cryptographic protection and key lifecycle
   hub: secrets-and-cryptography
   relation: intersects
-  resolution: process
+  resolution: via-product
   resolution_note: "Enterprise cryptographic policy, legal/export compliance, physical HSM/KMS custody, full key lifecycle governance, and database/endpoint encryption are customer ISMS duties; OpenShift automates cluster PKI, TLS profiles, install-time FIPS mode, and opt-in etcd encryption only."
 - key: "A.8.25"
   title: Secure build and release lifecycle
@@ -153,7 +153,7 @@
   title: Isolation of dev, test, and production environments
   hub: network-segmentation
   relation: intersects
-  resolution: process
+  resolution: via-product
   resolution_note: "Strict A.8.31 separation requires dedicated clusters/infrastructure, separate databases and credentials, anonymized test data, and formal promotion approvals; namespaces inside one shared cluster do not substitute for hard environment separation."
 - key: "A.8.32"
   title: Controlled configuration and release change management

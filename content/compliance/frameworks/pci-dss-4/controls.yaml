@@ -9,7 +9,7 @@
   title: Inbound and outbound CDE traffic isolation
   hub: network-segmentation
   relation: subset
-  resolution: process
+  resolution: via-product
   resolution_note: "Kubernetes NetworkPolicy alone does NOT isolate the CDE on a shared cluster or shrink PCI scope because pods share the Linux kernel, container runtime, CNI, etcd, and control plane (pulling the entire shared cluster into CDE scope); run CDE workloads on dedicated clusters behind external stateful Network Security Controls (NSCs) validated by Req. 11.4.5 segmentation penetration testing (annually for merchants, every 6 months for service providers)."
 - key: "1.4"
   title: Boundary filtering between trusted and untrusted zones
@@ -27,7 +27,7 @@
   title: Encryption and protection of stored payment data
   hub: secrets-and-cryptography
   relation: subset
-  resolution: process
+  resolution: via-product
   resolution_note: "Protecting stored Primary Account Numbers (PAN) via truncation, tokenization, or payment-database encryption is application/database-owned; OpenShift opt-in etcd encryption covers Kubernetes Secrets, ConfigMaps, Routes, and OAuth tokens in etcd only (not application databases, persistent volumes, or PAN stores)."
 - key: "3.6"
   title: Cryptographic key lifecycle and KMS/HSM protection
@@ -57,7 +57,7 @@
   title: Software vulnerability tracking and timely patching
   hub: vulnerability-management
   relation: intersects
-  resolution: process
+  resolution: via-product
   resolution_note: "Req. 6.3 mandates customer vulnerability risk-ranking methodology (6.3.1), bespoke/custom/third-party software component inventory (6.3.2, mandatory March 31, 2025), and patching all Critical vulnerabilities within one month / 30 days (6.3.3) across all CDE OS, firmware, database, application, network, and container systems; optional RHACS and Quay cover container/node scanning only."
 - key: "6.4"
   title: Public-facing web application attack protection
@@ -75,7 +75,7 @@
   title: Least-privilege role definition and assignment
   hub: identity-and-access-control
   relation: subset
-  resolution: process
+  resolution: via-product
   resolution_note: "Req. 7.2 mandates documented access approval (7.2.2-7.2.3), semi-annual (6-month) human user access recertification with management sign-off (7.2.4, mandatory March 31, 2025), Targeted Risk Analysis periodic review of application/system accounts (7.2.5.1, mandatory March 31, 2025), and restricting direct query access to CHD databases (7.2.6); OpenShift RBAC enforces cluster roles only."
 - key: "8.2"
   title: Unique user identities and account lifecycle control
@@ -99,7 +99,7 @@
   title: Non-human service account credential hygiene and rotation
   hub: identity-and-access-control
   relation: subset
-  resolution: process
+  resolution: via-product
   resolution_note: "All of Req. 8.6 became mandatory March 31, 2025: 8.6.1 exceptional, approved, attributed interactive use of system accounts; 8.6.2 prohibiting hard-coded passwords/passphrases in scripts, config files, or source code; and 8.6.3 Targeted Risk Analysis-governed periodic rotation and complexity of application/system passwords. OpenShift projected ServiceAccount JWTs, External Secrets Operator, and ZTWIM assist with Kubernetes/vault credentials, while custom app DB/API secrets and TRA schedules remain customer AppSec/PAM processes."
 - key: "10.2"
   title: Security and API audit log generation
@@ -111,7 +111,7 @@
   title: Audit log tamper protection and restricted log access
   hub: audit-and-logging
   relation: subset
-  resolution: process
+  resolution: via-product
   resolution_note: "Local OpenShift node audit logs (/var/log/kube-apiserver/, /var/log/audit/) are NOT tamper-proof because cluster-admins or a compromised node can alter/delete local logs or modify ClusterLogForwarder; Req. 10.3.1-10.3.4 require immediate off-cluster forwarding via OpenShift Logging to an external WORM/immutable SIEM with separation of duties (cluster-admins cannot modify SIEM logs), strict RBAC protecting log-collector pods/configs, and FIM on log files."
 - key: "10.4"
   title: Automated daily review of security and audit logs
@@ -129,7 +129,7 @@
   title: Synchronized cluster clock sources across nodes
   hub: audit-and-logging
   relation: subset
-  resolution: process
+  resolution: via-product
   resolution_note: "Req. 10.6.1-10.6.3 require syncing all critical clocks from designated internal authoritative enterprise NTP/PTP time servers (not random public internet NTP pools from CDE nodes), protecting time configurations from tampering, and logging changes; OpenShift RHCOS chronyd via MachineConfig is a client consumer only and does not operate authoritative time servers or sync non-OpenShift CDE systems."
 - key: "11.3"
   title: Recurring internal and external vulnerability scanning
@@ -147,7 +147,7 @@
   title: Intrusion detection and file integrity monitoring
   hub: runtime-threat-detection
   relation: intersects
-  resolution: process
+  resolution: via-product
   resolution_note: "Req. 11.5.1 network IDS/IPS is 100% external, and 11.5.2 mandates at-least-weekly critical file change-detection alerting and response across all CDE systems; included opt-in File Integrity Operator (AIDE) covers RHCOS host files on cluster nodes only, while non-OpenShift FIM and Req. 11.6.1 payment-page HTTP header/script monitoring require external tooling."
 - key: "12.1"
   title: Organizational information security policy governance

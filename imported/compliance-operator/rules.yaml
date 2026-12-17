@@ -2,7 +2,7 @@
 # source_version: Compliance Operator (OCP 4.20-5.0)
 # imported: 2026-12-16
 # license: BSD-3-Clause (ComplianceAsCode)
-# checksum: sha256:803d48089820c02cc2ddac26f614040be48cee9d63c64c2b7a438f69a755b4ef
+# checksum: sha256:9ad4bad4a197e93504135e9aefad7724f996f1158f7fe3f62cc7b21f3e83cfbd
 - name: ocp4-api-server-api-priority-gate-enabled
   title: Enable API priority and fairness gate on the API server
   severity: medium
@@ -13,6 +13,7 @@
   profiles:
     - ocp4-cis
     - ocp4-moderate
+    - ocp4-pci-dss-4-0
     - ocp4-pci-dss
     - ocp4-nerc-cip
   controls:
@@ -34,8 +35,10 @@
   profiles:
     - ocp4-cis
     - ocp4-moderate
+    - ocp4-pci-dss-4-0
     - ocp4-pci-dss
     - ocp4-stig
+    - ocp4-nerc-cip
   controls:
     CIS-OCP:
       - "5.3.2"
@@ -46,6 +49,8 @@
       - Req-1.3
     DISA-STIG:
       - CNTR-OS-000100
+    NERC-CIP:
+      - CIP-005-7
 - name: ocp4-api-server-encryption-provider-cipher
   title: Ensure etcd data is encrypted at rest
   severity: high
@@ -57,8 +62,10 @@
     - ocp4-cis
     - ocp4-moderate
     - ocp4-high
+    - ocp4-pci-dss-4-0
     - ocp4-pci-dss
     - ocp4-stig
+    - ocp4-nerc-cip
   controls:
     CIS-OCP:
       - "1.2.29"
@@ -68,6 +75,8 @@
       - Req-3.5
     DISA-STIG:
       - CNTR-OS-000780
+    NERC-CIP:
+      - CIP-011-3
 - name: ocp4-audit-profile-set
   title: Ensure API server audit log profile is configured
   severity: medium
@@ -78,8 +87,10 @@
   profiles:
     - ocp4-cis
     - ocp4-moderate
+    - ocp4-pci-dss-4-0
     - ocp4-pci-dss
     - ocp4-stig
+    - ocp4-nerc-cip
   controls:
     CIS-OCP:
       - "3.2.1"
@@ -91,6 +102,8 @@
       - Req-10.2
     DISA-STIG:
       - CNTR-OS-000150
+    NERC-CIP:
+      - CIP-007-6
 - name: ocp4-scc-drop-container-capabilities
   title: Ensure containers drop unnecessary Linux capabilities
   severity: high
@@ -161,8 +174,10 @@
   profiles:
     - ocp4-cis
     - ocp4-moderate
+    - ocp4-pci-dss-4-0
     - ocp4-pci-dss
     - ocp4-stig
+    - ocp4-nerc-cip
   controls:
     CIS-OCP:
       - "1.2.30"
@@ -173,6 +188,9 @@
       - Req-4.2
     DISA-STIG:
       - CNTR-OS-000020
+    NERC-CIP:
+      - CIP-005-7
+      - CIP-011-3
 - name: ocp4-file-integrity-exists
   title: Ensure File Integrity Operator is deployed and monitoring nodes
   severity: medium
@@ -182,13 +200,17 @@
   remediation: false
   profiles:
     - ocp4-moderate
+    - ocp4-pci-dss-4-0
     - ocp4-pci-dss
     - ocp4-stig
+    - ocp4-nerc-cip
   controls:
     NIST-800-53:
       - SI-7
     PCI-DSS:
       - Req-11.5
+    NERC-CIP:
+      - CIP-010-4
 - name: ocp4-rbac-limit-cluster-admin
   title: Review and minimize use of cluster-admin role
   severity: high
@@ -199,8 +221,10 @@
   profiles:
     - ocp4-cis
     - ocp4-moderate
+    - ocp4-pci-dss-4-0
     - ocp4-pci-dss
     - ocp4-stig
+    - ocp4-nerc-cip
   controls:
     CIS-OCP:
       - "5.1.1"
@@ -210,5 +234,7 @@
       - Req-7.2
     DISA-STIG:
       - CNTR-OS-000090
+    NERC-CIP:
+      - CIP-007-6
   instructions: Inspect clusterrolebindings for cluster-admin or enforce an approved allow-list via Compliance Operator
     CustomRule and optional RHACS RBAC view.

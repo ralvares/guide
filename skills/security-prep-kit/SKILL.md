@@ -48,7 +48,10 @@ One single skill handles every task in this repository:
        - Review every framework, regulation, hub, and control as a hostile external auditor (NERC CIP auditor, PCI QSA, ISO 27001 Lead Auditor, FedRAMP 3PAO, DORA/NIS2/CRA/NCA/SAMA examiner) so an SA is NEVER set up to fail in front of a customer auditor.
        - **Hard-isolation & scope honesty:** Explicitly state where Kubernetes/OpenShift software controls stop and physical/dedicated-cluster/network-perimeter isolation begins — e.g., Kubernetes `NetworkPolicy` is NEVER a NERC CIP-005 Electronic Security Perimeter (ESP/EAP) firewall and does NOT shrink shared-cluster PCI DSS CDE scope by itself; NERC CIP-007 R1-R5 physical ports, 35-day security patch assessments/mitigation plans, transient cyber assets, 90-day log retention + 15-day alert review, and enterprise IdP access governance remain customer-owned; local OpenShift logs are NOT tamper-proof to `cluster-admin`; FIPS mode is install-time only and does not validate third-party static binaries; `sshd` is NOT disabled by default on RHCOS; Compliance Operator rules `5.3.2` and `CNTR-OS-000100` check NetworkPolicy existence only (an allow-all policy passes).
        - Every framework (`content/compliance/frameworks/*/_framework.yaml`) AND every regulation (`content/compliance/regulations/*/*.yaml`) MUST include an `auditor_guidance:` block (`scope_and_isolation`, `what_auditors_ask`, `dont_say_this`, `evidence_artifacts`) in plain ASCII with zero raw Markdown so the UI's **Auditor's lens** card surfaces exact scope boundaries and "don't say this" traps on every page.
-       - Set `resolution: process` (and a sharp, control-specific `resolution_note:`) on any framework control that is organizational, HR/training, physical/facility, legal/vendor-contract, or non-container enterprise IT (e.g., email/MDM/browser, PCI Req. 1.3/1.4/6.3/7.2/8.6/10.3/10.6/11.5, NERC CIP-005/007/012/015, ISO 27001 management clauses) so it NEVER falsely displays `Resolution: Via product` or `Automatic`.
+       - **Uniform 3-Tier Compliance Resolution Policy (enforced automatically by `npm run audit:strict`):**
+         - `automatic`: Platform/node-scoped benchmark checks (`cis-ocp`, `disa-stig-ocp`) where Compliance Operator verifies the control end-to-end (`manual: false`).
+         - `via-product` + mandatory Auditor Scope Note (`resolution_note:`): Shared-responsibility **technical** controls where OpenShift, Compliance Operator profiles (`ocp4-nerc-cip`, `ocp4-pci-dss-4-0`, `ocp4-moderate`, etc.), or add-ons actively scan/enforce the cluster slice while customer infrastructure/process owns the rest (e.g., NERC `CIP-005-7`/`007-6`/`010-4`/`011-3`; PCI technical controls `1.3`/`2.2`/`3.5`/`4.2`/`6.3`/`7.2`/`8.6`/`10.2`/`10.3`/`10.6`/`11.5`; ISO Annex A.8 technical controls). **Hard invariant:** ZERO controls with mapped Compliance Operator rules may ever be labeled `resolution: process`, and every framework declaring `scannable_by:` profiles MUST have `> 0` `automatic`/`via-product` controls AND mapped Compliance Operator rules.
+         - `process` + mandatory Auditor Scope Note (`resolution_note:`): Purely organizational, HR, physical, legal, WAN, recovery-plan, procurement, or external-only controls.
        - Never copy verbatim copyrighted text from ISO/IEC 27001, PCI DSS, or CIS — use short, accurate paraphrased titles and include `license_note` in `_framework.yaml`.
        - Verify every Compliance Operator profile name (`ocp4-cis`, `ocp4-cis-node`, `ocp4-cis-vm-extension`, `ocp4-moderate`, `rhcos4-moderate`, `ocp4-high`, `rhcos4-high`, `ocp4-stig`, `rhcos4-stig`, `ocp4-pci-dss`, `ocp4-nerc-cip`, `ocp4-bsi`, `ocp4-bsi-node`, `rhcos4-bsi`, `ocp4-e8`, `rhcos4-e8`) and DISA STIG ID against official Red Hat / ComplianceAsCode definitions — never invent profile or STIG IDs.
        - Every regulation (`content/compliance/regulations/<region>/*.yaml`) MUST set `resolution: process`, `kind:` (`binding-regulation | directive | national-standard | assessment-framework | procurement-framework`), `summary:`, `enforcement_note:` (with exact staggered milestones, e.g., CRA Sept 2026 vs Dec 2027, EU AI Act phased dates), and `auditor_guidance:`.
@@ -302,16 +305,18 @@ Every piece of content MUST pass all **10 adversarial gates** with zero room for
     - Verify `site/public/data/` stays `< 30 MB`, zero `owner` UI leaks, zero blueprint overlaps, zero raw Markdown (`**`, `*`, `` ` ``) in `search-index.json` snippets or plain-text UI surfaces, `<MarkdownText>` on every Markdown-capable UI field (`TrackPage`, `TopicPage`, `NewsPage`, `FlashcardsPage`, `PrepBuilderPage`, `PrepSheetPage`), and exact VEX version parsing (no truncated multi-part versions in `imported/vex/`).
     - Run the full verification suite below and confirm zero regressions before committing.
 
-## Finish: Always Validate, Test & Build
+## Finish: Never Rely on Memory — Always Run Strict Invariants, Matrix, Test & Build
 
-Run every check before finishing:
+Run every check before finishing (and keep `docs/accuracy-checklist.md` synced via `npm run audit:checklist`):
 ```bash
 npm run sync:forms
 npm run validate
 npm run test
 npm run build:data
-npx tsc -p site && npx vite build site
+npm run audit:strict
+npm run audit:checklist
+npx tsc -p site && npx tsc -p site/tsconfig.node.json && npx vite build site
 npm run build:offline
 npm run page-check
 ```
-Every new file starts as `status: draft`. Update `CHANGELOG.md` and `docs/yaml-reference.md` whenever schemas or UX change.
+Every new file starts as `status: draft`. Update `CHANGELOG.md`, `docs/yaml-reference.md`, and `docs/accuracy-checklist.md` whenever schemas, content, or UX change.

@@ -3,6 +3,7 @@
   title: Enforce TLS 1.2+ for container image transport
   hub: secrets-and-cryptography
   relation: subset
+  resolution_note: "Verify Image/Registry TLS settings across cluster Image config and external container registries (no insecureRegistries exemptions on regulated clusters)."
 - key: "CNTR-OS-000020"
   title: Enforce TLS 1.2+ across platform communications
   hub: secrets-and-cryptography
@@ -71,6 +72,7 @@
   title: Verify digital signatures on platform patches and OS updates
   hub: supply-chain-integrity
   relation: subset
+  resolution_note: "OpenShift Cluster Version Operator verifies signed release payload images via Red Hat release signatures; disconnected mirrors must preserve signature configmaps or Sigstore attestations via oc-mirror v2."
 - key: "CNTR-OS-000760"
   title: Restrict API and OAuth token maximum lifetime
   hub: identity-and-access-control

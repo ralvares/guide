@@ -21,8 +21,8 @@
   title: Electronic Security Perimeter and remote access controls
   hub: network-segmentation
   relation: intersects
-  resolution: process
-  resolution_note: "High- and Medium-Impact BES workloads require dedicated OpenShift clusters and hardware inside a physical and firewall-enforced Electronic Security Perimeter (ESP) behind an Electronic Access Point (EAP); co-tenanting BES and non-BES workloads via Kubernetes NetworkPolicy alone is NOT an EAP and pulls the entire cluster, hypervisor, storage, and management plane into ESP/CIP scope. CIP-005-7 R2 Intermediate Systems (jump hosts), MFA for Interactive Remote Access, and R2.4/R2.5 vendor remote-access session monitoring and termination live in utility network and PAM infrastructure."
+  resolution: via-product
+  resolution_note: "OpenShift TLS profiles, NetworkPolicies, and Compliance Operator ocp4-nerc-cip checks cover cluster-side network controls only. High- and Medium-Impact BES workloads require dedicated OpenShift clusters and hardware inside a physical and firewall-enforced Electronic Security Perimeter (ESP) behind an Electronic Access Point (EAP); co-tenanting BES and non-BES workloads via Kubernetes NetworkPolicy alone is NOT an EAP and pulls the entire cluster, hypervisor, storage, and management plane into ESP/CIP scope. CIP-005-7 R2 Intermediate Systems (jump hosts), MFA for Interactive Remote Access, and R2.4/R2.5 vendor remote-access session monitoring and termination live in utility network and PAM infrastructure."
 - key: "CIP-006-6"
   title: Physical security perimeters for BES Cyber Systems
   hub: platform-compliance
@@ -33,8 +33,8 @@
   title: System Security Management (Ports, Patches, Monitoring)
   hub: vulnerability-management
   relation: intersects
-  resolution: process
-  resolution_note: "Spans all five mandatory requirements across BES Cyber Systems, EACMS, PACS, and PCAs: R1 physical ports (USB, unused NICs, BMC/iLO/iDRAC) and logical ports; R2 formal 35-day security patch evaluation and apply-or-mitigation plans across firmware, hypervisors, network gear, RHCOS, and containers; R3 malicious code prevention (including Transient Cyber Assets/USB; RHCOS immutability, restricted-v2 SCC, and RHACS require a documented utility technical rationale); R4 event monitoring, 90-day minimum log retention in external WORM/SIEM (local node logs rotate quickly), and mandatory documented human review at least every 15 calendar days; R5 removing default passwords (including manual kubeadmin deletion), restricting/justifying shared accounts, password rotation, and failed-login lockout in corporate IdP/PAM."
+  resolution: via-product
+  resolution_note: "Compliance Operator ocp4-nerc-cip, ocp4-nerc-cip-node, and rhcos4-nerc-cip check OpenShift/RHCOS logical port, API/node audit, SCC, and RBAC settings only. CIP-007-6 spans all five mandatory utility-owned requirements across BES Cyber Systems, EACMS, PACS, and PCAs: R1 physical ports (USB, unused NICs, BMC/iLO/iDRAC) and logical ports; R2 formal 35-day security patch evaluation and apply-or-mitigation plans across firmware, hypervisors, network gear, RHCOS, and containers; R3 malicious code prevention (including Transient Cyber Assets/USB; RHCOS immutability, restricted-v2 SCC, and RHACS require a documented utility technical rationale); R4 event monitoring, 90-day minimum log retention in external WORM/SIEM (local node logs rotate quickly), and mandatory documented human review at least every 15 calendar days; R5 removing default passwords (including manual kubeadmin deletion), restricting/justifying shared accounts, password rotation, and failed-login lockout in corporate IdP/PAM."
 - key: "CIP-008-6"
   title: Cyber security incident response planning and E-ISAC/CISA reporting
   hub: runtime-threat-detection
@@ -51,14 +51,14 @@
   title: Configuration Change Management and Vulnerability Assessments
   hub: configuration-hardening
   relation: intersects
-  resolution: process
-  resolution_note: "Spans R1 five-element baseline records (OS/firmware, software, logical ports, patches, updated within 30 calendar days plus pre-production change testing for High-Impact BES), R2 unauthorized baseline change monitoring every 35 calendar days for High-Impact, R3 15-month paper/active and 36-month active vulnerability assessments plus pre-deployment assessment, and R4 Transient Cyber Assets and Removable Media (entirely outside OpenShift); automated Compliance Operator checks verify one OpenShift API baseline slice only."
+  resolution: via-product
+  resolution_note: "Compliance Operator ocp4-nerc-cip/rhcos4-nerc-cip and opt-in File Integrity Operator (AIDE) verify OpenShift API and RHCOS baseline/drift settings only. Utility-owned CIP-010-4 duties span R1 five-element baseline records (OS/firmware, software, logical ports, patches, updated within 30 calendar days plus pre-production change testing for High-Impact BES), R2 unauthorized baseline change monitoring every 35 calendar days for High-Impact, R3 15-month paper/active and 36-month active vulnerability assessments plus pre-deployment assessment, and R4 Transient Cyber Assets and Removable Media (entirely outside OpenShift)."
 - key: "CIP-011-3"
   title: BES Cyber System Information (BCSI) protection and disposal
   hub: secrets-and-cryptography
   relation: intersects
-  resolution: process
-  resolution_note: BCSI classification, access governance, and physical asset disposal are utility-owned processes supported by OpenShift encryption in transit and at rest.
+  resolution: via-product
+  resolution_note: "OpenShift opt-in etcd encryption, TLS security profiles, and Compliance Operator ocp4-nerc-cip checks protect in-cluster Secrets and transit data only; formal BCSI classification, external storage/database encryption, access governance, and physical asset sanitization/disposal remain utility-owned processes."
 - key: "CIP-012-2"
   title: Confidentiality, integrity, and availability of Control Center communications
   hub: secrets-and-cryptography
