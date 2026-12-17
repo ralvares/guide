@@ -1,25 +1,23 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Can we enforce admission rules on every cluster?
 answer: >-
-  Start with OpenShift's built-in admission controls — Pod Security Admission and native CEL
-  `ValidatingAdmissionPolicy` rules (see the Platform Hardening track for non-root SCC defaults). Optional RHACM
+  Start with OpenShift's built-in native CEL `ValidatingAdmissionPolicy` rules (see the Platform Hardening track
+  for default non-root SCCs and Pod Security Admission). Optional Red Hat Advanced Cluster Management (RHACM)
   distributes those policies consistently from a central hub and extends fleet-wide admission governance with
-  OPA Gatekeeper across every managed cluster, while optional RHACS adds deploy-time blocking for CVEs, secrets,
-  and untrusted signatures across every secured cluster (for single-cluster or GitOps-only cluster rebuild
-  patterns, see the Resilience & Recovery track).
+  OPA Gatekeeper across every managed cluster, while optional Red Hat Advanced Cluster Security (RHACS) adds
+  deploy-time blocking for CVEs, secrets, and untrusted signatures across every secured cluster (for
+  single-cluster or GitOps-only cluster rebuild patterns, see the Resilience & Recovery track).
 capabilities:
-  - native-admission-guardrails
   - fleet-admission-control
-  - policy-distribution
 intent: how-it-works
 why_they_ask: >-
   If one cluster relaxes admission checks, misconfigured or vulnerable workloads inevitably slip into
   production through the weakest environment. Security architects want consistent deploy-time guardrails
   enforced across every cluster without maintaining policy copies by hand.
 say_it_like_this: >-
-  Start with OpenShift's built-in Pod Security Admission and native CEL admission guardrails, then optionally
-  add RHACM to distribute policies and OPA Gatekeeper centrally across the fleet and RHACS for deploy-time CVE
-  or signature blocking.
+  Start with OpenShift's built-in admission guardrails to block risky workloads at deploy time. As
+  your fleet grows, distribute those rules from a central hub and layer deploy-time vulnerability or
+  signature checks where needed.
 variants:
   - multi cluster opa gatekeeper acs admission
 difficulty: intermediate

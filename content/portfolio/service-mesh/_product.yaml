@@ -2,11 +2,13 @@
 name: Red Hat OpenShift Service Mesh
 short: Service Mesh
 summary: >-
-  Provides transparent mutual TLS (mTLS) encryption, workload-level authorization and service-to-service
-  traffic telemetry.
+  Opt-in included operator that provides mutual TLS (mTLS) encryption (STRICT mode opt-in), workload-level
+  authorization, and service-to-service traffic telemetry.
 upstream:
   - Istio
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_service_mesh/
+vex_match:
+  - "cpe:/a:redhat:service_mesh:"
 sku:
   offerings:
     - Included with Red Hat OpenShift Container Platform

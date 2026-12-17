@@ -1,11 +1,15 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: User-Defined Networks (UDN) and Virtualization isolation
-summary: Provides hard multi-tenant network isolation for both pods and OpenShift Virtualization VMs, including
-  VLAN/localnet attachments.
+summary: >-
+  Opt-in OVN-Kubernetes L2/L3 network data-plane isolation for pods and OpenShift Virtualization VMs via
+  UserDefinedNetwork and ClusterUserDefinedNetwork (including Localnet/VLAN underlay attachments via CUDN).
 stages:
   - platform
   - runtime
 maturity: ga
+support: >-
+  Isolates the tenant network data plane only (pair with Hosted Control Planes or dedicated clusters for control-plane
+  isolation); Localnet/VLAN topology requires cluster-scoped ClusterUserDefinedNetwork (GA since OpenShift 4.19).
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/networking-understand_ovn_kubernetes_network_plugin_con
 owner: ralvares
 status: draft

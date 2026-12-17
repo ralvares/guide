@@ -275,7 +275,7 @@ export function SearchPage() {
                     <Checkbox
                       key={t}
                       id={`filter-type-${t}`}
-                      label={t}
+                      label={strings.search.typeLabels[t]}
                       isChecked={selectedTypes.has(t)}
                       onChange={() => toggleType(t)}
                     />
@@ -311,7 +311,7 @@ export function SearchPage() {
             </SidebarPanel>
 
             <SidebarContent>
-              {!index ? (
+              {error ? null : !index ? (
                 <Spinner aria-label={strings.loading} />
               ) : !queryParam.trim() ? (
                 <Content>
@@ -358,7 +358,7 @@ export function SearchPage() {
                           <Title headingLevel="h2" size="lg">
                             {strings.nav.portfolio}
                           </Title>
-                          <Gallery hasGutter minWidths={{ default: '260px' }}>
+                          <Gallery hasGutter minWidths={{ default: '100%', sm: '260px' }}>
                             {productsGroup.map((r) => (
                               <GalleryItem key={r.id}>
                                 <Card isCompact isFullHeight className="spk-hero-card">
@@ -427,13 +427,13 @@ export function SearchPage() {
                                   <DataListItemCells
                                     dataListCells={[
                                       <DataListCell key="main">
-                                        <Label isCompact color={r.type === 'cve' ? 'red' : 'blue'}>
-                                          {r.type}
-                                        </Label>{' '}
                                         <Link to={buildHref(r.route)}>
                                           <strong>{r.title}</strong>
-                                        </Link>
-                                        <div>{snippet(r.text)}</div>
+                                        </Link>{' '}
+                                        <span style={{ fontSize: 'var(--pf-t--global--font--size--xs)', color: 'var(--pf-t--global--text--color--subtle)' }}>
+                                          · {strings.search.typeLabels[r.type as keyof typeof strings.search.typeLabels] ?? r.type}
+                                        </span>
+                                        <div className="spk-prose">{snippet(r.text)}</div>
                                       </DataListCell>,
                                     ]}
                                   />
@@ -477,7 +477,7 @@ export function SearchPage() {
                           <Title headingLevel="h2" size="lg">
                             {strings.search.groups.capabilities}
                           </Title>
-                          <Gallery hasGutter minWidths={{ default: '240px' }}>
+                          <Gallery hasGutter minWidths={{ default: '100%', sm: '240px' }}>
                             {capsGroup.map((r) => (
                               <GalleryItem key={r.id}>
                                 <Card isCompact isFullHeight>
@@ -534,12 +534,12 @@ export function SearchPage() {
                         <Flex direction={{ default: 'column' }} spaceItems={{ default: 'spaceItemsSm' }}>
                           {otherGroup.map((r) => (
                             <FlexItem key={r.id}>
-                              <Label isCompact variant="outline">
-                                {r.type}
-                              </Label>{' '}
                               <Link to={buildHref(r.route)}>
                                 <strong>{r.title}</strong>
-                              </Link>
+                              </Link>{' '}
+                              <span style={{ fontSize: 'var(--pf-t--global--font--size--xs)', color: 'var(--pf-t--global--text--color--subtle)' }}>
+                                · {strings.search.typeLabels[r.type as keyof typeof strings.search.typeLabels] ?? r.type}
+                              </span>
                               {r.official_url && (
                                 <>
                                   {' '}

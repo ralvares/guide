@@ -18,10 +18,9 @@ why_they_ask: >-
   understand whether hardware confidential computing is practical today and what operational trade-offs come
   with it.
 say_it_like_this: >-
-  Start by identifying the few workloads that genuinely need in-memory protection, then place them inside an
-  armored hardware envelope using OpenShift's included Sandboxed Containers and Trustee operators — with Trustee
-  hosted in your own trusted zone alongside your HSM on supported Intel TDX or AMD SEV-SNP cloud and bare-metal
-  hardware — while planning up front for performance, encrypted-storage, availability, and metadata trade-offs.
+  Start by picking only the workloads that truly need in-memory secrecy, then isolate them
+  in hardware-encrypted confidential enclaves attested from your own trusted zone -- while
+  planning for overhead and storage trade-offs.
 variants:
   - confidential computing coco trustee openshift
   - protect data in use public cloud

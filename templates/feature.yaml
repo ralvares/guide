@@ -16,4 +16,4 @@ docs: "https://docs.redhat.com/" # required: either docs_ref or docs
 #   offerings: []
 owner: "" # required: GitHub handle
 status: draft # required: draft | reviewed
-# reviewed: 2026-01-01 # required when status is reviewed
+# reviewed: '2026-01-01' # required when status is reviewed

@@ -7,6 +7,9 @@ stages:
   - platform
 maturity: ga
 since: '4.14'
+support: >-
+  Opt-in architecture delivered via the multicluster engine for Kubernetes (MCE) operator (included with OpenShift
+  Container Platform subscriptions at no extra cost, or bundled with Red Hat Advanced Cluster Management (RHACM)) on a management cluster.
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/discover-hosted_control_planes_overview
 owner: ralvares
 status: draft

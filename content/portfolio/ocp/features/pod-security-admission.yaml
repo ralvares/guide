@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Pod Security Admission (PSA) & SCC synchronization
 summary: >-
-  Combines standard Kubernetes Pod Security Admission (baseline/restricted profiles) with OpenShift SCCs so
-  workloads follow portable upstream security standards with zero extra setup.
+  Synchronizes Kubernetes Pod Security Admission warn and audit labels automatically from OpenShift SCCs by
+  default, with opt-in enforce=restricted per namespace for portable upstream pod-security guardrails.
 stages:
   - deploy
   - platform

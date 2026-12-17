@@ -5,7 +5,6 @@ analogy: "Airport security before the boarding gate: if a bag breaks the rules,
   it is stopped at the scanner instead of discovering it mid-flight."
 category: fundamentals
 aliases:
-  - ValidatingAdmissionPolicy
   - Admission Control
 see_also:
   - shift-left

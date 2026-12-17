@@ -21,10 +21,8 @@ outcomes:
   risk: Exposes unexpected east-west connections and misconfigured policies before
     attackers exploit them.
   metric: Percentage of anomalous network flows identified and classified.
-  effort: Collected automatically via eBPF without instrumenting application code.
+  effort: Collected via opt-in Network Observability eBPF agents (once installed and configured) without instrumenting application code.
   money: Unifies security segmentation visibility and network troubleshooting.
-mitigates:
-  - T1046
 labs:
   - openshift-networking-demo-flow
 owner: ralvares
@@ -35,8 +33,8 @@ solution_layers:
     Review unexpected east-west and external flows regularly with application owners to classify legitimate
     service dependencies and tighten overly permissive namespaces.
   platform: >-
-    NetObserv (included operator) captures real-time eBPF network flows and policy drop events across pods,
-    VMs, and nodes without modifying application code.
+    Included Network Observability Operator (NetObserv) captures real-time eBPF network flows and policy drop
+    events across pods, VMs, and nodes without modifying application code.
   products: >-
-    RHACS Network Graph maps observed service-to-service communication against allowed NetworkPolicies to
+    Red Hat Advanced Cluster Security (RHACS) Network Graph maps observed service-to-service communication against allowed NetworkPolicies to
     surface anomalous connections across clusters.

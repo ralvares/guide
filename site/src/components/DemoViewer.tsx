@@ -1,5 +1,4 @@
 import {
-  Alert,
   Button,
   Card,
   CardBody,
@@ -12,7 +11,6 @@ import {
   Flex,
   FlexItem,
   Label,
-  LabelGroup,
   List,
   ListItem,
   Stack,
@@ -61,10 +59,12 @@ export function DemoViewer({
   demo,
   defaultRehearse = false,
   showFullScreenLink = true,
+  hideTitle = false,
 }: {
   demo: BuiltDemoPage;
   defaultRehearse?: boolean;
   showFullScreenLink?: boolean;
+  hideTitle?: boolean;
 }) {
   const { catalog, buildHref } = useApp();
   const [rehearse, setRehearse] = useState(defaultRehearse);
@@ -80,11 +80,13 @@ export function DemoViewer({
     <Stack hasGutter>
       <StackItem>
         <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsCenter' }} flexWrap={{ default: 'wrap' }}>
-          <FlexItem>
-            <Title headingLevel="h3" size="lg">
-              {demo.title}
-            </Title>
-          </FlexItem>
+          {!hideTitle && (
+            <FlexItem>
+              <Title headingLevel="h3" size="lg">
+                {demo.title}
+              </Title>
+            </FlexItem>
+          )}
           <FlexItem className="spk-no-print">
             <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsMd' }}>
               <FlexItem>
@@ -115,27 +117,26 @@ export function DemoViewer({
       </StackItem>
 
       <StackItem>
-        <LabelGroup>
-          <Label color={demo.is_demo ? 'blue' : 'teal'}>
-            {demo.is_demo ? strings.demo.demoLabel : strings.demo.walkthroughLabel}
-          </Label>
+        <div className="spk-meta-line">
+          <span>
+            <strong>{demo.is_demo ? strings.demo.demoLabel : strings.demo.walkthroughLabel}</strong>
+          </span>
           {demo.minutes !== undefined && (
-            <Label color="grey">
+            <span className="spk-meta-dot">
               {demo.minutes} {strings.common.minutesShort}
-            </Label>
+            </span>
           )}
-          {demo.audiences.map((a) => (
-            <Label key={a} variant="outline">
-              {audienceNames.get(a) ?? a}
-            </Label>
-          ))}
-        </LabelGroup>
+          {demo.audiences.length > 0 && (
+            <span className="spk-meta-dot">
+              {demo.audiences.map((a) => audienceNames.get(a) ?? a).join(', ')}
+            </span>
+          )}
+        </div>
       </StackItem>
 
       <StackItem>
         <NodeMetaBar
           file={demo.file}
-          owner={demo.owner}
           status={demo.status}
           reviewed={demo.reviewed}
           stale={demo.stale}
@@ -143,9 +144,9 @@ export function DemoViewer({
       </StackItem>
 
       <StackItem>
-        <Alert isInline variant="info" title={strings.demo.environmentNeeds}>
-          {demo.environment.needs}
-        </Alert>
+        <div className="spk-quiet-note spk-prose">
+          <strong>{strings.demo.environmentNeeds}:</strong> {demo.environment.needs}
+        </div>
       </StackItem>
 
       {demo.setup && demo.setup.length > 0 && (
@@ -218,9 +219,9 @@ export function DemoViewer({
         </StackItem>
       ) : (
         <StackItem>
-          <List component="ol">
+          <ol className="pf-v6-c-list">
             {demo.steps.map((step, idx) => (
-              <ListItem key={idx}>
+              <li key={idx}>
                 <Stack hasGutter>
                   <StackItem>
                     <em>{step.say}</em>
@@ -239,16 +240,16 @@ export function DemoViewer({
                     </Content>
                   </StackItem>
                 </Stack>
-              </ListItem>
+              </li>
             ))}
-          </List>
+          </ol>
         </StackItem>
       )}
 
       <StackItem>
-        <Alert isInline variant="success" title={strings.demo.proof}>
-          {demo.proof}
-        </Alert>
+        <div className="spk-callout spk-prose">
+          <strong>{strings.demo.proof}:</strong> {demo.proof}
+        </div>
       </StackItem>
 
       {demo.evidence && (

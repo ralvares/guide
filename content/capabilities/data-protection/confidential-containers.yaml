@@ -2,8 +2,8 @@
 name: Confidential containers and remote attestation
 concept: >-
   Run sensitive workloads inside hardware Trusted Execution Environments (Intel
-  TDX, AMD SEV-SNP) and verify remote hardware attestation before releasing
-  secrets or decryption keys.
+  TDX, AMD SEV-SNP, IBM Secure Execution for IBM Z and LinuxONE) and verify
+  remote hardware attestation before releasing secrets or decryption keys.
 features:
   - sandboxed-containers/confidential-containers-trustee
   - trustee/remote-attestation
@@ -11,8 +11,9 @@ hubs:
   - hub: secrets-and-cryptography
     coverage: partial
     coverage_note: "Covered: hardware-encrypted memory (data in use) and attested key release
-      via Trustee. Still needed: disk/etcd encryption at rest, TLS in transit,
-      and corporate HSM key management."
+      via Trustee (verify target cloud or bare-metal CPU TEE support matrix; host Trustee in a separate
+      customer-controlled trusted zone in production). Still needed: disk/etcd encryption at rest, TLS in
+      transit, and corporate HSM key management."
 outcomes:
   risk: Protects data in use in memory even from cloud providers or infrastructure
     administrators.

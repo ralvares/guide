@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../../schemas/term.schema.json
 term: Remote attestation
 aliases:
-  - Trustee attestation
+  - Hardware attestation
 definition: Cryptographic proof from hardware confirming a confidential environment is genuine and untampered before any
   secrets or decryption keys are released to it.
 analogy: >-

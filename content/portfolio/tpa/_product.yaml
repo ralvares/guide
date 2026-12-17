@@ -8,6 +8,8 @@ upstream:
   - Trustify
   - GUAC
 docs: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/
+vex_match:
+  - "cpe:/a:redhat:trusted_profile_analyzer:"
 sku:
   offerings:
     - Red Hat Advanced Developer Suite

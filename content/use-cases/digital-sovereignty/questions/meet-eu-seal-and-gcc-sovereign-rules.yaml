@@ -6,16 +6,20 @@ answer: >-
   -- including UAE National Cloud Security Policy v2.0, Saudi SAMA, CST, and SDAIA, and Qatar NIA -- are binding
   national regulations enforcing strict data-classification tiers, local residency, and key custody. Across both,
   OpenShift maps concrete technical controls (no extra SKU): air-gapped `oc-mirror` v2 for disconnected updates,
-  explicit telemetry opt-out plus included local OpenShift Logging and built-in cluster monitoring for in-country
-  observability, customer-owned HYOK/HSM integration plus included Trustee Confidential Containers for key and
-  in-memory protection, and included OpenShift GitOps and OADP for repeatable cloud-exit portability -- alongside
+  explicit telemetry opt-out, strict egress controls, built-in API audit logs forwarded via included local
+  OpenShift Logging, and built-in cluster monitoring for in-country
+  observability, customer-owned HYOK/HSM integration plus included OpenShift Sandboxed Containers (Confidential
+  Containers) paired with customer-hosted Red Hat build of Trustee for hardware-attested key and in-memory
+  protection (verify target CPU TEE support matrix), and included OpenShift GitOps and OpenShift API for Data Protection (OADP) for repeatable cloud-exit portability -- alongside
   optional self-hosted add-ons where needed. Legal data classification, national hosting contracts, physical
   HSMs, and formal regulator sign-off remain with your organization and sovereign hosting partner.
 capabilities:
   - sovereign-governance-and-portability
-  - sovereign-key-and-data-control
+  - disconnected-platform-mirroring
   - sovereign-telemetry-and-logging
-  - disconnected-airgapped-operations
+  - confidential-containers
+  - gitops-cloud-exit
+  - application-backup
 intent: compliance
 why_they_ask: EMEA and GCC customers face overlapping sovereign cloud regulations and non-binding procurement frameworks (such as EU SEAL) with strict classification tiers.
 say_it_like_this: >-

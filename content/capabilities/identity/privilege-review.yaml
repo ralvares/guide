@@ -4,22 +4,24 @@ concept: >-
   Inspect effective permissions for users, groups and service accounts across clusters and continuously verify
   cluster-admin grants against an approved allow-list.
 features:
-  - compliance-operator/tailored-and-custom-rules
   - rhacs/privilege-view
 hubs:
   - hub: identity-and-access-control
     coverage: partial
     coverage_note: >-
-      Covered: surfacing effective user, group, and service-account permissions across clusters and flagging
-      unauthorized cluster-admin grants. Still needed: federated human SSO/MFA, workload identity controls,
-      and recurring human access-recertification and break-glass workflows.
+      Covered: surfacing effective user, group, and service-account permissions across clusters via optional
+      Red Hat Advanced Cluster Security (RHACS). Still needed: federated human SSO/MFA, Compliance Operator cluster-admin allow-list rules,
+      workload identity controls, and recurring human access-recertification workflows.
+gaps:
+  - human-pam
 outcomes:
   risk: Stops silent privilege creep and over-permissioned administrative bindings.
-  metric: Number of unauthorized cluster-admin bindings detected and removed.
-  effort: Continuous RHACS RBAC visibility plus automated CustomRule allow-list checks.
+  metric: Number of unauthorized cluster-admin and over-privileged service-account bindings detected and removed.
+  effort: Continuous Red Hat Advanced Cluster Security (RHACS) RBAC visibility across deployed workloads and clusters.
   money: Cuts quarterly access-review audit effort dramatically.
 mitigates:
   - T1078
+  - T1098.006
 labs:
   - rbac-built-in-roles
   - custom-rbac-in-action
@@ -28,13 +30,9 @@ tags:
   - zero-trust
 owner: ralvares
 status: draft
-delivery_mode: hybrid
+delivery_mode: product
 solution_layers:
   process: >-
     Tools only show who has access today; true least privilege depends on quarterly access recertification,
     separation of duties, break-glass elevation and fast offboarding.
-  platform: >-
-    OpenShift RBAC provides inspectable built-in roles and bindings, while the opt-in included Compliance
-    Operator supports CustomRules written against your organization's approved cluster-admin allow-list to flag
-    unauthorized bindings.
-  products: RHACS surfaces effective cluster and namespace privileges across every deployment and user.
+  products: Red Hat Advanced Cluster Security (RHACS) surfaces effective cluster and namespace privileges across every deployment, service account, and user.

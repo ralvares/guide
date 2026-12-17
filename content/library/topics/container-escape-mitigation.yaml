@@ -5,6 +5,8 @@ summary: Layered defense against container runtime and kernel escape vulnerabili
 questions:
   - platform-hardening/stop-containers-running-as-root
   - segmentation-and-isolation/untrusted-or-sensitive-workloads
+  - threat-detection-and-forensics/detect-cryptominer-or-shell
+  - threat-detection-and-forensics/spot-unusual-without-rules
 capabilities:
   - workload-privilege-guardrails
   - workload-restriction-profiles

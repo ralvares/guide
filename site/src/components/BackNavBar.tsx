@@ -37,7 +37,7 @@ export function BackNavBar({
           {strings.common.back}
         </Button>
       </FlexItem>
-      <FlexItem>
+      <FlexItem style={{ minWidth: 0, maxWidth: '100%' }}>
         <Breadcrumb>
           <BreadcrumbItem>
             <Link to={buildHref(parentPath)}>{parentLabel}</Link>

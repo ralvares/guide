@@ -2,17 +2,19 @@
 text: How do we enforce consistent RBAC and remove leavers across dozens of OpenShift clusters?
 answer: >-
   Layer three clean controls: (1) use built-in OpenShift IdP federation (removing
-  `kubeadmin` and setting short token lifetimes or External OIDC — or optional
-  Red Hat build of Keycloak for sovereign brokering — so offboarded users lose
-  access promptly) and bind permissions strictly to corporate IdP groups; (2) add
-  optional RHACM (`MulticlusterRoleAssignment` and PolicySets) for centralized
-  fleet RBAC governance from one hub (for smaller fleets using Git-managed
-  manifests, see the Resilience & Recovery track); and (3) audit standing
-  privileged bindings continuously with included Compliance Operator or optional
-  RHACS.
+  `kubeadmin` and setting short token lifetimes or External OIDC so offboarded
+  users lose access promptly; see the OAuth vs External OIDC vs Keycloak
+  question for sovereign identity brokering) and bind permissions strictly to
+  corporate IdP groups; (2) add optional Red Hat Advanced Cluster Management
+  (RHACM) using `MulticlusterRoleAssignment` and PolicySets or included OpenShift
+  GitOps for declarative fleet RBAC governance (see the Multi-cluster Governance
+  track for full fleet drift control); and (3) audit standing privileged bindings
+  continuously with included Compliance Operator or optional Red Hat Advanced
+  Cluster Security (RHACS).
 capabilities:
   - federated-authentication
   - policy-distribution
+  - custom-controls
   - privilege-review
 intent: how-to-roll-out
 why_they_ask: >-
@@ -20,10 +22,9 @@ why_they_ask: >-
   audit findings and insider-risk exposure. Platform and IAM leads want centralized, declarative access
   governance so offboarding takes effect consistently across every cluster.
 say_it_like_this: >-
-  Remove kubeadmin, grant access to corporate IdP groups with short token
-  lifetimes or External OIDC so offboarding ends access promptly, audit standing
-  privileged roles with included Compliance Operator or optional RHACS, and add
-  optional RHACM for centralized fleet-wide RBAC governance.
+  Tie cluster permissions to corporate directory groups with short-lived tokens and remove local admin
+  accounts so offboarding ends access promptly. Manage role baselines centrally across clusters
+  instead of cluster by cluster.
 variants:
   - multi cluster rbac governance acm
   - offboarding leavers across multiple clusters

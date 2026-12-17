@@ -1,6 +1,6 @@
 import { Button, ExpandableSection, Flex, FlexItem, Label } from '@patternfly/react-core';
 import { ExternalLinkAltIcon } from '@patternfly/react-icons';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useApp } from '../lib/context';
 import { buildGitHubEditUrl } from '../lib/data';
 import { strings } from '../strings';
@@ -12,7 +12,6 @@ export function NodeMetaBar({
   stale,
 }: {
   file: string;
-  owner?: string;
   status: 'draft' | 'reviewed';
   reviewed?: string;
   stale?: boolean;
@@ -20,6 +19,10 @@ export function NodeMetaBar({
   const { meta } = useApp();
   const [open, setOpen] = useState(false);
   const editUrl = buildGitHubEditUrl(meta, file);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [file]);
 
   if (!reviewed && !stale && !editUrl && status === 'reviewed') return null;
 

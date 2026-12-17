@@ -5,7 +5,7 @@ stages:
   - build
 maturity: ga
 since: "2026"
-support: Generally available since May 2026; RHACS 5.0 resolves the temporary RHACS 4.11 VEX vulnerability-reporting suspension for Red Hat Hardened Images.
+support: Generally available since May 2026; Red Hat Advanced Cluster Security (RHACS) 5.0 resolves the temporary RHACS 4.11 VEX vulnerability-reporting suspension for Red Hat Hardened Images.
 docs: https://images.redhat.com/
 owner: ralvares
 status: draft

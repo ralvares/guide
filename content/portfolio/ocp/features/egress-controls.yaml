@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: EgressFirewall, ANP egress and EgressIP
 summary: >-
-  Controls outbound cluster traffic destinations and assigns deterministic source IP addresses per tenant for
-  external firewalls.
+  Opt-in controls for outbound L3/L4 CIDR and DNS-name destinations (EgressFirewall, AdminNetworkPolicy egress;
+  not L7/URL filtering) plus deterministic per-tenant source IP addresses (EgressIP) for external firewalls.
 stages:
   - deploy
   - runtime

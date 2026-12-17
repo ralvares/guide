@@ -44,9 +44,10 @@
   hub: configuration-hardening
   relation: subset
 - key: "1.1.12"
-  title: etcd data directory owned by etcd service account
+  title: etcd data directory owned by etcd user and group (root:root on OpenShift Red Hat Enterprise Linux CoreOS (RHCOS))
   hub: configuration-hardening
   relation: subset
+  resolution_note: "CIS OCP v1.8.0 retains the etcd:etcd POSIX user/group check, whereas Red Hat Enterprise Linux CoreOS (RHCOS) ships only root and core OS users and cluster-etcd-operator manages /var/lib/etcd as root:root (aligned in CIS OCP v1.9.0+/v2.0.0)."
 - key: "1.1.13"
   title: Control-plane kubeconfig file permissions (0600 or stricter)
   hub: configuration-hardening
@@ -277,7 +278,8 @@
   title: Capture security-relevant API events in cluster audit policy
   hub: audit-and-logging
   relation: subset
-  resolution_note: "Automated Compliance Operator check verifies the cluster API audit profile only (not off-cluster SIEM forwarding or analyst review)."
+  resolution: via-product
+  resolution_note: "Compliance Operator rule ocp4-audit-profile-set verifies only that spec.audit.profile is set; verifying that custom policy rules cover all organization-defined security events plus off-cluster SIEM forwarding and analyst review requires manual audit review."
 - key: "4.1.1"
   title: Kubelet systemd unit file permissions (0644 or stricter)
   hub: configuration-hardening
@@ -370,22 +372,22 @@
   title: Restrict cluster-admin bindings to approved break-glass accounts
   hub: identity-and-access-control
   relation: subset
-  resolution_note: "CIS Manual check; least-privilege cluster-admin approval and periodic RBAC recertification are customer IAM governance supported by RHACS and CEL CustomRule checks."
+  resolution_note: "CIS Manual check; least-privilege cluster-admin approval and periodic RBAC recertification are customer IAM governance supported by Red Hat Advanced Cluster Security (RHACS) and CEL CustomRule checks."
 - key: "5.1.2"
   title: Limit RBAC read and list permissions on Kubernetes Secrets
   hub: identity-and-access-control
   relation: subset
-  resolution_note: "CIS Manual check; least-privilege Secret RBAC approval and periodic recertification are customer IAM governance supported by RHACS and CEL CustomRule checks."
+  resolution_note: "CIS Manual check; least-privilege Secret RBAC approval and periodic recertification are customer IAM governance supported by Red Hat Advanced Cluster Security (RHACS) and CEL CustomRule checks."
 - key: "5.1.3"
   title: Avoid wildcard verbs and resources in Roles and ClusterRoles
   hub: identity-and-access-control
   relation: subset
-  resolution_note: "CIS Manual check; prohibiting wildcard RBAC definitions requires customer IAM review and admission/GitOps/RHACS policy governance."
+  resolution_note: "CIS Manual check; prohibiting wildcard RBAC definitions requires customer IAM review and admission/GitOps/Red Hat Advanced Cluster Security (RHACS) policy governance."
 - key: "5.1.4"
   title: Restrict RBAC permissions allowing pod creation to needed roles
   hub: identity-and-access-control
   relation: subset
-  resolution_note: "CIS Manual check; scoping pod-creation RBAC permissions requires customer IAM review and periodic recertification supported by RHACS."
+  resolution_note: "CIS Manual check; scoping pod-creation RBAC permissions requires customer IAM review and periodic recertification supported by Red Hat Advanced Cluster Security (RHACS)."
 - key: "5.1.5"
   title: Avoid binding permissions to default namespace service accounts
   hub: identity-and-access-control
@@ -395,48 +397,57 @@
   title: Mount service account tokens only in pods requiring API access
   hub: identity-and-access-control
   relation: subset
-  resolution_note: "CIS Manual check; setting automountServiceAccountToken to false where API access is unneeded is a tenant manifest hygiene practice enforced via GitOps, admission policies, or RHACS."
+  resolution_note: "CIS Manual check; setting automountServiceAccountToken to false where API access is unneeded is a tenant manifest hygiene practice enforced via GitOps, admission policies, or Red Hat Advanced Cluster Security (RHACS)."
 - key: "5.2.1"
   title: Block or tightly restrict admission of privileged containers
   hub: configuration-hardening
   relation: subset
+  resolution_note: "CIS Manual check (mapped to manual rule ocp4-scc-limit-privileged-containers); OpenShift restricted-v2 denies privileged pods by default, while custom SCC bindings and RBAC exceptions require periodic human review."
 - key: "5.2.2"
   title: Restrict pod sharing of the host process ID namespace
   hub: configuration-hardening
   relation: subset
+  resolution_note: "CIS Manual check; OpenShift restricted-v2 sets allowHostPID to false by default, while custom SCCs and elevated workload exceptions require periodic review."
 - key: "5.2.3"
   title: Restrict pod sharing of the host IPC namespace
   hub: configuration-hardening
   relation: subset
+  resolution_note: "CIS Manual check; OpenShift restricted-v2 sets allowHostIPC to false by default, while custom SCCs and elevated workload exceptions require periodic review."
 - key: "5.2.4"
   title: Restrict pod sharing of the host network namespace
   hub: configuration-hardening
   relation: subset
+  resolution_note: "CIS Manual check; OpenShift restricted-v2 sets allowHostNetwork to false by default, while custom SCCs and system-workload exceptions require periodic review."
 - key: "5.2.5"
   title: Disallow privilege escalation in container security contexts
   hub: configuration-hardening
   relation: subset
+  resolution_note: "CIS Manual check; OpenShift restricted-v2 sets allowPrivilegeEscalation to false by default, while custom SCCs and opt-in Pod Security Admission enforce=restricted labels require namespace review."
 - key: "5.2.6"
   title: Prevent containers from executing as the root user
   hub: configuration-hardening
   relation: subset
+  resolution_note: "CIS Manual check (mapped to manual rule ocp4-scc-limit-root-containers); OpenShift restricted-v2 assigns arbitrary non-root UIDs by default, while anyuid or custom SCC bindings require periodic governance."
 - key: "5.2.7"
   title: Drop NET_RAW Linux capability from standard application containers
   hub: configuration-hardening
   relation: subset
+  resolution_note: "CIS Manual check (mapped to manual rule ocp4-scc-drop-container-capabilities); OpenShift restricted-v2 drops ALL capabilities including NET_RAW by default, while custom SCCs require review."
 - key: "5.2.8"
   title: Restrict containers from adding elevated Linux kernel capabilities
   hub: configuration-hardening
   relation: subset
+  resolution_note: "CIS Manual check (mapped to manual rule ocp4-scc-drop-container-capabilities); restricted-v2 permits only NET_BIND_SERVICE when explicitly requested, while custom SCCs require review."
 - key: "5.2.9"
   title: Drop unneeded default Linux capabilities from container workloads
   hub: configuration-hardening
   relation: subset
+  resolution_note: "CIS Manual check (mapped to manual rule ocp4-scc-drop-container-capabilities); restricted-v2 requires dropping ALL default Linux capabilities, while custom SCC exceptions require periodic audit."
 - key: "5.2.10"
   title: Limit RBAC access to privileged Security Context Constraints
   hub: identity-and-access-control
   relation: subset
-  resolution_note: "CIS Manual check; restricting privileged SCC bindings is workload/tenant governance enforced via RBAC reviews, GitOps, and RHACS/admission policies, not an automatic Day-1 guarantee."
+  resolution_note: "CIS Manual check; restricting privileged SCC bindings is workload/tenant governance enforced via RBAC reviews, GitOps, and Red Hat Advanced Cluster Security (RHACS)/admission policies, not an automatic Day-1 guarantee."
 - key: "5.3.1"
   title: Use a cluster CNI plugin enforcing Kubernetes NetworkPolicies
   hub: network-segmentation
@@ -445,22 +456,23 @@
   title: Define explicit NetworkPolicies isolating every application namespace
   hub: network-segmentation
   relation: subset
+  resolution: via-product
   resolution_note: "Automated Compliance Operator rule (ocp4-configure-network-policies-namespaces) checks ONLY that at least one NetworkPolicy object exists per non-system namespace (an allow-all policy passes); auditors inspect actual default-deny YAML rules and run negative connectivity tests."
 - key: "5.4.1"
   title: Mount Kubernetes Secrets as files rather than environment variables
   hub: secrets-and-cryptography
   relation: subset
-  resolution_note: "Workload/tenant manifest hygiene practice enforced via admission policies, GitOps reviews, or RHACS, not an automatic Day-1 default."
+  resolution_note: "Workload/tenant manifest hygiene practice enforced via admission policies, GitOps reviews, or Red Hat Advanced Cluster Security (RHACS), not an automatic Day-1 default."
 - key: "5.4.2"
   title: Integrate external secrets management vaults for sensitive credentials
   hub: secrets-and-cryptography
   relation: intersects
-  resolution_note: "Requires an external customer vault (such as HashiCorp Vault, AWS Secrets Manager, Azure Key Vault, or CyberArk) integrated via External Secrets Operator or Secrets Store CSI Driver."
+  resolution_note: "CIS Manual check; requires an external customer vault (such as HashiCorp Vault, AWS Secrets Manager, Azure Key Vault, Google Secret Manager, or IBM Cloud Secrets Manager) integrated via External Secrets Operator or Secrets Store CSI Driver (with CyberArk Conjur integrated via partner operator or CSI)."
 - key: "5.5.1"
   title: Restrict allowed container registries through image policy settings
   hub: supply-chain-integrity
   relation: subset
-  resolution_note: "CIS Manual/opt-in Day-2 check; OpenShift allows pulls from any reachable registry by default and requires configuring cluster Image allowedRegistries, ClusterImagePolicy, or RHACS/admission policies."
+  resolution_note: "CIS Manual/opt-in Day-2 check; OpenShift allows pulls from any reachable registry by default and requires configuring cluster Image allowedRegistries, ClusterImagePolicy, or Red Hat Advanced Cluster Security (RHACS)/admission policies."
 - key: "5.7.1"
   title: Separate tenant workloads using dedicated Kubernetes namespaces
   hub: configuration-hardening
@@ -470,13 +482,14 @@
   title: Enforce RuntimeDefault or custom seccomp profile on pods
   hub: configuration-hardening
   relation: subset
+  resolution_note: "CIS Manual check; OpenShift restricted-v2 enforces the RuntimeDefault seccomp profile by default, while custom SCCs, explicit pod exceptions, and custom seccomp profiles (via Security Profiles Operator) require periodic audit review."
 - key: "5.7.3"
   title: Define hardened SecurityContext fields on pods and containers
   hub: configuration-hardening
   relation: subset
-  resolution_note: "Workload/tenant manifest hygiene practice enforced via restricted-v2 SCC, admission policies, GitOps, or RHACS, not automatically populated in custom manifests."
+  resolution_note: "Workload/tenant manifest hygiene practice enforced via restricted-v2 SCC, admission policies, GitOps, or Red Hat Advanced Cluster Security (RHACS), not automatically populated in custom manifests."
 - key: "5.7.4"
   title: Avoid deploying application workloads into the default namespace
   hub: configuration-hardening
   relation: subset
-  resolution_note: "Workload/tenant governance practice enforced via RBAC, admission policies, GitOps, or RHACS, not an automatic Day-1 default."
+  resolution_note: "Workload/tenant governance practice enforced via RBAC, admission policies, GitOps, or Red Hat Advanced Cluster Security (RHACS), not an automatic Day-1 default."

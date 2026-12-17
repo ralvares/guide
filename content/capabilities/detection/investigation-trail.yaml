@@ -42,10 +42,11 @@ solution_layers:
     Align SOC incident-response playbooks, log retention windows, and alert routing so container, API, and
     network events correlate cleanly during an investigation.
   platform: >-
-    OpenShift API Audit Logs, OpenShift Logging (ClusterLogForwarder), and NetObserv eBPF flow telemetry
-    capture and forward control-plane and network evidence natively.
+    Built-in OpenShift API Audit Logs record control-plane actions locally, while opt-in included operators
+    OpenShift Logging (ClusterLogForwarder) and Network Observability Operator (NetObserv) add mTLS SIEM log
+    forwarding and eBPF network flow telemetry.
   products: >-
-    RHACS enriches investigations with full container process ancestor trees and streams structured alerts to
+    Red Hat Advanced Cluster Security (RHACS) enriches investigations with full container process ancestor trees and streams structured alerts to
     Splunk, syslog, webhook, and SOAR integrations.
   partners: >-
     Enterprise SIEM/SOAR platforms handle long-term retention and cross-domain correlation, while specialized

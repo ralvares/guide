@@ -28,25 +28,32 @@ featured_for:
   - healthcare
 question_order:
   - what-is-digital-sovereignty-actually
+  - why-sovereignty-matters-board-risk
   - hyperscaler-local-region-enough
   - run-completely-air-gapped
   - hold-our-own-encryption-keys-hyok
   - stop-silent-telemetry-log-leaks
   - prove-cloud-exit-portability
+  - whats-new-sovereign-openshift-5
   - sovereignty-what-red-hat-does-not-do
   - meet-eu-seal-and-gcc-sovereign-rules
 gaps:
   - sovereign-cloud-hosting
   - hsm-hyok-hardware
   - confidential-tee-hardware-limits
+  - air-gapped-backup-storage
+  - perimeter-waf-ids
+  - physical-hypervisor-security
+  - grc-audit-certification
 labs:
+  - sovereign-telemetry-disconnected-readiness
   - trusted-sources-allowed-registries
-  - audit-forensics-who-did-what
 segment_notes:
   public-sector: >-
     Lead with Operational Sovereignty, air-gapped DDIL readiness (oc-mirror v2
     into any local OCI registry plus included OpenShift operators), optional
-    self-hosted RHACS/Quay/RHTAS, and open-source transparency.
+    self-hosted Red Hat Advanced Cluster Security (RHACS), Red Hat Quay, and
+    Red Hat Trusted Artifact Signer (RHTAS), and open-source transparency.
   fsi: >-
     Connect Technological Sovereignty directly to DORA cloud-exit plans,
     SAMA/CBUAE sovereign financial cloud rules and HYOK key custody.
@@ -55,6 +62,10 @@ segment_notes:
   energy-and-utilities: >-
     Emphasize OT/IT air-gapped operation where plants and grids must keep
     running safely with zero public internet connectivity.
+  healthcare: >-
+    Highlight in-jurisdiction patient data residency, external telemetry
+    opt-out, local SIEM/backup storage, and customer-held encryption keys for
+    clinical and national health platforms.
 story:
   headline: Sovereignty is not a zip code — it is verifiable control over your
     data, keys, operations and exit path.
@@ -68,15 +79,15 @@ story:
     exposes hidden cross-border log leaks, key-custody gaps and impossible cloud
     lock-in.
   after: >-
-    OpenShift and its included security operators (such as Compliance Operator,
-    OpenShift GitOps, OpenShift Logging, External Secrets Operator, and Trustee)
-    anchor a consistent open-source platform that runs identically on-premises,
-    in a local sovereign cloud, or completely air-gapped with any local
-    container registry, customer-held keys (HYOK), and external telemetry turned
-    off. Optional self-hosted add-ons layer on independently when needed: Red
-    Hat Quay for a private registry, Red Hat Advanced Cluster Security (RHACS)
-    for offline vulnerability and runtime security, and Red Hat Trusted Artifact
-    Signer (RHTAS) for private artifact signing.
+    OpenShift and its included security operators (OpenShift GitOps, OpenShift Logging, OpenShift API for Data
+    Protection (OADP), External Secrets Operator, Secrets Store CSI, OpenShift Sandboxed Containers, and Trustee)
+    anchor a consistent open-source platform that runs identically on-premises, in a local sovereign cloud, or
+    completely air-gapped with any local container registry, customer-held keys (HYOK), and external telemetry
+    turned off (see Compliance & Audit for local benchmark scanning). Optional self-hosted add-ons layer on
+    independently when needed: Red Hat Quay for a private registry, Red Hat Advanced Cluster Security (RHACS) for
+    offline vulnerability and runtime security, Red Hat Trusted Artifact Signer (RHTAS) for private artifact
+    signing, Red Hat build of Keycloak for local SSO, and Red Hat Advanced Cluster Management (RHACM) for
+    in-country fleet governance.
 discovery:
   - ask: When your board or regulator asks for "digital sovereignty," which pillar
       is driving the urgency — data residency, operational control, exit
@@ -127,7 +138,7 @@ objections:
     audiences:
       - risk-compliance
       - ciso
-    reply: "Be completely honest: no software vendor provides legal certification,
+    reply: "No software vendor provides legal sovereignty certification,
       physical data centers, or sovereign HSM hardware. Red Hat provides the
       open, inspectable, zero-lock-in platform that runs anywhere you choose and
       integrates with your sovereign hosting and HSM."
@@ -140,8 +151,9 @@ objections:
       Not with OpenShift: oc-mirror v2 mirrors the entire platform and
       included operator catalog offline into any private OCI registry even
       without extra add-ons — and optional self-hosted Red Hat Quay (for
-      containers and AI ModelCars), RHACS, RHTAS, RHTPA, and Red Hat build of
-      Keycloak all run 100% self-hosted inside your disconnected perimeter.
+      containers and AI ModelCars), Red Hat Advanced Cluster Security (RHACS), Red Hat Trusted Artifact Signer (RHTAS), and Red Hat build of Keycloak
+      all run 100% self-hosted inside your disconnected perimeter (see Software
+      Supply Chain for offline SBOM and VEX workflows).
   - they_say: Does OpenShift phone home telemetry data outside our country?
     audiences:
       - risk-compliance

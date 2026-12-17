@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Layer-7 service authorization
+concept: >-
+  Enforce identity-aware HTTP and gRPC allow-rules between microservices so even a compromised workload
+  cannot invoke unauthorized API methods or paths.
+features:
+  - service-mesh/l7-authorization-policy
+hubs:
+  - hub: network-segmentation
+    coverage: partial
+    coverage_note: >-
+      Covered: identity-aware L7 HTTP/gRPC service-to-service authorization rules tied to workload
+      identities. Still needed: L3/L4 namespace default-deny NetworkPolicies, node-to-node encryption, and
+      perimeter WAF/IDS/IPS controls.
+outcomes:
+  risk: Restricts lateral movement inside the cluster down to specific API methods and paths.
+  metric: Percentage of sensitive east-west APIs protected by explicit L7 allow-lists.
+  effort: Declarative AuthorizationPolicy manifests applied to enrolled mesh namespaces.
+  money: Strengthens Zero Trust micro-segmentation without embedding custom authz logic in every microservice.
+gaps:
+  - perimeter-waf-ids
+mitigates:
+  - T1046
+tags:
+  - zero-trust
+  - networking
+not_demonstrable: >-
+  Requires installing the opt-in OpenShift Service Mesh operator, enrolling sample workloads with sidecar or
+  ambient data-plane proxies, and configuring mTLS identities before testing L7 allow/deny calls.
+owner: ralvares
+status: draft
+delivery_mode: platform
+solution_layers:
+  process: >-
+    Document authorized service-to-service API callers and HTTP/gRPC methods before switching namespaces from
+    audit logging to strict L7 allow-lists.
+  architecture: >-
+    Pair L3/L4 Kubernetes NetworkPolicies with L7 mesh AuthorizationPolicies wherever multiple APIs share a
+    port or require per-endpoint Zero Trust authorization.
+  platform: >-
+    Opt-in included Red Hat OpenShift Service Mesh enforces declarative Istio AuthorizationPolicy rules bound
+    to cryptographic SPIFFE workload identities.

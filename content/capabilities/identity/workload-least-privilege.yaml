@@ -1,27 +1,26 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Workload least privilege
 concept: >-
-  Flag over-privileged service accounts and unnecessary token automounts while enforcing short-lived bound
-  service account tokens by default.
+  Use dedicated per-workload service accounts with short-lived, audience-bound projected tokens and
+  automountServiceAccountToken disabled where API access is unnecessary so compromised pods carry zero
+  reusable static credentials.
 features:
   - ocp/bound-sa-tokens
-  - ocp/scc-restricted
 hubs:
   - hub: identity-and-access-control
     coverage: partial
     coverage_note: >-
-      Covered: default non-root restricted-v2 SCCs and short-lived audience-bound service account tokens on
-      OpenShift. Still needed: federated human SSO/MFA, recurring RBAC access reviews, and optional multi-cluster
-      privilege auditing.
+      Covered: short-lived audience-bound service account tokens and least-privilege ServiceAccount RBAC on
+      OpenShift. Still needed: federated human SSO/MFA, non-root SCC guardrails (Platform Hardening), recurring
+      RBAC access reviews, and optional multi-cluster privilege auditing.
 outcomes:
-  risk: Limits blast radius if an application container is compromised.
-  metric: Reduction in workloads running with automounted or privileged service accounts.
-  effort: Built-in projected tokens and restricted-v2 SCCs enforced declaratively per namespace and service account.
-  money: Prevents lateral cluster takeover without extra agents.
+  risk: Limits API blast radius if an application container is compromised.
+  metric: Percentage of workloads using dedicated service accounts with short-lived bound tokens and automount disabled where unneeded.
+  effort: Built-in projected tokens and namespace RoleBindings enforced declaratively per workload.
+  money: Prevents lateral Kubernetes API takeover without extra agents.
 mitigates:
-  - T1552
+  - T1552.007
 labs:
-  - least-privilege-in-action
   - rbac-built-in-roles
 owner: ralvares
 status: draft
@@ -31,5 +30,5 @@ solution_layers:
     Require one dedicated service account per workload with automountServiceAccountToken disabled unless the
     app explicitly calls the Kubernetes API, and review any elevated privilege exceptions.
   platform: >-
-    OpenShift enforces non-root restricted-v2 SCCs and projects short-lived, audience-bound service account
-    tokens automatically instead of static forever tokens.
+    OpenShift projects short-lived, audience-bound service account tokens automatically instead of static
+    forever tokens and scopes API permissions through namespace RBAC RoleBindings.

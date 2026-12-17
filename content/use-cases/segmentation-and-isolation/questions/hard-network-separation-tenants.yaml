@@ -7,15 +7,14 @@ answer: >-
   so pair it with Hosted Control Planes or separate clusters when tenants also require control-plane isolation.
 capabilities:
   - network-multi-tenancy
-intent: comparison
+intent: how-it-works
 why_they_ask: >-
   Organizations running multiple business units or migrating VMs alongside containers worry that a flat shared pod
   network could let a breach in one tenant spill into another.
 say_it_like_this: >-
-  Built-in User-Defined Networks give containers and OpenShift Virtualization VMs the same isolated L2/L3 virtual
-  networks, and when tenants also need separate control planes, pair that with Hosted Control Planes or dedicated
-  clusters (for automated compliance posture scans across platform and virtualization nodes, see the Compliance &
-  Audit track).
+  Built-in isolated virtual networks separate tenant traffic across both containers and VMs. When
+  tenants also need separate control planes, pair them with hosted control planes or dedicated
+  clusters.
 variants:
   - user defined networks multi tenancy
   - vm and container network isolation

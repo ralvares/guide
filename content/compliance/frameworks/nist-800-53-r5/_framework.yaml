@@ -22,8 +22,8 @@ auditor_guidance:
     NIST SP 800-53 Rev 5 (used by FedRAMP and NIST RMF) applies across the customer's entire
     Authorization Boundary, including IaaS/datacenter, hypervisors, perimeter gateways, IdP, SIEM,
     databases, custom apps, and OpenShift. OpenShift is a system component inside that boundary, not an
-    accredited boundary itself, and every control contains customer or agency Organization-Defined
-    Parameters (ODPs). This kit catalogues 182 cloud/platform-relevant controls, not the full FedRAMP
+    accredited boundary itself, and most controls contain customer or agency Organization-Defined
+    Parameters (ODPs). This kit catalogues 183 cloud/platform-relevant controls, not the full FedRAMP
     Moderate (323) or High (410) catalog.
   what_auditors_ask:
     - Show me your System Security Plan (SSP) authorization boundary diagram, inherited vs customer-implemented control matrix, and exact Organization-Defined Parameters for FedRAMP/agency baselines.
@@ -31,11 +31,11 @@ auditor_guidance:
     - Show me proof that audit logs are protected in an external WORM SIEM with separation of duties from cluster-admins (AU-9/AU-9(4)), FIPS 140-3 was enabled at install time (SC-13), and PIV/CAC MFA is enforced via your IdP (IA-2(1)/IA-5(2)).
   dont_say_this:
     - Do not claim self-managed OpenShift gives a customer FedRAMP ATO or inherits FedRAMP authorization (only eligible managed cloud services on FedRAMP-authorized boundaries provide partial inheritance).
-    - Do not claim local OpenShift node logs satisfy AU-9/AU-9(4), or that RHACS/Quay replace monthly authenticated OS, database, and web-application DAST scanning under RA-5.
+    - Do not claim local OpenShift node logs satisfy AU-9/AU-9(4), or that Red Hat Advanced Cluster Security (RHACS) and Quay replace monthly authenticated OS, database, and web-application DAST scanning under RA-5.
     - Do not claim FIPS mode can be toggled on after cluster installation, or that OpenShift FIPS mode validates third-party statically linked non-FIPS binaries inside customer container images.
   evidence_artifacts:
     - Signed System Security Plan (SSP), Authorization Boundary diagram, Customer Responsibility Matrix (CRM), and current POA&M tracker (CA-5).
-    - Timestamped Compliance Operator ocp4-moderate/high and rhcos4-moderate/high ARF/OSCAL results, install-time FIPS verification output (fips-mode-setup --check), and immutable MachineConfig/GitOps baselines (CM-2/CM-6).
-    - Monthly RA-5 scan bundles combining RHACS/Quay container scans with external OS/DB/DAST scanner reports, external WORM SIEM AU-9 access-control proof, and IdP PIV/CAC MFA logs.
+    - Timestamped Compliance Operator ocp4-moderate/high and rhcos4-moderate/high ARF/XCCDF results (converted to OSCAL via external tooling if required), install-time FIPS verification output (fips-mode-setup --check), and immutable MachineConfig/GitOps baselines (CM-2/CM-6).
+    - Monthly RA-5 scan bundles combining Red Hat Advanced Cluster Security (RHACS) and Quay container scans with external OS/DB/DAST scanner reports, external WORM SIEM AU-9 access-control proof, and IdP PIV/CAC MFA logs.
 owner: ralvares
 status: draft

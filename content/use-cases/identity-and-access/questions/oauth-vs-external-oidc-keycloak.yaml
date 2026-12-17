@@ -6,21 +6,27 @@ answer: >-
   providers alongside LDAP and multiple simultaneous IdPs, whereas opt-in
   External OIDC replaces the built-in OAuth server (retiring `User`/`Identity`
   custom resources for direct short-lived tokens from Entra ID or Okta) and
-  should be planned at install time or via a tested migration. Optional Red Hat
-  build of Keycloak is an add-on for sovereign on-premises identity brokering,
-  air-gapped SSO, or unified authentication for your own applications.
+  should be planned at install time or via a tested migration. Neither built-in
+  OpenShift OAuth nor External OIDC supports SAML 2.0 natively, so organizations
+  with SAML 2.0-only enterprise IdPs broker SAML-to-OIDC through optional Red Hat
+  build of Keycloak (entitled via Red Hat OpenShift Container Platform, Application
+  Foundations, or Runtimes — excluded from OpenShift Kubernetes Engine [OKE]) for
+  SAML 2.0 brokering, sovereign on-premises/air-gapped SSO, or unified application
+  authentication; self-hosting Keycloak adds day-2 ownership of an external HA
+  relational database (such as PostgreSQL) and failover topology.
 capabilities:
   - federated-authentication
+  - sovereign-identity-brokering
 intent: comparison
 why_they_ask: >-
-  Identity architects face three different Red Hat authentication patterns and want to pick the right one
-  before building production clusters. Making the wrong choice up front can force a disruptive authentication
-  migration later or add unnecessary infrastructure to operate.
+  Identity architects face multiple cluster authentication patterns — built-in directory federation, direct
+  external OIDC, and self-hosted identity brokering — and want to pick the right one before building production
+  clusters. Making the wrong choice up front can force a disruptive authentication migration later or add
+  unnecessary infrastructure to operate.
 say_it_like_this: >-
-  Use built-in External OIDC for direct modern OIDC with short-lived tokens, or
-  built-in OpenShift OAuth for LDAP and multi-IdP setups — and only add optional
-  Red Hat build of Keycloak when you need sovereign on-premises brokering,
-  air-gapped SSO, or app-level identity.
+  Start with built-in External OIDC for modern identity providers or built-in OAuth for LDAP and
+  multi-directory setups. Add Keycloak when you need SAML 2.0-to-OIDC brokering, on-premises
+  air-gapped SSO, or app-level login (planning for a customer-managed external HA database).
 variants:
   - openshift oauth vs external oidc vs keycloak
   - when do we need red hat build of keycloak

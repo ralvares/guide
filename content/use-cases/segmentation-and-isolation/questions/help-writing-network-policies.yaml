@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Writing network policies is hard. Can you help?
 answer: Start with built-in OpenShift `AdminNetworkPolicy` guardrails and the included Network Observability Operator
-  to watch real live traffic flows before blocking anything; optional RHACS Network Graph then watches live pod-to-pod
+  to watch real live traffic flows before blocking anything; optional Red Hat Advanced Cluster Security (RHACS) Network Graph then watches live pod-to-pod
   traffic and drafts and simulates least-privilege Kubernetes `NetworkPolicies` for review before enforcing.
 capabilities:
   - cluster-wide-network-guardrails
@@ -11,9 +11,10 @@ intent: how-to-roll-out
 why_they_ask: >-
   Teams often stall on micro-segmentation because hand-writing YAML network rules for complex microservices risks
   breaking production traffic if a single port or dependency is missed.
-say_it_like_this: Instead of guessing port numbers and breaking apps, start by watching real flows with the included
-  Network Observability Operator and built-in AdminNetworkPolicy — and add optional RHACS Network Graph if you want
-  policies drafted and simulated for you.
+say_it_like_this: >-
+  Never guess port numbers and risk breaking apps. Watch live cluster traffic flows first to see what
+  actually talks to what, then draft and simulate least-privilege network policies before you enforce
+  them.
 variants:
   - generate kubernetes network policies automatically
   - acs network policy simulator

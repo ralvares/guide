@@ -5,7 +5,6 @@ answer: Once installed and configured with Tekton Chains enabled, included OpenS
   policy-as-code rules (including SLSA checks) as an automated gate before promoting a release.
 capabilities:
   - policy-gate-on-promotion
-  - signing-and-provenance
 intent: compliance
 why_they_ask: >-
   Manual release checklists and ticket approvals do not scale across dozens of pipelines, making it hard to

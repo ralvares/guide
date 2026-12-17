@@ -3,10 +3,18 @@
 name: "" # required: vendor-neutral capability name
 concept: | # required: 2-4 sentences, plain language, no product names
   ""
-features: [] # required: feature IDs (<product>/<feature>) in display order
+features: [] # required: feature IDs (<product>/<feature>) ordered core-platform -> included-operator -> add-on-product
+delivery_mode: hybrid # required: process | architecture | platform | product | hybrid
+solution_layers: # 4-layer plain-text decomposition (zero raw Markdown)
+  process: ""
+  architecture: ""
+  platform: ""
+  products: ""
+  partners: ""
 # hubs: # required once reviewed
 #   - hub: ""
-#     coverage: partial # full | partial
+#     coverage: partial # always partial with honest Covered: ... Still needed: ... coverage_note
+#     coverage_note: "Covered: ... Still needed: ..."
 # outcomes: # required once reviewed (used for executive and manager audiences)
 #   risk: ""
 #   metric: ""
@@ -20,4 +28,4 @@ features: [] # required: feature IDs (<product>/<feature>) in display order
 # sku: {} # optional
 owner: "" # required: GitHub handle
 status: draft # required: draft | reviewed
-# reviewed: 2026-01-01 # required when status is reviewed
+# reviewed: '2026-01-01' # required when status is reviewed

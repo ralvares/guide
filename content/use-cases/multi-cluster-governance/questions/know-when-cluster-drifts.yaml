@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we know when a cluster drifts — and fix it?
 answer: >-
-  Store your security baselines declaratively in Git and use optional RHACM Governance policies in `inform` mode
-  to record exact non-compliant drift history across the fleet before enabling opt-in `enforce` mode to
-  self-heal changes — paired with clear change-control and break-glass governance so automated enforcement does
-  not clobber approved emergency fixes (for single-cluster GitOps reconciliation without a central hub, see the
-  Resilience & Recovery track).
+  Store your security baselines declaratively in Git: included Red Hat OpenShift GitOps (Argo CD, no extra SKU)
+  flags `OutOfSync` drift on individual clusters (with optional `selfHeal`), while optional Red Hat Advanced
+  Cluster Management (RHACM) Governance policies run in `inform` mode to record exact non-compliant drift history
+  across the fleet before enabling opt-in `enforce` mode to self-heal changes — paired with clear change-control
+  and break-glass governance so automated enforcement does not clobber approved emergency fixes.
 capabilities:
   - policy-distribution
 intent: how-to-roll-out
@@ -14,8 +14,8 @@ why_they_ask: >-
   ends. Operations and security teams want continuous drift visibility and safe remediation that respects
   change-control and break-glass workflows.
 say_it_like_this: >-
-  Keep your baseline declarative in Git and use optional RHACM to track fleet drift safely in inform mode before
-  turning on enforce mode under clear break-glass rules.
+  Keep your baseline declarative in Git and use optional Red Hat Advanced Cluster Management (RHACM) to track
+  fleet drift safely in inform mode before enabling enforce mode under clear break-glass rules.
 variants:
   - detect cluster config drift acm
   - inform vs enforce mode acm

@@ -7,13 +7,12 @@ summary: >-
 upstream:
   - Project Hummingbird
 docs: https://images.redhat.com/
-links:
-  - type: docs
-    title: Red Hat Hardened Images Overview
-    url: https://www.redhat.com/en/products/hardened-images
 sku:
   offerings:
     - Red Hat Hardened Images
+  notes: >-
+    No-cost, freely redistributable minimal container image catalog (images.redhat.com); enterprise technical
+    support is provided under active Red Hat Enterprise Linux or Red Hat OpenShift subscriptions.
 owner: ralvares
 status: draft
 tier: add-on-product

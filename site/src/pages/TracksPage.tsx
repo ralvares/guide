@@ -90,33 +90,20 @@ export function TracksPage() {
             <p className="spk-track-quote-big">&ldquo;{track.quote}&rdquo;</p>
           </CardBody>
           <CardFooter>
-            <Flex
-              justifyContent={{ default: 'justifyContentSpaceBetween' }}
-              alignItems={{ default: 'alignItemsCenter' }}
-              flexWrap={{ default: 'wrap' }}
-              spaceItems={{ default: 'spaceItemsSm' }}
-            >
-              <FlexItem>
-                <LabelGroup>
-                  {isReady && (
-                    <Label isCompact color="green" icon={<CheckCircleIcon />}>
-                      {strings.common.markedReady}
-                    </Label>
-                  )}
-                  {isFeatured && (
-                    <Label isCompact color="blue">
-                      {strings.tracks.featuredBadge}
-                    </Label>
-                  )}
-                  <Label isCompact variant="outline">
-                    {track.question_count}{' '}
-                    {track.question_count === 1
-                      ? strings.tracks.questionCountSingular
-                      : strings.tracks.questionsCountSuffix}
-                  </Label>
-                </LabelGroup>
-              </FlexItem>
-            </Flex>
+            <div className="spk-meta-line">
+              <span>
+                {track.question_count}{' '}
+                {track.question_count === 1
+                  ? strings.tracks.questionCountSingular
+                  : strings.tracks.questionsCountSuffix}
+              </span>
+              {isFeatured && <span className="spk-meta-dot">{strings.tracks.featuredBadge}</span>}
+              {isReady && (
+                <Label isCompact color="green" icon={<CheckCircleIcon />}>
+                  {strings.common.markedReady}
+                </Label>
+              )}
+            </div>
           </CardFooter>
         </Card>
       </GalleryItem>
@@ -278,7 +265,7 @@ export function TracksPage() {
                         </Title>
                       </StackItem>
                       <StackItem>
-                        <Gallery hasGutter minWidths={{ default: '380px' }}>
+                        <Gallery hasGutter minWidths={{ default: '100%', sm: '340px', md: '380px' }}>
                           {groupItems.map(renderTrackCard)}
                         </Gallery>
                       </StackItem>
@@ -288,7 +275,7 @@ export function TracksPage() {
               })
             ) : (
               <StackItem>
-                <Gallery hasGutter minWidths={{ default: '380px' }}>
+                <Gallery hasGutter minWidths={{ default: '100%', sm: '340px', md: '380px' }}>
                   {filteredTracks.map(renderTrackCard)}
                 </Gallery>
               </StackItem>

@@ -160,7 +160,7 @@ export function LabsIndexPage() {
               </EmptyStateFooter>
             </EmptyState>
           ) : (
-            <Gallery hasGutter minWidths={{ default: '310px' }}>
+            <Gallery hasGutter minWidths={{ default: '100%', sm: '310px' }}>
               {filtered.map((l) => (
                 <GalleryItem key={l.key}>
                   <Card isFullHeight>
@@ -177,21 +177,19 @@ export function LabsIndexPage() {
                           </StackItem>
                         )}
                         <StackItem>
-                          <LabelGroup>
-                            <Label isCompact color="blue">
-                              {strings.enums.level[l.level]}
-                            </Label>
+                          <div className="spk-meta-line">
+                            <span>{strings.enums.level[l.level]}</span>
                             {l.minutes && (
-                              <Label isCompact variant="outline">
+                              <span className="spk-meta-dot">
                                 {l.minutes} {strings.common.minutesShort}
-                              </Label>
+                              </span>
                             )}
                             {l.steps && (
-                              <Label isCompact variant="outline">
+                              <span className="spk-meta-dot">
                                 {l.steps.length} {strings.demo.steps.toLowerCase()}
-                              </Label>
+                              </span>
                             )}
-                          </LabelGroup>
+                          </div>
                         </StackItem>
                       </Stack>
                     </CardBody>
@@ -261,6 +259,10 @@ export function LabDetailPage() {
     );
   }
 
+  const allLabs = data?.labs ?? [];
+  const labIdx = allLabs.findIndex((l) => l.key === key);
+  const prevLab = labIdx > 0 ? allLabs[labIdx - 1] : undefined;
+  const nextLab = labIdx >= 0 && labIdx < allLabs.length - 1 ? allLabs[labIdx + 1] : undefined;
   const steps = lab.steps ?? [];
   const pct = steps.length > 0 ? Math.round((doneSteps.length / steps.length) * 100) : 0;
 
@@ -310,19 +312,15 @@ export function LabDetailPage() {
                   <p>{lab.summary}</p>
                 </Content>
               )}
-              <LabelGroup>
-                <Label color="blue" isCompact>
-                  {strings.enums.level[lab.level]}
-                </Label>
+              <div className="spk-meta-line" style={{ marginTop: 'var(--pf-t--global--spacer--xs)' }}>
+                <span>{strings.enums.level[lab.level]}</span>
                 {lab.minutes && (
-                  <Label variant="outline" isCompact>
+                  <span className="spk-meta-dot">
                     {lab.minutes} {strings.common.minutesShort}
-                  </Label>
+                  </span>
                 )}
-                <Label color={lab.lab_status === 'ready' ? 'green' : 'orange'} isCompact>
-                  {strings.enums.labStatus[lab.lab_status]}
-                </Label>
-              </LabelGroup>
+                <span className="spk-meta-dot">{strings.enums.labStatus[lab.lab_status]}</span>
+              </div>
             </StackItem>
           </Stack>
         </div>
@@ -333,28 +331,31 @@ export function LabDetailPage() {
           <Stack hasGutter>
             {(lab.goal || lab.analogy) && (
               <StackItem>
-                <Card>
-                  <CardBody>
-                    <Stack hasGutter>
-                      {lab.goal && (
-                        <StackItem>
-                          <div className="spk-callout">
-                            <strong>{strings.labsPage.goalLabel}:</strong>
-                            <MarkdownText text={lab.goal} highlightGlossary={false} />
-                          </div>
-                        </StackItem>
-                      )}
-                      {lab.analogy && (
-                        <StackItem>
-                          <div className="spk-analogy-box">
-                            <strong>{strings.labsPage.analogyLabel}:</strong>
-                            <MarkdownText text={lab.analogy} highlightGlossary={false} />
-                          </div>
-                        </StackItem>
-                      )}
-                    </Stack>
-                  </CardBody>
-                </Card>
+                <div className="spk-why-box">
+                  <div className="spk-step-label">{strings.labsPage.whyLabel}</div>
+                  <Stack hasGutter>
+                    {lab.analogy && (
+                      <StackItem>
+                        <p className="spk-prose" style={{ margin: 0 }}>
+                          <strong>{strings.labsPage.analogyLabel}:</strong>{' '}
+                        </p>
+                        <div className="spk-prose">
+                          <MarkdownText text={lab.analogy} highlightGlossary={false} />
+                        </div>
+                      </StackItem>
+                    )}
+                    {lab.goal && (
+                      <StackItem>
+                        <p className="spk-prose" style={{ margin: 0 }}>
+                          <strong>{strings.labsPage.goalLabel}:</strong>{' '}
+                        </p>
+                        <div className="spk-prose">
+                          <MarkdownText text={lab.goal} highlightGlossary={false} />
+                        </div>
+                      </StackItem>
+                    )}
+                  </Stack>
+                </div>
               </StackItem>
             )}
 
@@ -438,20 +439,27 @@ export function LabDetailPage() {
             })}
 
             <StackItem>
-              <Card isCompact>
-                <CardBody>
-                  <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsCenter' }} flexWrap={{ default: 'wrap' }}>
+              <div className="spk-learn-nav">
+                <div>
+                  {prevLab ? (
+                    <Link to={buildHref(`/lab/${prevLab.key}`)}>← {prevLab.title}</Link>
+                  ) : (
+                    <Link to={buildHref('/labs')}>← {strings.labsPage.allLabsLink}</Link>
+                  )}
+                </div>
+                <Flex spaceItems={{ default: 'spaceItemsMd' }} alignItems={{ default: 'alignItemsCenter' }} flexWrap={{ default: 'wrap' }}>
+                  <FlexItem>
+                    <a href={lab.url} target="_blank" rel="noopener noreferrer">
+                      {strings.labsPage.officialRefLabel} <ExternalLinkAltIcon />
+                    </a>
+                  </FlexItem>
+                  {nextLab && (
                     <FlexItem>
-                      <a href={lab.url} target="_blank" rel="noopener noreferrer">
-                        {strings.labsPage.officialRefLabel} <ExternalLinkAltIcon />
-                      </a>
+                      <Link to={buildHref(`/lab/${nextLab.key}`)}>{nextLab.title} →</Link>
                     </FlexItem>
-                    <FlexItem>
-                      <Link to={buildHref('/labs')}>{strings.labsPage.allLabsLink} →</Link>
-                    </FlexItem>
-                  </Flex>
-                </CardBody>
-              </Card>
+                  )}
+                </Flex>
+              </div>
             </StackItem>
           </Stack>
         </div>

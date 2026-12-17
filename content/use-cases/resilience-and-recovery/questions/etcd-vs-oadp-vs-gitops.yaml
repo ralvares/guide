@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: What is the difference between etcd snapshots, OpenShift API for Data Protection (OADP) backups, and OpenShift GitOps rebuilds?
+answer: >-
+  Each protects a different layer of recovery and all three are included with OpenShift — no extra SKU, with
+  OpenShift API for Data Protection (OADP) and OpenShift GitOps installed and configured as opt-in operators: (1)
+  **native `etcd` snapshots** capture the entire cluster control-plane state for in-place control-plane recovery
+  after quorum loss or corruption; (2) **included OADP (Velero)** backs up and restores application namespaces,
+  Kubernetes resources, and stateful persistent volumes to external storage; and (3) **included OpenShift GitOps
+  (Argo CD)** — optionally coordinated across sites by **Red Hat Advanced Cluster Management (RHACM)** —
+  declaratively recreates clean cluster configuration, policies, and stateless workloads from Git onto a fresh
+  cluster after ransomware instead of trusting a compromised control plane.
+capabilities:
+  - control-plane-backup
+  - application-backup
+  - declarative-rebuild
+intent: comparison
+why_they_ask: >-
+  Operations and security teams often assume taking etcd snapshots alone covers application data or ransomware
+  clean-room recovery, leaving dangerous gaps in DR runbooks.
+say_it_like_this: >-
+  Each covers one layer: etcd snapshots recover the control plane, OpenShift API for Data Protection (OADP)
+  restores stateful app data, and OpenShift GitOps rebuilds a clean cluster from Git after ransomware.
+variants:
+  - etcd backup vs oadp velero vs gitops
+  - which backup tool to use on openshift
+difficulty: basic
+owner: ralvares
+status: draft

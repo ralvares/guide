@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: etcd encryption at rest
 summary: >-
-  Opt-in cluster configuration that encrypts Kubernetes Secrets, ConfigMaps and sensitive API objects
-  at rest in etcd using AES-GCM or AES-CBC.
+  Opt-in cluster configuration that encrypts Kubernetes Secrets, ConfigMaps, Routes, and OAuth tokens at rest
+  in etcd using AES-GCM or AES-CBC (cluster-managed keys on standalone OpenShift; external KMS supported on
+  models such as Hosted Control Planes).
 stages:
   - platform
 maturity: ga

@@ -7,8 +7,7 @@ import {
   DescriptionListDescription,
   DescriptionListGroup,
   DescriptionListTerm,
-  Label,
-  LabelGroup,
+  ExpandableSection,
   List,
   ListItem,
   PageSection,
@@ -19,7 +18,7 @@ import {
 } from '@patternfly/react-core';
 import { ExternalLinkAltIcon } from '@patternfly/react-icons';
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import { OptionalBlocks } from '../blocks';
 import { BackNavBar } from '../components/BackNavBar';
 import { CveCard } from '../components/CveCard';
@@ -36,15 +35,16 @@ import type { BuiltCvePage, BuiltNewsPage, BuiltTopicPage } from '../types/gener
 export function NewsPage() {
   const { id = '' } = useParams();
   const { catalog, filters, buildHref } = useApp();
-  const navigate = useNavigate();
   const [news, setNews] = useState<BuiltNewsPage | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [showControls, setShowControls] = useState(false);
 
   useEffect(() => {
     let active = true;
     setLoading(true);
     setError(null);
+    setShowControls(false);
     loadNewsPage(id)
       .then((d) => {
         if (active) {
@@ -65,6 +65,10 @@ export function NewsPage() {
 
   const audienceMap = useMemo(
     () => new Map((catalog?.audiences ?? []).map((a) => [a.id, a])),
+    [catalog],
+  );
+  const topicMap = useMemo(
+    () => new Map((catalog?.topics ?? []).map((t) => [t.id, t.name])),
     [catalog],
   );
 
@@ -90,8 +94,13 @@ export function NewsPage() {
     return g === 'executive' || g === 'manager';
   });
 
-  // Collect all unique modular features linked to this news briefing for actionable per-product cards
+  // Collect all unique modular features linked to this news briefing (both capabilities & questions)
   const newsFeatureMap = new Map<string, ModularFeature>();
+  for (const f of news.features ?? []) {
+    if (f && typeof f === 'object' && f.id && f.product && !newsFeatureMap.has(f.id)) {
+      newsFeatureMap.set(f.id, f as ModularFeature);
+    }
+  }
   for (const q of news.questions) {
     for (const f of q.features ?? []) {
       if (f && typeof f === 'object' && f.id && f.product && !newsFeatureMap.has(f.id)) {
@@ -113,20 +122,17 @@ export function NewsPage() {
               <Title headingLevel="h1" size="2xl">
                 {news.title}
               </Title>
-              <LabelGroup>
-                <Label color={news.heat === 'high' ? 'red' : news.heat === 'medium' ? 'orange' : 'grey'}>
-                  {strings.enums.heat[news.heat]}
-                </Label>
-                <Label variant="outline">{news.date}</Label>
+              <div className="spk-meta-line" style={{ marginTop: 'var(--pf-t--global--spacer--xs)' }}>
+                <span>{news.date}</span>
+                <span className="spk-meta-dot">{strings.enums.heat[news.heat]}</span>
                 {news.topics?.map((t) => (
-                  <Label key={t} color="blue" onClick={() => navigate(buildHref(`/topic/${t}`))}>
-                    {t}
-                  </Label>
+                  <span key={t} className="spk-meta-dot">
+                    <Link to={buildHref(`/topic/${t}`)}>{topicMap.get(t) ?? t}</Link>
+                  </span>
                 ))}
-              </LabelGroup>
+              </div>
               <NodeMetaBar
                 file={news.file}
-                owner={news.owner}
                 status={news.status}
                 reviewed={news.reviewed}
                 stale={news.stale}
@@ -142,35 +148,52 @@ export function NewsPage() {
 
         <StackItem>
           <Card>
-            <CardTitle>{strings.today.whatHappened}</CardTitle>
             <CardBody>
-              <MarkdownText text={news.what_happened} />
-              <MarkdownText text={news.why_customers_care} />
-            <div className="spk-callout">
-              <strong>{strings.today.sayPrefix}</strong>{' '}
-              <MarkdownText text={news.talk_track_30s} highlightGlossary={false} />
-            </div>
+              <Stack hasGutter>
+                <StackItem>
+                  <div className="spk-step-label">1 · {strings.today.whatHappened}</div>
+                  <div className="spk-prose">
+                    <MarkdownText text={news.what_happened} />
+                  </div>
+                </StackItem>
+                <StackItem>
+                  <div className="spk-why-box">
+                    <div className="spk-step-label">2 · {strings.today.whyCustomersCare}</div>
+                    <div className="spk-prose">
+                      <MarkdownText text={news.why_customers_care} />
+                    </div>
+                  </div>
+                </StackItem>
+                <StackItem>
+                  <div className="spk-callout spk-prose">
+                    <div className="spk-step-label">3 · {strings.today.howToRespond}</div>
+                    <MarkdownText text={news.talk_track_30s} highlightGlossary={false} />
+                  </div>
+                </StackItem>
+              </Stack>
             </CardBody>
           </Card>
         </StackItem>
 
         {news.audiences && Object.keys(news.audiences).length > 0 && (
           <StackItem>
-            <Title headingLevel="h2" size="lg">
-              {strings.prepSheet.audienceFramingHeading}
-            </Title>
-            <Stack hasGutter>
-              {Object.entries(news.audiences).map(([audId, text]) => (
-                <StackItem key={audId}>
-                  <Card isCompact>
-                    <CardTitle>{audienceMap.get(audId)?.name ?? audId}</CardTitle>
-                    <CardBody>
-                      <MarkdownText text={text} />
-                    </CardBody>
-                  </Card>
-                </StackItem>
-              ))}
-            </Stack>
+            <Card isCompact>
+              <CardTitle>{strings.prepSheet.audienceFramingHeading}</CardTitle>
+              <CardBody>
+                <div className="spk-flat-list">
+                  {Object.entries(news.audiences).map(([audId, text]) => (
+                    <div key={audId} className="spk-flat-item spk-prose">
+                      <div>
+                        <strong>{audienceMap.get(audId)?.name ?? audId}</strong>
+                      </div>
+                      <div style={{ marginTop: '4px' }}>
+                        <MarkdownText text={text} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardBody>
+            </Card>
           </StackItem>
         )}
 
@@ -184,14 +207,14 @@ export function NewsPage() {
                     {typeof q === 'string' ? (
                       <span>{q}</span>
                     ) : (
-                      <div>
-                        <div>
+                      <span className="spk-toggle-stack spk-prose">
+                        <span className="spk-toggle-stack">
                           <strong>{q.ask}</strong>
-                        </div>
-                        <div style={{ color: 'var(--pf-t--global--text--color--subtle)', marginTop: '2px' }}>
+                        </span>
+                        <span className="spk-toggle-stack" style={{ color: 'var(--pf-t--global--text--color--subtle)', marginTop: '2px' }}>
                           {q.answer}
-                        </div>
-                      </div>
+                        </span>
+                      </span>
                     )}
                   </ListItem>
                 ))}
@@ -214,50 +237,42 @@ export function NewsPage() {
 
         {news.questions.length > 0 && (
           <StackItem>
-            <Title headingLevel="h2" size="lg">
-              {strings.trackPage.questionsHeading}
-            </Title>
-            <Stack hasGutter>
-              {news.questions.map((q) => {
-                const blocks = resolveAudienceBlocks(q, filters.audiences, audienceMap);
-                return (
-                  <StackItem key={q.id}>
-                    <Card isCompact>
-                      <CardTitle>
-                        <Link to={buildHref(`/track/${q.track}`, { q: q.slug })}>{q.text}</Link>
-                      </CardTitle>
-                      <CardBody>
-                        {blocks.length > 0 ? (
-                          blocks.map((b) => {
-                            const mdText = b.overrideText ?? b.defaultAnswer;
-                            return (
-                              <div key={b.audience.id}>
-                                <strong>{b.audience.name}:</strong>{' '}
-                                {mdText ? (
-                                  <MarkdownText text={mdText} />
-                                ) : (
-                                  b.outcomes?.map((o) => o.risk).join(' ')
-                                )}
-                              </div>
-                            );
-                          })
-                        ) : (
-                          <MarkdownText text={q.answer} />
-                        )}
-                      </CardBody>
-                    </Card>
-                  </StackItem>
-                );
-              })}
-            </Stack>
-          </StackItem>
-        )}
-
-        {newsFeatures.length > 0 && (
-          <StackItem>
-            <Card>
+            <Card isCompact>
+              <CardTitle>{strings.trackPage.questionsHeading}</CardTitle>
               <CardBody>
-                <ProductBreakdown features={newsFeatures} />
+                <div className="spk-flat-list">
+                  {news.questions.map((q) => {
+                    const blocks = resolveAudienceBlocks(q, filters.audiences, audienceMap);
+                    return (
+                      <div key={q.id} className="spk-flat-item spk-prose">
+                        <div>
+                          <Link to={buildHref(`/track/${q.track}`, { q: q.slug })}>
+                            <strong>{q.text}</strong>
+                          </Link>
+                        </div>
+                        <div style={{ marginTop: '4px' }}>
+                          {blocks.length > 0 ? (
+                            blocks.map((b) => {
+                              const mdText = b.overrideText ?? b.defaultAnswer;
+                              return (
+                                <div key={b.audience.id}>
+                                  <strong>{b.audience.name}:</strong>{' '}
+                                  {mdText ? (
+                                    <MarkdownText text={mdText} />
+                                  ) : (
+                                    b.outcomes?.map((o) => o.risk).join(' ')
+                                  )}
+                                </div>
+                              );
+                            })
+                          ) : (
+                            <MarkdownText text={q.answer} />
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </CardBody>
             </Card>
           </StackItem>
@@ -265,20 +280,22 @@ export function NewsPage() {
 
         {news.capabilities.length > 0 && (
           <StackItem>
-            <Title headingLevel="h2" size="lg">
-              {strings.search.groups.capabilities}
-            </Title>
-            <Stack hasGutter>
-              {news.capabilities.map((cap) => (
-                <StackItem key={cap.id}>
-                  <Card isCompact>
-                    <CardTitle>
-                      <Link to={buildHref(`/capability/${cap.id}`)}>{cap.name}</Link>
-                    </CardTitle>
-                    <CardBody>
-                      <MarkdownText text={cap.concept} />
+            <Card isCompact>
+              <CardTitle>{strings.search.groups.capabilities}</CardTitle>
+              <CardBody>
+                <div className="spk-flat-list">
+                  {news.capabilities.map((cap) => (
+                    <div key={cap.id} className="spk-flat-item spk-prose">
+                      <div>
+                        <Link to={buildHref(`/capability/${cap.id}`)}>
+                          <strong>{cap.name}</strong>
+                        </Link>
+                      </div>
+                      <div style={{ marginTop: '4px' }}>
+                        <MarkdownText text={cap.concept} />
+                      </div>
                       {hasExecOrManager && cap.outcomes && (
-                        <DescriptionList isCompact isHorizontal>
+                        <DescriptionList isCompact orientation={{ md: 'horizontal' }} style={{ marginTop: 'var(--pf-t--global--spacer--xs)' }}>
                           <DescriptionListGroup>
                             <DescriptionListTerm>{strings.trackPage.outcomes.risk}</DescriptionListTerm>
                             <DescriptionListDescription>{cap.outcomes.risk}</DescriptionListDescription>
@@ -297,11 +314,21 @@ export function NewsPage() {
                           </DescriptionListGroup>
                         </DescriptionList>
                       )}
-                    </CardBody>
-                  </Card>
-                </StackItem>
-              ))}
-            </Stack>
+                    </div>
+                  ))}
+                </div>
+              </CardBody>
+            </Card>
+          </StackItem>
+        )}
+
+        {newsFeatures.length > 0 && (
+          <StackItem>
+            <Card>
+              <CardBody>
+                <ProductBreakdown features={newsFeatures} />
+              </CardBody>
+            </Card>
           </StackItem>
         )}
 
@@ -318,20 +345,26 @@ export function NewsPage() {
 
         {news.controls.length > 0 && (
           <StackItem>
-            <Title headingLevel="h2" size="lg">
-              {strings.trackPage.tabs.frameworks}
-            </Title>
-            <LabelGroup>
-              {news.controls.map((c) => (
-                <Label
-                  key={c.id}
-                  variant="outline"
-                  onClick={() => navigate(buildHref(`/control/${c.framework}/${encodeURIComponent(c.key)}`))}
+            <Card isCompact>
+              <CardBody>
+                <ExpandableSection
+                  toggleText={`${strings.trackPage.complianceToggle} (${news.controls.length})`}
+                  isExpanded={showControls}
+                  onToggle={(_e, exp) => setShowControls(exp)}
                 >
-                  {c.framework_name} {c.key}
-                </Label>
-              ))}
-            </LabelGroup>
+                  <div style={{ marginTop: 'var(--pf-t--global--spacer--sm)', fontSize: 'var(--pf-t--global--font--size--sm)' }}>
+                    {news.controls.map((c, idx) => (
+                      <span key={c.id}>
+                        {idx > 0 ? ' · ' : ''}
+                        <Link to={buildHref(`/control/${c.framework}/${encodeURIComponent(c.key)}`)}>
+                          {c.framework_name} {c.key}
+                        </Link>
+                      </span>
+                    ))}
+                  </div>
+                </ExpandableSection>
+              </CardBody>
+            </Card>
           </StackItem>
         )}
 
@@ -342,7 +375,7 @@ export function NewsPage() {
           <List>
             {news.sources.map((s) => (
               <ListItem key={s}>
-                <a href={s} target="_blank" rel="noopener noreferrer">
+                <a className="spk-break-url" href={s} target="_blank" rel="noopener noreferrer">
                   {s} <ExternalLinkAltIcon />
                 </a>
               </ListItem>
@@ -526,7 +559,6 @@ export function TopicPage() {
               <MarkdownText text={topic.summary} />
               <NodeMetaBar
                 file={topic.file}
-                owner={topic.owner}
                 status={topic.status}
                 reviewed={topic.reviewed}
                 stale={topic.stale}
@@ -541,74 +573,90 @@ export function TopicPage() {
 
         {topic.questions.length > 0 && (
           <StackItem>
-            <Title headingLevel="h2" size="lg">
-              {strings.trackPage.questionsHeading}
-            </Title>
-            <List>
-              {topic.questions.map((q) => (
-                <ListItem key={q.id}>
-                  <Link to={buildHref(`/track/${q.track}`, { q: q.slug })}>
-                    <strong>{q.text}</strong>
-                  </Link>
-                  <MarkdownText text={q.answer} />
-                </ListItem>
-              ))}
-            </List>
+            <Card>
+              <CardTitle>{strings.trackPage.questionsHeading}</CardTitle>
+              <CardBody>
+                <div className="spk-flat-list">
+                  {topic.questions.map((q) => (
+                    <div key={q.id} className="spk-flat-item spk-prose">
+                      <Link to={buildHref(`/track/${q.track}`, { q: q.slug })}>
+                        <strong>{q.text}</strong>
+                      </Link>
+                      <div style={{ marginTop: '4px', fontSize: 'var(--pf-t--global--font--size--sm)', color: 'var(--pf-t--global--text--color--subtle)' }}>
+                        <MarkdownText text={q.answer} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardBody>
+            </Card>
           </StackItem>
         )}
 
         {topic.capabilities.length > 0 && (
           <StackItem>
-            <Title headingLevel="h2" size="lg">
-              {strings.search.groups.capabilities}
-            </Title>
-            <List>
-              {topic.capabilities.map((c) => (
-                <ListItem key={c.id}>
-                  <Link to={buildHref(`/capability/${c.id}`)}>
-                    <strong>{c.name}</strong>
-                  </Link>
-                  <MarkdownText text={c.concept} />
-                </ListItem>
-              ))}
-            </List>
+            <Card>
+              <CardTitle>{strings.search.groups.capabilities}</CardTitle>
+              <CardBody>
+                <div className="spk-flat-list">
+                  {topic.capabilities.map((c) => (
+                    <div key={c.id} className="spk-flat-item spk-prose">
+                      <Link to={buildHref(`/capability/${c.id}`)}>
+                        <strong>{c.name}</strong>
+                      </Link>
+                      <div style={{ marginTop: '4px', fontSize: 'var(--pf-t--global--font--size--sm)', color: 'var(--pf-t--global--text--color--subtle)' }}>
+                        <MarkdownText text={c.concept} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardBody>
+            </Card>
           </StackItem>
         )}
 
         {topic.news.length > 0 && (
           <StackItem>
-            <Title headingLevel="h2" size="lg">
-              {strings.today.pulseHeading}
-            </Title>
-            <List>
-              {topic.news.map((n) => (
-                <ListItem key={n.id}>
-                  <Link to={buildHref(`/news/${n.id}`)}>
-                    <strong>{n.title}</strong>
-                  </Link>{' '}
-                  ({n.date})
-                  <MarkdownText text={n.talk_track_30s} highlightGlossary={false} />
-                </ListItem>
-              ))}
-            </List>
+            <Card>
+              <CardTitle>{strings.today.pulseHeading}</CardTitle>
+              <CardBody>
+                <div className="spk-flat-list">
+                  {topic.news.map((n) => (
+                    <div key={n.id} className="spk-flat-item spk-prose">
+                      <Link to={buildHref(`/news/${n.id}`)}>
+                        <strong>{n.title}</strong>
+                      </Link>{' '}
+                      <span style={{ fontSize: 'var(--pf-t--global--font--size--xs)', color: 'var(--pf-t--global--text--color--subtle)' }}>
+                        · {n.date}
+                      </span>
+                      <div style={{ marginTop: '4px', fontSize: 'var(--pf-t--global--font--size--sm)', color: 'var(--pf-t--global--text--color--subtle)' }}>
+                        <MarkdownText text={n.talk_track_30s} highlightGlossary={false} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardBody>
+            </Card>
           </StackItem>
         )}
 
         {topic.resources.length > 0 && (
           <StackItem>
-            <Title headingLevel="h2" size="lg">
-              {strings.trackPage.readMore}
-            </Title>
-            <List>
-              {topic.resources.map((r) => (
-                <ListItem key={r.id}>
-                  <a href={r.url} target="_blank" rel="noopener noreferrer">
-                    {r.title}
-                  </a>{' '}
-                  — {r.read_this_if}
-                </ListItem>
-              ))}
-            </List>
+            <Card isCompact>
+              <CardTitle>{strings.trackPage.readMore}</CardTitle>
+              <CardBody>
+                <List isPlain>
+                  {topic.resources.map((r) => (
+                    <ListItem key={r.id} style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
+                      <a href={r.url} target="_blank" rel="noopener noreferrer">
+                        <strong>{r.title}</strong> <ExternalLinkAltIcon />
+                      </a>{' '}
+                      — {r.read_this_if}
+                    </ListItem>
+                  ))}
+                </List>
+              </CardBody>
+            </Card>
           </StackItem>
         )}
 

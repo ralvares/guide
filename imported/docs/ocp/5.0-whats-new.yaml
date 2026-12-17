@@ -1,8 +1,8 @@
 # source: https://github.com/openshift/openshift-docs.git (enterprise-5.0)
 # source_version: 5.0 release notes
-# imported: 2026-12-16
+# imported: 2026-12-17
 # license: Apache-2.0 (Red Hat Documentation)
-# checksum: sha256:9d96de98acb6de31a024f02cc9ddee4481ae6de91bd1236314e64b7ef2b25678
+# checksum: sha256:bf10d405559f9e4fdfdc635cfd7978b46bfcc665f39f621a02d2b45d40d23112
 - id: release_notes/addtl-release-notes
   title: Additional release notes
   headings: []
@@ -13,8 +13,8 @@
 - id: release_notes/ocp-5-0-release-notes
   title: OpenShift Container Platform release notes
   headings: []
-  summary: Built on RedHat Enterprise Linux (RHEL) and Kubernetes, OpenShift Container Platform provides a more secure and
-    scalable multitenant operating system for today's enterprise-class applications, while delivering integrated
+  summary: Built on Red Hat Enterprise Linux (RHEL) and Kubernetes, OpenShift Container Platform provides a more secure
+    and scalable multitenant operating system for today's enterprise-class applications, while delivering integrated
     application runtimes and libraries. OpenShift Container Pla
   tech_preview: true
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/release_notes/ocp-5-0-release-notes

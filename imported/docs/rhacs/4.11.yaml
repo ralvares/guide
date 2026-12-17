@@ -1,8 +1,8 @@
 # source: https://github.com/openshift/openshift-docs.git (rhacs-docs-4.11)
 # source_version: 4.11
-# imported: 2026-12-16
+# imported: 2026-12-17
 # license: Apache-2.0 (Red Hat Documentation)
-# checksum: sha256:c0d7f5eff51dc2a440be5c8ae01f84c9711fd736a39d1079b354ee162a27a07e
+# checksum: sha256:8df1342fa6574c30f4af23e466ee4f70236ed0f847f024ee63e9830c7aeac428
 - id: operating/audit-listening-endpoints
   title: Auditing listening endpoints
   headings: []
@@ -24,7 +24,7 @@
 - id: operating/create-use-collections
   title: Creating and using deployment collections
   headings: []
-  summary: Managing RBAC in OpenShift Vulnerability reporting RE2 regular expression syntax
+  summary: Managing RBAC in RHACS Vulnerability reporting RE2 regular expression syntax
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/create-use-collections
 - id: operating/evaluate-security-risks
@@ -36,7 +36,7 @@
 - id: operating/examine-images-for-vulnerabilities
   title: Examining images for vulnerabilities
   headings: []
-  summary: Use the OpenShift Scanner V4 to scan images, or configure an integration to use another supported scanner.
+  summary: Use the RHACS Scanner V4 to scan images, or configure an integration to use another supported scanner.
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/examine-images-for-vulnerabilities
 - id: operating/manage-compliance/compliance-feature-overview
@@ -61,7 +61,8 @@
 - id: operating/manage-network-policies
   title: Managing network policies
   headings: []
-  summary: gathers all defined network policies from your orchestrator and provides tools to make these policies easier to use.
+  summary: RHACS gathers all defined network policies from your orchestrator and provides tools to make these policies
+    easier to use.
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-network-policies
 - id: operating/manage-user-access/configure-short-lived-access
@@ -103,9 +104,9 @@
 - id: operating/manage-user-access/manage-role-based-access-control-3630
   title: Managing RBAC in Red Hat Advanced Cluster Security for Kubernetes
   headings: []
-  summary: Beginning with version 3.63, OpenShift includes a scoped access control feature. You can configure fine-grained
-    and specific sets of permissions that define how a given OpenShift user or a group of users can interact with
-    OpenShift, the resources they can access, and the actions
+  summary: Beginning with version 3.63, RHACS includes a scoped access control feature. You can configure fine-grained and
+    specific sets of permissions that define how a given RHACS user or a group of users can interact with RHACS, the
+    resources they can access, and the actions
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-user-access/manage-role-based-access-control-3630
 - id: operating/manage-user-access/remove-admin-user
@@ -133,16 +134,17 @@
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-vulnerabilities/common-vuln-management-tasks
 - id: operating/manage-vulnerabilities/field-trial
-  title: field-trial
+  title: Field trial features
   headings: []
-  summary: field-trial
+  summary: Field trial features
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-vulnerabilities/field-trial
 - id: operating/manage-vulnerabilities/scan-rhcos-node-host
   title: Scanning node hosts
   headings: []
-  summary: Enabling Scanner V4 Scanner V4 settings for installing OpenShift for by using the Operator Scanner V4 settings
-    for installing OpenShift for by using Helm Scanner V4 settings for installing OpenShift for Kubernetes by using Helm
+  summary: Enabling Scanner V4 Scanner V4 settings for installing RHACS for OpenShift Container Platform by using the
+    Operator Scanner V4 settings for installing RHACS for OpenShift Container Platform by using Helm Scanner V4 settings
+    for installing RHACS for Kubernetes by using Helm
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-vulnerabilities/scan-rhcos-node-host
 - id: operating/manage-vulnerabilities/scanner-generate-sbom
@@ -152,9 +154,9 @@
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-vulnerabilities/scanner-generate-sbom
 - id: operating/manage-vulnerabilities/technology-preview
-  title: technology-preview
+  title: Technology Preview features
   headings: []
-  summary: For more information about the support scope of RedHat Technology Preview features, see Technology Preview
+  summary: For more information about the support scope of Red Hat Technology Preview features, see Technology Preview
     Features Support Scope.
   tech_preview: true
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-vulnerabilities/technology-preview
@@ -178,7 +180,7 @@
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-vulnerabilities/vulnerability-reporting
 - id: operating/manage_security_policies/about-security-policies
-  title: About policies in OpenShift
+  title: About policies in RHACS
   headings: []
   summary: Understanding admission controller enforcement
   tech_preview: false
@@ -344,8 +346,8 @@
 - id: configuration/declarative-configuration-using
   title: Using declarative configuration
   headings: []
-  summary: Install Central using Helm charts with customizations (RedHat OpenShift) Install Central using Helm charts with
-    customizations (other Kubernetes platforms) Configuring short-lived access Integrating OpenShift using short-lived
+  summary: Install Central using Helm charts with customizations (Red Hat OpenShift) Install Central using Helm charts
+    with customizations (other Kubernetes platforms) Configuring short-lived access Integrating RHACS using short-lived
     tokens
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/declarative-configuration-using
@@ -377,21 +379,21 @@
   title: Internal certificate authority rotation for RHACS
   headings: []
   summary: Previously, if the internal CA expired, you had to delete the central-tls secret and manually reregister all
-    the secured clusters. Starting with OpenShift 4.9, the Operator manages CA rotation. Central simultaneously trusts
-    two CAs, enabling overlap and providing a smoother migra
+    the secured clusters. Starting with RHACS 4.9, the Operator manages CA rotation. Central simultaneously trusts two
+    CAs, enabling overlap and providing a smoother migra
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/internal-certificate-authority-rotation-for-rhacs
 - id: configuration/inviting-users-to-your-rhacs-instance
-  title: Inviting users to your OpenShift instance
+  title: Inviting users to your RHACS instance
   headings: []
-  summary: Inviting users to your OpenShift instance
+  summary: Inviting users to your RHACS instance
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/inviting-users-to-your-rhacs-instance
 - id: configuration/managing-preview-features
   title: Managing Technology Preview features
   headings: []
-  summary: For more information about the support scope of RedHat Technology Preview features, see the "Technology Preview
-    Features Support Scope".
+  summary: For more information about the support scope of Red Hat Technology Preview features, see the "Technology
+    Preview Features Support Scope".
   tech_preview: true
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/managing-preview-features
 - id: configuration/monitor-acs

@@ -53,7 +53,7 @@ releases:
         what_changed: >
           `runc` is formally deprecated in OpenShift 5.0 in favor of `crun` (the faster, lighter
           OCI container runtime written in C with lower memory footprint and faster container
-          startup). Clusters still configured to use `runc` cannot update underlying RHCOS node
+          startup). Clusters still configured to use `runc` cannot update underlying Red Hat Enterprise Linux CoreOS (RHCOS) node
           versions until switched to `crun`.
         why_it_matters: >
           A must-know upgrade check for SAs advising existing OpenShift 4.x customers: `crun` is
@@ -72,29 +72,55 @@ releases:
       - item: "DeploymentConfig workload objects"
         impact: "Continues deprecation path; new workloads should not use DeploymentConfig."
         replacement: "Standard Kubernetes Deployments (with GitOps / Argo CD)"
+      - item: "ClusterExtension .spec.serviceAccount field (OLM v1)"
+        impact: "Deprecated and ignored in OpenShift 5.0; OLM v1 uses the Operator Controller service account (cluster-admin) instead."
+        replacement: "Omit .spec.serviceAccount and govern ClusterExtension permissions with Kubernetes RBAC and ValidatingAdmissionPolicy"
     release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/whats_new-rn_ocp_about_this_release
 
   - version: "4.22"
-    status: previous
+    status: eus
     released: "2026"
-    headline: "Manifest-level ClusterImagePolicy signature verification, Kubernetes 1.35 baseline, and tightened default operator RBAC."
+    headline: "Hybrid post-quantum TLS 1.3 (X25519MLKEM768), Kubernetes 1.35 / CRI-O 1.35 EUS baseline, and tightened default operator RBAC."
     summary: >
-      OpenShift 4.22 (Kubernetes 1.35 & CRI-O 1.35) strengthens supply-chain trust directly inside
-      the core platform with native `ClusterImagePolicy` manifest-level cryptographic signature
-      verification on image pull, while tightening certificate lifecycle management and default
-      operator RBAC permissions.
+      OpenShift 4.22 is the even-numbered Extended Update Support (EUS) release (Kubernetes 1.35 & CRI-O 1.35)
+      enabling hybrid post-quantum TLS 1.3 key exchange (X25519MLKEM768) by default on non-FIPS clusters,
+      carrying forward native `ClusterImagePolicy` manifest-level cryptographic signature verification (GA since
+      4.20), and tightening certificate lifecycle management and default operator RBAC permissions.
     highlights:
-      - title: "Manifest-level Sigstore & Public-Key Image Signature Verification in ClusterImagePolicy"
+      - title: "Manifest-level Sigstore & Public-Key Image Signature Verification in ClusterImagePolicy (GA since 4.20)"
         kind: security
         what_changed: >
-          `ClusterImagePolicy` and namespace-scoped `ImagePolicy` enforce Sigstore and public-key
-          signature verification directly in CRI-O when pulling OCI image manifests and digests.
-          Because an OCI manifest cryptographically binds every layer digest underneath it, tampered
-          or unsigned images are blocked at pull time without requiring external admission webhooks.
+          Carries forward GA `ClusterImagePolicy` and namespace-scoped `ImagePolicy` (introduced in 4.20) on the
+          4.22 EUS baseline to enforce Sigstore and public-key signature verification directly in CRI-O when
+          pulling OCI image manifests and digests (paired with `oc-mirror` v2 for disconnected release signatures).
+          Because an OCI manifest cryptographically binds every layer digest underneath it, tampered or unsigned
+          images are blocked at pull time without requiring external admission webhooks.
         why_it_matters: >
           Delivers built-in container provenance enforcement with zero extra add-on licenses —
           helping stop tampered or unapproved images from reaching nodes and supporting EU CRA and
           NIS2 software integrity evidence.
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/whats_new-rn_ocp_about_this_release
+      - title: "Hybrid Post-Quantum TLS 1.3 Key Exchange (X25519MLKEM768)"
+        kind: security
+        what_changed: >
+          Enables NIST-standardized hybrid post-quantum key exchange (`X25519MLKEM768`) by default
+          for TLS 1.3 connections with peer support across OpenShift 4.22 platform endpoints
+          (key exchange only, not TLS 1.2 or ML-DSA certificates, and excluded when strict FIPS
+          mode is enabled).
+        why_it_matters: >
+          Protects sensitive traffic against harvest-now, decrypt-later quantum threats out of the
+          box on standard clusters while giving architects a clear crypto-agility baseline ahead of
+          OpenShift 5.0.
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/whats_new-rn_ocp_about_this_release
+      - title: "External Secrets Management Console Plug-in (Technology Preview)"
+        kind: tech-preview
+        what_changed: >
+          Introduces a Technology Preview OpenShift web console plug-in giving platform teams a
+          unified view of cert-manager Operator, External Secrets Operator, and Secrets Store CSI
+          Driver Operator custom resources.
+        why_it_matters: >
+          Reduces day-2 vault integration blind spots across namespaces while clearly separating
+          Tech Preview visibility from GA secret sync and mount mechanics.
         source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/whats_new-rn_ocp_about_this_release
       - title: "Tightened Default Operator RBAC & Certificate Lifecycle"
         kind: enhanced
@@ -129,7 +155,7 @@ releases:
         what_changed: >
           Advances the cluster control plane and node runtime to Kubernetes 1.34 and CRI-O 1.34,
           carrying forward native `ClusterImagePolicy` image signature verification, tightened
-          platform operator permissions, and RHCOS security maintenance updates.
+          platform operator permissions, and Red Hat Enterprise Linux CoreOS (RHCOS) security maintenance updates.
         why_it_matters: >
           Gives teams tracking current minor releases continuous Kubernetes CVE remediation and an
           incremental upgrade path from 4.20 EUS toward 4.22 and 5.0.
@@ -155,14 +181,14 @@ releases:
         why_it_matters: >
           Prevents air-gapped European defense, banking, and telco clusters from hitting broken
           signature trust chains mid-maintenance window.
-        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/whats_new-rn_ocp_release_notes_about_this_release
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/release_notes/index
       - title: "Bare Metal Operator Read-Only Root Filesystem Default"
         kind: security
         what_changed: >
           Enabled `readOnlyRootFilesystem` by default on the Bare Metal Operator so infrastructure
           control pods cannot have binaries modified at runtime.
         why_it_matters: >
-          Reinforces immutable-infrastructure guarantees even on sovereign on-premises bare-metal
+          Reinforces immutable-infrastructure posture even on sovereign on-premises bare-metal
           clusters.
-        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/whats_new-rn_ocp_release_notes_about_this_release
-    release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/whats_new-rn_ocp_release_notes_about_this_release
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/release_notes/index
+    release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/release_notes/index

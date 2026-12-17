@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: OVN-Kubernetes IPsec node-to-node encryption
 summary: >-
-  Opt-in cluster configuration that transparently encrypts east-west traffic between nodes using IPsec
-  over OVN-Kubernetes.
+  Opt-in cluster configuration that transparently encrypts inter-node east-west overlay traffic between nodes
+  using IPsec over OVN-Kubernetes (does not encrypt same-node pod-to-pod traffic; pair with Service Mesh STRICT
+  mTLS when same-node encryption is required).
 stages:
   - runtime
 maturity: ga

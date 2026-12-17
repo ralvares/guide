@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Tailored profiles and custom compliance rules
 concept: >-
-  Tailor out-of-the-box security benchmarks to match internal policies and define declarative custom checks for
-  organization-specific compliance requirements.
+  Tailor out-of-the-box security benchmarks to match internal policies and define declarative custom checks
+  for organization-specific compliance requirements.
 features:
   - compliance-operator/tailored-and-custom-rules
 hubs:
@@ -12,8 +12,10 @@ hubs:
       Covered: tailored benchmark profiles, documented waivers, and CEL-based custom Kubernetes compliance
       checks that survive platform upgrades. Still needed: baseline benchmark scanning, automated remediation,
       workload compliance reporting, and formal GRC sign-off.
+gaps:
+  - grc-audit-certification
 outcomes:
-  risk: Enforces internal security standards alongside industry benchmarks without losing upgradeability.
+  risk: Continuously audits internal security standards alongside industry benchmarks without losing upgradeability.
   metric: Custom organizational controls automated via CEL CustomRules.
   effort: Declarative TailoredProfile and CustomRule YAML objects.
   money: Avoids custom compliance scripts that break across upgrades.

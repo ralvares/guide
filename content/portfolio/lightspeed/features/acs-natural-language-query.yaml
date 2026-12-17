@@ -1,10 +1,12 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: OpenShift Lightspeed querying RHACS security data
+name: OpenShift Lightspeed querying Red Hat Advanced Cluster Security (RHACS) data
 summary: Allows teams to query cluster security posture and vulnerability data in plain language.
 stages:
   - runtime
 maturity: tech-preview
-support: AI-assisted security workflows in RHACS 5.0 are Technology Preview; confirm availability for your target release.
+support: >-
+  AI-assisted security workflows in Red Hat Advanced Cluster Security (RHACS) 5.0 are Technology Preview and
+  self-managed only (not supported on RHACS Cloud Service); confirm availability for your target release.
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_lightspeed/
 owner: ralvares
 status: draft

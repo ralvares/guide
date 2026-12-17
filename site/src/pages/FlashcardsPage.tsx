@@ -3,7 +3,6 @@ import {
   Button,
   Card,
   CardBody,
-  CardTitle,
   Checkbox,
   Content,
   EmptyState,
@@ -12,8 +11,6 @@ import {
   FlexItem,
   FormSelect,
   FormSelectOption,
-  Gallery,
-  GalleryItem,
   Label,
   LabelGroup,
   PageSection,
@@ -23,7 +20,6 @@ import {
   Stack,
   StackItem,
   Title,
-  type LabelProps,
 } from '@patternfly/react-core';
 import {
   ArrowLeftIcon,
@@ -44,16 +40,6 @@ import type { BuiltFlashcards } from '../types/generated';
 type DeckFilter = 'fundamentals' | 'compliance' | 'scenario' | 'glossary' | 'objection' | 'question' | 'limit' | 'all';
 
 const DECK_LIST: DeckFilter[] = ['fundamentals', 'compliance', 'scenario', 'glossary', 'objection', 'question', 'limit', 'all'];
-
-const DECK_COLOR: Record<Exclude<DeckFilter, 'all'>, LabelProps['color']> = {
-  fundamentals: 'teal',
-  compliance: 'purple',
-  scenario: 'green',
-  glossary: 'blue',
-  objection: 'orange',
-  question: 'blue',
-  limit: 'red',
-};
 
 export function FlashcardsPage() {
   const { catalog, buildHref } = useApp();
@@ -233,52 +219,32 @@ export function FlashcardsPage() {
               </Flex>
             </StackItem>
 
-            {/* Tactile Deck Selector Cards */}
+            {/* Sleek single-row deck switcher so the flashcard sits immediately above the fold */}
             <StackItem>
-              <Gallery hasGutter minWidths={{ default: '190px' }}>
+              <Flex spaceItems={{ default: 'spaceItemsXs' }} flexWrap={{ default: 'wrap' }}>
                 {DECK_LIST.map((k) => {
                   const selected = deck === k;
                   return (
-                    <GalleryItem key={k}>
-                      <Card
-                        isCompact
-                        isFullHeight
-                        className={`spk-deck-card ${selected ? 'spk-deck-card-selected' : ''}`}
+                    <FlexItem key={k}>
+                      <Button
+                        size="sm"
+                        variant={selected ? 'primary' : 'secondary'}
+                        aria-pressed={selected}
                         onClick={() => {
                           setDeck(k);
                           setTrackFilter('');
                           setDifficultyFilter('');
                         }}
                       >
-                        <CardTitle>
-                          <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsCenter' }}>
-                            <FlexItem>
-                              <button
-                                type="button"
-                                className="spk-deck-card-btn"
-                                aria-pressed={selected}
-                              >
-                                {strings.practice.decks[k]}
-                              </button>
-                            </FlexItem>
-                            <FlexItem>
-                              <Label
-                                isCompact
-                                color={k === 'all' ? 'grey' : DECK_COLOR[k]}
-                              >
-                                {deckCounts[k]}
-                              </Label>
-                            </FlexItem>
-                          </Flex>
-                        </CardTitle>
-                        <CardBody>
-                          <small>{strings.practice.deckDescriptions[k]}</small>
-                        </CardBody>
-                      </Card>
-                    </GalleryItem>
+                        {strings.practice.decks[k]} ({deckCounts[k]})
+                      </Button>
+                    </FlexItem>
                   );
                 })}
-              </Gallery>
+              </Flex>
+              <p style={{ marginTop: 'var(--pf-t--global--spacer--xs)', marginBottom: 0, fontSize: 'var(--pf-t--global--font--size--sm)', color: 'var(--pf-t--global--text--color--subtle)' }}>
+                {strings.practice.deckDescriptions[deck]}
+              </p>
             </StackItem>
           </Stack>
         </div>
@@ -372,24 +338,22 @@ export function FlashcardsPage() {
                         {/* FRONT FACE */}
                         <div className="spk-fc-face spk-fc-front" aria-hidden={flipped}>
                           <div className="spk-fc-topbar">
-                            <LabelGroup>
-                              <Label color={DECK_COLOR[currentCard.deck]} isCompact>
-                                {strings.practice.decks[currentCard.deck]}
-                              </Label>
+                            <div className="spk-meta-line">
+                              <span>
+                                <strong>{strings.practice.decks[currentCard.deck]}</strong>
+                              </span>
                               {currentCard.track_name && (
-                                <Label variant="outline" isCompact>
-                                  {currentCard.track_name}
-                                </Label>
+                                <span className="spk-meta-dot">{currentCard.track_name}</span>
                               )}
                               {masteredCards.includes(currentCard.id) && (
                                 <Label color="green" isCompact icon={<CheckCircleIcon />}>
                                   {strings.practice.masteredLabel}
                                 </Label>
                               )}
-                            </LabelGroup>
-                            <Label variant="outline" isCompact>
+                            </div>
+                            <span style={{ fontSize: 'var(--pf-t--global--font--size--xs)', color: 'var(--pf-t--global--text--color--subtle)' }}>
                               {safeIdx + 1} / {filteredCards.length}
-                            </Label>
+                            </span>
                           </div>
 
                           <div className="spk-fc-front-center">
@@ -410,17 +374,15 @@ export function FlashcardsPage() {
                         {/* BACK FACE */}
                         <div className="spk-fc-face spk-fc-back" aria-hidden={!flipped}>
                           <div className="spk-fc-topbar">
-                            <LabelGroup>
-                              <Label color="green" isCompact>
-                                {strings.practice.backLabel}
-                              </Label>
-                              <Label color={DECK_COLOR[currentCard.deck]} isCompact>
-                                {strings.practice.decks[currentCard.deck]}
-                              </Label>
-                            </LabelGroup>
-                            <Label variant="outline" isCompact>
+                            <div className="spk-meta-line">
+                              <span>
+                                <strong>{strings.practice.backLabel}</strong>
+                              </span>
+                              <span className="spk-meta-dot">{strings.practice.decks[currentCard.deck]}</span>
+                            </div>
+                            <span style={{ fontSize: 'var(--pf-t--global--font--size--xs)', color: 'var(--pf-t--global--text--color--subtle)' }}>
                               {safeIdx + 1} / {filteredCards.length}
-                            </Label>
+                            </span>
                           </div>
 
                           <div className="spk-fc-back-content">
@@ -454,7 +416,7 @@ export function FlashcardsPage() {
                               )}
                               {currentCard.layers && currentCard.layers.length > 0 && (
                                 <StackItem>
-                                  <LabelGroup>
+                                  <LabelGroup numLabels={5}>
                                     {currentCard.layers.map((lk) => {
                                       const labelText =
                                         strings.solutionLayers[lk as keyof typeof strings.solutionLayers];

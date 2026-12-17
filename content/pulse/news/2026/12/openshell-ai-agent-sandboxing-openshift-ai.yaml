@@ -5,7 +5,6 @@ shelf_life_days: 150
 heat: high
 topics:
   - sovereign-ai-security
-  - zero-trust-workload-identity
   - container-escape-mitigation
 segments:
   - fsi
@@ -48,14 +47,15 @@ they_will_ask:
       servers, optional Red Hat Connectivity Link 1.5 (Kuadrant) MCP Gateway 1.0 (GA) enforces OIDC and OAuth 2.0
       client credentials (1.5.1), per-tool authorization, NVIDIA NeMo Guardrails tool-call inspection, blocking, and
       masking, audit trails, and rate limits (note that OpenShift AI 3.6 spec.gateway and AI Hub MCP Catalog
-      integration remains Technology Preview, and the OCP console UI is Developer Preview).
+      integration remains Technology Preview, and the OpenShift console UI is Developer Preview).
 answer_with:
   questions:
     - ai-and-model-security/sandbox-autonomous-ai-agents-openshell
     - ai-and-model-security/secure-mcp-servers-and-gateways
     - ai-and-model-security/harden-ai-gateways-and-guardrails
   capabilities:
-    - agent-sandboxing-and-mcp-security
+    - agent-sandboxing
+    - mcp-gateway-security
     - ai-inference-guardrails-and-rag
     - stronger-runtime-isolation
 talk_track_30s: >-

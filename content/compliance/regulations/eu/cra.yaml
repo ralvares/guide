@@ -21,32 +21,29 @@ auditor_guidance:
     manufacturer owning Annex I essential requirements, conformity assessment, CE marking, support
     period, and Art. 14 reporting.
   what_auditors_ask:
-    - Are you acting as a CRA manufacturer, importer, distributor, or open-source steward, and is your product Default, Important (Class I/II), or Critical requiring third-party Notified Body assessment?
-    - Show me your Art. 14 workflow proving you can report actively exploited vulnerabilities and severe incidents to the designated CSIRT and ENISA single reporting platform within 24 hours (early warning) and 72 hours (notification).
+    - Are you acting as a CRA manufacturer, importer, distributor, or open-source steward, and is your product Default, Important Class I (self-assessment allowed only when harmonised standards are fully applied; otherwise third-party Notified Body assessment), Important Class II (mandatory third-party assessment), or Critical (EU cybersecurity certification scheme or third-party assessment)?
+    - Show me your Art. 14 workflow proving you can report actively exploited vulnerabilities and severe incidents to the designated CSIRT and ENISA single reporting platform within 24 hours (early warning), 72 hours (notification), and the final report deadline (14 days after a corrective or mitigating measure is available for vulnerabilities, or 1 month after notification for severe incidents).
     - Show me your Annex I cybersecurity risk assessment, machine-readable SBOMs (SPDX/CycloneDX), coordinated vulnerability disclosure policy, and security update plan covering the full declared support period (minimum 5 years unless expected lifetime is shorter).
   dont_say_this:
-    - Do not tell a customer that building their product on OpenShift or using Red Hat UBI/RHTPA transfers their legal CRA manufacturer or CE-marking liability to Red Hat.
+    - Do not tell a customer that building their product on OpenShift or using Red Hat UBI and Red Hat Trusted Profile Analyzer (RHTPA) transfers their legal CRA manufacturer or CE-marking liability to Red Hat.
     - Do not confuse internal enterprise IT use of OpenShift (not placed on the EU market as a PDE) with commercial products placed on the EU market.
-    - Do not claim SBOM generation alone satisfies CRA Annex I (manufacturers must also prove secure-by-default design, vulnerability handling, timely free security updates, technical documentation, and Art. 14 24h/72h reporting).
+    - Do not claim SBOM generation alone satisfies CRA Annex I (manufacturers must also prove secure-by-default design, vulnerability handling, timely free security updates, technical documentation, and Art. 14 24h/72h/final reporting).
   evidence_artifacts:
     - EU Declaration of Conformity, Annex VII technical documentation file, CRA product risk assessment, and conformity-assessment certificates (including Notified Body files for Important/Critical classes).
-    - Machine-readable SPDX/CycloneDX SBOMs and CSAF/VEX advisories generated and archived via RHTPA/Conforma/OpenShift Pipelines for every released PDE version.
-    - Documented Coordinated Vulnerability Disclosure (CVD) policy, Art. 14 CSIRT/ENISA 24h/72h incident-reporting playbook with drill logs, and signed release provenance records (RHTAS).
+    - Machine-readable SPDX/CycloneDX SBOMs generated in CI/CD builds (e.g., OpenShift Pipelines, Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC), or Red Hat Advanced Cluster Security (RHACS)), verified against release policies via Conforma, and archived alongside vendor and manufacturer-authored CSAF/VEX advisories in Red Hat Trusted Profile Analyzer (RHTPA) for every released PDE version.
+    - Documented Coordinated Vulnerability Disclosure (CVD) policy, Art. 14 CSIRT/ENISA 24h/72h/final vulnerability- and incident-reporting playbook with drill logs, and signed release provenance records via Red Hat Trusted Artifact Signer (RHTAS).
 segments:
   - fsi
   - public-sector
   - telco
   - energy-and-utilities
+  - healthcare
 hubs:
-  - vulnerability-management
   - supply-chain-integrity
+  - vulnerability-management
   - asset-inventory
   - configuration-hardening
   - secrets-and-cryptography
-  - audit-and-logging
-  - identity-and-access-control
-  - resilience-and-recovery
-  - runtime-threat-detection
 resolution: process
 in_force: '2026-09-11'
 url: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32024R2847

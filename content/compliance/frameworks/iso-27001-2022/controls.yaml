@@ -16,7 +16,7 @@
   hub: asset-inventory
   relation: intersects
   resolution: process
-  resolution_note: "Organization-wide hardware, SaaS, and information asset inventory is owned by customer CMDB/ITAM; OpenShift, optional RHACS, and optional RHACM inventory clusters and workloads only."
+  resolution_note: "Organization-wide hardware, SaaS, and information asset inventory is owned by customer CMDB/ITAM; OpenShift, optional Red Hat Advanced Cluster Security (RHACS), and optional Red Hat Advanced Cluster Management (RHACM) inventory clusters and workloads only."
 - key: "A.5.15"
   title: Role-based access control enforcement
   hub: identity-and-access-control
@@ -35,6 +35,18 @@
   relation: intersects
   resolution: process
   resolution_note: Supplier contracts, SLAs, and third-party risk reviews are organizational procurement/GRC duties.
+- key: "A.5.21"
+  title: ICT supply chain security governance and provenance
+  hub: supply-chain-integrity
+  relation: intersects
+  resolution: process
+  resolution_note: "Defining contractual security expectations and provenance requirements across ICT suppliers is an organizational procurement and GRC duty, supported technically by SBOMs, Red Hat Trusted Artifact Signer (RHTAS) signatures, and Red Hat Trusted Profile Analyzer (RHTPA) triage for container artifacts."
+- key: "A.5.22"
+  title: Monitoring, reviewing, and managing changes in supplier services
+  hub: supply-chain-integrity
+  relation: intersects
+  resolution: process
+  resolution_note: Ongoing vendor SLA reviews, service-change risk assessments, and audit-report tracking are customer supplier-governance responsibilities.
 - key: "A.5.23"
   title: Cloud platform shared-responsibility security
   hub: multi-cluster-governance
@@ -52,13 +64,13 @@
   hub: resilience-and-recovery
   relation: intersects
   resolution: process
-  resolution_note: Business continuity objectives, RTO/RPO targets, and recovery exercises are customer-owned, supported by OpenShift GitOps and OADP.
+  resolution_note: Business continuity objectives, RTO/RPO targets, and recovery exercises are customer-owned, supported by OpenShift GitOps and OpenShift API for Data Protection (OADP).
 - key: "A.5.36"
   title: Continuous compliance checking against security policies
   hub: platform-compliance
   relation: intersects
   resolution: process
-  resolution_note: "Periodic management review and internal audit of compliance with all organizational security policies are ISMS governance duties; Compliance Operator and optional RHACS supply automated technical cluster evidence only."
+  resolution_note: "Periodic management review and internal audit of compliance with all organizational security policies are ISMS governance duties; Compliance Operator and optional Red Hat Advanced Cluster Security (RHACS) supply automated technical cluster evidence only."
 - key: "A.8.1"
   title: Endpoint and operator workstation security
   hub: configuration-hardening
@@ -70,7 +82,7 @@
   hub: identity-and-access-control
   relation: subset
   resolution: via-product
-  resolution_note: "Enterprise privileged access allocation, PAM break-glass, and periodic recertification across Active Directory, cloud IAM, hypervisors, and databases are customer ISMS duties; OpenShift RBAC, SCCs, and optional RHACS cover cluster privileges only."
+  resolution_note: "Enterprise privileged access allocation, PAM break-glass, and periodic recertification across Active Directory, cloud IAM, hypervisors, and databases are customer ISMS duties; OpenShift RBAC, SCCs, and optional Red Hat Advanced Cluster Security (RHACS) cover cluster privileges only."
 - key: "A.8.5"
   title: Strong authentication and MFA enforcement
   hub: identity-and-access-control
@@ -82,19 +94,19 @@
   hub: runtime-threat-detection
   relation: intersects
   resolution: process
-  resolution_note: "Enterprise endpoint anti-malware/AV is customer-owned; RHCOS immutability, restricted SCCs, and optional RHACS behavioral runtime detection serve as compensating container defenses."
+  resolution_note: "Enterprise endpoint anti-malware/AV is customer-owned; Red Hat Enterprise Linux CoreOS (RHCOS) immutability, restricted SCCs, and optional Red Hat Advanced Cluster Security (RHACS) behavioral runtime detection serve as compensating container defenses."
 - key: "A.8.8"
   title: Technical vulnerability discovery and patching
   hub: vulnerability-management
   relation: intersects
   resolution: via-product
-  resolution_note: "Enterprise vulnerability intelligence, remediation SLAs, risk acceptance, and non-OpenShift assets (endpoints, hypervisors, network devices, databases, SaaS) are customer ISMS duties; RHCOS updates, Quay, and optional RHACS cover cluster and container layers only."
+  resolution_note: "Enterprise vulnerability intelligence, remediation SLAs, risk acceptance, and non-OpenShift assets (endpoints, hypervisors, network devices, databases, SaaS) are customer ISMS duties; Red Hat Enterprise Linux CoreOS (RHCOS) updates, Quay, and optional Red Hat Advanced Cluster Security (RHACS) cover cluster and container layers only."
 - key: "A.8.9"
   title: Baseline hardening and drift management
   hub: configuration-hardening
   relation: intersects
   resolution: via-product
-  resolution_note: "OpenShift MachineConfigs, Compliance Operator, GitOps, and optional RHACM manage cluster and RHCOS baselines only; enterprise configuration standards, deviation approvals, and non-OpenShift hardware, networks, and endpoints remain customer ISMS duties."
+  resolution_note: "OpenShift MachineConfigs, Compliance Operator, GitOps, and optional Red Hat Advanced Cluster Management (RHACM) manage cluster and Red Hat Enterprise Linux CoreOS (RHCOS) baselines only; enterprise configuration standards, deviation approvals, and non-OpenShift hardware, networks, and endpoints remain customer ISMS duties."
 - key: "A.8.12"
   title: Data leakage and exfiltration prevention
   hub: network-segmentation
@@ -106,7 +118,7 @@
   hub: resilience-and-recovery
   relation: subset
   resolution: via-product
-  resolution_note: "Included OADP and etcd snapshots provide technical cluster/PV backups; enterprise non-cluster database and SaaS backups, immutable off-site WORM storage, periodic restore-verification drills, and alignment to the topic-specific backup policy and SoA remain customer ISMS responsibilities."
+  resolution_note: "Included OpenShift API for Data Protection (OADP) and etcd snapshots provide technical cluster/PV backups; enterprise non-cluster database and SaaS backups, immutable off-site WORM storage, periodic restore-verification drills, and alignment to the topic-specific backup policy and SoA remain customer ISMS responsibilities."
 - key: "A.8.15"
   title: Audit and security event logging
   hub: audit-and-logging
@@ -118,7 +130,13 @@
   hub: runtime-threat-detection
   relation: intersects
   resolution: via-product
-  resolution_note: "Enterprise 24x7 SOC monitoring, SIEM anomaly baselines, and incident evaluation across all ISMS assets are customer operations; OpenShift telemetry, Network Observability, and optional RHACS supply cluster signals only."
+  resolution_note: "Enterprise 24x7 SOC monitoring, SIEM anomaly baselines, and incident evaluation across all ISMS assets are customer operations; OpenShift telemetry, Network Observability, and optional Red Hat Advanced Cluster Security (RHACS) supply cluster signals only."
+- key: "A.8.17"
+  title: Clock synchronization across information systems
+  hub: audit-and-logging
+  relation: subset
+  resolution: process
+  resolution_note: "Operating authoritative enterprise NTP/PTP time sources and enforcing organization-wide clock synchronization is an infrastructure duty; OpenShift Red Hat Enterprise Linux CoreOS (RHCOS) chronyd configured via MachineConfig consumes customer time servers on cluster nodes only."
 - key: "A.8.20"
   title: Network boundary and traffic protection
   hub: network-segmentation
@@ -142,7 +160,7 @@
   hub: supply-chain-integrity
   relation: intersects
   resolution: process
-  resolution_note: "Enterprise secure development life cycle governance is customer-owned, complemented by OpenShift Pipelines, Conforma, and RHTAS."
+  resolution_note: "Enterprise secure development life cycle governance is customer-owned, complemented by OpenShift Pipelines, Conforma, and Red Hat Trusted Artifact Signer (RHTAS)."
 - key: "A.8.28"
   title: Secure coding and pipeline policy checks
   hub: supply-chain-integrity
@@ -160,4 +178,4 @@
   hub: multi-cluster-governance
   relation: intersects
   resolution: process
-  resolution_note: "CAB/ITSM change-management approval workflows are customer-owned, enforced declaratively by OpenShift GitOps and optional RHACM."
+  resolution_note: "CAB/ITSM change-management approval workflows are customer-owned, enforced declaratively by OpenShift GitOps and optional Red Hat Advanced Cluster Management (RHACM)."

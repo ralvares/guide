@@ -10,7 +10,7 @@
   hub: network-segmentation
   relation: subset
   resolution: via-product
-  resolution_note: "Kubernetes NetworkPolicy alone does NOT isolate the CDE on a shared cluster or shrink PCI scope because pods share the Linux kernel, container runtime, CNI, etcd, and control plane (pulling the entire shared cluster into CDE scope); run CDE workloads on dedicated clusters behind external stateful Network Security Controls (NSCs) validated by Req. 11.4.5 segmentation penetration testing (annually for merchants, every 6 months for service providers)."
+  resolution_note: "Kubernetes NetworkPolicy alone does NOT isolate the CDE on a shared cluster or shrink PCI scope because pods share the Linux kernel, container runtime, CNI, etcd, and control plane (pulling the entire shared cluster into CDE scope); run CDE workloads on dedicated clusters behind external stateful Network Security Controls (NSCs) validated by segmentation penetration testing (Req. 11.4.5 annually for merchants, Req. 11.4.6 every 6 months for service providers)."
 - key: "1.4"
   title: Boundary filtering between trusted and untrusted zones
   hub: network-segmentation
@@ -30,35 +30,35 @@
   resolution: via-product
   resolution_note: "Protecting stored Primary Account Numbers (PAN) via truncation, tokenization, or payment-database encryption is application/database-owned; OpenShift opt-in etcd encryption covers Kubernetes Secrets, ConfigMaps, Routes, and OAuth tokens in etcd only (not application databases, persistent volumes, or PAN stores)."
 - key: "3.6"
-  title: Cryptographic key lifecycle and KMS/HSM protection
+  title: Securing cryptographic keys protecting stored account data
   hub: secrets-and-cryptography
   relation: subset
   resolution: process
-  resolution_note: "PCI cryptographic key-custodian ceremonies, split knowledge, dual control, and physical HSM management are customer-owned governance and infrastructure responsibilities."
+  resolution_note: "PCI DSS v4.0.1 Req. 3.6 mandates restricting cryptographic key access to the fewest custodians and protecting keys in HSMs/SCDs, KEKs, or split components (while full key-lifecycle procedures and split knowledge/dual control for manual cleartext operations sit under Req. 3.7 / 3.7.6); all remain customer-owned governance and infrastructure responsibilities."
 - key: "4.2"
   title: Strong TLS encryption for data in transit
   hub: secrets-and-cryptography
   relation: subset
   resolution: via-product
-  resolution_note: "Automated Compliance Operator rules check kube-apiserver TLS cipher profiles only; in-cluster east-west PAN transit requires opt-in Service Mesh mTLS or OVN-Kubernetes IPsec, Req. 4.2.1.1 (mandatory March 31, 2025) requires maintaining an inventory of all trusted keys and certificates protecting PAN in transit, and external networks and end-user messaging (4.2.2) remain customer-owned."
+  resolution_note: "Automated Compliance Operator rules (ocp4-api-server-tls-cipher-suites and ocp4-ingress-controller-tls-cipher-suites) verify kube-apiserver and IngressController TLS cipher profiles only; in-cluster east-west PAN transit requires opt-in Service Mesh mTLS or OVN-Kubernetes IPsec, Req. 4.2.1.1 (mandatory March 31, 2025) requires maintaining an inventory of all trusted keys and certificates protecting PAN in transit, and external networks and end-user messaging (4.2.2) remain customer-owned."
 - key: "5.2"
   title: Malware and unauthorized runtime execution protection
   hub: runtime-threat-detection
   relation: intersects
   resolution: process
-  resolution_note: "Endpoint anti-malware/AV and the Req. 5.2.3.1 Targeted Risk Analysis for systems not commonly affected by malware are customer-owned; RHCOS immutability, restricted SCCs, and optional RHACS behavioral runtime policies act as compensating container defenses."
+  resolution_note: "Endpoint anti-malware/AV and the Req. 5.2.3.1 Targeted Risk Analysis for systems not commonly affected by malware are customer-owned; Red Hat Enterprise Linux CoreOS (RHCOS) immutability, restricted SCCs, and optional Red Hat Advanced Cluster Security (RHACS) behavioral runtime policies act as compensating container defenses."
 - key: "6.2"
   title: Secure software development and code verification
   hub: supply-chain-integrity
   relation: intersects
   resolution: process
-  resolution_note: "Bespoke custom-code secure coding standards, peer code reviews, and SAST/DAST testing are customer engineering processes complemented by OpenShift Pipelines, Conforma, and RHTAS."
+  resolution_note: "Bespoke custom-code secure coding standards, peer code reviews, and SAST/DAST testing are customer engineering processes complemented by OpenShift Pipelines, Conforma, and Red Hat Trusted Artifact Signer (RHTAS)."
 - key: "6.3"
   title: Software vulnerability tracking and timely patching
   hub: vulnerability-management
   relation: intersects
   resolution: via-product
-  resolution_note: "Req. 6.3 mandates customer vulnerability risk-ranking methodology (6.3.1), bespoke/custom/third-party software component inventory (6.3.2, mandatory March 31, 2025), and patching all Critical vulnerabilities within one month / 30 days (6.3.3) across all CDE OS, firmware, database, application, network, and container systems; optional RHACS and Quay cover container/node scanning only."
+  resolution_note: "Req. 6.3 mandates customer vulnerability risk-ranking methodology (6.3.1), bespoke/custom/third-party software component inventory (6.3.2, mandatory March 31, 2025), and patching all Critical vulnerabilities within one month of release (6.3.3) across all CDE OS, firmware, database, application, network, and container systems; optional Red Hat Advanced Cluster Security (RHACS) and Quay cover container/node scanning only."
 - key: "6.4"
   title: Public-facing web application attack protection
   hub: network-segmentation
@@ -70,7 +70,7 @@
   hub: multi-cluster-governance
   relation: intersects
   resolution: process
-  resolution_note: "CAB/ITSM change-management approvals, impact assessments, and testing governance are customer-owned; OpenShift GitOps and optional RHACM enforce approved declarative configuration."
+  resolution_note: "CAB/ITSM change-management approvals, impact assessments, and testing governance are customer-owned; OpenShift GitOps and optional Red Hat Advanced Cluster Management (RHACM) enforce approved declarative configuration."
 - key: "7.2"
   title: Least-privilege role definition and assignment
   hub: identity-and-access-control
@@ -100,7 +100,7 @@
   hub: identity-and-access-control
   relation: subset
   resolution: via-product
-  resolution_note: "All of Req. 8.6 became mandatory March 31, 2025: 8.6.1 exceptional, approved, attributed interactive use of system accounts; 8.6.2 prohibiting hard-coded passwords/passphrases in scripts, config files, or source code; and 8.6.3 Targeted Risk Analysis-governed periodic rotation and complexity of application/system passwords. OpenShift projected ServiceAccount JWTs, External Secrets Operator, and ZTWIM assist with Kubernetes/vault credentials, while custom app DB/API secrets and TRA schedules remain customer AppSec/PAM processes."
+  resolution_note: "All of Req. 8.6 became mandatory March 31, 2025: 8.6.1 exceptional, approved, attributed interactive use of system accounts; 8.6.2 prohibiting hard-coded passwords/passphrases in scripts, config files, or source code; and 8.6.3 Targeted Risk Analysis-governed periodic rotation and complexity of application/system passwords. OpenShift projected ServiceAccount JWTs, External Secrets Operator, and Zero Trust Workload Identity Manager (ZTWIM) assist with Kubernetes/vault credentials, while custom app DB/API secrets and TRA schedules remain customer AppSec/PAM processes."
 - key: "10.2"
   title: Security and API audit log generation
   hub: audit-and-logging
@@ -130,25 +130,37 @@
   hub: audit-and-logging
   relation: subset
   resolution: process
-  resolution_note: "Req. 10.6.1-10.6.3 require syncing all critical clocks from designated internal authoritative enterprise NTP/PTP time servers (not random public internet NTP pools from CDE nodes), protecting time configurations from tampering, and logging changes; OpenShift RHCOS chronyd via MachineConfig is a client consumer only and does not operate authoritative time servers or sync non-OpenShift CDE systems."
+  resolution_note: "Req. 10.6.1-10.6.3 require syncing all critical clocks from designated internal authoritative enterprise NTP/PTP time servers (not random public internet NTP pools from CDE nodes), protecting time configurations from tampering, and logging changes; OpenShift Red Hat Enterprise Linux CoreOS (RHCOS) chronyd via MachineConfig is a client consumer only and does not operate authoritative time servers or sync non-OpenShift CDE systems."
+- key: "10.7"
+  title: Detect, alert, and respond to critical security control failures
+  hub: runtime-threat-detection
+  relation: intersects
+  resolution: via-product
+  resolution_note: "Mandatory from March 31, 2025 for all entities (Req. 10.7.2-10.7.3): OpenShift Cluster Monitoring, Alertmanager, and optional Red Hat Advanced Cluster Security (RHACS) health alerts detect cluster control failures (Compliance Operator, OpenShift Logging, File Integrity Operator, RHACS Collector), while formal 24x7 SOC response runbooks, restore verification, and non-OpenShift control monitoring remain customer responsibilities."
 - key: "11.3"
   title: Recurring internal and external vulnerability scanning
   hub: vulnerability-management
   relation: intersects
   resolution: process
-  resolution_note: "Quarterly external vulnerability scans must be performed by a PCI SSC Approved Scanning Vendor (ASV); optional RHACS and Quay cover internal container and node CVE scanning only."
+  resolution_note: "Quarterly external vulnerability scans must be performed by a PCI SSC Approved Scanning Vendor (ASV); optional Red Hat Advanced Cluster Security (RHACS) and Quay cover internal container and node CVE scanning only."
 - key: "11.4"
   title: Periodic external and internal penetration testing
   hub: platform-compliance
   relation: intersects
   resolution: process
-  resolution_note: "Independent penetration testing is conducted by accredited testers under customer governance, including Req. 11.4.5 segmentation penetration testing (every 12 months for merchants, every 6 months for service providers, and after any segmentation change)."
+  resolution_note: "Independent penetration testing is conducted by accredited testers under customer governance, including segmentation penetration testing (Req. 11.4.5 every 12 months for merchants, Req. 11.4.6 every 6 months for service providers, and after any segmentation change)."
 - key: "11.5"
   title: Intrusion detection and file integrity monitoring
   hub: runtime-threat-detection
   relation: intersects
   resolution: via-product
-  resolution_note: "Req. 11.5.1 network IDS/IPS is 100% external, and 11.5.2 mandates at-least-weekly critical file change-detection alerting and response across all CDE systems; included opt-in File Integrity Operator (AIDE) covers RHCOS host files on cluster nodes only, while non-OpenShift FIM and Req. 11.6.1 payment-page HTTP header/script monitoring require external tooling."
+  resolution_note: "Req. 11.5.1 network IDS/IPS is 100% external, and 11.5.2 mandates at-least-weekly critical file change-detection alerting and response across all CDE systems; included opt-in File Integrity Operator (AIDE) covers Red Hat Enterprise Linux CoreOS (RHCOS) host files on cluster nodes only, while non-OpenShift FIM requires external tooling."
+- key: "11.6"
+  title: Detect unauthorized changes to payment-page scripts and HTTP headers
+  hub: runtime-threat-detection
+  relation: intersects
+  resolution: process
+  resolution_note: "Mandatory from March 31, 2025 (Req. 11.6.1): monitoring browser-loaded payment-page HTTP headers and client-side scripts at least weekly is an application and client-side security control owned by external WAF/browser-integrity tooling outside OpenShift."
 - key: "12.1"
   title: Organizational information security policy governance
   hub: platform-compliance

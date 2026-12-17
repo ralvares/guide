@@ -8,24 +8,31 @@ features:
   - ocp/tls-security-profiles
   - ocp/pqc-hybrid-tls
   - cert-manager/x509-lifecycle-automation
+  - rhcs/pqc-ca-signing
 hubs:
   - hub: secrets-and-cryptography
     coverage: partial
     coverage_note: >-
-      Covered: centralized TLS security profiles, hybrid post-quantum TLS 1.3 key exchange, and automated X.509
-      certificate renewal for rapid cryptographic transitions. Still needed: external vault/HSM root key custody,
-      post-quantum digital signature (ML-DSA) migration, and application-level encryption.
+      Covered: centralized TLS security profiles, hybrid post-quantum TLS 1.3 key exchange, automated X.509
+      certificate renewal via opt-in included cert-manager, and optional Red Hat Certificate System enterprise
+      PKI (verify target release support for ML-DSA signing algorithms). Still needed: external vault/HSM root
+      key custody, enterprise CBOM discovery, and application-level encryption.
 outcomes:
   risk: Enables rapid response to regulatory PQC deadlines and deprecated cipher
     advisories.
   metric: Time to rotate cluster-wide TLS or OS crypto policy across the fleet.
   effort: Declarative TLS security profiles, default hybrid PQC TLS 1.3 on OpenShift 4.22+/5.0 (TLS 1.3 with peer support; excluded under strict FIPS mode), and included cert-manager automation.
   money: Avoids per-application cryptographic re-engineering.
+gaps:
+  - hsm-hyok-hardware
+  - application-crypto-inventory
+labs:
+  - pqc-tls-and-fips-verification
 tags:
   - pqc
 owner: ralvares
 status: draft
-delivery_mode: platform
+delivery_mode: hybrid
 solution_layers:
   process: >-
     Track national and regulatory cipher deprecation timelines and test tighter TLS profiles against legacy
@@ -34,7 +41,10 @@ solution_layers:
     Terminate external TLS at centrally managed ingress gateways and service meshes so cipher upgrades happen
     at the platform boundary rather than inside every application image.
   platform: >-
-    OpenShift TLS Security Profiles and RHCOS system-wide crypto policies switch protocol versions and cipher
+    OpenShift TLS Security Profiles and Red Hat Enterprise Linux CoreOS (RHCOS) system-wide crypto policies switch protocol versions and cipher
     suites declaratively, OpenShift 4.22+/5.0 negotiates hybrid PQC TLS 1.3 key exchange (X25519MLKEM768) by
-    default (TLS 1.3 with peer support; excluded under strict FIPS mode), and the included cert-manager Operator
-    automates X.509 certificate issuance and rotation.
+    default (TLS 1.3 with peer support; excluded under strict FIPS mode), and the opt-in included cert-manager
+    Operator automates X.509 certificate issuance and rotation.
+  products: >-
+    Optional Red Hat Certificate System (RHCS) provides HSM-backed enterprise PKI for sovereign internal CA
+    hierarchies and PQC algorithm migration (verify target RHCS release support for ML-DSA signing algorithms).

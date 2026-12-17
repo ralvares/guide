@@ -13,7 +13,7 @@ auditor_guidance:
     CIS Critical Security Controls v8.1 is an enterprise-wide cybersecurity framework spanning all
     corporate laptops, mobile devices, traditional servers, network gear, cloud accounts, SaaS,
     databases, and Kubernetes clusters across Implementation Groups IG1, IG2, and IG3. OpenShift
-    contributes technical enforcement only for the container and RHCOS node slice; corporate ITAM/CMDB,
+    contributes technical enforcement only for the container and Red Hat Enterprise Linux CoreOS (RHCOS) node slice; corporate ITAM/CMDB,
     MDM/EDR, corporate firewalls, SIEM, IdP, and staff training remain customer-owned.
   what_auditors_ask:
     - Which Implementation Group (IG1, IG2, or IG3) are you asserting, and how do your CMDB, MDM, EDR, SIEM, and vulnerability scanners cover all non-OpenShift enterprise assets?
@@ -21,11 +21,11 @@ auditor_guidance:
     - Show me how production is isolated from development and test (Safeguard 16.8), how offline/immutable backups are verified by restore drills (11.4-11.5), and how default accounts like kubeadmin are removed (4.7).
   dont_say_this:
     - Do not claim OpenShift satisfies enterprise-wide safeguards like 2.4, 3.11, 7.3, 7.5, 8.9, 10.5, 11.2, 13.2, or 13.7 across corporate laptops, traditional servers, and non-OpenShift databases.
-    - Do not claim RHACS runtime enforcement provides synchronous inline syscall blocking like a traditional host IPS (RHACS enforces asynchronously via pod kill after detection).
+    - Do not claim Red Hat Advanced Cluster Security (RHACS) runtime enforcement provides synchronous inline syscall blocking like a traditional host IPS (RHACS enforces asynchronously via pod kill after detection).
     - Do not claim default-deny NetworkPolicies or kubeadmin removal happen automatically on OpenShift without explicit Day-2 customer configuration.
   evidence_artifacts:
     - Enterprise CIS v8.1 IG1/IG2/IG3 gap assessment mapping corporate CMDB, MDM, EDR, SIEM, and IdP controls alongside OpenShift cluster controls.
-    - Timestamped RHACS/Quay vulnerability reports and RHCOS update histories paired with enterprise Tenable/Qualys/patch-management SLA dashboards (Safeguards 7.3-7.7).
-    - Immutable SIEM log-aggregation proof (8.9), dated OADP/etcd plus off-site WORM backup restore drill records (11.2-11.5), and cluster kubeadmin-deletion and RBAC export logs (4.7/6.8).
+    - Timestamped Red Hat Advanced Cluster Security (RHACS) and Quay vulnerability reports and Red Hat Enterprise Linux CoreOS (RHCOS) update histories paired with enterprise Tenable/Qualys/patch-management SLA dashboards (Safeguards 7.3-7.7).
+    - Immutable SIEM log-aggregation proof (8.9), dated OpenShift API for Data Protection (OADP) and etcd plus off-site WORM backup restore drill records (11.2-11.5), and cluster kubeadmin-deletion and RBAC export logs (4.7/6.8).
 owner: ralvares
 status: draft

@@ -2,7 +2,7 @@
 name: Zero Trust Network Segmentation & eBPF
 summary: >-
   Locking down east-west pod traffic and outbound egress with AdminNetworkPolicies, NetworkPolicies,
-  eBPF packet drop logs (Network Observability), and optional RHACS Network Graph automation.
+  eBPF packet drop logs (Network Observability), and optional Red Hat Advanced Cluster Security (RHACS) Network Graph automation.
 questions:
   - segmentation-and-isolation/enforce-default-deny
   - segmentation-and-isolation/control-traffic-leaving-cluster

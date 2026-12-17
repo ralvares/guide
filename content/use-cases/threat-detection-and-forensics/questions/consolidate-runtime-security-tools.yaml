@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How does OpenShift plus optional Red Hat Advanced Cluster Security (RHACS) consolidate container runtime monitoring and SIEM alerting?
+answer: >-
+  Many teams pay for separate host-audit forwarders, eBPF flow monitors, and third-party container runtime agents
+  that flood the SIEM with unlinked alerts. Built-in OpenShift API audit logs paired with opt-in included
+  **OpenShift Logging** (`ClusterLogForwarder`) and opt-in included **Network Observability** cover control-plane
+  auditing, mTLS SIEM forwarding, and eBPF network flows at no extra SKU; layering optional **Red Hat Advanced Cluster Security (RHACS)** adds
+  container-aware runtime detection, Kubernetes audit-log policies, and structured Splunk/syslog/SOAR notifiers
+  enriched with deployment, namespace, and process-ancestor context so SOC analysts triage faster while reducing
+  redundant node agents.
+capabilities:
+  - runtime-threat-detection
+  - api-activity-detection
+  - investigation-trail
+intent: cost-and-consolidation
+why_they_ask: >-
+  Security leaders looking to trim overlapping Kubernetes security agents want to see how built-in platform
+  telemetry and unified runtime security reduce agent sprawl and noisy SIEM ingest costs.
+say_it_like_this: >-
+  Instead of stacking overlapping node agents, built-in API audit logs plus opt-in included OpenShift
+  Logging and Network Observability operators forward cluster audit and network flows, while optional
+  Red Hat Advanced Cluster Security (RHACS) adds unified runtime detection and structured SIEM alerts.
+variants:
+  - consolidate container runtime security agents openshift
+  - reduce siem noise with rhacs and openshift logging
+difficulty: basic
+owner: ralvares
+status: draft

@@ -15,8 +15,10 @@ outcomes:
   risk: Accelerates rollout of least-privilege network policies without breaking
     live application flows.
   metric: Time to move namespaces from open networking to enforced NetworkPolicies.
-  effort: Automated policy drafting and simulation in RHACS Network Graph.
+  effort: Automated policy drafting and simulation in Red Hat Advanced Cluster Security (RHACS) Network Graph.
   money: Cuts months of manual firewall-rule discovery.
+gaps:
+  - perimeter-waf-ids
 mitigates:
   - T1046
 labs:
@@ -31,5 +33,5 @@ solution_layers:
   platform: >-
     OpenShift enforces the resulting standard Kubernetes NetworkPolicy manifests natively inside OVN-Kubernetes.
   products: >-
-    RHACS Network Graph observes live east-west traffic, generates least-privilege NetworkPolicy drafts, and
+    Red Hat Advanced Cluster Security (RHACS) Network Graph observes live east-west traffic, generates least-privilege NetworkPolicy drafts, and
     simulates their impact before enforcement.

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Why are boards and European or GCC regulators treating digital sovereignty as an urgent risk?
+answer: >-
+  Geopolitical uncertainty, extraterritorial data-access laws, and cloud concentration risk have moved sovereignty
+  from a niche public-sector topic to a board-level resilience mandate across banking, energy, healthcare, and
+  government. Frameworks like the non-binding EU Cloud Sovereignty Framework (SEAL), binding EU DORA exit
+  requirements, and GCC national cloud standards (UAE IA, Saudi NCA/SAMA, Qatar NIAS) now ask whether critical
+  services can keep running if external cloud links are cut and whether an organization can exit a single provider
+  without rewriting its applications. OpenShift provides an open, portable, air-gap-capable platform — with
+  optional private Red Hat Quay, offline Red Hat Advanced Cluster Security (RHACS), and private Red Hat Trusted
+  Artifact Signer (RHTAS) — that executes your sovereignty architecture without vendor lock-in.
+capabilities:
+  - sovereign-governance-and-portability
+  - disconnected-airgapped-operations
+  - private-airgapped-signing
+intent: why-it-matters
+why_they_ask: >-
+  Executives need clear business and regulatory framing explaining why digital sovereignty is about operational
+  continuity and exit freedom, not just political compliance.
+say_it_like_this: >-
+  Sovereignty is about operational survival and exit freedom: boards and regulators want
+  proof your critical systems can keep running offline and move off any single cloud
+  provider without rewriting apps.
+variants:
+  - business case for digital sovereignty openshift
+  - why boards care about cloud exit and ddil resilience
+difficulty: basic
+owner: ralvares
+status: draft

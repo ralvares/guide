@@ -854,6 +854,9 @@
                     "add-on-product",
                     "partner-ecosystem"
                   ]
+                },
+                "product_summary": {
+                  "type": "string"
                 }
               }
             }

@@ -5,32 +5,35 @@ releases:
   - version: "5.0"
     status: current
     released: "2026"
-    headline: "Unified OpenShift 5.0 console plug-in experience, standardized fleet policy governance, and multi-cluster RBAC & VM resilience."
+    headline: "OpenShift 5.0 & multicluster engine (MCE) 5.0 alignment, GA Red Hat build of Perses multicluster dashboards, deletion safety flags, and Search MCP Server (Tech Preview)."
     summary: >
-      Red Hat Advanced Cluster Management (RHACM) 5.0 aligns directly with the OpenShift 5.0
-      generation, unifying multi-cluster governance, fleet lifecycle, and OpenShift Virtualization
-      management inside a single OpenShift console plug-in while tightening policy naming and RBAC
-      placement guarantees across hybrid and sovereign fleets.
+      Red Hat Advanced Cluster Management (RHACM) 5.0 jumps from 2.17 to align major versioning directly
+      with OpenShift 5.0 and multicluster engine (MCE) 5.0. It brings GA Red Hat build of Perses
+      multicluster dashboards, console deletion safety flags (`preserveOnDelete` /
+      `preserveResourcesOnDeletion`), Search MCP Server (Technology Preview), and continued PolicySet,
+      OpenShift Virtualization, and FIPS-ready fleet governance inside the OpenShift console plug-in.
     highlights:
-      - title: "Unified OpenShift 5.0 Console Plug-In Structure"
+      - title: "OpenShift 5.0 Alignment, GA Perses Dashboards & Console Deletion Safety Flags"
         kind: enhanced
         what_changed: >
-          Integrates RHACM fleet views, governance policies, and cluster lifecycle controls directly
-          inside the OpenShift 5.0 web console plug-in framework instead of jumping between separate
-          consoles.
+          Aligns RHACM 5.0 directly with OpenShift 5.0 and MCE 5.0 inside the OpenShift Fleet Management
+          console plug-in, graduates Red Hat build of Perses built-in multicluster observability dashboards
+          to GA, adds console deletion guardrails (`preserveOnDelete` for cluster infrastructure and
+          `ApplicationSet` `preserveResourcesOnDeletion`), and surfaces unsupported upgrade-path warnings.
         why_it_matters: >
-          Platform engineers and auditors get one consistent pane of glass across on-premises
-          sovereign clusters, edge sites, and public cloud clusters.
+          Gives platform engineers and auditors consistent observability and safer lifecycle guardrails
+          across on-premises sovereign clusters, edge sites, and public cloud fleets while lowering the risk
+          of accidental cluster or workload deletion.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/whats_new-acm_release_notes
-      - title: "Standardized Fleet Governance & Policy Replication Guardrails"
-        kind: security
+      - title: "Search MCP Server (Technology Preview) & Ongoing Fleet Governance"
+        kind: tech-preview
         what_changed: >
-          Enforces consistent policy automation rules and Kubernetes-compliant label limits
-          (`namespaceName.policyName` max 63 characters) so fleet-wide security policies replicate
-          predictably from the hub to every managed cluster.
+          Introduces the Technology Preview Search MCP Server for AI-assisted read-only fleet resource
+          queries alongside continued PolicySet governance, RBAC placement guardrails, and GitOps-first
+          application delivery across managed clusters.
         why_it_matters: >
-          Prevents silent policy propagation failures when rolling out CIS, DORA, or NIS2 baseline
-          guardrails across dozens or hundreds of clusters.
+          Lets teams evaluate natural-language multi-cluster search safely while relying on deterministic
+          PolicySets and GitOps for regulated CIS, DORA, and NIS2 fleet enforcement.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/whats_new-acm_release_notes
       - title: "FIPS-Ready Fleet Control Plane & Continuous Security Errata"
         kind: security
@@ -52,7 +55,7 @@ releases:
     released: "2026"
     headline: "Scoped multi-cluster RBAC placement governance, Global Hub fleet compliance visibility, VM & VolSync disaster recovery, and GitOps-first delivery."
     summary: >
-      RHACM 2.16 and 2.17 tightened multi-cluster identity governance (making placement selectors
+      Red Hat Advanced Cluster Management (RHACM) 2.16 and 2.17 tightened multi-cluster identity governance (making placement selectors
       mandatory on `MulticlusterRoleAssignment`), expanded Multicluster Global Hub compliance
       rollups and OpenShift Virtualization VM fleet management, and completed the shift from legacy
       subscriptions to GitOps (Argo CD).
@@ -77,12 +80,12 @@ releases:
           Directly supports EU DORA ICT operational resilience testing by proving both compliance
           history and cross-site workload recovery across clusters.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/whats_new-acm_release_notes
-      - title: "OpenShift Lightspeed Integration & OPA Gatekeeper Governance"
-        kind: new
+      - title: "OpenShift Lightspeed Attach Workflow & OPA Gatekeeper System-Namespace Exclusions"
+        kind: enhanced
         what_changed: >
           Introduced the Lightspeed "Attach" workflow (passing managed cluster YAML context into
-          OpenShift Lightspeed) alongside native OPA Gatekeeper policy distribution that safely
-          excludes `openshift-*` and `kube-*` system namespaces by default.
+          OpenShift Lightspeed) and enhanced existing OPA Gatekeeper policy distribution with safe
+          default exclusions for `openshift-*` and `kube-*` system namespaces.
         why_it_matters: >
           Helps operators diagnose cross-cluster policy violations faster without risking accidental
           lockout of core platform namespaces.

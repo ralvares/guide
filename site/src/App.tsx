@@ -1,7 +1,10 @@
 import {
   Alert,
+  Button,
   EmptyState,
+  EmptyStateActions,
   EmptyStateBody,
+  EmptyStateFooter,
   Masthead,
   MastheadBrand,
   MastheadContent,
@@ -15,13 +18,12 @@ import {
   SearchInput,
   SkipToContent,
   Spinner,
-  Title,
   Toolbar,
   ToolbarContent,
   ToolbarItem,
 } from '@patternfly/react-core';
 import { useState } from 'react';
-import { Route, Routes, useLocation, useNavigate } from 'react-router';
+import { Link, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { AppProvider, useApp } from './lib/context';
 import {
   ControlDetailPage,
@@ -148,9 +150,27 @@ function AppMasthead() {
 }
 
 function NotFoundScreen() {
+  const { buildHref } = useApp();
   return (
-    <PageSection>
-      <Title headingLevel="h1">{strings.notFound}</Title>
+    <PageSection className="spk-page-canvas">
+      <div className="spk-container">
+        <EmptyState headingLevel="h1" titleText={strings.notFound}>
+          <EmptyStateBody>{strings.search.emptyBody}</EmptyStateBody>
+          <EmptyStateFooter>
+            <EmptyStateActions>
+              <Button variant="primary" component={(props) => <Link {...props} to={buildHref('/')} />}>
+                {strings.nav.today}
+              </Button>
+              <Button variant="secondary" component={(props) => <Link {...props} to={buildHref('/tracks')} />}>
+                {strings.nav.tracks}
+              </Button>
+              <Button variant="link" component={(props) => <Link {...props} to={buildHref('/search')} />}>
+                {strings.search.title}
+              </Button>
+            </EmptyStateActions>
+          </EmptyStateFooter>
+        </EmptyState>
+      </div>
     </PageSection>
   );
 }

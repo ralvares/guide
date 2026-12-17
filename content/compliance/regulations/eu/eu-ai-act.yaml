@@ -23,7 +23,7 @@ auditor_guidance:
     Fundamental Rights Impact Assessments (FRIA), human oversight, and conformity assessment.
   what_auditors_ask:
     - What is your AI system inventory, risk classification (Prohibited, High-Risk Annex I/III, Limited/Art. 50, Minimal), and legal role (Provider vs Deployer) for each model deployed on OpenShift AI?
-    - For High-Risk AI systems, show me your Art. 10 training/validation/RAG data governance (bias, representativeness, lawful copyright/PII handling), Art. 14 human-oversight controls, and Art. 27 FRIA (for public bodies and covered FSI deployers).
+    - For High-Risk AI systems, show me your Art. 10 training/validation/testing and RAG data governance (bias, representativeness, lawful personal-data handling; plus Art. 53(1)(c) copyright/TDM compliance for GPAI providers), Art. 14 human-oversight controls, and Art. 27 FRIA (for public bodies, private entities providing public services, and deployers of Annex III 5(b)-(c) credit-scoring or life/health insurance AI).
     - Show me your Art. 12 automatic event logging capturing AI inputs, model versions, and decisions over the system lifecycle, plus Art. 15 accuracy, robustness, and adversarial/red-team testing results.
   dont_say_this:
     - Do not claim OpenShift AI or vLLM/guardrails certifies an AI application as EU AI Act compliant or shifts legal Provider obligations onto Red Hat.
@@ -31,8 +31,8 @@ auditor_guidance:
     - Do not promise Dev Preview or Tech Preview AI security features for production regulatory conformity without explicit customer risk acceptance and GA verification.
   evidence_artifacts:
     - Signed AI System Inventory, legal risk classification memo, Annex IV technical documentation (Providers), and Fundamental Rights Impact Assessments (Art. 27 Deployers).
-    - Immutable model provenance records (signed model/container artifacts via RHTAS/Model Registry, model cards, training/RAG dataset lineage, and bias/red-team evaluation reports).
-    - Tamper-evident SIEM/audit logs retaining AI inference, model-version, guardrail-trigger, and human-override events (Art. 12/14/19), plus Art. 50 transparency disclosures and AI literacy training records (Art. 4).
+    - Immutable model provenance records (signed model/container artifacts via Red Hat Trusted Artifact Signer (RHTAS) and Model Registry, model cards, training/RAG dataset lineage, and bias/red-team evaluation reports).
+    - External WORM/immutable SIEM logs forwarded via OpenShift Logging retaining OpenShift AI inference, model-version, and guardrail-trigger logs alongside customer-application human-override events for at least 6 months (Art. 12, Art. 14, Art. 19 for Providers, Art. 26(6) for Deployers), plus Art. 50 transparency disclosures and Art. 4 AI literacy measures/training records.
 segments:
   - fsi
   - healthcare
@@ -44,9 +44,6 @@ hubs:
   - supply-chain-integrity
   - audit-and-logging
   - identity-and-access-control
-  - configuration-hardening
-  - runtime-threat-detection
-  - resilience-and-recovery
   - secrets-and-cryptography
   - vulnerability-management
 resolution: process

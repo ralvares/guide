@@ -7,6 +7,8 @@ summary: >-
 upstream:
   - Velero
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/administer-oadp_intro
+vex_match:
+  - "cpe:/a:redhat:openshift_api_for_data_protection:"
 sku:
   offerings:
     - Included with Red Hat OpenShift Container Platform

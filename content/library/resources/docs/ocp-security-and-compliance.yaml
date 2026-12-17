@@ -1,8 +1,10 @@
 # yaml-language-server: $schema=../../../../schemas/resource.schema.json
 title: OpenShift 5.0 Security and Compliance Documentation
 url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
-read_this_if: Authoritative product documentation for SCCs, Compliance Operator, FIO, SPO, ESO, cert-manager, ZTWIM,
-  NBDE, audit logs, and TLS profiles on OpenShift 5.0.
+read_this_if: >-
+  Authoritative product documentation for SCCs, Compliance Operator, File Integrity Operator (FIO), Security
+  Profiles Operator (SPO), External Secrets Operator (ESO), cert-manager, Zero Trust Workload Identity Manager
+  (ZTWIM), NBDE, audit logs, and TLS profiles on OpenShift 5.0.
 tracks:
   - platform-hardening
   - secrets-and-certificates

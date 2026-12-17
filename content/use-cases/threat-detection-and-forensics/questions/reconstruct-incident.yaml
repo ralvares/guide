@@ -15,11 +15,9 @@ why_they_ask: >-
   Containers can be deleted or rescheduled in seconds, so without centralized audit, network, and process
   records, responders cannot answer what an attacker touched during a breach or regulator inquiry.
 say_it_like_this: >-
-  Built-in OpenShift API audit logs with included OpenShift Logging (for
-  off-cluster retention) and included Network Observability (once enabled)
-  preserve who did what and every network flow, and optional RHACS adds the
-  exact process timeline inside every container — while full packet capture
-  (PCAP) and live memory forensics remain external tools.
+  Off-cluster API audit logs, network flow records, and container process timelines work together to
+  show who acted, what connected, and what ran, while full packet capture and live memory forensics
+  remain external tools.
 variants:
   - container forensics incident reconstruction
   - investigate compromised pod

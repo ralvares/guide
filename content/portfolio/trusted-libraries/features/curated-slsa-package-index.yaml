@@ -14,6 +14,6 @@ support: >-
   Technology Preview starting with curated Python packages (pip/uv compatible via
   packages.redhat.com/trusted-libraries); confirm current language ecosystem coverage before committing
   production SLAs.
-docs: https://packages.redhat.com/
+docs: https://docs.redhat.com/en/documentation/red_hat_trusted_libraries/
 owner: ralvares
 status: draft

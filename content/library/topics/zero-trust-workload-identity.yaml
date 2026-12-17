@@ -13,6 +13,6 @@ capabilities:
   - workload-least-privilege
   - encryption-in-transit
   - cluster-wide-network-guardrails
-  - agent-sandboxing-and-mcp-security
+  - mcp-gateway-security
 owner: ralvares
 status: draft

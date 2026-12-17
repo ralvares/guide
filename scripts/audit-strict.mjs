@@ -108,6 +108,12 @@ for (const full of allYamlFiles) {
       if (/https?:\/\/[^\s]*docs\.redhat\.com\/[^\s]*\/latest(\/|$)/i.test(val)) {
         check('Pillar 1: URLs', `${rel}:${trail}`, false, 'Contains deprecated /latest segment on docs.redhat.com');
       }
+      if (/https?:\/\/[^\s]*docs\.redhat\.com\/[^\s]*\/pdfs\/[^\s]+\.pdf/i.test(val)) {
+        check('Pillar 1: URLs', `${rel}:${trail}`, false, 'Contains nonexistent Docs 2.0 /pdfs/*.pdf URL');
+      }
+      if (/^https:\/\/packages\.redhat\.com(?:\/trusted-libraries)?\/?$/i.test(val.trim())) {
+        check('Pillar 1: URLs', `${rel}:${trail}`, false, 'Uses non-browser packages.redhat.com URL (404 in browser) instead of live HTTP 200 https://docs.redhat.com/en/documentation/red_hat_trusted_libraries/');
+      }
       if (/github\.com\/[^\s]*\.adoc/i.test(val)) {
         check('Pillar 1: URLs', `${rel}:${trail}`, false, 'Contains banned external GitHub .adoc lab/doc link');
       }
@@ -233,6 +239,41 @@ for (const fwMeta of catalog.frameworks) {
     );
   }
 
+  if (fw.id === 'pci-dss-4') {
+    for (const p of fw.scannable_by ?? []) {
+      check(
+        'Pillar 2: Compliance',
+        `framework:pci-dss-4:no_retired_v3_profile:${p}`,
+        p !== 'ocp4-pci-dss' && p !== 'ocp4-pci-dss-node',
+        `Retired PCI DSS v3.2.1 profile "${p}" listed on PCI DSS v4.0.1`,
+      );
+    }
+  }
+  // Verify any "catalogues N" number in auditor_guidance matches actual control count
+  const agText = JSON.stringify(fw.auditor_guidance ?? {});
+  const catMatch = agText.match(/\bcatalogues\s+(\d+)\b/i);
+  if (catMatch) {
+    check(
+      'Pillar 2: Compliance',
+      `framework:${fw.id}:catalogued_count_matches`,
+      Number(catMatch[1]) === fw.controls.length,
+      `auditor_guidance claims "catalogues ${catMatch[1]}" but controls.yaml has ${fw.controls.length} controls`,
+    );
+  }
+  for (const [hid, hData] of Object.entries(fw.hub_data ?? {})) {
+    if (hData.compliance_blueprint) {
+      const platIds = new Set((hData.compliance_blueprint.platform_capabilities ?? []).map((x) => x.id));
+      for (const a of hData.compliance_blueprint.addon_capabilities ?? []) {
+        check(
+          'Pillar 2: Blueprint',
+          `framework:${fw.id}:hub:${hid}:no_overlap:${a.id}`,
+          !platIds.has(a.id),
+          `Capability ${a.id} appears in both platform_capabilities and addon_capabilities`,
+        );
+      }
+    }
+  }
+
   for (const c of fw.controls) {
     // Hard invariant: ZERO controls with mapped Compliance Operator rules may be resolution: process
     if ((c.rules?.length ?? 0) > 0) {
@@ -259,17 +300,32 @@ for (const fwMeta of catalog.frameworks) {
         'Enterprise via-product control is missing auditor scope resolution_note',
       );
     }
-    // Check compliance_blueprint overlap
-    if (c.compliance_blueprint) {
-      const platIds = new Set((c.compliance_blueprint.platform_capabilities ?? []).map((x) => x.id));
-      for (const a of c.compliance_blueprint.addon_capabilities ?? []) {
-        check(
-          'Pillar 2: Blueprint',
-          `control:${c.id}:no_overlap:${a.id}`,
-          !platIds.has(a.id),
-          `Capability ${a.id} appears in both platform_capabilities and addon_capabilities`,
-        );
-      }
+    // (Blueprint overlap checked on fw.hub_data above, plus regulations/*.json and capabilities/*.json below)
+  }
+}
+
+// Verify crosswalk ATT&CK targets exist in imported/mitre/attack-containers.yaml and CO ocp4-cis rules map CIS-OCP
+{
+  const validMitre = new Set(readYaml('imported/mitre/attack-containers.yaml').map((t) => t.id));
+  const mitreCw = readYaml('imported/crosswalks/cis-ocp-to-mitre-attack.yaml');
+  for (let i = 0; i < mitreCw.length; i++) {
+    const row = mitreCw[i];
+    check(
+      'Pillar 2: Crosswalks',
+      `cis-ocp-to-mitre-attack[${i}]:${row.source}->${row.target}`,
+      validMitre.has(row.target),
+      `Crosswalk references unknown MITRE ATT&CK technique "${row.target}" absent from attack-containers.yaml`,
+    );
+  }
+  const coRules = readYaml('imported/compliance-operator/rules.yaml');
+  for (const r of coRules) {
+    if ((r.profiles ?? []).includes('ocp4-cis')) {
+      check(
+        'Pillar 2: CO Rules',
+        `co_rule:${r.name}:ocp4_cis_has_cis_ocp_controls`,
+        Array.isArray(r.controls?.['CIS-OCP']) && r.controls['CIS-OCP'].length > 0,
+        `Rule "${r.name}" declares profile ocp4-cis without any CIS-OCP control mapping`,
+      );
     }
   }
 }
@@ -301,6 +357,25 @@ for (const region of regRegions) {
       reg.resolution === 'process',
       `Regulation resolution must be process (got ${reg.resolution})`,
     );
+    check(
+      'Pillar 2: Regulations',
+      `reg:${reg.id}:focused_hubs`,
+      (reg.hubs?.length ?? 0) >= 3 && (reg.hubs?.length ?? 0) <= 8,
+      `Regulation maps ${reg.hubs?.length ?? 0} hubs (must stay focused between 3 and 8 defining hubs to avoid kitchen-sink pollution)`,
+    );
+    for (const hd of reg.hub_details ?? []) {
+      const bp = hd?.compliance_blueprint;
+      if (!bp) continue;
+      const platIds = new Set((bp.platform_capabilities ?? []).map((x) => x.id));
+      for (const a of bp.addon_capabilities ?? []) {
+        check(
+          'Pillar 2: Blueprint',
+          `reg:${reg.id}:hub:${hd.id}:no_overlap:${a.id}`,
+          !platIds.has(a.id),
+          `Capability ${a.id} appears in both platform_capabilities and addon_capabilities`,
+        );
+      }
+    }
   }
 }
 
@@ -333,19 +408,90 @@ for (const nf of newsFiles) {
     );
   }
 }
+const graphData = readJson('graph.json');
 for (const vf of walkYamlFiles(path.join(IMPORTED_DIR, 'vex'))) {
   const rel = path.relative(ROOT, vf);
   const vex = readYaml(rel);
   check('Pillar 3: VEX', rel, vex.found === true && (vex.products?.length ?? 0) > 0, 'VEX snapshot has found: false or empty products');
+  const rawSeen = new Set();
+  const rawSeenNames = new Set();
+  for (const p of vex.products ?? []) {
+    const cleanName = String(p.name ?? '').trim();
+    const cleanCpe = String(p.cpe ?? '').trim();
+    check('Pillar 3: VEX', `${rel}:trimmed:${cleanName}`, p.name === cleanName && p.cpe === cleanCpe, `Untrimmed VEX name/cpe in ${rel}`);
+    const k = `${cleanName}||${cleanCpe}`;
+    check('Pillar 3: VEX', `${rel}:unique_product:${k}`, !rawSeen.has(k), `Duplicate/conflicting raw VEX verdict row for ${p.name} (${p.cpe})`);
+    check('Pillar 3: VEX', `${rel}:unique_display_name:${cleanName}`, !rawSeenNames.has(cleanName), `Ambiguous duplicate VEX display name "${cleanName}" in ${rel} (disambiguate stream/version)`);
+    rawSeen.add(k);
+    rawSeenNames.add(cleanName);
+  }
+  const cveId = path.basename(vf, '.yaml');
+  const compiledCvePath = path.join(DATA_DIR, 'cves', `${cveId}.json`);
+  if (fs.existsSync(compiledCvePath)) {
+    const compiledCve = readJson(`cves/${cveId}.json`);
+    const allBuiltProds = [...(compiledCve.vex?.matched_products ?? []), ...(compiledCve.vex?.other_products ?? [])];
+    const seenKeys = new Set();
+    const seenNames = new Set();
+    for (const p of allBuiltProds) {
+      const k = `${p.name}||${p.cpe}`;
+      check('Pillar 3: VEX', `cve:${cveId}:unique_product:${k}`, !seenKeys.has(k), `Duplicate/conflicting VEX verdict row for ${p.name} (${p.cpe})`);
+      check('Pillar 3: VEX', `cve:${cveId}:unique_display_name:${p.name}`, !seenNames.has(p.name), `Ambiguous duplicate compiled VEX display name "${p.name}" for ${cveId}`);
+      if (p.status !== 'known_not_affected') {
+        check(
+          'Pillar 3: VEX',
+          `cve:${cveId}:no_stale_justification:${k}`,
+          !p.justification,
+          `Non-unaffected VEX row (${p.status}) carries stale justification "${p.justification}" for ${p.name}`,
+        );
+      }
+      seenKeys.add(k);
+      seenNames.add(p.name);
+    }
+    const graphVex = graphData.vex?.[cveId];
+    check('Pillar 3: VEX', `graph:vex:${cveId}:present`, Boolean(graphVex && Array.isArray(graphVex.products)), `graph.json missing vex["${cveId}"].products`);
+    if (graphVex?.products) {
+      const gSeenNames = new Set();
+      for (const gp of graphVex.products) {
+        check('Pillar 3: VEX', `graph:vex:${cveId}:unique_display_name:${gp.name}`, !gSeenNames.has(gp.name), `Duplicate VEX display name "${gp.name}" in graph.json vex["${cveId}"]`);
+        gSeenNames.add(gp.name);
+      }
+      check(
+        'Pillar 3: VEX',
+        `graph:vex:${cveId}:product_count_parity`,
+        graphVex.products.length === allBuiltProds.length,
+        `graph.json vex["${cveId}"] product count (${graphVex.products.length}) differs from cves/${cveId}.json (${allBuiltProds.length})`,
+      );
+    }
+    const graphCve = graphData.cves?.[cveId];
+    check('Pillar 3: VEX', `graph:cves:${cveId}:present`, Boolean(graphCve?.vex), `graph.json missing cves["${cveId}"].vex`);
+    if (graphCve?.vex) {
+      const gCveProds = [...(graphCve.vex.matched_products ?? []), ...(graphCve.vex.other_products ?? [])];
+      const gcSeenNames = new Set();
+      for (const gp of gCveProds) {
+        check('Pillar 3: VEX', `graph:cves:${cveId}:unique_display_name:${gp.name}`, !gcSeenNames.has(gp.name), `Duplicate VEX display name "${gp.name}" in graph.json cves["${cveId}"]`);
+        gcSeenNames.add(gp.name);
+      }
+      check(
+        'Pillar 3: VEX',
+        `graph:cves:${cveId}:product_count_parity`,
+        gCveProds.length === allBuiltProds.length,
+        `graph.json cves["${cveId}"] product count (${gCveProds.length}) differs from cves/${cveId}.json (${allBuiltProds.length})`,
+      );
+    }
+  }
 }
 
 // ============================================================================
 // PILLAR 4: Conversation Tracks & Q&As (Completeness & Anti-Contamination)
 // ============================================================================
 const FORBIDDEN_TRACK_PRODUCTS = {
-  'ai-and-model-security': ['oadp', 'keycloak', 'openshift-virtualization', 'acm'],
+  'ai-and-model-security': ['oadp', 'keycloak', 'openshift-virtualization', 'acm', 'rhacs', 'service-mesh'],
+  'data-protection-and-confidential-computing': ['netobserv'],
   'identity-and-access': ['oadp', 'external-secrets', 'secrets-store-csi'],
-  'vulnerability-management': ['compliance-operator'],
+  'resilience-and-recovery': ['rhacs'],
+  'vulnerability-management': ['compliance-operator', 'oadp', 'rhads-ssc'],
+  'multi-cluster-governance': ['oadp'],
+  'software-supply-chain': ['oadp', 'openshift-ai'],
 };
 
 const trackLabRefs = new Set();
@@ -354,8 +500,9 @@ for (const trMeta of catalog.tracks) {
   const rawTrack = readYaml(`content/use-cases/${trMeta.id}/_track.yaml`);
   const qSlugs = new Set(tr.questions.map((q) => q.slug));
 
-  check('Pillar 4: Tracks', `track:${tr.id}:discovery`, (tr.discovery?.length ?? 0) >= 3, 'Track has fewer than 3 discovery questions');
-  check('Pillar 4: Tracks', `track:${tr.id}:objections`, (tr.objections?.length ?? 0) >= 3, 'Track has fewer than 3 objections');
+  check('Pillar 4: Tracks', `track:${tr.id}:min_10_questions`, tr.questions.length >= 10, `Track has fewer than 10 questions (${tr.questions.length})`);
+  check('Pillar 4: Tracks', `track:${tr.id}:discovery`, (tr.discovery?.length ?? 0) >= 4, 'Track has fewer than 4 discovery questions');
+  check('Pillar 4: Tracks', `track:${tr.id}:objections`, (tr.objections?.length ?? 0) >= 4, 'Track has fewer than 4 objections');
   check('Pillar 4: Tracks', `track:${tr.id}:labs`, (tr.labs?.length ?? 0) >= 1, 'Track has 0 curated hands-on labs');
   for (const l of tr.labs ?? []) trackLabRefs.add(l.key);
 
@@ -427,7 +574,19 @@ const validTermIds = new Set(glossary.terms.map((t) => t.id));
 for (const card of flashcardsData.cards) {
   check('Pillar 5: Flashcards', `card:${card.id}:no_country_trivia`, !card.id.startsWith('comp:reg:'), 'Single-country regulation trivia card should not be generated');
   check('Pillar 5: Flashcards', `card:${card.id}:prompt_no_md`, !hasRawMarkdown(card.prompt), `Raw Markdown in flashcard prompt: ${card.prompt.slice(0, 80)}`);
+  check('Pillar 5: Flashcards', `card:${card.id}:hint_no_md`, !hasRawMarkdown(card.hint), `Raw Markdown in flashcard hint: ${String(card.hint ?? '').slice(0, 80)}`);
+  check('Pillar 5: Flashcards', `card:${card.id}:analogy_no_md`, !hasRawMarkdown(card.analogy), `Raw Markdown in flashcard analogy: ${String(card.analogy ?? '').slice(0, 80)}`);
+  check('Pillar 5: Flashcards', `card:${card.id}:no_nested_double_quotes`, !/""/.test(`${card.prompt ?? ''} ${card.answer ?? ''} ${card.talk_track ?? ''}`), 'Flashcard contains nested double quotes ("")');
+  if (card.talk_track) {
+    check('Pillar 5: Flashcards', `card:${card.id}:no_self_ref_talk_track`, card.talk_track.trim() !== (card.answer ?? '').trim(), 'Flashcard talk_track duplicates answer verbatim');
+  }
   check('Pillar 5: Flashcards', `card:${card.id}:non_empty_back`, Boolean(card.answer?.length > 10), 'Flashcard answer is empty/too short');
+  check(
+    'Pillar 5: Flashcards',
+    `card:${card.id}:no_coach_prefix`,
+    !/\b(Stay honest:|Be completely honest:|Be honest:|Be 100% upfront:)/i.test(card.answer ?? ''),
+    `Flashcard answer contains internal coach prefix instead of customer-ready phrasing: "${String(card.answer ?? '').slice(0, 80)}"`,
+  );
   if (card.id === 'comp:fw:pci-dss-4') {
     check('Pillar 5: Flashcards', 'card:comp:fw:pci-dss-4:uses_v4_profile', (card.talk_track ?? '').includes('ocp4-pci-dss-4-0'), `PCI DSS 4.0.1 flashcard must cite ocp4-pci-dss-4-0, got: ${card.talk_track}`);
   }
@@ -485,6 +644,24 @@ function checkShellBlock(id, cmd) {
   if (/oc\s+(run|exec)\b[^\n]*--\s*whoami\b/.test(cmd)) {
     check('Pillar 6: CLI', id, false, 'Runs whoami inside container (fails under restricted-v2 arbitrary UID; use id)');
   }
+  if (/oc\s+get\s+etcd\s+cluster\b[^\n]*@\.type=="Available"/.test(cmd)) {
+    check('Pillar 6: CLI', id, false, 'etcd/cluster has no bare Available condition; use EtcdMembersAvailable or StaticPodsAvailable');
+  }
+  if (/node-role\.kubernetes\.io\/master\b/.test(cmd)) {
+    check('Pillar 6: CLI', id, false, 'Uses deprecated node-role.kubernetes.io/master label (use node-role.kubernetes.io/control-plane)');
+  }
+  if (/oc\s+get\s+nodes\b[^\n]*-o\s+name\b[\s\S]*oc\s+adm\s+node-logs\b/.test(cmd)) {
+    check('Pillar 6: CLI', id, false, 'Passes node/<name> from -o name into oc adm node-logs (use -o jsonpath bare node names)');
+  }
+  if (/oc\s+get\s+(?:image(?:digest|tag)mirrorset|clusterextension)\b[^\n]*\s(?:-A|--all-namespaces)\b/.test(cmd)) {
+    check('Pillar 6: CLI', id, false, 'Passes -A/--all-namespaces to cluster-scoped ImageDigestMirrorSet/ImageTagMirrorSet/ClusterExtension');
+  }
+  if (/openssl\s+s_client\b/.test(cmd) && !/-servername\b/.test(cmd)) {
+    check('Pillar 6: CLI', id, false, 'openssl s_client omits -servername SNI flag');
+  }
+  if (/(?<!['"])custom-columns=[^\s'"]*\[\*\]/.test(cmd)) {
+    check('Pillar 6: CLI', id, false, 'Unquoted [*] glob in custom-columns breaks in zsh (quote the custom-columns value)');
+  }
 }
 
 for (const df of demoFiles) {
@@ -493,6 +670,9 @@ for (const df of demoFiles) {
   for (const cid of demo.capabilities ?? []) capHasDemo.add(cid);
   if (demo.lab) allDemoLabRefs.add(demo.lab);
   check('Pillar 6: Proofs', `${rel}:minutes`, typeof demo.minutes === 'number' && demo.minutes > 0, 'Demo missing minutes');
+  if ((demo.audiences ?? []).includes('ciso')) {
+    check('Pillar 6: Proofs', `${rel}:ciso_max_5_min`, typeof demo.minutes === 'number' && demo.minutes <= 5, `CISO-tagged demo exceeds first_demo_minutes (5): ${demo.minutes} min`);
+  }
   check('Pillar 6: Proofs', `${rel}:if_it_fails`, (demo.if_it_fails?.length ?? 0) >= 1, 'Demo missing if_it_fails');
   if (demo.setup?.length) {
     const setupText = demo.setup.join('\n');
@@ -520,6 +700,12 @@ for (const lab of labsYaml) {
     trackLabRefs.has(lab.key) || allDemoLabRefs.has(lab.key),
     `Lab "${lab.key}" is orphaned (not linked from any track or demo)`,
   );
+  check(
+    'Pillar 6: Labs',
+    `lab:${lab.key}:no_legacy_ocp5_html_url`,
+    !/openshift_container_platform\/5\.0\/html\//.test(lab.url ?? ''),
+    `Lab "${lab.key}" uses legacy non-canonical OCP 5.0 /html/ URL: ${lab.url}`,
+  );
   for (let i = 0; i < (lab.steps ?? []).length; i++) {
     if (lab.steps[i].command) {
       checkShellBlock(`labs.yaml:${lab.key}:steps[${i}]`, lab.steps[i].command);
@@ -541,6 +727,12 @@ for (const cf of capFiles) {
   const cid = path.basename(cf, '.yaml');
   const cap = readYaml(rel);
   for (const g of cap.gaps ?? []) linkedGapIds.add(g);
+  check(
+    'Pillar 6: Capabilities',
+    `cap:${cid}:vendor_neutral_concept`,
+    !/\b(OpenShift|Red Hat|RHEL|RHACS|RHACM|Quay|Keycloak|RHTAS|RHTPA|Lightwell|Conforma|Konflux)\b/i.test(cap.concept ?? ''),
+    `Capability "${cid}" concept field contains a Red Hat product name (must stay vendor-neutral)`,
+  );
   check(
     'Pillar 6: Capabilities',
     `cap:${cid}:proof_or_not_demonstrable`,
@@ -597,6 +789,20 @@ for (const cf of capFiles) {
       'Capability hub mapping must use coverage: partial and "Covered: ... Still needed: ..." coverage_note',
     );
   }
+  const capPage = readJson(`capabilities/${cid}.json`);
+  for (const hd of capPage.hub_details ?? []) {
+    const bp = hd?.compliance_blueprint;
+    if (!bp) continue;
+    const platIds = new Set((bp.platform_capabilities ?? []).map((x) => x.id));
+    for (const a of bp.addon_capabilities ?? []) {
+      check(
+        'Pillar 2: Blueprint',
+        `cap:${cid}:hub:${hd.id}:no_overlap:${a.id}`,
+        !platIds.has(a.id),
+        `Capability ${a.id} appears in both platform_capabilities and addon_capabilities`,
+      );
+    }
+  }
 }
 
 // Zero orphan features & zero orphan gaps
@@ -613,6 +819,42 @@ for (const gf of walkYamlFiles(path.join(CONTENT_DIR, 'gaps'))) {
 // ============================================================================
 // PILLAR 7: Portfolio, Releases, Topics, Search Quality & Build/UI Hygiene
 // ============================================================================
+const PRODUCT_MENTION_ALIASES = {
+  rhacs: ['rhacs', 'acs', 'advanced cluster security', 'stackrox'],
+  acm: ['rhacm', 'acm', 'advanced cluster management'],
+  tas: ['rhtas', 'trusted artifact signer', 'sigstore', 'cosign', 'rekor', 'fulcio'],
+  tpa: ['rhtpa', 'trusted profile analyzer', 'trustify'],
+  ztwim: ['ztwim', 'spiffe', 'spire', 'zero trust workload identity'],
+  'sandboxed-containers': ['sandboxed containers?', 'kata', 'peer pods?', 'confidential containers?', 'confidential gpus?', 'coco', 'agent sandbox'],
+  'connectivity-link': ['connectivity link', 'rhcl', 'kuadrant', 'mcp gateway'],
+  oadp: ['oadp', 'velero'],
+  'compliance-operator': ['compliance operator'],
+  'file-integrity-operator': ['file integrity', 'aide'],
+  'security-profiles-operator': ['security profiles operator', 'seccomp', 'selinuxprofile'],
+  'external-secrets': ['external secrets', 'eso'],
+  'secrets-store-csi': ['secrets store csi', 'csi driver'],
+  'cert-manager': ['cert-manager'],
+  'service-mesh': ['service mesh', 'istio', 'mtls'],
+  netobserv: ['netobserv', 'network observability'],
+  'openshift-logging': ['openshift logging', 'clusterlogforwarder', 'vector'],
+  'openshift-ai': ['openshift ai', 'rhoai', 'trustyai', 'nemo guardrails?', 'openshell', 'model registry', 'kubeflow'],
+  'openshift-virtualization': ['virtualization', 'kubevirt'],
+  'openshift-pipelines': ['openshift pipelines', 'tekton'],
+  gitops: ['gitops', 'argo cd', 'argocd'],
+  keycloak: ['keycloak', 'rhbk'],
+  rhcs: ['certificate system', 'rhcs'],
+  rhda: ['dependency analytics', 'rhda'],
+  rhdh: ['developer hub', 'rhdh'],
+  'rhads-ssc': ['rhads', 'software supply chain', 'konflux', 'renovate'],
+  conforma: ['conforma'],
+  lightwell: ['lightwell'],
+  'trusted-libraries': ['trusted libraries'],
+  'hardened-images': ['hardened images'],
+  lightspeed: ['lightspeed'],
+  trustee: ['trustee', 'attestation', 'kbs'],
+  quay: ['quay', 'clair'],
+};
+
 const portfolio = readJson('portfolio.json');
 for (const prod of portfolio.products) {
   check(
@@ -625,12 +867,43 @@ for (const prod of portfolio.products) {
   check('Pillar 7: Portfolio', `product:${prod.id}:features`, (pPage.features?.length ?? 0) >= 1, 'Product has 0 features');
   check('Pillar 7: Portfolio', `product:${prod.id}:capabilities`, (pPage.capabilities?.length ?? 0) >= 1, 'Product has 0 capabilities');
   check('Pillar 7: Portfolio', `product:${prod.id}:questions`, (pPage.questions?.length ?? 0) >= 1, 'Product has 0 linked questions');
+  if (Array.isArray(pPage.tracks) && pPage.tracks.length > 1) {
+    let tracksSorted = true;
+    for (let i = 1; i < pPage.tracks.length; i++) {
+      if ((pPage.tracks[i].question_count ?? 0) > (pPage.tracks[i - 1].question_count ?? 0)) {
+        tracksSorted = false;
+        break;
+      }
+    }
+    check('Pillar 7: Portfolio', `product:${prod.id}:tracks_relevance_order`, tracksSorted, 'Product tracks are not ordered by question_count descending');
+  }
+  if (prod.id !== 'ocp' && PRODUCT_MENTION_ALIASES[prod.id]) {
+    const patterns = PRODUCT_MENTION_ALIASES[prod.id].map((t) => new RegExp(`(?:^|[^a-z0-9])${t}(?:$|[^a-z0-9])`, 'i'));
+    for (const pq of pPage.questions ?? []) {
+      const blob = `${pq.text ?? ''} ${pq.answer ?? ''}`;
+      check(
+        'Pillar 7: Product-Question Alignment',
+        `product:${prod.id}:q:${pq.id}:no_phantom_leak`,
+        patterns.some((re) => re.test(blob)),
+        `Question "${pq.id}" leaked onto product "${prod.id}" without mentioning it in text or answer`,
+      );
+    }
+  }
   if (prod.id === 'openshift-virtualization') {
     check(
       'Pillar 7: Portfolio',
       'product:openshift-virtualization:docs_not_pdf_index',
       !pPage.docs.includes('download_pdf-'),
       'OpenShift Virtualization docs link points to generic OCP PDF index',
+    );
+  }
+  if (prod.id === 'rhacs') {
+    const aiQs = (pPage.questions ?? []).filter((q) => q.track === 'ai-and-model-security' || q.id === 'software-supply-chain/sign-ai-models-too');
+    check(
+      'Pillar 7: Portfolio',
+      'product:rhacs:no_ai_model_questions',
+      aiQs.length === 0,
+      `RHACS product page leaked AI model questions: ${aiQs.map((q) => q.id).join(', ')}`,
     );
   }
   if (prod.id === 'ocp') {
@@ -642,14 +915,158 @@ for (const prod of portfolio.products) {
       `ocp/etcd-backup-restore docs_url incorrectly points to OADP: ${etcdFeat?.docs_url}`,
     );
   }
+  if (prod.id === 'trusted-libraries' || prod.id === 'lightspeed') {
+    check(
+      'Pillar 7: Portfolio',
+      `product:${prod.id}:tech_preview_in_summary`,
+      /Technology Preview/i.test(pPage.summary ?? ''),
+      `Product "${prod.id}" summary must surface Technology Preview scope explicitly`,
+    );
+  }
 }
 
-// Releases.yaml: single status: current at index 0
+// Permanent regression guards for defect classes fixed during the 54-entity 1-by-1 sweep
+const FORBIDDEN_CONTENT_PHRASES = [
+  { id: 'no_ibm_sel_acronym', re: /\bIBM SEL\b/, msg: 'Use full name "IBM Secure Execution for IBM Z and LinuxONE" instead of opaque "IBM SEL"' },
+  { id: 'no_trustee_coco_conflation', re: /\bTrustee Confidential Containers\b/i, msg: 'Use "OpenShift Sandboxed Containers (Confidential Containers)" paired with "Red Hat build of Trustee"' },
+  { id: 'no_agentless_rhacs_vm', re: /\bagentless RHACS VM\b/i, msg: 'RHACS 5.0 RHEL VM scanning uses the roxagent guest VM agent over vsock, not agentless scanning' },
+  { id: 'no_trusteeconfig_restrictive', re: /TrusteeConfig Permissive and Restrictive\b/, msg: 'TrusteeConfig spec.profileType enum is Permissive and Restricted (not Restrictive)' },
+  { id: 'no_lowercase_core_bpf', re: /`core-bpf`/, msg: 'RHACS Collector eBPF enum is uppercase CORE_BPF, not core-bpf' },
+  { id: 'no_built_into_built_in', re: /\bBuilt into built-in\b/i, msg: 'Garbled duplicated wording "Built into built-in"' },
+  { id: 'no_zero_breaking_upgrades', re: /\bZero Breaking Upgrades\b/i, msg: 'Banned absolute claim "Zero Breaking Upgrades"' },
+  { id: 'no_turnkey_supply_chain_proof', re: /\bturnkey software supply-chain proof\b/i, msg: 'Banned compliance overclaim "turnkey software supply-chain proof"' },
+  { id: 'no_quay_sboms', re: /\bQuay SBOMs\b/, msg: 'Red Hat Quay does not generate SBOMs (CI/RHACS generate SBOMs; RHTPA analyzes them)' },
+  { id: 'no_sama_level_3_defined', re: /Maturity Level 3 \(Defined\)/, msg: 'Official SAMA CSF Maturity Level 3 label is "Structured and formalized", not "Defined"' },
+  { id: 'no_dora_24h_from_detection', re: /24h[- ]from[- ]detection/i, msg: 'Reg. (EU) 2025/301 Art. 5 uses "24h from becoming aware", not "from detection"' },
+];
+for (const cf of walkYamlFiles(CONTENT_DIR)) {
+  const rel = path.relative(ROOT, cf);
+  const raw = fs.readFileSync(cf, 'utf8');
+  for (const rule of FORBIDDEN_CONTENT_PHRASES) {
+    check('Pillar 7: Regression Guards', `${rel}:${rule.id}`, !rule.re.test(raw), rule.msg);
+  }
+}
+
+// AI-security capabilities & model-provenance must map strictly to ai-governance so AI products never bleed into non-AI regulations or frameworks
+const AI_CAP_FILES = [
+  ...walkYamlFiles(path.join(CONTENT_DIR, 'capabilities', 'ai-security')),
+  path.join(CONTENT_DIR, 'capabilities', 'supply-chain', 'model-provenance.yaml'),
+];
+for (const af of AI_CAP_FILES) {
+  const rel = path.relative(ROOT, af);
+  const cap = readYaml(rel);
+  const badHubs = (cap.hubs ?? []).map((h) => h.hub).filter((h) => h !== 'ai-governance');
+  check(
+    'Pillar 7: Blueprint Anti-Contamination',
+    `${rel}:ai_governance_only`,
+    badHubs.length === 0,
+    `AI capability "${rel}" maps to non-AI hub(s) [${badHubs.join(', ')}], causing AI features to bleed into non-AI regulation/framework blueprints`,
+  );
+}
+// Compiled non-AI regulations must have zero openshift-ai or connectivity-link features in hub blueprints
+for (const region of [...new Set(catalog.regulations.map((r) => r.region))]) {
+  const regBundle = readJson(`regulations/${region}.json`);
+  for (const reg of regBundle.regulations ?? []) {
+    if (reg.id === 'eu/eu-ai-act') continue;
+    const aiFeats = [];
+    for (const hd of reg.hub_details ?? []) {
+      const bp = hd.compliance_blueprint ?? {};
+      for (const cap of [...(bp.platform_capabilities ?? []), ...(bp.addon_capabilities ?? [])]) {
+        for (const f of cap.features ?? []) {
+          if (f.product === 'openshift-ai' || f.product === 'connectivity-link') {
+            aiFeats.push(`${hd.id}:${f.id}`);
+          }
+        }
+      }
+    }
+    check(
+      'Pillar 7: Blueprint Anti-Contamination',
+      `regulation:${reg.id}:no_ai_product_bleed`,
+      aiFeats.length === 0,
+      `Non-AI regulation "${reg.id}" blueprint leaked AI features: ${aiFeats.join(', ')}`,
+    );
+  }
+}
+
+// Compliance Operator ocp4-moderate -> ocp4-high inheritance check
+const coRulesAll = readYaml('imported/compliance-operator/rules.yaml');
+for (const r of coRulesAll) {
+  if (Array.isArray(r.profiles) && r.profiles.includes('ocp4-moderate')) {
+    check(
+      'Pillar 7: Compliance Operator Rules',
+      `rule:${r.name}:ocp4_high_inheritance`,
+      r.profiles.includes('ocp4-high'),
+      `Rule "${r.name}" includes ocp4-moderate but omits inherited ocp4-high profile`,
+    );
+  }
+}
+
+// Releases.yaml: single status: current at index 0 & zero banned absolute "guarantees"
 for (const rf of walkYamlFiles(path.join(CONTENT_DIR, 'portfolio')).filter((f) => f.endsWith('releases.yaml'))) {
   const rel = path.relative(ROOT, rf);
+  const rawRel = fs.readFileSync(rf, 'utf8');
   const rData = readYaml(rel);
   const currents = (rData.releases ?? []).filter((r) => r.status === 'current');
   check('Pillar 7: Releases', `${rel}:single_current`, currents.length === 1 && rData.releases[0].status === 'current', 'releases.yaml must have exactly 1 status: current at index 0');
+  check('Pillar 7: Releases', `${rel}:no_guarantees_overclaim`, !/\bguarantees\b/i.test(rawRel), 'releases.yaml uses banned absolute word "guarantees"');
+}
+
+// Imported docs must not contain corrupted attribute substitutions, raw AsciiDoc artifacts, or RedHat typos
+for (const docFile of walkYamlFiles(path.join(IMPORTED_DIR, 'docs')).filter((f) => !f.endsWith('_sources.yaml'))) {
+  const rel = path.relative(ROOT, docFile);
+  const raw = fs.readFileSync(docFile, 'utf8');
+  check(
+    'Pillar 7: Imported Docs',
+    `${rel}:no_corrupted_text`,
+    !/About policies in OpenShift|\bRedHat\b|your OpenShift instance|from the ,|within the ,|On , the central-ocp|Before installing the ,|Release notes for -specific|\boverrided\b|\bCompliancy\b|\bfor by using\b|\bof alongside\b|Support for on |stand-alone known|\bin the documentation\b|OpenShift Scanner V4|version 3\.63, OpenShift|OpenShift 4\.9, the Operator|installing OpenShift for|Managing RBAC in OpenShift|Integrating OpenShift using|Updating to 1\.17|requires 4\.20\.1|From Red Hat Advanced Cluster Management,|Log in to your Red Hat Advanced Cluster Management\.|Managergit|[^.]\.\.(?!\.)/.test(raw),
+    'Corrupted harvested doc attribute substitution or typo detected',
+  );
+  const topics = readYaml(rel);
+  if (Array.isArray(topics)) {
+    for (const t of topics) {
+      const fields = [
+        ['title', t.title],
+        ['summary', t.summary],
+        ...(t.headings ?? []).map((h, i) => [`headings[${i}]`, h]),
+      ];
+      for (const [fName, val] of fields) {
+        if (typeof val !== 'string') continue;
+        check(
+          'Pillar 7: Imported Docs',
+          `${rel}:${t.id}:${fName}:trimmed`,
+          val === val.trim(),
+          `Untrimmed leading/trailing whitespace in ${t.id}.${fName}: "${val.slice(-40)}"`,
+        );
+        check(
+          'Pillar 7: Imported Docs',
+          `${rel}:${t.id}:${fName}:clean_adoc`,
+          val.length >= 3 &&
+            /[a-zA-Z0-9]/.test(val) &&
+            !/\s+\.|^\.\s|^\.[A-Z]|^-\s|^\| |\s\|\s|::(?:\s|$)|<<[^>]+>>|\b(?:kbd|btn|menu|pass|image|icon|footnote):|\{[a-zA-Z0-9_-]+\}|\b(?:Configure|Remove|Update) the$|^Integrate with governance$|\bUpdate Gatekeeper and the$|^gathers all defined|^availability on AWS bare metal$/.test(val),
+          `Raw AsciiDoc artifact or truncated attribute in ${t.id}.${fName}: "${val.slice(0, 80)}"`,
+        );
+        if (fName.startsWith('headings[')) {
+          check(
+            'Pillar 7: Imported Docs',
+            `${rel}:${t.id}:${fName}:not_body_sentence`,
+            !/:$/.test(val) && !/^Do not modify the default SCCs\./.test(val),
+            `Admonition/example body sentence leaked into ${t.id}.${fName}: "${val.slice(0, 80)}"`,
+          );
+        }
+      }
+    }
+  }
+}
+
+// Zero doubled "Read this if: Read this ..." in compiled resources
+const resourcesPage = readJson('resources.json');
+for (const r of resourcesPage.resources ?? []) {
+  check(
+    'Pillar 7: Resources',
+    `resource:${r.id}:no_doubled_read_this_if`,
+    !/^read this\b/i.test((r.read_this_if ?? '').trim()),
+    `Resource "${r.id}" read_this_if starts with "Read this..." (UI already prefixes "Read this if:")`,
+  );
 }
 
 // Zero hollow topics
@@ -670,9 +1087,29 @@ function sumDir(dir) {
 sumDir(DATA_DIR);
 check('Pillar 7: Build', 'data_size_under_30mb', totalBytes < 30 * 1024 * 1024, `site/public/data is ${(totalBytes / 1024 / 1024).toFixed(2)} MB (limit 30 MB)`);
 
-// Zero owner rendered in NodeMetaBar.tsx
-const metaBarSrc = fs.readFileSync(path.join(ROOT, 'site', 'src', 'components', 'NodeMetaBar.tsx'), 'utf8');
-check('Pillar 7: UI', 'no_owner_rendered', !/\{owner\}/.test(metaBarSrc), 'NodeMetaBar.tsx appears to render owner in the UI');
+// RSS feed must emit site URLs (never raw github.com repo links) and valid RSS 2.0 non-permalink guids
+const rssPath = path.join(DATA_DIR, 'rss.xml');
+if (fs.existsSync(rssPath)) {
+  const rssText = fs.readFileSync(rssPath, 'utf8');
+  check('Pillar 7: Build', 'rss_no_github_repo_links', !/<link>https?:\/\/github\.com\/[^<]+#\/news\//.test(rssText), 'rss.xml emits broken github.com repository URLs instead of hosted SPA URLs');
+  check('Pillar 7: Build', 'rss_valid_guid_attr', !/<guid>[^<]+<\/guid>/.test(rssText), 'rss.xml emits non-URL <guid> without isPermaLink="false"');
+}
+
+// Zero owner references anywhere in UI source (excluding generated schema types)
+function walkTsFiles(dir) {
+  const out = [];
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, ent.name);
+    if (ent.isDirectory()) out.push(...walkTsFiles(p));
+    else if (/\.(ts|tsx)$/.test(ent.name) && !p.endsWith(`${path.sep}types${path.sep}generated.ts`)) out.push(p);
+  }
+  return out;
+}
+for (const uiFile of walkTsFiles(path.join(ROOT, 'site', 'src'))) {
+  const rel = path.relative(ROOT, uiFile);
+  const src = fs.readFileSync(uiFile, 'utf8');
+  check('Pillar 7: UI', `${rel}:no_owner_in_ui`, !/\bowner\b/.test(src), `UI source file "${rel}" references "owner"`);
+}
 
 // Golden MiniSearch ranking assertions (exact SearchPage.tsx tokenizer + boost)
 const rawIdx = readJson('search-index.json');

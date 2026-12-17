@@ -14,9 +14,7 @@ import {
   DescriptionListGroup,
   DescriptionListTerm,
   EmptyState,
-  EmptyStateActions,
   EmptyStateBody,
-  EmptyStateFooter,
   ExpandableSection,
   Flex,
   FlexItem,
@@ -46,7 +44,7 @@ import { BackNavBar } from '../components/BackNavBar';
 import { DemoViewer } from '../components/DemoViewer';
 import { MarkdownText } from '../components/MarkdownText';
 import { NodeMetaBar } from '../components/NodeMetaBar';
-import { ProductBreakdown } from '../components/ProductBreakdown';
+import { ProductBreakdown, type ModularFeature } from '../components/ProductBreakdown';
 import { SolutionLayersCard, type SolutionLayers } from '../components/SolutionLayersCard';
 import { useApp } from '../lib/context';
 import { loadTrackPage } from '../lib/data';
@@ -72,13 +70,14 @@ export function TrackPage() {
   const [track, setTrack] = useState<BuiltTrackPage | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [activeTabByQ, setActiveTabByQ] = useState<Record<string, number>>({});
   const [difficultyFilter, setDifficultyFilter] = useState<string>('');
   const [qaFilter, setQaFilter] = useState<string>('');
   const [excludedProducts, setExcludedProducts] = useState<Set<string>>(() => new Set());
   const [showAllRoles, setShowAllRoles] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [showDetailsByQ, setShowDetailsByQ] = useState<Record<string, boolean>>({});
+  const [showDemosByQ, setShowDemosByQ] = useState<Record<string, boolean>>({});
+  const [showComplianceByQ, setShowComplianceByQ] = useState<Record<string, boolean>>({});
   const [showExcludedQuestions, setShowExcludedQuestions] = useState(false);
 
   const expandedSlug = searchParams.get('q') ?? '';
@@ -95,9 +94,10 @@ export function TrackPage() {
     setQaFilter('');
     setDifficultyFilter('');
     setExcludedProducts(new Set());
-    setActiveTabByQ({});
     setShowFilters(false);
     setShowDetailsByQ({});
+    setShowDemosByQ({});
+    setShowComplianceByQ({});
     setShowExcludedQuestions(false);
     setMainTab(searchParams.get('q') ? 2 : 0);
     loadTrackPage(trackId)
@@ -123,10 +123,6 @@ export function TrackPage() {
     () => new Map((catalog?.audiences ?? []).map((a) => [a.id, a])),
     [catalog],
   );
-  const resolutionLabels = useMemo(
-    () => new Map((catalog?.vocab.resolution ?? []).map((r) => [r.key, r.label])),
-    [catalog],
-  );
 
   if (loading) {
     return (
@@ -150,8 +146,9 @@ export function TrackPage() {
   const segObj = effectiveSeg ? catalog.segments.find((s) => s.id === effectiveSeg) : undefined;
   const visibleQuestions = filterQuestionsForSegment(track.questions, effectiveSeg);
 
-  // Collect all unique products referenced across this track for the modular Customer Stack filter
+  // Collect all unique products and features across this track
   const trackProductsMap = new Map<string, { id: string; short: string; name: string; tier: string }>();
+  const trackFeatureMap = new Map<string, ModularFeature>();
   for (const q of visibleQuestions) {
     for (const f of q.features) {
       if (!trackProductsMap.has(f.product)) {
@@ -162,12 +159,21 @@ export function TrackPage() {
           tier: f.product_tier ?? 'add-on-product',
         });
       }
+      if (!trackFeatureMap.has(f.id)) {
+        trackFeatureMap.set(f.id, f as ModularFeature);
+      }
     }
   }
-  const tierRank: Record<string, number> = { 'core-platform': 0, 'included-operator': 1, 'add-on-product': 2, 'partner-ecosystem': 3 };
+  const tierRank: Record<string, number> = {
+    'core-platform': 0,
+    'included-operator': 1,
+    'add-on-product': 2,
+    'partner-ecosystem': 3,
+  };
   const trackProducts = [...trackProductsMap.values()].sort(
     (a, b) => (tierRank[a.tier] ?? 9) - (tierRank[b.tier] ?? 9) || a.short.localeCompare(b.short),
   );
+  const allTrackFeatures = [...trackFeatureMap.values()];
   const addonProductIds = trackProducts
     .filter((p) => p.tier === 'add-on-product' || p.tier === 'partner-ecosystem')
     .map((p) => p.id);
@@ -190,6 +196,7 @@ export function TrackPage() {
   const setIncludedOnlyStack = () => {
     setExcludedProducts(new Set(addonProductIds));
   };
+
   const keywordMatchedQuestions = visibleQuestions.filter((q) => {
     if (difficultyFilter && (q.difficulty ?? 'basic') !== difficultyFilter) return false;
     const kw = qaFilter.trim().toLowerCase();
@@ -209,15 +216,11 @@ export function TrackPage() {
   );
   const questionById = new Map(track.questions.map((q) => [q.id, q]));
   const questionBySlug = new Map(track.questions.map((q) => [q.slug, q]));
-  // Always display all applicable regulations across all regions (no confusing region dropdown filter)
   const applicableRegulations = filterRegulations(track.regulations, effectiveSeg, '');
   const trackSegmentNote = effectiveSeg ? track.segment_notes?.[effectiveSeg] : undefined;
   const isTrackReady = learnedTracks.includes(track.id);
-
-  // Show ONLY labs explicitly curated for this track (never dump unrelated transitive capability labs!)
   const goDeeperLabs = filterLabsForAudiences(track.labs, filters.audiences);
 
-  // Collect all unique demos across this track
   const allDemosMap = new Map<string, BuiltTrackPage['questions'][number]['demos'][number]>();
   for (const q of visibleQuestions) {
     for (const d of filterDemosForAudiences(q.demos, filters.audiences, audienceMap)) {
@@ -226,19 +229,8 @@ export function TrackPage() {
   }
   const allTrackDemos = [...allDemosMap.values()];
 
-  // Collect all unique controls across this track
-  const allControlsMap = new Map<string, BuiltTrackPage['questions'][number]['controls'][number]>();
-  for (const q of visibleQuestions) {
-    for (const c of q.controls) {
-      if (!allControlsMap.has(c.id)) allControlsMap.set(c.id, c);
-    }
-  }
-  const allTrackControls = [...allControlsMap.values()];
+  const activeAdvancedFilterCount = (difficultyFilter ? 1 : 0) + excludedProducts.size;
 
-  const activeFilterCount =
-    (difficultyFilter ? 1 : 0) + filters.audiences.length + excludedProducts.size;
-
-  // Track-level 4-layer synthesis from capabilities used in visible questions (respects Customer Stack!)
   const trackLayers: SolutionLayers = {};
   const layerCollectors: Record<keyof SolutionLayers, Set<string>> = {
     process: new Set(),
@@ -247,7 +239,7 @@ export function TrackPage() {
     products: new Set(),
     partners: new Set(),
   };
-  for (const q of matchingStackQuestions) {
+  for (const q of visibleQuestions) {
     for (const cap of q.capability_details) {
       const sl = (cap as { solution_layers?: SolutionLayers }).solution_layers;
       if (!sl) continue;
@@ -268,11 +260,18 @@ export function TrackPage() {
     setSearchParams(next, { replace: true });
   };
 
-  // Collect all gaps (track + capabilities)
   const allGapsMap = new Map<string, BuiltTrackPage['gaps'][number]>();
   for (const g of track.gaps) allGapsMap.set(g.id, g);
   for (const q of visibleQuestions) for (const g of q.gaps) allGapsMap.set(g.id, g);
   const allGaps = [...allGapsMap.values()];
+
+  const orderedTracks = [...catalog.tracks].sort((a, b) => a.order - b.order);
+  const currentTrackIdx = orderedTracks.findIndex((t) => t.id === track.id);
+  const prevTrack = currentTrackIdx > 0 ? orderedTracks[currentTrackIdx - 1] : undefined;
+  const nextTrack =
+    currentTrackIdx >= 0 && currentTrackIdx < orderedTracks.length - 1
+      ? orderedTracks[currentTrackIdx + 1]
+      : undefined;
 
   const groupRank: Record<string, number> = { executive: 0, manager: 1, practitioner: 2 };
   const orderedAudiences = [...catalog.audiences].sort(
@@ -305,7 +304,6 @@ export function TrackPage() {
                   </Content>
                   <NodeMetaBar
                     file={track.file}
-                    owner={track.owner}
                     status={track.status}
                     reviewed={track.reviewed}
                     stale={track.stale}
@@ -338,38 +336,33 @@ export function TrackPage() {
 
             {segObj && (
               <StackItem>
-                <Alert isInline variant="custom" title={segObj.name}>
+                <div className="spk-callout">
                   <Stack hasGutter>
-                    {trackSegmentNote && (
-                      <StackItem>
-                        <MarkdownText text={trackSegmentNote} />
-                      </StackItem>
-                    )}
+                    <StackItem>
+                      <strong>{segObj.name}</strong>
+                      {trackSegmentNote && (
+                        <div className="spk-prose" style={{ marginTop: '4px' }}>
+                          <MarkdownText text={trackSegmentNote} />
+                        </div>
+                      )}
+                    </StackItem>
                     {applicableRegulations.length > 0 && (
                       <StackItem>
-                        <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
-                          <FlexItem>
-                            <strong>{strings.trackPage.segmentRegulations}:</strong>
-                          </FlexItem>
-                          <FlexItem>
-                            <LabelGroup numLabels={10}>
-                              {applicableRegulations.map((r) => (
-                                <Label
-                                  key={r.id}
-                                  color="blue"
-                                  isCompact
-                                  onClick={() => navigate(buildHref(`/regulation/${r.region}/${r.id.split('/')[1]}`))}
-                                >
-                                  {r.region.toUpperCase()} · {r.aliases?.[0] ?? r.name}
-                                </Label>
-                              ))}
-                            </LabelGroup>
-                          </FlexItem>
-                        </Flex>
+                        <div style={{ fontSize: 'var(--pf-t--global--font--size--sm)' }}>
+                          <strong>{strings.trackPage.segmentRegulations}:</strong>{' '}
+                          {applicableRegulations.map((r, idx) => (
+                            <span key={r.id}>
+                              {idx > 0 ? ' · ' : ''}
+                              <Link to={buildHref(`/regulation/${r.region}/${r.id.split('/')[1]}`)}>
+                                {r.aliases?.[0] ?? r.name}
+                              </Link>
+                            </span>
+                          ))}
+                        </div>
                       </StackItem>
                     )}
                   </Stack>
-                </Alert>
+                </div>
               </StackItem>
             )}
 
@@ -385,20 +378,20 @@ export function TrackPage() {
                   title={<TabTitleText>{strings.trackTabs.learn}</TabTitleText>}
                 />
                 <Tab
-                  eventKey={1}
-                  tabContentId="track-workspace-panel-1"
-                  title={
-                    <TabTitleText>
-                      {strings.trackTabs.pitch} ({(track.objections?.length ?? 0) + (track.discovery?.length ?? 0)})
-                    </TabTitleText>
-                  }
-                />
-                <Tab
                   eventKey={2}
                   tabContentId="track-workspace-panel-2"
                   title={
                     <TabTitleText>
                       {strings.trackTabs.qa} ({matchingStackQuestions.length})
+                    </TabTitleText>
+                  }
+                />
+                <Tab
+                  eventKey={1}
+                  tabContentId="track-workspace-panel-1"
+                  title={
+                    <TabTitleText>
+                      {strings.trackTabs.pitch} ({(track.objections?.length ?? 0) + (track.discovery?.length ?? 0)})
                     </TabTitleText>
                   }
                 />
@@ -421,59 +414,100 @@ export function TrackPage() {
         <div className="spk-container">
           <Sidebar hasGutter isPanelRight>
             <SidebarContent>
-              {/* TAB 0: 1. Learn the basics */}
+              {/* TAB 0: 1. Learn the basics — Fluid learning arc: Why/Pain/Risk -> Concept -> 4-Layer Approach -> Portfolio (last) */}
               <div id="track-workspace-panel-0" role="tabpanel" hidden={mainTab !== 0}>
-                {mainTab === 0 && (
+                {mainTab === 0 && (() => {
+                  let ch = 0;
+                  const whyCh = track.story ? ++ch : 0;
+                  const conceptCh = ++ch;
+                  const layersCh = Object.keys(trackLayers).length > 0 ? ++ch : 0;
+                  const portfolioCh = allTrackFeatures.length > 0 ? ++ch : 0;
+                  return (
                   <Stack hasGutter>
+                    {/* Chapter 1: Why this matters — The pain & risk FIRST */}
+                    {track.story && (
+                      <StackItem>
+                        <div className="spk-why-box">
+                          <div className="spk-step-label">
+                            {strings.trackPage.whyChapterLabel.replace(/^\d+\s*·/, `${whyCh} ·`)}
+                          </div>
+                          <p className="spk-prose" style={{ margin: '0 0 var(--pf-t--global--spacer--sm) 0', fontSize: 'var(--pf-t--global--font--size--md)' }}>
+                            <strong>{track.story.headline}</strong>
+                          </p>
+                          <DescriptionList isCompact orientation={{ md: 'horizontal' }} horizontalTermWidthModifier={{ md: '20ch' }}>
+                            <DescriptionListGroup>
+                              <DescriptionListTerm>{strings.prepSheet.storyToday}</DescriptionListTerm>
+                              <DescriptionListDescription>
+                                <span className="spk-prose">{track.story.today}</span>
+                              </DescriptionListDescription>
+                            </DescriptionListGroup>
+                            <DescriptionListGroup>
+                              <DescriptionListTerm>{strings.prepSheet.storyIfNothingChanges}</DescriptionListTerm>
+                              <DescriptionListDescription>
+                                <span className="spk-prose">{track.story.if_nothing_changes}</span>
+                              </DescriptionListDescription>
+                            </DescriptionListGroup>
+                          </DescriptionList>
+                        </div>
+                      </StackItem>
+                    )}
+
+                    {/* Chapter 2: Understand the concept in plain English (zero product jargon) */}
                     <StackItem>
                       <Card>
-                        <CardTitle>
-                          {strings.trackPage.primerHeading}{' '}
-                          <Label isCompact variant="outline">
-                            {track.primer_minutes} {strings.common.readTimeSuffix}
-                          </Label>
-                        </CardTitle>
                         <CardBody>
-                          <MarkdownText text={track.primer} />
+                          <Stack hasGutter>
+                            <StackItem>
+                              <div className="spk-step-label">
+                                {strings.trackPage.conceptChapterLabel.replace(/^\d+\s*·/, `${conceptCh} ·`)} · {track.primer_minutes} {strings.common.readTimeSuffix}
+                              </div>
+                              <div className="spk-prose">
+                                <MarkdownText text={track.primer} />
+                              </div>
+                            </StackItem>
+                            {track.story?.after && (
+                              <StackItem>
+                                <div className="spk-callout spk-prose">
+                                  <strong>{strings.prepSheet.storyAfter}:</strong> {track.story.after}
+                                </div>
+                              </StackItem>
+                            )}
+                          </Stack>
                         </CardBody>
                       </Card>
                     </StackItem>
 
+                    {/* Chapter 3: How to solve it step-by-step (4-layer approach) */}
                     {Object.keys(trackLayers).length > 0 && (
                       <StackItem>
+                        <div className="spk-step-label">
+                          {strings.trackPage.layersChapterLabel.replace(/^\d+\s*·/, `${layersCh} ·`)}
+                        </div>
                         <SolutionLayersCard layers={trackLayers} compact={false} />
                       </StackItem>
                     )}
 
-                    {trackProducts.length > 0 && (
+                    {/* Chapter 4: How Red Hat helps (Technology LAST — plain English) */}
+                    {allTrackFeatures.length > 0 && (
                       <StackItem>
-                        <Card isCompact>
-                          <CardTitle>{strings.trackPage.focusStackHeading}</CardTitle>
+                        <div className="spk-step-label">
+                          {strings.trackPage.portfolioChapterLabel.replace(/^\d+\s*·/, `${portfolioCh} ·`)}
+                        </div>
+                        <Card>
                           <CardBody>
                             <Stack hasGutter>
                               <StackItem>
-                                <small style={{ color: 'var(--pf-t--global--text--color--subtle)' }}>
+                                <p className="spk-prose" style={{ margin: 0, fontSize: 'var(--pf-t--global--font--size--sm)', color: 'var(--pf-t--global--text--color--subtle)' }}>
                                   {strings.trackPage.focusStackSubtitle}
-                                </small>
+                                </p>
                               </StackItem>
                               <StackItem>
-                                <LabelGroup numLabels={12}>
-                                  {trackProducts.map((p) => (
-                                    <Label
-                                      key={p.id}
-                                      color={
-                                        p.tier === 'core-platform'
-                                          ? 'blue'
-                                          : p.tier === 'included-operator'
-                                            ? 'green'
-                                            : 'orange'
-                                      }
-                                      onClick={() => navigate(buildHref(`/product/${p.id}`))}
-                                    >
-                                      {p.short}
-                                    </Label>
-                                  ))}
-                                </LabelGroup>
+                                <ProductBreakdown
+                                  features={allTrackFeatures}
+                                  excludedProducts={excludedProducts}
+                                  heading={strings.trackPage.focusStackHeading}
+                                  compactOverview
+                                />
                               </StackItem>
                             </Stack>
                           </CardBody>
@@ -481,88 +515,102 @@ export function TrackPage() {
                       </StackItem>
                     )}
 
+                    {allGaps.length > 0 && (
+                      <StackItem>
+                        <Card isCompact>
+                          <CardTitle>{strings.trackPage.gapsHeading}</CardTitle>
+                          <CardBody>
+                            <div className="spk-flat-list">
+                              {allGaps.map((g) => (
+                                <div key={g.id} className="spk-product-entry spk-prose">
+                                  <strong>{g.name}:</strong> {g.statement}
+                                  {g.mitigation && (
+                                    <div style={{ marginTop: '4px', fontSize: 'var(--pf-t--global--font--size--sm)', color: 'var(--pf-t--global--text--color--subtle)' }}>
+                                      <strong>{strings.blocks.mitigation}:</strong> {g.mitigation}
+                                    </div>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          </CardBody>
+                        </Card>
+                      </StackItem>
+                    )}
+
+                    {/* Fluid learning progression bar */}
                     <StackItem>
-                      <Flex spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
-                        <FlexItem>
-                          <Button variant="primary" onClick={() => setMainTab(1)}>
-                            {strings.trackTabs.pitch} →
-                          </Button>
-                        </FlexItem>
-                        <FlexItem>
-                          <Button variant="secondary" onClick={() => setMainTab(2)}>
-                            {strings.trackTabs.qa} ({matchingStackQuestions.length}) →
-                          </Button>
-                        </FlexItem>
-                      </Flex>
+                      <div className="spk-learn-nav spk-no-print">
+                        <div>
+                          {prevTrack && (
+                            <Button
+                              variant="link"
+                              isInline
+                              component={(props) => <Link {...props} to={buildHref(`/track/${prevTrack.id}`)} />}
+                            >
+                              ← {strings.trackPage.previousTrack}: {prevTrack.name}
+                            </Button>
+                          )}
+                        </div>
+                        <Flex spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
+                          <FlexItem>
+                            <Button variant="primary" onClick={() => setMainTab(2)}>
+                              {strings.trackTabs.qa} ({matchingStackQuestions.length}) →
+                            </Button>
+                          </FlexItem>
+                          <FlexItem>
+                            <Button variant="secondary" onClick={() => setMainTab(1)}>
+                              {strings.trackTabs.pitch}
+                            </Button>
+                          </FlexItem>
+                          {nextTrack && (
+                            <FlexItem>
+                              <Button
+                                variant="link"
+                                isInline
+                                component={(props) => <Link {...props} to={buildHref(`/track/${nextTrack.id}`)} />}
+                              >
+                                {strings.trackPage.nextTrack}: {nextTrack.name} →
+                              </Button>
+                            </FlexItem>
+                          )}
+                        </Flex>
+                      </div>
                     </StackItem>
                   </Stack>
-                )}
+                  );
+                })()}
               </div>
 
-              {/* TAB 1: 2. Pitch & objections */}
+              {/* TAB 1: 2. Pitch & objections — Flattened, zero nested cards */}
               <div id="track-workspace-panel-1" role="tabpanel" hidden={mainTab !== 1}>
                 {mainTab === 1 && (
                   <Stack hasGutter>
-                    {track.story && (
-                      <StackItem>
-                        <Card>
-                          <CardTitle>{strings.prepSheet.storyHeading}</CardTitle>
-                          <CardBody>
-                            <Stack hasGutter>
-                              <StackItem>
-                                <div className="spk-callout">
-                                  <strong>{track.story.headline}</strong>
-                                </div>
-                              </StackItem>
-                              <StackItem>
-                                <DescriptionList isCompact isHorizontal>
-                                  <DescriptionListGroup>
-                                    <DescriptionListTerm>{strings.prepSheet.storyToday}</DescriptionListTerm>
-                                    <DescriptionListDescription>{track.story.today}</DescriptionListDescription>
-                                  </DescriptionListGroup>
-                                  <DescriptionListGroup>
-                                    <DescriptionListTerm>{strings.prepSheet.storyIfNothingChanges}</DescriptionListTerm>
-                                    <DescriptionListDescription>{track.story.if_nothing_changes}</DescriptionListDescription>
-                                  </DescriptionListGroup>
-                                  <DescriptionListGroup>
-                                    <DescriptionListTerm>{strings.prepSheet.storyAfter}</DescriptionListTerm>
-                                    <DescriptionListDescription>{track.story.after}</DescriptionListDescription>
-                                  </DescriptionListGroup>
-                                </DescriptionList>
-                              </StackItem>
-                            </Stack>
-                          </CardBody>
-                        </Card>
-                      </StackItem>
-                    )}
-
                     {track.discovery && track.discovery.length > 0 && (
                       <StackItem>
                         <Card>
                           <CardTitle>{strings.trackPage.discoveryHeading}</CardTitle>
                           <CardBody>
-                            <Stack hasGutter>
+                            <div className="spk-flat-list">
                               {track.discovery.map((d, idx) => (
-                                <StackItem key={idx}>
-                                  <Card isCompact>
-                                    <CardBody>
-                                      <Content>
-                                        <p>
-                                          <strong>{strings.trackPage.discoveryAsk}:</strong> {d.ask}
-                                        </p>
-                                        <p>
-                                          <strong>{strings.trackPage.discoveryListenFor}:</strong> {d.listen_for}
-                                        </p>
-                                      </Content>
-                                      <LabelGroup categoryName={strings.trackPage.discoveryLeadsTo} numLabels={6}>
-                                        {d.leads_to.map((qid) => {
-                                          const [tSlug, qSlug] = qid.split('/');
-                                          const targetQ = questionById.get(qid) ?? questionBySlug.get(qSlug ?? '');
-                                          return (
-                                            <Label
-                                              key={qid}
-                                              isCompact
-                                              color="blue"
+                                <div key={idx} className="spk-flat-item">
+                                  <p className="spk-prose" style={{ margin: '0 0 6px 0' }}>
+                                    <strong>{strings.trackPage.discoveryAsk}:</strong> {d.ask}
+                                  </p>
+                                  <p className="spk-prose" style={{ margin: '0 0 6px 0', color: 'var(--pf-t--global--text--color--subtle)', fontSize: 'var(--pf-t--global--font--size--sm)' }}>
+                                    <strong>{strings.trackPage.discoveryListenFor}:</strong> {d.listen_for}
+                                  </p>
+                                  {d.leads_to.length > 0 && (
+                                    <div style={{ fontSize: 'var(--pf-t--global--font--size--sm)' }}>
+                                      <strong>{strings.trackPage.discoveryLeadsTo}:</strong>{' '}
+                                      {d.leads_to.map((qid, qIdx) => {
+                                        const [tSlug, qSlug] = qid.split('/');
+                                        const targetQ = questionById.get(qid) ?? questionBySlug.get(qSlug ?? '');
+                                        return (
+                                          <span key={qid}>
+                                            {qIdx > 0 ? ' · ' : ''}
+                                            <Button
+                                              variant="link"
+                                              isInline
                                               onClick={() => {
                                                 if (tSlug === track.id && qSlug) {
                                                   setMainTab(2);
@@ -575,15 +623,15 @@ export function TrackPage() {
                                               }}
                                             >
                                               {targetQ ? `${targetQ.text} →` : qSlug}
-                                            </Label>
-                                          );
-                                        })}
-                                      </LabelGroup>
-                                    </CardBody>
-                                  </Card>
-                                </StackItem>
+                                            </Button>
+                                          </span>
+                                        );
+                                      })}
+                                    </div>
+                                  )}
+                                </div>
                               ))}
-                            </Stack>
+                            </div>
                           </CardBody>
                         </Card>
                       </StackItem>
@@ -594,42 +642,18 @@ export function TrackPage() {
                         <Card>
                           <CardTitle>{strings.trackPage.objectionsHeading}</CardTitle>
                           <CardBody>
-                            <Stack hasGutter>
+                            <div className="spk-flat-list">
                               {track.objections.map((obj, idx) => (
-                                <StackItem key={idx}>
-                                  <Card isCompact>
-                                    <CardTitle>&ldquo;{obj.they_say}&rdquo;</CardTitle>
-                                    <CardBody>
-                                      <div className="spk-callout">
-                                        <strong>{strings.trackPage.objectionsReply}:</strong> {obj.reply}
-                                      </div>
-                                    </CardBody>
-                                  </Card>
-                                </StackItem>
+                                <div key={idx} className="spk-flat-item">
+                                  <p className="spk-prose" style={{ margin: '0 0 6px 0' }}>
+                                    <strong>&ldquo;{obj.they_say}&rdquo;</strong>
+                                  </p>
+                                  <p className="spk-prose" style={{ margin: 0, color: 'var(--pf-t--global--text--color--subtle)' }}>
+                                    {obj.reply}
+                                  </p>
+                                </div>
                               ))}
-                            </Stack>
-                          </CardBody>
-                        </Card>
-                      </StackItem>
-                    )}
-
-                    {allGaps.length > 0 && (
-                      <StackItem>
-                        <Card>
-                          <CardTitle>{strings.trackPage.gapsHeading}</CardTitle>
-                          <CardBody>
-                            <List>
-                              {allGaps.map((g) => (
-                                <ListItem key={g.id}>
-                                  <strong>{g.name}:</strong> {g.statement}
-                                  {g.mitigation && (
-                                    <div>
-                                      <em>{strings.blocks.mitigation}:</em> {g.mitigation}
-                                    </div>
-                                  )}
-                                </ListItem>
-                              ))}
-                            </List>
+                            </div>
                           </CardBody>
                         </Card>
                       </StackItem>
@@ -638,11 +662,50 @@ export function TrackPage() {
                 )}
               </div>
 
-              {/* TAB 2: 3. Customer Q&A */}
+              {/* TAB 2: 3. Customer Q&A — Audience-Driven, ZERO nested sub-tabs, ZERO pill spam */}
               <div id="track-workspace-panel-2" role="tabpanel" hidden={mainTab !== 2}>
                 {mainTab === 2 && (
                   <Stack hasGutter>
-                    {/* Clean single-row Search + collapsible Customer Stack & Role filter */}
+                    {/* Inline Audience Selector — 1 click tailors all answers right on screen */}
+                    <StackItem>
+                      <div className="spk-audience-bar">
+                        <strong style={{ marginInlineEnd: '4px', fontSize: 'var(--pf-t--global--font--size--sm)' }}>
+                          {strings.trackPage.talkingTo}:
+                        </strong>
+                        <Button
+                          size="sm"
+                          variant={filters.audiences.length === 0 ? 'primary' : 'secondary'}
+                          onClick={() => setAudiences([])}
+                        >
+                          {strings.trackPage.customerStack.allRoles}
+                        </Button>
+                        {visibleAudiences.map((aud) => {
+                          const selected = filters.audiences.includes(aud.id);
+                          return (
+                            <Tooltip key={aud.id} content={`${strings.trackPage.caresAbout}: ${aud.cares_about.join(' · ')}`}>
+                              <Button
+                                id={`aud-${aud.id}`}
+                                size="sm"
+                                variant={selected ? 'primary' : 'secondary'}
+                                aria-pressed={selected}
+                                onClick={() => toggleAudience(aud.id)}
+                              >
+                                {aud.name}
+                              </Button>
+                            </Tooltip>
+                          );
+                        })}
+                        {orderedAudiences.length > 5 && (
+                          <Button size="sm" variant="link" onClick={() => setShowAllRoles((v) => !v)}>
+                            {showAllRoles
+                              ? strings.trackPage.customerStack.fewerRoles
+                              : `+ ${orderedAudiences.length - 5} ${strings.trackPage.customerStack.moreRoles}`}
+                          </Button>
+                        )}
+                      </div>
+                    </StackItem>
+
+                    {/* Clean Search + optional Stack / Difficulty filter drawer */}
                     <StackItem>
                       <Card isCompact>
                         <CardBody>
@@ -667,12 +730,12 @@ export function TrackPage() {
                                   <Button
                                     id="btn-toggle-qa-filters"
                                     size="sm"
-                                    variant={showFilters || activeFilterCount > 0 ? 'primary' : 'secondary'}
+                                    variant={showFilters || activeAdvancedFilterCount > 0 ? 'primary' : 'secondary'}
                                     aria-expanded={showFilters}
                                     onClick={() => setShowFilters((v) => !v)}
                                   >
                                     {strings.trackPage.customizeFilters}
-                                    {activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+                                    {activeAdvancedFilterCount > 0 ? ` (${activeAdvancedFilterCount})` : ''}
                                   </Button>
                                 </FlexItem>
                               </Flex>
@@ -727,80 +790,21 @@ export function TrackPage() {
                                       <LabelGroup numLabels={20}>
                                         {trackProducts.map((p) => {
                                           const isExcluded = excludedProducts.has(p.id);
-                                          const color = isExcluded
-                                            ? 'grey'
-                                            : p.tier === 'core-platform'
-                                              ? 'blue'
-                                              : p.tier === 'included-operator'
-                                                ? 'green'
-                                                : 'orange';
                                           return (
                                             <Label
                                               key={p.id}
                                               isCompact
-                                              color={color}
+                                              color={isExcluded ? 'grey' : 'blue'}
                                               variant={isExcluded ? 'outline' : 'filled'}
                                               onClick={() => toggleExcludedProduct(p.id)}
                                             >
-                                              {isExcluded ? `✕ ${p.short}` : `✓ ${p.short}`}
+                                              {isExcluded ? `✕ ${p.name}` : `✓ ${p.name}`}
                                             </Label>
                                           );
                                         })}
                                       </LabelGroup>
                                     </StackItem>
                                   )}
-
-                                  <StackItem>
-                                    <Flex
-                                      alignItems={{ default: 'alignItemsCenter' }}
-                                      flexWrap={{ default: 'wrap' }}
-                                      spaceItems={{ default: 'spaceItemsXs' }}
-                                    >
-                                      <FlexItem style={{ marginInlineEnd: 'var(--pf-t--global--spacer--xs)' }}>
-                                        <strong>{strings.trackPage.talkingTo}:</strong>
-                                      </FlexItem>
-                                      <FlexItem>
-                                        <Button
-                                          size="sm"
-                                          variant={filters.audiences.length === 0 ? 'primary' : 'secondary'}
-                                          onClick={() => setAudiences([])}
-                                        >
-                                          {strings.trackPage.customerStack.allRoles}
-                                        </Button>
-                                      </FlexItem>
-                                      {visibleAudiences.map((aud) => {
-                                        const selected = filters.audiences.includes(aud.id);
-                                        return (
-                                          <FlexItem key={aud.id}>
-                                            <Tooltip content={`${strings.trackPage.caresAbout}: ${aud.cares_about.join(' · ')}`}>
-                                              <Button
-                                                id={`aud-${aud.id}`}
-                                                size="sm"
-                                                variant={selected ? 'primary' : 'secondary'}
-                                                aria-pressed={selected}
-                                                onClick={() => toggleAudience(aud.id)}
-                                              >
-                                                {aud.name}
-                                              </Button>
-                                            </Tooltip>
-                                          </FlexItem>
-                                        );
-                                      })}
-                                      {orderedAudiences.length > 5 && (
-                                        <FlexItem>
-                                          <Button
-                                            size="sm"
-                                            variant="link"
-                                            onClick={() => setShowAllRoles((v) => !v)}
-                                          >
-                                            {showAllRoles
-                                              ? strings.trackPage.customerStack.fewerRoles
-                                              : `+ ${orderedAudiences.length - 5} ${strings.trackPage.customerStack.moreRoles}`}
-                                          </Button>
-                                        </FlexItem>
-                                      )}
-                                    </Flex>
-                                  </StackItem>
 
                                   <StackItem>
                                     <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
@@ -838,7 +842,6 @@ export function TrackPage() {
                         <Accordion asDefinitionList={false} isBordered displaySize="lg">
                           {matchingStackQuestions.map((q) => {
                             const isExpanded = expandedSlug === q.slug;
-                            const activeTab = activeTabByQ[q.slug] ?? 0;
                             const audienceBlocks = resolveAudienceBlocks(q, filters.audiences, audienceMap);
                             const demos = filterDemosForAudiences(q.demos, filters.audiences, audienceMap);
                             const qSegNote = effectiveSeg ? q.segment_notes?.[effectiveSeg] : undefined;
@@ -853,13 +856,12 @@ export function TrackPage() {
                               }
                             }
 
-                            const activeProds = [
-                              ...new Map(
-                                q.features
-                                  .filter((f) => !excludedProducts.has(f.product))
-                                  .map((f) => [f.product, f]),
-                              ).values(),
-                            ];
+                            // Group mapped controls cleanly by framework name
+                            const ctrlsByFw = new Map<string, typeof q.controls>();
+                            for (const c of q.controls) {
+                              if (!ctrlsByFw.has(c.framework_name)) ctrlsByFw.set(c.framework_name, []);
+                              ctrlsByFw.get(c.framework_name)!.push(c);
+                            }
 
                             return (
                               <AccordionItem key={q.id} isExpanded={isExpanded}>
@@ -867,251 +869,219 @@ export function TrackPage() {
                                   id={`q-toggle-${q.slug}`}
                                   onClick={() => toggleQuestion(q.slug)}
                                 >
-                                  <Flex
-                                    justifyContent={{ default: 'justifyContentSpaceBetween' }}
-                                    alignItems={{ default: 'alignItemsCenter' }}
-                                    flexWrap={{ default: 'wrap' }}
-                                    spaceItems={{ default: 'spaceItemsSm' }}
-                                  >
-                                    <FlexItem className="spk-qa-toggle-title">{q.text}</FlexItem>
-                                    {activeProds.length > 0 && (
-                                      <FlexItem>
-                                        <Flex spaceItems={{ default: 'spaceItemsXs' }} flexWrap={{ default: 'wrap' }} alignItems={{ default: 'alignItemsCenter' }}>
-                                          {activeProds.map((fp) => (
-                                            <FlexItem key={fp.product}>
-                                              <Label
-                                                isCompact
-                                                color={
-                                                  fp.product_tier === 'core-platform'
-                                                    ? 'blue'
-                                                    : fp.product_tier === 'included-operator'
-                                                      ? 'green'
-                                                      : 'orange'
-                                                }
-                                              >
-                                                {fp.product_short}
-                                              </Label>
-                                            </FlexItem>
-                                          ))}
-                                        </Flex>
-                                      </FlexItem>
-                                    )}
-                                  </Flex>
+                                  <span className="spk-qa-toggle-title">{q.text}</span>
                                 </AccordionToggle>
                                 <AccordionContent id={`q-content-${q.slug}`}>
-                                  {isExpanded && (
+                                  {isExpanded && (() => {
+                                    const primaryCap = q.capability_details[0];
+                                    const coreConcept = primaryCap?.concept?.trim();
+                                    const coreRisk = primaryCap?.outcomes?.risk?.trim();
+                                    return (
                                     <Stack hasGutter>
-                                      {q.say_it_like_this && (
+                                      {/* 1. WHY THIS QUESTION EXISTS — The pain & risk FIRST (never product-driven!) */}
+                                      {(q.why_they_ask || coreConcept || coreRisk) && (
                                         <StackItem>
-                                          <div className="spk-callout">
-                                            <strong>{strings.trackPage.sayItLikeThis}:</strong> {q.say_it_like_this}
+                                          <div className="spk-why-box">
+                                            <div className="spk-step-label">{strings.trackPage.qaWhyLabel}</div>
+                                            {q.why_they_ask && (
+                                              <p className="spk-prose" style={{ margin: '0 0 6px 0' }}>
+                                                <strong>{strings.trackPage.qaPainLabel}:</strong> {q.why_they_ask}
+                                              </p>
+                                            )}
+                                            {coreConcept && (
+                                              <p className="spk-prose" style={{ margin: coreRisk ? '0 0 6px 0' : 0, color: 'var(--pf-t--global--text--color--subtle)', fontSize: 'var(--pf-t--global--font--size--sm)' }}>
+                                                <strong>{strings.trackPage.qaRiskLabel}:</strong> {coreConcept}
+                                              </p>
+                                            )}
+                                            {coreRisk && (
+                                              <p className="spk-prose" style={{ margin: 0, color: 'var(--pf-t--global--text--color--subtle)', fontSize: 'var(--pf-t--global--font--size--sm)' }}>
+                                                <strong>{strings.trackPage.outcomes.risk}:</strong> {coreRisk}
+                                              </p>
+                                            )}
                                           </div>
                                         </StackItem>
                                       )}
 
+                                      {/* 2. HOW TO ADDRESS IT — Plain-English story + Audience framing */}
                                       <StackItem>
-                                        <Tabs
-                                          activeKey={activeTab}
-                                          onSelect={(_e, key) =>
-                                            setActiveTabByQ((prev) => ({ ...prev, [q.slug]: Number(key) }))
-                                          }
-                                          aria-label={q.text}
-                                        >
-                                          <Tab
-                                            eventKey={0}
-                                            title={<TabTitleText>{strings.trackPage.tabs.answer}</TabTitleText>}
-                                          >
-                                            <Stack hasGutter style={{ paddingTop: 'var(--pf-t--global--spacer--md)' }}>
-                                              <StackItem>
-                                                <MarkdownText text={q.answer} />
-                                              </StackItem>
-                                              {q.features.length > 0 && (
-                                                <StackItem>
-                                                  <ProductBreakdown features={q.features} excludedProducts={excludedProducts} />
-                                                </StackItem>
-                                              )}
-                                              {qSegNote && segObj && (
-                                                <StackItem>
-                                                  <Alert isInline variant="info" title={segObj.name}>
-                                                    <MarkdownText text={qSegNote} />
-                                                  </Alert>
-                                                </StackItem>
-                                              )}
-                                              {(Object.keys(qLayers).length > 0 || q.why_they_ask) && (
-                                                <StackItem>
-                                                  <ExpandableSection
-                                                    toggleText={strings.trackPage.detailsToggle}
-                                                    isExpanded={Boolean(showDetailsByQ[q.slug])}
-                                                    onToggle={(_e, expanded) =>
-                                                      setShowDetailsByQ((prev) => ({ ...prev, [q.slug]: expanded }))
-                                                    }
-                                                  >
-                                                    <Stack hasGutter style={{ marginTop: 'var(--pf-t--global--spacer--sm)' }}>
-                                                      {q.why_they_ask && (
-                                                        <StackItem>
-                                                          <Content>
-                                                            <p>
-                                                              <strong>{strings.trackPage.whyTheyAsk}:</strong> {q.why_they_ask}
-                                                            </p>
-                                                          </Content>
-                                                        </StackItem>
-                                                      )}
-                                                      {Object.keys(qLayers).length > 0 && (
-                                                        <StackItem>
-                                                          <SolutionLayersCard layers={qLayers} />
-                                                        </StackItem>
-                                                      )}
-                                                    </Stack>
-                                                  </ExpandableSection>
-                                                </StackItem>
-                                              )}
-                                              <StackItem>
-                                                <OptionalBlocks node={q as unknown as Record<string, unknown>} />
-                                              </StackItem>
-                                            </Stack>
-                                          </Tab>
+                                        <div className="spk-step-label">{strings.trackPage.qaHowLabel}</div>
+                                        <Stack hasGutter>
+                                          {q.say_it_like_this && (
+                                            <StackItem>
+                                              <div className="spk-callout spk-prose">
+                                                <strong>{strings.trackPage.sayItLikeThis}:</strong> {q.say_it_like_this}
+                                              </div>
+                                            </StackItem>
+                                          )}
 
-                                          <Tab
-                                            eventKey={1}
-                                            title={<TabTitleText>{strings.trackPage.tabs.audience}</TabTitleText>}
-                                          >
-                                            <Stack hasGutter style={{ paddingTop: 'var(--pf-t--global--spacer--md)' }}>
-                                              {audienceBlocks.length === 0 ? (
-                                                <StackItem>
-                                                  <Alert isInline variant="info" title={strings.trackPage.noAudienceSelected} />
-                                                </StackItem>
-                                              ) : (
-                                                audienceBlocks.map((blk) => (
+                                          {audienceBlocks.length > 0 && (
+                                            <StackItem>
+                                              <Stack hasGutter>
+                                                {audienceBlocks.map((blk) => (
                                                   <StackItem key={blk.audience.id}>
-                                                    <Card isCompact>
-                                                      <CardTitle>
-                                                        {blk.audience.name}{' '}
-                                                        <Label isCompact variant="outline">
-                                                          {strings.enums.audienceGroup[blk.audience.group]}
-                                                        </Label>
-                                                      </CardTitle>
-                                                      <CardBody>
-                                                        {blk.overrideText && <MarkdownText text={blk.overrideText} />}
-                                                        {blk.outcomes && (
-                                                          <Stack hasGutter>
-                                                            {blk.outcomes.map((o) => (
-                                                              <StackItem key={o.capabilityName}>
+                                                    <div className="spk-audience-panel">
+                                                      <div style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
+                                                        <strong>{strings.trackPage.audienceLensHeading}: {blk.audience.name}</strong>
+                                                      </div>
+                                                      {blk.overrideText && (
+                                                        <div className="spk-prose">
+                                                          <MarkdownText text={blk.overrideText} />
+                                                        </div>
+                                                      )}
+                                                      {blk.outcomes && (
+                                                        <Stack hasGutter style={{ marginTop: blk.overrideText ? 'var(--pf-t--global--spacer--sm)' : 0 }}>
+                                                          {blk.outcomes.map((o) => (
+                                                            <StackItem key={o.capabilityName}>
+                                                              <div style={{ marginBottom: '4px', fontSize: 'var(--pf-t--global--font--size--sm)' }}>
                                                                 <strong>{o.capabilityName}</strong>
-                                                                <DescriptionList isCompact isHorizontal>
-                                                                  <DescriptionListGroup>
-                                                                    <DescriptionListTerm>{strings.trackPage.outcomes.risk}</DescriptionListTerm>
-                                                                    <DescriptionListDescription>{o.risk}</DescriptionListDescription>
-                                                                  </DescriptionListGroup>
-                                                                  <DescriptionListGroup>
-                                                                    <DescriptionListTerm>{strings.trackPage.outcomes.metric}</DescriptionListTerm>
-                                                                    <DescriptionListDescription>{o.metric}</DescriptionListDescription>
-                                                                  </DescriptionListGroup>
-                                                                  <DescriptionListGroup>
-                                                                    <DescriptionListTerm>{strings.trackPage.outcomes.effort}</DescriptionListTerm>
-                                                                    <DescriptionListDescription>{o.effort}</DescriptionListDescription>
-                                                                  </DescriptionListGroup>
-                                                                  <DescriptionListGroup>
-                                                                    <DescriptionListTerm>{strings.trackPage.outcomes.money}</DescriptionListTerm>
-                                                                    <DescriptionListDescription>{o.money}</DescriptionListDescription>
-                                                                  </DescriptionListGroup>
-                                                                </DescriptionList>
-                                                              </StackItem>
-                                                            ))}
-                                                          </Stack>
-                                                        )}
-                                                        {blk.defaultAnswer && <MarkdownText text={blk.defaultAnswer} />}
-                                                      </CardBody>
-                                                    </Card>
+                                                              </div>
+                                                              <DescriptionList isCompact orientation={{ md: 'horizontal' }} horizontalTermWidthModifier={{ md: '12ch' }}>
+                                                                <DescriptionListGroup>
+                                                                  <DescriptionListTerm>{strings.trackPage.outcomes.risk}</DescriptionListTerm>
+                                                                  <DescriptionListDescription>{o.risk}</DescriptionListDescription>
+                                                                </DescriptionListGroup>
+                                                                <DescriptionListGroup>
+                                                                  <DescriptionListTerm>{strings.trackPage.outcomes.metric}</DescriptionListTerm>
+                                                                  <DescriptionListDescription>{o.metric}</DescriptionListDescription>
+                                                                </DescriptionListGroup>
+                                                                <DescriptionListGroup>
+                                                                  <DescriptionListTerm>{strings.trackPage.outcomes.effort}</DescriptionListTerm>
+                                                                  <DescriptionListDescription>{o.effort}</DescriptionListDescription>
+                                                                </DescriptionListGroup>
+                                                                <DescriptionListGroup>
+                                                                  <DescriptionListTerm>{strings.trackPage.outcomes.money}</DescriptionListTerm>
+                                                                  <DescriptionListDescription>{o.money}</DescriptionListDescription>
+                                                                </DescriptionListGroup>
+                                                              </DescriptionList>
+                                                            </StackItem>
+                                                          ))}
+                                                        </Stack>
+                                                      )}
+                                                      {blk.defaultAnswer && (
+                                                        <div className="spk-prose">
+                                                          <MarkdownText text={blk.defaultAnswer} />
+                                                        </div>
+                                                      )}
+                                                    </div>
                                                   </StackItem>
-                                                ))
-                                              )}
-                                            </Stack>
-                                          </Tab>
+                                                ))}
+                                              </Stack>
+                                            </StackItem>
+                                          )}
 
-                                          <Tab
-                                            eventKey={2}
-                                            title={
-                                              <TabTitleText>
-                                                {strings.trackPage.tabs.showIt} ({demos.length})
-                                              </TabTitleText>
+                                          {!q.say_it_like_this && (
+                                            <StackItem>
+                                              <div className="spk-prose">
+                                                <MarkdownText text={q.answer} />
+                                              </div>
+                                            </StackItem>
+                                          )}
+
+                                          {qSegNote && segObj && (
+                                            <StackItem>
+                                              <div className="spk-quiet-note spk-prose">
+                                                <strong>{segObj.name}:</strong> <MarkdownText text={qSegNote} />
+                                              </div>
+                                            </StackItem>
+                                          )}
+
+                                          {(q.say_it_like_this || Object.keys(qLayers).length > 0) && (
+                                            <StackItem>
+                                              <ExpandableSection
+                                                toggleText={strings.trackPage.detailsToggle}
+                                                isExpanded={Boolean(showDetailsByQ[q.slug])}
+                                                onToggle={(_e, expanded) =>
+                                                  setShowDetailsByQ((prev) => ({ ...prev, [q.slug]: expanded }))
+                                                }
+                                              >
+                                                <Stack hasGutter style={{ marginTop: 'var(--pf-t--global--spacer--sm)' }}>
+                                                  {q.say_it_like_this && (
+                                                    <StackItem>
+                                                      <div className="spk-prose">
+                                                        <MarkdownText text={q.answer} />
+                                                      </div>
+                                                    </StackItem>
+                                                  )}
+                                                  {Object.keys(qLayers).length > 0 && (
+                                                    <StackItem>
+                                                      <SolutionLayersCard layers={qLayers} />
+                                                    </StackItem>
+                                                  )}
+                                                </Stack>
+                                              </ExpandableSection>
+                                            </StackItem>
+                                          )}
+                                        </Stack>
+                                      </StackItem>
+
+                                      {/* 3. HOW RED HAT HELPS — Technology LAST, explained in plain English */}
+                                      {q.features.length > 0 && (
+                                        <StackItem>
+                                          <div className="spk-step-label">{strings.trackPage.qaPortfolioLabel}</div>
+                                          <ProductBreakdown
+                                            features={q.features as ModularFeature[]}
+                                            excludedProducts={excludedProducts}
+                                          />
+                                        </StackItem>
+                                      )}
+
+                                      {/* Quiet progressive disclosure for Demos & Compliance */}
+                                      {demos.length > 0 && (
+                                        <StackItem>
+                                          <ExpandableSection
+                                            toggleText={`${strings.trackPage.showItToggle} (${demos.length})`}
+                                            isExpanded={Boolean(showDemosByQ[q.slug])}
+                                            onToggle={(_e, expanded) =>
+                                              setShowDemosByQ((prev) => ({ ...prev, [q.slug]: expanded }))
                                             }
                                           >
-                                            <Stack hasGutter style={{ paddingTop: 'var(--pf-t--global--spacer--md)' }}>
-                                              {demos.length === 0 ? (
-                                                <StackItem>
-                                                  <EmptyState titleText={strings.trackPage.noDemosTitle} headingLevel="h3">
-                                                    <EmptyStateBody>{strings.trackPage.noDemosBody}</EmptyStateBody>
-                                                    <EmptyStateFooter>
-                                                      <EmptyStateActions>
-                                                        <Button
-                                                          variant="secondary"
-                                                          component={(props) => <Link {...props} to={buildHref('/contribute')} />}
-                                                        >
-                                                          {strings.trackPage.contributeLink}
-                                                        </Button>
-                                                      </EmptyStateActions>
-                                                    </EmptyStateFooter>
-                                                  </EmptyState>
+                                            <Stack hasGutter style={{ marginTop: 'var(--pf-t--global--spacer--sm)' }}>
+                                              {demos.map((d) => (
+                                                <StackItem key={d.id}>
+                                                  <DemoViewer demo={d} />
                                                 </StackItem>
-                                              ) : (
-                                                demos.map((d) => (
-                                                  <StackItem key={d.id}>
-                                                    <DemoViewer demo={d} />
-                                                  </StackItem>
-                                                ))
-                                              )}
+                                              ))}
                                             </Stack>
-                                          </Tab>
+                                          </ExpandableSection>
+                                        </StackItem>
+                                      )}
 
-                                          <Tab
-                                            eventKey={3}
-                                            title={
-                                              <TabTitleText>
-                                                {strings.trackPage.tabs.frameworks} ({q.controls.length})
-                                              </TabTitleText>
+                                      {q.controls.length > 0 && (
+                                        <StackItem>
+                                          <ExpandableSection
+                                            toggleText={`${strings.trackPage.complianceToggle} (${q.controls.length})`}
+                                            isExpanded={Boolean(showComplianceByQ[q.slug])}
+                                            onToggle={(_e, expanded) =>
+                                              setShowComplianceByQ((prev) => ({ ...prev, [q.slug]: expanded }))
                                             }
                                           >
-                                            <Stack hasGutter style={{ paddingTop: 'var(--pf-t--global--spacer--md)' }}>
-                                              {q.controls.length === 0 ? (
-                                                <StackItem>
-                                                  <Content>
-                                                    <p>{strings.trackPage.frameworksNone}</p>
-                                                  </Content>
+                                            <Stack hasGutter style={{ marginTop: 'var(--pf-t--global--spacer--sm)' }}>
+                                              {[...ctrlsByFw.entries()].map(([fwName, ctrls]) => (
+                                                <StackItem key={fwName}>
+                                                  <p style={{ margin: 0, fontSize: 'var(--pf-t--global--font--size--sm)' }}>
+                                                    <strong>{fwName}:</strong>{' '}
+                                                    {ctrls.map((c, idx) => (
+                                                      <span key={c.id}>
+                                                        {idx > 0 ? ', ' : ''}
+                                                        <Link to={buildHref(`/control/${c.framework}/${encodeURIComponent(c.key)}`)}>
+                                                          {c.key}
+                                                        </Link>
+                                                      </span>
+                                                    ))}
+                                                  </p>
                                                 </StackItem>
-                                              ) : (
-                                                <>
-                                                  <StackItem>
-                                                    <Content>
-                                                      <p style={{ marginBottom: 0 }}>
-                                                        <small>{strings.frameworksPage.trackControlHint}</small>
-                                                      </p>
-                                                    </Content>
-                                                  </StackItem>
-                                                  <StackItem>
-                                                    <LabelGroup numLabels={12}>
-                                                      {q.controls.map((c) => (
-                                                        <Label
-                                                          key={c.id}
-                                                          variant="outline"
-                                                          onClick={() =>
-                                                            navigate(
-                                                              buildHref(`/control/${c.framework}/${encodeURIComponent(c.key)}`),
-                                                            )
-                                                          }
-                                                        >
-                                                          {c.framework_name} {c.key} · {resolutionLabels.get(c.resolution) ?? c.resolution}
-                                                        </Label>
-                                                      ))}
-                                                    </LabelGroup>
-                                                  </StackItem>
-                                                </>
-                                              )}
+                                              ))}
                                             </Stack>
-                                          </Tab>
-                                        </Tabs>
+                                          </ExpandableSection>
+                                        </StackItem>
+                                      )}
+
+                                      <StackItem>
+                                        <OptionalBlocks node={q as unknown as Record<string, unknown>} />
                                       </StackItem>
                                     </Stack>
-                                  )}
+                                    );
+                                  })()}
                                 </AccordionContent>
                               </AccordionItem>
                             );
@@ -1129,43 +1099,22 @@ export function TrackPage() {
                               onToggle={(_e, expanded) => setShowExcludedQuestions(expanded)}
                               isExpanded={showExcludedQuestions}
                             >
-                              <Stack hasGutter style={{ marginTop: 'var(--pf-t--global--spacer--sm)' }}>
+                              <div className="spk-flat-list" style={{ marginTop: 'var(--pf-t--global--spacer--sm)' }}>
                                 {excludedOnlyQuestions.map((q) => {
-                                  const reqProds = [...new Set(q.features.map((f) => f.product_short))];
+                                  const reqProds = [...new Set(q.features.map((f) => f.product_name))];
                                   return (
-                                    <StackItem key={q.id}>
-                                      <Flex
-                                        justifyContent={{ default: 'justifyContentSpaceBetween' }}
-                                        alignItems={{ default: 'alignItemsCenter' }}
-                                        flexWrap={{ default: 'wrap' }}
-                                        spaceItems={{ default: 'spaceItemsSm' }}
-                                      >
-                                        <FlexItem>
-                                          <strong>{q.text}</strong>
-                                          <div>
-                                            <small style={{ color: 'var(--pf-t--global--text--color--subtle)' }}>
-                                              {q.say_it_like_this ? (
-                                                q.say_it_like_this
-                                              ) : (
-                                                <MarkdownText text={q.answer} highlightGlossary={false} />
-                                              )}
-                                            </small>
-                                          </div>
-                                        </FlexItem>
-                                        <FlexItem>
-                                          <LabelGroup numLabels={6}>
-                                            {reqProds.map((ps) => (
-                                              <Label key={ps} isCompact variant="outline" color="orange">
-                                                {ps}
-                                              </Label>
-                                            ))}
-                                          </LabelGroup>
-                                        </FlexItem>
-                                      </Flex>
-                                    </StackItem>
+                                    <div key={q.id} className="spk-product-entry">
+                                      <strong>{q.text}</strong>
+                                      <div style={{ fontSize: 'var(--pf-t--global--font--size--sm)', color: 'var(--pf-t--global--text--color--subtle)', marginTop: '2px' }}>
+                                        <MarkdownText text={q.say_it_like_this ?? q.answer} highlightGlossary={false} />
+                                      </div>
+                                      <div style={{ fontSize: 'var(--pf-t--global--font--size--xs)', color: 'var(--pf-t--global--text--color--subtle)', marginTop: '2px' }}>
+                                        {reqProds.join(' · ')}
+                                      </div>
+                                    </div>
                                   );
                                 })}
-                              </Stack>
+                              </div>
                             </ExpandableSection>
                           </CardBody>
                         </Card>
@@ -1175,7 +1124,7 @@ export function TrackPage() {
                 )}
               </div>
 
-              {/* TAB 3: 4. Show & prove */}
+              {/* TAB 3: 4. Show & prove — Demos & Curated Hands-on Labs */}
               <div id="track-workspace-panel-3" role="tabpanel" hidden={mainTab !== 3}>
                 {mainTab === 3 && (
                   <Stack hasGutter>
@@ -1209,46 +1158,19 @@ export function TrackPage() {
                             {strings.labsPage.heading} ({goDeeperLabs.length})
                           </CardTitle>
                           <CardBody>
-                            <List>
+                            <div className="spk-flat-list">
                               {goDeeperLabs.map((l) => (
-                                <ListItem key={l.key}>
+                                <div key={l.key} className="spk-product-entry">
                                   <Link to={buildHref(`/lab/${l.key}`)}>
                                     <strong>{l.title}</strong>
-                                  </Link>{' '}
-                                  <Label isCompact color="blue">
+                                  </Link>
+                                  <span style={{ marginInlineStart: '8px', fontSize: 'var(--pf-t--global--font--size--xs)', color: 'var(--pf-t--global--text--color--subtle)' }}>
                                     {strings.enums.level[l.level]}
-                                  </Label>{' '}
-                                  <Label isCompact color={l.lab_status === 'ready' ? 'green' : 'orange'}>
-                                    {strings.enums.labStatus[l.lab_status]}
-                                  </Label>
-                                </ListItem>
+                                    {l.lab_status !== 'ready' ? ` · ${strings.enums.labStatus[l.lab_status]}` : ''}
+                                  </span>
+                                </div>
                               ))}
-                            </List>
-                          </CardBody>
-                        </Card>
-                      </StackItem>
-                    )}
-
-                    {allTrackControls.length > 0 && (
-                      <StackItem>
-                        <Card>
-                          <CardTitle>
-                            {strings.frameworksPage.heading} ({allTrackControls.length})
-                          </CardTitle>
-                          <CardBody>
-                            <LabelGroup numLabels={20}>
-                              {allTrackControls.map((c) => (
-                                <Label
-                                  key={c.id}
-                                  variant="outline"
-                                  onClick={() =>
-                                    navigate(buildHref(`/control/${c.framework}/${encodeURIComponent(c.key)}`))
-                                  }
-                                >
-                                  {c.framework_name} {c.key}
-                                </Label>
-                              ))}
-                            </LabelGroup>
+                            </div>
                           </CardBody>
                         </Card>
                       </StackItem>
@@ -1272,17 +1194,7 @@ export function TrackPage() {
                         <List isPlain>
                           {goDeeperLabs.map((l) => (
                             <ListItem key={l.key} style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
-                              <Link to={buildHref(`/lab/${l.key}`)}>
-                                {l.title}
-                              </Link>
-                              {l.lab_status !== 'ready' && (
-                                <>
-                                  {' '}
-                                  <Label isCompact color="orange">
-                                    {strings.enums.labStatus[l.lab_status]}
-                                  </Label>
-                                </>
-                              )}
+                              <Link to={buildHref(`/lab/${l.key}`)}>{l.title}</Link>
                             </ListItem>
                           ))}
                         </List>

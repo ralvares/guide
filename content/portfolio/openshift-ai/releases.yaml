@@ -29,8 +29,9 @@ releases:
       - title: "GA MaaS Bidirectional NeMo Guardrails, ExternalModel Egress, Gen AI Studio, DSC v3 & MCP Lifecycle Operator"
         kind: new
         what_changed: >
-          Graduates Models-as-a-Service (MaaS) bidirectional fail-closed guardrails enforcement via GA
-          NVIDIA NeMo Guardrails (/v1/checks), ships preconfigured disconnected-ready NeMo safety profiles
+          Graduates Models-as-a-Service (MaaS) bidirectional guardrails enforcement via GA
+          NVIDIA NeMo Guardrails (/v1/checks; monitor Red Hat Connectivity Link (RHCL) MissingDependency status conditions because missing
+          gateway dependencies can fail open), ships preconfigured disconnected-ready NeMo safety profiles
           with spec.exposeRoute, adds ExternalModel CR egress governance, and reaches GA for Gen AI Studio
           Playground with inline RAG, the DataScienceCluster v3 API, and the MCP Lifecycle Operator
           (lifecycle management only).
@@ -136,7 +137,7 @@ releases:
         what_changed: >
           Standardizes packaging and serving LLM weights as OCI container artifacts (ModelCars) pulled
           from private Quay registries — including fully air-gapped clusters where models are scanned
-          and signed with RHTAS just like application containers.
+          and signed with Red Hat Trusted Artifact Signer (RHTAS) just like application containers.
         why_it_matters: >
           Solves sovereign AI provenance: run approved models strictly inside national or on-premises
           boundaries with zero public internet HuggingFace dependencies.

@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do we prove to leadership or auditors that every cluster in the fleet is still in compliance?
+answer: >-
+  Start with Git commit history and Argo CD sync status from included OpenShift GitOps to prove approved baseline
+  configurations per cluster. For centralized fleet evidence, optional **Red Hat Advanced Cluster Management
+  (RHACM)** aggregates PolicySet compliance status and drift violations across all managed clusters by standard and
+  control, while optional **Red Hat Advanced Cluster Security (RHACS)** adds cross-platform Kubernetes vulnerability,
+  configuration, and workload policy posture across OpenShift, EKS, AKS, and GKE (note formal GRC audit packages
+  and cloud-account posture remain customer and CSPM duties).
+capabilities:
+  - policy-distribution
+  - cross-platform-security-view
+intent: how-to-prove
+why_they_ask: >-
+  Auditors increasingly sample multiple production and disaster-recovery clusters rather than accepting evidence
+  from a single flagship cluster.
+say_it_like_this: >-
+  Git history proves every cluster matches approved baselines, and central fleet governance rolls
+  policy status and drift violations into one auditor-ready view across all your clusters instead of
+  checking them one by one.
+variants:
+  - multi cluster compliance evidence for auditors
+  - fleet posture reporting across openshift eks aks gke
+difficulty: basic
+owner: ralvares
+status: draft

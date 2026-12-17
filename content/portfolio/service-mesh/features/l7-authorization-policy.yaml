@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Service Mesh L7 Zero Trust authorization policies
 summary: >-
-  Enforces fine-grained HTTP/gRPC allow-rules tied to cryptographic workload identities so even a compromised
-  pod cannot call unauthorized API endpoints.
+  Opt-in included operator feature enforcing fine-grained HTTP/gRPC allow-rules tied to cryptographic workload
+  identities so even a compromised pod cannot call unauthorized API endpoints.
 stages:
   - runtime
 maturity: ga

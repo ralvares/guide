@@ -348,6 +348,9 @@
               "add-on-product",
               "partner-ecosystem"
             ]
+          },
+          "product_summary": {
+            "type": "string"
           }
         }
       }
@@ -443,6 +446,9 @@
           "text": {
             "type": "string"
           },
+          "why_they_ask": {
+            "type": "string"
+          },
           "answer": {
             "type": "string"
           },
@@ -453,14 +459,30 @@
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["id", "name", "summary", "maturity", "docs_url"],
+              "required": [
+                "id",
+                "name",
+                "summary",
+                "maturity",
+                "docs_url"
+              ],
               "additionalProperties": false,
               "properties": {
-                "id": { "type": "string" },
-                "name": { "type": "string" },
-                "summary": { "type": "string" },
-                "maturity": { "type": "string" },
-                "docs_url": { "type": "string" }
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "maturity": {
+                  "type": "string"
+                },
+                "docs_url": {
+                  "type": "string"
+                }
               }
             }
           },
@@ -468,13 +490,25 @@
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["id", "short", "name"],
+              "required": [
+                "id",
+                "short",
+                "name"
+              ],
               "additionalProperties": false,
               "properties": {
-                "id": { "type": "string" },
-                "short": { "type": "string" },
-                "name": { "type": "string" },
-                "tier": { "type": "string" }
+                "id": {
+                  "type": "string"
+                },
+                "short": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "tier": {
+                  "type": "string"
+                }
               }
             }
           }
@@ -526,29 +560,64 @@
         ],
         "additionalProperties": false,
         "properties": {
-          "version": { "type": "string" },
+          "version": {
+            "type": "string"
+          },
           "status": {
             "type": "string",
-            "enum": ["current", "eus", "previous", "upcoming"]
+            "enum": [
+              "current",
+              "eus",
+              "previous",
+              "upcoming"
+            ]
           },
-          "released": { "type": "string" },
-          "headline": { "type": "string" },
-          "summary": { "type": "string" },
+          "released": {
+            "type": "string"
+          },
+          "headline": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
           "highlights": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["title", "kind", "what_changed", "why_it_matters", "source"],
+              "required": [
+                "title",
+                "kind",
+                "what_changed",
+                "why_it_matters",
+                "source"
+              ],
               "additionalProperties": false,
               "properties": {
-                "title": { "type": "string" },
+                "title": {
+                  "type": "string"
+                },
                 "kind": {
                   "type": "string",
-                  "enum": ["new", "enhanced", "security", "tech-preview", "dev-preview", "deprecated", "removed"]
+                  "enum": [
+                    "new",
+                    "enhanced",
+                    "security",
+                    "tech-preview",
+                    "dev-preview",
+                    "deprecated",
+                    "removed"
+                  ]
                 },
-                "what_changed": { "type": "string" },
-                "why_it_matters": { "type": "string" },
-                "source": { "type": "string" }
+                "what_changed": {
+                  "type": "string"
+                },
+                "why_it_matters": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
               }
             }
           },
@@ -556,16 +625,28 @@
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["item", "impact", "replacement"],
+              "required": [
+                "item",
+                "impact",
+                "replacement"
+              ],
               "additionalProperties": false,
               "properties": {
-                "item": { "type": "string" },
-                "impact": { "type": "string" },
-                "replacement": { "type": "string" }
+                "item": {
+                  "type": "string"
+                },
+                "impact": {
+                  "type": "string"
+                },
+                "replacement": {
+                  "type": "string"
+                }
               }
             }
           },
-          "release_notes_url": { "type": "string" }
+          "release_notes_url": {
+            "type": "string"
+          }
         }
       }
     }

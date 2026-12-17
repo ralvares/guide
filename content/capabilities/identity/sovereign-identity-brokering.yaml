@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Sovereign identity brokering & on-premises SSO
+concept: >-
+  Run a self-hosted enterprise OIDC and SAML 2.0 identity broker inside your own network or sovereign boundary
+  when cloud identity providers cannot be used or corporate directories require SAML-to-OIDC brokering.
+features:
+  - keycloak/enterprise-sso-oidc
+hubs:
+  - hub: identity-and-access-control
+    coverage: partial
+    coverage_note: >-
+      Covered: sovereign on-premises OIDC/SAML 2.0 SSO, MFA, and SAML-to-OIDC identity brokering via optional
+      Red Hat build of Keycloak. Still needed: customer-managed HA external relational database (for example
+      PostgreSQL) and multi-site DR, cluster OAuth/External OIDC configuration, RBAC privilege reviews, and
+      enterprise PAM for just-in-time break-glass access.
+  - hub: digital-sovereignty
+    coverage: partial
+    coverage_note: >-
+      Covered: keeping interactive user SSO, MFA, and identity brokering inside your own air-gapped or
+      in-jurisdiction boundary with zero cloud IdP dependency. Still needed: air-gapped cluster mirroring,
+      customer-held HSM/HYOK keys, and sovereign logging/backup targets.
+outcomes:
+  risk: Eliminates cross-border cloud IdP dependency and bridges SAML 2.0 enterprise directories cleanly to cluster OIDC authentication.
+  metric: 100% of sovereign or SAML-backed cluster logins brokered on-premises with MFA enforced.
+  effort: Deployed via the Red Hat build of Keycloak Operator inside your trusted identity zone backed by a customer-managed HA external relational database (e.g., PostgreSQL) and integrated with OpenShift OAuth or External OIDC.
+  money: Avoids custom SAML proxy infrastructure and recurring cloud IdP egress lock-in.
+gaps:
+  - human-pam
+mitigates:
+  - T1078
+owner: ralvares
+status: draft
+delivery_mode: product
+solution_layers:
+  process: >-
+    Define sovereign identity residency requirements, MFA enrollment standards, and HR-driven group
+    provisioning policies before onboarding clusters.
+  architecture: >-
+    The Keycloak Operator does not provision a production database; pair it with a customer-managed, highly
+    available external relational database (such as PostgreSQL, Oracle, or SQL Server) plus HA caching and
+    multi-site DR backups inside your trusted identity zone.
+  products: >-
+    Red Hat build of Keycloak provides sovereign, on-premises SSO, MFA, and SAML-to-OIDC identity brokering
+    when cloud IdPs cannot be used or corporate directories require SAML 2.0.

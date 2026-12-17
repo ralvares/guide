@@ -12,7 +12,7 @@ audiences:
   - risk-compliance
 minutes: 5
 environment:
-  needs: OpenShift cluster with RHACS Network Graph, Network Observability Operator (NetObserv), and a multi-tier sample namespace (<demo-ns>) with at least one unauthorized client deployment and a backend target service.
+  needs: OpenShift cluster with Red Hat Advanced Cluster Security (RHACS) Network Graph, Network Observability Operator (NetObserv), and a multi-tier sample namespace (<demo-ns>) with at least one unauthorized client deployment and a backend target service.
 steps:
   - say: By default any pod can talk to any pod. Here is the live traffic map RHACS observes in the namespace.
     do: RHACS console -> Network Graph -> select cluster and demo namespace

@@ -1,8 +1,10 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: SPIFFE/SPIRE attested workload identity
 summary: >-
-  Issues short-lived, cryptographically verified identities to workloads automatically—backed by Vault
-  or cert-manager and Service Mesh mTLS—so services authenticate without static passwords or API keys.
+  Opt-in included operator that issues short-lived, cryptographically attested SPIFFE/SPIRE identities to
+  SPIFFE-aware workloads (backed by Vault or cert-manager and Service Mesh mTLS) so services authenticate
+  without static service-to-service passwords or API keys (legacy databases and external SaaS APIs still need
+  external vaults via External Secrets Operator (ESO) or Secrets Store CSI).
 stages:
   - runtime
 maturity: ga

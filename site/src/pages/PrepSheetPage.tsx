@@ -8,7 +8,6 @@ import {
   Flex,
   FlexItem,
   Label,
-  LabelGroup,
   List,
   ListItem,
   PageSection,
@@ -80,6 +79,10 @@ export function PrepSheetPage() {
     () => new Map((catalog?.vocab.maturity ?? []).map((m) => [m.key, m])),
     [catalog],
   );
+  const resLabels = useMemo(
+    () => new Map((catalog?.vocab.resolution ?? []).map((r) => [r.key, r.label])),
+    [catalog],
+  );
 
   if (loading) {
     return (
@@ -126,7 +129,7 @@ export function PrepSheetPage() {
     .sort((a, b) => (stageOrder.get(a.earliest_stage ?? '') ?? 99) - (stageOrder.get(b.earliest_stage ?? '') ?? 99))
     .slice(0, 3);
 
-  // Controls de-duplicated
+  // Controls de-duplicated and grouped by framework
   const controlMap = new Map<string, BuiltTrackPage['questions'][number]['controls'][number]>();
   for (const q of questions) {
     for (const c of q.controls) {
@@ -134,6 +137,16 @@ export function PrepSheetPage() {
     }
   }
   const controls = [...controlMap.values()];
+  const controlsByFramework = new Map<
+    string,
+    { id: string; name: string; items: BuiltTrackPage['questions'][number]['controls'] }
+  >();
+  for (const c of controls) {
+    const grp = controlsByFramework.get(c.framework) ?? { id: c.framework, name: c.framework_name, items: [] };
+    grp.items.push(c);
+    controlsByFramework.set(c.framework, grp);
+  }
+  const frameworkGroups = [...controlsByFramework.values()].sort((a, b) => a.name.localeCompare(b.name));
 
   // Gaps + non-GA features
   const gapMap = new Map<string, BuiltTrackPage['gaps'][number]>();
@@ -174,7 +187,9 @@ export function PrepSheetPage() {
     }
     lines.push(`## ${strings.prepSheet.questionsHeading}`);
     for (const q of questions) {
-      lines.push(`### ${q.text}`, q.answer, '');
+      lines.push(`### ${q.text}`);
+      if (q.why_they_ask) lines.push(`*${strings.trackPage.whyTheyAsk}:* ${q.why_they_ask}`);
+      lines.push(q.answer, '');
     }
     if (audienceBlocks.length > 0) {
       lines.push(`## ${strings.prepSheet.audienceFramingHeading}`);
@@ -199,8 +214,17 @@ export function PrepSheetPage() {
     }
     if (controls.length > 0 || regulations.length > 0) {
       lines.push(`## ${strings.prepSheet.frameworksHeading}`);
-      for (const c of controls) lines.push(`- ${c.framework_name} ${c.key}: ${c.title} (${c.resolution})`);
-      for (const r of regulations) lines.push(`- ${r.name} (${r.resolution})`);
+      for (const grp of frameworkGroups) {
+        const sample = grp.items
+          .slice(0, 12)
+          .map((c) => `${c.key} (${resLabels.get(c.resolution) ?? c.resolution})`)
+          .join(', ');
+        const more = grp.items.length > 12 ? ` + ${grp.items.length - 12} more` : '';
+        lines.push(`- **${grp.name}**: ${sample}${more}`);
+      }
+      for (const r of regulations) {
+        lines.push(`- **${r.name}** (${resLabels.get(r.resolution) ?? r.resolution})`);
+      }
       lines.push('');
     }
     if (gaps.length > 0 || nonGaFeatures.length > 0) {
@@ -208,7 +232,7 @@ export function PrepSheetPage() {
       for (const g of gaps) lines.push(`- ${g.statement}`);
       for (const f of nonGaFeatures) {
         const m = maturityMap.get(f.maturity);
-        lines.push(`- ${f.product_short} — ${f.name} (${m?.label ?? f.maturity}): ${m?.guidance ?? ''}`);
+        lines.push(`- ${f.product_name} — ${f.name} (${m?.label ?? f.maturity}): ${m?.guidance ?? ''}`);
       }
       lines.push('');
     }
@@ -242,16 +266,16 @@ export function PrepSheetPage() {
                 {strings.prepSheet.heading}: {segObj ? `${segObj.name} · ` : ''}
                 {track.name}
               </Title>
-              <LabelGroup>
-                <Label variant="outline">
+              <div className="spk-meta-line" style={{ marginTop: 'var(--pf-t--global--spacer--xs)' }}>
+                <span>
                   {strings.common.built}: {builtDate}
-                </Label>
+                </span>
                 {oldestReviewed && (
-                  <Label variant="outline">
+                  <span className="spk-meta-dot">
                     {strings.prepSheet.oldestReview}: {oldestReviewed}
-                  </Label>
+                  </span>
                 )}
-              </LabelGroup>
+              </div>
             </FlexItem>
             <FlexItem className="spk-no-print">
               <Flex spaceItems={{ default: 'spaceItemsSm' }}>
@@ -317,7 +341,14 @@ export function PrepSheetPage() {
                 <Card isCompact>
                   <CardTitle>{q.text}</CardTitle>
                   <CardBody>
-                    <MarkdownText text={q.answer} />
+                    {q.why_they_ask && (
+                      <p className="spk-prose" style={{ marginTop: 0, marginBottom: 'var(--pf-t--global--spacer--xs)', fontSize: 'var(--pf-t--global--font--size--sm)', color: 'var(--pf-t--global--text--color--subtle)' }}>
+                        <strong>{strings.trackPage.qaPainLabel}:</strong> {q.why_they_ask}
+                      </p>
+                    )}
+                    <div className="spk-prose">
+                      <MarkdownText text={q.answer} />
+                    </div>
                   </CardBody>
                 </Card>
               </StackItem>
@@ -381,18 +412,57 @@ export function PrepSheetPage() {
             <Title headingLevel="h2" size="xl">
               {strings.prepSheet.frameworksHeading}
             </Title>
-            <LabelGroup>
-              {controls.map((c) => (
-                <Label key={c.id} variant="outline">
-                  {c.framework_name} {c.key} ({c.resolution})
-                </Label>
-              ))}
-              {regulations.map((r) => (
-                <Label key={r.id} color="blue">
-                  {r.name}
-                </Label>
-              ))}
-            </LabelGroup>
+            <Card isCompact>
+              <CardBody>
+                <div className="spk-flat-list">
+                  {frameworkGroups.map((grp) => (
+                    <div key={grp.id} className="spk-flat-item">
+                      <div>
+                        <Link to={buildHref(`/framework/${grp.id}`)}>
+                          <strong>{grp.name}</strong>
+                        </Link>{' '}
+                        <span style={{ fontSize: 'var(--pf-t--global--font--size--xs)', color: 'var(--pf-t--global--text--color--subtle)' }}>
+                          ({grp.items.length} {strings.frameworksPage.controlsCount})
+                        </span>
+                      </div>
+                      <div style={{ marginTop: '4px', fontSize: 'var(--pf-t--global--font--size--sm)' }}>
+                        {grp.items.slice(0, 10).map((c, idx) => (
+                          <span key={c.id}>
+                            {idx > 0 ? ' · ' : ''}
+                            <Link to={buildHref(`/control/${c.framework}/${encodeURIComponent(c.key)}`)}>
+                              {c.key}
+                            </Link>
+                            <span style={{ color: 'var(--pf-t--global--text--color--subtle)' }}>
+                              {' '}({resLabels.get(c.resolution) ?? c.resolution})
+                            </span>
+                          </span>
+                        ))}
+                        {grp.items.length > 10 && (
+                          <span style={{ color: 'var(--pf-t--global--text--color--subtle)' }}>
+                            {' '}· +{grp.items.length - 10} more —{' '}
+                            <Link to={buildHref(`/framework/${grp.id}`)}>{strings.common.openFullAnswer} →</Link>
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                  {regulations.length > 0 && (
+                    <div className="spk-flat-item">
+                      <strong>{strings.trackPage.segmentRegulations}:</strong>{' '}
+                      {regulations.map((r, idx) => (
+                        <span key={r.id}>
+                          {idx > 0 ? ' · ' : ''}
+                          <Link to={buildHref(`/regulation/${r.region}/${r.id.split('/')[1] ?? r.id}`)}>{r.name}</Link>
+                          <span style={{ color: 'var(--pf-t--global--text--color--subtle)' }}>
+                            {' '}({resLabels.get(r.resolution) ?? r.resolution})
+                          </span>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </CardBody>
+            </Card>
           </StackItem>
         )}
 
@@ -410,7 +480,7 @@ export function PrepSheetPage() {
                 return (
                   <ListItem key={f.id}>
                     <strong>
-                      {f.product_short} — {f.name}
+                      {f.product_name} — {f.name}
                     </strong>{' '}
                     <MaturityLabel maturityKey={f.maturity} /> {m?.guidance}
                   </ListItem>

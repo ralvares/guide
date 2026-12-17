@@ -1,14 +1,17 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Hybrid post-quantum TLS key exchange (X25519MLKEM768)
 summary: >-
-  Negotiates hybrid classical + post-quantum key exchange (X25519MLKEM768) starting in OpenShift 4.22
-  (and OpenShift 5.0) for TLS 1.3 traffic, protecting against harvest-now-decrypt-later attacks.
+  Negotiates hybrid classical + post-quantum key exchange (X25519MLKEM768) by default on non-FIPS OpenShift
+  4.22+ and 5.0 clusters for TLS 1.3 connections with peer support (key exchange only, not TLS 1.2 or ML-DSA
+  certificates), helping protect against harvest-now, decrypt-later collection.
 stages:
   - platform
   - runtime
 maturity: ga
 since: "4.22"
-support: Enabled by default on non-FIPS OpenShift 4.22+/5.0 clusters; unavailable when strict FIPS mode is enabled.
+support: >-
+  Enabled by default on non-FIPS OpenShift 4.22+/5.0 clusters for TLS 1.3 key exchange with peer support only
+  (not TLS 1.2 or ML-DSA certificates); unavailable when strict FIPS mode is enabled.
 docs: https://access.redhat.com/security/pqc/openshift
 owner: ralvares
 status: draft

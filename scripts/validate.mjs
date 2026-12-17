@@ -485,8 +485,8 @@ export function validateRepository({
       rec.data.not_applicable.forEach((na, i) => checkRef(rec, ['not_applicable', i, 'to'], na.to, validNotApplicable, 'framework, regulation, or intent'));
     }
     if (rec.data.status === 'reviewed') {
-      if (!demosByCap.has(rec.id)) {
-        addError(rec.file, 1, `reviewed capability "${rec.id}" must have at least one demo or walkthrough pointing to it`);
+      if (!demosByCap.has(rec.id) && !rec.data.not_demonstrable) {
+        addError(rec.file, 1, `reviewed capability "${rec.id}" must have at least one demo or walkthrough pointing to it (or set not_demonstrable)`);
       }
     }
   }
@@ -517,8 +517,8 @@ export function validateRepository({
         const capRec = store.capabilities.get(c);
         checkReviewedPointer(rec, ['capabilities', i], capRec, 'capability');
         if (trackRec?.data.status === 'reviewed') {
-          if (!capRec.data.hubs || capRec.data.hubs.length === 0 || !capRec.data.outcomes || !demosByCap.has(c)) {
-            addError(rec.file, findLine(rec.doc, rec.lineCounter, ['capabilities', i]), `capability "${c}" is used in reviewed track "${rec.track}" and must have hubs, outcomes, and at least one demo`);
+          if (!capRec.data.hubs || capRec.data.hubs.length === 0 || !capRec.data.outcomes || (!demosByCap.has(c) && !capRec.data.not_demonstrable)) {
+            addError(rec.file, findLine(rec.doc, rec.lineCounter, ['capabilities', i]), `capability "${c}" is used in reviewed track "${rec.track}" and must have hubs, outcomes, and at least one demo (or not_demonstrable)`);
           }
         }
       }

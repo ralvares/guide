@@ -12,22 +12,21 @@ solution_layers:
     warn/audit mode before blocking.
   architecture: >-
     Use native in-process ValidatingAdmissionPolicy for fast, zero-dependency
-    Kubernetes rules; reserve external admission engines (Gatekeeper/RHACS) for
-    fleet-wide compliance reporting or CVE/signature checks.
+    Kubernetes rules; reserve external admission engines such as Gatekeeper or
+    Red Hat Advanced Cluster Security (RHACS) for fleet-wide compliance
+    reporting or CVE/signature checks.
   platform: >-
-    OpenShift runs ValidatingAdmissionPolicy (CEL) and Pod Security Admission
-    (warn/audit synced by default; opt-in enforce per namespace) natively inside
-    kube-apiserver.
+    OpenShift runs ValidatingAdmissionPolicy (CEL) natively inside kube-apiserver with zero external webhook
+    infrastructure.
 features:
   - ocp/validating-admission-policy
-  - ocp/pod-security-admission
 hubs:
   - hub: configuration-hardening
     coverage: partial
     coverage_note: >-
-      Covered: in-process Kubernetes deployment guardrails via CEL ValidatingAdmissionPolicy and Pod Security
-      Admission at the API server. Still needed: host OS immutability, SCC and seccomp/SELinux workload
-      profiles, and host file integrity monitoring.
+      Covered: in-process Kubernetes deployment guardrails via CEL ValidatingAdmissionPolicy at the API server.
+      Still needed: host OS immutability, SCC, Pod Security Admission, seccomp/SELinux workload profiles, and
+      host file integrity monitoring.
   - hub: platform-compliance
     coverage: partial
     coverage_note: "Covered: enforcing custom organization-wide Kubernetes deployment rules

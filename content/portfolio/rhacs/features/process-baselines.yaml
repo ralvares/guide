@@ -8,4 +8,4 @@ stages:
 maturity: ga
 owner: ralvares
 status: draft
-docs_ref: rhacs-5.0:operating/using-collector-runtime-configuration
+docs_ref: rhacs-5.0:operating/evaluate-security-risks

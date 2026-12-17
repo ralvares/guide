@@ -43,7 +43,7 @@ releases:
           Delivers General Availability support for Confidential Containers in disconnected Azure and Azure Red Hat
           OpenShift (ARO) environments, pre-built IBM Secure Execution images for IBM Z and LinuxONE, nested
           virtualization on GCP/AWS/Azure, and Intel TDX UDS by default alongside the Red Hat build of Trustee
-          Operator (TrusteeConfig Permissive and Restrictive profiles).
+          Operator (TrusteeConfig Permissive and Restricted profiles).
         why_it_matters: >
           Enables air-gapped financial, public-sector, and mainframe-adjacent customers to deploy hardware-attested
           confidential workloads without external internet dependencies.

@@ -4,6 +4,7 @@ concept: >-
   Track every container image in production and every repository tag stored in enterprise registries so shadow
   registries and stale images are immediately visible.
 features:
+  - ocp/cluster-workload-visibility
   - rhacs/deployment-image-inventory
   - quay/disconnected-mirroring
 hubs:
@@ -18,17 +19,20 @@ outcomes:
   metric: Share of running images traceable to approved enterprise registries.
   effort: Populated automatically from Quay and cluster runtime telemetry.
   money: Consolidates registry visibility and production image tracking.
-mitigates:
-  - T1525
+gaps:
+  - external-cmdb-cspm
 labs:
-  - trusted-sources-allowed-registries
+  - cluster-workload-image-inventory
 owner: ralvares
 status: draft
-delivery_mode: product
+delivery_mode: hybrid
 solution_layers:
   process: >-
     Maintain an approved registry list so teams cannot pull unvetted images directly from public internet
     registries.
+  platform: >-
+    Built-in OpenShift ImageStreams and oc get pods image-digest queries provide per-cluster image visibility
+    out of the box before layering fleet-wide inventory tools.
   products: >-
-    Red Hat Quay provides your authoritative private/mirrored registry inventory while RHACS tracks every
+    Red Hat Quay provides your authoritative private/mirrored registry inventory while Red Hat Advanced Cluster Security (RHACS) tracks every
     image digest actually deployed across running clusters.

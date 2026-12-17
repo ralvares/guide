@@ -7,7 +7,6 @@ answer: >-
   hardware, and OpenShift on top.
 capabilities:
   - sovereign-governance-and-portability
-  - sovereign-key-and-data-control
 intent: limits
 why_they_ask: >-
   Sophisticated CISOs and architects immediately distrust any vendor claiming one product "gives you

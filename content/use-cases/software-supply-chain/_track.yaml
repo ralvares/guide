@@ -24,6 +24,7 @@ labs:
   - trusted-sources-allowed-registries
   - shift-left-cicd-scanning-signing
   - rebuilding-images-for-openshift
+  - ai-modelcar-provenance-signing
 segment_notes:
   fsi: >-
     EU DORA (and NIS2 for non-FSI critical entities) requires software
@@ -34,6 +35,10 @@ segment_notes:
   public-sector: >-
     Emphasize SLSA provenance, keyless Sigstore signing (Trusted Artifact
     Signer) and Conforma OPA/Rego release gates.
+  energy-and-utilities: >-
+    Highlight air-gapped OCI mirroring, built-in ClusterImagePolicy signature
+    verification, and machine-readable SBOMs/VEX supporting NIS2 and NERC
+    CIP-013 supply-chain risk management.
 story:
   headline: Prove every image and AI model came untouched from your trusted pipeline.
   today: >-
@@ -48,9 +53,12 @@ story:
     Pipelines for build provenance — establish a verified baseline with no extra
     license. From there, you can adopt optional add-ons independently: Red Hat
     Trusted Artifact Signer for keyless signing, Red Hat Conforma for promotion
-    gates, Red Hat Trusted Profile Analyzer (RHTPA) for SBOM and VEX tracking,
-    Red Hat Hardened Images for ultra-lean bases (subject to catalog coverage),
-    Red Hat Lightwell for pinned library backports, and Red Hat Developer Hub
+    gates, Red Hat Dependency Analytics (RHDA) and Red Hat Trusted Libraries
+    (Tech Preview) for curated dependencies, Red Hat Trusted Profile Analyzer
+    (RHTPA) for SBOM and VEX tracking, Red Hat Hardened Images for ultra-lean
+    bases (subject to catalog coverage), Red Hat Lightwell for pinned library
+    backports, Red Hat Advanced Developer Suite — Software Supply Chain
+    (RHADS-SSC) for hermetic builds and Renovate PRs, and Red Hat Developer Hub
     for golden templates.
 discovery:
   - ask: Today, what physically stops someone from deploying an unsigned container
@@ -75,6 +83,7 @@ discovery:
     leads_to:
       - software-supply-chain/prove-image-not-tampered
       - software-supply-chain/sign-ai-models-too
+      - software-supply-chain/are-open-source-libraries-safe
   - ask: Do developers have golden templates that wire in scanning, SBOMs, and
       signing automatically -- or does every team reinvent CI security?
     listen_for: Inconsistent team pipelines, developers bypassing slow security checks
@@ -115,8 +124,9 @@ objections:
     reply: Honestly, no — keep your dedicated SAST/DAST and Git secret-scanning
       tools. Built-in OpenShift secures UBI base images and cluster admission,
       while modular optional add-ons cover curated pinned open-source libraries
-      (Lightwell), build provenance and release gates (RHTAS/Conforma), and
-      SBOM/VEX governance (RHTPA).
+      via Red Hat Lightwell, build provenance and release gates via Red Hat
+      Trusted Artifact Signer (RHTAS) and Red Hat Conforma, and SBOM/VEX
+      governance via Red Hat Trusted Profile Analyzer (RHTPA).
 owner: ralvares
 status: draft
 question_order:

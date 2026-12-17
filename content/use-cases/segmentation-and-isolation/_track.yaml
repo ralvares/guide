@@ -11,15 +11,17 @@ primer: >-
   Segmentation builds **fire doors and separate rooms** in three clean layers:
   **separate floors/servers** for regulated workloads (dedicated node pools),
   **locked doors between rooms** that app teams cannot accidentally prop open
-  (AdminNetworkPolicy + NetworkPolicies + EgressIP), and **reinforced steel
-  walls** when running untrusted code (Kata sandboxed or confidential
-  containers).
+  (cluster-wide and namespace network policies plus deterministic outbound
+  egress gateways), and **reinforced steel walls** when running untrusted code
+  (VM-isolated sandboxed or confidential containers).
 featured_for:
   - fsi
   - telco
   - energy-and-utilities
 gaps:
   - perimeter-waf-ids
+  - confidential-tee-hardware-limits
+  - grc-audit-certification
 labs:
   - network-policies-pod-segmentation
   - three-tier-admin-baseline-network-policy
@@ -30,12 +32,18 @@ labs:
   - openshift-networking-demo-flow
 segment_notes:
   fsi: >-
-    PCI DSS 4.0.1 Requirement 1.3 requires verifiable network isolation of the
-    cardholder data environment (CDE) — combine dedicated MachineSets,
-    AdminNetworkPolicy and NetObserv proof.
+    PCI DSS 4.0.1 Requirement 1.3 requires verifiable CDE isolation; shared-cluster MachineSets and
+    AdminNetworkPolicy do NOT shrink CDE audit scope alone (shared etcd, control plane, and ingress) — run
+    CDE workloads on dedicated OpenShift clusters behind external stateful firewalls and validate via
+    Requirement 11.4.5 segmentation penetration testing, with Network Observability Operator (NetObserv) providing ongoing flow evidence.
+  telco: >-
+    Telco 5G cores and multi-tenant network functions combine SR-IOV/Multus VLAN attachment, User-Defined
+    Networks, dedicated worker MachineSets, and deterministic EgressIPs to separate user-plane, control-plane,
+    and management traffic across hardware interfaces.
   energy-and-utilities: >-
-    NERC CIP Electronic Security Perimeter (ESP) maps cleanly to strict
-    ingress/egress controls, EgressIP and UDN isolation.
+    Kubernetes NetworkPolicies, EgressIP, and User-Defined Networks are NEVER a substitute for a NERC CIP-005
+    Electronic Security Perimeter (ESP/EAP) firewall — keep external stateful perimeter firewalls at the ESP
+    boundary and use in-cluster OVN-Kubernetes controls strictly for defense-in-depth inside the cluster.
 story:
   headline: Put fire doors between workloads and prove isolation to auditors
     without breaking apps.
@@ -45,11 +53,10 @@ story:
     A single vulnerable web container can turn into a full-cluster breach and
     expand PCI audit scope to every server.
   after: >-
-    Built-in and included OpenShift isolation (AdminNetworkPolicy, EgressIP,
-    User-Defined Networks, Network Observability, and Sandboxed Containers)
-    separates workloads and generates auditor-ready flow proof with no extra SKU
-    once configured, while optional RHACS Network Graph helps draft and simulate
-    least-privilege NetworkPolicies across clusters.
+    Built-in and included OpenShift isolation (AdminNetworkPolicy, EgressIP, User-Defined Networks, Network
+    Observability, and OpenShift Sandboxed Containers) separates workloads and generates auditor-ready flow proof
+    with no extra SKU once configured, while optional Red Hat Advanced Cluster Security (RHACS) Network Graph
+    helps draft and simulate least-privilege NetworkPolicies across clusters.
 discovery:
   - ask: If a single internet-facing web pod is compromised today, can it open a
       direct network connection to your internal databases or payment
@@ -84,9 +91,9 @@ objections:
       - developer
     reply: Start cleanly with OpenShift built-in AdminNetworkPolicy guardrails and
       Network Observability flow logs (both included with OpenShift) to see real
-      traffic before blocking — and optional RHACS Network Graph can
+      traffic before blocking — and optional Red Hat Advanced Cluster Security (RHACS) Network Graph can
       automatically simulate and draft least-privilege policies for you.
-  - they_say: We already use a third-party firewall/CNI or scanner (not RHACS) — can
+  - they_say: We already use a third-party firewall/CNI or scanner instead of Red Hat Advanced Cluster Security (RHACS) — can
       we still prove segmentation on OpenShift?
     audiences:
       - network-engineer
@@ -96,7 +103,7 @@ objections:
       User-Defined Networks (built in, configured as day-2 policies) plus the
       included Network Observability (eBPF allow/drop logs once installed and
       enabled) and Compliance Operator (once installed and scheduled) at no
-      extra SKU, completely independent of RHACS.
+      extra SKU, completely independent of Red Hat Advanced Cluster Security (RHACS).
   - they_say: Our auditors insist regulated PCI or sovereign tenants cannot share
       worker nodes with other apps.
     audiences:
@@ -122,6 +129,8 @@ objections:
 owner: ralvares
 status: draft
 question_order:
+  - what-is-kubernetes-segmentation-layers
+  - why-network-segmentation-matters
   - keep-pci-workloads-separate
   - enforce-default-deny
   - help-writing-network-policies

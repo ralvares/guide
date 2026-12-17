@@ -1,5 +1,5 @@
 import { Button, Content, Popover } from '@patternfly/react-core';
-import { Fragment, useMemo, type ReactNode } from 'react';
+import { Fragment, useMemo, useRef, type ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { Link } from 'react-router';
 import { useApp } from '../lib/context';
@@ -14,6 +14,41 @@ interface TermEntry {
 
 function escapeRegex(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function GlossaryTermPopover({
+  entry,
+  matched,
+  href,
+}: {
+  entry: TermEntry;
+  matched: string;
+  href: string;
+}) {
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  return (
+    <>
+      <button ref={triggerRef} type="button" className="spk-glossary-trigger">
+        {matched}
+      </button>
+      <Popover
+        triggerRef={triggerRef}
+        headerContent={entry.term}
+        bodyContent={
+          <>
+            <p>{entry.definition}</p>
+            <Button
+              variant="link"
+              isInline
+              component={(props) => <Link {...props} to={href} />}
+            >
+              {entry.term}
+            </Button>
+          </>
+        }
+      />
+    </>
+  );
 }
 
 function GlossaryHighlight({ text, entries }: { text: string; entries: TermEntry[] }) {
@@ -38,26 +73,12 @@ function GlossaryHighlight({ text, entries }: { text: string; entries: TermEntry
         out.push(text.slice(lastIndex, match.index));
       }
       out.push(
-        <Popover
+        <GlossaryTermPopover
           key={`g-${key++}`}
-          headerContent={entry.term}
-          bodyContent={
-            <>
-              <p>{entry.definition}</p>
-              <Button
-                variant="link"
-                isInline
-                component={(props) => <Link {...props} to={buildHref(`/glossary/${entry.id}`)} />}
-              >
-                {entry.term}
-              </Button>
-            </>
-          }
-        >
-          <button type="button" className="spk-glossary-trigger">
-            {matched}
-          </button>
-        </Popover>,
+          entry={entry}
+          matched={matched}
+          href={buildHref(`/glossary/${entry.id}`)}
+        />,
       );
       lastIndex = match.index + matched.length;
     }
@@ -91,9 +112,11 @@ function highlightChildren(children: ReactNode, entries: TermEntry[]): ReactNode
 export function MarkdownText({
   text,
   highlightGlossary = true,
+  demoteHeadings = false,
 }: {
   text: string;
   highlightGlossary?: boolean;
+  demoteHeadings?: boolean;
 }) {
   const { glossary } = useApp();
 
@@ -127,6 +150,22 @@ export function MarkdownText({
           li: ({ children }) => <li>{highlightChildren(children, entries)}</li>,
           strong: ({ children }) => <strong>{highlightChildren(children, entries)}</strong>,
           em: ({ children }) => <em>{highlightChildren(children, entries)}</em>,
+          a: ({ href, children }) =>
+            href && /^https?:\/\//i.test(href) ? (
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                {children}
+              </a>
+            ) : (
+              <a href={href}>{children}</a>
+            ),
+          ...(demoteHeadings
+            ? {
+                h1: ({ children }: { children?: ReactNode }) => <h2>{children}</h2>,
+                h2: ({ children }: { children?: ReactNode }) => <h3>{children}</h3>,
+                h3: ({ children }: { children?: ReactNode }) => <h4>{children}</h4>,
+                h4: ({ children }: { children?: ReactNode }) => <h5>{children}</h5>,
+              }
+            : {}),
         }}
       >
         {text}

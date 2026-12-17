@@ -12,10 +12,9 @@ why_they_ask: >-
   Attackers who exploit a running web app typically launch a reverse shell or cryptominer inside the container,
   and traditional host tools often miss activity hidden inside short-lived pods.
 say_it_like_this: >-
-  Optional Red Hat Advanced Cluster Security (RHACS) watches live container processes via eBPF and flags
-  unexpected child processes, package managers, and known cryptominer or reverse-shell indicators in seconds —
-  pair that with network-flow monitoring for in-memory attacks, and see the Platform Hardening track for stopping
-  root containers and writable filesystems up front.
+  Runtime monitoring watches live container processes at the kernel level and flags unexpected shells,
+  package managers, or cryptominers within seconds, paired with network flow visibility for in-memory
+  attacks.
 variants:
   - detect container cryptominer reverse shell
   - acs runtime security policies

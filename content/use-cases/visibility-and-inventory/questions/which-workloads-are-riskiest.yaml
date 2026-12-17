@@ -1,17 +1,17 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Which workloads are the riskiest right now?
-answer: Built-in OpenShift lets teams inspect exposed Routes and privileged pods per cluster, while optional RHACS
+answer: Built-in OpenShift lets teams inspect exposed Routes and privileged pods per cluster, while optional Red Hat Advanced Cluster Security (RHACS)
   automatically weights CVEs (especially fixable and known-exploited ones), network exposure, privileges, and runtime
   behavior into one ranked priority queue across clusters.
 capabilities:
   - risk-based-prioritization
-  - workload-inventory
 intent: why-it-matters
 why_they_ask: >-
   Security teams have limited engineering hours and need to focus first on the few running apps that combine
   severe flaws, elevated privileges, and external network exposure.
-say_it_like_this: Built-in OpenShift shows which workloads are exposed or privileged per cluster, and optional RHACS
-  combines CVEs, exposure, privileges, and runtime behavior into one clear Monday-morning priority queue.
+say_it_like_this: >-
+  OpenShift shows exposed or privileged workloads per cluster, while optional Red Hat Advanced Cluster Security
+  (RHACS) combines CVEs, exposure, privileges, and runtime behavior into one clear priority queue.
 variants:
   - rank riskiest kubernetes workloads
   - top risky deployments

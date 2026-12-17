@@ -23,8 +23,9 @@ they_will_ask:
   - ask: "How do we avoid chasing false positives when a library is present but not exploitable?"
     answer: >-
       Use machine-readable Vulnerability Exploitability eXchange (VEX) feeds, including Red Hat's public CSAF 2.0 VEX
-      advisories, which state when a shipped package is not affected or already fixed via backport. Optional RHACS
-      Scanner V4 applies VEX to running images and optional RHTPA applies VEX across stored SBOMs, while remembering
+      advisories, which state when a shipped package is not affected or already fixed via backport. Optional Red Hat
+      Advanced Cluster Security (RHACS) Scanner V4 applies VEX to running images and optional Red Hat Trusted
+      Profile Analyzer (RHTPA) applies VEX across stored SBOMs, while remembering
       honestly that VEX reflects vendor-confirmed package status rather than static source-code call-graph
       reachability inside custom code.
 answer_with:
@@ -33,6 +34,7 @@ answer_with:
     - vulnerability-management/is-cve-actually-exploitable
     - vulnerability-management/produce-and-manage-sboms
   capabilities:
+    - workload-inventory
     - impact-search
     - sbom-inventory
     - exploitability-analysis

@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Be honest — what are the limits of container runtime detection, pod kill, and built-in forensics?
+answer: >-
+  Be transparent on four boundaries before wiring alerts into a SOC: (1) **Asynchronous containment, not inline
+  syscall blocking** — optional **Red Hat Advanced Cluster Security (RHACS)** runtime enforcement detects violations via eBPF and asynchronously kills
+  the offending pod or scales the deployment to zero (it does not synchronously block individual kernel syscalls or
+  auto-apply dynamic NetworkPolicy quarantine without separate GitOps/SOAR automation); (2) **Killing a pod does
+  not fix the root bug** — Kubernetes restarts a fresh pod unless you patch the vulnerable image or scale down the
+  deployment, and terminating a pod destroys volatile in-memory forensic state; (3) **No full packet capture or
+  host RAM imaging** — built-in API audit logs, opt-in included OpenShift Logging, opt-in included Network
+  Observability Operator (NetObserv), and
+  RHACS process trees do not replace specialized NDR or memory-forensics appliances; and (4) **Local audit logs are
+  not tamper-proof to `cluster-admin`** — forward logs off-cluster to an external WORM SIEM.
+capabilities:
+  - automated-containment
+  - investigation-trail
+intent: limits
+why_they_ask: >-
+  Incident responders and SOC architects need realistic expectations on forensic preservation, pod-kill behavior,
+  and where NDR or memory-capture partners are still required.
+say_it_like_this: >-
+  Runtime enforcement stops threats asynchronously by terminating compromised pods rather than
+  blocking syscalls inline, which wipes volatile memory without patching the bug. Keep external tools
+  for deep packet or RAM forensics.
+variants:
+  - limits of rhacs runtime kill pod enforcement
+  - does rhacs do full packet capture or memory forensics
+difficulty: intermediate
+owner: ralvares
+status: draft

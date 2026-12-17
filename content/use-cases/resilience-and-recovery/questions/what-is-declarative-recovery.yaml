@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: What does declarative cluster recovery mean in plain English?
+answer: >-
+  Instead of trying to manually scrub malware out of a compromised server or follow a stale 40-page rebuild wiki,
+  declarative recovery stores every cluster setting, security guardrail, resource limit, and application manifest
+  as version-controlled files in Git. When a cluster fails or is compromised, you provision a clean cluster and
+  let opt-in included **OpenShift GitOps** — plus optional **Red Hat Advanced Cluster Management (RHACM)** across
+  sites — recreate the exact approved state automatically — treating clusters like replaceable appliances rather than fragile pets.
+capabilities:
+  - declarative-rebuild
+intent: what-is-it
+why_they_ask: >-
+  Non-technical leaders and traditional infrastructure teams hear "GitOps declarative recovery" and want a clear
+  mental model of how it differs from VM snapshots or bare-metal imaging.
+say_it_like_this: >-
+  Declarative recovery means keeping the exact blueprint for your clusters, security rules, and apps
+  in Git. If ransomware hits, you stamp out a clean replacement from that blueprint instead of trying
+  to scrub an infected server.
+variants:
+  - explain declarative gitops disaster recovery
+  - cattle vs pets cluster recovery openshift
+difficulty: basic
+owner: ralvares
+status: draft

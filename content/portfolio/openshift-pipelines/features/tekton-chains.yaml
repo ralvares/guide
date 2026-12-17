@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Tekton Chains automated SLSA provenance
 summary: >-
-  Automatically observes pipeline builds, generates SLSA provenance attestations and signs container images
-  via RHTAS without developers handling signing keys.
+  Opt-in Tekton Chains controller (once installed and configured with signing keys or Red Hat Trusted Artifact Signer (RHTAS)) that observes
+  pipeline builds, generates SLSA provenance attestations, and signs container images without developers
+  handling signing keys directly.
 stages:
   - build
   - evidence

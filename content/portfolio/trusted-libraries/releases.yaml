@@ -11,7 +11,7 @@ releases:
       (starting in Technology Preview with popular Python libraries via packages.redhat.com/trusted-libraries).
       Every package is compiled inside Red Hat's hardened Konflux software factory and shipped with signed SLSA
       Level 3 build attestations and SBOMs, working seamlessly with standard pip and uv developer workflows.
-    release_notes_url: https://packages.redhat.com/
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_trusted_libraries/
     highlights:
       - title: Hardened Build-from-Source Package Index (Konflux + SLSA Level 3)
         kind: tech-preview
@@ -22,7 +22,7 @@ releases:
         why_it_matters: >-
           Eliminates blind trust in opaque public package repositories where typosquatting, compromised maintainer
           accounts, or tampered binary wheels can slip malware directly into enterprise AI and application builds.
-        source: https://packages.redhat.com/
+        source: https://docs.redhat.com/en/documentation/red_hat_trusted_libraries/
       - title: Drop-In pip & uv Compatibility with Continuous Rebuilds
         kind: tech-preview
         what_changed: >-
@@ -32,15 +32,15 @@ releases:
         why_it_matters: >-
           Gives security teams verifiable supply-chain provenance without slowing down Python application and AI
           data-science teams.
-        source: https://packages.redhat.com/
+        source: https://docs.redhat.com/en/documentation/red_hat_trusted_libraries/
       - title: Complements Red Hat Lightwell & Red Hat Advanced Developer Suite
         kind: tech-preview
         what_changed: >-
           Pairs cleanly with Red Hat Lightwell (pinned-version backported CVE fixes for legacy libraries), Red Hat
-          Dependency Analytics (IDE scanning), and Red Hat Trusted Profile Analyzer (SBOM/VEX governance) inside
+          Dependency Analytics (IDE scanning), and Red Hat Trusted Profile Analyzer (RHTPA, SBOM/VEX governance) inside
           Red Hat Advanced Developer Suite.
         why_it_matters: >-
           Gives customers a clear end-to-end open-source library strategy: pull verifiably built libraries from
           Trusted Libraries for modern Python apps, apply Lightwell backports when legacy apps cannot major-upgrade,
           and govern SBOMs/VEX continuously in RHTPA.
-        source: https://packages.redhat.com/
+        source: https://docs.redhat.com/en/documentation/red_hat_trusted_libraries/

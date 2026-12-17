@@ -10,6 +10,9 @@ stages:
   - platform
 maturity: ga
 since: '4.8'
+support: >-
+  ResourceQuotas and LimitRanges are built into core OpenShift; Vertical Pod Autoscaler (VPA) is an opt-in
+  included operator installed from OperatorHub.
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/optimize-nodes_pods_vertical_autoscaler_about
 owner: ralvares
 status: draft

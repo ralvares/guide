@@ -3,13 +3,12 @@ text: How does this help with DORA, NIS2 or our local regulator?
 answer: >-
   Regional regulations (DORA, NIS2, CRA, UAE IA, SAMA CSF) map into the same technical control hubs as PCI,
   NIST and ISO. Built-in OpenShift controls (API audit logs, RBAC, TLS, segmentation) and the included
-  Compliance Operator (no extra SKU) produce continuous platform evidence once, while optional RHACS and RHACM
+  Compliance Operator (no extra SKU) produce continuous platform evidence once, while optional Red Hat Advanced Cluster Security (RHACS) and Red Hat Advanced Cluster Management (RHACM)
   extend coverage to container workloads and multi-cluster fleets. Legal governance, third-party ICT contracts,
   and mandatory regulator incident reporting timelines (such as NIS2 24h/72h and DORA 4h-from-classification/72h
   deadlines) remain with your GRC and legal teams.
 capabilities:
   - benchmark-scanning
-  - api-audit-policy
   - workload-and-fleet-compliance
 intent: compliance
 why_they_ask: >-
@@ -17,10 +16,9 @@ why_they_ask: >-
   frameworks dread building separate compliance tooling for each regulator. Risk and platform leaders want to
   map one technical control baseline across multiple laws while keeping legal boundaries clear.
 say_it_like_this: >-
-  Start with OpenShift's built-in audit controls and included Compliance Operator to prove technical readiness
-  once across DORA, NIS2, PCI and local regulators — optionally add RHACS or RHACM for workloads and fleets —
-  while your GRC and legal teams own ICT contracts and mandatory regulator incident reporting timelines (such as
-  NIS2 24h/72h and DORA 4h-from-classification/72h deadlines).
+  Most regional rules map to the same technical foundations: continuous platform scans and
+  audit trails prove technical readiness once across frameworks, while your legal and risk
+  teams own contracts and incident deadlines.
 variants:
   - dora nis2 sama uae ia openshift compliance
   - regional regulator mapping

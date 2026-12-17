@@ -20,7 +20,6 @@ interface AppContextValue {
   schemaMismatch: boolean;
   filters: FilterState;
   setSegment: (seg: string) => void;
-  setRegion: (reg: string) => void;
   setAudiences: (audIds: string[]) => void;
   toggleAudience: (audId: string) => void;
   buildHref: (path: string, extraParams?: Record<string, string | undefined>) => string;
@@ -153,13 +152,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [updateFilters],
   );
 
-  const setRegion = useCallback(
-    (reg: string) => {
-      updateFilters((prev) => ({ ...prev, region: reg }));
-    },
-    [updateFilters],
-  );
-
   const setAudiences = useCallback(
     (audIds: string[]) => {
       updateFilters((prev) => ({ ...prev, audiences: audIds }));
@@ -209,12 +201,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
       schemaMismatch,
       filters,
       setSegment,
-      setRegion,
       setAudiences,
       toggleAudience,
       buildHref,
     }),
-    [meta, catalog, glossary, loading, error, schemaMismatch, filters, setSegment, setRegion, setAudiences, toggleAudience, buildHref],
+    [meta, catalog, glossary, loading, error, schemaMismatch, filters, setSegment, setAudiences, toggleAudience, buildHref],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

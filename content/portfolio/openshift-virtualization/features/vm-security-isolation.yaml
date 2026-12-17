@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Virtual machine isolation, encrypted disks & UDN
+name: Virtual machine isolation, SCC/SELinux & UDN
 summary: >-
-  Isolates legacy VMs on OpenShift with hardware virtualization, User-Defined Networks, encrypted persistent
-  volumes and RBAC without needing a separate hypervisor silo.
+  Opt-in included operator isolating VMs inside KVM/QEMU virt-launcher pods with Kubernetes RBAC, SCC/SELinux
+  confinement, dedicated node pools, and User-Defined Networks (underlying CSI storage or guest-OS encryption
+  handles VM disk encryption; physical host and guest-OS hardening remain required).
 stages:
   - platform
   - runtime

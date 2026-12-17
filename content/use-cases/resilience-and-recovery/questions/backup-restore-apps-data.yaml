@@ -1,10 +1,10 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we back up and restore applications and their persistent data?
 answer: >-
-  OpenShift API for Data Protection (OADP, based on Velero) is included with OpenShift (no extra SKU) and backs
-  up namespaces, Kubernetes resources, and persistent volumes on schedule to external storage. Providing immutable
-  WORM object-lock backup storage and running regular restore drills remain customer architecture and process
-  responsibilities.
+  OpenShift API for Data Protection (OADP, based on Velero) is an opt-in operator included with OpenShift (no
+  extra SKU) that, once installed and configured, backs up namespaces, Kubernetes resources, and persistent
+  volumes on schedule to external storage. Providing immutable WORM object-lock backup storage and running
+  regular restore drills remain customer architecture and process responsibilities.
 capabilities:
   - application-backup
 intent: how-it-works
@@ -13,9 +13,9 @@ why_they_ask: >-
   persistent volumes and cluster objects. Operations and resilience leads want reliable scheduled backups
   paired with tamper-resistant storage so data survives ransomware or accidental deletion.
 say_it_like_this: >-
-  Git rebuilds your app blueprints, while OpenShift's included OpenShift API for Data Protection (OADP) — once
-  installed and scheduled — restores your application data from external storage. Pair it with immutable
-  write-once storage and regular restore drills so recovery copies stay safe from tampering or deletion.
+  Git rebuilds your app blueprints, while OpenShift's included backup operator restores application
+  data from external storage. Pair it with immutable write-once storage and regular restore drills so
+  backups stay safe.
 variants:
   - oadp velero backup persistent volumes
   - kubernetes application backup

@@ -9,6 +9,8 @@ summary: >-
 upstream:
   - Dogtag PKI
 docs: https://docs.redhat.com/en/documentation/red_hat_certificate_system/
+vex_match:
+  - "cpe:/a:redhat:certificate_system:"
 sku:
   offerings:
     - Red Hat Certificate System

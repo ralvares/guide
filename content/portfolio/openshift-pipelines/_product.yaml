@@ -3,12 +3,14 @@ name: Red Hat OpenShift Pipelines
 short: OpenShift Pipelines
 tier: included-operator
 summary: >-
-  Cloud-native CI/CD based on Tekton with Tekton Chains to automatically generate SLSA build provenance and
-  sign container images in-cluster.
+  Opt-in included cloud-native CI/CD operator based on Tekton, with Tekton Chains configurable to generate
+  SLSA build provenance and sign container images in-cluster once signing keys or Red Hat Trusted Artifact Signer (RHTAS) are configured.
 upstream:
   - Tekton
   - Tekton Chains
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/
+vex_match:
+  - "cpe:/a:redhat:openshift_pipelines:"
 sku:
   offerings:
     - Included with Red Hat OpenShift Container Platform

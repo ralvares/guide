@@ -29,10 +29,6 @@ declare global {
 
 const cache = new Map<string, Promise<unknown>>();
 
-export function clearDataCache(): void {
-  cache.clear();
-}
-
 function resolveDataUrl(relPath: string, rootFallback = false): string {
   if (rootFallback || import.meta.env.DEV) {
     return `/data/${relPath}`;
@@ -65,7 +61,7 @@ async function fetchJsonOnce<T>(relPath: string, noStore = false): Promise<T> {
   return JSON.parse(text) as T;
 }
 
-export async function fetchDataJson<T>(relPath: string): Promise<T> {
+async function fetchDataJson<T>(relPath: string): Promise<T> {
   if (cache.has(relPath)) {
     return cache.get(relPath) as Promise<T>;
   }
@@ -103,7 +99,25 @@ export const loadTrackPage = (id: string) => fetchDataJson<BuiltTrackPage>(`trac
 export const loadNewsPage = (id: string) => fetchDataJson<BuiltNewsPage>(`news/${id}.json`);
 export const loadTopicPage = (id: string) => fetchDataJson<BuiltTopicPage>(`topics/${id}.json`);
 export const loadCvePage = (id: string) => fetchDataJson<BuiltCvePage>(`cves/${id}.json`);
-export const loadFrameworkPage = (id: string) => fetchDataJson<BuiltFrameworkPage>(`controls/${id}.json`);
+export const loadFrameworkPage = async (id: string): Promise<BuiltFrameworkPage> => {
+  const page = await fetchDataJson<BuiltFrameworkPage>(`controls/${id}.json`);
+  if (!page.hub_data) return page;
+  return {
+    ...page,
+    controls: page.controls.map((c) => {
+      const h = page.hub_data?.[c.hub];
+      if (!h) return c;
+      return {
+        ...c,
+        other_controls: c.other_controls.length > 0 ? c.other_controls : h.other_controls,
+        regulations: c.regulations.length > 0 ? c.regulations : h.regulations,
+        capabilities: c.capabilities.length > 0 ? c.capabilities : h.capabilities,
+        compliance_blueprint: c.compliance_blueprint ?? h.compliance_blueprint,
+        questions: c.questions.length > 0 ? c.questions : h.questions,
+      };
+    }),
+  };
+};
 export const loadRegulationRegion = (region: string) =>
   fetchDataJson<BuiltRegulationRegionPage>(`regulations/${region}.json`);
 export const loadProductPage = (id: string) => fetchDataJson<BuiltProductPage>(`products/${id}.json`);
@@ -117,17 +131,4 @@ export function buildGitHubEditUrl(meta: BuiltMeta | null, file: string): string
   if (!meta?.repo_url) return null;
   const branch = meta.branch || 'main';
   return `${meta.repo_url}/edit/${branch}/${file}`;
-}
-
-export function buildSuggestIssueUrl(
-  meta: BuiltMeta | null,
-  template: 'add-question.yml' | 'suggest-news.yml',
-  params: Record<string, string | undefined> = {},
-): string | null {
-  if (!meta?.repo_url) return null;
-  const qs = new URLSearchParams({ template });
-  for (const [k, v] of Object.entries(params)) {
-    if (v) qs.set(k, v);
-  }
-  return `${meta.repo_url}/issues/new?${qs.toString()}`;
 }

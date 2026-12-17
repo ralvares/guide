@@ -4,17 +4,23 @@ concept: Query cluster vulnerability and security posture data in plain language
   to speed up triage and exploration.
 features:
   - lightspeed/acs-natural-language-query
+  - rhacs/cve-search
 hubs:
   - hub: vulnerability-management
     coverage: partial
     coverage_note: >-
-      Covered: optional natural-language triage helper (Tech Preview) over existing RHACS findings. Still needed:
+      Covered: optional natural-language triage helper (Tech Preview) over existing Red Hat Advanced Cluster Security (RHACS) findings. Still needed:
       deterministic vulnerability scanning, VEX governance, and remediation SLAs.
+  - hub: asset-inventory
+    coverage: partial
+    coverage_note: >-
+      Covered: plain-English exploration of deployed workloads and cluster security posture over live Red Hat Advanced Cluster Security (RHACS)
+      telemetry. Still needed: authoritative CMDB/CSPM inventory and formal exported audit reports.
 outcomes:
   risk: Shortens investigation time for operators who do not memorize complex
     query syntax.
   metric: Time from question to actionable cluster security summary.
-  effort: Optional AI assistant (Technology Preview) layered on existing RHACS security telemetry.
+  effort: Optional AI assistant (Technology Preview) layered on existing Red Hat Advanced Cluster Security (RHACS) security telemetry.
   money: Improves analyst productivity without replacing core security engines.
 owner: ralvares
 status: draft
@@ -23,6 +29,11 @@ solution_layers:
   process: >-
     Use natural-language triage to accelerate initial incident exploration, while relying on deterministic
     policy reports and exported audit views for formal compliance evidence.
+  architecture: >-
+    OpenShift Lightspeed requires a customer-configured bring-your-own LLM endpoint via OLSConfig (such as
+    self-hosted vLLM on OpenShift AI for sovereign data residency or an approved enterprise provider),
+    supports explicit telemetry opt-out via OLSConfig and cluster telemetry settings, and runs read-only in
+    interactive mode with zero automated cluster mutations without human-approved ApprovalPolicy gates.
   products: >-
-    OpenShift Lightspeed for RHACS (Technology Preview) lets operators query cluster vulnerabilities,
-    deployments, and security posture in plain English on top of live RHACS telemetry.
+    OpenShift Lightspeed for Red Hat Advanced Cluster Security (RHACS), in Technology Preview, lets operators query
+    cluster vulnerabilities, deployments, and security posture in plain English on top of live RHACS telemetry.

@@ -4,7 +4,7 @@ answer: >-
   For many technical checks, yes — the Compliance Operator (included with OpenShift at no extra SKU) generates
   declarative remediations that can be reviewed and applied via MachineConfig or Kubernetes objects. Not every
   rule has an automated fix (manual and organizational checks remain human-driven), and host OS MachineConfig
-  fixes trigger rolling node restarts, so teams should review and apply them through GitOps change windows
+  fixes trigger rolling node restarts, so teams should review and apply them through Git-reviewed change windows
   rather than blindly auto-applying in production.
 capabilities:
   - automated-compliance-remediation
@@ -14,9 +14,9 @@ why_they_ask: >-
   node by hand. Platform engineers want repeatable remediation without risking unplanned production reboots or
   uncontrolled changes.
 say_it_like_this: >-
-  Instead of manually editing configs on 50 servers, OpenShift's included Compliance Operator drafts the fix
-  for review so you can roll out approved node updates safely during planned GitOps change windows — while
-  manual process checks stay with your team.
+  Instead of editing configs by hand on dozens of servers, the platform drafts declarative
+  fixes for your team to review and roll out during planned change windows -- while manual
+  process controls stay with your team.
 variants:
   - auto remediate compliance operator
   - machineconfig compliance fixes

@@ -25,7 +25,10 @@ gaps:
   - confidential-tee-hardware-limits
   - hsm-hyok-hardware
   - application-crypto-inventory
+  - external-vault-hsm
+  - physical-hypervisor-security
 labs:
+  - pqc-tls-and-fips-verification
   - enforcing-tls-end-to-end
   - sandboxed-workloads-kata
 segment_notes:
@@ -34,10 +37,15 @@ segment_notes:
     top board topics — show that OpenShift 4.22+ and 5.0 already negotiate
     hybrid post-quantum key exchange (X25519MLKEM768) by default for TLS 1.3
     only when both peers support it (not TLS 1.2 or ML-DSA certificates, and
-    subject to FIPS-mode algorithm constraints).
+    excluded when strict FIPS mode is enabled).
   public-sector: >-
     Emphasize FIPS-validated cryptography at install, NBDE Tang disk encryption
     for edge nodes, and Confidential Containers with Trustee attestation.
+  healthcare: >-
+    Highlight end-to-end TLS/mTLS for clinical traffic, install-time FIPS mode
+    where mandated, and Confidential Containers with customer-hosted Trustee for
+    sensitive genomic or patient-analytics workloads (remembering database and
+    PV encryption must be configured alongside platform controls).
 story:
   headline: Protect sensitive data in transit, at rest, in use and against future
     quantum threats.
@@ -84,9 +92,9 @@ objections:
     audiences:
       - platform-engineer
       - it-director
-    reply: "Be 100% upfront: no — OpenShift FIPS mode MUST be enabled at initial
-      cluster installation time. Plan that switch before deploying regulated
-      clusters."
+    reply: "No — OpenShift FIPS mode MUST be enabled at initial cluster
+      installation time and cannot be toggled retroactively. Plan that switch
+      before deploying regulated clusters."
   - they_say: Post-quantum cryptography sounds like a 2030 problem — why talk about
       it today?
     audiences:
@@ -110,29 +118,34 @@ objections:
     reply: >-
       Selective protection is the key: only enable Confidential Containers
       (via included OpenShift Sandboxed Containers + Red Hat build of Trustee)
-      on the specific sensitive pods that truly need in-memory isolation. Be
-      honest about boundaries — it requires supported Intel TDX or AMD SEV-SNP
-      CPUs (confirm your target cloud or bare-metal TEE support matrix),
-      hosting Trustee on a separate customer-controlled trusted/sovereign
-      cluster paired with your HSM, and adds performance and encrypted-storage
-      trade-offs; Confidential GPUs in optional OpenShift AI remain Technology
-      Preview and require NVIDIA Hopper/Blackwell Confidential GPUs alongside
-      TEE CPUs.
+      on the specific sensitive pods that truly need in-memory isolation. It
+      requires supported Intel TDX or AMD SEV-SNP CPUs (confirm your target
+      cloud or bare-metal TEE support matrix), hosting Trustee on a separate
+      customer-controlled trusted/sovereign cluster paired with your HSM, and
+      carries performance and encrypted-storage trade-offs (for Confidential
+      GPUs in optional OpenShift AI — Technology Preview — see the AI & Model
+      Security track).
   - they_say: Does Red Hat sell the physical HSM hardware where we keep our master keys?
     audiences:
       - ciso
       - security-architect
     reply: >-
       No — you keep full control of your own Thales, Utimaco, Entrust, or cloud
-      KMS/HSM hardware. OpenShift KMS/Vault integrations, included Trustee, and
-      External Secrets Operator integrate cleanly with your KMS/HSM so Red Hat
-      or a cloud hoster never touches your root keys.
+      KMS/HSM hardware. OpenShift KMS/Vault integrations and included Trustee
+      integrate cleanly with your KMS/HSM so Red Hat or a cloud hoster never
+      touches your root keys (see the Secrets & Certificates track for External
+      Secrets Operator and Secrets Store CSI vault patterns).
 owner: ralvares
 status: draft
 question_order:
+  - what-data-states-covered
   - is-data-encrypted-transit-rest
   - do-you-support-fips
+  - fips-vs-post-quantum-tradeoff
   - protect-data-from-cloud-provider
   - know-tee-is-genuine
   - are-we-ready-for-post-quantum
+  - roll-out-pqc-and-tls-profiles
+  - why-confidential-computing-matters
+  - byok-vs-hyok-and-limits
 category: protect-and-isolate

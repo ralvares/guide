@@ -5,18 +5,19 @@ capabilities:
   - golden-paths
   - policy-gate-on-promotion
   - trusted-dependencies
+  - automated-dependency-updates
 lab: trusted-sources-allowed-registries
 audiences:
   - devsecops-engineer
   - security-architect
   - developer
   - ciso
-minutes: 6
+minutes: 5
 environment:
   needs: >-
     OpenShift 4.x or 5.0 cluster with cluster-admin read access, plus optional Red Hat Developer Hub (RHDH),
-    RHADS-SSC 1.9 (Konflux downstream with Conforma 0.7 - note RHADS-SSC 1.9 does not support air-gapped or FIPS
-    clusters), and RHTPA 3.2 / RHDA / Red Hat Trusted Libraries (Tech Preview) / Lightwell for full software supply
+    Red Hat Advanced Developer Suite (RHADS-SSC) 1.9 (Konflux downstream with Conforma 0.7 - note RHADS-SSC 1.9 does not support air-gapped or FIPS
+    clusters), and Red Hat Trusted Profile Analyzer (RHTPA) 3.2 / Red Hat Dependency Analytics (RHDA) / Red Hat Trusted Libraries (Tech Preview) / Lightwell for full software supply
     chain inspection.
 steps:
   - say: >-

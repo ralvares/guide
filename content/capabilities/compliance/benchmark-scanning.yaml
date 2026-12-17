@@ -9,7 +9,7 @@ hubs:
   - hub: platform-compliance
     coverage: partial
     coverage_note: >-
-      Covered: scheduled platform and RHCOS host benchmark checks (CIS, NIST, PCI DSS, STIG, BSI) with
+      Covered: scheduled platform and Red Hat Enterprise Linux CoreOS (RHCOS) host benchmark checks (CIS, NIST, PCI DSS, STIG, BSI) with
       machine-readable audit evidence export. Still needed: automated drift remediation, workload-level
       compliance checks, custom waivers, and formal GRC/auditor certification.
 outcomes:
@@ -32,7 +32,7 @@ solution_layers:
     Select the target regulatory profiles with your compliance team, define scan schedules, and establish an
     exception/waiver review cadence for intentional deviations.
   platform: >-
-    OpenShift Compliance Operator (included operator) continuously evaluates control-plane and RHCOS node
+    OpenShift Compliance Operator (included operator) continuously evaluates control-plane and Red Hat Enterprise Linux CoreOS (RHCOS) node
     configurations against CIS, NIST 800-53, PCI DSS, DISA STIG, NERC CIP, Essential Eight, and BSI benchmarks.
   partners: >-
     Accredited external auditors and enterprise GRC platforms consume exported scan evidence for formal

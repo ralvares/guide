@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How does continuous compliance scanning work on OpenShift in plain English?
+answer: >-
+  Once you install the opt-in **Compliance Operator** (included with OpenShift at no extra SKU), you bind one or
+  more official benchmark profiles (such as CIS OpenShift, PCI DSS 4.0, NIST 800-53, or DISA STIG) to a recurring
+  schedule (`ScanSettingBinding`). On that schedule, the operator inspects both the Kubernetes control plane and
+  every Red Hat Enterprise Linux CoreOS (RHCOS) worker/control-plane node, records pass/fail/manual results as native Kubernetes objects, and
+  optionally generates declarative `ComplianceRemediation` fixes that your team reviews and applies through
+  Git-reviewed change control or controlled maintenance windows.
+capabilities:
+  - benchmark-scanning
+  - automated-compliance-remediation
+intent: what-is-it
+why_they_ask: >-
+  Teams moving from annual manual audits want a plain-English explanation of how automated cluster compliance
+  scanning and drift tracking work compared to ad-hoc shell scripts.
+say_it_like_this: >-
+  Once installed and scheduled, OpenShift runs recurring checks on your cluster and nodes
+  against official benchmarks like CIS or PCI, flags drift in structured reports, and
+  drafts fixes for your team to review.
+variants:
+  - explain openshift compliance operator simply
+  - how does scansettingbinding work
+difficulty: basic
+owner: ralvares
+status: draft

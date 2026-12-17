@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Does runtime eBPF monitoring require fragile kernel modules or hurt production performance?
+answer: >-
+  No kernel-module compilation is required. Optional **Red Hat Advanced Cluster Security (RHACS)** Collector uses
+  CO-RE eBPF (`CORE_BPF`) directly on supported Red Hat Enterprise Linux CoreOS kernels to observe container
+  process execution and network connections safely inside kernel verifier guardrails — avoiding out-of-tree kernel
+  modules that break during RHCOS upgrades. Because Collector inspects kernel events asynchronously in lightweight
+  ring buffers rather than proxying every system call inline, overhead stays low, though high-churn workloads
+  should still be sized and validated in staging.
+capabilities:
+  - runtime-threat-detection
+  - behavioral-baselines
+intent: comparison
+why_they_ask: >-
+  Platform engineers who have suffered kernel panics or broken upgrades from third-party kernel-module security
+  agents are cautious about any node-level runtime collector.
+say_it_like_this: >-
+  Runtime collection uses kernel-verified eBPF rather than fragile out-of-tree kernel modules, keeping
+  node upgrades smooth and overhead low. Still validate collector sizing on your highest-churn
+  workloads in staging.
+variants:
+  - rhacs core ebpf vs kernel module overhead
+  - container runtime agent performance impact openshift
+difficulty: intermediate
+owner: ralvares
+status: draft

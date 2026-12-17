@@ -9,7 +9,15 @@ aliases: [] # required: search aliases (e.g. [PCI, PCI DSS])
 # co_annotation: # optional: Compliance Operator rule mapping
 #   name: ""
 #   strip_prefix: ""
-# license_note: "" # optional: licensing note for short control titles
+# license_note: "" # optional: licensing note for short paraphrased control titles
+auditor_guidance: # required: plain ASCII, zero raw Markdown
+  scope_and_isolation: ""
+  what_auditors_ask:
+    - ""
+  dont_say_this:
+    - ""
+  evidence_artifacts:
+    - ""
 owner: "" # required: GitHub handle
 status: draft # required: draft | reviewed
-# reviewed: 2026-01-01 # required when status is reviewed
+# reviewed: '2026-01-01' # required when status is reviewed

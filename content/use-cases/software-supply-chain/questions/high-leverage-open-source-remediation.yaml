@@ -8,18 +8,16 @@ answer: >-
   optional Red Hat Lightwell supplies signed, backported packages with VEX
   advisories for curated, eligible Java (Maven) and Python (PyPI) ecosystems.
 capabilities:
-  - trusted-dependencies
+  - sbom-inventory
   - backported-remediation
-  - sbom-management
 intent: how-it-works
 why_they_ask: >-
   Many severe CVEs sit inside indirect libraries buried several levels deep in a dependency tree, where bumping a
   major version risks breaking production apps and burning sprints on rewrites.
 say_it_like_this: >-
-  Optional Red Hat Trusted Profile Analyzer shows which nested/indirect
-  open-source library fix removes the most risk across your portfolio, and
-  optional Red Hat Lightwell supplies drop-in patched packages for eligible Java
-  and Python libraries so developers close CVEs without rewriting working apps.
+  Skip risky major upgrades by pinpointing which shared indirect libraries remove the most risk across
+  your apps. Then drop in backported security patches for eligible Java and Python packages without
+  rewriting code.
 variants:
   - fix transitive dependencies java python lightwell
   - jaxb ultralytics deep dependency tree remediation

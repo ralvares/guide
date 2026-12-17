@@ -10,18 +10,20 @@ hubs:
     coverage: partial
     coverage_note: >-
       Covered: scheduled backup and restore of application namespaces, Kubernetes manifests, and persistent
-      volumes via OADP. Still needed: control-plane etcd snapshots, declarative GitOps rebuild pipelines,
+      volumes via OpenShift API for Data Protection (OADP). Still needed: control-plane etcd snapshots, declarative GitOps rebuild pipelines,
       immutable WORM/air-gapped storage targets, and regular DR restore drills.
 outcomes:
   risk: Protects stateful application data that cannot be reconstructed from Git alone.
   metric: Verified backup success rate and tested restore point objective (RPO).
-  effort: Declarative OADP Schedule and Backup CRs.
+  effort: Declarative OpenShift API for Data Protection (OADP) Schedule and Backup CRs.
   money: Included with OpenShift.
 gaps:
   - air-gapped-backup-storage
 mitigates:
   - T1485
   - T1490
+labs:
+  - oadp-etcd-disaster-recovery
 owner: ralvares
 status: draft
 delivery_mode: platform
@@ -33,7 +35,7 @@ solution_layers:
     Write backups to off-cluster, access-separated object storage with WORM/Object-Lock enabled so compromised
     cluster credentials cannot delete recovery points.
   platform: >-
-    OpenShift API for Data Protection (OADP, included operator) schedules Velero-based backups and restores of
-    namespaces, Kubernetes objects, and persistent volumes natively.
+    OpenShift API for Data Protection (OADP, opt-in included operator) schedules Velero-based backups and
+    restores of namespaces, Kubernetes objects, and persistent volumes once installed and configured.
   partners: >-
     Enterprise storage arrays and backup platforms supply immutable Object-Lock or air-gapped vault targets.

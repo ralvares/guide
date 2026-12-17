@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Can it stop an active container attack automatically?
 answer: >-
-  Yes, for rapid containment — optional RHACS runtime enforcement uses
+  Yes, for rapid containment — optional Red Hat Advanced Cluster Security (RHACS) runtime enforcement uses
   **asynchronous detect-and-terminate** (eBPF detection triggers pod deletion or
   deployment scale-down, not synchronous pre-execution kernel syscall blocking,
   so a fast payload can briefly execute before termination), breaking the
@@ -17,9 +17,10 @@ intent: how-it-works
 why_they_ask: >-
   Alerts that sit in a queue overnight give attackers hours to move laterally, so security leaders want to know
   how fast the platform can contain a confirmed intrusion without waiting for a human.
-say_it_like_this: Start in alert-only mode while tuning, then enable optional RHACS auto-kill for high-confidence
-  threats so an attacker's shell is severed in seconds even at 3 a.m. — while your team patches the underlying app flaw
-  or tightens NetworkPolicies to stop it coming back.
+say_it_like_this: >-
+  Start in alert-only mode while tuning, then enable automated pod termination for high-confidence
+  threats so an attacker's shell is severed within seconds even at 3 a.m. while your team patches the
+  underlying flaw.
 variants:
   - auto kill compromised pod acs
   - automated container containment

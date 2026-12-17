@@ -12,12 +12,14 @@ hubs:
     coverage: partial
     coverage_note: >-
       Covered: uniform fleet-wide admission enforcement combining native CEL ValidatingAdmissionPolicy with
-      centrally distributed Gatekeeper and RHACS admission rules. Still needed: day-1 GitOps cluster onboarding,
-      ongoing configuration drift remediation, and cloud-account CSPM governance.
+      centrally distributed Gatekeeper and Red Hat Advanced Cluster Security (RHACS) admission rules. Still needed: day-1 GitOps cluster
+      onboarding, ongoing configuration drift remediation, and cloud-account CSPM governance.
+gaps:
+  - cloud-account-cspm
 outcomes:
   risk: Enforces uniform admission guardrails across every cluster in the fleet.
   metric: 100% of production clusters enforcing central admission constraints.
-  effort: Managed centrally from RHACM hub and RHACS Central.
+  effort: Managed centrally from Red Hat Advanced Cluster Management (RHACM) hub and Red Hat Advanced Cluster Security (RHACS) Central.
   money: Eliminates per-cluster admission policy drift.
 labs:
   - admission-governance-gatekeeper
@@ -32,5 +34,5 @@ solution_layers:
     OpenShift enforces native Kubernetes ValidatingAdmissionPolicy (CEL) in-process at the API server with
     zero external webhook dependencies.
   products: >-
-    RHACM distributes Gatekeeper and native admission policies across managed clusters, while RHACS Central
+    Red Hat Advanced Cluster Management (RHACM) distributes Gatekeeper and native admission policies across managed clusters, while Red Hat Advanced Cluster Security (RHACS) Central
     pushes unified CVE, signature, and deployment admission gates fleet-wide.

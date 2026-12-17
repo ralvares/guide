@@ -5,18 +5,17 @@ concept: >-
   MFA policies govern every human login.
 features:
   - ocp/federated-oauth
-  - keycloak/enterprise-sso-oidc
 hubs:
   - hub: identity-and-access-control
     coverage: partial
     coverage_note: >-
-      Covered: federating human cluster logins to corporate OIDC or LDAP identity providers (or SAML 2.0 brokered
-      via Red Hat build of Keycloak) with MFA and centralized offboarding (after removing kubeadmin). Still
-      needed: RBAC privilege reviews, workload least-privilege controls, and enterprise PAM for just-in-time
-      session recording.
+      Covered: federating human cluster logins to corporate OIDC or LDAP identity providers with MFA and
+      centralized offboarding (after removing kubeadmin). Still needed: SAML-to-OIDC brokering or sovereign
+      on-prem IdP (optional Keycloak), RBAC privilege reviews, workload least-privilege controls, and enterprise
+      PAM for just-in-time session recording.
 outcomes:
   risk: >-
-    Eliminates local cluster passwords once the bootstrap kubeadmin user is removed and enforces enterprise
+    Eliminates local cluster passwords once local bootstrap administrator accounts are removed and enforces enterprise
     MFA and centralized offboarding (bounded by short configured OAuth token lifetimes or active token
     revocation).
   metric: 100% of human cluster logins federated through corporate IdP with MFA.
@@ -28,12 +27,10 @@ mitigates:
   - T1078
 owner: ralvares
 status: draft
-delivery_mode: hybrid
+delivery_mode: platform
 solution_layers:
   process: Enforce MFA, disable shared admin logins and tie cluster roles to central HR-driven identity groups.
   platform: >-
     OpenShift OAuth integrates natively with OIDC, LDAP, and Active Directory (and removes the bootstrap
-    kubeadmin user); SAML 2.0 is not a native OpenShift OAuth IdP and must be brokered via OIDC.
-  products: >-
-    Red Hat build of Keycloak provides sovereign, on-premises SSO, MFA, and SAML-to-OIDC identity brokering
-    when cloud IdPs cannot be used or corporate directories require SAML 2.0.
+    kubeadmin user); SAML 2.0 is not a native OpenShift OAuth IdP and must be brokered via an OIDC identity
+    broker.

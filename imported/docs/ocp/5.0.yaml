@@ -1,8 +1,8 @@
 # source: https://github.com/openshift/openshift-docs.git (enterprise-5.0)
 # source_version: 5.0
-# imported: 2026-12-16
+# imported: 2026-12-17
 # license: Apache-2.0 (Red Hat Documentation)
-# checksum: sha256:27de3f9aea5730c139f912140bb1aa4ecc3e4ed224430f65b6362859982f5d7c
+# checksum: sha256:b279d29eee74ed6e9f10b3873d9b36b61e41bb7cd0adf3b7c644f154ebb04117
 - id: security/allowing-javascript-access-api-server
   title: Allowing JavaScript-based access to the API server from additional hosts
   headings: []
@@ -30,7 +30,7 @@
 - id: security/cert_manager_operator/cert-manager-creating-certificate
   title: Configuring certificates with an issuer
   headings: []
-  summary: RedHat Knowledgebase solution
+  summary: Red Hat Knowledgebase solution
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/cert_manager_operator/cert-manager-creating-certificate
 - id: security/cert_manager_operator/cert-manager-customizing-api-fields
@@ -513,7 +513,8 @@
 - id: security/external_secrets_operator/external-secrets-operator-api
   title: External Secrets Operator for Red Hat OpenShift APIs
   headings: []
-  summary: "| operator.openshift.io | v1alpha1 | externalsecretsConfig"
+  summary: API reference for External Secrets Operator for Red Hat OpenShift (operator.openshift.io/v1alpha1
+    externalsecretsConfig).
   tech_preview: true
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/external_secrets_operator/external-secrets-operator-api
 - id: security/external_secrets_operator/external-secrets-operator-config-net-policy
@@ -591,8 +592,7 @@
     - Checking the AIDE configuration
     - Determining the FileIntegrity object phase
     - Determining that the daemon set pods are running on the expected nodes
-    - +
-  summary: "Issue:: You want to generally troubleshoot issues with the File Integrity Operator."
+  summary: "Issue: You want to generally troubleshoot issues with the File Integrity Operator."
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/file_integrity_operator/file-integrity-operator-troubleshooting
 - id: security/file_integrity_operator/file-integrity-operator-understanding
@@ -710,7 +710,7 @@
 - id: security/pod-vulnerability-scan
   title: Scanning pods for vulnerabilities
   headings: []
-  summary: "The RedHat Quay Container Security Operator:"
+  summary: "The Red Hat Quay Container Security Operator:"
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/pod-vulnerability-scan
 - id: security/rosa-adding-additional-constraints-for-ip-based-aws-role-assumption
@@ -752,8 +752,8 @@
     - Benefits of the Advanced Audit Logging Framework
     - Performance considerations
     - Prerequisites for the Advanced Audit Logging Framework
-  summary: The Advanced Audit Logging Framework in SPO 0.10.0 logs activity from an RedHat Enterprise Linux CoreOS (RHCOS)
-    container back to the hosting cluster and produces detailed logs in a JSON Lines format.
+  summary: The Advanced Audit Logging Framework in SPO 0.10.0 logs activity from an Red Hat Enterprise Linux CoreOS
+    (RHCOS) container back to the hosting cluster and produces detailed logs in a JSON Lines format.
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/security_profiles_operator/spo-logging
 - id: security/security_profiles_operator/spo-overview
@@ -844,7 +844,7 @@
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/zero_trust_workload_identity_manager/zero-trust-manager-install
 - id: security/zero_trust_workload_identity_manager/zero-trust-manager-mesh-integration-multi-cluster
-  title: Integrating SPIRE federation with multi-cluster RedHat OpenShift Service Mesh
+  title: Integrating SPIRE federation with multi-cluster Red Hat OpenShift Service Mesh
   headings: []
   summary: Installing the Zero Trust Workload Identity Manager Zero Trust Workload Identity Manager SPIRE federation
   tech_preview: false
@@ -856,7 +856,7 @@
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/security/zero_trust_workload_identity_manager/zero-trust-manager-mesh-integration
 - id: security/zero_trust_workload_identity_manager/zero-trust-manager-monitoring
-  title: Monitoring Zero Trust Workload Identity Managergit
+  title: Monitoring Zero Trust Workload Identity Manager
   headings: []
   summary: Setting up metrics collection for user-defined projects
   tech_preview: false
@@ -1037,9 +1037,7 @@
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/authentication/managing-oauth-access-tokens
 - id: authentication/managing-security-context-constraints
   title: Managing security context constraints
-  headings:
-    - Do not modify the default SCCs. Customizing the default SCCs can lead to issues when some of the platform pods
-      deploy or
+  headings: []
   summary: Default SCCs are created during installation and when you install some Operators or other components. As a
     cluster administrator, you can also create your own SCCs by using the OpenShift CLI (oc).
   tech_preview: false
@@ -1198,8 +1196,7 @@
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/networking/network_security/AdminNetworkPolicy/ovn-k-egress-nodes-networks-peer
 - id: networking/network_security/configuring-ipsec-ovn
   title: Configuring IPsec encryption
-  headings:
-    - "The following support limitations exist for IPsec on a OpenShift Container Platform cluster:"
+  headings: []
   summary: IPsec is disabled by default. You can enable IPsec either during or after installing the cluster. For
     information about cluster installation, see OpenShift Container Platform installation overview.
   tech_preview: false
@@ -1239,7 +1236,7 @@
   headings:
     - Network policies and their scope
     - How network policy is evaluated and applied
-  summary: "Cluster-scoped network policy:: Cluster and network administrators can use the AdminNetworkPolicy to define
+  summary: "Cluster-scoped network policy: Cluster and network administrators can use the AdminNetworkPolicy to define
     network policy at the cluster level. The AdminNetworkPolicy feature consists of two APIs: the AdminNetworkPolicy API
     and BaselineAdminNetworkPolicy API. These APIs are used"
   tech_preview: false
@@ -1476,8 +1473,8 @@
   headings:
     - Deploying workloads using the web console
     - Deploying workloads using the CLI
-  summary: You can install the using either the web console or OpenShift CLI (oc). Before installing the , you must
-    prepare your OpenShift Container Platform cluster.
+  summary: You can install the OpenShift Sandboxed Containers Operator using either the web console or OpenShift CLI (oc).
+    Before installing the Operator, you must prepare your OpenShift Container Platform cluster.
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/sandboxed_containers/deploying-sandboxed-container-workloads
 - id: sandboxed_containers/monitoring-sandboxed-containers
@@ -1488,17 +1485,18 @@
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/sandboxed_containers/monitoring-sandboxed-containers
 - id: sandboxed_containers/sandboxed-containers-1.3-release-notes
-  title: release notes
+  title: OpenShift Sandboxed Containers release notes
   headings:
     - About this release
     - New features and enhancements
     - Container ID in metrics list
-    - availability on AWS bare metal
-    - Support for on single-node OpenShift
+    - OpenShift sandboxed containers availability on AWS bare metal
+    - Support for OpenShift sandboxed containers on single-node OpenShift
     - Bug fixes
     - Known issues
     - Asynchronous errata updates
-  summary: These release notes track the development of alongside Red Hat OpenShift Container Platform .
+  summary: These release notes track the development of OpenShift sandboxed containers alongside Red Hat OpenShift
+    Container Platform.
   tech_preview: true
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/sandboxed_containers/sandboxed-containers-1.3-release-notes
 - id: sandboxed_containers/sandboxed-containers-moved
@@ -1526,7 +1524,6 @@
   title: About Kopia
   headings:
     - OADP integration with Kopia
-    - "The following example shows a DataProtectionApplication CR configured for using Kopia:"
   summary: "Kopia supports network and local storage locations, and many cloud or remote storage locations, including:"
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-about-kopia
@@ -1566,7 +1563,7 @@
 - id: backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-enabling-parallel-backup-processing
   title: Enabling parallel backup processing
   headings: []
-  summary: . You must have a DPA CR configured and deployed in your cluster.
+  summary: You must have a DPA CR configured and deployed in your cluster.
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-enabling-parallel-backup-processing
 - id: backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-parallel-backup-processing-in-oadp
@@ -1578,9 +1575,7 @@
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-parallel-backup-processing-in-oadp
 - id: backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-scheduling-backups-doc
   title: Scheduling backups using Schedule CR
-  headings:
-    - .Prerequisites
-    - "To schedule a backup at specific intervals, enter the <durationinminutes> in the following format:"
+  headings: []
   summary: You schedule backups by creating a Schedule custom resource (CR) instead of a Backup CR.
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/backing_up_and_restoring/oadp-scheduling-backups-doc
@@ -1702,14 +1697,13 @@
 - id: backup_and_restore/application_backup_and_restore/oadp-3scale/backing-up-3scale-api-management-by-using-oadp
   title: Backing up 3scale API Management by using OADP
   headings: []
-  summary: For more information about installing and configuring RedHat 3scale API Management, see Installing 3scale API
+  summary: For more information about installing and configuring Red Hat 3scale API Management, see Installing 3scale API
     Management on OpenShift and Red Hat 3scale API Management.
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-3scale/backing-up-3scale-api-management-by-using-oadp
 - id: backup_and_restore/application_backup_and_restore/oadp-3scale/backing-up-and-restoring-3scale-api-management-by-using-oadp
   title: Backing up and restoring 3scale API Management by using OADP
-  headings:
-    - "You can configure OADP to perform the following operations with 3scale API Management:"
+  headings: []
   summary: You can deploy 3scale components on-premise, in the cloud, as a managed service, or in any combination based on
     your requirements.
   tech_preview: false
@@ -1747,7 +1741,7 @@
 - id: backup_and_restore/application_backup_and_restore/oadp-api
   title: APIs used with OADP
   headings: []
-  summary: "Velero API:: Velero API documentation is maintained by Velero and is not maintained by RedHat."
+  summary: "Velero API: Velero API documentation is maintained by Velero and is not maintained by Red Hat."
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-api
 - id: backup_and_restore/application_backup_and_restore/oadp-features-plugins
@@ -1807,9 +1801,9 @@
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-use-cases/oadp-rosa-backup-restore
 - id: backup_and_restore/application_backup_and_restore/oadp-use-cases/oadp-usecase-backup-using-odf
-  title: Backup using OpenShift API for Data Protection and RedHat OpenShift Data Foundation (ODF)
+  title: Backup using OpenShift API for Data Protection and Red Hat OpenShift Data Foundation (ODF)
   headings: []
-  summary: Backup using OpenShift API for Data Protection and RedHat OpenShift Data Foundation (ODF)
+  summary: Backup using OpenShift API for Data Protection and Red Hat OpenShift Data Foundation (ODF)
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/backup_and_restore/application_backup_and_restore/oadp-use-cases/oadp-usecase-backup-using-odf
 - id: backup_and_restore/application_backup_and_restore/oadp-use-cases/oadp-usecase-enable-ca-cert

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Does multi-cluster governance replace cloud CSPM tools for AWS, Azure, or GCP account security?
+answer: >-
+  No. Included OpenShift GitOps, optional **Red Hat Advanced Cluster Management (RHACM)**, and optional **Red Hat
+  Advanced Cluster Security (RHACS)** govern Kubernetes clusters, policies, workloads, and container security across
+  on-premises and cloud Kubernetes distributions (OpenShift, EKS, AKS, GKE). Cloud-provider account posture outside
+  Kubernetes — such as AWS IAM roles, S3 bucket policies, VPC security groups, Azure subscriptions, and GCP org
+  policies — stays with dedicated Cloud Security Posture Management (CSPM) tools and cloud-native guardrails.
+capabilities:
+  - policy-distribution
+  - cross-platform-security-view
+intent: limits
+why_they_ask: >-
+  Cloud security leaders want clear tool boundaries so they do not accidentally drop AWS/Azure/GCP account-level
+  CSPM checks when standardizing on Kubernetes governance.
+say_it_like_this: >-
+  No -- Red Hat's multi-cluster tools govern policies, configs, and workloads inside your Kubernetes
+  clusters, while your cloud CSPM remains responsible for cloud IAM, storage buckets, and VPC security
+  outside Kubernetes.
+variants:
+  - rhacm vs cspm cloud account posture
+  - does rhacs replace wiz prisma cloud aws config
+difficulty: basic
+owner: ralvares
+status: draft

@@ -9,4 +9,4 @@ avoid: "" # required: what to avoid in front of this audience
 # first_demo_minutes: 5 # optional: max demo length offered by default
 owner: "" # required: GitHub handle
 status: draft # required: draft | reviewed
-# reviewed: 2026-01-01 # required when status is reviewed
+# reviewed: '2026-01-01' # required when status is reviewed

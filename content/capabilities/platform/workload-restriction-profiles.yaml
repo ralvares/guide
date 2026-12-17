@@ -4,15 +4,15 @@ concept: >-
   Restrict container system calls and mandatory access controls further using recorded and managed seccomp and
   SELinux profiles.
 features:
-  - ocp/pod-security-admission
+  - ocp/scc-restricted
   - security-profiles-operator/seccomp-selinux-profiles
 hubs:
   - hub: configuration-hardening
     coverage: partial
     coverage_note: >-
       Covered: recorded, cluster-managed custom seccomp and SELinux workload profiles via Security Profiles
-      Operator alongside Pod Security Admission. Still needed: baseline SCCs, host OS hardening, CEL admission
-      guardrails, and scheduled benchmark scans.
+      Operator alongside default restricted-v2 SCCs. Still needed: host OS hardening, CEL admission guardrails,
+      and scheduled benchmark scans.
 outcomes:
   risk: Shrinks kernel attack surface for high-assurance or exposed workloads.
   metric: High-risk workloads running custom minimal seccomp and SELinux profiles.
@@ -34,5 +34,4 @@ solution_layers:
     staging, review generated profiles, and promote them into production via GitOps.
   platform: >-
     OpenShift Security Profiles Operator (included operator) records, validates, and distributes custom
-    seccomp and SELinux profiles alongside built-in Pod Security Admission (warn/audit synced by default; opt-in
-    enforce per namespace).
+    seccomp and SELinux profiles alongside default built-in restricted-v2 SCCs.

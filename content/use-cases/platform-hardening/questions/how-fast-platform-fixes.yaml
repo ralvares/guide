@@ -1,22 +1,21 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How quickly do platform security fixes arrive and conform to benchmarks?
 answer: >-
-  Built-in OpenShift update channels deliver tested platform and RHCOS rolling patches that administrators apply
-  during planned maintenance windows, while optional RHACS adds continuous RHCOS node CVE visibility across the
-  fleet. Actual patch speed depends on your chosen update channel (Fast, Stable, or EUS) and planned maintenance
-  windows — see the Compliance & Audit track for scheduled CIS and STIG benchmark scanning after updates.
+  Built-in OpenShift update channels deliver tested platform and Red Hat Enterprise Linux CoreOS (RHCOS) rolling patches that administrators apply
+  during planned maintenance windows (Fast, Stable, or EUS) with zero extra licensing. For continuous fleet-wide
+  RHCOS node CVE visibility, see the Vulnerability Management track, and for scheduled CIS and STIG benchmark
+  scanning after updates, see the Compliance & Audit track.
 capabilities:
   - immutable-managed-os
-  - platform-vulnerability-management
 intent: how-to-roll-out
 why_they_ask: >-
   CISOs and vulnerability managers face strict SLA clocks when critical Linux or Kubernetes CVEs drop, while
   operations teams worry about destabilizing production with rushed patches. They want to know how rapidly
   security updates ship and how node vulnerability exposure is tracked afterward.
 say_it_like_this: >-
-  Built-in OpenShift update channels roll out tested platform and RHCOS patches on your chosen cadence (Fast,
-  Stable, or EUS), while optional RHACS gives continuous RHCOS node CVE visibility across the fleet — see the
-  Compliance & Audit track for automated post-patch benchmark verification.
+  Built-in OpenShift update channels deliver tested platform and host OS patches on your chosen
+  maintenance cadence with no extra license, and you can run automated benchmark scans right after
+  each update to verify compliance.
 variants:
   - openshift patching cadence updates
   - platform cis stig conformance

@@ -11,7 +11,7 @@ hubs:
     coverage: partial
     coverage_note: >-
       Covered: declarative GitOps reconstruction of cluster configuration, security baselines, and stateless
-      workloads across DR sites. Still needed: stateful PV/application backups (OADP), etcd snapshots,
+      workloads across DR sites. Still needed: stateful persistent-volume and application backups via OpenShift API for Data Protection (OADP), etcd snapshots,
       verified signed rebuild images, and periodic clean-room DR exercises.
 outcomes:
   risk: Cuts ransomware recovery from weeks of manual rebuilding to predictable GitOps reconstruction.
@@ -21,9 +21,11 @@ outcomes:
 mitigates:
   - T1485
   - T1490
+labs:
+  - oadp-etcd-disaster-recovery
 owner: ralvares
 status: draft
-delivery_mode: architecture
+delivery_mode: hybrid
 solution_layers:
   process: >-
     Practice clean-room rebuild drills regularly and protect Git/backup credentials in a separate identity
@@ -33,5 +35,5 @@ solution_layers:
     failover topology and defined RPO/RTO targets.
   platform: OpenShift GitOps (Argo CD) continuously reconciles cluster and app configuration from Git.
   products: >-
-    RHACM coordinates multi-cluster placement and fleet-wide policy re-application across replacement or DR
+    Red Hat Advanced Cluster Management (RHACM) coordinates multi-cluster placement and fleet-wide policy re-application across replacement or DR
     clusters.

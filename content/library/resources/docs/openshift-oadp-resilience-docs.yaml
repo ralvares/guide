@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schemas/resource.schema.json
+title: OpenShift API for Data Protection (OADP) Documentation
+url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/administer-oadp_intro
+read_this_if: >-
+  You are designing application and persistent volume backup/restore runbooks, ransomware recovery, or
+  DORA/NIS2 operational resilience restore drills with OpenShift API for Data Protection (OADP) on OpenShift 5.0.
+topics:
+  - ransomware-and-cyber-resilience
+  - dora-nis2-cra-readiness
+tracks:
+  - resilience-and-recovery
+audiences:
+  - platform-engineer
+  - security-architect
+  - risk-compliance
+owner: ralvares
+status: draft

@@ -10,6 +10,8 @@ upstream:
   - Fulcio
   - Rekor
 docs: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/
+vex_match:
+  - "cpe:/a:redhat:trusted_artifact_signer:"
 sku:
   offerings:
     - Red Hat Advanced Developer Suite

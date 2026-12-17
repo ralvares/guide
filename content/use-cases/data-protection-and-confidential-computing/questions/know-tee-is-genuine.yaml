@@ -16,10 +16,9 @@ why_they_ask: >-
   workload image before keys are delivered. Security architects want cryptographic proof of genuine TEE
   hardware and policy conformance before any secret leaves their trusted zone.
 say_it_like_this: >-
-  Remote attestation is like checking the tamper-evident seal on an armored truck before handing over the keys.
-  OpenShift's included Trustee operator runs inside your own trusted zone alongside your HSM and releases secrets
-  to Confidential Containers on supported confidential cloud or bare-metal hardware only after both the hardware
-  enclave and your configured attestation policy pass verification.
+  Remote attestation is like checking the tamper-evident seal on an armored truck before
+  handing over the keys: your own trusted attestation service releases secrets only after
+  hardware and policy checks pass.
 variants:
   - remote attestation trustee coco
   - attested workload identity

@@ -1,8 +1,9 @@
+# yaml-language-server: $schema=../../../schemas/releases.schema.json
 # Product release notes & "What's new" briefing (newest version first).
 # File path: content/portfolio/<product>/releases.yaml
-# Generated/updated by the release-and-docs-harvester skill from official Red Hat release notes.
-product: acs
-updated: "2026-12-16"
+# Generated/updated by the security-prep-kit skill from official Red Hat release notes.
+product: rhacs
+updated: '2026-12-16'
 releases:
   - version: "5.0"
     status: current # current | eus | previous | upcoming
@@ -13,16 +14,16 @@ releases:
       care, written in clear plain English for SAs, SSAs, and sales teams.
     highlights:
       - title: "Feature or capability name"
-        kind: new # new | enhanced | security | tech-preview | deprecated | removed
+        kind: new # new | enhanced | security | tech-preview | dev-preview | deprecated | removed
         what_changed: >
           Full, informative explanation of what actually changed in this release — never
           just a link to the docs.
         why_it_matters: >
           How to explain the customer value, security risk reduction, or operational win
           in a sales or architecture conversation.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/release_notes/index
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-new_features_and_enhancements
     deprecations:
       - item: "Legacy component or API"
         impact: "What customers upgrading from older versions must check or migrate."
         replacement: "Supported replacement capability."
-    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/release_notes/index
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-new_features_and_enhancements

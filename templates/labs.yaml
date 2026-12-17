@@ -2,8 +2,16 @@
 # Place at: content/learn/labs.yaml
 - key: example-lab # required: kebab-case lab ID
   title: "" # required: display title
-  url: "https://example.com/" # required: URL where the lab lives
+  url: "https://docs.redhat.com/" # required: official docs.redhat.com reference URL (never raw GitHub .adoc)
   level: basic # required: basic | intermediate | advanced
   # audiences: [] # optional: audience IDs
   # minutes: 20 # optional: typical time to complete
   lab_status: wip # required: ready | wip
+  summary: "" # plain-English 1-sentence overview (zero raw Markdown)
+  goal: "" # what the learner proves by completing this lab
+  analogy: "" # everyday analogy explaining the concept without jargon
+  steps: # 3-4 self-contained in-app steps
+    - title: ""
+      why: ""
+      command: ""
+      expect: ""

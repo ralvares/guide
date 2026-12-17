@@ -2,12 +2,23 @@
 # Place under: content/compliance/regulations/<region>/<regulation>.yaml
 name: "" # required: regulation name
 # aliases: [] # optional: short names
+kind: binding-regulation # binding-regulation | directive | national-standard | assessment-framework | procurement-framework
+summary: "" # plain-English scope summary
 # countries: [] # optional: 2-letter lowercase ISO codes
 segments: [] # required: segment IDs (never cross-industry)
 hubs: [] # required: hub IDs cited by this regulation
-resolution: process # required: key from content/_vocab/resolution.yaml
-# in_force: 2026-01-01 # optional: effective date
+resolution: process # required: always process for laws, directives, national standards, and assessment frameworks
+# in_force: '2026-01-01' # optional: quoted effective date (omit for non-binding frameworks)
+enforcement_note: "" # staggered milestones, reporting deadlines, or revision context
+auditor_guidance: # required: plain ASCII, zero raw Markdown
+  scope_and_isolation: ""
+  what_auditors_ask:
+    - ""
+  dont_say_this:
+    - ""
+  evidence_artifacts:
+    - ""
 url: "https://example.com/" # required: official journal or regulator URL
 owner: "" # required: GitHub handle
 status: draft # required: draft | reviewed
-# reviewed: 2026-01-01 # required when status is reviewed
+# reviewed: '2026-01-01' # required when status is reviewed

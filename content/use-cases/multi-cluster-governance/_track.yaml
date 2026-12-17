@@ -20,12 +20,15 @@ featured_for:
 gaps:
   - cloud-account-cspm
 labs:
+  - gitops-rhacm-fleet-governance
   - admission-governance-gatekeeper
 segment_notes:
   telco: Essential for distributed 5G core and edge fleets where manual
     per-cluster hardening is impossible.
   fsi: Proves consistent security posture across on-premises datacenters and
     regulated hybrid cloud clusters.
+  energy-and-utilities: Enforces uniform security baselines and auditable drift
+    remediation across distributed grid, plant, and regional control clusters.
 story:
   headline: Define security once, enforce it across every cluster and spot drift
     in one screen.
@@ -33,9 +36,10 @@ story:
     policies and blind spots.
   if_nothing_changes: Security headcount has to scale linearly with every new cluster.
   after: >-
-    Included OpenShift GitOps applies declarative security baselines from Git, while optional RHACM adds
-    centralized fleet PolicySets and drift tracking and optional RHACS adds a unified workload security view
-    across OpenShift and hybrid Kubernetes clusters.
+    Included OpenShift GitOps applies declarative security baselines from Git, while optional Red Hat Advanced
+    Cluster Management (RHACM) adds centralized fleet PolicySets and drift tracking and optional Red Hat Advanced
+    Cluster Security (RHACS) adds a unified workload security view across OpenShift and hybrid Kubernetes
+    clusters.
 discovery:
   - ask: How many Kubernetes or OpenShift clusters do you run today across on-prem,
       edge, and public cloud — and how do you keep security baselines identical
@@ -64,31 +68,32 @@ discovery:
     leads_to:
       - multi-cluster-governance/know-when-cluster-drifts
 objections:
-  - they_say: We only have 2 or 3 clusters right now — do we really need RHACM?
+  - they_say: We only have 2 or 3 clusters right now — do we really need Red Hat Advanced Cluster Management (RHACM)?
     audiences:
       - it-director
       - platform-engineer
-    reply: "Be honest: for 2–3 clusters, OpenShift GitOps (included with OpenShift
-      at no extra cost) plus cluster-local Compliance Operator may be plenty to
-      start. RHACM shines once you need centralized multi-cluster policy
-      governance, fleet compliance rollups, and automated cluster lifecycle at
-      scale."
-  - they_say: We already use Argo CD / GitOps — does RHACM replace it or fight with it?
+    reply: "For 2-3 clusters, included OpenShift GitOps (no extra SKU) plus included multicluster engine (MCE)
+      for basic cluster lifecycle and cluster-local benchmark scanning (see the Compliance & Audit track) is often
+      plenty to start. Optional Red Hat Advanced Cluster Management (RHACM) builds on MCE once you need
+      centralized multi-cluster policy governance, PolicySets, fleet compliance rollups, observability, and
+      multi-cluster DR orchestration at scale."
+  - they_say: We already use Argo CD / GitOps — does Red Hat Advanced Cluster Management (RHACM) replace it or fight with it?
     audiences:
       - platform-engineer
       - devsecops-engineer
-    reply: RHACM works directly with OpenShift GitOps (Argo CD ApplicationSets pull
-      model) rather than fighting it — GitOps delivers apps while RHACM adds
-      centralized security policy enforcement, Compliance Operator aggregation,
-      and cluster lifecycle.
-  - they_say: Can RHACS and RHACM secure our AWS/Azure cloud accounts (IAM, S3
+    reply: Optional Red Hat Advanced Cluster Management (RHACM) works directly with included OpenShift GitOps (Argo CD
+      ApplicationSets pull model) and included multicluster engine (MCE) rather than fighting them — GitOps delivers
+      apps while RHACM adds centralized security policy enforcement, fleet posture aggregation (see Compliance &
+      Audit for per-cluster benchmark profiles), observability, and multi-cluster DR orchestration.
+  - they_say: Can Red Hat Advanced Cluster Security (RHACS) and Red Hat Advanced Cluster Management (RHACM) secure our AWS/Azure cloud accounts (IAM, S3
       buckets) too?
     audiences:
       - ciso
       - security-architect
-    reply: "Stay honest: RHACS secures your Kubernetes workloads across OpenShift,
-      EKS, AKS, and GKE from one console, while cloud-provider account posture
-      (AWS IAM, S3, Azure subscriptions) belongs to your dedicated CSPM tool."
+    reply: "Optional Red Hat Advanced Cluster Security (RHACS) secures Kubernetes workloads across OpenShift, EKS,
+      AKS, and GKE from one console, while cloud-provider account posture (AWS
+      IAM, S3, Azure subscriptions) remains outside Kubernetes scope and belongs
+      to your dedicated CSPM tool."
   - they_say: One central hub managing every cluster sounds like a single point of
       failure or blast radius.
     audiences:
@@ -106,8 +111,13 @@ owner: ralvares
 status: draft
 question_order:
   - keep-clusters-same
+  - gitops-vs-rhacm-governance
+  - why-centralized-fleet-governance
   - know-when-cluster-drifts
   - roll-out-security-stack
   - enforce-admission-every-cluster
   - also-run-eks-aks-gke
+  - prove-fleet-compliance-auditor
+  - whats-new-rhacm-5-governance
+  - governance-vs-cspm-limits
 category: detect-and-govern

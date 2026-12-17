@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Why centralize multi-cluster security policies instead of managing each cluster independently?
+answer: >-
+  Managing security baselines cluster by cluster causes silent configuration drift, inconsistent onboarding of new
+  clusters, and slow emergency responses when a critical policy or operator setting must change across regions.
+  Combining included OpenShift GitOps with optional Red Hat Advanced Cluster Management (RHACM) PolicySets lets
+  platform teams define a security baseline once, automatically onboard newly provisioned clusters with the full
+  security stack, and audit compliance across every cluster from one place without linear headcount growth.
+capabilities:
+  - policy-distribution
+  - security-tooling-as-policy
+intent: why-it-matters
+why_they_ask: >-
+  IT directors and CISOs expanding from two clusters to twenty need to justify central fleet governance rather than
+  hiring separate platform engineers per cluster.
+say_it_like_this: >-
+  One drifted cluster is all an attacker or auditor needs to find. Defining security baselines
+  centrally from Git and enforcing them across the fleet keeps dozens of clusters consistent without
+  multiplying manual work.
+variants:
+  - business case for multi cluster security governance
+  - risks of managing kubernetes clusters manually
+difficulty: basic
+owner: ralvares
+status: draft

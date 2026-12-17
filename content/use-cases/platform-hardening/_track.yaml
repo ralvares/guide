@@ -27,11 +27,24 @@ labs:
   - workload-hardening-scc-seccomp-selinux
   - seccomp-selinux-security-profiles-operator
   - validating-admission-policy-cel
+  - enforcing-tls-end-to-end
+  - audit-forensics-who-did-what
 segment_notes:
   public-sector: >-
-    Lead with immutable RHCOS, SELinux enforcing by default, install-time FIPS
-    mode, included File Integrity Operator, and included Compliance Operator
-    DISA STIG profiles.
+    Lead with immutable Red Hat Enterprise Linux CoreOS (RHCOS), SELinux enforcing by default, install-time FIPS
+    mode, and included File Integrity Operator (see the Compliance & Audit track
+    for Compliance Operator DISA STIG profiles).
+  fsi: >-
+    Emphasize non-root restricted-v2 SCCs, native ValidatingAdmissionPolicy
+    guardrails, TLS Security Profiles, and AIDE host integrity monitoring for
+    PCI DSS Req. 2.2 and 11.5.2.
+  healthcare: >-
+    Lead with immutable Red Hat Enterprise Linux CoreOS (RHCOS) atomic updates and non-root defaults so clinical
+    clusters stay patched and hardened without manual host drift.
+  energy-and-utilities: >-
+    Highlight immutable Red Hat Enterprise Linux CoreOS (RHCOS) nodes, opt-in File Integrity Operator (AIDE) host
+    monitoring, and declarative MachineConfig change control for NERC CIP-010
+    and NIS2 baselines.
 story:
   headline: Start from a hardened-by-default platform instead of bolting security
     on afterwards.
@@ -98,9 +111,10 @@ objections:
       - security-architect
       - devsecops-engineer
     reply: Not at all. Use OpenShift built-in ValidatingAdmissionPolicy (CEL) for
-      fast, zero-webhook Kubernetes rules, and keep Gatekeeper (supported via
-      optional RHACM) or optional RHACS admission policies where you need
-      complex multi-object or CVE/signature logic.
+      fast, zero-webhook Kubernetes rules, and keep OPA Gatekeeper (see the
+      Multi-cluster Governance track for Red Hat Advanced Cluster Management
+      fleet policies) or optional Red Hat Advanced Cluster Security admission
+      policies where you need complex multi-object or CVE/signature logic.
   - they_say: Do we need an extra add-on for host File Integrity Monitoring (PCI DSS
       / STIG)?
     audiences:
@@ -112,6 +126,7 @@ owner: ralvares
 status: draft
 question_order:
   - how-host-os-protected
+  - why-immutable-hardened-platform-matters
   - stop-containers-running-as-root
   - strong-tls-and-audit-logs
   - native-admission-policies-without-webhooks
@@ -119,4 +134,5 @@ question_order:
   - notice-file-changes-node
   - how-fast-platform-fixes
   - runc-to-crun-and-openshift-5-security
+  - platform-hardening-limits-hypervisor
 category: protect-and-isolate

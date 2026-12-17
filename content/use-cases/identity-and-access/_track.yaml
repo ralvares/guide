@@ -20,6 +20,9 @@ featured_for:
   - healthcare
 gaps:
   - human-pam
+  - cloud-account-cspm
+  - external-vault-hsm
+  - grc-audit-certification
 labs:
   - rbac-built-in-roles
   - custom-rbac-in-action
@@ -29,7 +32,7 @@ segment_notes:
     European and global FSI regulators (DORA Art. 9, PCI DSS 4.0.1 Req. 7–8, SAMA) mandate quarterly
     privilege reviews, MFA on every administrative action, and prompt offboarding — lead with built-in
     corporate External OIDC/OAuth federation, API audit logs, and included Compliance Operator allow-lists,
-    adding optional RHACS for fleet-wide cluster-admin inventory and alerts.
+    adding optional Red Hat Advanced Cluster Security (RHACS) for fleet-wide cluster-admin inventory and alerts.
   public-sector: >-
     National sovereignty and Zero Trust mandates (EU NIS2, BSI Grundschutz, UAE IA) require sovereign
     on-premises identity brokering (optional Red Hat build of Keycloak when cloud IdPs are forbidden) plus
@@ -37,15 +40,16 @@ segment_notes:
     (SPIFFE/SPIRE).
   healthcare: >-
     Clinical and research teams share clusters with strict patient-data isolation requirements — combine
-    built-in namespace-scoped RBAC (view/edit/admin) and API audit logs with optional RHACS real-time alerts
-    on secret reads and pod exec.
+    built-in namespace-scoped RBAC (view/edit/admin) and API audit logs with optional Red Hat Advanced Cluster
+    Security (RHACS) real-time alerts on secret reads and pod exec.
   telco: >-
     Multi-site 5G core and edge clusters cannot rely on local kubeadmin accounts — remove bootstrap admin
     credentials on day one, standardize group-based RBAC with included OpenShift GitOps, and add optional
-    RHACM MulticlusterRoleAssignment for centralized fleet governance.
+    Red Hat Advanced Cluster Management (RHACM) MulticlusterRoleAssignment for centralized fleet governance.
   energy-and-utilities: >-
     Critical infrastructure operators under NIS2 and NERC CIP must separate IT developers from OT production
-    clusters and prove exact user attribution by forwarding API audit trails to immutable SIEM storage for every change.
+    clusters and prove exact user attribution by capturing local API audit logs and forwarding them via the
+    opt-in included OpenShift Logging Operator (ClusterLogForwarder) to immutable SIEM storage for every change.
 story:
   headline: Replace master keys and static service passwords with least-privilege, self-expiring badges.
   today: >-
@@ -55,14 +59,13 @@ story:
     One phished developer laptop or leaked service token gives an attacker full control over production
     workloads, customer secrets, and audit logs — failing DORA, NIS2, and ISO 27001 audits.
   after: >-
-    Built-in OpenShift controls (External OIDC/OAuth, RBAC, API audit logs, and
-    Bound ServiceAccount Tokens) alongside installed and configured included
-    operators (Compliance Operator, OpenShift GitOps, and Zero Trust Workload
-    Identity Manager) govern human and workload identity with no extra SKU —
-    while optional add-ons add sovereign brokering (Keycloak), centralized fleet
-    RBAC (RHACM), and real-time privilege/exec alerts (RHACS); any legacy
-    databases or SaaS APIs that still require static credentials pull them from
-    your vault rather than storing them in code.
+    Built-in OpenShift controls (External OIDC/OAuth, RBAC, local API audit logs, and Bound ServiceAccount
+    Tokens) alongside installed and configured opt-in included operators (Compliance Operator, OpenShift Logging,
+    OpenShift GitOps, and Zero Trust Workload Identity Manager) govern human and workload identity with no extra
+    SKU — while optional add-ons add sovereign brokering with Red Hat build of Keycloak, centralized fleet RBAC
+    with Red Hat Advanced Cluster Management (RHACM), and real-time privilege and exec alerts with Red Hat
+    Advanced Cluster Security (RHACS); any legacy databases or SaaS APIs that still require static credentials
+    pull them from your vault rather than storing them in code.
 discovery:
   - ask: >-
       Can you pull up a single list right now showing every human and service account that effectively has
@@ -118,16 +121,18 @@ objections:
       - ciso
       - risk-compliance
     reply: >-
-      Honestly, no — and we should say that upfront. OpenShift provides the group-based RBAC, short-lived OIDC
-      tokens, and complete API audit logs (forwarded off-cluster to your immutable SIEM), while human approval workflows, session recording, and
-      time-boxed elevation belong to your PAM/IAM tool (such as CyberArk, BeyondTrust, or Entra PIM).
+      No — OpenShift provides group-based RBAC, short-lived OIDC tokens, and
+      local API audit logs (forwarded off-cluster to your immutable SIEM via the
+      opt-in included OpenShift Logging Operator), while human approval workflows,
+      session recording, and time-boxed elevation belong to your PAM/IAM tool
+      (such as CyberArk, BeyondTrust, or Entra PIM).
   - they_say: Managing RBAC across 30+ clusters is a nightmare — drift always creeps in.
     audiences:
       - platform-engineer
       - it-director
     reply: >-
       Bind cluster roles to corporate IdP groups rather than individual users, and enforce RoleBindings
-      declaratively with included OpenShift GitOps so drift self-heals — adding optional RHACM
+      declaratively with included OpenShift GitOps so drift self-heals — adding optional Red Hat Advanced Cluster Management (RHACM)
       MulticlusterRoleAssignment when you want centralized fleet RBAC governance from one hub.
   - they_say: Moving away from static service passwords and API keys sounds like a massive app rewrite.
     audiences:
@@ -136,9 +141,9 @@ objections:
     reply: >-
       Start with zero app changes: built-in OpenShift already issues short-lived Bound ServiceAccount OIDC
       tokens and Cloud Credential Operator STS/Workload Identity tokens (selected at install time), and the included Zero Trust Workload Identity Manager
-      (SPIFFE/SPIRE) hands short-lived cryptographic SVIDs to Service Mesh, Vault, and workloads
-      transparently. For legacy databases or third-party SaaS APIs that still require static keys, pull those
-      from your enterprise vault via included External Secrets Operator or Secrets Store CSI.
+      (SPIFFE/SPIRE) hands short-lived cryptographic SVIDs to workloads
+      transparently (see Segmentation & Isolation for Service Mesh mTLS). For legacy databases or third-party SaaS APIs that still require static keys, pull those
+      from your enterprise vault (see the Secrets & Certificates track for External Secrets Operator and Secrets Store CSI).
 owner: ralvares
 status: draft
 question_order:

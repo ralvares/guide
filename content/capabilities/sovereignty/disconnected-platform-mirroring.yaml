@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Disconnected platform & operator mirroring
+concept: >-
+  Install, upgrade, and patch Kubernetes clusters and operator catalogs completely offline using declarative
+  mirroring bundles with zero outbound internet dependencies.
+features:
+  - ocp/disconnected-oc-mirror
+delivery_mode: platform
+solution_layers:
+  process: >-
+    Establish controlled media-transfer or one-way data-diode procedures for bringing verified OpenShift
+    release payloads and operator catalogs into the disconnected enclave.
+  architecture: >-
+    Mirror cluster release images and OLM catalogs into an in-jurisdiction private registry so cluster nodes
+    never require outbound internet reachability.
+  platform: >-
+    Built-in OpenShift oc-mirror v2 generates declarative offline release and operator catalog bundles alongside
+    ImageDigestMirrorSet policies for zero-internet installs and upgrades.
+hubs:
+  - hub: digital-sovereignty
+    coverage: partial
+    coverage_note: >-
+      Covered: offline OpenShift cluster and operator catalog mirroring via oc-mirror v2 with zero outbound
+      internet dependencies. Still needed: private enterprise registry hosting, offline vulnerability feeds,
+      private artifact signing, and sovereign key/logging governance.
+outcomes:
+  risk: Keeps regulated or sovereign container clusters upgradeable and patched even when severed from the public internet.
+  metric: 100% of cluster upgrades and operator installs served from local mirrored catalogs with zero internet calls.
+  effort: Declarative oc-mirror ImageSetConfiguration run on scheduled sync cadences.
+  money: Eliminates custom air-gap packaging scripts with a supported Red Hat mirroring workflow.
+gaps:
+  - sovereign-cloud-hosting
+labs:
+  - sovereign-telemetry-disconnected-readiness
+owner: ralvares
+status: draft

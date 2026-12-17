@@ -3,6 +3,7 @@ title: Block an unsigned image at admission, then admit it once signed
 capabilities:
   - signing-and-provenance
   - signature-verification-at-admission
+  - model-provenance
 lab: shift-left-cicd-scanning-signing
 audiences:
   - devsecops-engineer
@@ -11,14 +12,17 @@ audiences:
   - developer
 minutes: 5
 environment:
-  needs: OpenShift cluster with RHACS admission controller enforcing a signature verification policy and Trusted Artifact
-    Signer (cosign).
+  needs: OpenShift 4.22+ or 5.0 cluster with built-in ClusterImagePolicy (or optional Red Hat Advanced Cluster Security (RHACS) admission controller) enforcing a signature verification policy and Red Hat Trusted
+    Artifact Signer (RHTAS; cosign initialized against your private RHTAS TUF root via cosign initialize with COSIGN_FULCIO_URL
+    and COSIGN_REKOR_URL configured).
 steps:
-  - say: Watch what happens when an unsigned image tries to deploy into a protected namespace.
-    do: oc create deployment unsigned-app --image="quay.io/<org>/demo-app:unsigned" -n "<protected-ns>"
-    show: The admission controller rejects the deployment immediately.
-    expect: "Error from server: admission webhook denied the request (unsigned image policy)."
-  - say: Now sign the exact digest keylessly with Trusted Artifact Signer (Sigstore) and verify.
+  - say: Watch what happens when an unsigned container image or OCI ModelCar tries to deploy into a protected namespace (start by checking built-in OpenShift ClusterImagePolicy alongside optional RHACS admission policies).
+    do: |
+      oc get clusterimagepolicy
+      oc create deployment unsigned-app --image="quay.io/<org>/demo-app:unsigned" -n "<protected-ns>"
+    show: OpenShift ClusterImagePolicy rejects unsigned image manifests at CRI-O pull time (and optional RHACS admission controller rejects them at Kubernetes API admission).
+    expect: "ClusterImagePolicy listed and unsigned image blocked by CRI-O signature verification or RHACS admission webhook."
+  - say: Now sign the exact container or OCI ModelCar digest keylessly against your initialized private RHTAS TUF root (Fulcio/Rekor) and verify the OIDC identity and issuer.
     do: |-
       cosign sign "quay.io/<org>/demo-app@sha256:<digest>"
       cosign verify --certificate-identity="<signer-email-or-ci-uri>" --certificate-oidc-issuer="<oidc-issuer-url>" "quay.io/<org>/demo-app@sha256:<digest>"

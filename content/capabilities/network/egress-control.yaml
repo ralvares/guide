@@ -9,9 +9,10 @@ hubs:
   - hub: network-segmentation
     coverage: partial
     coverage_note: >-
-      Covered: per-namespace outbound destination restrictions (EgressFirewall) and deterministic tenant source
-      IPs (EgressIP) for perimeter firewall integration. Still needed: east-west pod/namespace default-deny
-      policies, L2/L3 tenant isolation, and external perimeter firewall/SWG inspection.
+      Covered: opt-in per-namespace L3/L4 CIDR and DNS-name outbound destination restrictions (EgressFirewall,
+      AdminNetworkPolicy egress — not L7/URL filtering) and deterministic tenant source IPs (EgressIP) for
+      perimeter firewall integration. Still needed: east-west pod/namespace default-deny policies, L2/L3 tenant
+      isolation, and external perimeter firewall/SWG L7/URL inspection.
 outcomes:
   risk: Blocks data exfiltration and command-and-control callbacks to unauthorized external hosts.
   metric: Percentage of namespaces with enforced egress policies and mapped EgressIPs.
@@ -19,6 +20,8 @@ outcomes:
   money: Integrates cleanly with existing enterprise perimeter firewalls.
 gaps:
   - perimeter-waf-ids
+mitigates:
+  - T1046
 labs:
   - outbound-identity-egress-ip
   - network-policy-egress-verification
@@ -33,8 +36,9 @@ solution_layers:
     Assign dedicated EgressIP pools per security zone or regulated namespace so downstream perimeter firewalls
     can identify and filter cluster outbound traffic deterministically.
   platform: >-
-    OpenShift natively enforces EgressFirewall, AdminNetworkPolicy egress rules, and deterministic EgressIP
-    assignments through OVN-Kubernetes.
+    OpenShift enforces opt-in day-2 L3/L4 CIDR and DNS-name outbound controls (EgressFirewall,
+    AdminNetworkPolicy egress — not L7/URL filtering) and deterministic EgressIP assignments through
+    OVN-Kubernetes.
   partners: >-
     Enterprise perimeter firewalls and secure web gateways enforce north-south inspection and DNS filtering
     beyond the cluster egress boundary.

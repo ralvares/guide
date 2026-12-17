@@ -20,7 +20,7 @@ outcomes:
   money: Ships secure by default with zero add-on licensing.
 mitigates:
   - T1611
-  - T1610
+  - T1068
 labs:
   - scc-non-root
   - least-privilege-in-action

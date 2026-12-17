@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Private air-gapped artifact signing
+concept: >-
+  Run private keyless Sigstore signing, certificate issuance, and transparency logs completely inside a
+  disconnected or sovereign enclave with zero calls to public Rekor or Fulcio services.
+features:
+  - tas/private-sigstore
+delivery_mode: product
+solution_layers:
+  process: >-
+    Require internal enclave pipelines to sign and log every approved container image and model artifact against
+    your private transparency log before deployment.
+  architecture: >-
+    Host private Fulcio, Rekor, and Timestamp Authority services strictly inside the air-gapped enclave backed
+    by your internal PKI and OIDC issuer.
+  products: >-
+    Red Hat Trusted Artifact Signer (RHTAS) operates private Fulcio, Rekor, and TSA instances inside
+    disconnected environments so artifact signing and verification stay 100% in-jurisdiction.
+hubs:
+  - hub: digital-sovereignty
+    coverage: partial
+    coverage_note: >-
+      Covered: self-hosted, air-gapped keyless Sigstore signing and transparency logging via private Red Hat Trusted Artifact Signer (RHTAS).
+      Still needed: disconnected cluster/registry mirroring, cluster-side ClusterImagePolicy verification, and
+      in-jurisdiction key/HSM governance.
+  - hub: supply-chain-integrity
+    coverage: partial
+    coverage_note: >-
+      Covered: sovereign, offline cryptographic artifact signing and transparency logging via private Red Hat Trusted Artifact Signer (RHTAS).
+      Still needed: build provenance generation, promotion policy gates, and pull-time signature verification.
+outcomes:
+  risk: Preserves full cryptographic artifact integrity in disconnected enclaves without leaking metadata to public transparency logs.
+  metric: 100% of air-gapped production images signed and logged inside private enclave Red Hat Trusted Artifact Signer (RHTAS) instances.
+  effort: Deployed as a managed operator inside the disconnected enclave using internal OIDC and PKI roots.
+  money: Reuses standard Sigstore tooling offline instead of building bespoke air-gapped signing infrastructure.
+owner: ralvares
+status: draft

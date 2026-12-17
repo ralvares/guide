@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Authenticated MCP tool gateways & rate limiting
+concept: >-
+  Route Model Context Protocol (MCP) tool calls through an authenticated, rate-limited gateway with per-tool
+  authorization and audit trails so autonomous AI agents cannot invoke unauthorized APIs or bypass egress
+  controls.
+features:
+  - ocp/scc-restricted
+  - ocp/egress-controls
+  - connectivity-link/mcp-gateway-auth-and-rate-limiting
+delivery_mode: hybrid
+solution_layers:
+  process: >-
+    Require explicit security approval before exposing internal APIs as MCP tools and enforce human-in-the-loop
+    approvals for write or destructive tool actions.
+  architecture: >-
+    Funnel all agent-to-tool traffic through a centralized MCP gateway with OIDC/OAuth 2.0 authentication and
+    default-deny egress preventing agents from calling backend APIs directly.
+  platform: >-
+    OpenShift enforces non-root restricted-v2 SCCs on gateway and tool pods and confines outbound egress via
+    EgressFirewall and NetworkPolicies.
+  products: >-
+    Red Hat Connectivity Link 1.5 delivers GA MCP Gateway 1.0 (with OIDC, OAuth 2.0 client credentials in
+    1.5.1, rate limiting, NeMo Guardrails tool-call inspection, and audit trails; OpenShift AI 3.6 spec.gateway
+    and AI Hub MCP Catalog integration remains Tech Preview).
+hubs:
+  - hub: ai-governance
+    coverage: partial
+    coverage_note: >-
+      Covered: GA Red Hat Connectivity Link 1.5 MCP Gateway authentication, rate limiting, and tool-call audit
+      trails paired with OpenShift non-root SCCs and EgressFirewall boundaries. Still needed: agent VM
+      sandboxing, inline LLM prompt guardrails, and EU AI Act governance.
+outcomes:
+  risk: Prevents unauthorized MCP tool invocation, credential abuse, and shadow AI API sprawl.
+  metric: 100% of production MCP tool endpoints authenticated, rate-limited, and audited through a central gateway.
+  effort: Enforced declaratively via Red Hat Connectivity Link Gateway and Kuadrant AuthPolicy/RateLimitPolicy CRs.
+  money: Consolidates AI tool authentication, rate limiting, and audit logging onto one Kubernetes-native gateway.
+gaps:
+  - llm-prompt-injection-advanced
+owner: ralvares
+status: draft

@@ -1,12 +1,14 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do developers get all this without slowing down?
 answer: >-
-  Start with included OpenShift Pipelines (with Tekton Chains) to wire build provenance, SBOM generation, and
-  security checks into CI automatically with no extra license. Optional Red Hat Developer Hub then wraps
+  Start with opt-in included OpenShift Pipelines (once installed and configured with Tekton Chains) to wire build
+  provenance, SBOM generation, and security checks into CI with no extra license. Optional Red Hat Developer Hub then wraps
   self-service golden-path templates around Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC)
   and Red Hat Trusted Artifact Signer (RHTAS) so the fastest path for developers is automatically the signed,
-  compliant path (for declarative GitOps cluster reconciliation, see the Multi-cluster Governance or Resilience &
-  Recovery track).
+  compliant path (note RHADS-SSC 1.9 does not support air-gapped environments or OpenShift FIPS mode; use
+  standalone OpenShift Pipelines and RHTAS on disconnected or FIPS clusters, paired with SBOM/VEX governance
+  covered in the Vulnerability Management track; for declarative GitOps cluster reconciliation, see the
+  Multi-cluster Governance or Resilience & Recovery track).
 capabilities:
   - golden-paths
   - signing-and-provenance
@@ -15,10 +17,9 @@ why_they_ask: >-
   When security adds slow manual review gates and complex pipeline setup, developers work around controls or miss
   delivery deadlines.
 say_it_like_this: >-
-  Included OpenShift Pipelines automates build provenance and security checks behind the scenes with no extra
-  license, and optional Red Hat Developer Hub wraps RHADS-SSC and keyless RHTAS signing into self-service
-  golden-path templates — far faster than waiting two weeks for a manual security ticket (for GitOps cluster
-  reconciliation, see the Multi-cluster Governance or Resilience & Recovery track).
+  Bake security into the build pipeline so developers never wait on manual security tickets.
+  Self-service templates wire provenance, signing, and checks behind the scenes so the fastest path to
+  production is already the safe one.
 variants:
   - developer hub golden paths security
   - devsecops without friction

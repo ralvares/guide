@@ -2,31 +2,26 @@
 name: Trusted open source dependencies
 concept: >-
   Analyze declared open source libraries with SBOM/VEX context and consume
-  signed, backported fixes when direct upgrades are blocked.
+  curated, built-from-source packages before code ships.
 features:
   - rhda/ide-and-ci-dependency-analysis
   - tpa/vex-analysis
   - trusted-libraries/curated-slsa-package-index
-  - lightwell/backported-remediation
-  - lightwell/lightwell-lens-sbom-vex
-  - lightwell/lightwell-clearinghouse
-  - lightwell/automated-renovate-updates
-  - rhads-ssc/automated-renovate-dependency-updates
 hubs:
   - hub: supply-chain-integrity
     coverage: partial
-    coverage_note: "Covered: vetted, backported open-source language libraries with
-      VEX advisories (Lightwell/RHTPA). Still needed: container image signing,
-      admission policy gates, and CI/CD pipeline integrity."
+    coverage_note: "Covered: IDE/CI dependency analysis via Red Hat Dependency Analytics (RHDA), curated SLSA L3 packages (Red Hat Trusted
+      Libraries, Technology Preview), and SBOM/VEX advisory correlation via Red Hat Trusted Profile Analyzer (RHTPA). Still needed: container image
+      signing, admission policy gates, backported library patching, and CI/CD pipeline integrity."
   - hub: vulnerability-management
     coverage: partial
-    coverage_note: "Covered: remediating deep transitive open-source library CVEs without
-      breaking apps. Still needed: continuous runtime image/node scanning and
-      deploy-time CVE blocking (RHACS)."
+    coverage_note: "Covered: identifying vulnerable direct and transitive open-source dependencies early with
+      VEX context and curated package indexes. Still needed: continuous runtime image/node scanning and
+      deploy-time CVE blocking via Red Hat Advanced Cluster Security (RHACS)."
 outcomes:
   risk: Reduces exposure to poisoned or unpatched open source dependencies.
   metric: Percentage of critical dependency CVEs tracked and remediated within SLA.
-  effort: Combines automated RHTPA SBOM analysis with Lightwell secured repositories.
+  effort: Combines IDE/CI Red Hat Dependency Analytics (RHDA) checks, Red Hat Trusted Profile Analyzer (RHTPA) SBOM/VEX correlation, and curated package indexes.
   money: Prevents disruptive emergency dependency upgrades.
 gaps:
   - git-secret-scanning
@@ -35,14 +30,12 @@ status: draft
 delivery_mode: product
 solution_layers:
   process: >-
-    Direct application builds to vetted internal dependency mirrors and define clear exception criteria for
-    consuming backported patches on pinned legacy frameworks.
+    Direct application builds to vetted internal dependency mirrors and require IDE/CI dependency review before
+    merging new third-party packages.
   products: >-
     Red Hat Dependency Analytics (RHDA) flags vulnerable direct and transitive packages in IDEs and CI, Red Hat
-    Trusted Libraries (Tech Preview) supplies curated SLSA Level 3 built-from-source Python packages, Red Hat
-    Lightwell delivers signed backported fixes with Lens SBOM/VEX and Clearinghouse onboarding plus automated
-    Mend Renovate updates alongside RHADS-SSC (Konflux), and Red Hat Trusted Profile Analyzer (RHTPA) correlates
-    SBOMs with VEX advisories continuously.
+    Trusted Libraries (Tech Preview) supplies curated SLSA Level 3 built-from-source Python packages, and Red Hat
+    Trusted Profile Analyzer (RHTPA) correlates SBOMs with VEX advisories continuously.
   partners: >-
     Git platform secret scanners and source-code AppSec tools cover credential leaks and custom code flaws
     upstream in repositories.

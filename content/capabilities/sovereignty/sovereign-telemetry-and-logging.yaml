@@ -1,40 +1,43 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
-name: In-jurisdiction telemetry, logs, backups & local identity
+name: In-jurisdiction telemetry opt-out, egress & sovereign logging
 concept: >-
   One of the most common sovereignty audit failures is "silent data leakage": workloads sit in-country, while
-  logs, metrics, SSO logins or backups quietly stream to overseas SaaS tools.
-delivery_mode: hybrid
+  cluster telemetry, metrics, or audit logs quietly stream to overseas SaaS tools.
+delivery_mode: platform
 solution_layers:
   process: >-
-    Audit every SaaS integration (APM, logging, SIEM, IdP, backup targets) during architecture review to
-    confirm zero cross-border metadata transfers.
+    Audit every SaaS integration (APM, logging, SIEM, telemetry) during architecture review to confirm zero
+    cross-border metadata transfers.
   architecture: >-
-    Terminate authentication, log aggregation, monitoring and backup storage strictly inside the sovereign
-    network boundary.
+    Disable external telemetry and terminate log aggregation, monitoring, and outbound egress strictly inside
+    the sovereign network boundary.
   platform: >-
     OpenShift Telemetry and Insights are enabled by default on connected clusters and explicitly disabled by
-    removing cloud.openshift.com from the pull secret (paired with egress blocking or disconnected operation);
-    core OpenShift captures Kubernetes API audit logs locally, while opt-in included OpenShift Logging forwards
-    logs to an in-jurisdiction SIEM and opt-in included OADP stores application backups in-country.
-  products: >-
-    Red Hat build of Keycloak delivers sovereign on-prem SSO/MFA, while RHACM manages the cluster fleet from an
-    in-country hub.
+    removing cloud.openshift.com from the pull secret (paired with EgressFirewall blocking); core OpenShift
+    captures Kubernetes API audit logs locally, while opt-in included OpenShift Logging forwards logs to an
+    in-jurisdiction SIEM.
 features:
-  - ocp/disconnected-oc-mirror
   - ocp/api-audit-logs
+  - ocp/egress-controls
   - openshift-logging/log-forwarding
-  - oadp/velero-app-backup
-  - keycloak/enterprise-sso-oidc
-  - acm/governance-policy-distribution
 hubs:
   - hub: digital-sovereignty
     coverage: partial
     coverage_note: >-
-      Covered: keeping cluster telemetry, structured Kubernetes API audit logs forwarded to immutable
-      in-jurisdiction SIEM storage, local SSO authentication, fleet management, and OADP backups inside the
-      chosen network boundary with external Insights disabled. Still needed: air-gapped registry mirroring,
-      customer-held HSM/HYOK keys, and ensuring downstream SIEM, IdP, and backup storage targets are physically
-      hosted and legally governed within the required jurisdiction.
+      Covered: disabling external OpenShift Insights/Telemetry, constraining outbound egress, and forwarding
+      structured Kubernetes API audit logs via opt-in OpenShift Logging to immutable in-jurisdiction SIEM
+      storage. Still needed: air-gapped registry mirroring, customer-held HSM/HYOK keys, local SSO/backup
+      targets, and legal jurisdiction governance.
+  - hub: audit-and-logging
+    coverage: partial
+    coverage_note: >-
+      Covered: structured Kubernetes API audit logs forwarded via opt-in OpenShift Logging to an in-jurisdiction
+      SIEM with external cluster telemetry disabled. Still needed: immutable WORM SIEM retention, 24/7 SOC alert
+      monitoring, and application-level audit logging.
+gaps:
+  - sovereign-cloud-hosting
+labs:
+  - sovereign-telemetry-disconnected-readiness
 outcomes:
   risk: Closes hidden compliance leaks where logs, identity tokens or cluster telemetry cross national borders.
   metric: Verified egress firewall and log-forwarding configuration showing zero unapproved outbound SaaS flows.

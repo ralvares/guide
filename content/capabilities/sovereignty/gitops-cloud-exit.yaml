@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Declarative GitOps portability & cloud exit
+concept: >-
+  Store cluster configuration, security baselines, and application manifests in standard Git repositories so
+  workloads can be redeployed cleanly onto a new cloud or on-premises Kubernetes cluster without provider
+  lock-in.
+features:
+  - gitops/declarative-cluster-rebuild
+delivery_mode: platform
+solution_layers:
+  process: >-
+    Maintain documented DORA/sovereignty exit runbooks and rehearse redeployment onto an alternate infrastructure
+    target periodically.
+  architecture: >-
+    Keep infrastructure-agnostic Kubernetes manifests, security policies, and application deployments in
+    sovereign Git repositories separate from any single cloud provider control plane.
+  platform: >-
+    Included Red Hat OpenShift GitOps (Argo CD) continuously reconciles cluster configurations and applications
+    from Git onto any OpenShift target (on-premises, bare metal, sovereign cloud, or hyperscaler).
+hubs:
+  - hub: digital-sovereignty
+    coverage: partial
+    coverage_note: >-
+      Covered: declarative, cloud-agnostic GitOps redeployment supporting DORA exit plans and sovereign
+      portability. Still needed: stateful data and persistent-volume backups via OpenShift API for Data Protection (OADP), database replication, legal exit contracts,
+      and tested cutover drills.
+  - hub: resilience-and-recovery
+    coverage: partial
+    coverage_note: >-
+      Covered: reproducible GitOps cluster configuration and stateless application reconstruction across
+      environments. Still needed: stateful persistent-volume backups via OpenShift API for Data Protection (OADP), etcd snapshots, and multi-cluster DR orchestration.
+outcomes:
+  risk: Proves credible cloud-exit portability and prevents single-hyperscaler operational lock-in.
+  metric: Measured time to redeploy core applications declaratively onto an alternate OpenShift environment.
+  effort: Uses standard Kubernetes and Argo CD ApplicationSets stored in customer-controlled Git repositories.
+  money: Eliminates proprietary cloud rewrite costs during sovereign migrations or regulatory exit drills.
+gaps:
+  - sovereign-cloud-hosting
+owner: ralvares
+status: draft

@@ -1,28 +1,21 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
-name: Stronger runtime isolation (Sandboxed and Confidential Containers)
+name: Stronger runtime isolation (Sandboxed Containers / Kata)
 concept: >-
-  Isolate untrusted or ultra-sensitive workloads inside lightweight per-pod
-  virtual machine sandboxes or hardware Trusted Execution Environment
-  confidential containers with remote attestation.
+  Isolate untrusted or high-risk workloads inside lightweight per-pod virtual machine sandboxes so each pod
+  runs with its own dedicated Linux kernel boundary.
 features:
   - sandboxed-containers/kata-vm-isolation
-  - sandboxed-containers/confidential-containers-trustee
-  - trustee/remote-attestation
 hubs:
   - hub: configuration-hardening
     coverage: partial
-    coverage_note: "Covered: hardware VM-level kernel isolation (Kata/Sandboxed
-      Containers) for untrusted pods. Still needed: baseline SCCs, RBAC, host OS
-      hardening, and admission guardrails."
+    coverage_note: "Covered: hardware VM-level kernel isolation (Kata / OpenShift Sandboxed Containers, GA).
+      Still needed: baseline SCCs, RBAC, host OS hardening, admission guardrails, and Confidential Containers
+      with Trustee where hardware TEE memory encryption is required."
 outcomes:
-  risk: >-
-    Contains kernel escape attempts inside a dedicated per-pod VM and protects
-    data in use from infrastructure admins.
-  metric: High-risk workloads isolated via Kata or hardware TEEs.
+  risk: Contains kernel escape attempts inside a dedicated per-pod lightweight virtual machine boundary.
+  metric: High-risk or untrusted workloads isolated via Kata RuntimeClass.
   effort: Selected per pod via Kubernetes RuntimeClass.
-  money: Runs untrusted and sensitive workloads safely on shared clusters.
-gaps:
-  - confidential-tee-hardware-limits
+  money: Runs untrusted workloads safely on shared clusters without dedicating separate physical clusters.
 mitigates:
   - T1611
 labs:
@@ -32,13 +25,11 @@ status: draft
 delivery_mode: platform
 solution_layers:
   process: >-
-    Classify untrusted, multi-tenant, or regulated workloads that justify per-pod VM or confidential-enclave
-    overhead versus standard hardened containers.
+    Classify untrusted, multi-tenant, or high-risk workloads that justify per-pod Kata VM isolation overhead
+    versus standard hardened containers.
   architecture: >-
-    Assign high-risk pods to dedicated RuntimeClasses backed by lightweight per-pod Kata VMs or TEE-enabled
-    worker nodes, deploying Red Hat build of Trustee strictly in a separate customer-controlled
-    trusted/sovereign cluster/zone in production (never on the untrusted workload host).
+    Assign high-risk pods to a dedicated Kata RuntimeClass on worker nodes with hardware virtualization
+    support.
   platform: >-
-    OpenShift Sandboxed Containers (included operator) isolates pods in dedicated Kata VMs (GA) or Confidential
-    Containers (verify target cloud/bare-metal CPU TEE support matrix and release maturity), while Red Hat build
-    of Trustee verifies hardware attestation before releasing secrets.
+    OpenShift Sandboxed Containers (included operator) isolates pods inside dedicated lightweight Kata VMs
+    (GA) with a separate guest kernel per pod.

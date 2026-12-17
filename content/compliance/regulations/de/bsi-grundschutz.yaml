@@ -27,12 +27,12 @@ auditor_guidance:
     - Show me every unfulfilled Basis- or Standard-Anforderung in APP.4.4 and SYS.1.6, your formal Risikoanalyse (BSI-Standard 200-3) for deviations, and where clusters require dedicated separation for very high Schutzbedarf.
     - For KRITIS or federal agencies, show me your BSI-certified audit readiness (Section 39 BSIG), C5 attestation for any cloud IaaS layer, and Section 31 BSIG attack-detection (SzA) telemetry integration.
   dont_say_this:
-    - Do not claim OpenShift is BSI IT-Grundschutz certified or that passing Compliance Operator CIS scans automatically fulfills APP.4.4 and SYS.1.6 requirements.
+    - Do not claim OpenShift is BSI IT-Grundschutz certified or that passing Compliance Operator BSI (ocp4-bsi, ocp4-bsi-node, rhcos4-bsi) or CIS scans automatically fulfills all APP.4.4, SYS.1.6, or upstream Baustein requirements.
     - Do not ignore Schutzbedarfsfeststellung (High/Very High protection needs demand additional erhoehter Schutzbedarf measures such as dedicated clusters, HSM-backed keys, and formal risk analyses).
     - Do not omit KRITIS Systeme zur Angriffserkennung (SzA) requirements (requires SIEM/SOC correlation and anomaly detection beyond raw cluster logs).
   evidence_artifacts:
     - Complete BSI IT-Grundschutz Modellierung and Basis-/Standard-Check tracking for APP.4.4 and SYS.1.6 with documented BSI 200-3 risk analyses for any deviations.
-    - Timestamped Compliance Operator, GitOps/RHACM declarative hardening baselines, RHCOS immutable OS proof, and RHACS/NetObserv SzA telemetry feeds into the customer SIEM.
+    - Timestamped Compliance Operator (ocp4-bsi, ocp4-bsi-node, rhcos4-bsi) posture reports, OpenShift GitOps and Red Hat Advanced Cluster Management (RHACM) declarative hardening baselines, Red Hat Enterprise Linux CoreOS (RHCOS) immutable OS proof, and Red Hat Advanced Cluster Security (RHACS) and Network Observability Operator (NetObserv) SzA telemetry feeds into the customer SIEM.
     - BSI C5 cloud attestation (if cloud-hosted), signed emergency/BCM test logs (DER.4), and prior BSI-certified auditor or KRITIS Section 39 audit reports.
 segments:
   - public-sector
@@ -45,15 +45,9 @@ hubs:
   - platform-compliance
   - secrets-and-cryptography
   - network-segmentation
-  - audit-and-logging
-  - digital-sovereignty
   - identity-and-access-control
-  - vulnerability-management
+  - audit-and-logging
   - resilience-and-recovery
-  - asset-inventory
-  - runtime-threat-detection
-  - supply-chain-integrity
-  - multi-cluster-governance
 resolution: process
 url: https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/IT-Grundschutz/it-grundschutz_node.html
 owner: ralvares

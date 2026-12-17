@@ -6,11 +6,11 @@ answer: >-
   approved registries and native `ClusterImagePolicy` (Sigstore/public-key
   manifest signature verification) verifies image signatures right on the node
   before anything starts. Optional add-ons deepen clean-room recovery modularly
-  — Red Hat Trusted Artifact Signer (RHTAS) provides keyless enterprise signing
-  and Red Hat Conforma validates build attestations against release policy (for
-  ongoing CI/CD and deploy-time admission policies, see the Software Supply
-  Chain track) — while keeping CI pipelines and signing keys clean remains a
-  critical customer governance process.
+  — Red Hat Trusted Artifact Signer (RHTAS) provides keyless enterprise signing and
+  Red Hat Conforma validates build attestations against release policy (for
+  ongoing CI/CD provenance and admission pipelines, see the Software Supply Chain track) —
+  while keeping CI pipelines and signing keys clean remains a critical customer
+  governance process.
 capabilities:
   - trusted-rebuild-artifacts
 intent: how-to-prove
@@ -19,11 +19,9 @@ why_they_ask: >-
   immediately re-infecting the fresh cluster. Security teams want cryptographic verification at pull and deploy
   time so only trusted, signed artifacts start during recovery.
 say_it_like_this: >-
-  Once configured, built-in OpenShift registry allowlists and native image signature checks verify every image at
-  pull time with no extra add-on so tampered or untrusted images do not sneak back in during recovery. Optional
-  Red Hat Trusted Artifact Signer (RHTAS) and Red Hat Conforma extend this with keyless signing and build
-  attestation gates (see the Software Supply Chain track for ongoing deploy-time admission policies), all backed
-  by your own clean CI and signing-key governance.
+  Once configured, OpenShift checks registry allowlists and cryptographic signatures before pulling
+  any image so tampered builds cannot slip back in during recovery, backed by your own clean CI and
+  signing-key controls.
 variants:
   - verify clean images after ransomware
   - signed rebuild artifacts

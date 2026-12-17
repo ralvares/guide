@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: When is included OpenShift GitOps enough versus adding Red Hat Advanced Cluster Management (RHACM)?
+answer: >-
+  Start with the **included OpenShift GitOps Operator** (Argo CD, no extra SKU once installed and configured) when
+  you manage a small number of clusters and want declarative Git-driven reconciliation of RBAC, NetworkPolicies,
+  and cluster configs (basic cluster lifecycle and Hosted Control Planes are also included with OpenShift Container
+  Platform at no extra cost via the **multicluster engine for Kubernetes [MCE]** operator). Layer optional **Red Hat
+  Advanced Cluster Management (RHACM)** when fleet scale or audit demands require centralized multi-cluster
+  PolicySets, dynamic label-based cluster placement, aggregated inform-versus-enforce compliance reporting, fleet
+  search/observability, Submariner networking, and multi-cluster DR orchestration across dozens of clusters.
+capabilities:
+  - policy-distribution
+intent: what-is-it
+why_they_ask: >-
+  Platform teams want an honest architectural line between using declarative GitOps reconciliation for a small
+  set of clusters and investing in a centralized multi-cluster governance hub.
+say_it_like_this: >-
+  Use included OpenShift GitOps to sync baselines from Git for a small fleet at no extra cost. Add Red Hat
+  Advanced Cluster Management (RHACM) for central policy placement, drift enforcement, and fleet compliance
+  reporting.
+variants:
+  - openshift gitops vs rhacm governance
+  - do we need acm if we already use argo cd
+difficulty: basic
+owner: ralvares
+status: draft

@@ -30,6 +30,6 @@ solution_layers:
     Deploy redundant Tang key-binding servers on a protected management network segment so encrypted edge or
     bare-metal nodes unlock automatically only inside trusted sites.
   platform: >-
-    OpenShift supports opt-in LUKS disk encryption on RHCOS nodes configured at install time (cannot be enabled
+    OpenShift supports opt-in LUKS disk encryption on Red Hat Enterprise Linux CoreOS (RHCOS) nodes configured at install time (cannot be enabled
     post-install) with hardware TPM2 or Network-Bound Disk Encryption via the NBDE Tang Server Operator running
     externally on a trusted management network.

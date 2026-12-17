@@ -6,9 +6,6 @@ import {
   DescriptionListDescription,
   DescriptionListGroup,
   DescriptionListTerm,
-  Label,
-  LabelGroup,
-  type LabelProps,
 } from '@patternfly/react-core';
 import { strings } from '../strings';
 
@@ -22,70 +19,77 @@ export interface SolutionLayers {
 
 type LayerKey = keyof SolutionLayers;
 
-const LAYER_ORDER: { key: LayerKey; color: LabelProps['color'] }[] = [
-  { key: 'process', color: 'purple' },
-  { key: 'architecture', color: 'blue' },
-  { key: 'platform', color: 'green' },
-  { key: 'products', color: 'orange' },
-  { key: 'partners', color: 'grey' },
+const LAYER_ORDER: { key: LayerKey }[] = [
+  { key: 'process' },
+  { key: 'architecture' },
+  { key: 'platform' },
+  { key: 'products' },
+  { key: 'partners' },
 ];
-
-export function SolutionLayerBadges({ layers }: { layers?: SolutionLayers }) {
-  if (!layers) return null;
-  const active = LAYER_ORDER.filter(({ key }) => Boolean(layers[key]));
-  if (active.length === 0) return null;
-  return (
-    <LabelGroup numLabels={10}>
-      {active.map(({ key, color }) => (
-        <Label key={key} isCompact color={color}>
-          {strings.solutionLayers[key]}
-        </Label>
-      ))}
-    </LabelGroup>
-  );
-}
 
 export function SolutionLayersCard({
   layers,
   deliveryMode,
   compact = true,
+  flat = false,
 }: {
   layers?: SolutionLayers;
   deliveryMode?: 'process' | 'architecture' | 'platform' | 'product' | 'hybrid';
   compact?: boolean;
+  flat?: boolean;
 }) {
   if (!layers) return null;
   const rows = LAYER_ORDER.filter(({ key }) => Boolean(layers[key]));
   if (rows.length === 0) return null;
 
+  const headingContent = (
+    <>
+      {strings.solutionLayers.heading}
+      {deliveryMode && (
+        <span
+          style={{
+            marginInlineStart: 'var(--pf-t--global--spacer--sm)',
+            fontSize: 'var(--pf-t--global--font--size--sm)',
+            fontWeight: 'normal',
+            color: 'var(--pf-t--global--text--color--subtle)',
+          }}
+        >
+          · {strings.solutionLayers.deliveryMode[deliveryMode]}
+        </span>
+      )}
+    </>
+  );
+
+  const listContent = (
+    <DescriptionList
+      isCompact
+      orientation={{ md: 'horizontal' }}
+      horizontalTermWidthModifier={{ md: '28ch' }}
+    >
+      {rows.map(({ key }) => (
+        <DescriptionListGroup key={key}>
+          <DescriptionListTerm>{strings.solutionLayers[key]}</DescriptionListTerm>
+          <DescriptionListDescription>
+            <span className="spk-prose">{layers[key]}</span>
+          </DescriptionListDescription>
+        </DescriptionListGroup>
+      ))}
+    </DescriptionList>
+  );
+
+  if (flat) {
+    return (
+      <div className="spk-tier-block">
+        <div className="spk-tier-heading">{headingContent}</div>
+        {listContent}
+      </div>
+    );
+  }
+
   return (
     <Card isCompact={compact} className="spk-layers-card">
-      <CardTitle>
-        {strings.solutionLayers.heading}{' '}
-        {deliveryMode && (
-          <Label isCompact variant="outline">
-            {strings.solutionLayers.deliveryMode[deliveryMode]}
-          </Label>
-        )}
-      </CardTitle>
-      <CardBody>
-        <DescriptionList
-          isCompact
-          isHorizontal
-          horizontalTermWidthModifier={{ default: '26ch' }}
-        >
-          {rows.map(({ key, color }) => (
-            <DescriptionListGroup key={key}>
-              <DescriptionListTerm>
-                <Label isCompact color={color}>
-                  {strings.solutionLayers[key]}
-                </Label>
-              </DescriptionListTerm>
-              <DescriptionListDescription>{layers[key]}</DescriptionListDescription>
-            </DescriptionListGroup>
-          ))}
-        </DescriptionList>
-      </CardBody>
+      <CardTitle>{headingContent}</CardTitle>
+      <CardBody>{listContent}</CardBody>
     </Card>
   );
 }

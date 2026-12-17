@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How should we roll out stricter TLS profiles and post-quantum readiness without breaking legacy clients?
+answer: >-
+  Roll out cryptographic hardening in three phased steps: (1) **Inventory first** — classify long-lived sensitive
+  data exposed to harvest-now, decrypt-later risk, audit which ingress routes still rely on TLS 1.2 clients, and use
+  optional Red Hat Trusted Profile Analyzer (RHTPA 3.2) SBOM inspection alongside partner cryptographic discovery
+  scanners to build your CBOM; (2) **Test TLS profiles across all three OpenShift CRs** (`APIServer/cluster`,
+  `IngressController`, and `KubeletConfig`) in staging before moving from the default `Intermediate` profile to
+  TLS 1.3-only `Modern` (remembering non-FIPS OpenShift 4.22+/5.0 already negotiates hybrid `X25519MLKEM768` with
+  supporting TLS 1.3 peers while falling back cleanly for older clients); and (3) **Automate certificate rotation**
+  with the opt-in included `cert-manager` Operator and optional Red Hat Certificate System (verify target RHCS
+  release support for ML-DSA signing algorithms) so future algorithm changes happen without manual outages.
+capabilities:
+  - crypto-agility
+  - crypto-inventory
+intent: how-to-roll-out
+why_they_ask: >-
+  Tightening cluster TLS ciphers blindly can break legacy banking partners, monitoring probes, or older ingress
+  clients overnight.
+say_it_like_this: >-
+  Start by inventorying legacy TLS 1.2 clients and building your crypto bill of materials,
+  test stricter TLS profiles in staging before tightening production, and automate
+  certificate rotation so future upgrades stay routine.
+variants:
+  - migrate to modern tls profile openshift safely
+  - phased post quantum crypto rollout plan
+difficulty: intermediate
+owner: ralvares
+status: draft

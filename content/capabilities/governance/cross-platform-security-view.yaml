@@ -10,13 +10,13 @@ hubs:
   - hub: multi-cluster-governance
     coverage: partial
     coverage_note: "Covered: unified Kubernetes security visibility across OpenShift, EKS,
-      AKS, and GKE in RHACS. Still needed: cloud-provider account/IAM posture
+      AKS, and GKE via Red Hat Advanced Cluster Security (RHACS) paired with Red Hat Advanced Cluster Management (RHACM) fleet search. Still needed: cloud-provider account/IAM posture
       (CSPM) and cluster lifecycle management."
 outcomes:
   risk: Provides consistent vulnerability, policy and compliance visibility across
     hybrid cloud Kubernetes fleets.
   metric: Share of multi-cloud Kubernetes clusters governed under one security plane.
-  effort: Standard RHACS Secured Cluster deployment across supported distributions.
+  effort: Standard Red Hat Advanced Cluster Security (RHACS) Secured Cluster deployment across supported distributions.
   money: Consolidates point tools across cloud providers.
 gaps:
   - cloud-account-cspm
@@ -30,8 +30,8 @@ solution_layers:
     Standardize security baseline policies, vulnerability SLAs, and cluster inventory ownership across platform
     teams regardless of which cloud hosts each cluster.
   products: >-
-    RHACS enforces consistent vulnerability, compliance, and runtime visibility across OpenShift, EKS, AKS,
-    and GKE clusters, while RHACM unifies fleet search and governance across distributions.
+    Red Hat Advanced Cluster Security (RHACS) enforces consistent vulnerability, compliance, and runtime visibility across OpenShift, EKS, AKS,
+    and GKE clusters, while Red Hat Advanced Cluster Management (RHACM) unifies fleet search and governance across distributions.
   partners: >-
     Cloud Security Posture Management (CSPM) platforms cover cloud-provider account posture outside Kubernetes
     (cloud IAM, storage buckets, and VPCs).

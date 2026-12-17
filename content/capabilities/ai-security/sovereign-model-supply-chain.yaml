@@ -18,14 +18,12 @@ solution_layers:
     with zero extra add-on licenses.
   products: >-
     Red Hat Quay hosts mirrored OCI ModelCar artifacts (including air-gapped environments), OpenShift AI Model
-    Registry tracks approved versions, RHTAS cryptographically signs model artifacts, and optional RHACS adds
-    centralized multi-cluster admission policies.
+    Registry tracks approved versions, and Red Hat Trusted Artifact Signer (RHTAS) cryptographically signs model artifacts for pull-time verification.
 features:
   - ocp/allowed-registries
   - ocp/cluster-image-policy
   - openshift-ai/model-registry-provenance
   - tas/keyless-sigstore-signing
-  - rhacs/signature-verification
   - quay/disconnected-mirroring
 hubs:
   - hub: ai-governance
@@ -34,12 +32,6 @@ hubs:
       Covered: approved AI model provenance, private mirroring, and cryptographic signature verification before
       deployment. Still needed: runtime inference safety guardrails, bias/drift monitoring, and organizational
       AI risk classification.
-  - hub: digital-sovereignty
-    coverage: partial
-    coverage_note: >-
-      Covered: private in-jurisdiction mirroring, trusted-registry allow-listing, and cryptographic signature
-      verification for AI model OCI artifacts (ModelCars). Still needed: air-gapped cluster lifecycle operations,
-      customer-held HSM/HYOK keys, sovereign telemetry/logging, and legal data-residency governance.
 outcomes:
   risk: Stops poisoned, backdoored or legally non-compliant AI models from reaching production.
   metric: >-

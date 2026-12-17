@@ -1,20 +1,18 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Encryption in transit
 concept: >-
-  Encrypt cluster traffic end to end using mutual TLS between services,
-  cluster-wide IPsec between nodes, and enforced TLS profiles on ingress routes.
+  Encrypt east-west cluster traffic using mutual TLS between services and
+  cluster-wide IPsec between nodes.
 features:
-  - ocp/tls-security-profiles
   - ocp/ovn-ipsec
   - service-mesh/mtls-in-transit
-  - service-mesh/l7-authorization-policy
 hubs:
   - hub: secrets-and-cryptography
     coverage: partial
     coverage_note: >-
-      Covered: cluster TLS Security Profiles on ingress and control planes plus opt-in OVN-Kubernetes IPsec
-      and Service Mesh mTLS for data in transit. Still needed: opt-in etcd/disk encryption at rest, external
-      certificate authorities, and customer-owned HSM key management.
+      Covered: opt-in OVN-Kubernetes IPsec and opt-in Service Mesh mTLS for east-west data in transit.
+      Still needed: TLS Security Profiles on ingress/API endpoints, opt-in etcd/disk encryption at rest,
+      external certificate authorities, and customer-owned HSM key management.
   - hub: network-segmentation
     coverage: partial
     coverage_note: "Covered: encrypted traffic between nodes and pods (IPsec / Service Mesh
@@ -36,11 +34,13 @@ owner: ralvares
 status: draft
 delivery_mode: platform
 solution_layers:
+  process: >-
+    Define a cryptographic transport standard specifying approved TLS versions and ciphers, exception approvals,
+    and certificate rotation SLAs for internal and external traffic.
   architecture: >-
     Decide whether you need node-to-node transport encryption (inter-node IPsec
     across pod/VM traffic crossing nodes — not same-node pod-to-pod flows) or
-    identity-aware service-to-service mTLS + L7 Zero Trust authorization.
+    identity-aware service-to-service mTLS across both same-node and inter-node flows.
   platform: >-
-    OpenShift enforces cluster-wide TLS Security Profiles on ingress and API servers; OVN-Kubernetes IPsec
-    (opt-in cluster configuration) encrypts east-west node traffic transparently, and OpenShift Service Mesh
-    (included operator, opt-in per mesh/namespace) adds service-to-service mTLS and L7 AuthorizationPolicies.
+    OVN-Kubernetes IPsec (opt-in cluster configuration) encrypts east-west inter-node traffic transparently,
+    and opt-in included OpenShift Service Mesh adds service-to-service mTLS (STRICT mode opt-in).

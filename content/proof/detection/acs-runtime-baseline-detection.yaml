@@ -14,7 +14,7 @@ audiences:
   - security-architect
 minutes: 5
 environment:
-  needs: OpenShift cluster with RHACS Secured Cluster runtime collector enabled and a sample web deployment named sample-app running in <demo-ns>.
+  needs: OpenShift cluster with Red Hat Advanced Cluster Security (RHACS) Secured Cluster runtime collector enabled, a sample web deployment named sample-app running in <demo-ns>, and cluster-admin audit-log read permissions for Step 4.
 steps:
   - say: Containers run a tiny, predictable set of processes. Lock the learned baseline for this deployment.
     do: RHACS console -> Risk -> select sample-app in <demo-ns> -> Process Discovery -> Lock process baseline
@@ -28,11 +28,23 @@ steps:
     do: RHACS console -> Violations -> click the new violation -> Process details -> open linked Policy -> Policy Behavior -> Enforcement (Kill Pod / Scale Deployment to Zero)
     show: User attribution, pod, container image, command line, parent process, and the policy's asynchronous runtime enforcement action (Kill Pod or Scale Deployment to Zero).
     expect: Actionable alert ready to forward to Splunk/SOAR, plus visible runtime enforcement settings showing how RHACS asynchronously terminates offending pods or scales deployments to zero.
+  - say: Correlate the runtime violation with Kubernetes API audit logs, opt-in OpenShift Logging SIEM forwarding, Network Observability flows, and RHACS SIEM notifier integrations for a complete forensic investigation trail.
+    do: |
+      for node in $(oc get nodes -l node-role.kubernetes.io/control-plane -o jsonpath='{.items[*].metadata.name}'); do
+        oc adm node-logs "$node" --path=kube-apiserver/audit.log | grep -i '"subresource":"exec"' | tail -n 3
+      done
+      oc get clusterlogforwarder -A || true
+      oc get flowcollector cluster -o name || true
+    show: Correlated API exec audit events alongside configured SIEM log forwarding, eBPF network flow collection, and RHACS Platform Configuration -> Integrations -> Notifiers.
+    expect: Matching Kubernetes API exec audit entries on control-plane nodes plus active ClusterLogForwarder and FlowCollector resources when installed.
 proof: Unexpected shells, miners or privilege escalations inside containers trigger immediate, high-fidelity runtime
-  alerts with full process lineage and optional asynchronous containment.
+  alerts correlated with API audit logs, network flows, and SIEM forwarding with optional asynchronous containment.
 if_it_fails:
   - "No runtime violation appears after oc exec: confirm Collector eBPF/core-bpf runtime collection is healthy on the node and the process baseline is set to Locked."
   - "Deployment missing: create a quick sample web deployment (oc create deployment sample-app --image=registry.access.redhat.com/ubi9/httpd-24 -n \"<demo-ns>\") before locking its baseline."
+  - "ClusterLogForwarder or FlowCollector not found: explain that OpenShift Logging and Network Observability are opt-in included operators installed via OperatorHub."
+cleanup:
+  - "# Unlock the process baseline for sample-app in RHACS console -> Risk -> sample-app -> Process Discovery -> Unlock baseline"
 evidence: RHACS violation forensic record and SIEM notifier payload.
 sources:
   - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/

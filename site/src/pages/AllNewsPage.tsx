@@ -5,6 +5,8 @@ import {
   Content,
   Flex,
   FlexItem,
+  FormSelect,
+  FormSelectOption,
   Label,
   LabelGroup,
   PageSection,
@@ -198,33 +200,26 @@ export function AllNewsPage() {
                     </StackItem>
                     {newsProducts.length > 0 && (
                       <StackItem>
-                        <LabelGroup numLabels={18}>
-                          <Label
-                            isCompact
-                            color={!productFilter ? 'blue' : 'grey'}
-                            onClick={() => setProductFilter('')}
-                          >
-                            {strings.today.allProductsFilter}
-                          </Label>
-                          {newsProducts.map((p) => (
-                            <Label
-                              key={p.id}
-                              isCompact
-                              color={
-                                productFilter === p.id
-                                  ? p.tier === 'core-platform'
-                                    ? 'blue'
-                                    : p.tier === 'included-operator'
-                                      ? 'green'
-                                      : 'orange'
-                                  : 'grey'
-                              }
-                              onClick={() => setProductFilter(productFilter === p.id ? '' : p.id)}
+                        <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
+                          <FlexItem>
+                            <label htmlFor="news-product-filter" style={{ fontSize: 'var(--pf-t--global--font--size--sm)', fontWeight: 500 }}>
+                              {strings.today.productsInvolved}:
+                            </label>
+                          </FlexItem>
+                          <FlexItem style={{ minWidth: '220px', maxWidth: '100%' }}>
+                            <FormSelect
+                              id="news-product-filter"
+                              aria-label={strings.today.productsInvolved}
+                              value={productFilter}
+                              onChange={(_e, val) => setProductFilter(val)}
                             >
-                              {p.short}
-                            </Label>
-                          ))}
-                        </LabelGroup>
+                              <FormSelectOption value="" label={strings.today.allProductsFilter} />
+                              {newsProducts.map((p) => (
+                                <FormSelectOption key={p.id} value={p.id} label={p.name} />
+                              ))}
+                            </FormSelect>
+                          </FlexItem>
+                        </Flex>
                       </StackItem>
                     )}
                   </Stack>

@@ -4,7 +4,7 @@ answer: >-
   Continuous checking starts inside OpenShift itself: once installed and scheduled, the included Compliance
   Operator (no extra SKU) runs continuous platform scans automatically and operates independently alongside
   existing third-party vulnerability or CSPM scanners without replacing them. Optional add-ons extend continuous
-  checks further -- RHACS watches container posture and CVEs continuously, and RHACM monitors policy drift across
+  checks further -- Red Hat Advanced Cluster Security (RHACS) watches container posture and CVEs continuously, and Red Hat Advanced Cluster Management (RHACM) monitors policy drift across
   your entire cluster fleet.
 capabilities:
   - benchmark-scanning
@@ -15,10 +15,9 @@ why_they_ask: >-
   day after an auditor leaves. Risk leaders want continuous visibility so regressions are caught early instead
   of surfacing during a formal assessment.
 say_it_like_this: >-
-  Instead of once-a-year audit scrambles, once installed and scheduled, the included OpenShift Compliance
-  Operator (no extra SKU) runs continuous platform scans automatically alongside any existing third-party
-  vulnerability or CSPM scanner -- and optional RHACS and RHACM extend continuous checks to workloads and
-  multi-cluster fleets.
+  Instead of a once-a-year audit scramble, scheduled platform scans catch configuration
+  drift automatically alongside your existing scanners, with optional tooling extending
+  continuous checks across workloads and fleets.
 variants:
   - continuous compliance fleet dashboard
   - workload vs platform compliance

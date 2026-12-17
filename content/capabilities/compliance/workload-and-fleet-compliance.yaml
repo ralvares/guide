@@ -23,7 +23,7 @@ hubs:
 outcomes:
   risk: Closes the gap between hardened nodes and non-compliant application deployments across dozens of clusters.
   metric: Unified fleet compliance score across platform and workload controls.
-  effort: Centralized RHACM governance and RHACS multi-cluster compliance views.
+  effort: Centralized Red Hat Advanced Cluster Management (RHACM) governance and Red Hat Advanced Cluster Security (RHACS) multi-cluster compliance views.
   money: One evidence source for multi-framework and multi-cluster audits.
 gaps:
   - grc-audit-certification
@@ -40,5 +40,5 @@ solution_layers:
     oversight) that tools cannot automate alone.
   platform: Compliance Operator continuously checks host OS and OpenShift cluster benchmarks (CIS, NIST, PCI, STIG).
   products: >-
-    RHACS evaluates workload-level compliance across clusters while RHACM aggregates fleet-wide policy
+    Red Hat Advanced Cluster Security (RHACS) evaluates workload-level compliance across clusters while Red Hat Advanced Cluster Management (RHACM) aggregates fleet-wide policy
     compliance into one governance dashboard.

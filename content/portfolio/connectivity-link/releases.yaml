@@ -33,7 +33,7 @@ releases:
           Prevents runaway token spend and denial-of-wallet abuse across sovereign and air-gapped Model-as-a-Service
           deployments without writing custom proxy plugins.
         source: https://docs.redhat.com/en/documentation/red_hat_connectivity_link/1.5/whats_new-ref_relnotes_intro
-      - title: "Egress Gateway management, Extension SDK, and OCP Console MCP UI (Preview)"
+      - title: "Egress Gateway management, Extension SDK, and OpenShift Console MCP UI (Preview)"
         kind: tech-preview
         what_changed: >
           Egress Gateway management (requiring OpenShift Service Mesh), Extension SDK, and DNS failover with groups

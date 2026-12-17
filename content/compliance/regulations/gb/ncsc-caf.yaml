@@ -33,8 +33,8 @@ auditor_guidance:
     - Do not ignore Objective A (governance, board risk ownership, supply chain A4) and Objective D (response and recovery planning D1 and lessons learned D2), which software alone cannot achieve.
   evidence_artifacts:
     - Completed CAF v4.0/v3.2 self-assessment and GovAssure Independent Assurance Review (IAR) evidence pack mapped explicitly to Essential Functions and target Baseline/Enhanced IGP profiles.
-    - Timestamped cluster/SBOM inventories (A3/A4), Compliance Operator and RHACS vulnerability/hardening evidence (B4), privileged-access recertification records (B2), and dedicated network-separation diagrams (B4/B5).
-    - SOC SIEM detection playbooks and alert-triage metrics fed by OpenShift Logging/NetObserv/RHACS (C1/C2), plus rehearsed D1/D2 incident-response and OADP/GitOps recovery drill reports.
+    - Timestamped cluster/SBOM inventories (A3/A4), Compliance Operator and Red Hat Advanced Cluster Security (RHACS) vulnerability/hardening evidence (B4), privileged-access recertification records (B2), and dedicated network-separation diagrams (B4/B5).
+    - SOC SIEM detection playbooks and alert-triage metrics fed by OpenShift Logging, Network Observability Operator (NetObserv), and Red Hat Advanced Cluster Security (RHACS) (C1/C2), plus rehearsed D1/D2 incident-response and OpenShift API for Data Protection (OADP) and OpenShift GitOps recovery drill reports.
 segments:
   - public-sector
   - energy-and-utilities
@@ -44,15 +44,11 @@ segments:
 hubs:
   - asset-inventory
   - identity-and-access-control
+  - configuration-hardening
   - vulnerability-management
   - runtime-threat-detection
-  - resilience-and-recovery
   - audit-and-logging
-  - network-segmentation
-  - supply-chain-integrity
-  - secrets-and-cryptography
-  - configuration-hardening
-  - platform-compliance
+  - resilience-and-recovery
 resolution: process
 url: https://www.ncsc.gov.uk/collection/cyber-assessment-framework
 owner: ralvares

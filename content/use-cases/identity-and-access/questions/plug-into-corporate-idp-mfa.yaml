@@ -1,9 +1,10 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we plug the cluster into our corporate identity and MFA?
-answer: Built-in OpenShift External OIDC and OpenShift OAuth connect directly to corporate identity providers (Entra ID,
-  Okta, LDAP, or optional Keycloak); once corporate IdP admin access is verified, manually delete the bootstrap
-  `kubeadmin` secret. Pair federation with short token lifetimes so MFA stays at your IdP and offboarded users lose
-  cluster access promptly when their tokens expire.
+answer: Built-in OpenShift External OIDC and OpenShift OAuth connect directly to corporate identity providers
+  (Microsoft Entra ID, Active Directory via LDAP/OIDC, or Okta; SAML 2.0 is brokered via an OIDC identity broker
+  — see the OAuth vs External OIDC vs Keycloak question for sovereign brokering); once corporate IdP admin access
+  is verified, manually delete the bootstrap `kubeadmin` secret. Pair federation with short token lifetimes so MFA
+  stays at your IdP and offboarded users lose cluster access promptly when their tokens expire.
 capabilities:
   - federated-authentication
 intent: how-to-roll-out
@@ -11,9 +12,10 @@ why_they_ask: >-
   No enterprise wants separate local cluster passwords that bypass corporate MFA and stay active after an
   employee leaves. IAM and platform teams need a clean path to federate cluster login with their existing
   directory and retire bootstrap credentials.
-say_it_like_this: Built-in External OIDC or OpenShift OAuth keeps MFA in your corporate identity provider — remove
-  kubeadmin once IdP admin access is verified and set short token lifetimes so offboarded employees lose cluster access
-  promptly rather than lingering on stale credentials.
+say_it_like_this: >-
+  OpenShift federates login straight to your corporate identity provider so your existing MFA stays in
+  charge. Remove the local bootstrap admin once verified and keep tokens short-lived so departing
+  staff lose access promptly.
 variants:
   - openshift oidc sso mfa integration
   - connect active directory okta entra

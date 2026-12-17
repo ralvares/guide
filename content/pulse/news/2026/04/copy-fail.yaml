@@ -11,27 +11,30 @@ heat: high
 what_happened: A high-profile Linux kernel privilege-escalation flaw nicknamed "Copy Fail" circulated widely in security
   feeds, prompting immediate customer questions about shared host kernels beneath Kubernetes containers.
 why_customers_care: Because containers share the host Linux kernel, kernel bugs affect nodes rather than application
-  images — customers want to know both Red Hat patch status and how to verify their own cluster nodes.
+  images — customers want to know both vendor patch status and how to verify their own cluster nodes.
 they_will_ask:
   - ask: "Are Red Hat OpenShift or RHEL affected by Copy Fail?"
     answer: >-
-      Yes. Copy Fail (CVE-2026-31431, listed in CISA KEV) affected Linux kernels in OpenShift 4.12-4.21 (RHCOS) and
-      RHEL 8, 9, and 10 prior to the May 2026 errata (for example, RHSA-2026:13811 for OpenShift 4.21), while RHEL 6
-      and 7 are marked not affected. Always confirm your exact release stream against the official Red Hat CSAF 2.0
-      VEX feed and apply the matching RHCOS or RHEL kernel update.
+      Yes. Copy Fail (CVE-2026-31431, listed in CISA KEV) affected Linux kernels in OpenShift 4.12-4.21 running
+      Red Hat Enterprise Linux CoreOS (RHCOS) and RHEL 8, 9, and 10 prior to the May 2026 errata (for example,
+      RHSA-2026:13811 for OpenShift 4.21), while RHEL 6 and 7 are marked not affected. Always confirm your exact
+      release stream against the official Red Hat CSAF 2.0 VEX feed and apply the matching RHCOS or RHEL kernel
+      update.
   - ask: "How do we check if our cluster nodes are patched?"
     answer: >-
-      Built-in OpenShift lets you inspect your cluster version and each node's RHCOS OS image and kernel version
-      directly (using oc get clusterversion and oc get nodes -o wide) and compare them against the fixed RHCOS builds
-      in Red Hat's CSAF 2.0 VEX feed. If you run optional Red Hat Advanced Cluster Security (RHACS) with Scanner V4,
-      it continuously scans RHCOS nodes (and RHEL VMs on OpenShift Virtualization in RHACS 5.0) across your fleet.
+      Built-in OpenShift lets you inspect your cluster version and each node's Red Hat Enterprise Linux CoreOS
+      (RHCOS) OS image and kernel version directly (using oc get clusterversion and oc get nodes -o wide) and compare
+      them against the fixed RHCOS builds in Red Hat's CSAF 2.0 VEX feed. If you run optional Red Hat Advanced
+      Cluster Security (RHACS) with Scanner V4, it continuously scans RHCOS nodes (and RHEL VMs on OpenShift
+      Virtualization in RHACS 5.0) across your fleet.
   - ask: "What protects us if a container tries to escalate privileges on a node?"
     answer: >-
       Built-in OpenShift enforces default non-root restricted-v2 Security Context Constraints (SCCs), SELinux
-      separation, and immutable RHCOS patching on every cluster out of the box. For high-risk or untrusted workloads,
-      opt-in included OpenShift Sandboxed Containers (Kata VM isolation, no extra SKU once installed and assigned via
-      RuntimeClass) isolates pods in a dedicated micro-VM kernel, while optional RHACS adds runtime process-baseline
-      detection and asynchronous pod termination (not synchronous kernel syscall blocking).
+      separation, and immutable Red Hat Enterprise Linux CoreOS (RHCOS) patching on every cluster out of the box.
+      For high-risk or untrusted workloads, opt-in included OpenShift Sandboxed Containers (Kata VM isolation, no
+      extra SKU once installed and assigned via RuntimeClass) isolates pods in a dedicated micro-VM kernel, while
+      optional Red Hat Advanced Cluster Security (RHACS) adds runtime process-baseline detection and asynchronous
+      pod termination (not synchronous kernel syscall blocking).
 answer_with:
   questions:
     - vulnerability-management/nodes-and-os-under-cluster
@@ -44,11 +47,11 @@ answer_with:
     - workload-privilege-guardrails
 talk_track_30s: >-
   Split the answer in two: first check the official Red Hat CSAF VEX verdict for your OpenShift release, then
-  explain each defense layer clearly. Built-in OpenShift defaults — immutable RHCOS patching, non-root SCCs, and
-  SELinux — protect every cluster out of the box, while opt-in included OpenShift Sandboxed Containers (Kata VM
-  isolation, no extra SKU once installed and assigned via RuntimeClass) add a dedicated kernel boundary for
-  high-risk workloads. Separately, optional add-on Red Hat Advanced Cluster Security (RHACS) adds node scanning
-  and runtime process baselines.
+  explain each defense layer clearly. Built-in OpenShift defaults — immutable Red Hat Enterprise Linux CoreOS
+  (RHCOS) patching, non-root SCCs, and SELinux — protect every cluster out of the box, while opt-in included
+  OpenShift Sandboxed Containers (Kata VM isolation, no extra SKU once installed and assigned via RuntimeClass)
+  add a dedicated kernel boundary for high-risk workloads. Separately, optional add-on Red Hat Advanced Cluster
+  Security (RHACS) adds node scanning and runtime process baselines.
 sources:
   - https://access.redhat.com/security/cve/CVE-2026-31431
   - https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-31431.json

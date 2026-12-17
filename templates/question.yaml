@@ -14,4 +14,4 @@ intent: what-is-it # required: key from content/_vocab/intents.yaml
 # segment_notes: {} # optional: map of segment ID -> note text
 owner: "" # required: GitHub handle
 status: draft # required: draft | reviewed
-# reviewed: 2026-01-01 # required when status is reviewed
+# reviewed: '2026-01-01' # required when status is reviewed

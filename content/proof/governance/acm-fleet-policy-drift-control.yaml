@@ -3,7 +3,7 @@ title: Distribute a security PolicySet across clusters and catch drift automatic
 capabilities:
   - policy-distribution
   - security-tooling-as-policy
-lab: admission-governance-gatekeeper
+lab: gitops-rhacm-fleet-governance
 audiences:
   - platform-engineer
   - it-director
@@ -11,7 +11,7 @@ audiences:
   - security-architect
 minutes: 5
 environment:
-  needs: RHACM hub cluster managing one or more OpenShift clusters.
+  needs: Red Hat Advanced Cluster Management (RHACM) hub cluster managing one or more OpenShift clusters.
 steps:
   - say: Define security policies once on the RHACM hub grouped into PolicySets annotated by standard and control.
     do: RHACM Console → Governance → Policy sets → open your security PolicySet (for example, an OpenShift Platform Plus or CIS PolicySet)
@@ -21,7 +21,7 @@ steps:
     do: |
       oc get policyset -A
       oc get policy -A
-    show: PolicySets managing security operator subscriptions (such as RHACS or Compliance Operator) alongside per-policy violation history pinpointing exactly which cluster drifted and why.
+    show: PolicySets managing security operator subscriptions (such as Red Hat Advanced Cluster Security (RHACS) or Compliance Operator) alongside per-policy violation history pinpointing exactly which cluster drifted and why.
     expect: PolicySets showing security operator rollouts plus Policy status showing Inform and exact non-compliant cluster details.
   - say: Switch a vetted policy to enforce mode so RHACM reconciles drift automatically.
     do: oc patch policy "<policy-name>" -n "<ns>" --type=merge -p '{"spec":{"remediationAction":"enforce"}}'

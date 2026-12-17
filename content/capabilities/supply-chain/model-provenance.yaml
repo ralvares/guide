@@ -7,11 +7,6 @@ features:
   - ocp/cluster-image-policy
   - tas/keyless-sigstore-signing
 hubs:
-  - hub: supply-chain-integrity
-    coverage: partial
-    coverage_note: "Covered: cryptographic signing and native ClusterImagePolicy verification
-      of AI model OCI artifacts (ModelCars). Still needed: container/application
-      build signing, SBOM/VEX tracking, and trusted base images."
   - hub: ai-governance
     coverage: partial
     coverage_note: "Covered: verifiable provenance and tamper detection for packaged AI model

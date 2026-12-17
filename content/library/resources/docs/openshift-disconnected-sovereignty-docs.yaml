@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../../../schemas/resource.schema.json
+title: OpenShift 5.0 Disconnected & Restricted-Network Installation Documentation
+url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/install-installation_about_restricted_networks_install_on_bare_metal_in_a_disconnected_environment_upi
+read_this_if: >-
+  You need official Red Hat procedures for air-gapped oc-mirror v2 operations, disconnected operator catalogs,
+  and zero-egress sovereign deployments.
+topics:
+  - digital-sovereignty
+tracks:
+  - digital-sovereignty
+audiences:
+  - security-architect
+  - platform-engineer
+  - risk-compliance
+owner: ralvares
+status: draft

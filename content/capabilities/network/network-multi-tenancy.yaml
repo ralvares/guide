@@ -19,6 +19,10 @@ outcomes:
   metric: Unified L2/L3 network isolation policy across VMs and containers via UDN and OpenShift Virtualization.
   effort: Native OVN-Kubernetes UDN and OpenShift Virtualization isolation (optionally paired with CIS VM extension profile for platform/node posture, not inside guest VM OSes).
   money: Avoids running parallel networking stacks for VMs and containers.
+gaps:
+  - perimeter-waf-ids
+mitigates:
+  - T1046
 labs:
   - vlan-dedicated-nodes-multus
 tags:
@@ -36,6 +40,7 @@ solution_layers:
     network/node tenancy (UDN + dedicated nodes), or Hosted Control Planes (dedicated etcd & API server per
     tenant).
   platform: >-
-    OpenShift User-Defined Networks isolate tenant pod and VM networks natively, OpenShift Virtualization
-    applies consistent Kubernetes RBAC, SCC, and network policies to VMs, and Hosted Control Planes give
-    regulated tenants their own control plane.
+    OpenShift User-Defined Networks isolate tenant pod and VM networks natively, opt-in included OpenShift
+    Virtualization applies consistent Kubernetes RBAC, SCC/SELinux pod isolation, and network policies to VMs
+    (while physical host and guest-OS hardening remain required), and Hosted Control Planes give regulated
+    tenants their own control plane.

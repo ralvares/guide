@@ -2,14 +2,17 @@
 title: 'Verify sovereign & disconnected readiness: local registry, telemetry opt-out and offline policy'
 capabilities:
   - disconnected-airgapped-operations
+  - disconnected-platform-mirroring
+  - private-airgapped-signing
   - sovereign-telemetry-and-logging
+lab: sovereign-telemetry-disconnected-readiness
 audiences:
   - security-architect
   - platform-engineer
   - ciso
 minutes: 5
 environment:
-  needs: OpenShift 4.22+ / 5.0 cluster with local Quay mirror and RHACS
+  needs: OpenShift 4.22+ / 5.0 cluster with local Quay mirror and Red Hat Advanced Cluster Security (RHACS)
 proof: >-
   Proves the cluster pulls images strictly from the in-jurisdiction registry with zero unapproved public pulls
   and external telemetry disabled.
@@ -25,7 +28,7 @@ steps:
       SIEM.
     do: |
       oc get clusteroperator insights -o jsonpath='{.status.conditions[?(@.type=="Disabled")]}'; echo ""
-      oc get clusterlogforwarder -A -o yaml | grep -A5 outputs:
+      oc get clusterlogforwarder -A -o yaml | grep -A5 outputs: || true
     show: Auditors can verify zero silent cross-border log or metadata leakage to external SaaS endpoints.
     expect: Insights condition status True for type Disabled, and ClusterLogForwarder outputs pointing solely to in-country SIEM endpoints.
   - say: Third, confirm RHACS runs in offline mode with locally imported vulnerability definitions.

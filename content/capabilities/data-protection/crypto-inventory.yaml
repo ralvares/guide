@@ -4,12 +4,14 @@ concept: >-
   Before migrating to post-quantum cryptography, you must know which
   applications, databases and keys hold long-lived sensitive data that attackers
   could harvest today and decrypt later.
-features: []
+features:
+  - ocp/tls-security-profiles
+  - tpa/sbom-package-search
 hubs:
   - hub: secrets-and-cryptography
     coverage: partial
     coverage_note: >-
-      Covered: cryptographic inventory (CBOM) process guidance, OpenShift TLS profile audits, and optional RHTPA
+      Covered: cryptographic inventory (CBOM) process guidance, OpenShift TLS profile audits, and optional Red Hat Trusted Profile Analyzer (RHTPA)
       SBOM checks for container dependencies. Still needed: specialized CBOM scanners and customer discovery
       processes for proprietary application code, databases, and non-cluster systems.
 outcomes:
@@ -26,7 +28,7 @@ tags:
   - pqc
 owner: ralvares
 status: draft
-delivery_mode: process
+delivery_mode: hybrid
 solution_layers:
   process: >-
     Run a data shelf-life and cryptographic inventory program (CBOM) across
@@ -38,6 +40,9 @@ solution_layers:
   platform: >-
     OpenShift TLS Security Profiles standardize cluster-side cipher suites once
     your inventory identifies what can safely upgrade.
+  products: >-
+    Optional Red Hat Trusted Profile Analyzer (RHTPA 3.2) inspects stored container SBOMs to surface
+    cryptographic libraries and packages requiring post-quantum migration.
   partners: >-
     Specialized cryptographic discovery scanners inspect legacy app code,
     databases and network traffic outside OpenShift.

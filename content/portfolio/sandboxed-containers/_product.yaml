@@ -9,9 +9,12 @@ upstream:
   - Confidential Containers
   - Trustee
 docs: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/
+vex_match:
+  - "cpe:/a:redhat:openshift_sandboxed_containers:"
 sku:
   offerings:
-    - Included with Red Hat OpenShift Container Platform (OpenShift Sandboxed Containers Operator)
+    - Included with Red Hat OpenShift Container Platform
+  notes: Delivered via the OpenShift Sandboxed Containers Operator.
 owner: ralvares
 status: draft
 tier: included-operator

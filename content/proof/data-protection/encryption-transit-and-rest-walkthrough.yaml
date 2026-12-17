@@ -1,10 +1,11 @@
 # yaml-language-server: $schema=../../../schemas/demo.schema.json
-title: Verify encryption in transit (TLS/IPsec) and at rest (etcd & RHCOS LUKS)
+title: Verify encryption in transit (TLS/IPsec) and at rest (etcd & Red Hat Enterprise Linux CoreOS (RHCOS) LUKS)
 capabilities:
   - encryption-in-transit
   - tls-policy
   - disk-encryption
   - encryption-at-rest-for-secrets
+lab: enforcing-tls-end-to-end
 audiences:
   - ciso
   - security-architect

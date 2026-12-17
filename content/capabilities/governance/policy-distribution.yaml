@@ -6,7 +6,6 @@ concept: >-
 features:
   - gitops/declarative-cluster-rebuild
   - acm/governance-policy-distribution
-  - acm/multi-site-placement
 hubs:
   - hub: multi-cluster-governance
     coverage: partial
@@ -17,10 +16,12 @@ hubs:
 outcomes:
   risk: Prevents clusters across clouds, datacenters and edge sites from drifting out of security baseline.
   metric: Percentage of managed clusters compliant with central PolicySets.
-  effort: Define once on RHACM hub; roll out safely from inform to enforce.
+  effort: Define once on Red Hat Advanced Cluster Management (RHACM) hub; roll out safely from inform to enforce.
   money: Scales security operations to dozens or hundreds of clusters without linear headcount growth.
 gaps:
   - cloud-account-cspm
+labs:
+  - gitops-rhacm-fleet-governance
 tags:
   - multi-cluster
 owner: ralvares
@@ -38,8 +39,8 @@ solution_layers:
     configurations from Git to one or several clusters with zero extra licensing before fleet-wide hub
     governance is needed.
   products: >-
-    Optional RHACM adds centralized multi-cluster PolicySets from a single hub across large hybrid cloud and
+    Optional Red Hat Advanced Cluster Management (RHACM) adds centralized multi-cluster PolicySets from a single hub across large hybrid cloud and
     edge fleets, reporting compliance drift and enforcing remediation automatically.
   partners: >-
-    CSPM tools complement RHACM by governing cloud-provider account configurations (IAM, buckets, VPCs) outside
+    CSPM tools complement Red Hat Advanced Cluster Management (RHACM) by governing cloud-provider account configurations (IAM, buckets, VPCs) outside
     the Kubernetes fleet.

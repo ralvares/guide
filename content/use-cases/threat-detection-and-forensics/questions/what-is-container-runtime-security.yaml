@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How is container runtime threat detection different from traditional server antivirus or EDR?
+answer: >-
+  Traditional server antivirus scans mutable filesystems against known malware signatures across general-purpose
+  hosts. Containers are short-lived and should run only one or two predictable processes, so optional **Red Hat
+  Advanced Cluster Security (RHACS)** combines curated Kubernetes-aware runtime policies (cryptominers, reverse
+  shells, runtime package installs, privilege escalation) with **locked per-deployment process baselines** via
+  kernel eBPF — alerting immediately when any unexpected binary executes inside a pod, even for brand-new zero-day
+  attacks with no signature. Pair this with OpenShift's default non-root SCCs and read-only host `/usr` (see the
+  Platform Hardening track) to keep baseline noise low.
+capabilities:
+  - runtime-threat-detection
+  - behavioral-baselines
+intent: what-is-it
+why_they_ask: >-
+  SOC leaders accustomed to Windows/Linux endpoint EDR want to understand why container runtime behavioral
+  detection catches threats that signature-based AV misses.
+say_it_like_this: >-
+  A container should only ever run one predictable job. Behavioral runtime monitoring locks each
+  container's normal process list and alerts the second a shell, miner, or unknown binary appears
+  without chasing malware signatures.
+variants:
+  - container runtime security vs traditional antivirus edr
+  - why process baselines beat signatures in kubernetes
+difficulty: basic
+owner: ralvares
+status: draft

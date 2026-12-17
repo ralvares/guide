@@ -1,8 +1,8 @@
 # source: https://github.com/ComplianceAsCode/content
 # source_version: Compliance Operator (OCP 4.20-5.0)
-# imported: 2026-12-16
+# imported: 2026-12-17
 # license: BSD-3-Clause (ComplianceAsCode)
-# checksum: sha256:b8a6764a34d83f8f8363f96b7ada26161f8595c919eb491de8f798eeb557ff55
+# checksum: sha256:e21302e3b42fa4e2019a1b2f9b484b80bb712cc72700d8d5477a294b6d886130
 - name: ocp4-api-server-api-priority-gate-enabled
   title: Enable API priority and fairness gate on the API server
   severity: medium
@@ -13,8 +13,8 @@
   profiles:
     - ocp4-cis
     - ocp4-moderate
+    - ocp4-high
     - ocp4-pci-dss-4-0
-    - ocp4-pci-dss
   controls:
     CIS-OCP:
       - "1.2.7"
@@ -25,15 +25,16 @@
 - name: ocp4-configure-network-policies-namespaces
   title: Ensure that all non-system namespaces define NetworkPolicies
   severity: medium
-  description: Checks that application namespaces contain network policies isolating pod traffic.
+  description: Checks only that at least one NetworkPolicy object exists in each non-system namespace (does not verify
+    default-deny or actual traffic isolation; an allow-all NetworkPolicy passes).
   rationale: Prevents unrestricted lateral movement between pods across namespaces.
   manual: false
   remediation: false
   profiles:
     - ocp4-cis
     - ocp4-moderate
+    - ocp4-high
     - ocp4-pci-dss-4-0
-    - ocp4-pci-dss
     - ocp4-stig
     - ocp4-nerc-cip
   controls:
@@ -60,7 +61,6 @@
     - ocp4-moderate
     - ocp4-high
     - ocp4-pci-dss-4-0
-    - ocp4-pci-dss
     - ocp4-stig
     - ocp4-nerc-cip
   controls:
@@ -84,8 +84,8 @@
   profiles:
     - ocp4-cis
     - ocp4-moderate
+    - ocp4-high
     - ocp4-pci-dss-4-0
-    - ocp4-pci-dss
     - ocp4-stig
     - ocp4-nerc-cip
   controls:
@@ -111,7 +111,7 @@
   profiles:
     - ocp4-cis
     - ocp4-moderate
-    - ocp4-stig
+    - ocp4-high
   controls:
     CIS-OCP:
       - "5.2.7"
@@ -133,12 +133,14 @@
     - ocp4-cis
     - ocp4-moderate
     - ocp4-high
-    - ocp4-pci-dss
+    - ocp4-pci-dss-4-0
   controls:
     CIS-OCP:
       - "5.2.1"
     NIST-800-53:
       - CM-6
+    PCI-DSS:
+      - Req-2.2
   instructions: Review custom SCCs and RBAC bindings using oc get scc and verify privileged container admission is
     restricted to authorized system workloads.
 - name: ocp4-scc-limit-root-containers
@@ -152,12 +154,14 @@
     - ocp4-cis
     - ocp4-moderate
     - ocp4-high
-    - ocp4-pci-dss
+    - ocp4-pci-dss-4-0
   controls:
     CIS-OCP:
       - "5.2.6"
     NIST-800-53:
       - CM-6
+    PCI-DSS:
+      - Req-2.2
   instructions: Review custom SCCs and RBAC bindings using oc get scc and verify non-system workloads use restricted-v2
     and do not run as UID 0 (root).
 - name: ocp4-api-server-tls-cipher-suites
@@ -171,13 +175,37 @@
   profiles:
     - ocp4-cis
     - ocp4-moderate
+    - ocp4-high
     - ocp4-pci-dss-4-0
-    - ocp4-pci-dss
     - ocp4-stig
     - ocp4-nerc-cip
   controls:
     CIS-OCP:
       - "1.2.30"
+    NIST-800-53:
+      - SC-8
+      - SC-13
+    PCI-DSS:
+      - Req-4.2
+    DISA-STIG:
+      - CNTR-OS-000020
+    NERC-CIP:
+      - CIP-005-7
+      - CIP-011-3
+- name: ocp4-ingress-controller-tls-cipher-suites
+  title: Ensure strong TLS security profile is configured on the Ingress Controller
+  severity: high
+  description: Checks that the OpenShift IngressController TLS security profile enforces strong ciphers and TLS 1.2 or 1.3.
+  rationale: Protects inbound application and route traffic in transit against weak TLS protocols and ciphers.
+  manual: false
+  remediation: false
+  profiles:
+    - ocp4-moderate
+    - ocp4-high
+    - ocp4-pci-dss-4-0
+    - ocp4-stig
+    - ocp4-nerc-cip
+  controls:
     NIST-800-53:
       - SC-8
       - SC-13
@@ -197,9 +225,8 @@
   remediation: false
   profiles:
     - ocp4-moderate
+    - ocp4-high
     - ocp4-pci-dss-4-0
-    - ocp4-pci-dss
-    - ocp4-stig
     - ocp4-nerc-cip
   controls:
     NIST-800-53:
@@ -218,8 +245,8 @@
   profiles:
     - ocp4-cis
     - ocp4-moderate
+    - ocp4-high
     - ocp4-pci-dss-4-0
-    - ocp4-pci-dss
     - ocp4-stig
     - ocp4-nerc-cip
   controls:

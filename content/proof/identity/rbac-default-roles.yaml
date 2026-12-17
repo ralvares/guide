@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../schemas/demo.schema.json
 title: Who really has access? Least privilege with built-in roles
-capabilities: [privilege-review]
+capabilities: [privilege-review, workload-least-privilege]
 lab: rbac-built-in-roles
 minutes: 5
 audiences: [ciso, platform-engineer, security-architect, risk-compliance]

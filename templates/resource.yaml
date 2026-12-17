@@ -3,10 +3,10 @@
 title: "" # required: resource title
 url: "https://example.com/" # required: official URL
 read_this_if: "" # required: one sentence on who should read it and why
-# published: 2026-01-01 # optional: publication date
+# published: '2026-01-01' # optional: publication date
 # topics: [] # optional: topic IDs
 # tracks: [] # optional: track IDs
 # audiences: [] # optional: audience IDs
 owner: "" # required: GitHub handle
 status: draft # required: draft | reviewed
-# reviewed: 2026-01-01 # required when status is reviewed
+# reviewed: '2026-01-01' # required when status is reviewed

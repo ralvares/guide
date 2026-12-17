@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/demo.schema.json
-title: Inspect workload and multi-cluster fleet compliance posture across OpenShift, RHACS, and RHACM
+title: Inspect workload and multi-cluster fleet compliance posture across OpenShift, Red Hat Advanced Cluster Security (RHACS), and Red Hat Advanced Cluster Management (RHACM)
 capabilities:
   - workload-and-fleet-compliance
+  - workload-compliance-scanning
 audiences:
   - risk-compliance
   - security-architect
@@ -15,7 +16,7 @@ environment:
 steps:
   - say: >-
       Start at the cluster and node layer with the included Compliance Operator, which continuously scans OpenShift
-      and RHCOS against CIS, NIST 800-53, PCI DSS, and DISA STIG profiles.
+      and Red Hat Enterprise Linux CoreOS (RHCOS) against CIS, NIST 800-53, PCI DSS, and DISA STIG profiles.
     do: oc get compliancesuites,compliancescans -n openshift-compliance
     show: Scheduled ComplianceSuites reporting DONE status for platform and node benchmark scans.
     expect: Active ComplianceSuites and ComplianceScans showing DONE phase with aggregated compliance status.

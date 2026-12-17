@@ -48,7 +48,9 @@ for (const region of regRegions) {
   for (const r of rp.regulations) {
     const hasAG = Boolean(r.auditor_guidance?.scope_and_isolation);
     const ok = hasAG && r.resolution === 'process' && Boolean(r.summary) && Boolean(r.enforcement_note);
-    regRows.push({ id: r.id, region: r.region.toUpperCase(), name: r.name, kind: r.kind ?? '-', inForce: r.in_force ?? 'Non-binding', hubs: r.hubs.length, hasAG, ok });
+    const inForceLabel = r.in_force
+      ?? (r.kind === 'national-standard' ? 'National standard' : 'Non-binding');
+    regRows.push({ id: r.id, region: r.region.toUpperCase(), name: r.name, kind: r.kind ?? '-', inForce: inForceLabel, hubs: r.hubs.length, hasAG, ok });
   }
 }
 
@@ -102,9 +104,16 @@ const newsRows = allNews.map((n) => {
 });
 const vexFiles = walkYamlFiles(path.join(ROOT, 'imported', 'vex'));
 const cveRows = vexFiles.map((vf) => {
+  const id = path.basename(vf, '.yaml');
+  const compiledPath = path.join(DATA_DIR, 'cves', `${id}.json`);
+  if (fs.existsSync(compiledPath)) {
+    const c = readJson(`cves/${id}.json`);
+    const count = (c.vex?.matched_products?.length ?? 0) + (c.vex?.other_products?.length ?? 0);
+    return { id, found: Boolean(c.vex?.found), products: count, ok: Boolean(c.vex?.found) && count > 0 };
+  }
   const rel = path.relative(ROOT, vf);
   const v = readYaml(rel);
-  return { id: path.basename(vf, '.yaml'), found: Boolean(v.found), products: (v.products ?? []).length, ok: Boolean(v.found) && (v.products ?? []).length > 0 };
+  return { id, found: Boolean(v.found), products: (v.products ?? []).length, ok: Boolean(v.found) && (v.products ?? []).length > 0 };
 });
 
 // 6. Capabilities, Proofs & Labs
@@ -159,15 +168,17 @@ if (WRITE_CHECKLIST) {
     '',
     '---',
     '',
-    '## 1. Mandatory Automated Gates (Zero-Memory Enforcement)',
+    '## 1. Mandatory Automated Gates (Run Before Every Release)',
     '',
-    '- [x] `npm run sync:forms` — Issue template segments & tracks synced',
-    '- [x] `npm run validate` — Strict YAML 1.2 + JSON Schema + graph links + imported SHA-256 checksums (`0 errors`)',
-    '- [x] `npm run test` — Built JSON schemas + 6 golden snapshots + 50 swap fixtures + code token scan',
-    '- [x] `npm run build:data` — Compiled `site/public/data/` fresh and `< 30 MB`',
-    '- [x] `npm run audit:strict` — All 7 Pillars deterministic invariants (typography, plain-text Markdown, compliance balance, CO rules vs resolution, `they_will_ask` `{ask, answer}`, track anti-contamination, 100% capability proof coverage, raw `bash -n` + banned OCP flags, zero orphan products/labs/topics, golden MiniSearch ranking)',
-    '- [x] `npx tsc -p site && npx tsc -p site/tsconfig.node.json && npx vite build site && npm run build:offline` — Clean TypeScript, PWA bundle, and portable `file://` offline zip',
-    '- [x] `npm run page-check` — Playwright 35-route verification + WCAG 2.1 AA + 375px mobile + `file://` offline + swap test',
+    'Run the full deterministic verification suite after every change (this script inspects compiled `site/public/data/` outputs rather than executing these commands itself):',
+    '',
+    '- `npm run sync:forms` — Issue template segments & tracks synced',
+    '- `npm run validate` — Strict YAML 1.2 + JSON Schema + graph links + imported SHA-256 checksums (`0 errors`)',
+    '- `npm run test` — Built JSON schemas + 6 golden snapshots + 50 swap fixtures + code token scan',
+    '- `npm run build:data` — Compiled `site/public/data/` fresh and `< 30 MB`',
+    '- `npm run audit:strict` — All 7 Pillars deterministic invariants (typography, plain-text Markdown, compliance balance, CO rules vs resolution, `they_will_ask` `{ask, answer}`, track anti-contamination, 100% capability proof coverage, raw `bash -n` + banned OCP flags, zero orphan products/labs/topics, golden MiniSearch ranking)',
+    '- `npx tsc -p site && npx tsc -p site/tsconfig.node.json && npx vite build site && npm run build:offline` — Clean TypeScript, PWA bundle, and portable `file://` offline zip',
+    '- `npm run page-check` — Playwright 35-route verification + WCAG 2.1 AA + 375px mobile + `file://` offline + swap test',
     '',
     '---',
     '',

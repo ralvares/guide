@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How does continuous compliance cut recurring audit preparation effort and tool sprawl?
+answer: >-
+  Annual screenshot scrambles burn weeks of platform-engineering hours collecting manual `oc` outputs and
+  spreadsheets across clusters. Starting with the opt-in included **Compliance Operator** (once installed and scheduled) eliminates third-party node
+  benchmark agents on OpenShift at zero extra license; layering optional **Red Hat Advanced Cluster Security (RHACS)** adds scheduled compliance
+  PDF/CSV exports and scheduled vulnerability CSV SLA-tracking evidence, while optional **Red Hat Advanced Cluster Management (RHACM)** rolls up fleet
+  policy posture across clusters — giving internal risk teams and external auditors repeatable machine-readable
+  artifacts on demand while keeping GRC workflow and formal sign-off in your existing GRC platform.
+capabilities:
+  - benchmark-scanning
+  - workload-and-fleet-compliance
+  - vulnerability-evidence
+intent: cost-and-consolidation
+why_they_ask: >-
+  CISOs and IT directors facing overlapping PCI, ISO 27001, DORA, and NIS2 audits want to reduce engineering time
+  lost to repetitive evidence gathering and point compliance scanners.
+say_it_like_this: >-
+  Test once and map the results across multiple frameworks: included scheduled platform
+  scanning (once installed and configured) replaces manual check scripts, and automated evidence exports turn weeks of
+  quarterly screenshot gathering into a routine report.
+variants:
+  - reduce audit preparation cost openshift
+  - consolidate compliance scanning tools kubernetes
+difficulty: basic
+owner: ralvares
+status: draft

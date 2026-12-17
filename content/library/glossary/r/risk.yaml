@@ -2,12 +2,11 @@
 term: Risk (Security Risk)
 aliases:
   - Cyber Risk
-  - Risk = Threat × Vulnerability × Impact
 category: fundamentals
 definition: >-
-  The real-world likelihood that a threat exploits a weakness AND causes business harm. A critical bug inside
-  a locked test cluster with no network access is low risk; a medium bug on an internet-facing payment app is
-  high risk.
+  The real-world likelihood that a threat exploits a weakness AND causes business harm (Risk = Threat x
+  Vulnerability x Impact). A critical bug inside a locked test cluster with no network access is low risk; a
+  medium bug on an internet-facing payment app is high risk.
 analogy: >-
   Leaving your front door unlocked in a tiny quiet village is lower risk than leaving a bank vault unlocked on
   a busy city street — risk always combines the flaw, the attacker, and what you stand to lose.

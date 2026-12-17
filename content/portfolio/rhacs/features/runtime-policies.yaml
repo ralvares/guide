@@ -2,7 +2,8 @@
 name: Default runtime policies and pod enforcement
 summary: >-
   Detects cryptominers, reverse shells, package managers, exec/attach/debug-node and secret access, with
-  optional automated pod termination.
+  optional asynchronous detect-and-terminate enforcement (kill pod or scale deployment to zero; not synchronous
+  kernel syscall blocking).
 stages:
   - runtime
 maturity: ga

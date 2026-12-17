@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: OpenShift Platform Plus PolicySet
-summary: Rolls out RHACS, Quay and Compliance Operator consistently across managed clusters as declarative policy.
+summary: Deploys Red Hat Quay and Red Hat Advanced Cluster Security (RHACS) Central on the hub cluster and rolls out RHACS Secured Cluster Services and Compliance Operator consistently across managed clusters as declarative policy.
 stages:
   - platform
 maturity: ga

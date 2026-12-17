@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: What parts of ransomware backup and disaster recovery still sit outside OpenShift?
+answer: >-
+  OpenShift provides native `etcd` snapshot procedures and the opt-in included **OpenShift API for Data Protection (OADP)** operator for application
+  and persistent-volume backups, but four critical resilience layers remain customer and partner responsibilities:
+  (1) **off-cluster immutable (WORM / S3 Object-Lock) or air-gapped backup storage** in a separate identity domain
+  so stolen cluster credentials cannot delete backups; (2) **external databases, message queues, DNS/GSLB, and
+  off-cluster storage replication** outside Kubernetes; (3) **separate break-glass custody of Git repositories and
+  backup encryption keys**; and (4) **regular, timed clean-room restore drills** proving real-world RPO and RTO
+  targets against DORA, NIS2, or internal audit requirements.
+capabilities:
+  - application-backup
+  - control-plane-backup
+intent: limits
+why_they_ask: >-
+  Ransomware groups specifically target backup buckets and shared admin credentials first, so architects want an
+  honest view of what Kubernetes backup tools and control-plane snapshots do not solve by themselves.
+say_it_like_this: >-
+  OpenShift handles cluster snapshots and app backups, but immutable off-cluster storage in a separate
+  identity domain, external database backups, DNS failover, and regular restore drills remain your
+  team's responsibility.
+variants:
+  - oadp backup limits immutable storage ransomware
+  - what disaster recovery components are outside openshift
+difficulty: basic
+owner: ralvares
+status: draft

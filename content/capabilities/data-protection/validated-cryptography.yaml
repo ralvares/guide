@@ -9,7 +9,7 @@ hubs:
   - hub: secrets-and-cryptography
     coverage: partial
     coverage_note: >-
-      Covered: install-time opt-in FIPS mode configuring cluster control planes, RHCOS nodes, and supported Red Hat
+      Covered: install-time opt-in FIPS mode configuring cluster control planes, Red Hat Enterprise Linux CoreOS (RHCOS) nodes, and supported Red Hat
       operators to use FIPS-validated cryptographic modules. Still needed: FIPS-validated application workloads and
       libraries, TLS cipher profiles, opt-in etcd encryption, external HSM/KMS governance, and formal auditor
       validation.
@@ -18,7 +18,11 @@ outcomes:
   metric: Regulated clusters installed and verified in FIPS mode.
   effort: Chosen at cluster installation time.
   money: Native platform capability across OpenShift clusters and included operators.
-not_demonstrable: FIPS mode is an install-time-only cluster setting that cannot be toggled live on a standard lab cluster (verified post-install via oc get node and fips-mode-setup --check on a FIPS-installed cluster).
+gaps:
+  - hsm-hyok-hardware
+  - grc-audit-certification
+labs:
+  - pqc-tls-and-fips-verification
 tags:
   - compliance
 owner: ralvares
@@ -27,10 +31,11 @@ delivery_mode: platform
 solution_layers:
   process: >-
     Verify FIPS requirements before cluster build because FIPS mode must be enabled at installation time, and
-    confirm third-party workload images also use FIPS-compliant libraries.
+    confirm third-party workload images use FIPS-validated libraries (cluster FIPS mode does not validate
+    third-party statically linked binaries inside containers).
   architecture: >-
     Separate FIPS-regulated clusters from non-FIPS environments and align ingress and storage encryption with
     approved cryptographic algorithms.
   platform: >-
-    OpenShift enables FIPS-validated cryptographic modules across RHCOS nodes, Kubernetes control-plane
+    OpenShift enables FIPS-validated cryptographic modules across Red Hat Enterprise Linux CoreOS (RHCOS) nodes, Kubernetes control-plane
     components, and supported Red Hat operators at install time.

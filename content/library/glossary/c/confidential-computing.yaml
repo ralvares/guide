@@ -1,8 +1,7 @@
 # yaml-language-server: $schema=../../../../schemas/term.schema.json
 term: Confidential Computing
 aliases:
-  - Confidential Containers
-  - CoCo
+  - Hardware-Encrypted Enclaves
 definition: >-
   Protecting data while it is actively being processed in server RAM or GPU memory using hardware-encrypted
   enclaves (Intel TDX, AMD SEV-SNP, NVIDIA Confidential GPUs).

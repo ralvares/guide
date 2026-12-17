@@ -13,9 +13,9 @@ solution_layers:
     hardware Trusted Execution Environments (TEEs), and deploy Red Hat build of Trustee strictly inside the
     customer's own trusted/sovereign zone outside the untrusted workload host.
   platform: >-
-    OpenShift provides opt-in etcd and node disk encryption (NBDE + Tang), syncs or ephemerally mounts vault
-    secrets via ESO and Secrets Store CSI, and pairs Confidential Containers with Red Hat build of Trustee
-    for attested key release (verify target cloud or bare-metal CPU TEE support matrix).
+    OpenShift provides opt-in etcd and node disk encryption (NBDE + Tang) and pairs Confidential Containers with
+    Red Hat build of Trustee for attested key release (verify target cloud or bare-metal CPU TEE support
+    matrix).
   partners: >-
     Customer-owned HSMs and HYOK KMS appliances (e.g. Thales, Fortanix, Entrust, Utimaco) hold the root keys
     outside cloud provider reach.
@@ -24,16 +24,21 @@ features:
   - ocp/nbde-disk-encryption
   - sandboxed-containers/confidential-containers-trustee
   - trustee/remote-attestation
-  - external-secrets/vault-secret-sync
-  - secrets-store-csi/ephemeral-mounted-secrets
 hubs:
   - hub: digital-sovereignty
     coverage: partial
     coverage_note: >-
-      Covered: opt-in disk and etcd encryption, external/ephemeral vault key custody, and hardware-attested
-      Confidential Containers with Trustee so infrastructure providers cannot read sensitive data. Still needed:
-      customer-owned physical HSM/HYOK hardware, air-gapped operations, in-jurisdiction logging/backups, and
-      legal sovereignty governance.
+      Covered: opt-in disk and etcd encryption and hardware-attested Confidential Containers with Trustee
+      (verify target CPU TEE support matrix; host Trustee inside a separate customer-controlled trusted zone in
+      production) so infrastructure providers cannot read sensitive data. Still needed: external vault secret
+      sync/CSI mounting, customer-owned physical HSM/HYOK hardware, air-gapped operations, in-jurisdiction
+      logging/backups, and legal sovereignty governance.
+  - hub: secrets-and-cryptography
+    coverage: partial
+    coverage_note: >-
+      Covered: opt-in etcd and node disk encryption and attested key release for workloads in use. Still needed:
+      external vault secret sync/ephemeral CSI mounts, customer-owned physical HSM/KMS appliances,
+      application-level database encryption, and certificate lifecycle governance.
 gaps:
   - hsm-hyok-hardware
   - confidential-tee-hardware-limits

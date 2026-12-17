@@ -7,6 +7,8 @@ summary: >-
 upstream:
   - Argo CD
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/
+vex_match:
+  - "cpe:/a:redhat:openshift_gitops:"
 sku:
   offerings:
     - Included with Red Hat OpenShift Container Platform

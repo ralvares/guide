@@ -27,9 +27,15 @@ hubs:
     coverage: partial
     coverage_note: >-
       Covered: sovereign data-classification governance, legal-jurisdiction assessment, and open-Kubernetes
-      cloud-exit architecture guidance (paired with declarative GitOps rebuild and OADP backup/restore for
+      cloud-exit architecture guidance (paired with declarative GitOps rebuild and OpenShift API for Data Protection (OADP) backup and restore for
       migration). Still needed: in-jurisdiction sovereign hosting facilities, customer-owned HSMs, rehearsed exit
       drills, and legal counsel sign-off.
+  - hub: resilience-and-recovery
+    coverage: partial
+    coverage_note: >-
+      Covered: open-Kubernetes portability guidance supporting regulatory cloud-exit planning (such as DORA exit
+      strategies). Still needed: automated etcd and OpenShift API for Data Protection (OADP) backup execution, declarative GitOps rebuild pipelines,
+      and periodic exit-rehearsal testing.
 gaps:
   - sovereign-cloud-hosting
 not_demonstrable: Process-led legal jurisdiction review, data classification, and multi-provider exit governance cannot be demonstrated as a single live cluster command.

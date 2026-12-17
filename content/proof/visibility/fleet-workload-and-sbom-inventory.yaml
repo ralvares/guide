@@ -5,6 +5,7 @@ capabilities:
   - image-inventory
   - sbom-inventory
   - sbom-management
+lab: cluster-workload-image-inventory
 audiences:
   - security-architect
   - platform-engineer
@@ -12,7 +13,7 @@ audiences:
   - ciso
 minutes: 4
 environment:
-  needs: RHACS Central and Trusted Profile Analyzer populated with sample SBOMs.
+  needs: Red Hat Advanced Cluster Security (RHACS) Central and Red Hat Trusted Profile Analyzer (RHTPA) populated with sample SBOMs.
 steps:
   - say: Start with a live view of every deployment and image running across secured clusters.
     do: RHACS console → Dashboard / Risk → filter by Cluster or Namespace

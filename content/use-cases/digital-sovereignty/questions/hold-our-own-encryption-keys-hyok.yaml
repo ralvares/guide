@@ -14,17 +14,16 @@ answer: >-
   attestation succeeds (confirm the target TEE CPU and cloud/bare-metal support matrix).
 capabilities:
   - sovereign-key-and-data-control
-  - confidential-containers
+  - external-secret-sync
+  - mounted-secrets
 intent: how-it-works
 why_they_ask: >-
   Regulators and CISOs worry about foreign subpoenas or insider cloud admins accessing sensitive citizen or
   financial records.
 say_it_like_this: >-
-  You keep your root keys in your own in-country hardware security module, turn on OpenShift's opt-in cluster
-  secret-store encryption and install-time node disk encryption, and pull vault secrets through the included
-  External Secrets Operator. For your most sensitive workloads, included OpenShift Sandboxed Containers and Red
-  Hat build of Trustee — hosted inside your own trusted sovereign zone on supported confidential CPU hardware —
-  protect data even while it is in memory.
+  Keep your root keys in your own in-country HSM, enable cluster secret-store and node
+  disk encryption, and use confidential CPU hardware attested from your sovereign zone for
+  workloads that need in-memory secrecy.
 variants:
   - BYOK vs HYOK on OpenShift
   - protect data from cloud provider admin

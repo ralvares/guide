@@ -1,9 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Segmentation evidence
 concept: >-
-  Prove network isolation to auditors using three independent signals:
-  observed-versus-allowed traffic graphs, real-time eBPF policy allow/drop
-  telemetry, and automated configuration compliance checks.
+  Prove network isolation to auditors using three independent signals: observed-versus-allowed traffic graphs,
+  real-time eBPF policy allow/drop telemetry, and automated configuration compliance checks.
 features:
   - netobserv/ebpf-flow-and-drops
   - compliance-operator/benchmark-profiles
@@ -12,20 +11,23 @@ hubs:
   - hub: network-segmentation
     coverage: partial
     coverage_note: >-
-      Covered: auditable flow and policy evidence showing in-cluster NetworkPolicies exist and drop unauthorized pod
-      traffic. Still needed: enforced NetworkPolicies and AdminNetworkPolicies, egress controls, perimeter
-      firewalls/WAF, and independent PCI segmentation testing.
+      Covered: auditable flow and policy evidence showing in-cluster NetworkPolicies exist and drop
+      unauthorized pod traffic. Still needed: enforced NetworkPolicies and AdminNetworkPolicies, egress
+      controls, perimeter firewalls/WAF, and independent PCI segmentation testing.
   - hub: platform-compliance
     coverage: partial
-    coverage_note: "Covered: auditable evidence of in-cluster network isolation across namespaces and pods.
-      Still needed: full CIS/NIST/PCI platform benchmark scanning, independent segmentation testing, and
+    coverage_note: "Covered: auditable evidence of in-cluster network isolation across namespaces and pods. Still
+      needed: full CIS/NIST/PCI platform benchmark scanning, independent segmentation testing, and
       organizational audit sign-off."
+gaps:
+  - perimeter-waf-ids
+  - grc-audit-certification
 outcomes:
-  risk: Provides verifiable proof that segmentation policies exist and actively
-    block unauthorized flows.
+  risk: Provides verifiable proof that segmentation policies exist and actively block unauthorized flows.
   metric: Audit evidence readiness across PCI 1.3 and NIST SC-7 requirements.
-  effort: Continuous telemetry from NetObserv, RHACS and Compliance Operator.
-  money: Cuts manual firewall-policy and traffic-proof screenshot collection between formal independent penetration tests.
+  effort: Continuous telemetry from Network Observability Operator (NetObserv), Red Hat Advanced Cluster Security (RHACS) and Compliance Operator.
+  money: Cuts manual firewall-policy and traffic-proof screenshot collection between formal independent
+    penetration tests.
 labs:
   - openshift-networking-demo-flow
 owner: ralvares
@@ -33,11 +35,11 @@ status: draft
 delivery_mode: hybrid
 solution_layers:
   process: >-
-    Define recurring segmentation audit packages with internal auditors and PCI QSAs combining live flow drops,
-    policy configurations, and compliance scan outputs.
+    Define recurring segmentation audit packages with internal auditors and PCI QSAs combining live flow
+    drops, policy configurations, and compliance scan outputs.
   platform: >-
-    NetObserv (included operator) records real-time eBPF allow/drop flow telemetry and Compliance Operator
-    verifies cluster network hardening rules continuously.
+    Included Network Observability Operator (NetObserv) records real-time eBPF allow/drop flow telemetry and
+    Compliance Operator verifies cluster network hardening rules continuously.
   products: >-
-    RHACS Network Graph visualizes observed versus allowed east-west connections and exports policy-coverage
+    Red Hat Advanced Cluster Security (RHACS) Network Graph visualizes observed versus allowed east-west connections and exports policy-coverage
     evidence across namespaces and clusters.

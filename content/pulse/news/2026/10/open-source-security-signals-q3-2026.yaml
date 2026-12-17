@@ -7,7 +7,6 @@ topics:
   - ai-found-vulnerabilities
   - software-supply-chain-attacks
   - dora-nis2-cra-readiness
-  - openshift-5-security-upgrade
 segments:
   - fsi
   - public-sector
@@ -39,12 +38,12 @@ they_will_ask:
       risky rewrites.
   - ask: "How do CISA KEV, Red Hat VEX, and Lightwell shrink our CVE backlog in practice?"
     answer: >-
-      Each optional add-on cuts a different slice of backlog noise independently: optional RHACS 5.0 prioritizes
-      actively exploited runtime flaws using CISA KEV and Red Hat CSAF 2.0 VEX verdicts, while optional RHTPA filters
-      stored SBOMs with vendor VEX data (noting honestly that VEX reflects vendor-confirmed package status rather
-      than custom source-code call-graph reachability). For eligible pinned Java and Python packages that remain
-      vulnerable, optional Red Hat Lightwell delivers drop-in backported patches with CycloneDX SBOMs and VEX
-      advisories.
+      Each optional add-on cuts a different slice of backlog noise independently: optional Red Hat Advanced Cluster
+      Security (RHACS) 5.0 prioritizes actively exploited runtime flaws using CISA KEV and Red Hat CSAF 2.0 VEX
+      verdicts, while optional Red Hat Trusted Profile Analyzer (RHTPA) filters stored SBOMs with vendor VEX data
+      (noting honestly that VEX reflects vendor-confirmed package status rather than custom source-code call-graph
+      reachability). For eligible pinned Java and Python packages that remain vulnerable, optional Red Hat Lightwell
+      delivers drop-in backported patches with CycloneDX SBOMs and VEX advisories.
 answer_with:
   questions:
     - vulnerability-management/ai-speed-cves-and-deep-dependencies
@@ -57,19 +56,21 @@ answer_with:
     - sbom-management
 talk_track_30s: >-
   Red Hat's Q3 2026 Open Source Security Signals report makes one thing clear: counting raw CVSS scores cannot
-  keep up with AI-speed vulnerabilities. On OpenShift, customers can layer optional add-ons independently:
-  RHACS 5.0 with CISA Known Exploited Vulnerabilities (KEV) and Red Hat VEX to prioritize what is exploitable,
-  Red Hat Trusted Profile Analyzer (RHTPA) for SBOM and VEX tracking, and Red Hat Lightwell for backported fixes
-  on pinned Java (Maven) and Python (PyPI) dependencies without breaking upgrades.
+  keep up with AI-speed vulnerabilities. On OpenShift, customers can layer optional add-ons independently: Red
+  Hat Advanced Cluster Security (RHACS) 5.0 with CISA Known Exploited Vulnerabilities (KEV) and Red Hat VEX to
+  prioritize what is exploitable, Red Hat Trusted Profile Analyzer (RHTPA) for SBOM and VEX tracking, and Red
+  Hat Lightwell for backported fixes on pinned Java (Maven) and Python (PyPI) dependencies without breaking
+  upgrades.
 audiences:
   ciso: >-
     Use the Q3 2026 Security Signals report to shift board reporting from "total CVE count" to "exploited and
-    reachable exposure" — backed by CISA Known Exploited Vulnerabilities (KEV) policies in optional RHACS 5.0 and
-    SBOM/VEX proof in optional Red Hat Trusted Profile Analyzer (RHTPA).
+    reachable exposure" — backed by CISA Known Exploited Vulnerabilities (KEV) policies in optional Red Hat
+    Advanced Cluster Security (RHACS) 5.0 and SBOM/VEX proof in optional Red Hat Trusted Profile Analyzer
+    (RHTPA).
   devsecops-engineer: >-
-    Focus on high-leverage dependency remediation: identify shared transitive libraries via RHTPA SBOM graphs,
-    drop in Red Hat Lightwell backported fixes without risky major version jumps, and gate CI builds on
-    fixable KEV findings.
+    Focus on high-leverage dependency remediation: identify shared transitive libraries via Red Hat Trusted
+    Profile Analyzer (RHTPA) SBOM graphs, drop in Red Hat Lightwell backported fixes without risky major version
+    jumps, and gate CI builds on fixable KEV findings.
 sources:
   - https://www.redhat.com/en/blog/open-source-security-signals-q3-2026
   - https://www.redhat.com/en/blog/channel/security

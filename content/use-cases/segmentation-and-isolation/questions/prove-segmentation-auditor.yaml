@@ -6,8 +6,10 @@ answer: >-
   which tools you run: the included Compliance Operator (once installed and
   scheduled) runs CIS checks verifying that namespaces have a `NetworkPolicy`
   present, the included Network Observability Operator (once installed and
-  configured with Loki retention and PacketDrop eBPF enabled) records exact
-  allow/drop packet logs, and optional Red Hat Advanced Cluster Security (RHACS)
+  configured with Loki retention or Prometheus/Kafka exporters and PacketDrop
+  plus NetworkEvents eBPF features enabled with privileged eBPF agents) records
+  kernel packet drops and OVN-Kubernetes NetworkPolicy allow/deny events, and
+  optional Red Hat Advanced Cluster Security (RHACS)
   maps live observed-vs-allowed traffic across clusters. Honest limit:
   Compliance Operator CIS checks verify policy presence and do not replace
   formal PCI DSS Req 11.4.5 segmentation penetration testing.
@@ -18,9 +20,9 @@ why_they_ask: >-
   Static architecture diagrams are no longer enough for PCI DSS or internal audits; assessors ask for ongoing
   evidence that isolation policies exist and blocked connections are actually dropped.
 say_it_like_this: >-
-  Auditors want two simple proofs: that every team has isolation rules turned on, and that blocked connections
-  actually get dropped. OpenShift's included operators prove both at no extra SKU once enabled — and RHACS optionally adds a
-  live visual traffic map if you use it.
+  Auditors want two proofs: isolation rules exist in every namespace and blocked traffic actually
+  drops. Included opt-in compliance checks and eBPF packet-drop/policy-event logs (once installed
+  and configured) verify policy presence and dropped traffic, while formal penetration tests still cover PCI.
 variants:
   - prove pci 1.3 network segmentation
   - network policy audit evidence

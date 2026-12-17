@@ -3,7 +3,7 @@ name: External Secrets Operator for Red Hat OpenShift
 short: ESO
 summary: >-
   Synchronizes and refreshes secrets declaratively from external vaults (HashiCorp Vault, AWS Secrets Manager,
-  Azure Key Vault) into Kubernetes Secrets.
+  Azure Key Vault, Google Cloud Secret Manager, and IBM Cloud Secrets Manager) into Kubernetes Secrets.
 upstream:
   - external-secrets
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication

@@ -310,6 +310,9 @@
               "add-on-product",
               "partner-ecosystem"
             ]
+          },
+          "product_summary": {
+            "type": "string"
           }
         }
       }
@@ -375,16 +378,93 @@
             ],
             "additionalProperties": false,
             "properties": {
+              "hub_summary": {
+                "type": "string"
+              },
               "platform_capabilities": {
                 "type": "array",
                 "items": {
                   "type": "object",
-                  "required": ["id", "name", "products"],
+                  "required": [
+                    "id",
+                    "name",
+                    "products"
+                  ],
                   "additionalProperties": false,
                   "properties": {
-                    "id": { "type": "string" },
-                    "name": { "type": "string" },
-                    "products": { "type": "array", "items": { "type": "string" } }
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "products": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "concept": {
+                      "type": "string"
+                    },
+                    "coverage_note": {
+                      "type": "string"
+                    },
+                    "features": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "name",
+                          "summary",
+                          "product_id",
+                          "product_short",
+                          "product_name",
+                          "maturity",
+                          "docs_url"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "summary": {
+                            "type": "string"
+                          },
+                          "product_id": {
+                            "type": "string"
+                          },
+                          "product_short": {
+                            "type": "string"
+                          },
+                          "product_name": {
+                            "type": "string"
+                          },
+                          "product_summary": {
+                            "type": "string"
+                          },
+                          "product_tier": {
+                            "type": "string",
+                            "enum": [
+                              "core-platform",
+                              "included-operator",
+                              "add-on-product",
+                              "partner-ecosystem"
+                            ]
+                          },
+                          "maturity": {
+                            "type": "string"
+                          },
+                          "docs_url": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               },
@@ -392,12 +472,86 @@
                 "type": "array",
                 "items": {
                   "type": "object",
-                  "required": ["id", "name", "products"],
+                  "required": [
+                    "id",
+                    "name",
+                    "products"
+                  ],
                   "additionalProperties": false,
                   "properties": {
-                    "id": { "type": "string" },
-                    "name": { "type": "string" },
-                    "products": { "type": "array", "items": { "type": "string" } }
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "products": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "concept": {
+                      "type": "string"
+                    },
+                    "coverage_note": {
+                      "type": "string"
+                    },
+                    "features": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "name",
+                          "summary",
+                          "product_id",
+                          "product_short",
+                          "product_name",
+                          "maturity",
+                          "docs_url"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "summary": {
+                            "type": "string"
+                          },
+                          "product_id": {
+                            "type": "string"
+                          },
+                          "product_short": {
+                            "type": "string"
+                          },
+                          "product_name": {
+                            "type": "string"
+                          },
+                          "product_summary": {
+                            "type": "string"
+                          },
+                          "product_tier": {
+                            "type": "string",
+                            "enum": [
+                              "core-platform",
+                              "included-operator",
+                              "add-on-product",
+                              "partner-ecosystem"
+                            ]
+                          },
+                          "maturity": {
+                            "type": "string"
+                          },
+                          "docs_url": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               },
@@ -405,11 +559,24 @@
                 "type": "array",
                 "items": {
                   "type": "object",
-                  "required": ["id", "name"],
+                  "required": [
+                    "id",
+                    "name"
+                  ],
                   "additionalProperties": false,
                   "properties": {
-                    "id": { "type": "string" },
-                    "name": { "type": "string" }
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "concept": {
+                      "type": "string"
+                    },
+                    "coverage_note": {
+                      "type": "string"
+                    }
                   }
                 }
               },

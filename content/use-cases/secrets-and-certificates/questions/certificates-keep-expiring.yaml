@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Certificates keep expiring and breaking production. How do we stop that?
 answer: Built-in OpenShift automatically rotates internal cluster and service-CA certificates natively, while the
-  included cert-manager Operator (no extra license) automates issuing and renewing application and external TLS
-  certificates from Let's Encrypt/ACME, HashiCorp Vault, Venafi, or enterprise CAs (including optional Red Hat Certificate System)
+  included cert-manager Operator (no extra license, once installed and configured) automates issuing and renewing application and external TLS
+  certificates from Let's Encrypt/ACME, HashiCorp Vault, Venafi, or enterprise CAs
   well before expiry.
 capabilities:
   - certificate-lifecycle-automation
@@ -11,11 +11,9 @@ why_they_ask: >-
   Manual certificate tracking in spreadsheets inevitably leads to surprise outages, weekend fire drills, and
   customer-facing downtime when a key TLS certificate expires unnoticed.
 say_it_like_this: >-
-  Built-in OpenShift already renews internal service-CA certs automatically, and
-  once installed and configured, the included cert-manager Operator automates
-  application and external TLS certificate renewals — dramatically cutting
-  expiry outages when paired with expiry alerting and apps that reload renewed
-  certs.
+  Stop tracking renewals by hand. Internal cluster certificates renew automatically, and automated
+  certificate management rotates app TLS certificates before expiry when paired with alerting and
+  cert-reloading apps.
 variants:
   - cert manager auto renew tls certificates
   - prevent certificate expiry outages

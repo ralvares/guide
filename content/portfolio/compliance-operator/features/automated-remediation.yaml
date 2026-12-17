@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Compliance Operator MachineConfig remediations
-summary: Applies automated platform and node compliance remediations on demand or continuously via MachineConfig.
+name: Compliance Operator declarative remediations
+summary: Applies automated platform (Kubernetes object) and node (MachineConfig) compliance remediations on demand or continuously.
 stages:
   - platform
 maturity: ga

@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Be honest — which parts of an audit can platform tools NOT automate?
+answer: >-
+  No platform tool certifies an organization or establishes legal compliance on its own. Even with the opt-in
+  included **Compliance Operator** and optional **Red Hat Advanced Cluster Security (RHACS)** or **Red Hat Advanced Cluster Management (RHACM)** automating technical cluster and workload
+  checks, auditors still verify organizational and external controls owned by your team: corporate security
+  policies, HR background checks and training, physical datacenter security, external perimeter firewalls (such as
+  PCI CDE Network Security Controls or NERC CIP ESP/EAP boundaries), quarterly PCI ASV external scans, external
+  WORM SIEM retention and SOC triage, third-party vendor contracts (DORA Art. 30), legal risk classification, and
+  independent QSA, 3PAO, CPA, or Lead Auditor sign-off.
+capabilities:
+  - benchmark-scanning
+  - workload-and-fleet-compliance
+intent: limits
+why_they_ask: >-
+  Experienced CISOs and compliance managers immediately distrust vendors who promise "turnkey compliance" and want
+  exact shared-responsibility boundaries before facing an external auditor.
+say_it_like_this: >-
+  Platform tools automate technical cluster and workload checks, but they never replace
+  corporate policies, physical security, an external WORM SIEM, legal governance, or
+  independent auditor sign-off.
+variants:
+  - what compliance operator cannot check
+  - shared responsibility limits for pci iso dora audits
+difficulty: basic
+owner: ralvares
+status: draft

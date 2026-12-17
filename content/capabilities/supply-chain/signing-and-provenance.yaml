@@ -5,25 +5,23 @@ concept: >-
   cryptographic signing) so tampering or rogue builds are provably detected.
 features:
   - openshift-pipelines/tekton-chains
-  - rhads-ssc/hermetic-slsa-software-factory
   - tas/keyless-sigstore-signing
   - tas/private-sigstore
 hubs:
   - hub: supply-chain-integrity
     coverage: partial
     coverage_note: >-
-      Covered: keyless Sigstore artifact signing and SLSA build provenance generation (RHADS-SSC 1.9
-      orchestrates hermetic SLSA Level 3 builds in connected non-FIPS clusters; air-gapped or FIPS-enabled
-      clusters use standalone OpenShift Pipelines with Tekton Chains plus private RHTAS). Still needed:
-      cluster-side admission signature verification, trusted registry allow-lists, promotion policy gates,
-      and SBOM/VEX lifecycle tracking.
+      Covered: Tekton Chains SLSA build provenance generation and keyless Sigstore artifact signing with private
+      Rekor transparency logs across connected or air-gapped clusters. Still needed: cluster-side admission
+      signature verification, trusted registry allow-lists, promotion policy gates, and SBOM/VEX lifecycle
+      tracking.
 outcomes:
   risk: >-
     Proves every artifact came from an authorized CI pipeline without managing long-lived signing keys on
     laptops.
   metric: Share of production images signed with verified build provenance.
   effort: Keyless OIDC signing integrated into CI pipelines.
-  money: Eliminates manual signing key rotation and HSM key-management overhead.
+  money: Eliminates manual per-developer and per-pipeline signing key rotation overhead via short-lived OIDC certificates while centralizing CA and TUF root key custody in enterprise KMS/HSM backends.
 mitigates:
   - T1525
 labs:
@@ -37,11 +35,10 @@ solution_layers:
   process: >-
     Mandate that production artifacts can only be built by hardened CI pipelines — never from a developer
     laptop.
-  platform: OpenShift Pipelines with Tekton Chains automatically generates SLSA provenance attestations during build.
+  platform: >-
+    Once installed and configured with Tekton Chains and signing keys or Sigstore and Red Hat Trusted Artifact Signer (RHTAS), opt-in included
+    OpenShift Pipelines generates SLSA provenance attestations during CI builds.
   products: >-
-    Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC 1.9, powered by Konflux) orchestrates
-    hermetic SLSA Level 3 builds in connected non-FIPS clusters (RHADS-SSC 1.9 does not support air-gapped
-    environments or OpenShift FIPS mode; air-gapped or FIPS clusters use standalone OpenShift Pipelines with
-    Tekton Chains plus private RHTAS). Red Hat Trusted Artifact Signer (RHTAS / Sigstore) signs artifacts
-    keylessly with short-lived OIDC identities and logs them in a private, enterprise-hosted Rekor
-    transparency log for connected or air-gapped clusters.
+    Red Hat Trusted Artifact Signer (RHTAS / Sigstore) signs artifacts keylessly with short-lived OIDC
+    identities and logs them in a private, enterprise-hosted Rekor transparency log for connected or air-gapped
+    clusters.

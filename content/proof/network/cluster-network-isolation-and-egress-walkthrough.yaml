@@ -1,10 +1,9 @@
 # yaml-language-server: $schema=../../../schemas/demo.schema.json
-title: Inspect 3-tier network guardrails, egress controls, tenant networks, dedicated nodes, and Kata isolation
+title: Inspect 3-tier network guardrails, egress controls, tenant networks, and Kata isolation
 capabilities:
   - cluster-wide-network-guardrails
   - egress-control
   - network-multi-tenancy
-  - dedicated-compute-pools
   - stronger-runtime-isolation
 lab: three-tier-admin-baseline-network-policy
 audiences:
@@ -12,7 +11,7 @@ audiences:
   - security-architect
   - platform-engineer
   - ciso
-minutes: 6
+minutes: 5
 environment:
   needs: >-
     OpenShift 4.x or 5.0 cluster (OVN-Kubernetes) with cluster-admin read access; optional OpenShift Sandboxed

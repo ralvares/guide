@@ -1,37 +1,37 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: What if an attacker targets our AI guardrails, Model-as-a-Service (MaaS) gateway, or training
-  operators directly?
+  workloads directly?
 answer: >-
   Start with built-in OpenShift defense-in-depth on your AI serving and training namespaces (no extra SKU): keep
-  default restricted non-root SCCs, configure opt-in `AdminNetworkPolicy` and `EgressFirewall` rules alongside an
-  included OpenShift Service Mesh egress gateway (for L7 HTTP/URL filtering and mTLS authorization) to block
+  default restricted non-root SCCs, configure opt-in `AdminNetworkPolicy` and `EgressFirewall` rules (see the
+  Segmentation & Isolation track for Service Mesh L7 egress gateways) to block
   server-side request forgery (SSRF) toward internal APIs or cloud metadata, use short-lived Bound ServiceAccount
-  Tokens plus included Zero Trust Workload Identity Manager (ZTWIM) for workload authentication, and isolate
-  high-risk agent or tool execution inside included Sandboxed Containers (Kata VMs). Harden training operators
-  and training jobs explicitly by isolating them in dedicated namespaces with least-privilege ServiceAccount
-  RoleBindings (never `cluster-admin`), mounting training datasets read-only where possible, and scheduling
-  untrusted training runs onto dedicated GPU node pools. Layer optional OpenShift AI NVIDIA NeMo Guardrails (GA
-  via the TrustyAI Operator, with bidirectional fail-closed MaaS gateway enforcement GA in OpenShift AI 3.6; FMS
-  Guardrails Orchestrator and Llama Stack Operator in DSC v3 are removed in 3.6, with Llama Stack replaced by GA
-  OGX) for inline prompt/response checks and optional Red Hat Connectivity Link 1.5 (Kuadrant) MCP Gateway 1.0
-  (GA; OpenShift AI 3.6 spec.gateway / AI Hub MCP Catalog integration remains Tech Preview) for gateway auth,
-  tool-call guardrails, and rate limiting -- see the Identity & Access and Threat Detection & Forensics tracks
-  for human OIDC federation and cluster runtime anomaly detection.
+  Tokens (see Identity & Access for SPIFFE and Zero Trust Workload Identity Manager (ZTWIM) workload attestation)
+  for workload authentication (see the
+  autonomous AI agent sandboxing question for Kata micro-VMs and OpenShell). Harden training jobs
+  explicitly (note Kubeflow Training Operator is removed in OpenShift AI 3.6 and replaced by Kubeflow Trainer)
+  by isolating training namespaces with least-privilege ServiceAccount RoleBindings (never `cluster-admin`),
+  mounting training datasets read-only where possible, and scheduling untrusted runs onto dedicated GPU node
+  pools (see the GPU multi-tenancy question for dedicated GPU node pools and Hosted Control Planes). Layer optional OpenShift AI 3.6 NVIDIA NeMo Guardrails (GA via the TrustyAI Operator, with bidirectional
+  MaaS gateway enforcement GA in 3.6; monitor Red Hat Connectivity Link (RHCL) `MissingDependency` status conditions because missing gateway
+  dependencies can fail open; FMS Guardrails Orchestrator and Llama Stack Operator in DSC v3 are also removed in
+  3.6, with Llama Stack replaced by GA OGX) for inline prompt/response checks and optional Red Hat Connectivity
+  Link 1.5 (Kuadrant) MCP Gateway 1.0 (GA; OpenShift AI 3.6 spec.gateway / AI Hub MCP Catalog integration
+  remains Tech Preview) for gateway auth, tool-call guardrails, and rate limiting -- see the Identity & Access
+  and Threat Detection & Forensics tracks for human OIDC federation and cluster runtime anomaly detection.
 capabilities:
   - ai-inference-guardrails-and-rag
-  - agent-sandboxing-and-mcp-security
+  - mcp-gateway-security
+  - cluster-wide-network-guardrails
 intent: limits
 why_they_ask: >-
   Security architects know that guardrails and model gateways are themselves network-facing services that
   attackers probe for SSRF, privilege escalation, or bypass. They want proof that the underlying AI platform is
   hardened against direct compromise, not just prompt-level tricks.
 say_it_like_this: >-
-  Built-in OpenShift non-root SCCs, egress firewalls, short-lived workload tokens, and included Service Mesh,
-  ZTWIM, and Kata Sandboxed Containers contain the blast radius on AI gateways themselves, while dedicated
-  namespaces, least-privilege ServiceAccount RBAC (never cluster-admin), read-only dataset mounts, and dedicated
-  GPU node pools harden training operators and jobs -- layered with optional OpenShift AI 3.6 NVIDIA NeMo
-  Guardrails (GA via TrustyAI Operator with fail-closed MaaS gateway enforcement) and optional Red Hat
-  Connectivity Link 1.5 MCP Gateway 1.0 (GA; OpenShift AI 3.6 gateway integration remains Tech Preview).
+  Treat AI gateways and training jobs like any exposed production service: isolate them in
+  non-root containers with strict egress controls and least-privilege identities so a
+  direct attack cannot spread.
 variants:
   - ai guardrails ssrf maas gateway security
   - secure openshift ai training operators rbac

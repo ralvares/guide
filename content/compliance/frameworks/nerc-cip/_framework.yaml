@@ -26,15 +26,15 @@ auditor_guidance:
     is not an EAP.
   what_auditors_ask:
     - Show me your CIP-002 BES impact categorization, ESP network diagram, and proof that every node and management plane hosting BES or EACMS workloads sits on dedicated infrastructure behind an EAP.
-    - Show me dated CIP-007-6 R2 35-day security patch evaluations and mitigation plans across RHCOS, OpenShift, firmware, hypervisors, and container base layers, plus 90-day SIEM logs and 15-day human review records (R4).
+    - Show me dated CIP-007-6 R2 35-day security patch evaluations and mitigation plans across Red Hat Enterprise Linux CoreOS (RHCOS), OpenShift, firmware, hypervisors, and container base layers, plus 90-day SIEM logs and 15-day human review records (R4).
     - Show me your CIP-010-4 R1 five-element baseline records updated within 30 days, R4 Transient Cyber Asset and removable-media controls, and your CIP-015-1 passive ESP TAP/NIDS architecture for OT protocols.
   dont_say_this:
     - Do not claim Kubernetes NetworkPolicy creates an Electronic Security Perimeter or isolates BES workloads on a shared cluster.
     - Do not claim Compliance Operator ocp4-nerc-cip scans satisfy CIP-007-6 (R1 physical ports, R2 35-day plans, R3 malicious code rationale, R4 90-day logs and 15-day reviews, R5 shared/default accounts) or CIP-010-4.
-    - Do not pitch Network Observability or RHACS as a complete CIP-015-1 INSM replacement for passive ESP LAN TAP/SPAN sensors and OT protocol deep packet inspection (DNP3, IEC 61850, ICCP).
+    - Do not pitch Network Observability or Red Hat Advanced Cluster Security (RHACS) as a complete CIP-015-1 INSM replacement for passive ESP LAN TAP/SPAN sensors and OT protocol deep packet inspection (DNP3, IEC 61850, ICCP).
   evidence_artifacts:
     - Signed BES Cyber System inventory (CIP-002), ESP/EAP firewall ruleset exports, and dedicated-cluster topology diagrams with change-ticket history.
-    - Timestamped 35-day CIP-007-6 R2 patch assessment and mitigation-plan ledger backed by Red Hat VEX/errata and RHACS/Quay CVE exports, paired with immutable 90-day SIEM log archives and signed 15-day review sheets (R4).
+    - Timestamped 35-day CIP-007-6 R2 patch assessment and mitigation-plan ledger backed by Red Hat VEX/errata and Red Hat Advanced Cluster Security (RHACS) and Quay CVE exports, paired with immutable 90-day SIEM log archives and signed 15-day review sheets (R4).
     - Immutable GitOps/MachineConfig baseline snapshots with 30-day change records (CIP-010-4 R1), Compliance Operator ARF reports, File Integrity Operator AIDE scan logs, and formal R3/R4 TCA procedures.
 owner: ralvares
 status: draft

@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Red Hat build of Agent Sandbox (Kata micro-VM isolation for AI agents)
+summary: >-
+  Runs autonomous AI agent workloads and untrusted code execution inside dedicated Kata micro-VM sandboxes
+  with Kubernetes-native lifecycle APIs, AWS STS / GCP WIF support, and Hosted Control Planes support (GA in
+  OpenShift Sandboxed Containers 1.14).
+stages:
+  - runtime
+  - platform
+maturity: ga
+since: "1.14"
+docs: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/1.14/whats_new-osc_1_14_release_notes
+owner: ralvares
+status: draft

@@ -15,8 +15,9 @@
   resolution: via-product
   capability: workload-privilege-guardrails
   note: >-
-    OpenShift denies privileged containers by default under the restricted-v2 SCC and Pod Security Admission;
-    periodic review of privileged SCC grants to system or custom workloads remains customer governance.
+    OpenShift denies privileged containers by default under the restricted-v2 SCC (while Pod Security Admission
+    syncs warn/audit labels by default and supports opt-in enforce=restricted per namespace); periodic review of
+    privileged SCC grants to system or custom workloads remains customer governance.
 - rule: ocp4-scc-limit-root-containers
   resolution: via-product
   capability: workload-privilege-guardrails

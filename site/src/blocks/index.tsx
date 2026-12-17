@@ -86,7 +86,7 @@ function SkuBlock({ value }: { value: unknown }) {
       <Title headingLevel="h3" size="md">
         {strings.blocks.sku}
       </Title>
-      <DescriptionList isCompact isHorizontal>
+      <DescriptionList isCompact orientation={{ md: 'horizontal' }}>
         {sku.offerings && sku.offerings.length > 0 && (
           <DescriptionListGroup>
             <DescriptionListTerm>{strings.blocks.skuOfferings}</DescriptionListTerm>
@@ -119,7 +119,7 @@ function VersionsBlock({ value }: { value: unknown }) {
       <Title headingLevel="h3" size="md">
         {strings.blocks.versions}
       </Title>
-      <DescriptionList isCompact isHorizontal>
+      <DescriptionList isCompact orientation={{ md: 'horizontal' }}>
         {v.ga_in && (
           <DescriptionListGroup>
             <DescriptionListTerm>{strings.blocks.gaIn}</DescriptionListTerm>
@@ -176,7 +176,7 @@ function XFieldsBlock({ entries }: { entries: [string, unknown][] }) {
       <Title headingLevel="h3" size="md">
         {strings.blocks.extraFields}
       </Title>
-      <DescriptionList isCompact isHorizontal>
+      <DescriptionList isCompact orientation={{ md: 'horizontal' }}>
         {entries.map(([key, val]) => (
           <DescriptionListGroup key={key}>
             <DescriptionListTerm>{key.slice(2)}</DescriptionListTerm>

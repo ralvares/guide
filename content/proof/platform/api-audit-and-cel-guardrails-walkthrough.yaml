@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+title: Inspect Kubernetes API audit forwarding and zero-webhook CEL admission guardrails
+capabilities:
+  - api-audit-policy
+  - native-admission-guardrails
+  - operator-lifecycle-governance
+lab: validating-admission-policy-cel
+audiences:
+  - platform-engineer
+  - security-architect
+  - security-engineer
+  - risk-compliance
+  - ciso
+minutes: 4
+environment:
+  needs: >-
+    OpenShift 4.22+ or 5.0 cluster with cluster-admin read access; optional included OpenShift Logging Operator
+    installed to show off-cluster SIEM forwarding.
+steps:
+  - say: >-
+      Inspect the built-in Kubernetes API audit logging profile and verify whether the opt-in included OpenShift
+      Logging Operator forwards audit trails off-cluster to an external immutable SIEM.
+    do: |
+      oc get apiserver cluster -o jsonpath='{.spec.audit.profile}'; echo ""
+      oc get clusterlogforwarder -A || true
+    show: Active API audit profile (empty equals Default; WriteRequestBodies captures full mutation payloads) and ClusterLogForwarder pipelines delivering audit logs off-cluster.
+    expect: Configured API audit profile and active ClusterLogForwarder outputs pointing to an external SIEM when OpenShift Logging is installed.
+  - say: >-
+      Next, inspect built-in native Kubernetes ValidatingAdmissionPolicies (CEL) and their bindings running directly
+      inside the API server with zero external webhook overhead.
+    do: |
+      oc get validatingadmissionpolicy,validatingadmissionpolicybinding
+      oc get clusterextension || true
+    show: Active in-process CEL admission policies and bindings enforcing workload or configuration rules natively, alongside GA OLM v1 ClusterExtension operator lifecycle objects on OpenShift 5.0.
+    expect: List of configured ValidatingAdmissionPolicy and ValidatingAdmissionPolicyBinding resources (or empty list ready to apply from the linked lab).
+proof: >-
+  OpenShift captures structured API audit trails locally, forwards them off-cluster via opt-in OpenShift Logging,
+  and enforces fast in-process CEL admission guardrails with zero extra licensing.
+if_it_fails:
+  - "ClusterLogForwarder resource type missing: explain that OpenShift Logging is an opt-in included operator installed via OperatorHub to forward local API audit logs to an external SIEM."
+  - "No ValidatingAdmissionPolicies listed: walk through applying a 15-line CEL ValidatingAdmissionPolicy plus ValidatingAdmissionPolicyBinding from the linked lab."
+evidence: APIServer audit profile setting, ClusterLogForwarder output configuration, and ValidatingAdmissionPolicy listings.
+sources:
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
+  - https://docs.redhat.com/en/documentation/red_hat_openshift_logging/
+owner: ralvares
+status: draft

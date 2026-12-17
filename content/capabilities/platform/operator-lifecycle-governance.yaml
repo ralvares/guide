@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Declarative operator lifecycle governance (OLM v1)
+concept: >-
+  Manage cluster extensions and operators declaratively with Kubernetes RBAC and native admission guardrails
+  controlling who can install, upgrade, or modify extensions across the platform.
+features:
+  - ocp/olm-v1-cluster-extensions
+delivery_mode: platform
+solution_layers:
+  process: >-
+    Restrict cluster-extension creation and modification rights via RBAC, require Git-reviewed change control,
+    and audit installed extensions regularly because the Operator Controller installs extensions with elevated
+    cluster privileges.
+  platform: >-
+    OpenShift 5.0 delivers GA OLM v1 ClusterExtension lifecycle management powered by the Operator Controller
+    service account (deprecating per-extension .spec.serviceAccount overrides), governed by Kubernetes RBAC and
+    native ValidatingAdmissionPolicy guardrails controlling who can create or modify ClusterExtension objects.
+hubs:
+  - hub: configuration-hardening
+    coverage: partial
+    coverage_note: >-
+      Covered: declarative operator lifecycle management via GA OLM v1 ClusterExtension in OpenShift 5.0,
+      governed by RBAC and ValidatingAdmissionPolicy. Still needed: host OS immutability, SCC/seccomp pod
+      guardrails, and host file integrity monitoring.
+outcomes:
+  risk: Prevents unauthorized or unreviewed operator installations from silently modifying cluster state.
+  metric: 100% of cluster extensions declared in Git and governed by RBAC and ValidatingAdmissionPolicy rules.
+  effort: Native ClusterExtension CRs managed cleanly via Git-reviewed cluster manifests.
+  money: Built into OpenShift 5.0 with zero extra licensing or external extension managers.
+owner: ralvares
+status: draft

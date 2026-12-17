@@ -15,11 +15,9 @@ why_they_ask: >-
   Standard containers share the host Linux kernel, which makes security teams nervous when running third-party,
   untrusted, or highly regulated code on multi-tenant nodes.
 say_it_like_this: >-
-  Beyond baseline non-root SCCs and SELinux (covered in the Platform Hardening track), included OpenShift
-  Sandboxed Containers isolate each high-risk or untrusted pod inside its own lightweight VM kernel. Where
-  hardware-encrypted memory is required, Confidential Containers paired with included Trustee hosted in your own
-  separate trusted cluster alongside your HSM add attested TEE isolation on supported confidential cloud or
-  bare-metal servers.
+  When standard container hardening is not enough, sandboxed containers run risky pods inside
+  lightweight per-pod VM kernels. For hardware-encrypted memory, confidential containers add attested
+  isolation on supported servers.
 variants:
   - kata containers sandboxed pods
   - vm level isolation per pod

@@ -11,6 +11,7 @@ docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_manageme
 vex_match:
   - "cpe:/a:redhat:acm:"
   - Red Hat Advanced Cluster Management
+  - "cpe:/a:redhat:advanced_cluster_management:"
 sku:
   offerings:
     - Red Hat Advanced Cluster Management for Kubernetes

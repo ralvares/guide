@@ -16,7 +16,8 @@ why_they_ask: >-
   immutable container host reduces OS tampering and maintenance risk.
 say_it_like_this: >-
   Nobody SSHs into nodes to tweak packages by hand — the host OS is sealed and updated as one tested unit,
-  while physical host and hypervisor security stays with your infrastructure or cloud provider.
+  with optional scheduled file-integrity checks watching writable paths while physical host and hypervisor
+  security stays with your infrastructure or cloud provider.
 variants:
   - immutable os rhcos security
   - openshift host os hardening

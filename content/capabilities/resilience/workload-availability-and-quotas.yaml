@@ -24,7 +24,7 @@ hubs:
   - hub: resilience-and-recovery
     coverage: partial
     coverage_note: "Covered: preventing noisy-neighbor CPU/memory starvation via
-      ResourceQuotas, LimitRanges, and VPA. Still needed: backup/restore (OADP),
+      ResourceQuotas, LimitRanges, and VPA. Still needed: backup and restore via OpenShift API for Data Protection (OADP),
       multi-zone failover, and disaster recovery runbooks."
   - hub: configuration-hardening
     coverage: partial
@@ -40,6 +40,8 @@ outcomes:
   effort: Automated via project templates and VPA custom resources in minutes.
   money: Included with OpenShift and lowers wasted cloud/compute spend by
     right-sizing over-provisioned pods.
+mitigates:
+  - T1499
 labs:
   - quotas-and-limits
   - vpa-and-quotas-availability

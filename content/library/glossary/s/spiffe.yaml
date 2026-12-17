@@ -1,10 +1,9 @@
 # yaml-language-server: $schema=../../../../schemas/term.schema.json
 term: SPIFFE
 aliases:
-  - SPIRE
-  - SVID
-definition: An open standard giving every running workload a short-lived, cryptographically verified digital ID badge so
-  apps can authenticate without static passwords.
+  - Secure Production Identity Framework for Everyone
+definition: An open standard (implemented by SPIRE, issuing cryptographic SVID documents) giving every running workload a
+  short-lived, cryptographically verified digital ID badge so apps can authenticate without static passwords.
 analogy: >-
   Like a self-expiring digital passport issued automatically to every employee at shift start—no shared sticky-note
   passwords left taped to monitors.

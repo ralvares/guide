@@ -13,12 +13,12 @@ releases:
       Lightwell patches the exact version you already run, signs every build to SLSA Level 3, and
       ships CycloneDX SBOM and VEX metadata ready for EU CRA and DORA audits.
     highlights:
-      - title: "Pinned-Version Backported Remediation (Zero Breaking Upgrades)"
+      - title: "Pinned-Version Backported Remediation (Avoid Breaking Major Upgrades)"
         kind: new
         what_changed: >
-          Delivers rebuilt, cryptographically signed security fixes grafted directly onto pinned
-          Java (Maven) and Python (PyPI) library versions so applications stay secure without major
-          framework rewrites or recertification delays.
+          Delivers rebuilt, cryptographically signed security fixes grafted directly onto curated,
+          eligible pinned Java (Maven) and Python (PyPI) library versions so teams can close CVEs
+          after standard CI validation without forcing major framework rewrites.
         why_it_matters: >
           Eliminates the classic standoff between security ("patch this critical CVE today!") and
           developers ("upgrading that library breaks our banking app!").
@@ -28,10 +28,11 @@ releases:
         what_changed: >
           Every Lightwell artifact is built in a hardened SLSA Level 3 pipeline and ships with
           signed CycloneDX SBOMs and VEX exploitability advisories that plug directly into Red Hat
-          Trusted Profile Analyzer (RHTPA 3.2 HTTP Pulp importer) and RHACS.
+          Trusted Profile Analyzer (RHTPA 3.2 HTTP Pulp importer) and Red Hat Advanced Cluster Security (RHACS).
         why_it_matters: >
-          Gives European organizations turnkey software supply-chain proof for the EU Cyber
-          Resilience Act (CRA) and NIS2 without manual spreadsheet attestations.
+          Provides machine-readable CycloneDX SBOM and VEX artifacts for remediated third-party
+          libraries that support EU Cyber Resilience Act (CRA) and NIS2 supply-chain documentation
+          alongside your organization's broader vulnerability-handling and reporting processes.
         source: https://www.redhat.com/en/lightwell
       - title: "Lightwell Lens & Flexible Network / Clearinghouse Offerings"
         kind: enhanced

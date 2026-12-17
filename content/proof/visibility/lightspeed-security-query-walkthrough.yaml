@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../../schemas/demo.schema.json
-title: Query cluster & RHACS security posture in plain English with OpenShift Lightspeed
+title: Query cluster & Red Hat Advanced Cluster Security (RHACS) security posture in plain English with OpenShift Lightspeed
 capabilities:
   - assisted-triage
 audiences:

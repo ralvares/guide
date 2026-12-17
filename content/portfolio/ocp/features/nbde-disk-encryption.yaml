@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: RHCOS disk encryption with TPM or NBDE Tang
+name: Red Hat Enterprise Linux CoreOS (RHCOS) disk encryption with TPM or NBDE Tang
 summary: >-
-  Opt-in, install-time RHCOS node disk encryption using LUKS with TPM2 or Network-Bound Disk Encryption (NBDE
+  Opt-in, install-time Red Hat Enterprise Linux CoreOS (RHCOS) node disk encryption using LUKS with TPM2 or Network-Bound Disk Encryption (NBDE
   Tang servers hosted externally — optionally via the included NBDE Tang Server Operator on a separate
   management cluster) so stolen disks stay locked.
 stages:

@@ -20,17 +20,26 @@ featured_for:
   - healthcare
 gaps:
   - external-vault-hsm
+  - hsm-hyok-hardware
   - git-secret-scanning
 labs:
   - managing-secrets-right-way
   - external-secrets-operator-declarative
   - vault-csi-ephemeral-secrets
-  - enforcing-tls-end-to-end
+  - cert-manager-automated-certificates
 segment_notes:
   fsi: >-
     When internal policy forbids secrets from being stored in etcd at all, lead
     with Secrets Store CSI Driver mounting ephemeral volumes directly from the
     bank vault.
+  telco: >-
+    Automate high-volume internal and edge TLS certificate rotation with
+    included cert-manager and eliminate static API credentials across distributed
+    sites via External Secrets Operator (ESO) or Zero Trust Workload Identity Manager (ZTWIM) SPIFFE identities.
+  healthcare: >-
+    Keep clinical database credentials and API keys inside the enterprise vault
+    with ephemeral CSI mounts and opt-in etcd encryption while enforcing automated
+    TLS renewal across EHR integrations.
 story:
   headline: Keep your existing vault as the source of truth and put certificate
     renewal on autopilot.
@@ -122,9 +131,12 @@ status: draft
 question_order:
   - are-secrets-actually-encrypted
   - keep-secrets-in-existing-vault
+  - eso-vs-secrets-store-csi
   - avoid-etcd-completely
   - certificates-keep-expiring
   - passwords-hardcoded-images
   - skip-secrets-entirely
   - one-place-see-secrets-certs
+  - prove-secrets-and-cert-controls-auditor
+  - secrets-management-limits-hsm
 category: protect-and-isolate

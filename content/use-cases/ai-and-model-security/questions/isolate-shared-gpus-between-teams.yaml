@@ -16,10 +16,9 @@ capabilities:
 intent: how-to-roll-out
 why_they_ask: GPUs are expensive, so organizations want multi-tenant sharing without cross-team data exposure.
 say_it_like_this: >-
-  Match GPU isolation to data sensitivity: separate OpenShift AI projects onto dedicated GPU node pools (with
-  taints, tolerations, and NVIDIA MIG where supported) or Hosted Control Planes today — and evaluate optional
-  OpenShift AI Confidential GPUs (Tech Preview on supported confidential CPU/GPU hardware) where hardware memory
-  isolation is required; see the Segmentation & Isolation track for general multi-tenant networking.
+  Match GPU isolation to data sensitivity: separate teams onto dedicated GPU pools or
+  hardware-partitioned slices today, and evaluate confidential GPU hardware when strict
+  in-memory separation is required.
 variants:
   - multi-tenant GPU security OpenShift
   - isolate AI workloads between teams

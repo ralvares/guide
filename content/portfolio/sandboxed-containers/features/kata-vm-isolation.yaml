@@ -5,9 +5,8 @@ stages:
   - runtime
 maturity: ga
 support: >-
-  OpenShift Sandboxed Containers 1.14 reaches GA for Red Hat build of Agent Sandbox 1.0, AWS STS and
-  GCP WIF short-lived cloud credentials, Hosted Control Planes support, and mixed-node clusters;
-  Confidential GPU (KATA-4784) remains Technology Preview.
+  OpenShift Sandboxed Containers 1.14 delivers GA AWS STS and GCP WIF short-lived cloud credentials for
+  peer-pod provisioning, Hosted Control Planes support, and mixed-node clusters via Node Feature Discovery.
 owner: ralvares
 status: draft
 docs_ref: ocp-5.0:sandboxed_containers/about-openshift-sandboxed-containers

@@ -16,9 +16,9 @@ proof: "" # required: one sentence the customer repeats to their boss
 # if_it_fails: [] # optional: known failures and recovery lines
 # cleanup: [] # optional: commands to clean up afterwards
 # evidence: "" # optional: audit artefact produced
-# rehearsed: 2026-01-01 # optional: date run end-to-end by a reviewer (marks as Demo)
+# rehearsed: '2026-01-01' # optional: date run end-to-end by a reviewer (marks as Demo)
 # minutes: 5 # required when rehearsed is set
 # sources: [] # optional: official URLs behind the steps
 owner: "" # required: GitHub handle
 status: draft # required: draft | reviewed
-# reviewed: 2026-01-01 # required when status is reviewed
+# reviewed: '2026-01-01' # required when status is reviewed

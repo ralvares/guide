@@ -11,17 +11,15 @@ answer: >-
   Honest boundary: keep dedicated SAST and code-scanning tools to inspect your own custom source code.
 capabilities:
   - trusted-dependencies
+  - backported-remediation
 intent: why-it-matters
 why_they_ask: >-
   Modern applications rely heavily on third-party open-source packages pulled from public repositories, creating
   exposure to supply-chain tampering, unmaintained dependencies, and hidden CVEs.
 say_it_like_this: >-
-  Each optional Red Hat supply-chain tool handles a distinct piece independently: Red Hat Dependency Analytics
-  (RHDA) flags risky libraries in the developer's editor, Red Hat Trusted Profile Analyzer (RHTPA) evaluates SBOMs
-  with vendor VEX verdicts to cut false alarms, Red Hat Trusted Libraries (Technology Preview, starting with
-  Python) delivers verifiably built open-source packages from source, and Red Hat Lightwell backports security
-  fixes for pinned legacy Java and Python apps — while your SAST scanner stays complementary for custom source
-  code.
+  Secure open-source libraries in four steps: flag risky packages as developers code, filter noise
+  with exploitability data, pull curated source-built packages, and apply backported fixes without
+  breaking apps.
 variants:
   - open source dependency security
   - trusted content libraries

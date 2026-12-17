@@ -68,28 +68,33 @@ export function CveCard({ cve, showMeta = false }: { cve: BuiltCvePage; showMeta
   return (
     <Card>
       <CardTitle>
-        <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsCenter' }} flexWrap={{ default: 'wrap' }}>
+        <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsCenter' }} flexWrap={{ default: 'wrap' }} spaceItems={{ default: 'spaceItemsSm' }}>
           <FlexItem>
             <Link to={buildHref(`/cve/${cve.id}`)}>
               {cve.id}
               {cve.name ? ` — ${cve.name}` : ''}
             </Link>
+            <div className="spk-meta-line" style={{ marginTop: '2px', fontWeight: 'normal' }}>
+              <span>{cve.component_label}</span>
+              <span className="spk-meta-dot">{strings.enums.componentKind[cve.component_kind]}</span>
+            </div>
           </FlexItem>
-          <FlexItem>
-            <LabelGroup>
-              {cve.severity && (
-                <Label color={severityColor(cve.severity)} isCompact>
-                  {strings.enums.severity[cve.severity]}
-                </Label>
-              )}
-              <Label variant="outline" isCompact>
-                {cve.component_label}
-              </Label>
-              <Label color="teal" isCompact>
-                {strings.enums.componentKind[cve.component_kind]}
-              </Label>
-            </LabelGroup>
-          </FlexItem>
+          {(cve.known_exploited || cve.severity) && (
+            <FlexItem>
+              <LabelGroup>
+                {cve.known_exploited && (
+                  <Label color="red" isCompact>
+                    {strings.today.knownExploitedBadge}
+                  </Label>
+                )}
+                {cve.severity && (
+                  <Label color={severityColor(cve.severity)} isCompact>
+                    {strings.enums.severity[cve.severity]}
+                  </Label>
+                )}
+              </LabelGroup>
+            </FlexItem>
+          )}
         </Flex>
       </CardTitle>
       <CardBody>
@@ -149,8 +154,8 @@ export function CveCard({ cve, showMeta = false }: { cve: BuiltCvePage; showMeta
                           <Link to={buildHref(`/product/${p.product_id}`)}>{p.name}</Link>
                         ) : (
                           p.name
-                        )}{' '}
-                        {p.version}
+                        )}
+                        {p.version && !p.name.includes(p.version) ? ` ${p.version}` : ''}
                       </Td>
                       <Td dataLabel={strings.today.cveTable.status}>
                         <Label color={vexColor(p.status)} isCompact>
@@ -184,6 +189,7 @@ export function CveCard({ cve, showMeta = false }: { cve: BuiltCvePage; showMeta
                   <FlexItem key={d.id}>
                     <Button
                       variant="secondary"
+                      className="spk-wrap-btn"
                       component={(props) => <Link {...props} to={buildHref(`/demo/${d.id}`)} />}
                     >
                       {d.title}
@@ -203,7 +209,6 @@ export function CveCard({ cve, showMeta = false }: { cve: BuiltCvePage; showMeta
               <StackItem>
                 <NodeMetaBar
                   file={cve.file}
-                  owner={cve.owner}
                   status={cve.status}
                   reviewed={cve.reviewed}
                   stale={cve.stale}

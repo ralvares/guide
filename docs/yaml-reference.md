@@ -76,7 +76,7 @@ Content specific to a segment or an audience lives **inside the fact it changes*
 1. `content/pulse/news/2026/04/copy-fail.yaml` (layer 10) says what happened and points to `cves: [CVE-2026-31431]`, `topics: [ai-found-vulnerabilities]` and `answer_with.capabilities: [behavioral-baselines, platform-vulnerability-management, policy-distribution]`.
 2. `content/pulse/cves/2026/CVE-2026-31431.yaml` (layer 10) says the component is `linux-kernel`, which versions are affected and fixed, and points to the demos for "are your own workloads affected".
 3. `imported/vex/2026/CVE-2026-31431.yaml` holds Red Hat's status per product, from `npm run import:vex`.
-4. `content/capabilities/detection/behavioral-baselines.yaml` (layer 6) points to the ACS feature and its hub, and has the executive `outcomes`. It does not know the news exists.
+4. `content/capabilities/detection/behavioral-baselines.yaml` (layer 6) points to the RHACS feature and its hub, and has the executive `outcomes`. It does not know the news exists.
 5. The build joins it all: the Today card shows the news, the VEX verdicts and the walkthroughs, and the news page adds the controls and, for a CISO, the capability outcomes. Not one sentence was copied, and no stable file was edited.
 
 ## 2. Folder tree
@@ -184,9 +184,9 @@ Hubs and tracks live in separate namespaces, so a hub and a track may share a na
 
 - Start with the schema line, so editors autocomplete and underline errors: `# yaml-language-server: $schema=<relative path>/schemas/<type>.schema.json`. Templates already have it.
 - Two spaces of indentation. At most three levels: a top-level field, the list or map inside it, and the fields of each entry (as in `steps` or `discovery`).
-- Text fields are Markdown (bold, italics, links, short lists). Plain one-line fields (`name`, `title`, `term`) are plain text.
+- Rich text fields (`answer`, `primer`, `what_happened`, `releases.yaml` `summary`/`what_changed`/`why_it_matters`, `labs.yaml` `goal`/`why`/`expect`) render Markdown. Plain-text UI fields (`name`, `title`, `term`, `say_it_like_this`, `why_they_ask`, `story.*`, `objections[].reply`, `discovery.*`, `segment_notes.*`, `talk_track_30s`, `they_will_ask`, `solution_layers.*`, `outcomes.*`, `coverage_note`, `auditor_guidance.*`, `controls[].title/resolution_note`) MUST stay plain text with zero raw Markdown (`**`, `*`, `` ` ``).
 - Long text uses `|` (keep line breaks) or `>` (fold into one paragraph).
-- Dates are written `2026-12-15` and stay text. Versions are always quoted: `"4.10"`.
+- Dates are written `'2026-12-15'` (quoted ISO text). Versions are always quoted: `"5.0"`.
 - No anchors (`&`), aliases (`*`), merge keys (`<<`), tags (`!`), or multiple documents (`---`) in one file.
 - Lists of IDs on one line when short: `capabilities: [risk-based-prioritization, exploitability-analysis]`.
 - An optional field that has nothing to say is left out, never written empty.
@@ -216,9 +216,9 @@ Each vocabulary file is a list. Every entry has `key` (kebab-case, unique in the
 | `maturity.yaml` | `color` (PatternFly Label color), `guidance` | `ga` (green, "Sell it"), `tech-preview` (orange, "Show it, don't promise it"), `dev-preview` (purple), `verify` (grey, "Check with the product team") |
 | `resolution.yaml` | `description` | `automatic` (a Compliance Operator rule checks it), `via-product` (a feature covers it), `process` (the customer does it; we help evidence it) |
 | `intents.yaml` | `description` | `what-is-it`, `why-it-matters`, `how-it-works`, `how-to-prove`, `how-to-roll-out`, `cost-and-consolidation`, `comparison`, `limits`, `compliance`, `whats-new` |
-| `domains.yaml` | `description` | `visibility`, `vulnerability`, `supply-chain`, `network`, `identity`, `secrets`, `detection`, `compliance`, `governance`, `platform`, `data-protection`, `resilience` |
+| `domains.yaml` | `description` | `visibility`, `vulnerability`, `supply-chain`, `network`, `identity`, `secrets`, `detection`, `compliance`, `governance`, `platform`, `data-protection`, `resilience`, `sovereignty`, `ai-security` |
 | `tags.yaml` | none | grows by pull request |
-| `components.yaml` | `kind`: `library` \| `kernel` \| `platform`; `purl` (optional package URL prefix) | `linux-kernel` (kernel), `log4j-core` (library), `openssl` (library), `runc` (platform) |
+| `components.yaml` | `kind`: `library` \| `kernel` \| `platform`; `purl` (optional package URL prefix) | `linux-kernel` (kernel), `log4j-core` (library), `openssl` (library), `openssh` (platform), `runc` (platform) |
 | `link-types.yaml` | `icon` (PatternFly icon name) | `docs`, `release-notes`, `blog`, `video`, `interactive-demo`, `whitepaper`, `reference-architecture`, `advisory`, `regulator-guidance`, `analyst-note` |
 
 ```yaml
@@ -253,7 +253,7 @@ hint: Banks, insurers, central banks, payments
 classification: By business, not legal form. A central bank is FSI.
 owner: jdoe
 status: reviewed
-reviewed: 2026-12-15
+reviewed: '2026-12-15'
 ```
 
 Day-one segments: `fsi`, `public-sector`, `telco`, `energy-and-utilities`, `healthcare`, `cross-industry`. `cross-industry` means "no segment filter": its tile shows every question, with no notes and no regulations. No question, track, regulation or news item may list it; the validator rejects it.
@@ -282,7 +282,7 @@ avoid: CLI commands, YAML, product internals, feature lists.
 first_demo_minutes: 5
 owner: jdoe
 status: reviewed
-reviewed: 2026-12-15
+reviewed: '2026-12-15'
 ```
 
 Day-one audiences: `ciso`, `it-director` (executive); `risk-compliance` (manager); `security-architect`, `security-engineer`, `platform-engineer`, `devsecops-engineer`, `developer`, `network-engineer` (practitioner).
@@ -294,7 +294,7 @@ Day-one audiences: `ciso`, `it-director` (executive); `risk-compliance` (manager
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
 | `name` | text | yes | Full product name |
-| `short` | text | yes | Name used on chips and tables: "ACS" |
+| `short` | text | yes | Name used on chips and tables: "RHACS" |
 | `summary` | text | yes | One or two sentences, plain language |
 | `upstream` | list of text | no | Open source projects it is built on |
 | `docs` | URL | yes | Product documentation home on docs.redhat.com |
@@ -305,20 +305,31 @@ Day-one audiences: `ciso`, `it-director` (executive); `risk-compliance` (manager
 ```yaml
 # yaml-language-server: $schema=../../../schemas/product.schema.json
 name: Red Hat Advanced Cluster Security for Kubernetes
-short: ACS
+short: RHACS
+tier: add-on-product
 summary: Kubernetes-native security from build to runtime, across every cluster.
 upstream: [StackRox]
 docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
-vex_match: ["cpe:/a:redhat:advanced_cluster_security:4"]
+vex_match: ["cpe:/a:redhat:advanced_cluster_security"]
 sku:
   offerings: [Red Hat Advanced Cluster Security for Kubernetes, Red Hat OpenShift Platform Plus]
   notes: Also available as a managed cloud service.
 owner: jdoe
 status: reviewed
-reviewed: 2026-12-15
+reviewed: '2026-12-15'
 ```
 
-Product folder names: `ocp`, `rhacs`, `acm`, `quay`, `tpa`, `tas`, `rhdh`, `conforma`, `lightwell`, `hardened-images`, `compliance-operator`, `file-integrity-operator`, `security-profiles-operator`, `ztwim`, `external-secrets`, `secrets-store-csi`, `cert-manager`, `netobserv`, `sandboxed-containers`, `oadp`, `gitops`, `service-mesh`, `rhel`, `lightspeed`. Operators that ship as their own product get their own folder; platform features (SCCs, TLS profiles, etcd encryption) live under `ocp`.
+Product folder names (34 OpenShift-ecosystem products; do NOT add standalone RHEL or Ansible): `ocp`, `cert-manager`, `compliance-operator`, `external-secrets`, `file-integrity-operator`, `gitops`, `netobserv`, `oadp`, `openshift-logging`, `openshift-pipelines`, `openshift-virtualization`, `sandboxed-containers`, `secrets-store-csi`, `security-profiles-operator`, `service-mesh`, `trustee`, `ztwim`, `acm`, `conforma`, `connectivity-link`, `hardened-images`, `keycloak`, `lightspeed`, `lightwell`, `openshift-ai`, `quay`, `rhacs`, `rhads-ssc`, `rhcs`, `rhda`, `rhdh`, `tas`, `tpa`, `trusted-libraries`. Operators that ship as their own product get their own folder; platform features (SCCs, TLS profiles, etcd encryption) live under `ocp`.
+
+### Product releases · `content/portfolio/<product>/releases.yaml`
+
+Optional verbose per-version "What's new" & deprecations briefing (validated by `schemas/releases.schema.json`). Newest version MUST be first in `releases:`.
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `product` | product ID | yes | Must match the parent product folder name (`rhacs`, `ocp`, etc.) |
+| `updated` | quoted date | yes | Last verification date (`"2026-12-16"`) |
+| `releases` | list | yes | Ordered newest-first; each entry has `version` (quoted), `status` (`current` \| `eus` \| `previous` \| `upcoming`), `released`, `headline`, `summary`, `highlights` (`title`, `kind`: `new` \| `enhanced` \| `security` \| `tech-preview` \| `dev-preview` \| `deprecated` \| `removed`, `what_changed`, `why_it_matters`, `source`), optional `deprecations` (`item`, `impact`, `replacement`), and `release_notes_url` |
 
 ### Feature · `content/portfolio/<product>/features/<feature>.yaml`
 
@@ -347,7 +358,7 @@ since: "4.0"
 docs_ref: rhacs-4.11:operating/risk-ranking
 owner: jdoe
 status: reviewed
-reviewed: 2026-12-15
+reviewed: '2026-12-15'
 ```
 
 ## 9. Layer 4 · Learn (`content/learn/labs.yaml`)
@@ -371,18 +382,20 @@ Self-contained, digestible hands-on lab guides rendered directly inside the app 
 ```yaml
 # content/learn/labs.yaml
 - key: rbac-built-in-roles
-  title: RBAC with built-in roles
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b2.adoc
+  title: Who Really Has Access? (Default RBAC in Action)
+  url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-post_install_using_rbac_to_define_and_apply_permissions
   level: basic
   audiences: [platform-engineer, security-engineer]
   minutes: 20
   lab_status: ready
-- key: scc-non-root
-  title: Why this third-party app fails (SCC and non-root)
-  url: https://github.com/ralvares/openshift-security-framework/blob/main/labs/basic/b3.adoc
-  level: basic
-  audiences: [platform-engineer, developer]
-  lab_status: ready
+  summary: Verify what built-in view, edit, and admin roles allow using oc auth can-i.
+  goal: Prove least-privilege RBAC enforcement on a disposable project without logging in as the test user.
+  analogy: Built-in RBAC roles work like office keycards that unlock only the rooms a role needs.
+  steps:
+    - title: Create a disposable project and bind view access
+      why: Isolates RBAC experiments from shared workloads.
+      command: oc new-project rbac-lab && oc policy add-role-to-user view dev-user -n rbac-lab
+      expect: Project rbac-lab created and view role bound to dev-user.
 ```
 
 Capabilities point to labs with `labs`, demos with `lab`, tracks with `labs`.
@@ -466,13 +479,13 @@ The center of the graph: a vendor-neutral thing a customer needs, and how the po
 | `name` | text | yes | Vendor-neutral: "Risk-based prioritization" |
 | `concept` | text | yes | Plain-language primer, two to four sentences, no product names |
 | `features` | list of feature IDs | yes | In the order they should be shown |
-| `hubs` | list of `{hub, coverage}` | yes once reviewed | `coverage`: `full` \| `partial`. Required when the capability is `reviewed` or used by a question in a reviewed track |
+| `hubs` | list of `{hub, coverage, coverage_note}` | yes once reviewed | `coverage`: `partial` (with `"Covered: ... Still needed: ..."` `coverage_note`). Required when the capability is `reviewed` or used by a question in a reviewed track |
 | `outcomes` | block | yes once reviewed | `risk`, `metric`, `effort`, `money`: one sentence each; the executive view used for every executive and manager audience. Same rule as `hubs` |
 | `gaps` | list of gap IDs | no | Limits of this capability |
 | `mitigates` | list of ATT&CK technique IDs | no |  |
 | `labs` | list of lab keys | no | "Try it" |
 | `not_applicable` | list of `{to, reason}` | no | Frameworks or regulations this capability does not address, each with a one-line reason; `to` is a framework ID, a regulation ID or an intent key. Read by the coverage report |
-| `not_demonstrable` | text | no | Why no live demo is possible; the coverage report then accepts a walkthrough alone |
+| `not_demonstrable` | text | no | Why no live demo or walkthrough is possible; accepted by validate, coverage, and audit-strict in place of a demo |
 | `sku`, `links`, `tags` |  | no |  |
 
 ```yaml
@@ -493,7 +506,7 @@ outcomes:
 mitigates: [T1190]
 owner: jdoe
 status: reviewed
-reviewed: 2026-12-15
+reviewed: '2026-12-15'
 ```
 
 ### Gap · `content/gaps/<gap>.yaml`
@@ -548,11 +561,11 @@ steps:
 proof: Access follows documented built-in tiers, and every grant is checkable.
 cleanup:
   - oc delete project rbac-demo --wait=false
-rehearsed: 2026-12-10
+rehearsed: '2026-12-10'
 minutes: 6
 owner: jdoe
 status: reviewed
-reviewed: 2026-12-15
+reviewed: '2026-12-15'
 ```
 
 ### Manual-rule resolutions · `content/proof/manual-rules.yaml`
@@ -620,7 +633,7 @@ segment_notes:
   fsi: Mention remediation SLAs; regulators ask for them.
 owner: jdoe
 status: reviewed
-reviewed: 2026-12-15
+reviewed: '2026-12-15'
 ```
 
 ## 14. Layers 9 and 10 · Library and Pulse
@@ -776,8 +789,8 @@ The following optional fields extend the base schemas cleanly without breaking e
 - **Labs (`schemas/labs.schema.json`)**:
   - `summary`, `goal`, `analogy`, and `steps: [{ title, why, command?, expect }]` — compiled to `data/labs.json` and rendered natively at `#/labs` and `#/lab/<key>` (no external GitHub `.adoc` links).
 - **Additional Built JSON Outputs (`scripts/build-data.mjs`)**:
-  - `portfolio.json` (`schemas/built/portfolio.schema.json`): tiered product catalog + harvested release notes (`*-whats-new.yaml`).
-  - `flashcards.json` (`schemas/built/flashcards.schema.json`): compiled tactile study decks (`fundamentals`, `glossary`, `objection`, `question`, `limit`).
+  - `portfolio.json` (`schemas/built/portfolio.schema.json`): tiered product catalog + curated release summary metadata from per-product `releases.yaml` (`whats_new` kept empty to avoid raw AsciiDoc noise).
+  - `flashcards.json` (`schemas/built/flashcards.schema.json`): compiled tactile study decks (`fundamentals`, `compliance`, `scenario`, `glossary`, `objection`, `question`, `limit`).
   - `labs.json` (`schemas/built/labs-page.schema.json`): full self-contained lab steps.
 - **Vocabulary Additions**:
   - Domains (`content/_vocab/domains.yaml`): `sovereignty`, `ai-security`.

@@ -5,7 +5,7 @@ releases:
   - version: "5.0"
     status: current
     released: "2026-11"
-    headline: "Clair 4.9 scanning, GA OIDC superuser group sync, GA default Operator NetworkPolicy, CCO AWS STS without static S3 keys, Operator read-only mode, Redis data model cache, and 24-month lifecycle."
+    headline: "Clair 4.9 scanning, GA OIDC superuser group sync, GA default Operator NetworkPolicy, Cloud Credential Operator (CCO) AWS STS without static S3 keys, Operator read-only mode, Redis data model cache, and 24-month lifecycle."
     summary: >
       Red Hat Quay 5.0 aligns with the OpenShift 5.0 generation and a 24-month support lifecycle while
       hardening registry security and day-2 operations. It delivers Clair 4.9 vulnerability scanning,
@@ -76,7 +76,7 @@ releases:
   - version: "3.16 & 3.15"
     status: previous
     released: "2026"
-    headline: "Clair 4.8 scanning, AI Model Card UI enabled by default, global notification drawer, and formal retirement of legacy v1 UI."
+    headline: "Clair 4.8 scanning, AI Model Card UI enabled by default, global notification drawer, and formal deprecation of legacy v1 UI."
     summary: >
       Red Hat Quay 3.15 and 3.16 modernize private enterprise container and AI model registries:
       Clair 4.8 provides continuous vulnerability scanning, AI Model Cards render by default in the

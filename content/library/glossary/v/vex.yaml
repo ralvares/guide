@@ -4,14 +4,15 @@ aliases:
   - Vulnerability Exploitability eXchange
   - CSAF VEX
 definition: >-
-  A vendor notice explaining whether a known CVE actually affects a specific product version.
+  A machine-readable vendor advisory stating whether a known CVE affects a specific shipped product or package
+  build (vendor product/package status — not source-code call-graph reachability inside custom applications).
 see_also:
   - cve
   - sbom
   - csaf
 owner: ralvares
 status: draft
-category: platform
+category: compliance
 analogy: >-
-  Like a mechanic's inspection note saying "yes, that recalled screw is in your trunk, but it is not connected
-  to your brakes, so your car is safe to drive."
+  Like a manufacturer's exact VIN recall bulletin confirming whether a recalled part was actually installed in
+  your model year — separate from inspecting how your custom aftermarket accessories are wired.

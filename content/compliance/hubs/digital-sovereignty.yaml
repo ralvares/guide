@@ -7,8 +7,7 @@ customer_responsibility: National datacenter/sovereign-cloud hosting, legal-juri
   sovereign trust zone, in-jurisdiction hosting of external SIEM/IdP/backup targets, and rehearsed exit
   governance.
 nist_pivot:
-  - SC-7
-  - SC-12
-  - CP-2
+  - AC-21
+  - PM-17
 owner: ralvares
 status: draft

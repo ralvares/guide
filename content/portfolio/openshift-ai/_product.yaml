@@ -10,6 +10,8 @@ upstream:
   - KServe
   - TrustyAI
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/
+vex_match:
+  - "cpe:/a:redhat:openshift_ai:"
 sku:
   offerings:
     - Red Hat OpenShift AI

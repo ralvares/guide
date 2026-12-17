@@ -13,8 +13,6 @@ aliases:
 scannable_by:
   - ocp4-pci-dss-4-0
   - ocp4-pci-dss-node-4-0
-  - ocp4-pci-dss
-  - ocp4-pci-dss-node
 co_annotation:
   name: PCI-DSS
   strip_prefix: Req-
@@ -25,12 +23,12 @@ auditor_guidance:
     security-impacting system component. Kubernetes NetworkPolicy alone does NOT shrink PCI CDE scope
     on a shared cluster because pods share the Linux kernel, runtime, etcd, and control plane; run CDE
     workloads on dedicated OpenShift clusters behind external stateful Network Security Controls
-    (NSCs) and validate segmentation via Req. 11.4.5 penetration testing every 12 months (every 6
-    months for service providers).
+    (NSCs) and validate segmentation via Req. 11.4.5 penetration testing every 12 months for merchants
+    (and Req. 11.4.6 every 6 months for service providers).
   what_auditors_ask:
     - Show me your CDE network and cardholder data-flow diagram, proof that non-CDE workloads cannot reach CDE nodes or control planes, and your latest Req. 11.4.5 segmentation penetration test report.
     - Show me proof that OpenShift audit logs are forwarded in real time to an external WORM SIEM that cluster-admins cannot alter (Req. 10.3), plus application and database logs recording user access to PAN (Req. 10.2.1.1).
-    - Show me your Req. 6.3.3 evidence that critical vulnerabilities were patched within 30 days, your Req. 7.2.4 six-month user access recertification sign-offs, and your Req. 8.6.2/8.6.3 service-account credential controls.
+    - Show me your Req. 6.3.3 evidence that critical vulnerabilities were patched within one month of release, your Req. 7.2.4 six-month user access recertification sign-offs, and your Req. 8.6.2/8.6.3 service-account credential controls.
   dont_say_this:
     - Do not claim Kubernetes NetworkPolicies isolate a PCI CDE on a shared cluster without dedicated clusters or QSA-validated hard isolation and Req. 11.4.5 segmentation testing.
     - Do not claim local OpenShift node audit logs satisfy Req. 10.3 tamper protection or that Kubernetes API audit logs satisfy Req. 10.2.1.1 cardholder data access logging.

@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=../../../../schemas/controls.schema.json
 # Place under: content/compliance/frameworks/<framework>/controls.yaml
 - key: "1.1" # required: quoted control key within the framework
-  title: "" # required: short title only (never copy licensed text)
+  title: "" # required: short paraphrased title only (never copy licensed text)
   hub: "" # required: hub ID from content/compliance/hubs/
   relation: intersects # required: equal | subset | superset | intersects
+  # resolution: via-product # optional: automatic | via-product | process
+  # resolution_note: "" # plain-English auditor scope/evidence note (zero raw Markdown)

@@ -1,133 +1,106 @@
 # source: https://raw.githubusercontent.com/ralvares/openshift-security-framework/main/data/cis-mitre-mapping.json
 # source_version: CIS OCP 1.8
-# imported: 2026-12-16
+# imported: 2026-12-17
 # license: MITRE ATT&CK Terms of Use / Apache-2.0 (openshift-security-framework)
-# checksum: sha256:21b6939b73af203b10b3c9e427533922dc5b25fd5d71eb5d458fd1c4198a600e
+# checksum: sha256:1aa7aefef1f544b304fdbc1f9c1c7f21f529f848759df356276190890cf12356
 - source: cis-ocp:1.1.1
-  target: T1083
+  target: T1613
   relation: intersects
 - source: cis-ocp:1.1.1
-  target: T1222
+  target: T1543
   relation: intersects
 - source: cis-ocp:1.1.2
-  target: T1083
+  target: T1613
   relation: intersects
 - source: cis-ocp:1.1.2
-  target: T1222
+  target: T1543
   relation: intersects
 - source: cis-ocp:1.1.3
-  target: T1083
+  target: T1613
   relation: intersects
 - source: cis-ocp:1.1.3
-  target: T1222
+  target: T1543
   relation: intersects
 - source: cis-ocp:1.1.4
-  target: T1083
+  target: T1613
   relation: intersects
 - source: cis-ocp:1.1.4
-  target: T1222
+  target: T1543
   relation: intersects
 - source: cis-ocp:1.1.5
-  target: T1083
+  target: T1613
   relation: intersects
 - source: cis-ocp:1.1.5
-  target: T1222
+  target: T1543
   relation: intersects
 - source: cis-ocp:1.1.6
-  target: T1083
+  target: T1613
   relation: intersects
 - source: cis-ocp:1.1.6
-  target: T1222
+  target: T1543
   relation: intersects
 - source: cis-ocp:1.1.7
-  target: T1083
+  target: T1613
   relation: intersects
 - source: cis-ocp:1.1.7
-  target: T1222
+  target: T1543
   relation: intersects
 - source: cis-ocp:1.1.8
-  target: T1083
+  target: T1613
   relation: intersects
 - source: cis-ocp:1.1.8
-  target: T1222
+  target: T1543
   relation: intersects
 - source: cis-ocp:1.1.9
-  target: T1083
+  target: T1613
   relation: intersects
 - source: cis-ocp:1.1.9
-  target: T1222
+  target: T1543
   relation: intersects
 - source: cis-ocp:1.1.10
-  target: T1083
+  target: T1613
   relation: intersects
 - source: cis-ocp:1.1.10
-  target: T1222
+  target: T1543
   relation: intersects
 - source: cis-ocp:1.1.11
-  target: T1083
+  target: T1613
   relation: intersects
 - source: cis-ocp:1.1.11
-  target: T1222
+  target: T1543
   relation: intersects
 - source: cis-ocp:1.1.12
-  target: T1083
+  target: T1613
   relation: intersects
 - source: cis-ocp:1.1.12
-  target: T1222
+  target: T1543
   relation: intersects
 - source: cis-ocp:1.1.13
-  target: T1083
-  relation: intersects
-- source: cis-ocp:1.1.13
-  target: T1222
+  target: T1552.001
   relation: intersects
 - source: cis-ocp:1.1.14
-  target: T1083
-  relation: intersects
-- source: cis-ocp:1.1.14
-  target: T1222
+  target: T1552.001
   relation: intersects
 - source: cis-ocp:1.1.15
-  target: T1083
-  relation: intersects
-- source: cis-ocp:1.1.15
-  target: T1222
+  target: T1552.001
   relation: intersects
 - source: cis-ocp:1.1.16
-  target: T1083
-  relation: intersects
-- source: cis-ocp:1.1.16
-  target: T1222
+  target: T1552.001
   relation: intersects
 - source: cis-ocp:1.1.17
-  target: T1083
-  relation: intersects
-- source: cis-ocp:1.1.17
-  target: T1222
+  target: T1552.001
   relation: intersects
 - source: cis-ocp:1.1.18
-  target: T1083
-  relation: intersects
-- source: cis-ocp:1.1.18
-  target: T1222
+  target: T1552.001
   relation: intersects
 - source: cis-ocp:1.1.19
-  target: T1083
-  relation: intersects
-- source: cis-ocp:1.1.19
-  target: T1222
+  target: T1552.001
   relation: intersects
 - source: cis-ocp:1.1.20
-  target: T1083
-  relation: intersects
-- source: cis-ocp:1.1.20
-  target: T1222
+  target: T1552.001
   relation: intersects
 - source: cis-ocp:1.1.21
-  target: T1083
-  relation: intersects
-- source: cis-ocp:1.1.21
-  target: T1222
+  target: T1552.001
   relation: intersects
 - source: cis-ocp:1.2.1
   target: T1078
@@ -151,16 +124,13 @@
   target: T1499
   relation: intersects
 - source: cis-ocp:1.2.8
-  target: T1106
-  relation: intersects
-- source: cis-ocp:1.2.9
-  target: T1195
+  target: T1059.013
   relation: intersects
 - source: cis-ocp:1.2.10
   target: T1078
   relation: intersects
 - source: cis-ocp:1.2.11
-  target: T1578
+  target: T1610
   relation: intersects
 - source: cis-ocp:1.2.12
   target: T1611
@@ -169,7 +139,7 @@
   target: T1609
   relation: intersects
 - source: cis-ocp:1.2.14
-  target: T1106
+  target: T1059.013
   relation: intersects
 - source: cis-ocp:1.2.15
   target: T1609
@@ -181,19 +151,31 @@
   target: T1078
   relation: intersects
 - source: cis-ocp:1.2.17
-  target: T1548
+  target: T1068
   relation: intersects
 - source: cis-ocp:1.2.18
-  target: T1543
+  target: T1070
+  relation: intersects
+- source: cis-ocp:1.2.18
+  target: T1685
   relation: intersects
 - source: cis-ocp:1.2.19
-  target: T1543
+  target: T1070
+  relation: intersects
+- source: cis-ocp:1.2.19
+  target: T1685
   relation: intersects
 - source: cis-ocp:1.2.20
-  target: T1543
+  target: T1070
+  relation: intersects
+- source: cis-ocp:1.2.20
+  target: T1685
   relation: intersects
 - source: cis-ocp:1.2.21
-  target: T1543
+  target: T1070
+  relation: intersects
+- source: cis-ocp:1.2.21
+  target: T1685
   relation: intersects
 - source: cis-ocp:1.2.22
   target: T1499
@@ -223,13 +205,13 @@
   target: T1552
   relation: intersects
 - source: cis-ocp:1.2.31
-  target: T1106
+  target: T1059.013
   relation: intersects
 - source: cis-ocp:1.3.1
   target: T1078
   relation: intersects
 - source: cis-ocp:1.3.1
-  target: T1548
+  target: T1068
   relation: intersects
 - source: cis-ocp:1.3.2
   target: T1078
@@ -244,7 +226,7 @@
   target: T1609
   relation: intersects
 - source: cis-ocp:1.4.2
-  target: T1106
+  target: T1059.013
   relation: intersects
 - source: cis-ocp:2.1
   target: T1552
@@ -274,70 +256,58 @@
   target: T1098
   relation: intersects
 - source: cis-ocp:3.2.1
-  target: T1543
+  target: T1070
+  relation: intersects
+- source: cis-ocp:3.2.1
+  target: T1685
   relation: intersects
 - source: cis-ocp:3.2.2
+  target: T1070
+  relation: intersects
+- source: cis-ocp:3.2.2
+  target: T1685
+  relation: intersects
+- source: cis-ocp:4.1.1
+  target: T1613
+  relation: intersects
+- source: cis-ocp:4.1.1
   target: T1543
   relation: intersects
-- source: cis-ocp:4.1.1
-  target: T1083
-  relation: intersects
-- source: cis-ocp:4.1.1
-  target: T1222
+- source: cis-ocp:4.1.2
+  target: T1613
   relation: intersects
 - source: cis-ocp:4.1.2
-  target: T1083
-  relation: intersects
-- source: cis-ocp:4.1.2
-  target: T1222
+  target: T1543
   relation: intersects
 - source: cis-ocp:4.1.3
-  target: T1083
-  relation: intersects
-- source: cis-ocp:4.1.3
-  target: T1222
+  target: T1552.001
   relation: intersects
 - source: cis-ocp:4.1.4
-  target: T1083
-  relation: intersects
-- source: cis-ocp:4.1.4
-  target: T1222
+  target: T1552.001
   relation: intersects
 - source: cis-ocp:4.1.5
-  target: T1083
-  relation: intersects
-- source: cis-ocp:4.1.5
-  target: T1222
+  target: T1552.001
   relation: intersects
 - source: cis-ocp:4.1.6
-  target: T1083
-  relation: intersects
-- source: cis-ocp:4.1.6
-  target: T1222
+  target: T1552.001
   relation: intersects
 - source: cis-ocp:4.1.7
-  target: T1083
-  relation: intersects
-- source: cis-ocp:4.1.7
-  target: T1222
+  target: T1552.001
   relation: intersects
 - source: cis-ocp:4.1.8
-  target: T1083
-  relation: intersects
-- source: cis-ocp:4.1.8
-  target: T1222
+  target: T1552.001
   relation: intersects
 - source: cis-ocp:4.1.9
-  target: T1083
+  target: T1613
   relation: intersects
 - source: cis-ocp:4.1.9
-  target: T1222
+  target: T1543
   relation: intersects
 - source: cis-ocp:4.1.10
-  target: T1083
+  target: T1613
   relation: intersects
 - source: cis-ocp:4.1.10
-  target: T1222
+  target: T1543
   relation: intersects
 - source: cis-ocp:4.2.1
   target: T1499
@@ -364,7 +334,10 @@
   target: T1046
   relation: intersects
 - source: cis-ocp:4.2.8
-  target: T1543
+  target: T1070
+  relation: intersects
+- source: cis-ocp:4.2.8
+  target: T1685
   relation: intersects
 - source: cis-ocp:4.2.9
   target: T1552
@@ -381,65 +354,59 @@
 - source: cis-ocp:5.1.1
   target: T1078
   relation: intersects
-- source: cis-ocp:5.1.1
-  target: T1078.002
-  relation: intersects
 - source: cis-ocp:5.1.2
   target: T1552
   relation: intersects
 - source: cis-ocp:5.1.3
   target: T1078
   relation: intersects
-- source: cis-ocp:5.1.3
-  target: T1078.002
-  relation: intersects
 - source: cis-ocp:5.1.4
   target: T1078
-  relation: intersects
-- source: cis-ocp:5.1.4
-  target: T1078.002
   relation: intersects
 - source: cis-ocp:5.1.5
   target: T1552
   relation: intersects
 - source: cis-ocp:5.1.6
-  target: T1528
-  relation: intersects
-- source: cis-ocp:5.1.6
-  target: T1555
+  target: T1552.007
   relation: intersects
 - source: cis-ocp:5.2.1
   target: T1611
   relation: intersects
 - source: cis-ocp:5.2.2
-  target: T1078
-  relation: intersects
-- source: cis-ocp:5.2.2
-  target: T1078.002
+  target: T1611
   relation: intersects
 - source: cis-ocp:5.2.3
-  target: T1078
-  relation: intersects
-- source: cis-ocp:5.2.3
-  target: T1078.002
+  target: T1611
   relation: intersects
 - source: cis-ocp:5.2.4
-  target: T1098
+  target: T1611
+  relation: intersects
+- source: cis-ocp:5.2.4
+  target: T1068
   relation: intersects
 - source: cis-ocp:5.2.5
   target: T1611
   relation: intersects
 - source: cis-ocp:5.2.6
-  target: T1098
+  target: T1611
+  relation: intersects
+- source: cis-ocp:5.2.6
+  target: T1068
   relation: intersects
 - source: cis-ocp:5.2.7
   target: T1068
   relation: intersects
 - source: cis-ocp:5.2.8
-  target: T1204
+  target: T1611
+  relation: intersects
+- source: cis-ocp:5.2.8
+  target: T1068
   relation: intersects
 - source: cis-ocp:5.2.9
-  target: T1204
+  target: T1611
+  relation: intersects
+- source: cis-ocp:5.2.9
+  target: T1068
   relation: intersects
 - source: cis-ocp:5.2.10
   target: T1078
@@ -457,13 +424,13 @@
   target: T1552
   relation: intersects
 - source: cis-ocp:5.5.1
-  target: T1133
+  target: T1204.003
   relation: intersects
 - source: cis-ocp:5.5.1
-  target: T1195
+  target: T1525
   relation: intersects
 - source: cis-ocp:5.7.1
-  target: T1106
+  target: T1059.013
   relation: intersects
 - source: cis-ocp:5.7.1
   target: T1609
@@ -472,11 +439,11 @@
   target: T1611
   relation: intersects
 - source: cis-ocp:5.7.3
-  target: T1556
-  relation: intersects
-- source: cis-ocp:5.7.3
   target: T1611
   relation: intersects
+- source: cis-ocp:5.7.3
+  target: T1068
+  relation: intersects
 - source: cis-ocp:5.7.4
-  target: T1578
+  target: T1610
   relation: intersects

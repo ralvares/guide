@@ -22,9 +22,9 @@ they_will_ask:
     answer: >-
       OpenShift 4.22+ and 5.0 already negotiate NIST FIPS 203 hybrid post-quantum TLS 1.3 key exchange
       (X25519MLKEM768) by default on non-FIPS clusters whenever both peers support it (covering key exchange only,
-      not ML-DSA certificates, and excluded when strict FIPS mode is enabled). Optional RHTPA 3.2 adds a built-in
-      PQC cryptography assessment across SBOMs, and optional RHTAS 1.5 delivers Go-based, PQC-ready tufcli
-      foundations.
+      not ML-DSA certificates, and excluded when strict FIPS mode is enabled). Optional Red Hat Trusted Profile
+      Analyzer (RHTPA) 3.2 adds a built-in PQC cryptography assessment across SBOMs, and optional Red Hat Trusted
+      Artifact Signer (RHTAS) 1.5 delivers Go-based, PQC-ready tufcli foundations.
   - ask: "Do we need to change anything on OpenShift?"
     answer: >-
       On non-FIPS OpenShift 4.22+ and 5.0 clusters, TLS 1.3 hybrid key exchange works automatically with supporting
@@ -34,16 +34,19 @@ they_will_ask:
   - ask: "Where do we even start?"
     answer: >-
       Start with discovery and crypto-agility rather than emergency rewrites: classify long-lived sensitive data at
-      risk of harvest-now, decrypt-later capture, build a cryptographic bill of materials (CBOM) using optional RHTPA
-      3.2 SBOM crypto assessment alongside application and database audits, and automate certificate rotation with
-      included cert-manager Operator so future algorithm migrations stay routine.
+      risk of harvest-now, decrypt-later capture, build a cryptographic bill of materials (CBOM) using optional Red
+      Hat Trusted Profile Analyzer (RHTPA) 3.2 SBOM crypto assessment alongside application and database audits, and
+      automate certificate rotation with included cert-manager Operator so future algorithm migrations stay routine.
 answer_with:
   questions:
     - data-protection-and-confidential-computing/are-we-ready-for-post-quantum
   capabilities:
     - post-quantum-key-exchange
     - crypto-agility
+    - tls-policy
     - crypto-inventory
+    - sbom-management
+    - signing-and-provenance
 audiences:
   ciso: RSA was not broken and NIST post-quantum standards stand. Non-FIPS OpenShift 4.22+ / 5.0 clusters
     already protect TLS 1.3 traffic with hybrid post-quantum key exchange by default when peers support it

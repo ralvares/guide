@@ -1,6 +1,9 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Dedicated MachineSets, taints and tolerations
-summary: Isolates regulated workloads (such as PCI CDE) onto dedicated compute node pools to shrink audit scope.
+summary: >-
+  Isolates regulated workloads onto dedicated compute node pools via MachineSets, taints, and tolerations to
+  separate host kernels (shared etcd, control-plane APIs, and cluster operators remain in connected-to audit
+  scope unless paired with Hosted Control Planes or dedicated clusters validated by an auditor).
 stages:
   - platform
 maturity: ga

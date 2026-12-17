@@ -2,6 +2,7 @@
 title: Verify enterprise IdP federation and short-lived cloud STS credentials
 capabilities:
   - federated-authentication
+  - sovereign-identity-brokering
   - cloud-credential-hygiene
 audiences:
   - security-architect
@@ -18,6 +19,7 @@ steps:
       Confirm cluster logins federate directly to your corporate identity provider rather than local static accounts,
       and verify the bootstrap kubeadmin secret has been removed after setup.
     do: |
+      oc get authentication cluster -o jsonpath='{.spec.type}'; echo ""
       oc get oauth cluster -o jsonpath='{.spec.identityProviders[*].name}'; echo ""
       oc get oauth cluster -o jsonpath='{.spec.identityProviders[*].type}'; echo ""
       oc get secret kubeadmin -n kube-system || echo "kubeadmin secret removed as recommended"

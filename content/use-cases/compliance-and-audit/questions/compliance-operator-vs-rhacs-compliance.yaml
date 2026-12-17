@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: What is the difference between the included Compliance Operator and optional Red Hat Advanced Cluster Security (RHACS) compliance scanning?
+answer: >-
+  They cover complementary layers without duplicating effort. The **included OpenShift Compliance Operator** (no
+  extra SKU once installed and scheduled) scans cluster platform settings and Red Hat Enterprise Linux CoreOS (RHCOS) host nodes against official
+  SCAP/OpenSCAP profiles (CIS OpenShift, NIST 800-53 Moderate/High, PCI DSS 4.0/4.0.1, DISA STIG, NERC CIP, BSI
+  IT-Grundschutz, Essential Eight) and can apply declarative remediations. Optional **Red Hat Advanced Cluster
+  Security (RHACS)** builds on top to scan workload-level compliance across deployments, images, and multi-cluster
+  fleets (including non-OpenShift EKS/AKS/GKE clusters) and export scheduled PDF/CSV compliance reports.
+capabilities:
+  - benchmark-scanning
+  - workload-compliance-scanning
+intent: comparison
+why_they_ask: >-
+  Teams often wonder whether platform-level benchmark scanning and workload-level compliance scanning overlap, or
+  whether they need both to cover host nodes, cluster settings, and running applications without paying for
+  duplicate tooling.
+say_it_like_this: >-
+  They cover two different layers without overlap: OpenShift's included Compliance Operator checks the platform
+  and host nodes, while optional Red Hat Advanced Cluster Security (RHACS) checks workloads and fleet audit
+  reports.
+variants:
+  - compliance operator vs rhacs compliance
+  - do we need both compliance operator and acs
+difficulty: basic
+owner: ralvares
+status: draft

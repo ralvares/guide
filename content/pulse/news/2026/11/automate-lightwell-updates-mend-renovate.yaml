@@ -63,7 +63,8 @@ topics:
 audiences:
   developer: >-
     Drop the Red Hat Lightwell Mend Renovate preset into your repo so Renovate understands .rhlw-* suffixes
-    and opens clean PRs automatically, while RHDA catches risky dependencies right inside VS Code or IntelliJ.
+    and opens clean PRs automatically, while Red Hat Dependency Analytics (RHDA) catches risky dependencies right
+    inside VS Code or IntelliJ.
   ciso: >-
     Automating optional Red Hat Lightwell patch pull requests with open-source Mend Renovate (third-party) removes
     the manual ticket bottleneck between a CVE disclosure and a signed, tested OpenShift deployment — measurably

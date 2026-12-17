@@ -17,6 +17,9 @@ outcomes:
   metric: Mean time to detect active runtime compromise in containers.
   effort: Ships with curated default runtime policies tuned per environment.
   money: Container-native runtime detection without brittle signature sprawl.
+gaps:
+  - virtual-patching
+  - full-packet-memory-forensics
 mitigates:
   - T1496
   - T1059
@@ -33,8 +36,8 @@ solution_layers:
     Tune default runtime policies in inform mode per environment, define severity-based SOC escalation paths,
     and review alert fidelity regularly with platform teams.
   platform: >-
-    OpenShift non-root SCCs and read-only root filesystems reduce runtime noise so true container anomalies
-    stand out clearly.
+    Built-in OpenShift restricted-v2 non-root SCCs and opt-in readOnlyRootFilesystem containers reduce runtime
+    noise so true container anomalies stand out clearly.
   products: >-
-    RHACS monitors container processes and network activity continuously via eBPF against curated out-of-the-box
+    Red Hat Advanced Cluster Security (RHACS) monitors container processes and network activity continuously via eBPF against curated out-of-the-box
     runtime policies for shells, cryptominers, and suspicious tool execution.

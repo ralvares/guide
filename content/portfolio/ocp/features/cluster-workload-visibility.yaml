@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Built-in cluster workload, image and route visibility
+summary: >-
+  Exposes live per-cluster inventory of running pods, deployments, container images, SCC assignments, and
+  external Routes directly via the OpenShift Web Console and Kubernetes APIs with no extra SKU.
+stages:
+  - runtime
+  - platform
+maturity: ga
+since: "4.0"
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
+owner: ralvares
+status: draft

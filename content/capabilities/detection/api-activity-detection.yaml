@@ -5,6 +5,7 @@ concept: >-
   modifications via runtime policies and Kubernetes API audit logs.
 features:
   - ocp/api-audit-logs
+  - openshift-logging/log-forwarding
   - rhacs/runtime-policies
 hubs:
   - hub: runtime-threat-detection
@@ -16,13 +17,13 @@ hubs:
   - hub: audit-and-logging
     coverage: partial
     coverage_note: >-
-      Covered: Kubernetes API audit trail capture and alerting for interactive exec, secret access, and RBAC
-      mutations. Still needed: off-cluster mTLS log forwarding, immutable WORM SIEM retention, and eBPF network
-      flow correlation.
+      Covered: Kubernetes API audit trail capture, opt-in OpenShift Logging mTLS SIEM forwarding, and Red Hat Advanced Cluster Security (RHACS)
+      alerting for interactive exec, secret access, and RBAC mutations. Still needed: immutable WORM SIEM
+      retention, non-cluster log sources, and eBPF network flow correlation.
 outcomes:
   risk: Catches insider misuse and post-compromise credential theft or privilege escalation immediately.
   metric: 100% visibility into production exec, debug-node and RBAC mutation events.
-  effort: Out-of-the-box optional RHACS audit-log policies paired with OpenShift's built-in API audit policy.
+  effort: Out-of-the-box optional Red Hat Advanced Cluster Security (RHACS) audit-log policies paired with OpenShift's built-in API audit policy.
   money: Reuses native Kubernetes audit telemetry.
 mitigates:
   - T1609
@@ -38,8 +39,9 @@ solution_layers:
     Treat interactive production shell access (exec, debug-node, port-forward) as break-glass only with ticket
     justification and SOC review.
   platform: >-
-    OpenShift API Audit Log Policy records every control-plane call, exec session, secret read, and RBAC
-    change natively without extra agents.
+    Built-in OpenShift API Audit Log Policy records every control-plane call, exec session, secret read, and
+    RBAC change locally, while the opt-in included OpenShift Logging Operator (ClusterLogForwarder) forwards
+    those audit trails over mTLS to your external SIEM.
   products: >-
-    RHACS evaluates Kubernetes audit events in real time against built-in runtime policies to alert on
+    Red Hat Advanced Cluster Security (RHACS) evaluates Kubernetes audit events in real time against built-in runtime policies to alert on
     unauthorized exec, port-forward, or privilege changes.

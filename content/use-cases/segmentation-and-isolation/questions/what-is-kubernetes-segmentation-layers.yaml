@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: What are the layers of network segmentation on OpenShift in plain English?
+answer: >-
+  OpenShift provides three progressive, built-in segmentation layers (all included at no extra SKU once configured):
+  (1) **Cluster-wide & namespace east-west policies** — built-in `AdminNetworkPolicy` sets non-overridable platform
+  guardrails, developer `NetworkPolicy` controls pod-to-pod traffic per namespace, and `BaselineAdminNetworkPolicy`
+  enforces a default-deny floor; (2) **Outbound egress controls** — opt-in `EgressFirewall` (L3/L4 CIDR and DNS
+  names, not L7/URL filtering) restricts destinations while `EgressIP` assigns deterministic source IPs for
+  corporate perimeter firewalls; and (3) **Hard L2/L3 multi-tenancy** — User-Defined Networks (UDN) and VLAN
+  attachments isolate both container and OpenShift Virtualization VM networks, with Hosted Control Planes or
+  dedicated clusters available when hard control-plane separation is required.
+capabilities:
+  - cluster-wide-network-guardrails
+  - egress-control
+  - network-multi-tenancy
+intent: what-is-it
+why_they_ask: >-
+  Teams moving from traditional VLANs and perimeter firewalls to container platforms often struggle to see
+  how cluster-wide guardrails, namespace traffic rules, outbound filtering, and isolated virtual networks fit together.
+say_it_like_this: >-
+  Picture three built-in rings: cluster and namespace policies govern internal pod traffic, egress
+  rules and static IPs control outbound calls, and isolated virtual networks separate tenants across
+  containers and VMs.
+variants:
+  - explain openshift network segmentation options simply
+  - difference between networkpolicy adminnetworkpolicy egressfirewall udn
+difficulty: basic
+owner: ralvares
+status: draft

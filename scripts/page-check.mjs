@@ -163,11 +163,9 @@ async function runPageChecks() {
     await cleanPage.locator('#seg-fsi button').click();
     await cleanPage.locator('#track-vulnerability-management').click();
     await cleanPage.waitForFunction(() => document.body.innerText.includes('FSI regulators'), null, { timeout: 10000 });
-    // Switch to 3. Customer Q&A tab, expand question, open filter drawer, and toggle CISO framing
+    // Switch to 3. Customer Q&A tab, expand question, and toggle CISO framing directly inline (zero nested tabs)
     await cleanPage.getByRole('tab', { name: /Customer Q&A/ }).click();
     await cleanPage.locator('#q-toggle-what-to-fix-first').click();
-    await cleanPage.getByRole('tab', { name: 'For your audience' }).click();
-    await cleanPage.locator('#btn-toggle-qa-filters').click();
     await cleanPage.locator('#aud-ciso').click();
     await cleanPage.waitForFunction(
       () => document.body.innerText.includes('short, ranked risk queue'),
@@ -177,7 +175,7 @@ async function runPageChecks() {
     // Toggle CISO off
     await cleanPage.locator('#aud-ciso').click();
     await cleanPage.waitForFunction(
-      () => document.body.innerText.includes('Select one or more audiences above'),
+      () => !document.body.innerText.includes('Tailored for your audience: CISO'),
       null,
       { timeout: 10000 },
     );

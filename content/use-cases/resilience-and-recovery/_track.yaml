@@ -21,13 +21,18 @@ featured_for:
 gaps:
   - air-gapped-backup-storage
 labs:
+  - oadp-etcd-disaster-recovery
   - quotas-and-limits
   - vpa-and-quotas-availability
 segment_notes:
   fsi: >-
     EU DORA and SAMA mandate documented, periodically tested operational
-    resilience and recovery drills — show GitOps history + OADP restore tests.
+    resilience and recovery drills — show GitOps history + OpenShift API for Data Protection (OADP) restore tests.
   healthcare: Ransomware recovery speed directly protects patient care continuity.
+  energy-and-utilities: >-
+    Grid and plant operators under NIS2 and NERC CIP require isolated off-cluster
+    etcd snapshots, immutable backup storage, and repeatable rebuild drills that
+    work even in air-gapped environments.
 story:
   headline: Replace a compromised cluster cleanly from Git and verified backups
     instead of trying to scrub it.
@@ -36,14 +41,15 @@ story:
   if_nothing_changes: A ransomware event or datacenter outage causes prolonged
     downtime and regulatory penalties.
   after: >-
-    Built-in OpenShift recovery controls — OpenShift GitOps for clean cluster
-    rebuilds, OpenShift API for Data Protection (OADP) for application backups,
-    native control-plane snapshots, and built-in image signature checks —
+    Built-in OpenShift controls (native etcd control-plane snapshots and opt-in
+    ClusterImagePolicy signature checks) paired with opt-in included operators
+    once installed and configured (OpenShift GitOps for clean cluster rebuilds
+    and OpenShift API for Data Protection [OADP] for application and PV backups)
     deliver repeatable recovery with no extra license. Optional add-ons extend
     this independently when needed: Red Hat Advanced Cluster Management (RHACM)
     for multi-site failover, Red Hat Trusted Artifact Signer (RHTAS) for
-    keyless signing, and Red Hat Advanced Cluster Security (RHACS) for
-    deploy-time policy enforcement.
+    keyless signing, and Red Hat Conforma for automated release policy
+    verification.
 discovery:
   - ask: If ransomware wiped a primary cluster or data center tonight, how long
       would it take to rebuild clean clusters and verify every redeployed
@@ -78,30 +84,32 @@ objections:
       - developer
       - it-director
     reply: Kubernetes restarts crashed pods, not deleted databases or corrupted etcd
-      state. OpenShift includes OADP (Velero-based backup/restore) and OpenShift
-      GitOps at no extra SKU to recover both persistent data and cluster
-      configuration cleanly.
+      state. OpenShift includes OpenShift API for Data Protection (OADP) for
+      Velero-based backup and restore plus OpenShift GitOps at no extra SKU to
+      recover both persistent data and cluster configuration cleanly.
   - they_say: We already use Veeam / Portworx / Rubrik for enterprise backups — does
       OpenShift force us to replace it?
     audiences:
       - it-director
       - platform-engineer
     reply: No — keep your enterprise backup platform if you already standardize on
-      it. OpenShift OADP (included) is there when you want native, Red
-      Hat-supported backup/restore, and OpenShift GitOps pairs cleanly with any
-      backup vendor.
+      it. Included OpenShift API for Data Protection (OADP) is there when you
+      want native, Red Hat-supported backup and restore, and OpenShift GitOps
+      pairs cleanly with any backup vendor.
   - they_say: How does OpenShift stop ransomware from encrypting our backups too?
     audiences:
       - ciso
       - risk-compliance
     reply: >-
-      Be honest: immutable WORM object-lock storage and air-gapped off-site
-      backup vaults belong to your storage and architecture layer. Included
-      OpenShift controls — built-in etcd snapshots, OADP writing encrypted
-      backups into your immutable object-lock target, OpenShift GitOps, and
-      native ClusterImagePolicy signature checks — handle clean rebuilds,
-      while optional RHTAS, RHACS, and RHACM extend signing, deploy-time gating,
-      and multi-site orchestration.
+      Immutable WORM object-lock storage and air-gapped off-site backup vaults
+      belong to your storage and architecture layer — cluster software cannot
+      replace physical or WORM backup isolation. Included OpenShift controls —
+      built-in etcd snapshots, OpenShift API for Data Protection (OADP) writing
+      encrypted backups into your immutable object-lock target, OpenShift GitOps, and native
+      ClusterImagePolicy signature checks — handle clean rebuilds, while
+      optional Red Hat Trusted Artifact Signer (RHTAS), Red Hat Conforma, and
+      Red Hat Advanced Cluster Management (RHACM) extend signing, release
+      policy verification, and multi-site orchestration.
   - they_say: Availability feels like an operations topic — why is it in a security
       review?
     audiences:
@@ -118,9 +126,13 @@ owner: ralvares
 status: draft
 question_order:
   - how-fast-rebuild
+  - what-is-declarative-recovery
+  - etcd-vs-oadp-vs-gitops
   - backup-restore-apps-data
   - protect-control-plane-state
   - know-redeployed-images-clean
+  - roll-out-dr-drills-safely
   - prove-resilience-regulator
   - stop-noisy-neighbor-resource-starvation
+  - resilience-limits-immutable-storage
 category: sovereignty-resilience-ai

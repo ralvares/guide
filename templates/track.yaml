@@ -5,6 +5,7 @@ quote: "" # required: customer sentence shown on the track tile
 primer: | # required: 1-3 short paragraphs, plain language, no product names
   ""
 order: 1 # required: default order on the Tracks page
+category: see-and-prevent # see-and-prevent | protect-and-isolate | detect-and-govern | sovereignty-resilience-ai
 # featured_for: [] # optional: segment IDs (never cross-industry)
 # question_order: [] # optional: question file slugs in this track
 # gaps: [] # optional: track-level gap IDs
@@ -19,4 +20,4 @@ order: 1 # required: default order on the Tracks page
 #   after: ""
 owner: "" # required: GitHub handle
 status: draft # required: draft | reviewed
-# reviewed: 2026-01-01 # required when status is reviewed
+# reviewed: '2026-01-01' # required when status is reviewed

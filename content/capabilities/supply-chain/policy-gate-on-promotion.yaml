@@ -4,6 +4,7 @@ concept: >-
   Evaluate signed artifacts, attestations and SLSA-aligned OPA/Rego release policies before promoting builds
   across environments.
 features:
+  - openshift-pipelines/tekton-chains
   - conforma/supply-chain-policy-gate
 hubs:
   - hub: supply-chain-integrity
@@ -25,13 +26,15 @@ tags:
   - compliance
 owner: ralvares
 status: draft
-delivery_mode: product
+delivery_mode: hybrid
 solution_layers:
   process: >-
     Define objective release-readiness rules (signature present, SBOM attached, critical CVE threshold met)
     and enforce them consistently across every production promotion pipeline.
+  platform: >-
+    Once installed and configured with Tekton Chains and signing keys or Red Hat Trusted Artifact Signer (RHTAS), opt-in included OpenShift
+    Pipelines captures signed SLSA build provenance attestations inside CI pipelines for downstream policy
+    evaluation.
   products: >-
-    Red Hat Conforma 0.7 (Red Hat Advanced Developer Suite — Software Supply Chain 1.9) evaluates artifact
-    signatures, Tekton Chains and in-toto SBOM attestations, and centralized OPA/Rego release policies
-    automatically during CI/CD promotion. Note: RHADS-SSC 1.9 does not support air-gapped environments or
-    OpenShift FIPS mode.
+    Red Hat Conforma 0.7 evaluates artifact signatures, Tekton Chains and in-toto SBOM attestations, and
+    centralized OPA/Rego release policies automatically during CI/CD promotion.

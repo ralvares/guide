@@ -6,4 +6,4 @@ summary: "" # required: 2-3 sentences
 # capabilities: [] # optional: capability IDs
 owner: "" # required: GitHub handle
 status: draft # required: draft | reviewed
-# reviewed: 2026-01-01 # required when status is reviewed
+# reviewed: '2026-01-01' # required when status is reviewed

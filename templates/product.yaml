@@ -1,7 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/product.schema.json
 # Place under: content/portfolio/<product>/_product.yaml
 name: "" # required: full product name
-short: "" # required: short label used on chips and tables
+short: "" # required: short label used on chips and tables (e.g. RHACS, RHACM, RHTPA, RHTAS)
+tier: add-on-product # core-platform | included-operator | add-on-product | partner-ecosystem
 summary: "" # required: 1-2 plain sentences
 # upstream: [] # optional: upstream open source projects
 docs: "https://docs.redhat.com/" # required: official product documentation home
@@ -12,4 +13,4 @@ docs: "https://docs.redhat.com/" # required: official product documentation home
 #   notes: ""
 owner: "" # required: GitHub handle
 status: draft # required: draft | reviewed
-# reviewed: 2026-01-01 # required when status is reviewed
+# reviewed: '2026-01-01' # required when status is reviewed

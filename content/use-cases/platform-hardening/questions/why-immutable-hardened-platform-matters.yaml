@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Why does a hardened-by-default immutable platform matter more than post-install hardening scripts?
+answer: >-
+  Hand-tuned Ansible or shell hardening scripts drift the moment an engineer SSHs into a node to fix an incident,
+  and permissive upstream Kubernetes defaults allow root containers and host mounts until every team remembers to
+  opt into guardrails. OpenShift ships **immutable Red Hat Enterprise Linux CoreOS (RHCOS)** (read-only `/usr`
+  updated atomically through managed update channels via the Machine Config Operator, declaratively managed `/etc`,
+  and writable local persistent `/var`) and enforces non-root **`restricted-v2` SCCs** alongside synced
+  **Pod Security Admission** guardrails (`warn`/`audit` by default; `enforce=restricted` opt-in per namespace)
+  out of the box — closing entire classes of container-escape and host-drift
+  paths before the first workload ever deploys, at zero extra license.
+capabilities:
+  - immutable-managed-os
+  - workload-privilege-guardrails
+intent: why-it-matters
+why_they_ask: >-
+  IT leaders comparing DIY upstream Kubernetes on general-purpose Linux VMs against an immutable, hardened
+  container platform want to understand the real security and labor difference of secure-by-default architecture.
+say_it_like_this: >-
+  Hardening scripts drift the first time someone tweaks a server at 2 a.m. OpenShift starts with a
+  sealed host OS and non-root container guardrails on from minute one, making security the default
+  instead of a side project.
+variants:
+  - immutable rhcos vs manual linux hardening scripts
+  - why openshift secure defaults beat diy kubernetes
+difficulty: basic
+owner: ralvares
+status: draft

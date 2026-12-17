@@ -1,10 +1,10 @@
 # source: https://github.com/stolostron/rhacm-docs.git (5.0_prod)
 # source_version: 5.0 release notes
-# imported: 2026-12-16
+# imported: 2026-12-17
 # license: Apache-2.0 (Red Hat Documentation)
-# checksum: sha256:059c8ff19157d99454beebb70a732a0127c34753af51fdb531827bb9bb6bba3f
+# checksum: sha256:1282423a84275e63cf953e225333fcbbc932b6131ab0d35cc8a8a0a1d85be6a8
 - id: release_notes/acm_add_on_stuck_update
-  title: The kubevirt-hyperconverged add-on is stuck in in progress during update
+  title: The kubevirt-hyperconverged add-on is stuck in progress during update
   headings: []
   summary: "To resolve the issue, complete the following steps:"
   tech_preview: false
@@ -27,21 +27,21 @@
 - id: release_notes/acm_alert_forward_upgrade_fails
   title: Manually configured alert forwarding fails after upgrade
   headings: []
-  summary: From Red Hat Advanced Cluster Management , alert forwarding is expected to go through the observatorium-api
+  summary: From Red Hat Advanced Cluster Management 5.0, alert forwarding is expected to go through the observatorium-api
     route instead of the dedicated Alertmanager route on the hub cluster. This change ensures that all Alertmanager
     replicas receive the correct state. If your manual configura
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/acm_alert_forward_upgrade_fails
 - id: release_notes/acm_ansible_automation_operator_access
-  title: operator access outside of a proxy
+  title: RHACM operator access outside of a proxy
   headings: []
-  summary: operator access outside of a proxy
+  summary: RHACM operator access outside of a proxy
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/acm_ansible_automation_operator_access
 - id: release_notes/acm_ansible_automation_platform_fail
-  title: job fail
+  title: Backup and restore job failure notes
   headings: []
-  summary: job fail
+  summary: Backup and restore job failure notes
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/acm_ansible_automation_platform_fail
 - id: release_notes/acm_app_channel_namespaces
@@ -85,9 +85,9 @@
 - id: release_notes/acm_application_tables
   title: Application console table limitations
   headings: []
-  summary: "- From the Applications table on the Overview page and the Subscriptions table on the Advanced configuration
+  summary: From the Applications table on the Overview page and the Subscriptions table on the Advanced configuration
     page, the Clusters column displays a count of clusters where application resources are deployed. Since applications
-    are defined by resources on the local cluster, the loca"
+    are defined by resources on the local cluster, the loca
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/acm_application_tables
 - id: release_notes/acm_appliedmanifestwork_not_removed
@@ -153,7 +153,7 @@
 - id: release_notes/acm_changes_not_automatic
   title: Changes to the multiclusteroperatorssubscription image do not take effect automatically
   headings: []
-  summary: If the image that is used by the subscription operator is overrided by changing the
+  summary: If the image that is used by the subscription operator is overridden by changing the
     multiclusteroperatorssubscription image in the multicluster-hub image manifest config map, the application-manager
     add-on on the managed clusters does not use the new image until the subscription
   tech_preview: false
@@ -289,8 +289,9 @@
 - id: release_notes/acm_known_issues_intro
   title: Known issues Red Hat Advanced Cluster Management
   headings: []
-  summary: "Important: Cluster lifecycle components and features are within the , which is a software operator that
-    enhances cluster fleet management. Release notes for -specific features are found in at Release notes for the ."
+  summary: "Important: Cluster lifecycle components and features are within the RHACM hub, which is a software operator
+    that enhances cluster fleet management. Release notes for multicluster engine-specific features are found in the
+    multicluster engine for Kubernetes release notes."
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/acm_known_issues_intro
 - id: release_notes/acm_kyverno_no_status
@@ -340,14 +341,15 @@
     - Governance
     - Support
     - Learn more about this release
-  summary: Red Hat Advanced Cluster Management version 5.0 is released with the version 5.0 for Cluster lifecycle
-    management. To learn about cluster management this release, see the Release notes for the .
+  summary: Red Hat Advanced Cluster Management version 5.0 is released with multicluster engine version 5.0 for Cluster
+    lifecycle management. To learn about cluster management in this release, see the multicluster engine for Kubernetes
+    release notes.
   tech_preview: true
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/acm_new
 - id: release_notes/acm_no_new_page_group_filter
   title: The standard group filter cannot pass to the new page
   headings: []
-  summary: This is also an issue for the Cluster Group Compliancy Overview.
+  summary: This is also an issue for the Cluster Group Compliance Overview.
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/acm_no_new_page_group_filter
 - id: release_notes/acm_object_bucket_subscription_admin
@@ -398,8 +400,9 @@
 - id: release_notes/acm_release_notes
   title: Release notes for Red Hat Advanced Cluster Management
   headings: []
-  summary: "Important: Cluster lifecycle components and features are within the , which is a software operator that
-    enhances cluster fleet management. Release notes for -specific features are found in at Release notes for the ."
+  summary: "Important: Cluster lifecycle components and features are within the RHACM hub, which is a software operator
+    that enhances cluster fleet management. Release notes for multicluster engine-specific features are found in the
+    multicluster engine for Kubernetes release notes."
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/acm_release_notes
 - id: release_notes/acm_restore_limitations
@@ -516,7 +519,7 @@
   title: Subscription operator does not create an SCC
   headings: []
   summary: Different deployments have different security context and different service accounts. The subscription operator
-    cannot create an SCC CR automatically.. Administrators control permissions for pods. A Security Context Constraints
+    cannot create an SCC CR automatically. Administrators control permissions for pods. A Security Context Constraints
     (SCC) CR is required to enable appropriate permissio
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/acm_subscription_no_scc
@@ -533,15 +536,15 @@
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/acm_uninstall_manual_remove_cr
 - id: release_notes/acm_updating_permission_errors
-  title: Updating to 1.17 causes permission errors
+  title: Updating Red Hat OpenShift GitOps to 1.17 causes permission errors
   headings: []
-  summary: Updating to 1.17 causes permission errors
+  summary: Updating Red Hat OpenShift GitOps to 1.17 causes permission errors
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/acm_updating_permission_errors
 - id: release_notes/acm_virt_ocp_version
-  title: Red Hat Advanced Cluster Management Virtualization requires 4.20.1 or later
+  title: Red Hat Advanced Cluster Management Virtualization requires OpenShift Container Platform 4.20.1 or later
   headings: []
-  summary: Red Hat Advanced Cluster Management Virtualization requires 4.20.1 or later
+  summary: Red Hat Advanced Cluster Management Virtualization requires OpenShift Container Platform 4.20.1 or later
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/acm_virt_ocp_version
 - id: release_notes/fips_readiness
@@ -565,8 +568,8 @@
 - id: release_notes/known_issues_cluster
   title: Cluster management known issues
   headings: []
-  summary: For Cluster management with the stand-alone known issues and limitations, see Cluster lifecycle known issues
-    and limitations in the documentation.
+  summary: For Cluster management with the stand-alone multicluster engine known issues and limitations, see Cluster
+    lifecycle known issues and limitations in the multicluster engine documentation.
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/release_notes/known_issues_cluster
 - id: release_notes/known_issues_console

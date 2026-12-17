@@ -3,15 +3,16 @@ text: How do we prove least-privilege access and quarterly privilege reviews to
   DORA, NIS2, or ISO 27001 auditors?
 answer: >-
   You can produce auditor proof cleanly by layer: built-in OpenShift API audit
-  logs prove exact user attribution and the included Compliance Operator (once
-  configured with a cluster-admin allow-list) checks privileged role bindings
-  automatically, while optional Red Hat Advanced Cluster Security (RHACS) adds
-  exportable cross-cluster RBAC reviews and real-time secret/exec alerts.
-  Quarterly human review sign-off and HR offboarding stay with your
-  organization's governance process.
+  logs prove exact user attribution (forwarded off-cluster to your immutable
+  SIEM via the opt-in included OpenShift Logging Operator) and the included
+  Compliance Operator (once configured with a cluster-admin allow-list) checks
+  privileged role bindings automatically, while optional Red Hat Advanced
+  Cluster Security (RHACS) adds exportable cross-cluster RBAC reviews and
+  real-time secret/exec alerts. Quarterly human review sign-off and HR
+  offboarding stay with your organization's governance process.
 capabilities:
   - privilege-review
-  - api-audit-policy
+  - custom-controls
   - api-activity-detection
 intent: compliance
 why_they_ask: >-
@@ -19,11 +20,9 @@ why_they_ask: >-
   reviewed on schedule, and tied to named individuals. Risk and IAM teams want automated technical evidence
   that reduces manual spreadsheet gathering every quarter.
 say_it_like_this: >-
-  OpenShift logs every admin action natively and the included Compliance Operator
-  (once configured with a cluster-admin allow-list) verifies privileged bindings
-  for DORA, NIS2, and ISO 27001 auditors — optional RHACS adds fleet-wide
-  privilege reports and live alerts, while quarterly human review sign-off and
-  HR offboarding stay with your governance process.
+  OpenShift logs every admin action by named user and can check privileged roles against an approved
+  list automatically, giving auditors recurring evidence while quarterly review sign-off stays with
+  your governance team.
 variants:
   - dora article 9 access control evidence
   - nis2 iso 27001 quarterly privilege review openshift
@@ -33,8 +32,8 @@ audiences:
   risk-compliance: >-
     Maps directly to DORA Art. 9 (access control & privilege management), NIS2
     Art. 21(2)(i), ISO 27001 A.5.15 / A.8.2, and PCI DSS 4.0.1 Req. 7–8 — lead
-    with built-in OpenShift API audit logs and included Compliance Operator
-    scan evidence, with optional RHACS adding exportable cross-cluster RBAC
-    reports.
+    with built-in OpenShift API audit logs shipped via opt-in included OpenShift
+    Logging and included Compliance Operator scan evidence, with optional Red Hat Advanced Cluster Security
+    (RHACS) adding exportable cross-cluster RBAC reports.
 owner: ralvares
 status: draft

@@ -8,8 +8,17 @@ summary: >-
 upstream:
   - Keycloak
 docs: https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/
+vex_match:
+  - "cpe:/a:redhat:build_keycloak:"
+  - "cpe:/a:redhat:red_hat_single_sign_on:"
 sku:
   offerings:
-    - Red Hat build of Keycloak (Red Hat Application Foundations)
+    - Red Hat Application Foundations
+    - Red Hat Runtimes
+    - Red Hat OpenShift Container Platform (excluded from OKE)
+  notes: >-
+    Not sold as a standalone SKU; entitled via Red Hat Application Foundations, Red Hat Runtimes, or full Red
+    Hat OpenShift Container Platform subscriptions (excluded from OpenShift Kubernetes Engine [OKE]; verify
+    deployment scope with your Red Hat account team). Requires a customer-managed external production database.
 owner: ralvares
 status: draft

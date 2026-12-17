@@ -82,16 +82,17 @@ function parseCsafVex(cveId, json) {
   }
 
   const grouped = new Map();
+  const statusRank = { known_affected: 0, under_investigation: 1, fixed: 2, known_not_affected: 3 };
   const statuses = ['known_affected', 'under_investigation', 'fixed', 'known_not_affected'];
 
   for (const st of statuses) {
     for (const pid of ps[st] || []) {
       const rel = relMap.get(pid);
       const base = baseProductMap.get(pid);
-      const name = rel?.parentName || base?.name || pid;
-      const cpe = rel?.parentCpe || base?.cpe || pid;
+      const name = (rel?.parentName || base?.name || pid).trim();
+      const cpe = (rel?.parentCpe || base?.cpe || pid).trim();
       const version = extractVexVersion(name, cpe);
-      const groupKey = `${name}||${cpe}||${st}`;
+      const groupKey = `${name}||${cpe}`;
 
       if (!grouped.has(groupKey)) {
         grouped.set(groupKey, {
@@ -105,6 +106,9 @@ function parseCsafVex(cveId, json) {
         });
       }
       const g = grouped.get(groupKey);
+      if (statusRank[st] < statusRank[g.status]) {
+        g.status = st;
+      }
       for (const adv of advByPid.get(pid) || []) g.advisories.add(adv);
       if (st === 'fixed' && rel?.componentName && g.fixed_versions.size < 3) {
         const shortComp = rel.componentName.replace(/@sha256:[a-f0-9]+.*/i, '');
@@ -116,7 +120,7 @@ function parseCsafVex(cveId, json) {
     }
   }
 
-  const products = [...grouped.values()]
+  const productsRaw = [...grouped.values()]
     .map((g) => ({
       name: g.name,
       cpe: g.cpe,
@@ -124,8 +128,27 @@ function parseCsafVex(cveId, json) {
       status: g.status,
       fixed_versions: [...g.fixed_versions].sort(),
       advisories: [...g.advisories].sort(),
-      ...(g.justification ? { justification: g.justification } : {}),
-    }))
+      ...(g.status === 'known_not_affected' && g.justification ? { justification: g.justification } : {}),
+    }));
+
+  // Disambiguate identical display names differentiated by ::elN streams (e.g. ::el8 vs ::el9)
+  // or distinct minor versions (e.g. RHEL 10.1 vs 10.2 sharing "(v. 10)").
+  const nameCounts = new Map();
+  for (const p of productsRaw) nameCounts.set(p.name, (nameCounts.get(p.name) ?? 0) + 1);
+  const products = productsRaw
+    .map((p) => {
+      if ((nameCounts.get(p.name) ?? 0) > 1) {
+        const elMatch = p.cpe.match(/::el(\d+)\b/i);
+        if (elMatch && !new RegExp(`RHEL\\s*${elMatch[1]}`, 'i').test(p.name)) {
+          return { ...p, name: `${p.name} (RHEL ${elMatch[1]})` };
+        }
+        if (p.version && !p.name.includes(p.version)) {
+          return { ...p, name: `${p.name} (${p.version})` };
+        }
+        return { ...p, name: `${p.name} [${p.cpe}]` };
+      }
+      return p;
+    })
     .sort((a, b) => a.name.localeCompare(b.name) || a.status.localeCompare(b.status));
 
   return {

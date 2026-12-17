@@ -9,23 +9,21 @@ answer: >-
   blocking external SaaS monitoring or APM forwarders, restrict outbound traffic with egress controls, route API
   and app logs via included OpenShift Logging to your in-country SIEM, and connect your local identity provider
   via OAuth/OIDC. Combined with those in-jurisdiction services and egress guardrails, optional self-hosted
-  add-ons like Red Hat build of Keycloak, private Quay, or an in-jurisdiction RHACM hub keep control-plane
-  metadata and operational traffic within your chosen border.
+  add-ons like Red Hat build of Keycloak keep identity and operational traffic within your chosen border (see the
+  Multi-cluster Governance track for in-jurisdiction fleet hubs and the air-gapped operations question for private
+  in-country Quay mirroring).
 capabilities:
   - sovereign-telemetry-and-logging
-  - api-audit-policy
-  - egress-control
-  - disconnected-airgapped-operations
+  - federated-authentication
+  - sovereign-identity-brokering
 intent: how-to-roll-out
 why_they_ask: >-
   Many organizations fail sovereignty audits not because of their app database, but because SaaS monitoring,
   logs or IdP tokens crossed borders.
 say_it_like_this: >-
-  Most sovereignty leaks happen in the plumbing -- SaaS monitoring, logs, and logins. Audit those integrations
-  first, then use OpenShift's built-in telemetry opt-out, built-in local OpenShift Cluster Monitoring (keeping
-  Prometheus metrics in-country and blocking external SaaS monitoring or APM forwarders), egress controls, local
-  OIDC, and included OpenShift Logging to your in-country SIEM -- with optional self-hosted Keycloak, Quay, or
-  RHACM staying local too.
+  Most sovereignty leaks happen in the plumbing -- SaaS monitoring, logs, and logins.
+  Audit those integrations first, turn off external telemetry, block outbound egress, and
+  keep monitoring, SIEM, and identity local.
 variants:
   - telemetry opt out OpenShift
   - keep logs and monitoring in country

@@ -22,10 +22,12 @@ hubs:
 outcomes:
   risk: >-
     Replaces static API keys and long-lived service tokens across SPIFFE/OIDC-capable microservices and AI
-    agents (legacy databases and external SaaS APIs still require Vault with ESO/CSI).
+    agents (legacy databases and external SaaS APIs still require an enterprise vault and secret-injection controls).
   metric: Share of workloads using short-lived attested SPIFFE identities.
   effort: Managed operator integrating with Service Mesh, cert-manager and Vault.
   money: Reduces static secret sprawl and credential-rotation outages across modern workloads.
+gaps:
+  - external-vault-hsm
 mitigates:
   - T1552
   - T1078

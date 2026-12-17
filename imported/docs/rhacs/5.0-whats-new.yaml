@@ -1,20 +1,20 @@
 # source: https://github.com/openshift/openshift-docs.git (rhacs-docs-5.0)
 # source_version: 5.0 release notes
-# imported: 2026-12-16
+# imported: 2026-12-17
 # license: Apache-2.0 (Red Hat Documentation)
-# checksum: sha256:12034e884725d6bb0432bfb8f7556a31b6a4de4822426ccec217ab78d1dac7e0
+# checksum: sha256:0feae9acb5c22cba8675b7e8d522121f6c2f1af94c658b80ba79c11ceeb6a102
 - id: release_notes/411-release-notes
-  title: RedHat Advanced Cluster Security for Kubernetes 4.11
+  title: Red Hat Advanced Cluster Security for Kubernetes 4.11
   headings: []
-  summary: OpenShift deploys into your infrastructure and integrates with your DevOps tools and workflows. This
-    integration provides better security and compliance, enabling DevOps and InfoSec teams to operationalize security.
+  summary: RHACS deploys into your infrastructure and integrates with your DevOps tools and workflows. This integration
+    provides better security and compliance, enabling DevOps and InfoSec teams to operationalize security.
   tech_preview: true
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/release_notes/411-release-notes
 - id: release_notes/50-release-notes
-  title: RedHat Advanced Cluster Security for Kubernetes 5.0
+  title: Red Hat Advanced Cluster Security for Kubernetes 5.0
   headings:
     - About release 5.0.1
-  summary: OpenShift deploys into your infrastructure and integrates with your DevOps tools and workflows. This
-    integration provides better security and compliance, enabling DevOps and InfoSec teams to operationalize security.
+  summary: RHACS deploys into your infrastructure and integrates with your DevOps tools and workflows. This integration
+    provides better security and compliance, enabling DevOps and InfoSec teams to operationalize security.
   tech_preview: true
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/html/release_notes/50-release-notes

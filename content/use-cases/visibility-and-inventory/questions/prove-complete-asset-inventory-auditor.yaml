@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do we prove an accurate, up-to-date cluster and software inventory to an auditor?
+answer: >-
+  Replace static quarterly spreadsheets with live, queryable evidence across three layers: (1) **Built-in OpenShift**
+  exports running pods, namespaces, and exact image digests per cluster via the Kubernetes API; (2) optional
+  **Red Hat Advanced Cluster Management (RHACM)** fleet search and **Red Hat Advanced Cluster Security (RHACS)** deployment/image inventory plus optional **Quay** produce cross-cluster
+  lists of every workload, running image digest, and authoritative registry repository; and (3) optional **Red Hat
+  Trusted Profile Analyzer (RHTPA)** indexes SPDX and CycloneDX SBOMs tied to live VEX advisories so you can prove
+  exact library contents for DORA Art. 8, NIS2, or EU CRA requests (while mapping business owners and non-cluster
+  assets in your enterprise CMDB).
+capabilities:
+  - workload-inventory
+  - image-inventory
+  - sbom-inventory
+intent: how-to-prove
+why_they_ask: >-
+  Auditors frequently reject hand-edited asset spreadsheets because container workloads and image tags change
+  every hour.
+say_it_like_this: >-
+  Replace stale quarterly spreadsheets with live, queryable evidence: cluster APIs list running
+  workloads and image digests, fleet tools roll up deployments across clusters, and indexed SBOMs show
+  every software package inside.
+variants:
+  - audit evidence for container asset and sbom inventory
+  - dora article 8 ict asset inventory openshift
+difficulty: basic
+owner: ralvares
+status: draft

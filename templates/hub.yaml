@@ -2,7 +2,8 @@
 # Place under: content/compliance/hubs/<hub>.yaml
 name: "" # required: common control name
 summary: "" # required: one sentence
+customer_responsibility: "" # required: plain-English boundary stating what stays on the customer or external tools
 nist_pivot: [RA-5] # required: NIST SP 800-53 Rev 5 control IDs
 owner: "" # required: GitHub handle
 status: draft # required: draft | reviewed
-# reviewed: 2026-01-01 # required when status is reviewed
+# reviewed: '2026-01-01' # required when status is reviewed

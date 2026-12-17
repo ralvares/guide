@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: What is the cleanest phased order to roll out workload, network, and SBOM visibility?
+answer: >-
+  Roll out visibility in three low-friction steps so teams see value in week one: (1) **Cluster baseline first** —
+  use built-in OpenShift workload/digest queries and install the opt-in included **Network Observability Operator
+  (NetObserv)** to map live eBPF east-west and external flows with zero app changes; (2) **Fleet & security layer**
+  — connect optional **Red Hat Advanced Cluster Management (RHACM)** for multi-cluster search and optional **Red Hat Advanced Cluster Security (RHACS)** for unified deployment, image, and
+  Network Graph visibility across clusters; and (3) **Software ingredients layer** — publish SPDX/CycloneDX SBOMs
+  from CI pipelines into optional **Red Hat Trusted Profile Analyzer (RHTPA)** so every production release is
+  searchable by library before the next zero-day drops.
+capabilities:
+  - workload-inventory
+  - network-flow-map
+  - sbom-inventory
+intent: how-to-roll-out
+why_they_ask: >-
+  Teams overwhelmed by visibility gaps want a practical rollout sequence that delivers quick wins without stalling
+  application delivery.
+say_it_like_this: >-
+  Start with built-in cluster workload inventory and live network flow visibility in week one. Add
+  cross-cluster fleet search and security posture mapping next, then index build-time SBOMs so library
+  lookups take seconds.
+variants:
+  - phased rollout for kubernetes visibility and sbom
+  - where to start with container asset inventory
+difficulty: basic
+owner: ralvares
+status: draft

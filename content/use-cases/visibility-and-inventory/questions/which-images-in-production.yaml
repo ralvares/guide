@@ -1,10 +1,12 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Which images are in production, and where do they come from?
 answer: >-
-  Optional Red Hat Advanced Cluster Security (RHACS) maps every live deployment across clusters to its exact
-  running container image digest and origin registry, while optional Red Hat Quay provides the authoritative
-  private and mirrored repository inventory so shadow registries and stale tags stand out immediately (to enforce
-  allowed registries and cryptographic image signatures, see the Software Supply Chain track).
+  Start with built-in OpenShift ImageStreams and Kubernetes API pod-image queries (`oc get pods`) to inspect
+  running image digests per cluster at no extra SKU. For fleet-wide tracking, optional Red Hat Advanced Cluster
+  Security (RHACS) maps every live deployment across clusters to its exact running container image digest and
+  origin registry, while optional Red Hat Quay provides the authoritative private and mirrored repository
+  inventory so shadow registries and stale tags stand out immediately (to enforce allowed registries and
+  cryptographic image signatures, see the Software Supply Chain track).
 capabilities:
   - image-inventory
 intent: how-it-works
@@ -12,10 +14,9 @@ why_they_ask: >-
   Mutable image tags and unapproved external registries make it hard to know exactly what code is running in
   production or whether a team bypassed approved build pipelines.
 say_it_like_this: >-
-  Optional Red Hat Advanced Cluster Security (RHACS) tracks every deployed image digest and origin across
-  clusters, while optional Red Hat Quay governs your authoritative private and mirrored image repositories so
-  shadow registries stand out immediately — see the Software Supply Chain track for enforcing registry allowlists
-  and image signatures.
+  Cluster APIs expose exact running image digests per cluster, fleet security inventory tracks every
+  deployed image and its origin across environments, and a private registry makes shadow image sources
+  stand out immediately.
 variants:
   - track container images in prod
   - find shadow registries

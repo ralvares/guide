@@ -34,7 +34,7 @@
   hub: vulnerability-management
   relation: intersects
   resolution: via-product
-  resolution_note: "Compliance Operator ocp4-nerc-cip, ocp4-nerc-cip-node, and rhcos4-nerc-cip check OpenShift/RHCOS logical port, API/node audit, SCC, and RBAC settings only. CIP-007-6 spans all five mandatory utility-owned requirements across BES Cyber Systems, EACMS, PACS, and PCAs: R1 physical ports (USB, unused NICs, BMC/iLO/iDRAC) and logical ports; R2 formal 35-day security patch evaluation and apply-or-mitigation plans across firmware, hypervisors, network gear, RHCOS, and containers; R3 malicious code prevention (including Transient Cyber Assets/USB; RHCOS immutability, restricted-v2 SCC, and RHACS require a documented utility technical rationale); R4 event monitoring, 90-day minimum log retention in external WORM/SIEM (local node logs rotate quickly), and mandatory documented human review at least every 15 calendar days; R5 removing default passwords (including manual kubeadmin deletion), restricting/justifying shared accounts, password rotation, and failed-login lockout in corporate IdP/PAM."
+  resolution_note: "Compliance Operator ocp4-nerc-cip, ocp4-nerc-cip-node, and rhcos4-nerc-cip check OpenShift/Red Hat Enterprise Linux CoreOS (RHCOS) logical port, API/node audit, SCC, and RBAC settings only. CIP-007-6 spans all five mandatory utility-owned requirements across BES Cyber Systems, EACMS, PACS, and PCAs: R1 physical ports (USB, unused NICs, BMC/iLO/iDRAC) and logical ports; R2 formal 35-day security patch evaluation and apply-or-mitigation plans across firmware, hypervisors, network gear, RHCOS, and containers; R3 malicious code prevention (including Transient Cyber Assets/USB; RHCOS immutability, restricted-v2 SCC, and Red Hat Advanced Cluster Security (RHACS) require a documented utility technical rationale); R4 event monitoring, 90-day minimum log retention in external WORM/SIEM (local node logs rotate quickly), and mandatory documented human review at least every 15 calendar days; R5 removing default passwords (including manual kubeadmin deletion), restricting/justifying shared accounts, password rotation, and failed-login lockout in corporate IdP/PAM."
 - key: "CIP-008-6"
   title: Cyber security incident response planning and E-ISAC/CISA reporting
   hub: runtime-threat-detection
@@ -46,13 +46,13 @@
   hub: resilience-and-recovery
   relation: intersects
   resolution: process
-  resolution_note: Formal BES recovery plans, paper drills, and offline storage governance are customer-owned, supported by etcd snapshots, OADP, and GitOps.
+  resolution_note: Formal BES recovery plans, paper drills, and offline storage governance are customer-owned, supported by etcd snapshots, OpenShift API for Data Protection (OADP), and GitOps.
 - key: "CIP-010-4"
   title: Configuration Change Management and Vulnerability Assessments
   hub: configuration-hardening
   relation: intersects
   resolution: via-product
-  resolution_note: "Compliance Operator ocp4-nerc-cip/rhcos4-nerc-cip and opt-in File Integrity Operator (AIDE) verify OpenShift API and RHCOS baseline/drift settings only. Utility-owned CIP-010-4 duties span R1 five-element baseline records (OS/firmware, software, logical ports, patches, updated within 30 calendar days plus pre-production change testing for High-Impact BES), R2 unauthorized baseline change monitoring every 35 calendar days for High-Impact, R3 15-month paper/active and 36-month active vulnerability assessments plus pre-deployment assessment, and R4 Transient Cyber Assets and Removable Media (entirely outside OpenShift)."
+  resolution_note: "Compliance Operator ocp4-nerc-cip/rhcos4-nerc-cip and opt-in File Integrity Operator (AIDE) verify OpenShift API and Red Hat Enterprise Linux CoreOS (RHCOS) baseline/drift settings only. Utility-owned CIP-010-4 duties span R1 five-element baseline records (OS/firmware, commercial/open-source software, custom software, logical network accessible ports, and applied security patches, updated within 30 calendar days plus pre-production change testing for High-Impact BES), R2 unauthorized baseline change monitoring every 35 calendar days for High-Impact, R3 15-month paper/active and 36-month active vulnerability assessments plus pre-deployment assessment, and R4 Transient Cyber Assets and Removable Media (entirely outside OpenShift)."
 - key: "CIP-011-3"
   title: BES Cyber System Information (BCSI) protection and disposal
   hub: secrets-and-cryptography
@@ -76,4 +76,4 @@
   hub: runtime-threat-detection
   relation: intersects
   resolution: process
-  resolution_note: "Applies to High-Impact BES and Medium-Impact BES with External Routable Connectivity (FERC-approved June 2025, effective September 2, 2025, mandatory October 1, 2028) covering R1 anomalous east-west traffic collection/detection/evaluation, R2 protection of INSM data from unauthorized modification/deletion, and R3 retention for investigation; included Network Observability (IPFIX/eBPF L3/L4 flows) and optional RHACS do not perform OT/SCADA protocol deep packet inspection (DNP3, IEC 61850, ICCP/TASE.2, Modbus) and do not replace out-of-band ESP LAN TAP/SPAN + OT-aware NIDS sensors or external R2/R3 immutable storage."
+  resolution_note: "Applies to High-Impact BES and Medium-Impact BES with External Routable Connectivity (FERC-approved June 2025, effective September 2, 2025; mandatory October 1, 2028 for High-Impact BES and Medium-Impact Control Centers with ERC, and October 1, 2030 for all other applicable Medium-Impact BES with ERC) covering R1 anomalous east-west traffic collection/detection/evaluation, R2 retention of INSM data for investigation, and R3 protection of INSM data from unauthorized deletion or modification; included Network Observability (IPFIX/eBPF L3/L4 flows) and optional Red Hat Advanced Cluster Security (RHACS) do not perform OT/SCADA protocol deep packet inspection (DNP3, IEC 61850, ICCP/TASE.2, Modbus) and do not replace out-of-band ESP LAN TAP/SPAN + OT-aware NIDS sensors or external R2/R3 immutable storage."

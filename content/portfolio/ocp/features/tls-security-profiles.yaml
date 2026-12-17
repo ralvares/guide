@@ -1,11 +1,14 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Cluster-wide TLS security profiles
 summary: >-
-  Enforces TLS protocol versions and cipher suites (Intermediate, Modern TLS 1.3-only, Custom) across API
-  server, ingress and kubelet.
+  Enforces TLS protocol versions and cipher suites (default Intermediate TLS 1.2+, opt-in Modern TLS 1.3-only,
+  or Custom) configured separately across three resources: APIServer/cluster, IngressController, and KubeletConfig.
 stages:
   - platform
 maturity: ga
+support: >-
+  Defaults to Intermediate (TLS 1.2+) when unset; switching to Modern (TLS 1.3-only) requires updating APIServer,
+  IngressController, and KubeletConfig separately after testing legacy client compatibility.
 owner: ralvares
 status: draft
 docs_ref: ocp-5.0:security/tls-security-profiles

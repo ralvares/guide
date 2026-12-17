@@ -12,9 +12,9 @@ why_they_ask: >-
   When a major open-source flaw or supply-chain regulation hits, teams lose days trying to figure out which
   third-party libraries are bundled inside dozens of container images.
 say_it_like_this: >-
-  CI/CD build pipelines (covered in the Software Supply Chain track) generate a Software Bill of Materials
-  (SBOM — an automated ingredients list) at build time, and optional Red Hat Trusted Profile Analyzer (RHTPA)
-  ingests and indexes them so you can search every library across your whole company in seconds.
+  Your build pipeline generates a Software Bill of Materials (an automated ingredients list) for every
+  app, and a central SBOM index lets you search every third-party library across the entire company in
+  seconds.
 variants:
   - software bill of materials inventory
   - list open source libraries inside containers

@@ -9,6 +9,8 @@ upstream:
   - Istio
   - Envoy
 docs: https://docs.redhat.com/en/documentation/red_hat_connectivity_link/
+vex_match:
+  - "cpe:/a:redhat:connectivity_link:"
 sku:
   offerings:
     - Red Hat Connectivity Link (Kuadrant)

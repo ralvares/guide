@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../schemas/demo.schema.json
+title: Verify dedicated compute and GPU node pool isolation via MachineSets, taints, and Hosted Control Planes
+capabilities:
+  - dedicated-compute-pools
+lab: vlan-dedicated-nodes-multus
+audiences:
+  - security-architect
+  - platform-engineer
+  - ciso
+minutes: 4
+environment:
+  needs: OpenShift 4.x or 5.0 cluster with cluster-admin read access to inspect MachineSets and node labels or taints.
+steps:
+  - say: >-
+      Show how regulated or AI GPU workloads are pinned onto dedicated compute pools using OpenShift MachineSets,
+      node labels, and taints so general workloads cannot share the same host kernel or accelerators.
+    do: |
+      oc get machinesets -n openshift-machine-api || true
+      oc get nodes -o 'custom-columns=NAME:.metadata.name,TAINTS:.spec.taints[*].key'
+    show: Dedicated compute or GPU MachineSets and explicit node taints preventing untrusted pods from scheduling onto regulated or AI nodes.
+    expect: MachineSet pool list and node taint columns showing dedicated workload isolation pools.
+  - say: >-
+      Explain the honest audit boundary: dedicated worker pools separate host kernels, while shared etcd and API
+      servers keep one cluster in connected-to scope — use Hosted Control Planes or dedicated clusters when hard
+      control-plane separation is required.
+    do: |
+      oc get hostedclusters -A || true
+    show: Optional Hosted Control Planes listing showing isolated per-tenant control planes when deployed.
+    expect: HostedCluster resources if HyperShift/Red Hat Advanced Cluster Management (RHACM) Hosted Control Planes are enabled, or a clean explanation of when to choose dedicated clusters.
+proof: >-
+  OpenShift separates sensitive or GPU workloads onto dedicated compute pools declaratively, with a clear path to
+  Hosted Control Planes or dedicated clusters for hard audit boundaries.
+if_it_fails:
+  - "MachineSets not present (bare-metal UPI or bare-metal without MAPI): inspect dedicated MachineConfigPools via oc get machineconfigpool and node labels via oc get nodes --show-labels."
+  - "HostedClusters resource type not installed: explain that Hosted Control Planes are an optional architecture for hard per-tenant control-plane isolation."
+evidence: MachineSet / MachineConfigPool topology and node taint output proving dedicated workload scheduling.
+sources:
+  - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
+owner: ralvares
+status: draft

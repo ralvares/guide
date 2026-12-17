@@ -20,7 +20,7 @@ what_happened: >-
 why_customers_care: >-
   With AI accelerating vulnerability discovery and EU CRA / DORA tightening vulnerability-handling and risk-based remediation expectations, enterprises
   face an impossible choice: leave critical CVEs open in nested third-party libraries or force breaking major
-  upgrades that crash production apps and trigger costly recertification. Lightwell removes that trade-off.
+  upgrades that crash production apps and trigger costly recertification.
 they_will_ask:
   - ask: "How do we fix critical CVEs in pinned Java or Python libraries without rewriting or breaking working apps?"
     answer: >-
@@ -37,9 +37,9 @@ they_will_ask:
   - ask: "How does Lightwell integrate with Red Hat Trusted Profile Analyzer (RHTPA) for EU CRA SBOM and VEX proof?"
     answer: >-
       Every Lightwell remediated artifact ships with CycloneDX SBOMs and CSAF VEX advisories exposed via HTTP Pulp
-      manifests. Optional RHTPA 3.2 includes an HTTP Pulp importer (using PULP_MANIFEST discovery) that ingests those
-      Lightwell SBOMs and VEX advisories automatically, helping teams assemble auditable EU CRA and DORA
-      vulnerability-handling evidence alongside their own governance processes.
+      manifests. Optional Red Hat Trusted Profile Analyzer (RHTPA) 3.2 includes an HTTP Pulp importer (using
+      PULP_MANIFEST discovery) that ingests those Lightwell SBOMs and VEX advisories automatically, helping teams
+      assemble auditable EU CRA and DORA vulnerability-handling evidence alongside their own governance processes.
 answer_with:
   questions:
     - software-supply-chain/high-leverage-open-source-remediation
@@ -50,18 +50,21 @@ answer_with:
     - trusted-dependencies
     - sbom-management
 talk_track_30s: >-
-  Red Hat Lightwell (an optional supply-chain add-on, separate from RHTPA and RHACS) ends the tug-of-war
-  between security and developers: instead of forcing breaking upstream library upgrades, Lightwell delivers
-  SLSA Level 3 signed backported fixes for pinned Java (Maven) and Python (PyPI) dependencies—complete with
-  CycloneDX SBOMs and VEX advisories ready for EU CRA and DORA audits.
+  Red Hat Lightwell (an optional supply-chain add-on, separate from Red Hat Trusted Profile Analyzer (RHTPA) and
+  Red Hat Advanced Cluster Security (RHACS)) ends the tug-of-war between security and developers: instead of
+  forcing breaking upstream library upgrades, Lightwell delivers SLSA Level 3 signed backported fixes for pinned
+  Java (Maven) and Python (PyPI) dependencies — complete with CycloneDX SBOMs and VEX advisories ready for EU
+  CRA and DORA audits.
 audiences:
   ciso: >-
-    Position optional add-ons modularly: Red Hat Lightwell for pinned Java/Python backports, RHTPA for
-    SBOM/VEX governance, and RHACS for cluster CVE prioritization—cutting open-source risk without blowing
-    up release schedules or EU CRA / DORA deadlines.
+    Position optional add-ons modularly: Red Hat Lightwell for pinned Java/Python backports, Red Hat Trusted
+    Profile Analyzer (RHTPA) for SBOM/VEX governance, and Red Hat Advanced Cluster Security (RHACS) for cluster
+    CVE prioritization — cutting open-source risk without blowing up release schedules or EU CRA / DORA
+    deadlines.
   devsecops-engineer: >-
     Point Maven and PyPI builds to secured Lightwell Network repositories, inspect dependency exposure in
-    Lightwell Lens, and ingest Lightwell Pulp manifests directly into RHTPA 3.2 for unified SBOM/VEX tracking.
+    Lightwell Lens, and ingest Lightwell Pulp manifests directly into Red Hat Trusted Profile Analyzer (RHTPA)
+    3.2 for unified SBOM/VEX tracking.
 sources:
   - https://www.redhat.com/en/lightwell
   - https://www.redhat.com/en/blog/open-source-security-signals-q3-2026

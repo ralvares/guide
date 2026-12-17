@@ -3,7 +3,7 @@ name: Blocking an exploit against an unpatched running app
 statement: Exploit blocking for an unpatched running app (virtual patching) is not a portfolio feature today.
 mitigation: >-
   Use Red Hat Lightwell for signed, backported security patches on pinned open-source libraries, and layer
-  strict Kubernetes NetworkPolicies with optional RHACS runtime detection and pod enforcement policies.
+  strict Kubernetes NetworkPolicies with optional Red Hat Advanced Cluster Security (RHACS) runtime detection and pod enforcement policies.
 who_does_it: WAF or runtime virtual-patching partner tools.
 owner: ralvares
 status: draft

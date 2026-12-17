@@ -2,7 +2,6 @@
 title: Authenticate workloads without static API keys using SPIFFE/SPIRE
 capabilities:
   - workload-identity
-  - workload-least-privilege
 audiences:
   - security-architect
   - platform-engineer
@@ -22,7 +21,7 @@ steps:
     do: oc exec -n "<demo-ns>" "deploy/<spiffe-workload>" -- /opt/spire/bin/spire-agent api fetch x509 -socketPath /run/spire/sockets/spire-agent.sock
     show: SPIFFE URI identity (spiffe://<trust-domain>/ns/<ns>/sa/<sa>) with short TTL.
     expect: Valid short-lived X.509 SVID without any static Kubernetes Secret.
-proof: Workloads and AI agents authenticate to SPIFFE-aware services and federated cloud APIs with short-lived, cryptographically attested SPIFFE identities — eliminating static API keys for those paths (legacy DBs/SaaS APIs still use Vault + ESO/CSI).
+proof: Workloads and AI agents authenticate to SPIFFE-aware services and federated cloud APIs with short-lived, cryptographically attested SPIFFE identities — eliminating static API keys for those paths (legacy DBs/SaaS APIs still use Vault + External Secrets Operator (ESO)/CSI).
 if_it_fails:
   - "SPIRE agent socket missing in pod: verify the workload pod spec mounts the CSI SPIRE volume (csi.spiffe.io) and matches a ClusterSPIFFEID selector."
 evidence: ClusterSPIFFEID definitions and attested SVID expiry configuration.

@@ -2,10 +2,11 @@
 text: How do we stop users from tricking an LLM into leaking PII or generating unsafe outputs?
 answer: >-
   First restrict what the inference service and RAG pipeline can legitimately access using built-in OpenShift
-  short-lived Bound ServiceAccount Tokens plus included ZTWIM workload identity and Service Mesh L7 authorization
-  policies (see the Segmentation & Isolation track for namespace egress firewalls). Then place optional OpenShift
-  AI NVIDIA NeMo Guardrails (GA since 3.4, managed via the TrustyAI Operator, with bidirectional fail-closed MaaS
-  gateway enforcement GA in 3.6 and preconfigured disconnected safety profiles — the sole supported guardrails
+  short-lived Bound ServiceAccount Tokens and namespace RBAC (see the Segmentation & Isolation and Identity & Access
+  tracks for egress firewalls, SPIFFE workload identity, and Service Mesh L7 authorization). Then place optional OpenShift
+  AI NVIDIA NeMo Guardrails (GA since 3.4, managed via the TrustyAI Operator, with bidirectional MaaS gateway
+  enforcement GA in 3.6 and preconfigured disconnected safety profiles — monitor Red Hat Connectivity Link (RHCL) `MissingDependency` status
+  conditions because missing gateway dependencies can fail open; NeMo Guardrails is the sole supported guardrails
   framework now that FMS Guardrails Orchestrator is removed in OpenShift AI 3.6) inline in the serving path to
   detect and filter PII, toxicity,
   prompt injection, and policy violations on both prompts and responses — always paired with least-privilege data
@@ -17,11 +18,9 @@ why_they_ask: >-
   Security teams worry about prompt injection, accidental PII exposure and reputational damage from live
   chatbots.
 say_it_like_this: >-
-  First limit what the model can access with built-in OpenShift workload identity and included Service Mesh
-  authorization, then place optional OpenShift AI 3.6 NVIDIA NeMo Guardrails (GA via the TrustyAI Operator with
-  fail-closed MaaS gateway enforcement; FMS Guardrails Orchestrator is removed in 3.6) inline as a real-time
-  checkpoint for PII and unsafe
-  prompts — while staying honest that no guardrail alone catches every novel jailbreak.
+  First lock down what the model is allowed to reach, then place inline guardrails in
+  front of prompts and responses to catch PII and unsafe content -- remembering no filter
+  alone stops every clever jailbreak.
 variants:
   - LLM guardrails OpenShift AI
   - TrustyAI PII detection

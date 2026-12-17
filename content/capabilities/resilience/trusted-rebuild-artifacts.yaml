@@ -2,20 +2,18 @@
 name: Trusted rebuild artifacts
 concept: >-
   Verify that every container image redeployed during disaster recovery is
-  cryptographically signed and passes admission policy so attackers cannot
-  persist inside restored workloads.
+  cryptographically signed and passes release and pull-time verification policy
+  so attackers cannot persist inside restored workloads.
 features:
   - ocp/allowed-registries
   - ocp/cluster-image-policy
   - tas/keyless-sigstore-signing
-  - rhacs/signature-verification
-  - rhacs/admission-controller
   - conforma/supply-chain-policy-gate
 hubs:
   - hub: resilience-and-recovery
     coverage: partial
     coverage_note: "Covered: verifying container images redeployed during recovery are
-      cryptographically signed. Still needed: automated etcd/PV backups (OADP),
+      cryptographically signed. Still needed: automated etcd and persistent-volume backups via OpenShift API for Data Protection (OADP),
       cross-site replication, and regular DR drills."
   - hub: supply-chain-integrity
     coverage: partial
@@ -27,7 +25,7 @@ outcomes:
   risk: Prevents re-infection during recovery by blocking unsigned or tampered
     images.
   metric: 100% of redeployed recovery workloads signature-verified.
-  effort: Enforced natively via OpenShift ClusterImagePolicy and allowed-registries, optionally extended with RHACS admission and Conforma release policies.
+  effort: Enforced natively via OpenShift ClusterImagePolicy and allowed-registries, optionally extended with Red Hat Trusted Artifact Signer (RHTAS) signing and Conforma release policies.
   money: Protects recovery investment from immediate re-compromise.
 owner: ralvares
 status: draft
@@ -41,6 +39,5 @@ solution_layers:
     clusters to trusted internal registries and verify OCI manifest signatures directly in CRI-O with zero
     extra add-ons.
   products: >-
-    Optional RHTAS signs approved release artifacts, Conforma verifies build attestations prior to promotion,
-    and RHACS Admission Controller adds centralized multi-cluster signature and CVE gates before recovered
-    pods schedule.
+    Optional Red Hat Trusted Artifact Signer (RHTAS) signs approved release artifacts and Conforma verifies build attestations against release policy
+    before recovered workloads are promoted and redeployed.

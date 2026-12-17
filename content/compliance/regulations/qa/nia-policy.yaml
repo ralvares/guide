@@ -39,7 +39,7 @@ auditor_guidance:
     - Do not claim Kubernetes NetworkPolicies or container scanning cover the full 166-control NIAS v2.1 organizational, physical, HR, and third-party baseline.
   evidence_artifacts:
     - Signed NIAS v2.1 Statement of Applicability (166 mandatory controls + risk-treated controls), risk register, and Qatar data-classification/residency architecture diagrams.
-    - Timestamped Compliance Operator, RHACS/Quay vulnerability management SLA records, Qatar-hosted immutable SIEM logs, and signed IAM/RBAC periodic access reviews.
+    - Timestamped Compliance Operator configuration-posture reports, Red Hat Advanced Cluster Security (RHACS) and Quay vulnerability management SLA records, Qatar-hosted immutable SIEM logs, and signed IAM/RBAC periodic access reviews.
     - NCSA-accredited auditor reports, independent penetration test remediation sign-offs, and dated disaster-recovery and NCSA incident-escalation drill records.
 segments:
   - public-sector
@@ -48,18 +48,14 @@ segments:
   - telco
   - healthcare
 hubs:
+  - digital-sovereignty
   - identity-and-access-control
   - network-segmentation
   - configuration-hardening
-  - audit-and-logging
-  - resilience-and-recovery
-  - digital-sovereignty
-  - vulnerability-management
   - secrets-and-cryptography
-  - runtime-threat-detection
-  - asset-inventory
-  - platform-compliance
-  - supply-chain-integrity
+  - audit-and-logging
+  - vulnerability-management
+  - resilience-and-recovery
 resolution: process
 url: https://ncsa.gov.qa/
 owner: ralvares

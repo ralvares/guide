@@ -21,9 +21,10 @@ import {
 } from '@patternfly/react-core';
 import { ExternalLinkAltIcon } from '@patternfly/react-icons';
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import { useApp } from '../lib/context';
 import { loadPortfolio } from '../lib/data';
+import { formatVersionLabel } from '../lib/resolution';
 import { strings } from '../strings';
 import type { BuiltPortfolio } from '../types/generated';
 
@@ -38,7 +39,6 @@ const TIER_COLOR: Record<(typeof TIER_ORDER)[number], LabelProps['color']> = {
 
 export function PortfolioPage() {
   const { buildHref } = useApp();
-  const navigate = useNavigate();
   const [data, setData] = useState<BuiltPortfolio | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -183,67 +183,48 @@ export function PortfolioPage() {
                         </Flex>
                       </StackItem>
                       <StackItem>
-                        <Gallery hasGutter minWidths={{ default: '320px' }}>
+                        <Gallery hasGutter minWidths={{ default: '100%', sm: '320px' }}>
                           {items.map((p) => (
                             <GalleryItem key={p.id}>
                               <Card isFullHeight>
                                 <CardTitle>
-                                  <Flex
-                                    justifyContent={{ default: 'justifyContentSpaceBetween' }}
-                                    alignItems={{ default: 'alignItemsFlexStart' }}
-                                    spaceItems={{ default: 'spaceItemsSm' }}
-                                  >
-                                    <FlexItem>
-                                      <Link to={buildHref(`/product/${p.id}`)}>{p.name}</Link>
-                                    </FlexItem>
-                                    <FlexItem>
-                                      <Label color={TIER_COLOR[p.tier]} isCompact>
-                                        {p.short}
-                                      </Label>
-                                    </FlexItem>
-                                  </Flex>
+                                  <Link to={buildHref(`/product/${p.id}`)}>{p.name}</Link>
+                                  {p.short && p.short !== p.name && (
+                                    <span style={{ marginInlineStart: '6px', fontSize: 'var(--pf-t--global--font--size--sm)', fontWeight: 'normal', color: 'var(--pf-t--global--text--color--subtle)' }}>
+                                      ({p.short})
+                                    </span>
+                                  )}
                                 </CardTitle>
                                 <CardBody>
                                   <Stack hasGutter>
                                     <StackItem>
                                       <Content>
-                                        <p>{p.summary}</p>
+                                        <p style={{ marginBottom: 0 }}>{p.summary}</p>
                                       </Content>
                                     </StackItem>
                                     {p.latest_release && (
                                       <StackItem>
                                         <div className="spk-callout">
-                                          <Flex
-                                            justifyContent={{ default: 'justifyContentSpaceBetween' }}
-                                            alignItems={{ default: 'alignItemsCenter' }}
-                                            flexWrap={{ default: 'wrap' }}
-                                            spaceItems={{ default: 'spaceItemsXs' }}
-                                          >
-                                            <FlexItem>
-                                              <Label
-                                                color="blue"
-                                                isCompact
-                                                onClick={() => navigate(buildHref(`/product/${p.id}`, { tab: 'whats-new' }))}
-                                              >
-                                                {strings.portfolioPage.whatsNewBadge} v{p.latest_release.version} →
-                                              </Label>
-                                            </FlexItem>
-                                          </Flex>
-                                          <p style={{ marginTop: 'var(--pf-t--global--spacer--xs)', marginBottom: 0 }}>
-                                            <small>{p.latest_release.headline}</small>
+                                          <div style={{ fontSize: 'var(--pf-t--global--font--size--sm)' }}>
+                                            <Link to={buildHref(`/product/${p.id}`, { tab: 'whats-new' })}>
+                                              <strong>{strings.portfolioPage.whatsNewBadge} {formatVersionLabel(p.latest_release.version)} →</strong>
+                                            </Link>
+                                          </div>
+                                          <p style={{ marginTop: '4px', marginBottom: 0, fontSize: 'var(--pf-t--global--font--size--xs)', color: 'var(--pf-t--global--text--color--subtle)' }}>
+                                            {p.latest_release.headline}
                                           </p>
                                         </div>
                                       </StackItem>
                                     )}
                                     <StackItem>
-                                      <LabelGroup numLabels={6}>
-                                        <Label variant="outline" isCompact>
+                                      <div className="spk-meta-line">
+                                        <span>
                                           {p.feature_count} {strings.portfolioPage.featuresSuffix}
-                                        </Label>
-                                        <Label variant="outline" isCompact>
+                                        </span>
+                                        <span className="spk-meta-dot">
                                           {p.capability_count} {strings.portfolioPage.capabilitiesSuffix}
-                                        </Label>
-                                      </LabelGroup>
+                                        </span>
+                                      </div>
                                     </StackItem>
                                   </Stack>
                                 </CardBody>

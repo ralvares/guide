@@ -9,7 +9,7 @@ summary: >-
   72-hour breach notification (Art. 33), and international transfers (Ch. V) of personal data.
   Platform encryption, RBAC, audit logs, and sovereignty controls support Art. 32 technical
   measures while legal basis, DPIAs, and data-subject rights remain controller responsibilities.
-enforcement_note: Applicable across the EU/EEA since 2018-05-25
+enforcement_note: Applicable across the EU since 2018-05-25 and across the non-EU EEA states (Iceland, Liechtenstein, Norway) since 2018-07-20 (EEA Joint Committee Decision No. 154/2018)
 auditor_guidance:
   scope_and_isolation: >-
     Regulation (EU) 2016/679 (GDPR, applicable since May 25, 2018) governs the processing of personal
@@ -29,7 +29,7 @@ auditor_guidance:
     - Do not confuse Red Hat's role for self-managed software (not a GDPR Processor of customer workload PII unless explicitly engaged via a managed service/support transfer) with a SaaS Data Processor.
   evidence_artifacts:
     - Current Record of Processing Activities (Art. 30), signed DPIAs (Art. 35), Data Processing Agreements (Art. 28), and Ch. V Transfer Impact Assessments where applicable.
-    - "Technical Art. 32 evidence pack: TLS/mTLS and storage/database encryption configs, least-privilege RBAC/IdP reviews, NetworkPolicies, and regular RHACS/Compliance Operator security testing records."
+    - "Technical Art. 32 evidence pack: TLS/mTLS and storage/database encryption configs, least-privilege RBAC/IdP reviews, NetworkPolicies, and regular Red Hat Advanced Cluster Security (RHACS) and Compliance Operator security testing records."
     - Documented Art. 33 72-hour breach-notification playbook with tabletop drill logs, SIEM detection timelines, and verified PII erasure/anonymization procedures across databases and backups.
 segments:
   - fsi
@@ -44,10 +44,6 @@ hubs:
   - network-segmentation
   - digital-sovereignty
   - resilience-and-recovery
-  - runtime-threat-detection
-  - vulnerability-management
-  - configuration-hardening
-  - asset-inventory
 resolution: process
 in_force: '2018-05-25'
 url: https://eur-lex.europa.eu/eli/reg/2016/679/oj

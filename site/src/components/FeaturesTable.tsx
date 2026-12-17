@@ -32,10 +32,19 @@ export function FeaturesTable({ features }: { features: FeatureItem[] }) {
                 {f.stages.map((s) => stageLabels.get(s) ?? s).join(', ')}
               </Td>
               <Td dataLabel={strings.trackPage.featuresTable.feature}>
-                <Link to={buildHref(`/feature/${f.product}/${slug}`)}>{f.name}</Link>
+                <div>
+                  <Link to={buildHref(`/feature/${f.product}/${slug}`)}>
+                    <strong>{f.name}</strong>
+                  </Link>
+                </div>
+                {f.summary && (
+                  <div style={{ fontSize: 'var(--pf-t--global--font--size--xs)', color: 'var(--pf-t--global--text--color--subtle)', marginTop: '2px', maxWidth: '58ch' }}>
+                    {f.summary}
+                  </div>
+                )}
               </Td>
               <Td dataLabel={strings.trackPage.featuresTable.product}>
-                <Link to={buildHref(`/product/${f.product}`)}>{f.product_short}</Link>
+                <Link to={buildHref(`/product/${f.product}`)}>{f.product_name}</Link>
               </Td>
               <Td dataLabel={strings.trackPage.featuresTable.maturity}>
                 <MaturityLabel maturityKey={f.maturity} support={f.support} />

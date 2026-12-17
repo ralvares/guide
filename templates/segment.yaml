@@ -7,4 +7,4 @@ hint: "" # required: one line under the title
 # links: [] # optional: [{ type, title, url }]
 owner: "" # required: GitHub handle of the owner
 status: draft # required: draft | reviewed
-# reviewed: 2026-01-01 # required when status is reviewed
+# reviewed: '2026-01-01' # required when status is reviewed

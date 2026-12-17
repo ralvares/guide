@@ -52,7 +52,7 @@
   hub: asset-inventory
   relation: intersects
   resolution: process
-  resolution_note: "Enterprise automated software discovery across corporate laptops, traditional servers, and SaaS is customer ITAM/EDR tooling; OpenShift, optional RHACS, and optional RHACM discover cluster workloads and container images only."
+  resolution_note: "Enterprise automated software discovery across corporate laptops, traditional servers, and SaaS is customer ITAM/EDR tooling; OpenShift, optional Red Hat Advanced Cluster Security (RHACS), and optional Red Hat Advanced Cluster Management (RHACM) discover cluster workloads and container images only."
 - key: "2.5"
   title: Restrict software execution to an approved application allow-list
   hub: configuration-hardening
@@ -129,24 +129,26 @@
   title: Protect sensitive information moving over networks with strong encryption
   hub: secrets-and-cryptography
   relation: intersects
+  resolution: via-product
   resolution_note: "OpenShift TLS profiles and opt-in Service Mesh mTLS or OVN-Kubernetes IPsec encrypt cluster traffic only; corporate WAN, non-OpenShift server, database, and endpoint network encryption remain customer-owned."
 - key: "3.11"
   title: Protect stored sensitive data using strong encryption at rest
   hub: secrets-and-cryptography
   relation: intersects
-  resolution: process
-  resolution_note: "Enterprise data-at-rest encryption across databases, file shares, persistent volumes, object storage, and endpoints is customer-owned; OpenShift opt-in etcd encryption covers Kubernetes Secrets, ConfigMaps, Routes, and OAuth tokens in etcd only."
+  resolution: via-product
+  resolution_note: "OpenShift opt-in etcd encryption covers Kubernetes Secrets, ConfigMaps, Routes, and OAuth tokens in etcd only; enterprise data-at-rest encryption across databases, file shares, persistent volumes, object storage, and endpoints remains customer-owned."
 - key: "3.12"
   title: Isolate data storage and processing zones by sensitivity tier
   hub: network-segmentation
   relation: intersects
+  resolution: via-product
   resolution_note: "OpenShift namespaces and opt-in NetworkPolicies isolate pods inside clusters only; enterprise network zoning, dedicated clusters for regulated tiers, and non-OpenShift database/storage isolation remain customer-owned."
 - key: "3.13"
   title: Monitor and block unauthorized exfiltration with DLP controls
-  hub: secrets-and-cryptography
+  hub: network-segmentation
   relation: intersects
   resolution: process
-  resolution_note: Enterprise Data Loss Prevention (DLP) tooling across email, endpoints, and SaaS egress.
+  resolution_note: Enterprise Data Loss Prevention (DLP) tooling across email, endpoints, and SaaS egress; OpenShift egress controls provide L3/L4 cluster network boundary restriction only.
 - key: "3.14"
   title: Record audit events for access to sensitive data repositories
   hub: audit-and-logging
@@ -176,7 +178,7 @@
   hub: network-segmentation
   relation: intersects
   resolution: process
-  resolution_note: "Enterprise server host-level firewalls across general IT servers are customer-managed; OpenShift enforces OVN-Kubernetes pod NetworkPolicies for cluster workloads."
+  resolution_note: "Enterprise server host-level firewalls across general IT servers are customer-managed; OpenShift enforces customer-defined opt-in OVN-Kubernetes pod NetworkPolicies for intra-cluster workloads only (not a host-level OS firewall)."
 - key: "4.5"
   title: Enforce host-based firewall rules on corporate user endpoints
   hub: network-segmentation
@@ -187,6 +189,7 @@
   title: Administer systems and platforms exclusively over encrypted management channels
   hub: secrets-and-cryptography
   relation: intersects
+  resolution: via-product
   resolution_note: "OpenShift enforces TLS on cluster API and console management channels only; securing management protocols across non-OpenShift servers, hypervisors, BMCs, and network gear remains customer-owned."
 - key: "4.7"
   title: Disable, rename, or harden vendor default platform accounts
@@ -198,7 +201,8 @@
   title: Remove or turn off unneeded services and listening daemons
   hub: configuration-hardening
   relation: intersects
-  resolution_note: "RHCOS ships minimal host services inside OpenShift nodes only (note that sshd is NOT disabled by default on RHCOS and requires an explicit MachineConfig or STIG profile); hardening non-OpenShift servers and endpoints remains customer-owned."
+  resolution: via-product
+  resolution_note: "Red Hat Enterprise Linux CoreOS (RHCOS) ships minimal host services inside OpenShift nodes only (note that sshd is NOT disabled by default on RHCOS and requires an explicit MachineConfig or STIG profile); hardening non-OpenShift servers and endpoints remains customer-owned."
 - key: "4.9"
   title: Point enterprise endpoints to trusted corporate DNS resolvers
   hub: network-segmentation
@@ -305,6 +309,7 @@
   title: Implement least-privilege role-based access control across resources
   hub: identity-and-access-control
   relation: intersects
+  resolution: via-product
   resolution_note: "OpenShift RBAC enforces least privilege across cluster Kubernetes resources only; RBAC across cloud accounts, hypervisors, databases, SaaS, and non-OpenShift servers remains customer-owned."
 - key: "7.1"
   title: Document and maintain a risk-based vulnerability management program
@@ -323,19 +328,19 @@
   hub: vulnerability-management
   relation: intersects
   resolution: process
-  resolution_note: "Enterprise OS patching across Windows, macOS, and Linux endpoints and traditional VMs is customer endpoint/server ops; OpenShift over-the-air updates patch RHCOS cluster nodes only."
+  resolution_note: "Enterprise OS patching across Windows, macOS, and Linux endpoints and traditional VMs is customer endpoint/server ops; OpenShift over-the-air updates patch Red Hat Enterprise Linux CoreOS (RHCOS) cluster nodes only."
 - key: "7.4"
   title: Automate third-party application and container image patch updates
   hub: vulnerability-management
   relation: intersects
   resolution: process
-  resolution_note: "Patching third-party desktop, server, and database applications across the enterprise is customer IT/AppSec ops; OpenShift Pipelines, Quay, and optional Lightwell/Renovate cover containerized workloads only."
+  resolution_note: "Patching third-party desktop, server, and database applications across the enterprise is customer IT/AppSec ops; included opt-in OpenShift Pipelines and optional Quay, Lightwell, and Mend Renovate cover containerized workloads only."
 - key: "7.5"
   title: Run scheduled automated vulnerability scans across internal systems
   hub: vulnerability-management
   relation: intersects
   resolution: process
-  resolution_note: "Enterprise internal authenticated vulnerability scanning across VMs, workstations, databases, and network devices requires dedicated scanners (such as Tenable or Qualys); optional RHACS and Quay scan container images and RHCOS nodes only."
+  resolution_note: "Enterprise internal authenticated vulnerability scanning across VMs, workstations, databases, and network devices requires dedicated scanners (such as Tenable or Qualys); optional Red Hat Advanced Cluster Security (RHACS) scans container images and Red Hat Enterprise Linux CoreOS (RHCOS) nodes, and optional Quay scans registry container images only."
 - key: "7.6"
   title: Run scheduled vulnerability scans against internet-facing external perimeters
   hub: vulnerability-management
@@ -347,7 +352,7 @@
   hub: vulnerability-management
   relation: intersects
   resolution: process
-  resolution_note: "Executing recurring vulnerability remediation within enterprise SLAs across all workstations, servers, network firmware, databases, and applications is customer-owned; optional RHACS and Quay prioritize container and cluster CVEs only."
+  resolution_note: "Executing recurring vulnerability remediation within enterprise SLAs across all workstations, servers, network firmware, databases, and applications is customer-owned; optional Red Hat Advanced Cluster Security (RHACS) and Quay prioritize container and cluster CVEs only."
 - key: "8.1"
   title: Define organizational audit logging scope, ownership, and review standards
   hub: audit-and-logging
@@ -358,6 +363,7 @@
   title: Enable security and operational audit logging across platform components
   hub: audit-and-logging
   relation: intersects
+  resolution: via-product
   resolution_note: "OpenShift collects Kubernetes API, node, and container logs inside clusters only; enabling audit logging across non-OpenShift servers, endpoints, databases, and network devices remains customer-owned."
 - key: "8.3"
   title: Provision sufficient storage capacity to prevent audit log loss
@@ -370,12 +376,13 @@
   hub: audit-and-logging
   relation: intersects
   resolution: process
-  resolution_note: "Operating authoritative enterprise NTP/PTP time servers and synchronizing all non-OpenShift hosts and network gear is customer infrastructure; RHCOS chronyd via MachineConfig is a client consumer only."
+  resolution_note: "Operating authoritative enterprise NTP/PTP time servers and synchronizing all non-OpenShift hosts and network gear is customer infrastructure; Red Hat Enterprise Linux CoreOS (RHCOS) chronyd via MachineConfig is a client consumer only."
 - key: "8.5"
   title: Capture verbose audit records for sensitive assets and events
   hub: audit-and-logging
   relation: intersects
-  resolution_note: "OpenShift WriteRequestBodies/AllRequestBodies audit profiles capture verbose Kubernetes API events inside clusters only; verbose logging for applications, databases, IdPs, and non-OpenShift systems remains customer-owned."
+  resolution: via-product
+  resolution_note: "OpenShift opt-in WriteRequestBodies/AllRequestBodies audit profiles capture verbose Kubernetes API events inside clusters only (the default profile logs metadata only); verbose logging for applications, databases, IdPs, and non-OpenShift systems remains customer-owned."
 - key: "8.6"
   title: Record DNS resolution query logs for security investigation
   hub: audit-and-logging
@@ -488,8 +495,8 @@
   title: Activate OS and runtime memory anti-exploitation hardening controls
   hub: configuration-hardening
   relation: intersects
-  resolution: process
-  resolution_note: "Enterprise endpoint and traditional server memory anti-exploitation hardening (Windows Exploit Protection, macOS, Linux VMs) is customer endpoint/OS ops; RHCOS kernel hardening covers OpenShift nodes only."
+  resolution: via-product
+  resolution_note: "Red Hat Enterprise Linux CoreOS (RHCOS) kernel hardening and SELinux/seccomp protect OpenShift nodes only; enterprise endpoint and traditional server memory anti-exploitation hardening (Windows Exploit Protection, macOS, Linux VMs) remains customer endpoint/OS ops."
 - key: "10.6"
   title: Manage endpoint anti-malware agents from a central security console
   hub: runtime-threat-detection
@@ -500,7 +507,8 @@
   title: Detect malicious runtime activity through behavioral threat monitoring
   hub: runtime-threat-detection
   relation: intersects
-  resolution_note: "Optional RHACS provides eBPF behavioral threat detection for OpenShift containers and pods only; behavioral EDR across corporate laptops, traditional servers, and cloud control planes remains customer-owned."
+  resolution: via-product
+  resolution_note: "Optional Red Hat Advanced Cluster Security (RHACS) provides eBPF behavioral threat detection for OpenShift containers and pods only; behavioral EDR across corporate laptops, traditional servers, and cloud control planes remains customer-owned."
 - key: "11.1"
   title: Maintain a formal enterprise backup and disaster recovery process
   hub: resilience-and-recovery
@@ -511,14 +519,14 @@
   title: Run scheduled automated backups of critical platform and workload data
   hub: resilience-and-recovery
   relation: intersects
-  resolution: process
-  resolution_note: "Enterprise automated backups across non-OpenShift databases, file servers, SaaS, and external storage are customer backup-ops duties; included OADP and etcd snapshots cover OpenShift cluster state and PVs only."
+  resolution: via-product
+  resolution_note: "Included opt-in OpenShift API for Data Protection (OADP) and native etcd snapshots cover OpenShift cluster state and persistent volumes only; enterprise automated backups across non-OpenShift databases, file servers, SaaS, and external storage remain customer backup-ops duties."
 - key: "11.3"
   title: Encrypt and safeguard stored backup copies against unauthorized access
   hub: resilience-and-recovery
   relation: intersects
   resolution: process
-  resolution_note: "Backup repository encryption, KMS/HSM key custody, access isolation, and off-site vault hardening across enterprise backups are customer infrastructure responsibilities alongside OADP backup encryption."
+  resolution_note: "Backup repository encryption, KMS/HSM key custody, access isolation, and off-site vault hardening across enterprise backups are customer infrastructure responsibilities alongside OpenShift API for Data Protection (OADP) backup encryption."
 - key: "11.4"
   title: Maintain an offline or immutable isolated copy of recovery backups
   hub: resilience-and-recovery
@@ -584,13 +592,13 @@
   hub: runtime-threat-detection
   relation: intersects
   resolution: process
-  resolution_note: "Operating the centralized enterprise SIEM/SOAR alerting pipeline across all IT, cloud, and endpoint sources is customer SOC infrastructure; OpenShift Logging and optional RHACS forward cluster alerts into it."
+  resolution_note: "Operating the centralized enterprise SIEM/SOAR alerting pipeline across all IT, cloud, and endpoint sources is customer SOC infrastructure; OpenShift Logging and optional Red Hat Advanced Cluster Security (RHACS) forward cluster alerts into it."
 - key: "13.2"
   title: Monitor hosts and workloads for intrusion and integrity anomalies
   hub: runtime-threat-detection
   relation: intersects
   resolution: process
-  resolution_note: "Enterprise HIDS and EDR monitoring across all corporate laptops and traditional servers is customer security ops; opt-in File Integrity Operator (AIDE) and optional RHACS cover OpenShift nodes and containers only."
+  resolution_note: "Enterprise HIDS and EDR monitoring across all corporate laptops and traditional servers is customer security ops; opt-in File Integrity Operator (AIDE) and optional Red Hat Advanced Cluster Security (RHACS) cover OpenShift nodes and containers only."
 - key: "13.3"
   title: Inspect corporate network traffic with network intrusion detection sensors
   hub: runtime-threat-detection
@@ -611,15 +619,16 @@
   resolution_note: Remote endpoint posture checks and NAC/ZTNA access gating managed outside OpenShift.
 - key: "13.6"
   title: Capture network flow telemetry for visibility and anomaly analysis
-  hub: audit-and-logging
+  hub: network-segmentation
   relation: intersects
-  resolution_note: "Included Network Observability captures eBPF/IPFIX flow telemetry inside OpenShift clusters only; enterprise NetFlow/sFlow collection across corporate switches, routers, firewalls, and cloud VPCs remains customer-owned."
+  resolution: via-product
+  resolution_note: "Included opt-in Network Observability captures eBPF/IPFIX flow telemetry inside OpenShift clusters only; enterprise NetFlow/sFlow collection across corporate switches, routers, firewalls, and cloud VPCs remains customer-owned."
 - key: "13.7"
   title: Enforce host and runtime intrusion prevention controls on workloads
   hub: runtime-threat-detection
   relation: intersects
   resolution: process
-  resolution_note: "Enterprise host IPS and EDR across corporate endpoints and traditional servers are customer security ops; on OpenShift, optional RHACS runtime enforcement acts asynchronously via pod kill after detection rather than synchronous inline syscall blocking."
+  resolution_note: "Enterprise host IPS and EDR across corporate endpoints and traditional servers are customer security ops; on OpenShift, optional Red Hat Advanced Cluster Security (RHACS) runtime enforcement acts asynchronously via pod kill after detection rather than synchronous inline syscall blocking."
 - key: "13.8"
   title: Deploy inline network intrusion prevention at corporate network boundaries
   hub: runtime-threat-detection
@@ -762,12 +771,14 @@
   title: Maintain SBOMs and inventories of third-party software dependencies
   hub: supply-chain-integrity
   relation: subset
-  resolution_note: "OpenShift Pipelines, Conforma, and optional RHTPA generate and track SBOMs for pipeline-built container workloads only; SBOM inventories for non-containerized enterprise apps and commercial software remain customer-owned."
+  resolution: via-product
+  resolution_note: "Included opt-in OpenShift Pipelines generates SBOMs, optional Conforma verifies build attestations and release policies, and optional Red Hat Trusted Profile Analyzer (RHTPA) stores and tracks SBOMs for pipeline-built container workloads only; SBOM inventories for non-containerized enterprise apps and commercial software remain customer-owned."
 - key: "16.5"
   title: Source maintained, verified third-party packages and base images
   hub: supply-chain-integrity
   relation: subset
-  resolution_note: "Red Hat UBI, Hardened Images, Quay, and optional Trusted Libraries/Lightwell cover container base images and curated packages only; sourcing governance for non-container software and vendor binaries remains customer-owned."
+  resolution: via-product
+  resolution_note: "Free Red Hat UBI and optional Hardened Images, Quay, Trusted Libraries (Technology Preview), and Lightwell cover container base images and curated packages only; sourcing governance for non-container software and vendor binaries remains customer-owned."
 - key: "16.6"
   title: Apply a standardized severity scoring model for application flaws
   hub: vulnerability-management
@@ -778,7 +789,8 @@
   title: Deploy application infrastructure from standardized hardened templates
   hub: configuration-hardening
   relation: subset
-  resolution_note: "OpenShift GitOps, optional RHACM, and RHDH software templates standardize Kubernetes and OpenShift deployments only; hardened IaC templates for non-OpenShift cloud accounts, VMs, and networks remain customer-owned."
+  resolution: via-product
+  resolution_note: "Included opt-in OpenShift GitOps and optional Red Hat Advanced Cluster Management (RHACM) and Red Hat Developer Hub (RHDH) software templates standardize Kubernetes and OpenShift deployments only; hardened IaC templates for non-OpenShift cloud accounts, VMs, and networks remain customer-owned."
 - key: "16.8"
   title: Isolate production workloads from development and test environments
   hub: network-segmentation
@@ -889,7 +901,7 @@
   resolution_note: Periodic external penetration tests performed by independent testers or internal red teams.
 - key: "18.3"
   title: Track and close vulnerabilities uncovered during penetration testing
-  hub: platform-compliance
+  hub: vulnerability-management
   relation: intersects
   resolution: process
   resolution_note: Tracking, prioritizing, and verifying remediation of penetration test findings.

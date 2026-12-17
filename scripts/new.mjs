@@ -291,7 +291,12 @@ async function main() {
         heat: 'medium',
         what_happened: 'Summary of verified facts with dates.',
         why_customers_care: 'Why customers will raise this in meetings.',
-        they_will_ask: ['What does this mean for our clusters?'],
+        they_will_ask: [
+          {
+            ask: 'What does this mean for our clusters?',
+            answer: 'Draft plain-English SA answer pending technical review.',
+          },
+        ],
         answer_with: { capabilities: [opts.capability || defaultCap] },
         talk_track_30s: '30-second spoken answer.',
         sources: ['https://www.redhat.com/en/blog/channel/security'],

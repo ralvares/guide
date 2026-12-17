@@ -10,8 +10,8 @@ stages:
 maturity: ga
 since: "1.6"
 support: >-
-  RHADS-SSC 1.9 adds Conforma 0.7 centralized policies, in-toto SBOM attestations, PAT-free GitHub App
-  setup, and optional deployment without RHDH. Note: RHADS-SSC 1.9 does not support air-gapped environments
+  Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC) 1.9 adds Conforma 0.7 centralized policies, in-toto SBOM attestations, PAT-free GitHub App
+  setup, and optional deployment without Red Hat Developer Hub (RHDH). Note: RHADS-SSC 1.9 does not support air-gapped environments
   or OpenShift FIPS mode.
 docs: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/
 owner: ralvares

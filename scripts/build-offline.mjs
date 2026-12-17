@@ -25,8 +25,11 @@ function walkFiles(dir) {
 }
 
 async function main() {
-  // 1. Ensure fresh built data
-  buildData({ outDir: DATA_DIR });
+  // 1. Ensure fresh built data without clobbering an already-synced meta.json unless --rebuild is requested
+  const forceRebuild = process.argv.includes('--rebuild');
+  if (forceRebuild || !fs.existsSync(path.join(DATA_DIR, 'meta.json'))) {
+    buildData({ outDir: DATA_DIR });
+  }
 
   // 2. Build IIFE bundle compatible with file:// protocol (no ES module CORS block)
   execFileSync(process.execPath, [path.join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js'), 'build', 'site'], {

@@ -1,15 +1,16 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How is data protected in transit and on node disks?
 answer: >-
-  OpenShift secures control-plane communication with TLS by default, while pod-to-pod traffic is plaintext by
+  OpenShift secures control-plane and ingress communication with TLS Security Profiles by default, while pod-to-pod traffic is plaintext by
   default unless you opt into included OVN-Kubernetes IPsec (for inter-node traffic) or included Service Mesh
   mTLS (`STRICT` mode) — both with no extra SKU. For data at rest on nodes, opt-in built-in etcd encryption
   protects Kubernetes Secrets, ConfigMaps, Routes, and OAuth tokens (not Pod `env` values or arbitrary CRDs),
-  and install-time opt-in RHCOS LUKS disk encryption (with TPM or NBDE Tang) encrypts node disks. Storage-layer
+  and install-time opt-in Red Hat Enterprise Linux CoreOS (RHCOS) LUKS disk encryption (with TPM or NBDE Tang) encrypts node disks. Storage-layer
   persistent volume (PV) encryption, database encryption/DLP controls, and external HSM master keys remain part
   of your storage and data-security layers.
 capabilities:
   - encryption-in-transit
+  - tls-policy
   - disk-encryption
   - encryption-at-rest-for-secrets
 intent: how-it-works
@@ -18,11 +19,9 @@ why_they_ask: >-
   and many teams assume Kubernetes encrypts pod traffic and secrets by default. Security architects need to
   separate what is enabled out of the box from what must be explicitly turned on.
 say_it_like_this: >-
-  Out of the box, OpenShift encrypts control-plane traffic, while app-to-app traffic stays unencrypted until you
-  opt into included node-to-node IPsec or Service Mesh strict mutual TLS. On disk, you can opt into cluster
-  secret-store encryption for Secrets, ConfigMaps, Routes, and OAuth tokens — not pod environment variables or
-  custom resources — and enable full node-disk encryption at install time, while persistent storage encryption,
-  database DLP, and external HSM keys stay in your storage and data-security stack.
+  Control-plane traffic is encrypted by default, while pod-to-pod traffic, cluster
+  secret-store encryption, and node disk encryption are opt-in -- and persistent storage
+  encryption, DLP, and external HSMs stay in your data stack.
 variants:
   - nbde tang disk encryption openshift
   - mtls ipsec etcd encryption

@@ -13,9 +13,9 @@ why_they_ask: >-
   generic CIS or NIST checklists. Platform teams want to automate those organization-specific checks in the
   same workflow instead of tracking them in spreadsheets.
 say_it_like_this: >-
-  Need a technical check that isn't in a standard checklist? With OpenShift's included Compliance Operator,
-  you can turn off rules that do not apply and add lightweight custom expression rules for your company's own
-  policies, while your GRC team tracks human and process controls.
+  When standard checklists do not fit, you can tailor out rules that do not apply and add
+  lightweight custom checks for internal Kubernetes policies -- while your governance team
+  tracks human and process controls.
 variants:
   - tailored profile customrule cel
   - custom compliance checks openshift

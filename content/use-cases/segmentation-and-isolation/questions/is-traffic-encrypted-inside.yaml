@@ -6,21 +6,23 @@ answer: >-
   once enabled: OVN-Kubernetes IPsec encrypts inter-node overlay traffic (not
   same-node pod-to-pod flows), while Service Mesh mTLS encrypts pod-to-pod
   traffic including same-node flows once workloads are enrolled and
-  `PeerAuthentication` is set to `STRICT`. Included Network Observability (with
-  eBPF IPsec tracking enabled) verifies IPsec flows while Service Mesh
-  observability confirms pod-to-pod mTLS.
+  `PeerAuthentication` is set to `STRICT` (and pairs with L7 `AuthorizationPolicy`
+  for per-service access control alongside cluster TLS Security Profiles on
+  ingress/API endpoints). Inspect cluster IPsec node configuration and Service
+  Mesh telemetry to verify encryption is active (see the Visibility & Inventory
+  track for eBPF network flow observability).
 capabilities:
   - encryption-in-transit
-  - network-flow-map
+  - tls-policy
+  - l7-service-authorization
 intent: how-it-works
 why_they_ask: >-
   Regulators and Zero Trust programs expect east-west traffic between services to be encrypted in transit, not
   sent in clear text across shared network infrastructure.
-say_it_like_this: Once you enable them, built-in OVN-Kubernetes IPsec locks
-  the highway between servers and included OpenShift Service Mesh mTLS locks the
-  private conversation between apps — both included at no extra SKU, and
-  included Network Observability (with eBPF IPsec tracking enabled) verifies
-  IPsec flows while Service Mesh observability confirms pod-to-pod mTLS.
+say_it_like_this: >-
+  Once enabled, node-level IPsec encrypts traffic between servers while service mesh mutual TLS
+  protects pod-to-pod traffic, even on the same node. Cluster observability lets you verify both are
+  active.
 variants:
   - east west encryption mtls ipsec
   - encrypt pod to pod traffic

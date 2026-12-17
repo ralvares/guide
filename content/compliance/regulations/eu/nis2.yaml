@@ -24,15 +24,15 @@ auditor_guidance:
   what_auditors_ask:
     - Under which Member State transposition law are you registered as an Essential or Important Entity, and show me proof of Art. 20 management-body approval of risk measures and executive cybersecurity training.
     - Show me how you satisfy all ten Art. 21(2) baseline measures across both IT and OT, including supply-chain vulnerability assessments of direct suppliers and tested business continuity plans.
-    - Show me your Art. 23 incident-reporting workflow proving 24-hour early warning, 72-hour incident notification, and 1-month final report submission to your national CSIRT and Competent Authority.
+    - Show me your Art. 23 incident-reporting workflow proving 24-hour early warning, 72-hour incident notification (24 hours for trust service providers), and 1-month final report submission to your designated national CSIRT or Competent Authority.
   dont_say_this:
     - Do not treat NIS2 as a uniform directly applicable EU regulation without checking the specific Member State's national transposition law and national CSIRT rules.
     - Do not claim OpenShift security tools satisfy Art. 20 board training/liability, corporate HR security, physical security, or non-OpenShift OT/IT systems.
     - Do not confuse NIS2 timelines (24h early warning / 72h notification) with DORA (4h from classification) or tell EU banks that NIS2 overrides DORA (DORA is lex specialis).
   evidence_artifacts:
     - National entity registration confirmation, board-approved Art. 21 cybersecurity risk-management policies, and signed Art. 20 management-body training attendance records.
-    - Direct-supplier supply-chain risk assessments (Art. 21(2)(d)) backed by RHTPA/Quay SBOMs, VEX advisories, and signed artifact provenance (RHTAS/Conforma), plus RHACS/Compliance Operator posture reports.
-    - Tested Art. 23 24h/72h/1-month national CSIRT incident-reporting playbooks, immutable SIEM monitoring logs, and dated OADP/GitOps backup and crisis-management exercise reports.
+    - Direct-supplier supply-chain risk assessments (Art. 21(2)(d)) backed by CI/CD- or RHACS-generated SBOMs and VEX advisories analyzed in Red Hat Trusted Profile Analyzer (RHTPA), Red Hat Quay Clair registry scan reports, and signed artifact provenance via Red Hat Trusted Artifact Signer (RHTAS) and Conforma, plus Red Hat Advanced Cluster Security (RHACS) and Compliance Operator posture reports.
+    - Tested Art. 23 24h/72h/1-month national CSIRT incident-reporting playbooks, immutable SIEM monitoring logs, and dated OpenShift API for Data Protection (OADP) and OpenShift GitOps backup and crisis-management exercise reports.
 segments:
   - telco
   - energy-and-utilities
@@ -41,16 +41,11 @@ segments:
 hubs:
   - vulnerability-management
   - supply-chain-integrity
-  - identity-and-access-control
-  - audit-and-logging
-  - platform-compliance
-  - network-segmentation
-  - runtime-threat-detection
   - resilience-and-recovery
+  - runtime-threat-detection
+  - identity-and-access-control
   - secrets-and-cryptography
-  - digital-sovereignty
-  - asset-inventory
-  - configuration-hardening
+  - audit-and-logging
 resolution: process
 in_force: '2024-10-18'
 url: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32022L2555

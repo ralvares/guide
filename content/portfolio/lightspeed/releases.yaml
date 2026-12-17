@@ -11,7 +11,7 @@ releases:
       assistant (GA on OCP 4.16+ with FIPS-mode support on x86_64, ppc64le, and s390x) and Autonomous OpenShift
       Lightspeed (Technology Preview requiring OCP 5.0) into a single Operator. It adds human-in-the-loop
       ApprovalPolicy CRs, active prompt-injection tool-result inspection, and customer-managed LiteLLM proxy
-      support while RHACS Lightspeed risk enrichment remains Technology Preview in RHACS 5.0.
+      support while Red Hat Advanced Cluster Security (RHACS) Lightspeed risk enrichment remains Technology Preview in RHACS 5.0.
     highlights:
       - title: "FIPS-mode support and interactive assistant hardening (GA)"
         kind: security
@@ -34,18 +34,18 @@ releases:
           Demonstrates auditable, human-approved agentic cluster operations with built-in prompt-injection screening
           before any automated cluster mutation runs.
         source: https://docs.redhat.com/en/documentation/red_hat_openshift_lightspeed/2.0/whats_new-openshift_lightspeed_version_2_0_2
-      - title: "RHACS Lightspeed risk enrichment (Technology Preview in RHACS 5.0)"
+      - title: "Red Hat Advanced Cluster Security (RHACS) Lightspeed risk enrichment (Technology Preview in RHACS 5.0)"
         kind: tech-preview
         what_changed: >
-          Integration between OpenShift Lightspeed and RHACS 5.0 (ROX_LIGHTSPEED_ENDPOINT with ClusterRoleBinding
-          and NetworkPolicy on the same cluster as RHACS Central) remains Technology Preview and is not supported
-          on RHACS Cloud Service.
+          Integration between OpenShift Lightspeed and Red Hat Advanced Cluster Security (RHACS) 5.0
+          (ROX_LIGHTSPEED_ENDPOINT with ClusterRoleBinding and NetworkPolicy on the same cluster as RHACS Central)
+          remains Technology Preview and is not supported on RHACS Cloud Service.
         why_it_matters: >
-          Gives security analysts natural-language triage backed by real RHACS vulnerability and policy data while
-          setting honest self-managed and Technology Preview expectations.
+          Gives security analysts natural-language triage backed by real Red Hat Advanced Cluster Security (RHACS)
+          vulnerability and policy data while setting honest self-managed and Technology Preview expectations.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-technology_preview_features
     deprecations:
-      - item: "Autonomous OpenShift Lightspeed on OCP 4.x clusters"
-        impact: "Autonomous Lightspeed CRs (LLMProvider, Agent, ApprovalPolicy) require OpenShift Container Platform 5.0 and remain Technology Preview; interactive Lightspeed assistant remains GA on OCP 4.16+."
-        replacement: "Use the GA interactive OpenShift Lightspeed assistant on OCP 4.16+ and evaluate Autonomous Lightspeed on dedicated OCP 5.0 test clusters."
+      - item: "Autonomous OpenShift Lightspeed on OpenShift 4.x clusters"
+        impact: "Autonomous Lightspeed CRs (LLMProvider, Agent, ApprovalPolicy) require OpenShift Container Platform 5.0 and remain Technology Preview; interactive Lightspeed assistant remains GA on OpenShift 4.16+."
+        replacement: "Use the GA interactive OpenShift Lightspeed assistant on OpenShift 4.16+ and evaluate Autonomous Lightspeed on dedicated OpenShift 5.0 test clusters."
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_openshift_lightspeed/2.0/whats_new-openshift_lightspeed_version_2_0_2

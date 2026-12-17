@@ -19,13 +19,18 @@ featured_for:
 gaps:
   - external-cmdb-cspm
 labs:
-  - threat-modeling-control-mapping
+  - cluster-workload-image-inventory
   - openshift-networking-demo-flow
+  - threat-modeling-control-mapping
 segment_notes:
   fsi: >-
     Regulators like DORA and SAMA expect a live, accurate inventory of critical
     ICT systems and software dependencies — spreadsheets go stale overnight.
   public-sector: Asset inventory is the foundation of NIST CM-8 and zero-trust readiness.
+  telco: >-
+    Distributed 5G core and edge fleets require automated live workload, image,
+    and eBPF network flow visibility across sites without manual per-cluster
+    spreadsheets.
 story:
   headline: Turn opaque clusters into a live radar screen in minutes.
   today: >-
@@ -34,11 +39,11 @@ story:
   if_nothing_changes: Every new zero-day or regulator audit triggers days of
     manual war-room discovery.
   after: >-
-    Built-in OpenShift Web Console and the included Network Observability
-    Operator give live per-cluster workload and traffic visibility with no extra
-    SKU, while optional add-ons add fleet-wide search (RHACM), centralized
-    security and risk inventory (RHACS), registry governance (Quay), and
-    company-wide SBOM indexing (RHTPA).
+    Built-in OpenShift Web Console and the included Network Observability Operator give live per-cluster workload
+    and traffic visibility with no extra SKU, while optional add-ons add fleet-wide search with Red Hat Advanced
+    Cluster Management (RHACM), centralized security and risk inventory with Red Hat Advanced Cluster Security
+    (RHACS), registry governance with Red Hat Quay, and company-wide SBOM indexing with Red Hat Trusted Profile
+    Analyzer (RHTPA).
 discovery:
   - ask: If a critical zero-day hit a popular Java or Python library tonight, how
       many minutes would it take to list every affected app running across all
@@ -73,11 +78,11 @@ objections:
       - ciso
     reply: Traditional CMDBs track servers, not short-lived containers that spin up
       and disappear in seconds. OpenShift Network Observability (included)
-      captures live pod flows, while optional RHACS and Trusted Profile Analyzer
-      continuously index every running image, library SBOM, and risk factor in
-      real time.
+      captures live pod flows, while optional Red Hat Advanced Cluster Security
+      (RHACS) and Red Hat Trusted Profile Analyzer (RHTPA) continuously index
+      every running image, library SBOM, and risk factor in real time.
   - they_say: We already use a third-party container scanner — do we have to buy
-      RHACS just to see traffic?
+      Red Hat Advanced Cluster Security (RHACS) just to see traffic?
     audiences:
       - security-architect
       - platform-engineer
@@ -88,11 +93,13 @@ objections:
     audiences:
       - risk-compliance
       - ciso
-    reply: Nor should they — optional OpenShift Lightspeed (with RHACS AI
-      security workflows in Technology Preview) is strictly a fast plain-English
-      triage assistant for humans, while official audit exports always come from
-      deterministic OpenShift, optional RHACS, or optional RHTPA reports (and
-      platform benchmark scans covered in the Compliance & Audit track).
+    reply: Nor should they — optional OpenShift Lightspeed, with Red Hat
+      Advanced Cluster Security (RHACS) AI security workflows in Technology
+      Preview, is strictly a fast plain-English triage assistant for humans,
+      while official audit exports always come from deterministic OpenShift,
+      optional RHACS, or optional Red Hat Trusted Profile Analyzer (RHTPA)
+      reports (and platform benchmark scans covered in the Compliance & Audit
+      track).
   - they_say: Collecting SBOMs for every app sounds like huge extra work for developers.
     audiences:
       - developer
@@ -108,6 +115,10 @@ question_order:
   - which-images-in-production
   - what-components-inside-apps
   - what-talks-to-what
+  - netobserv-vs-rhacs-network-graph
   - which-workloads-are-riskiest
+  - prove-complete-asset-inventory-auditor
+  - roll-out-fleet-visibility
   - ask-security-questions-plain-language
+  - visibility-limits-cmdb-and-cspm
 category: see-and-prevent

@@ -2,13 +2,13 @@
 name: Red Hat Trusted Libraries
 short: Trusted Libraries
 summary: >-
-  Curated, built-from-source open-source package index (starting with Python via pip/uv at
+  Curated, built-from-source open-source package index (Technology Preview, starting with Python via pip/uv at
   packages.redhat.com/trusted-libraries) produced in Red Hat's hardened Konflux build factory with SLSA Level 3
   provenance, cryptographic signatures, and SBOMs.
 upstream:
   - Konflux
   - Sigstore
-docs: https://packages.redhat.com/
+docs: https://docs.redhat.com/en/documentation/red_hat_trusted_libraries/
 sku:
   offerings:
     - Red Hat Trusted Libraries

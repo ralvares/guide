@@ -1,14 +1,15 @@
 # yaml-language-server: $schema=../../../schemas/demo.schema.json
 title: Sandbox an autonomous AI agent with Kata micro-VMs, default-deny egress, and MCP Gateway controls
 capabilities:
-  - agent-sandboxing-and-mcp-security
+  - agent-sandboxing
+  - mcp-gateway-security
 lab: ai-agent-sandboxing-kata-egress
 audiences:
   - security-architect
   - platform-engineer
   - security-engineer
   - ciso
-minutes: 6
+minutes: 5
 environment:
   needs: >-
     OpenShift 4.22+ or 5.0 cluster with OpenShift Sandboxed Containers 1.14 (Kata RuntimeClass and GA Agent Sandbox

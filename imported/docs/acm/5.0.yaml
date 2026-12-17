@@ -1,8 +1,8 @@
 # source: https://github.com/stolostron/rhacm-docs.git (5.0_prod)
 # source_version: 5.0
-# imported: 2026-12-16
+# imported: 2026-12-17
 # license: Apache-2.0 (Red Hat Documentation)
-# checksum: sha256:ecf3fc7c93950af63c094eb271959447fb7ef2f6d8a16bebca5c9cbc05e72bad
+# checksum: sha256:2752e1ba9c9dfb777f97f4dae0d72cf20babe48ca941539869d251e03d6fe697
 - id: governance/add_policy_policy_set
   title: Add a policy to a policy set
   headings: []
@@ -18,9 +18,9 @@
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/adv_template_process
 - id: governance/ansible_grc
-  title: Integrate with governance
+  title: Integrate Ansible Automation Platform with governance
   headings: []
-  summary: Integrate with governance
+  summary: Integrate Ansible Automation Platform with governance
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/ansible_grc
 - id: governance/cert_policy_ctrl
@@ -85,8 +85,8 @@
 - id: governance/create_policy_console
   title: Create a cluster security policy from the console
   headings: []
-  summary: . Log in to your Red Hat Advanced Cluster Management. . Go to the Governance page and click Create policy. As
-    you create your new policy from the console, a YAML file is also created in the YAML editor. . To view the YAML
+  summary: Log in to your Red Hat Advanced Cluster Management console. Go to the Governance page and click Create policy.
+    As you create your new policy from the console, a YAML file is also created in the YAML editor. To view the YAML
     editor, select the toggle at the beginning of t
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/create_policy_console
@@ -148,7 +148,7 @@
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/gatekeeper_operator/channels
 - id: governance/gatekeeper_operator/config_gk_operator
-  title: Configure the
+  title: Configure the Gatekeeper Operator
   headings: []
   summary: "Required access: Cluster administrator"
   tech_preview: false
@@ -174,11 +174,11 @@
 - id: governance/gatekeeper_operator/general_support
   title: General support
   headings: []
-  summary: "To understand the support you receive from the , see the following list:"
+  summary: "To understand the support you receive from Red Hat, see the following list:"
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/gatekeeper_operator/general_support
 - id: governance/gatekeeper_operator/gk_operator_overview
-  title: overview
+  title: Gatekeeper Operator overview
   headings: []
   summary: Deploy and check Gatekeeper ConstraintTemplates and constraints on managed clusters by using the Red Hat
     Advanced Cluster Management policy integration. Enforce Kubernetes custom resource definition-based policies that
@@ -210,13 +210,13 @@
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/gatekeeper_operator/remove_gk_instance
 - id: governance/gatekeeper_operator/remove_gk_operator
-  title: Remove the
+  title: Remove the Gatekeeper Operator
   headings: []
   summary: "Required access: Cluster administrator"
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/gatekeeper_operator/remove_gk_operator
 - id: governance/gatekeeper_operator/update_gk
-  title: Update Gatekeeper and the
+  title: Update Gatekeeper and the Gatekeeper Operator
   headings: []
   summary: "Required access: Cluster administrator"
   tech_preview: false
@@ -250,13 +250,13 @@
 - id: governance/grc_arch_components
   title: Governance architecture components
   headings: []
-  summary: "Governance policy framework::"
+  summary: Governance architecture components
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/grc_arch_components
 - id: governance/grc_automation_config
   title: Governance automation configuration
   headings: []
-  summary: "Manual run:: Manually set this automation to run once. After the automation runs, it is set to disabled. Note:
+  summary: "Manual run: Manually set this automation to run once. After the automation runs, it is set to disabled. Note:
     You can only select Manual run mode when the schedule frequency is disabled."
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/grc_automation_config
@@ -429,9 +429,9 @@
 - id: governance/policy_cli_tool
   title: Command line policytools overview
   headings: []
-  summary: "template-resolver:: The template-resolver is a subcommand for policytools that resolves managed cluster and
-    hub cluster templates that are embedded in policies. The template-resolver reads from either a file, or from
-    standard input."
+  summary: "template-resolver: The template-resolver is a subcommand for policytools that resolves managed cluster and hub
+    cluster templates that are embedded in policies. The template-resolver reads from either a file, or from standard
+    input."
   tech_preview: true
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/policy_cli_tool
 - id: governance/policy_controllers_intro
@@ -470,9 +470,9 @@
 - id: governance/policy_set_ctrl
   title: Policy set controller
   headings: []
-  summary: "Additionally, when a policy is a part of multiple policy sets, existing and new Placement resources remain in
+  summary: Additionally, when a policy is a part of multiple policy sets, existing and new Placement resources remain in
     the policy. When a user removes a policy from the policy set, the policy is not applied to the cluster that is
-    selected in the policy set, but the placements remain. The "
+    selected in the policy set, but the placements remain. The
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/policy_set_ctrl
 - id: governance/psp_policy
@@ -653,13 +653,13 @@
 - id: governance/view_policy_cli
   title: View your security policy from the command line
   headings: []
-  summary: ". View details for a specific security policy by running the following command:"
+  summary: "View details for a specific security policy by running the following command:"
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/view_policy_cli
 - id: governance/view_policy_console
   title: View your security policy from the console
   headings: []
-  summary: ". Navigate to the Governance page to view a table list of your policies. Note: You can filter the table list
-    of your policies by selecting the Policies tab or Cluster violations tab."
+  summary: "Navigate to the Governance page to view a table list of your policies. Note: You can filter the table list of
+    your policies by selecting the Policies tab or Cluster violations tab."
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/view_policy_console

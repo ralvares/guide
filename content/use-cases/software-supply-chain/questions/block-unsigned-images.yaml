@@ -6,7 +6,7 @@ answer: >-
   image manifest signatures natively in CRI-O at image pull time on worker
   nodes (while OpenShift release payloads are verified automatically in
   OpenShift 4.20+ / 5.0) with zero extra add-ons, blocking unsigned or tampered
-  images before a container starts. Optional RHACS then adds Kubernetes API
+  images before a container starts. Optional Red Hat Advanced Cluster Security (RHACS) then adds Kubernetes API
   admission blocking, centralized multi-cluster signature policies, CI checks
   via `roxctl`, and fleet-wide compliance dashboards.
 capabilities:
@@ -16,10 +16,9 @@ why_they_ask: >-
   Without automated signature checks before containers start, a compromised registry credential or hurried manual
   push can land unverified code directly in production.
 say_it_like_this: >-
-  Signing without verification is like locking a door and never checking the key. Once you configure OpenShift's
-  built-in image signature policy for your app registries, every node verifies signatures at pull time with no
-  extra add-on — and optional Red Hat Advanced Cluster Security (RHACS) adds deploy-time API blocking, pipeline
-  checks, and multi-cluster visibility.
+  Signing without verification is like locking a door and never checking the key. Configure a cluster
+  signature policy so nodes reject unsigned images at pull time, and add fleet-wide admission checks
+  if needed.
 variants:
   - enforce signed containers admission
   - block unsigned deployments

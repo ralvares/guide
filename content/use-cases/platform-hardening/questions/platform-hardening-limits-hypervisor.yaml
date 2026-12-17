@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: What host and infrastructure layers sit outside OpenShift platform hardening?
+answer: >-
+  OpenShift hardens the container host OS with immutable Red Hat Enterprise Linux CoreOS (RHCOS), SELinux enforcing,
+  atomic updates, and opt-in periodic File Integrity Operator AIDE scans, and enforces non-root `restricted-v2` SCCs
+  by default (with Pod Security Admission `warn`/`audit` synced by default and `enforce=restricted` opt-in per
+  namespace) inside the
+  cluster, but four layers stay outside its control: (1) **physical datacenter security, BIOS/UEFI firmware, and
+  BMC/iLO management**; (2) **underlying cloud infrastructure or virtualization hypervisors** (VMware, KVM, bare-metal
+  IaaS control planes); (3) **install-time-only host choices** like FIPS mode or RHCOS LUKS disk encryption (which
+  cannot be enabled retroactively after installation); and (4) **explicit Day-2 host hardening** such as disabling
+  `sshd` via MachineConfig (not disabled by default on RHCOS) and restricting `oc debug node` RBAC.
+capabilities:
+  - immutable-managed-os
+  - host-file-integrity
+  - workload-privilege-guardrails
+intent: limits
+why_they_ask: >-
+  Infrastructure auditors and security architects want an honest boundary showing what immutable host OS and
+  pod-level admission guardrails protect versus what hypervisor, firmware, and Day-2 operational teams still own.
+say_it_like_this: >-
+  OpenShift hardens the host OS and container boundaries inside the cluster, while physical hardware,
+  firmware, cloud hypervisors, install-time encryption choices, and Day-2 node access rules remain
+  shared duties.
+variants:
+  - limits of rhcos immutability and platform hardening
+  - is sshd disabled by default on rhcos openshift
+difficulty: basic
+owner: ralvares
+status: draft

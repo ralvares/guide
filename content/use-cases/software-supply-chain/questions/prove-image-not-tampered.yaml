@@ -8,7 +8,7 @@ answer: >-
   cryptographic signing and transparency logs with zero long-lived laptop keys —
   verified natively in CRI-O by built-in OpenShift `ClusterImagePolicy` (once
   configured for your application registry scopes) or centrally at API admission
-  by optional RHACS.
+  by optional Red Hat Advanced Cluster Security (RHACS).
 capabilities:
   - signing-and-provenance
   - signature-verification-at-admission
@@ -17,10 +17,9 @@ why_they_ask: >-
   After high-profile build-pipeline attacks, auditors and customers ask for cryptographic proof that a deployed
   container came from an authorized CI pipeline and was not altered after build.
 say_it_like_this: >-
-  Once installed and configured, included OpenShift Pipelines records tamper-evident proof of how each image was
-  built, optional Red Hat Trusted Artifact Signer applies a keyless factory seal without long-lived developer
-  keys, and OpenShift's built-in image signature policy — or optional Red Hat Advanced Cluster Security (RHACS) —
-  checks that seal before any container starts.
+  Your build pipeline records tamper-evident build proof and applies a keyless cryptographic seal
+  without long-lived developer keys. Cluster signature checks then verify that seal before any
+  container starts.
 variants:
   - sigstore keyless container signing
   - prove build provenance

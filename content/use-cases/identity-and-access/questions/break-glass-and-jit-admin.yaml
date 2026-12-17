@@ -1,18 +1,19 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Can OpenShift handle just-in-time (JIT) admin and break-glass approvals, or do we still need CyberArk / PAM?
 answer: >-
-  Be honest: OpenShift does not replace an enterprise PAM tool. OpenShift enforces group-based RBAC, short-lived
-  OIDC tokens, and complete API audit logs — while ticketed break-glass approval, time-boxed group elevation,
-  and session video recording belong to your IdP/PAM (such as Entra PIM, CyberArk, or BeyondTrust).
+  OpenShift does not replace an enterprise PAM tool. OpenShift enforces group-based RBAC, short-lived OIDC
+  tokens, and local API audit logs — forwarded off-cluster to your immutable SIEM via the opt-in included
+  OpenShift Logging Operator, with optional Red Hat Advanced Cluster Security (RHACS) alerting on break-glass exec
+  or secret reads — while
+  ticketed break-glass approval, time-boxed group elevation, and session video recording belong to your
+  IdP/PAM (such as Entra PIM, CyberArk, or BeyondTrust).
 capabilities:
   - federated-authentication
-  - privilege-review
-  - api-audit-policy
   - api-activity-detection
 intent: limits
 why_they_ask: >-
   Auditors flag standing cluster-admin privileges as a major finding, and enterprises already investing in PAM
-  or Entra PIM want to know how OpenShift fits into their existing approval workflows. CISOs appreciate an
+  or Entra PIM want to know how their container platform fits into existing approval workflows. CISOs appreciate an
   honest answer on what the platform enforces versus what stays in their PAM tool.
 say_it_like_this: >-
   OpenShift locks the doors and logs every badge swipe; your PAM or Entra PIM tool decides who gets a temporary
@@ -25,8 +26,9 @@ difficulty: intermediate
 audiences:
   ciso: >-
     OpenShift complements your existing PAM investment rather than replacing it: eliminate standing cluster-admin
-    bindings, map a dedicated emergency group governed by Microsoft Entra PIM or CyberArk, forward built-in API
-    audit logs straight to your SIEM for alerting, and optionally add Red Hat Advanced Cluster Security (RHACS)
-    for real-time cluster alerts the moment emergency access is used.
+    bindings, map a dedicated emergency group governed by Microsoft Entra PIM or CyberArk, capture local API
+    audit logs and forward them via the opt-in included OpenShift Logging Operator (ClusterLogForwarder) to
+    your immutable SIEM for alerting, and optionally add Red Hat Advanced Cluster Security (RHACS) for real-time
+    cluster alerts the moment emergency access is used.
 owner: ralvares
 status: draft

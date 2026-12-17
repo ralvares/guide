@@ -9,7 +9,7 @@ analogy: Normal TLS is checking the bank teller badge before handing over cash;
 category: fundamentals
 aliases:
   - Mutual TLS
-  - Zero Trust Networking
+  - Two-Way TLS
 see_also:
   - zero-trust
   - encryption-states

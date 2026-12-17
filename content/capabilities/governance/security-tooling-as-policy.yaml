@@ -18,6 +18,8 @@ outcomes:
   metric: Time to onboard a new cluster to full security baseline.
   effort: GitOps + OpenShift Platform Plus PolicySet.
   money: Repeatable day-1 security in a box.
+labs:
+  - gitops-rhacm-fleet-governance
 tags:
   - multi-cluster
 owner: ralvares
@@ -31,5 +33,6 @@ solution_layers:
     OpenShift GitOps (Argo CD, included operator) continuously reconciles cluster operators, RBAC, and
     security configurations from version-controlled Git repositories.
   products: >-
-    RHACM applies the OpenShift Platform Plus PolicySet automatically to onboard new clusters with RHACS, Quay,
-    and Compliance Operator baselines using curated PolicySets.
+    Red Hat Advanced Cluster Management (RHACM) applies the OpenShift Platform Plus PolicySet to deploy Red Hat
+    Quay and Red Hat Advanced Cluster Security (RHACS) Central on the hub cluster and consistently onboard
+    managed clusters with RHACS Secured Cluster Services and Compliance Operator baselines.

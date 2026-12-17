@@ -29,8 +29,16 @@ segment_notes:
   fsi: >-
     DORA requires rapid incident detection, classification and forensic
     reporting within strict hours — lead with built-in OpenShift API audit logs
-    and included OpenShift Logging SIEM forwarding, plus optional RHACS process
+    and included OpenShift Logging SIEM forwarding, plus optional Red Hat Advanced Cluster Security (RHACS) process
     lineage.
+  telco: >-
+    Combine included Network Observability eBPF flow telemetry and OpenShift
+    Logging forwarding with optional Red Hat Advanced Cluster Security (RHACS) runtime process baselines to detect
+    lateral movement across distributed 5G core and edge clusters.
+  public-sector: >-
+    Forward Kubernetes API audit logs off-cluster to an immutable WORM SIEM via
+    included OpenShift Logging (never relying on local node logs alone) and pair
+    with optional Red Hat Advanced Cluster Security (RHACS) runtime detection for NIST SI-4 and DISA STIG evidence.
 story:
   headline: Spot container intrusions in seconds and hand your SOC the full movie,
     not just a blurry alert.
@@ -40,12 +48,11 @@ story:
   if_nothing_changes: Attackers live inside clusters undetected and incident
     responders cannot reconstruct what happened.
   after: >-
-    Built-in OpenShift hardening (immutable RHCOS, non-root SCCs, and API audit
-    logs) plus included OpenShift Logging and Network Observability stream
-    cluster audit and network telemetry off-cluster to your SIEM at no extra SKU
-    — while optional RHACS adds
-    container process baselines, runtime containment, and MITRE-mapped alerts
-    into your existing SIEM.
+    Built-in OpenShift hardening (immutable Red Hat Enterprise Linux CoreOS (RHCOS), non-root Security Context
+    Constraints (SCCs), and API audit logs) plus included OpenShift Logging and Network Observability stream
+    cluster audit and network telemetry off-cluster to your SIEM at no extra SKU — while optional Red Hat
+    Advanced Cluster Security (RHACS) adds container process baselines, runtime containment, and MITRE-mapped
+    alerts into your existing SIEM.
 discovery:
   - ask: If someone opened an interactive shell inside a production container or
       launched a cryptominer right now, how many seconds before your SOC would
@@ -82,16 +89,16 @@ objections:
       - ciso
     reply: Host EDR tools rarely understand Kubernetes namespaces, pod labels, image
       digests, or user RBAC context. Built-in OpenShift already reduces
-      post-exploit risk with immutable RHCOS, non-root SCCs, and API audit logs
+      post-exploit risk with immutable Red Hat Enterprise Linux CoreOS (RHCOS), non-root SCCs, and API audit logs
       plus included OpenShift Logging and eBPF Network Observability flows — and
-      optional RHACS adds Kubernetes-native eBPF process baselines mapped to
+      optional Red Hat Advanced Cluster Security (RHACS) adds Kubernetes-native eBPF process baselines mapped to
       MITRE ATT&CK.
   - they_say: Our SOC does not want yet another console to stare at.
     audiences:
       - security-engineer
       - it-director
     reply: They do not have to — included OpenShift Logging and Network
-      Observability stream audit and flow logs natively, and optional RHACS
+      Observability stream audit and flow logs natively, and optional Red Hat Advanced Cluster Security (RHACS)
       streams structured runtime alerts directly into Splunk, Sentinel, QRadar,
       or any webhook/syslog SIEM.
   - they_say: Auto-killing pods on runtime alerts could cause a production outage
@@ -99,26 +106,30 @@ objections:
     audiences:
       - platform-engineer
       - it-director
-    reply: Runtime enforcement in optional RHACS is always opt-in per policy.
+    reply: Runtime enforcement in optional Red Hat Advanced Cluster Security (RHACS) is always opt-in per policy.
       Teams start in alert-only mode, lock known-good process baselines per
       deployment, and enable automated pod kill only for zero-ambiguity threats
       like package managers or cryptominers in immutable production pods.
-  - they_say: Can RHACS or OpenShift replace our corporate SIEM or 24/7 SOC?
+  - they_say: Can Red Hat Advanced Cluster Security (RHACS) or OpenShift replace our corporate SIEM or 24/7 SOC?
     audiences:
       - ciso
       - risk-compliance
     reply: No — built-in OpenShift telemetry (API audit logs, included OpenShift
-      Logging, and Network Observability) and optional RHACS runtime detection
+      Logging, and Network Observability) and optional Red Hat Advanced Cluster Security (RHACS) runtime detection
       are high-signal Kubernetes feeds for your SIEM and SOC; long-term
       cross-enterprise log retention and 24/7 human incident response remain
       with your SOC/SIEM.
 owner: ralvares
 status: draft
 question_order:
+  - what-is-container-runtime-security
   - spot-unusual-without-rules
   - detect-cryptominer-or-shell
   - detect-shell-or-secret-read
   - stop-attack-automatically
   - reconstruct-incident
   - alerts-to-soc-siem
+  - ebpf-vs-kernel-modules-and-performance
+  - consolidate-runtime-security-tools
+  - runtime-detection-limits-and-forensics
 category: detect-and-govern

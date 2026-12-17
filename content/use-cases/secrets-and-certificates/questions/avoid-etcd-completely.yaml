@@ -15,10 +15,9 @@ why_they_ask: >-
   Strict financial and public-sector policies sometimes forbid storing sensitive credentials inside the cluster
   datastore at all, even when etcd encryption is turned on.
 say_it_like_this: >-
-  OpenShift's included Secrets Store CSI Driver mounts passwords straight from your corporate vault into running
-  container memory — with Kubernetes secret mirroring turned off, nothing is ever written to the cluster
-  database. Turn on the opt-in enableSecretRotation=true driver flag for automatic rotation and make sure apps
-  reload mounted files when secrets rotate, because environment variables do not update on the fly.
+  Yes. Instead of writing passwords into the cluster database, OpenShift can mount secrets straight
+  from your vault into container memory as files. Just disable secret mirroring and have apps reload
+  files when values rotate.
 variants:
   - secrets store csi driver no etcd
   - mount vault secrets ephemeral volume

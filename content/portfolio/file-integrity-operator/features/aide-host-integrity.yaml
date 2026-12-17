@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: AIDE node file integrity monitoring
-summary: Monitors critical host OS files across cluster nodes for unauthorized changes using AIDE.
+summary: >-
+  Opt-in included operator that runs periodic scheduled AIDE file integrity scans (15-minute default, not
+  real-time inline blocking) across Red Hat Enterprise Linux CoreOS (RHCOS) nodes to detect unauthorized host file changes.
 stages:
   - platform
   - evidence

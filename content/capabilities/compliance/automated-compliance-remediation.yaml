@@ -9,7 +9,7 @@ hubs:
   - hub: platform-compliance
     coverage: partial
     coverage_note: >-
-      Covered: declarative platform and RHCOS node benchmark remediations applied safely via Compliance
+      Covered: declarative platform and Red Hat Enterprise Linux CoreOS (RHCOS) node benchmark remediations applied safely via Compliance
       Operator within approved maintenance windows. Still needed: scheduled benchmark scanning, custom
       organizational controls, workload compliance checks, and formal GRC/auditor sign-off.
   - hub: configuration-hardening
@@ -18,6 +18,8 @@ hubs:
       Covered: repeatable, version-controlled host OS and control-plane benchmark hardening settings across
       cluster nodes via Compliance Operator without manual SSH changes. Still needed: pod/workload privilege
       guardrails (SCCs, seccomp/SELinux profiles), network segmentation, and application-level hardening.
+gaps:
+  - grc-audit-certification
 outcomes:
   risk: Closes benchmark configuration drift consistently across nodes.
   metric: Time from benchmark failure detection to verified remediation.
@@ -33,5 +35,6 @@ solution_layers:
     Review generated remediations in a staging cluster and schedule automatic node rollouts inside approved
     change windows to avoid unplanned worker reboots.
   platform: >-
-    OpenShift Compliance Operator (included operator) translates failing platform and RHCOS node checks into
-    declarative ComplianceRemediation and MachineConfig updates applied safely by the Machine Config Operator.
+    OpenShift Compliance Operator (opt-in included operator) translates failing platform and Red Hat Enterprise Linux CoreOS (RHCOS) node checks into
+    declarative ComplianceRemediation objects — patching Kubernetes API resources for platform fixes and generating
+    MachineConfig updates applied safely by the Machine Config Operator for node fixes.

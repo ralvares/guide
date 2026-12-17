@@ -6,8 +6,8 @@ quote: Our teams want to deploy AI fast, but how do we stop data leaks, poisoned
 primer: >-
   Securing AI is like running a high-security research kitchen: you have to
   check **where the ingredients came from** (model weights & training data),
-  keep **secret recipes locked while cooking** (private hosting & Confidential
-  GPUs — Tech Preview), **taste-test every dish before serving** (runtime guardrails
+  keep **secret recipes locked while cooking** (private hosting and hardware-encrypted
+  confidential GPUs), **taste-test every dish before serving** (runtime guardrails
   blocking Personally Identifiable Information (PII) leaks or prompt injection), and **limit what the kitchen robots
   can touch** (least-privilege identities for Retrieval-Augmented Generation (RAG) pipelines and AI agents).
 
@@ -38,6 +38,9 @@ gaps:
   - sovereign-cloud-hosting
   - llm-prompt-injection-advanced
   - confidential-tee-hardware-limits
+  - hsm-hyok-hardware
+  - data-classification-dlp
+  - grc-audit-certification
 labs:
   - ai-modelcar-provenance-signing
   - ai-nemo-guardrails-safety
@@ -52,6 +55,10 @@ segment_notes:
   public-sector: >-
     Highlight air-gapped Sovereign AI hosting where citizen data and
     national-language models never leave sovereign infrastructure.
+  telco: >-
+    Highlight private in-country AI operations for network-ops and subscriber
+    workloads with strict egress controls, isolated GPU pools, and audited MCP
+    tool access.
 story:
   headline: >-
     Deploy Sovereign AI fast without leaking customer data, running poisoned
@@ -65,24 +72,24 @@ story:
     model introduces a backdoor, or an over-privileged AI agent accesses
     restricted internal systems.
   after: >-
-    OpenShift's built-in non-root defaults, egress controls, and included
-    operators (Sandboxed Containers, Trustee, Zero Trust Workload Identity
-    Manager, and Service Mesh) keep AI workloads isolated inside your sovereign
-    boundary with no extra license. Optional add-ons then layer on independently
-    where needed: Red Hat OpenShift AI 3.6 for private ModelCar serving, inline
-    NVIDIA NeMo Guardrails (managed via the TrustyAI Operator, with fail-closed
-    MaaS gateway enforcement GA in 3.6), OpenShell agent sandboxing (Tech
-    Preview standalone Helm deployment requiring Agent Sandbox 1.0 GA in OSC
-    1.14), and Confidential GPUs (Tech Preview); Red Hat Quay for private model
-    registry storage; Red Hat Trusted Artifact Signer (RHTAS) for keyless
-    ModelCar signing; Red Hat Connectivity Link 1.5 for GA MCP gateway 1.0
-    controls (with OpenShift AI 3.6 gateway/AI Hub MCP Catalog integration in
-    Tech Preview); and Red Hat Advanced Cluster Security (RHACS) for
-    deploy-time signature policy checks.
+    OpenShift's built-in non-root defaults, egress controls, native
+    ClusterImagePolicy signature checks, and included operators (OpenShift
+    Sandboxed Containers (OSC), Trustee, and Zero Trust Workload Identity
+    Manager) keep AI workloads isolated inside your sovereign boundary with no
+    extra license. Optional add-ons then layer on independently where needed:
+    Red Hat OpenShift AI 3.6 for private ModelCar serving, inline NVIDIA NeMo
+    Guardrails (managed via the TrustyAI Operator, with bidirectional MaaS
+    gateway enforcement GA in 3.6; monitor Red Hat Connectivity Link (RHCL)
+    MissingDependency status conditions to avoid fail-open gaps), OpenShell
+    agent sandboxing (Tech Preview standalone Helm deployment requiring Agent
+    Sandbox 1.0 GA in OSC 1.14), and Confidential GPUs (Tech Preview); Red Hat
+    Quay for private model registry storage; Red Hat Trusted Artifact Signer
+    (RHTAS) for keyless ModelCar signing; and Red Hat Connectivity Link 1.5 for
+    GA MCP gateway 1.0 controls (with OpenShift AI 3.6 gateway/AI Hub MCP
+    Catalog integration in Tech Preview).
 discovery:
   - ask: Where are your teams running LLMs and AI agents today — and how do you
-      guarantee proprietary European customer data and prompts never leave your
-      boundary?
+      verify proprietary customer data and prompts never leave your boundary?
     listen_for: Shadow public LLM API usage, GDPR / EU AI Act concerns, need for
       sovereign hosting
     leads_to:
@@ -118,24 +125,25 @@ objections:
       - security-architect
     reply: "Prompt filters are essential for PII and toxicity (optional OpenShift AI 3.6 NVIDIA NeMo Guardrails managed via the TrustyAI Operator — the sole supported guardrails framework now that FMS Guardrails Orchestrator is removed in 3.6),
       but clever indirect prompt injections can still trick an autonomous agent.
-      Layer OS-enforced isolation: OpenShift non-root SCCs and NetworkPolicies
-      (built in), Kata Sandboxed Containers and Agent Sandbox 1.0 GA (included
-      in OSC 1.14), and OpenShell kernel-level sandboxing (Technology Preview
+      Layer OS-enforced isolation: built-in OpenShift non-root SCCs and NetworkPolicies,
+      included OpenShift Sandboxed Containers (OSC) 1.14 with Kata Sandboxed Containers
+      and Agent Sandbox 1.0 GA, and OpenShell kernel-level sandboxing (Technology Preview
       standalone Helm deployment in optional OpenShift AI 3.6)."
   - they_say: Does OpenShift AI make us EU AI Act compliant out of the box?
     audiences:
       - risk-compliance
       - ciso
     reply: >-
-      Stay honest: EU AI Act compliance requires legal risk classification,
-      data governance, and human oversight processes. Built-in OpenShift
-      provenance and workload identity controls plus optional OpenShift AI and
-      supply-chain add-ons provide auditable technical controls — signed
-      ModelCars, NVIDIA NeMo Guardrails (managed via the TrustyAI Operator), and
-      Confidential GPUs (Technology Preview; verify target release/hardware
-      matrix — requires NVIDIA Hopper/Blackwell Confidential GPUs plus Intel TDX
-      or AMD SEV-SNP CPUs) — that back up your governance (see the Compliance &
-      Audit track for cluster audit log archiving).
+      No platform alone makes an AI application EU AI Act compliant — compliance
+      requires customer-owned legal risk classification, data governance, and
+      human oversight processes. Built-in OpenShift provenance and workload
+      identity controls plus optional OpenShift AI and supply-chain add-ons
+      provide auditable technical controls — signed ModelCars, NVIDIA NeMo
+      Guardrails (managed via the TrustyAI Operator), and Confidential GPUs
+      (Technology Preview; verify target release/hardware matrix — requires
+      NVIDIA Hopper/Blackwell Confidential GPUs plus Intel TDX or AMD SEV-SNP
+      CPUs) — that back up your governance (see the Compliance & Audit track for
+      cluster audit log archiving).
   - they_say: How do we stop an AI model or agent from accidentally leaking another
       department's RAG documents?
     audiences:
@@ -158,7 +166,7 @@ objections:
       OpenShift's built-in oc-mirror v2 and disconnected foundation let you
       mirror the platform and OCI ModelCar artifacts into any local OCI registry
       with zero external internet access — and optional OpenShift AI, private
-      Red Hat Quay, and RHTAS layer on model serving, registry management, and
+      Red Hat Quay, and Red Hat Trusted Artifact Signer (RHTAS) layer on model serving, registry management, and
       offline signing inside that air-gapped perimeter.
 owner: ralvares
 status: draft

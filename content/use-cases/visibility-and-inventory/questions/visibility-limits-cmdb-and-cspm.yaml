@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Does OpenShift or Red Hat Advanced Cluster Security (RHACS) replace our enterprise CMDB, ITAM, or cloud CSPM?
+answer: >-
+  No. Built-in OpenShift plus optional **Red Hat Advanced Cluster Management (RHACM)** for fleet search, **Red
+  Hat Advanced Cluster Security (RHACS)** for deployment and image inventory, **Red Hat Quay** for registry
+  inventory, and **Red Hat Trusted Profile Analyzer (RHTPA)** for SBOM indexing give you live, authoritative
+  inventory for Kubernetes clusters,
+  running pods/VMs, container image digests, and software packages inside those applications. Organization-wide
+  hardware, end-user laptops, legacy VMs outside OpenShift, SaaS subscriptions, business-owner metadata, and cloud
+  account posture (AWS/Azure/GCP IAM and buckets) stay in your enterprise CMDB, ITAM, and CSPM platforms — fed by
+  API exports from the cluster layer.
+capabilities:
+  - workload-inventory
+  - image-inventory
+  - sbom-inventory
+intent: limits
+why_they_ask: >-
+  Auditors under DORA, NIS2, and ISO 27001 A.5.9 ask for a complete enterprise asset inventory, and architects want
+  clarity on where Kubernetes inventory ends and corporate CMDB/CSPM begins.
+say_it_like_this: >-
+  OpenShift and its security tools are your live source of truth for clusters, workloads, images, and
+  SBOMs. Feed that into your enterprise CMDB, and keep your CSPM for cloud accounts, laptops, and
+  non-Kubernetes assets.
+variants:
+  - does rhacs replace cmdb or servicenow itam
+  - kubernetes inventory vs enterprise cmdb cspm
+difficulty: basic
+owner: ralvares
+status: draft

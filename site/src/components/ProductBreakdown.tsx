@@ -1,22 +1,6 @@
-import {
-  Alert,
-  Card,
-  CardBody,
-  CardTitle,
-  Flex,
-  FlexItem,
-  Gallery,
-  GalleryItem,
-  Label,
-  LabelGroup,
-  List,
-  ListItem,
-  Stack,
-  StackItem,
-  Title,
-  type LabelProps,
-} from '@patternfly/react-core';
+import { Alert, Button, List, ListItem, Stack, StackItem, Title } from '@patternfly/react-core';
 import { ExternalLinkAltIcon } from '@patternfly/react-icons';
+import { useState } from 'react';
 import { Link } from 'react-router';
 import { useApp } from '../lib/context';
 import { strings } from '../strings';
@@ -27,6 +11,7 @@ export interface ModularFeature {
   product: string;
   product_short: string;
   product_name: string;
+  product_summary?: string;
   product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
   name: string;
   summary: string;
@@ -41,30 +26,30 @@ const TIER_ORDER: Record<string, number> = {
   'partner-ecosystem': 3,
 };
 
-const TIER_COLOR: Record<string, LabelProps['color']> = {
-  'core-platform': 'blue',
-  'included-operator': 'green',
-  'add-on-product': 'orange',
-  'partner-ecosystem': 'grey',
-};
-
 export function ProductBreakdown({
   features,
   excludedProducts,
+  heading,
+  headingLevel = 'h4',
+  compactOverview = false,
 }: {
   features: ModularFeature[];
   excludedProducts?: Set<string>;
+  heading?: string;
+  headingLevel?: 'h3' | 'h4' | 'h5';
+  compactOverview?: boolean;
 }) {
   const { buildHref } = useApp();
+  const [expandedDetails, setExpandedDetails] = useState(false);
   if (!features || features.length === 0) return null;
 
-  // Group features by product
   const byProduct = new Map<
     string,
     {
       id: string;
       short: string;
       name: string;
+      summary?: string;
       tier: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
       features: ModularFeature[];
     }
@@ -76,11 +61,13 @@ export function ProductBreakdown({
         id: f.product,
         short: f.product_short,
         name: f.product_name,
+        summary: f.product_summary,
         tier: f.product_tier ?? 'add-on-product',
         features: [],
       });
     }
     const grp = byProduct.get(f.product)!;
+    if (!grp.summary && f.product_summary) grp.summary = f.product_summary;
     if (!grp.features.some((x) => x.id === f.id)) {
       grp.features.push(f);
     }
@@ -91,85 +78,110 @@ export function ProductBreakdown({
   );
   const activeGroups = allGroups.filter((g) => !excludedProducts?.has(g.id));
   const excludedGroups = allGroups.filter((g) => excludedProducts?.has(g.id));
+  const includedGroups = activeGroups.filter((g) => g.tier === 'core-platform' || g.tier === 'included-operator');
+  const addonGroups = activeGroups.filter((g) => g.tier === 'add-on-product' || g.tier === 'partner-ecosystem');
   const cs = strings.trackPage.customerStack;
+
+  const renderGroupList = (groups: typeof activeGroups) => (
+    <div className="spk-flat-list">
+      {groups.map((grp) => (
+        <div key={grp.id} className="spk-product-entry">
+          <div>
+            <Link to={buildHref(`/product/${grp.id}`)}>
+              <strong>{grp.name}</strong>
+            </Link>
+            {grp.short && grp.short !== grp.name && (
+              <span
+                style={{
+                  color: 'var(--pf-t--global--text--color--subtle)',
+                  marginInlineStart: '6px',
+                  fontSize: 'var(--pf-t--global--font--size--sm)',
+                }}
+              >
+                ({grp.short})
+              </span>
+            )}
+          </div>
+          {grp.summary && <p className="spk-product-what">{grp.summary}</p>}
+          {compactOverview && !expandedDetails ? (
+            <p style={{ margin: '2px 0 0 0', fontSize: 'var(--pf-t--global--font--size--xs)', color: 'var(--pf-t--global--text--color--subtle)' }}>
+              <strong>{strings.trackPage.howItHelpsHere}:</strong> {grp.features.map((f) => f.name).join(' · ')}
+            </p>
+          ) : (
+            <ul className="spk-feature-list">
+              {grp.features.map((f) => (
+                <li key={f.id}>
+                  <strong>{f.name}:</strong> {f.summary}{' '}
+                  {f.maturity && f.maturity !== 'ga' && (
+                    <>
+                      <MaturityLabel maturityKey={f.maturity} />{' '}
+                    </>
+                  )}
+                  <a href={f.docs_url} target="_blank" rel="noopener noreferrer" aria-label={f.name}>
+                    <ExternalLinkAltIcon />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+    </div>
+  );
 
   return (
     <Stack hasGutter>
       <StackItem>
-        <Flex alignItems={{ default: 'alignItemsCenter' }} justifyContent={{ default: 'justifyContentSpaceBetween' }} flexWrap={{ default: 'wrap' }} spaceItems={{ default: 'spaceItemsSm' }}>
-          <FlexItem>
-            <Title headingLevel="h4" size="md">
-              {cs.howEachProductHelps}
-            </Title>
-          </FlexItem>
-          {excludedGroups.length > 0 && activeGroups.length > 0 && (
-            <FlexItem>
-              <Label isCompact color="orange">
-                {cs.partialStackTitle} ({activeGroups.length} / {allGroups.length})
-              </Label>
-            </FlexItem>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+          <Title headingLevel={headingLevel} size="md">
+            {heading ?? cs.howEachProductHelps}
+          </Title>
+          {compactOverview && activeGroups.length > 0 && (
+            <Button variant="link" isInline onClick={() => setExpandedDetails((v) => !v)}>
+              {expandedDetails ? strings.frameworksPage.collapseAll : strings.frameworksPage.expandAll}
+            </Button>
           )}
-        </Flex>
+        </div>
       </StackItem>
 
       {activeGroups.length === 0 ? (
         <StackItem>
           <Alert isInline variant="warning" title={cs.allExcludedTitle}>
             <p>{cs.allExcludedBody}</p>
-            <LabelGroup numLabels={10}>
+            <List isPlain>
               {excludedGroups.map((g) => (
-                <Label key={g.id} isCompact variant="outline">
-                  {g.name} ({g.short})
-                </Label>
+                <ListItem key={g.id}>
+                  <strong>{g.name} ({g.short})</strong>
+                </ListItem>
               ))}
-            </LabelGroup>
+            </List>
           </Alert>
         </StackItem>
       ) : (
-        <StackItem>
-          <Gallery hasGutter minWidths={{ default: '280px' }}>
-            {activeGroups.map((grp) => (
-              <GalleryItem key={grp.id}>
-                <Card isCompact isFullHeight>
-                  <CardTitle>
-                    <Flex
-                      justifyContent={{ default: 'justifyContentSpaceBetween' }}
-                      alignItems={{ default: 'alignItemsFlexStart' }}
-                      flexWrap={{ default: 'wrap' }}
-                      spaceItems={{ default: 'spaceItemsXs' }}
-                    >
-                      <FlexItem>
-                        <Link to={buildHref(`/product/${grp.id}`)}>{grp.name}</Link>
-                      </FlexItem>
-                      <FlexItem>
-                        <Label isCompact color={TIER_COLOR[grp.tier] ?? 'grey'}>
-                          {strings.portfolioPage.tiers[grp.tier]}
-                        </Label>
-                      </FlexItem>
-                    </Flex>
-                  </CardTitle>
-                  <CardBody>
-                    <List isPlain>
-                      {grp.features.map((f) => (
-                        <ListItem key={f.id} style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
-                          <div>
-                            <strong>{f.name}</strong> <MaturityLabel maturityKey={f.maturity} />
-                          </div>
-                          <div>
-                            <small>{f.summary}</small>{' '}
-                            <a href={f.docs_url} target="_blank" rel="noopener noreferrer" aria-label={f.name}>
-                              <ExternalLinkAltIcon />
-                            </a>
-                          </div>
-                        </ListItem>
-                      ))}
-                    </List>
-                  </CardBody>
-                </Card>
-              </GalleryItem>
-            ))}
-          </Gallery>
-        </StackItem>
+        <>
+          {includedGroups.length > 0 && (
+            <StackItem>
+              <div className="spk-tier-block">
+                <div className="spk-tier-heading">
+                  <span className="spk-tier-dot spk-tier-dot-included" aria-hidden="true" />
+                  <span>{strings.trackPage.includedTierHeading}</span>
+                </div>
+                {renderGroupList(includedGroups)}
+              </div>
+            </StackItem>
+          )}
+          {addonGroups.length > 0 && (
+            <StackItem>
+              <div className="spk-tier-block">
+                <div className="spk-tier-heading">
+                  <span className="spk-tier-dot spk-tier-dot-addon" aria-hidden="true" />
+                  <span>{strings.trackPage.addonTierHeading}</span>
+                </div>
+                {renderGroupList(addonGroups)}
+              </div>
+            </StackItem>
+          )}
+        </>
       )}
 
       {excludedGroups.length > 0 && activeGroups.length > 0 && (
@@ -177,7 +189,7 @@ export function ProductBreakdown({
           <Alert
             isInline
             variant="warning"
-            title={`${cs.partialStackTitle} (${activeGroups.length} of ${allGroups.length} products active)`}
+            title={`${cs.partialStackTitle} (${activeGroups.length} ${cs.ofLabel} ${allGroups.length})`}
           >
             <p>{cs.partialStackBody}</p>
             <List isPlain>

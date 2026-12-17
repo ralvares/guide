@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: What are the limits of BYOK, HYOK, and Confidential Containers — and what stays on partners?
+answer: >-
+  Be explicit about four architectural boundaries: (1) **BYOK vs. HYOK** — Bring Your Own Key (BYOK) imports
+  customer-generated key material into a cloud provider's KMS (the provider still operates the KMS), whereas Hold
+  Your Own Key (HYOK) keeps master keys exclusively inside a customer-controlled external HSM/KMS outside
+  cloud-provider reach. OpenShift integrates with your external KMS/HSM (via Tang/NBDE for install-time LUKS disk
+  encryption, opt-in etcd encryption — using cluster-managed keys on standalone OpenShift or external KMS on
+  architectures like Hosted Control Planes — or external vaults for app secrets), but Red
+  Hat does not sell physical HSM hardware, and HYOK alone only protects stored data at rest (you must pair it with
+  hardware TEEs for data in memory); (2) **Confidential
+  Containers** require supported cloud or bare-metal CPU TEE hardware (Intel TDX, AMD SEV-SNP, or IBM Secure
+  Execution for IBM Z and LinuxONE — verify
+  the target support matrix) and carry memory/I/O performance and persistent-storage trade-offs; (3) **Red Hat build
+  of Trustee** must run inside a separate customer-controlled trusted zone in production, never on the untrusted
+  workload host; and (4) **database encryption, data classification, and DLP** remain customer and partner duties.
+capabilities:
+  - disk-encryption
+  - encryption-at-rest-for-secrets
+  - confidential-containers
+intent: limits
+why_they_ask: >-
+  Architects and auditors want clear boundaries on where container platform data protection ends and where HSMs,
+  TEE hardware matrices, and application DLP tools take over.
+say_it_like_this: >-
+  BYOK and HYOK keep keys under your control, but Red Hat does not sell HSMs and key
+  ownership alone only covers data at rest -- pair it with confidential hardware for
+  memory protection and dedicated tools for DLP.
+variants:
+  - byok vs hyok openshift limits
+  - confidential containers limitations and hardware requirements
+difficulty: intermediate
+owner: ralvares
+status: draft

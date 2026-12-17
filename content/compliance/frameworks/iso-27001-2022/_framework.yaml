@@ -23,12 +23,12 @@ auditor_guidance:
     - Show me how development, test, and production environments are strictly separated (A.8.31) and how privileged access across Active Directory, cloud IAM, databases, and OpenShift is approved and recertified (A.8.2).
     - Show me evidence of management review, internal audit findings, corrective actions, and backup restoration test records (A.8.13) aligned to your topic-specific policies.
   dont_say_this:
-    - Do not say OpenShift is ISO 27001 certified or that deploying OpenShift covers all 93 Annex A controls (this kit catalogues 27 technical/cloud-relevant controls only).
+    - Do not say OpenShift is ISO 27001 certified or that deploying OpenShift covers all 93 Annex A controls (this kit catalogues 30 technical/cloud-relevant controls only).
     - Do not claim namespaces inside a single shared cluster satisfy A.8.31 production-to-development separation without dedicated clusters, separate databases, and formal promotion gates.
     - Do not claim OpenShift logging, cryptography, or vulnerability scanning satisfies A.8.15, A.8.24, or A.8.8 across non-OpenShift servers, endpoints, corporate networks, and SaaS.
   evidence_artifacts:
     - Signed ISMS Statement of Applicability (SoA), risk treatment plan, internal audit reports, and management review minutes (Clauses 4-10).
-    - Timestamped Compliance Operator, RHACS, and GitOps drift/change-approval exports mapped to A.8.8, A.8.9, and A.8.32, paired with ITSM/CAB tickets.
-    - Immutable SIEM log-retention and SOC review records (A.8.15/A.8.16), signed periodic IAM/RBAC recertification sheets (A.5.15/A.8.2), and dated OADP/etcd backup restore drill reports (A.8.13).
+    - Timestamped Compliance Operator, Red Hat Advanced Cluster Security (RHACS), and GitOps drift/change-approval exports mapped to A.8.8, A.8.9, and A.8.32, paired with ITSM/CAB tickets.
+    - Immutable SIEM log-retention and SOC review records (A.8.15/A.8.16), signed periodic IAM/RBAC recertification sheets (A.5.15/A.8.2), and dated OpenShift API for Data Protection (OADP) and etcd backup restore drill reports (A.8.13).
 owner: ralvares
 status: draft

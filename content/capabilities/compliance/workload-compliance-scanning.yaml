@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../../schemas/capability.schema.json
+name: Workload compliance policy scanning
+concept: >-
+  Evaluate deployed container workloads, images, and Kubernetes manifests continuously against security
+  standards (PCI DSS, HIPAA, NIST, CIS) and export audit-ready violation reports.
+features:
+  - rhacs/workload-compliance-policies
+delivery_mode: product
+solution_layers:
+  process: >-
+    Map continuous workload compliance policies to organizational audit frameworks and review failing
+    deployments with application owners on a defined remediation cadence.
+  products: >-
+    Red Hat Advanced Cluster Security (RHACS) continuously evaluates running deployments, images, and cluster
+    configurations against built-in and custom compliance policies and exports PDF/CSV audit evidence.
+hubs:
+  - hub: platform-compliance
+    coverage: partial
+    coverage_note: >-
+      Covered: continuous workload and deployment compliance posture reporting via optional Red Hat Advanced Cluster Security (RHACS). Still needed:
+      OpenShift host/control-plane CIS/STIG benchmark scanning (Compliance Operator), multi-cluster fleet policy
+      distribution, and organizational GRC/audit sign-off.
+outcomes:
+  risk: Catches non-compliant application deployments continuously instead of discovering drift during annual audits.
+  metric: Percentage of production workloads passing mapped compliance standards with exportable evidence.
+  effort: Built-in Red Hat Advanced Cluster Security (RHACS) compliance dashboards and scheduled evidence exports once deployed.
+  money: Cuts manual spreadsheet collection across application teams during recurring audits.
+owner: ralvares
+status: draft

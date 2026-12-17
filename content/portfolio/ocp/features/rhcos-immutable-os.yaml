@@ -1,6 +1,9 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Immutable RHCOS host OS and managed updates
-summary: Runs a read-only, container-optimized host operating system updated atomically through cluster update channels.
+name: Immutable Red Hat Enterprise Linux CoreOS (RHCOS) host OS and managed updates
+summary: >-
+  Runs an immutable container-optimized Red Hat Enterprise Linux CoreOS (RHCOS) host operating system (read-only /usr updated atomically via the Machine
+  Config Operator, declaratively managed /etc configuration, and writable local persistent /var) updated through
+  managed cluster update channels.
 stages:
   - platform
 maturity: ga

@@ -2,8 +2,9 @@
 name: Zero Trust Workload Identity Manager
 short: ZTWIM
 summary: >-
-  Issues short-lived, cryptographically attested SPIFFE/SPIRE identities to workloads, eliminating static
-  service credentials.
+  Opt-in included operator that issues short-lived, cryptographically attested SPIFFE/SPIRE identities to
+  SPIFFE-aware workloads, reducing static service-to-service credentials (legacy databases and external SaaS
+  APIs still require external vaults via External Secrets Operator (ESO) or Secrets Store CSI).
 upstream:
   - SPIFFE
   - SPIRE

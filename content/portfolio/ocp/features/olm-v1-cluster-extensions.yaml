@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: OLM v1 ClusterExtension operator lifecycle
+summary: >-
+  Modernizes operator lifecycle alongside OLM v0 with declarative ClusterExtension resources executed by the
+  Operator Controller service account (cluster-admin, deprecating .spec.serviceAccount in OpenShift 5.0) and
+  governed via Kubernetes RBAC and ValidatingAdmissionPolicy.
+stages:
+  - platform
+  - deploy
+maturity: ga
+since: "5.0"
+support: >-
+  GA in OpenShift 5.0; .spec.serviceAccount is deprecated and ignored because the Operator Controller service
+  account holds cluster-admin permissions, so lock down ClusterExtension RBAC and ValidatingAdmissionPolicies.
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/whats_new-rn_ocp_about_this_release
+owner: ralvares
+status: draft

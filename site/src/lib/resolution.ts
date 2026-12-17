@@ -9,20 +9,13 @@ export function isEffectiveSegment(segment: string): boolean {
   return Boolean(segment) && segment !== 'cross-industry';
 }
 
+export function formatVersionLabel(version: string): string {
+  return /^(v|\d{4}\b)/i.test(version) ? version : `v${version}`;
+}
+
 export function filterQuestionsForSegment(questions: QuestionJoined[], segment: string): QuestionJoined[] {
   if (!isEffectiveSegment(segment)) return questions;
   return questions.filter((q) => !q.segments || q.segments.length === 0 || q.segments.includes(segment));
-}
-
-export function getRegionsForSegment(regulations: RegulationRef[], segment: string): string[] {
-  if (!isEffectiveSegment(segment)) return [];
-  const set = new Set<string>();
-  for (const r of regulations) {
-    if (r.segments.includes(segment)) {
-      set.add(r.region);
-    }
-  }
-  return [...set].sort();
 }
 
 export function filterRegulations(regulations: RegulationRef[], segment: string, region: string): RegulationRef[] {

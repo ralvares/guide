@@ -5,8 +5,8 @@ answer: >-
   Logging to immutable/WORM SIEM storage for multi-month retention) and the included Compliance Operator (no
   extra SKU), which produces scheduled CIS, NIST, PCI, and STIG scan results (ARF/XCCDF reports) that should be
   extracted and archived off-cluster for auditors. If you also run optional Red Hat Advanced Cluster Security
-  (RHACS) or Red Hat Advanced Cluster Management (RHACM), they add exportable container CVE trend reports and
-  multi-cluster fleet compliance summaries. Organizational policies, change approvals, and formal certification
+  (RHACS) or Red Hat Advanced Cluster Management (RHACM), they add exportable workload compliance PDF/CSV reports,
+  container CVE trend reports, and multi-cluster fleet compliance summaries. Organizational policies, change approvals, and formal certification
   still stay with your GRC team and auditor.
 capabilities:
   - benchmark-scanning
@@ -19,12 +19,13 @@ why_they_ask: >-
   Compliance leads want to know which exportable logs and benchmark reports they can archive off-cluster for
   formal audit evidence.
 say_it_like_this: >-
-  Even with OpenShift alone, built-in audit logs and the included Compliance Operator hand auditors scheduled
-  benchmark proof — optional RHACS or RHACM layer on container CVE trends and fleet rollups, while your GRC
-  team and auditor handle organizational policies, change approvals, and sign-off.
+  Hand auditors exported API audit logs and scheduled benchmark scan reports straight from
+  OpenShift, add workload CVE trends if needed, and pair them with your team's policies
+  and change approvals for sign-off.
 variants:
   - audit evidence package openshift
   - compliance reports for auditor
 difficulty: basic
+demo: workload-and-fleet-compliance-walkthrough
 owner: ralvares
 status: draft

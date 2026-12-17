@@ -18,11 +18,12 @@ auditor_guidance:
     assurance levels SEAL-0 to SEAL-4) is a NON-BINDING EU procurement and assessment methodology, NOT
     a binding statute or software certification. OpenShift strengthens technical sovereignty pillars
     (open-source supply chain, workload portability/exit, disconnected operation, HYOK/external HSM,
-    and telemetry disablement), while legal and jurisdictional sovereignty (SOV-1/SOV-2: EU entity
-    control and immunity from non-EU extraterritorial laws) depend on hosting provider ownership,
+    and telemetry disablement), while strategic, legal/jurisdictional, data, and operational sovereignty
+    (SOV-1 Strategic EU ownership/control, SOV-2 Legal & Jurisdictional immunity from non-EU extraterritorial
+    laws, SOV-3 Data residency/keys, and SOV-4 Operational EU staffing) depend on hosting provider ownership,
     datacenter jurisdiction, operator citizenship, and legal contracts.
   what_auditors_ask:
-    - Which target SEAL level (SEAL-0 to SEAL-4) does the tender require, and how do your hosting provider's legal domicile, ownership structure, and operator citizenship satisfy SOV-1 and SOV-2?
+    - Which target SEAL level (SEAL-0 to SEAL-4) does the tender require, and how do your hosting provider's ownership structure (SOV-1), legal domicile and immunity from extraterritorial laws (SOV-2), and EU operator staffing/citizenship (SOV-4) satisfy those objectives?
     - Show me cryptographic proof that keys reside exclusively in a customer-controlled EU HSM (HYOK) and that external telemetry, support bundles, registries, IdP, and SIEM never egress outside the EU.
     - Show me a rehearsed, time-boxed exit and portability test proving workloads can move off a hyperscaler to an EU sovereign datacenter without vendor lock-in (SOV-4/SOV-6).
   dont_say_this:
@@ -32,7 +33,7 @@ auditor_guidance:
   evidence_artifacts:
     - Sovereign architecture assessment mapped across SOV-1 to SOV-8 documenting legal entity ownership, EU datacenter locations, operator citizenship, and contractual jurisdiction clauses.
     - Verified disconnected/air-gapped OpenShift configuration showing Telemetry disabled, mirrored local Quay registry, EU-hosted HSM/KMS HYOK integration, and in-jurisdiction SIEM/IdP/backup targets.
-    - Dated workload-portability and exit-rehearsal report demonstrating declarative cluster and application reconstruction on an alternate EU sovereign substrate via OpenShift GitOps and OADP.
+    - Dated workload-portability and exit-rehearsal report demonstrating declarative cluster and application reconstruction on an alternate EU sovereign substrate via OpenShift GitOps and OpenShift API for Data Protection (OADP).
 segments:
   - public-sector
   - fsi
@@ -42,11 +43,10 @@ segments:
 hubs:
   - digital-sovereignty
   - secrets-and-cryptography
-  - resilience-and-recovery
   - supply-chain-integrity
+  - resilience-and-recovery
+  - multi-cluster-governance
   - audit-and-logging
-  - identity-and-access-control
-  - network-segmentation
 resolution: process
 url: https://commission.europa.eu/document/download/09579818-64a6-4dd5-9577-446ab6219113_en?filename=Cloud-Sovereignty-Framework.pdf
 owner: ralvares

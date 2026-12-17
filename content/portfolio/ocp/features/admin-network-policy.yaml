@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: AdminNetworkPolicy and BaselineAdminNetworkPolicy
 summary: >-
-  Sets cluster-wide network guardrails that application teams cannot override, alongside a safe
-  cluster-wide default-deny baseline for traffic.
+  Opt-in OVN-Kubernetes L3/L4 cluster-wide network guardrails (AdminNetworkPolicy) that application teams cannot
+  override, plus an optional singleton BaselineAdminNetworkPolicy default-deny floor (does not govern hostNetwork pods).
 stages:
   - deploy
   - runtime

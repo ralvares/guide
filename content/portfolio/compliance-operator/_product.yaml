@@ -2,12 +2,14 @@
 name: Compliance Operator for Red Hat OpenShift
 short: Compliance Operator
 summary: >-
-  Automates platform and node compliance benchmark scanning, tailoring, custom CEL rules and MachineConfig
-  remediations.
+  Automates platform and node compliance benchmark scanning, tailoring, custom CEL rules, and declarative
+  Kubernetes and MachineConfig remediations.
 upstream:
   - ComplianceAsCode
   - OpenSCAP
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-scan_and_remediate_compliance_issues_by_using_the_compliance_operator_con
+vex_match:
+  - "cpe:/a:redhat:openshift_compliance_operator:"
 sku:
   offerings:
     - Included with Red Hat OpenShift Container Platform

@@ -7,14 +7,13 @@ import {
   Flex,
   FlexItem,
   Label,
-  LabelGroup,
   List,
   ListItem,
   Stack,
   StackItem,
   Title,
 } from '@patternfly/react-core';
-import { Link, useNavigate } from 'react-router';
+import { Link } from 'react-router';
 import { useApp } from '../lib/context';
 import { strings } from '../strings';
 import type { TodayNewsItem } from '../types/generated';
@@ -38,7 +37,6 @@ export function NewsAccordionList({
   topicMap: Map<string, string>;
 }) {
   const { filters, buildHref } = useApp();
-  const navigate = useNavigate();
 
   return (
     <Accordion asDefinitionList={false} isBordered displaySize="lg">
@@ -51,45 +49,50 @@ export function NewsAccordionList({
         return (
           <AccordionItem key={item.id} isExpanded={isOpen}>
             <AccordionToggle id={`news-toggle-${item.id}`} onClick={() => onToggle(isOpen ? '' : item.id)}>
-              <Stack hasGutter={false}>
-                <StackItem>
+              <span className="spk-toggle-stack">
+                <span className="spk-toggle-stack">
                   <strong>{item.title}</strong>
-                </StackItem>
-                <StackItem style={{ marginTop: 'var(--pf-t--global--spacer--xs)' }}>
-                  <LabelGroup numLabels={6}>
-                    <Label variant="outline" isCompact>
-                      {item.date}
+                </span>
+                <span className="spk-meta-line" style={{ marginTop: '4px' }}>
+                  <span>{item.date}</span>
+                  {firstTopicId && (
+                    <span className="spk-meta-dot">{topicMap.get(firstTopicId) ?? firstTopicId}</span>
+                  )}
+                  {archived && <span className="spk-meta-dot">{strings.today.archivedBadge}</span>}
+                  {(item.cves ?? []).map((cid) => (
+                    <Label key={cid} color="red" isCompact variant="outline">
+                      {cid}
                     </Label>
-                    {firstTopicId && (
-                      <Label color="blue" isCompact>
-                        {topicMap.get(firstTopicId) ?? firstTopicId}
-                      </Label>
-                    )}
-                    {archived && (
-                      <Label color="grey" isCompact variant="outline">
-                        {strings.today.archivedBadge}
-                      </Label>
-                    )}
-                    {(item.cves ?? []).map((cid) => (
-                      <Label key={cid} color="red" isCompact variant="outline">
-                        {cid}
-                      </Label>
-                    ))}
-                  </LabelGroup>
-                </StackItem>
-              </Stack>
+                  ))}
+                </span>
+              </span>
             </AccordionToggle>
             <AccordionContent id={`news-content-${item.id}`}>
               {isOpen && (
                 <Stack hasGutter>
                   <StackItem>
-                    <div className="spk-callout">
-                      <strong>{strings.trackPage.sayItLikeThis}:</strong>{' '}
-                      <MarkdownText text={talkTrack} highlightGlossary={false} />
+                    <div className="spk-step-label">1 · {strings.today.whatHappened}</div>
+                    <div className="spk-prose">
+                      <MarkdownText text={item.what_happened} />
                     </div>
                   </StackItem>
+                  {item.why_customers_care && (
+                    <StackItem>
+                      <div className="spk-why-box">
+                        <div className="spk-step-label">2 · {strings.today.whyCustomersCare}</div>
+                        <div className="spk-prose">
+                          <MarkdownText text={item.why_customers_care} />
+                        </div>
+                      </div>
+                    </StackItem>
+                  )}
                   <StackItem>
-                    <MarkdownText text={item.what_happened} />
+                    <div className="spk-callout spk-prose">
+                      <div className="spk-step-label">
+                        {item.why_customers_care ? '3' : '2'} · {strings.today.howToRespond}
+                      </div>
+                      <MarkdownText text={talkTrack} highlightGlossary={false} />
+                    </div>
                   </StackItem>
                   <StackItem>
                     <Title headingLevel="h3" size="md">
@@ -99,16 +102,16 @@ export function NewsAccordionList({
                       {item.they_will_ask.map((q, idx) => (
                         <ListItem key={idx} style={{ marginBottom: 'var(--pf-t--global--spacer--sm)' }}>
                           {typeof q === 'string' ? (
-                            <span>{q}</span>
+                            <span className="spk-prose">{q}</span>
                           ) : (
-                            <div>
-                              <div>
+                            <span className="spk-toggle-stack spk-prose">
+                              <span className="spk-toggle-stack">
                                 <strong>{q.ask}</strong>
-                              </div>
-                              <div style={{ color: 'var(--pf-t--global--text--color--subtle)', marginTop: '2px' }}>
+                              </span>
+                              <span className="spk-toggle-stack" style={{ color: 'var(--pf-t--global--text--color--subtle)', marginTop: '2px' }}>
                                 {q.answer}
-                              </div>
-                            </div>
+                              </span>
+                            </span>
                           )}
                         </ListItem>
                       ))}
@@ -116,29 +119,15 @@ export function NewsAccordionList({
                   </StackItem>
                   {item.products && item.products.length > 0 && (
                     <StackItem>
-                      <Flex
-                        alignItems={{ default: 'alignItemsCenter' }}
-                        spaceItems={{ default: 'spaceItemsSm' }}
-                        flexWrap={{ default: 'wrap' }}
-                      >
-                        <FlexItem>
-                          <strong>{strings.today.productsInvolved}:</strong>
-                        </FlexItem>
-                        <FlexItem>
-                          <LabelGroup numLabels={12}>
-                            {item.products.map((p) => (
-                              <Label
-                                key={p.id}
-                                isCompact
-                                color={p.tier === 'core-platform' ? 'blue' : p.tier === 'included-operator' ? 'green' : 'orange'}
-                                onClick={() => navigate(buildHref(`/product/${p.id}`))}
-                              >
-                                {p.name} ({p.short})
-                              </Label>
-                            ))}
-                          </LabelGroup>
-                        </FlexItem>
-                      </Flex>
+                      <div className="spk-prose" style={{ fontSize: 'var(--pf-t--global--font--size--sm)' }}>
+                        <strong>{strings.today.productsInvolved}:</strong>{' '}
+                        {item.products.map((p, idx) => (
+                          <span key={p.id}>
+                            {idx > 0 ? ' · ' : ''}
+                            <Link to={buildHref(`/product/${p.id}`)}>{p.name}</Link>
+                          </span>
+                        ))}
+                      </div>
                     </StackItem>
                   )}
                   {((item.tracks && item.tracks.length > 0) ||
@@ -148,19 +137,13 @@ export function NewsAccordionList({
                         {strings.today.relatedTracksAndQa}
                       </Title>
                       {item.tracks && item.tracks.length > 0 && (
-                        <div style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
-                          <LabelGroup numLabels={8}>
-                            {item.tracks.map((tr) => (
-                              <Label
-                                key={tr.id}
-                                isCompact
-                                color="blue"
-                                onClick={() => navigate(buildHref(`/track/${tr.id}`))}
-                              >
-                                {tr.name} →
-                              </Label>
-                            ))}
-                          </LabelGroup>
+                        <div style={{ marginBottom: 'var(--pf-t--global--spacer--xs)', fontSize: 'var(--pf-t--global--font--size--sm)' }}>
+                          {item.tracks.map((tr, idx) => (
+                            <span key={tr.id}>
+                              {idx > 0 ? ' · ' : ''}
+                              <Link to={buildHref(`/track/${tr.id}`)}>{tr.name} →</Link>
+                            </span>
+                          ))}
                         </div>
                       )}
                       {item.quick_questions && item.quick_questions.length > 0 && (

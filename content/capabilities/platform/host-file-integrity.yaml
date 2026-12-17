@@ -2,25 +2,34 @@
 name: Host file integrity monitoring
 concept: >-
   Periodically verify (on a configurable schedule, not real-time inline blocking) critical OS files and binaries
-  across cluster nodes using AIDE-based file integrity scanning.
+  across cluster nodes using cryptographic checksum-based file integrity scanning.
 features:
   - file-integrity-operator/aide-host-integrity
 hubs:
   - hub: configuration-hardening
     coverage: partial
     coverage_note: >-
-      Covered: periodic AIDE host-file integrity monitoring on RHCOS nodes for PCI DSS and DISA STIG host checks.
+      Covered: periodic AIDE host-file integrity monitoring on Red Hat Enterprise Linux CoreOS (RHCOS) nodes for PCI DSS and DISA STIG host checks.
       Still needed: baseline SCCs, RBAC, admission guardrails, and full CIS/STIG benchmark scanning.
   - hub: runtime-threat-detection
     coverage: partial
     coverage_note: >-
-      Covered: periodic AIDE host-file integrity monitoring on RHCOS nodes (PCI DSS 11.5 host slice).
+      Covered: periodic AIDE host-file integrity monitoring on Red Hat Enterprise Linux CoreOS (RHCOS) nodes (PCI DSS 11.5 host slice).
       Still needed: container runtime behavioral detection, network IDS/IPS, and SOC triage.
+  - hub: supply-chain-integrity
+    coverage: partial
+    coverage_note: >-
+      Covered: periodic AIDE cryptographic integrity verification of Red Hat Enterprise Linux CoreOS (RHCOS) host OS binaries and configuration
+      files on cluster nodes (NIST SI-7/SI-7(1) host slice). Still needed: container image signing, SBOM
+      attestation, and external infrastructure integrity monitoring.
 outcomes:
   risk: Detects unauthorized modifications to host files required by PCI DSS and DISA STIG.
   metric: Scheduled AIDE integrity pass rate across all cluster nodes.
   effort: Automated by the File Integrity Operator.
   money: Replaces third-party host FIM agents.
+mitigates:
+  - T1543
+  - T1685
 tags:
   - compliance
 owner: ralvares
@@ -31,5 +40,6 @@ solution_layers:
     Route file-integrity failure alerts to platform security and SOC teams with a documented triage procedure
     to distinguish approved node updates from tampering.
   platform: >-
-    OpenShift File Integrity Operator (included operator) runs automated AIDE integrity scans across RHCOS
-    nodes and re-initializes baselines cleanly after authorized upgrades.
+    OpenShift File Integrity Operator (opt-in included operator) runs periodic scheduled AIDE integrity scans
+    across Red Hat Enterprise Linux CoreOS (RHCOS) nodes (15-minute default, not real-time inline blocking) and re-initializes baselines cleanly
+    after authorized upgrades.

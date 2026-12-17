@@ -2,7 +2,7 @@
 term: TEE
 aliases:
   - Trusted Execution Environment
-definition: A hardware-encrypted memory enclave inside modern CPUs (Intel TDX, AMD SEV-SNP) that keeps running
+definition: A hardware-encrypted memory enclave inside modern CPUs (Intel TDX, AMD SEV-SNP, IBM Secure Execution for IBM Z and LinuxONE) that keeps running
   application memory unreadable even to cloud admins.
 analogy: >-
   Like a tamper-proof safe-deposit room inside a bank vault where even the bank manager cannot see what is

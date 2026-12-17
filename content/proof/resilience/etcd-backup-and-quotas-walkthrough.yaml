@@ -18,14 +18,14 @@ steps:
   - say: >-
       Control-plane state lives in etcd. Check etcd operator and cluster health first; on GA production clusters,
       capture recurring etcd snapshots via cluster-backup.sh and copy them to off-cluster immutable storage (while
-      OADP backs up application workloads and persistent volumes separately). Declarative EtcdBackup
+      OpenShift API for Data Protection (OADP) backs up application workloads and persistent volumes separately). Declarative EtcdBackup
       (operator.openshift.io/v1alpha1, single on-demand snapshot) and Backup (backups.config.openshift.io/v1alpha1,
       recurring schedule) CRs remain Technology Preview under TechPreviewNoUpgrade for non-production testing only.
     do: |
       oc get clusteroperator etcd
-      oc get etcd cluster -o jsonpath='{.status.conditions[?(@.type=="Available")]}'; echo ""
-    show: Healthy etcd control-plane operator and Available cluster status underpinning scheduled cluster-backup.sh off-cluster snapshots.
-    expect: etcd ClusterOperator Available=True and etcd cluster Available condition True, confirming control-plane readiness for cluster-backup.sh snapshots.
+      oc get etcd cluster -o jsonpath='{.status.conditions[?(@.type=="EtcdMembersAvailable")]}'; echo ""
+    show: Healthy etcd control-plane operator and EtcdMembersAvailable cluster status underpinning scheduled cluster-backup.sh off-cluster snapshots.
+    expect: etcd ClusterOperator Available=True and etcd cluster EtcdMembersAvailable condition status True, confirming control-plane readiness for cluster-backup.sh snapshots.
   - say: >-
       Inspect existing namespace ResourceQuotas, LimitRanges, and optional Vertical Pod Autoscaler (VPA) objects that
       stop a compromised or runaway workload from starving neighboring apps.

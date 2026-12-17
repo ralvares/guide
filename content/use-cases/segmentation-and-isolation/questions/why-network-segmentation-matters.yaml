@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: Why invest in Kubernetes network segmentation if we already have perimeter firewalls?
+answer: >-
+  Perimeter firewalls inspect traffic entering and leaving the datacenter, but they are blind to lateral east-west
+  traffic moving between pods inside a cluster — where an attacker who compromises one public-facing web app can
+  quietly pivot to internal databases, APIs, or secrets. Enforcing OpenShift's built-in 3-tier
+  `AdminNetworkPolicy` / `NetworkPolicy` guardrails, opt-in `EgressFirewall` / `EgressIP` rules (which integrate
+  cleanly with your existing perimeter firewall), and opt-in OVN-Kubernetes IPsec or included OpenShift Service Mesh
+  `STRICT` mTLS shrinks breach blast radius dramatically and supports Zero Trust, PCI DSS, and NIS2 segmentation
+  expectations (while keeping external perimeter firewalls and WAF/IDS/IPS at the north-south boundary).
+capabilities:
+  - cluster-wide-network-guardrails
+  - egress-control
+  - encryption-in-transit
+intent: why-it-matters
+why_they_ask: >-
+  Traditional network teams often assume existing Palo Alto, Fortinet, or Cisco perimeter firewalls eliminate the
+  need for internal Kubernetes network policies.
+say_it_like_this: >-
+  Perimeter firewalls guard the front gate, but a flat internal network lets an attacker roam once one
+  app is breached. Internal traffic rules, egress controls, and encryption contain lateral movement
+  inside the cluster.
+variants:
+  - why kubernetes networkpolicy if we have perimeter firewalls
+  - business case for zero trust east west segmentation
+difficulty: basic
+owner: ralvares
+status: draft

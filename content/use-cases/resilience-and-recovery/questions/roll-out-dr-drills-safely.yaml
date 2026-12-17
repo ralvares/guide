@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: How do we roll out and test a repeatable ransomware recovery and DR drill program?
+answer: >-
+  Roll out resilience in four testable phases: (1) **Declarative baseline first** — store cluster configurations,
+  RBAC, network policies, and application manifests in Git reconciled via opt-in included **OpenShift GitOps** and
+  optional **Red Hat Advanced Cluster Management (RHACM)** for multi-site placement; (2) **Automate scheduled
+  snapshots and backups** — schedule native `etcd` snapshots plus opt-in included **OpenShift API for Data
+  Protection (OADP)** backups targeting external immutable Object-Lock storage; (3)
+  **Separate identity and keys** — keep Git admin access, backup bucket credentials, and restore keys outside the
+  production cluster's admin blast radius; and (4) **Run quarterly clean-room restore drills** into an isolated
+  recovery cluster or namespace, timing actual RPO and RTO and archiving dated drill reports for regulators.
+capabilities:
+  - declarative-rebuild
+  - application-backup
+  - control-plane-backup
+intent: how-to-roll-out
+why_they_ask: >-
+  Many organizations configure backup schedules once and never discover broken restore paths until an actual
+  outage or regulatory resilience test.
+say_it_like_this: >-
+  Keep cluster and app definitions in Git, schedule backups to immutable off-cluster storage with
+  separate recovery credentials, and run quarterly timed restore drills into a clean environment to
+  prove recovery works.
+variants:
+  - how to test openshift disaster recovery drills
+  - ransomware recovery rollout plan openshift
+difficulty: intermediate
+owner: ralvares
+status: draft

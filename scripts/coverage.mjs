@@ -82,7 +82,7 @@ function main() {
     const hasExecManager = Boolean(cap.data.outcomes);
     const missingAudienceGroups = [];
     if (!hasExecManager) missingAudienceGroups.push('executive/manager (missing capability outcomes)');
-    if (!hasWalkthrough) missingAudienceGroups.push('practitioner (missing walkthrough)');
+    if (!hasWalkthrough && !cap.data.not_demonstrable) missingAudienceGroups.push('practitioner (missing walkthrough)');
 
     // 3. Stages & Sources
     const featuresMissingSource = [];
@@ -121,7 +121,7 @@ function main() {
 
     // 7. Proof
     const proofGaps = [];
-    if (!hasWalkthrough) proofGaps.push('walkthrough');
+    if (!hasWalkthrough && !cap.data.not_demonstrable) proofGaps.push('walkthrough');
     if (!hasDemo && !cap.data.not_demonstrable) proofGaps.push('rehearsed demo (or not_demonstrable)');
 
     report.push({

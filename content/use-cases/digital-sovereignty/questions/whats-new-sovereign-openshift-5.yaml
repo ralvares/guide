@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: What is new in OpenShift 5.0, Quay 5.0, and Sandboxed Containers 1.14 for air-gapped and sovereign deployments?
+answer: >-
+  The Dec 2026 release wave strengthens sovereign and disconnected operations across all layers: (1) **OpenShift
+  5.0** carries forward `oc-mirror` v2 disconnected mirroring, explicit Insights telemetry opt-out, hybrid PQC TLS
+  1.3 on non-FIPS clusters, and GA OLM v1 `ClusterExtension` management; (2) **Red Hat Quay 5.0** delivers GA
+  `spec.readOnly: true` disaster/air-gap resilience, GA default Operator `NetworkPolicy`, Clair 4.9, and GA OIDC
+  superuser group sync (noting the one-way 3.x to 5.0 OperatorHub upgrade path); (3) **OpenShift Sandboxed
+  Containers 1.14** delivers GA disconnected Azure/ARO Confidential Containers support, pre-built IBM Secure
+  Execution images for IBM Z and LinuxONE, Hosted Control Planes support, and mixed-node clusters paired with
+  **Trustee 1.1** (hosted in your separate trusted zone; verify target CPU TEE matrix; see the AI & Model
+  Security track for GA Agent Sandbox 1.0); and (4) **Red Hat Advanced Cluster Security (RHACS) 5.0** removes legacy Scanner V2 (Scanner V4 mandatory) with
+  install-time offline mode (`connectivityPolicy: Offline`) — see the Multi-cluster Governance track for Red Hat Advanced Cluster Management (RHACM)
+  5.0 fleet governance inside the OpenShift 5.0 console.
+capabilities:
+  - disconnected-airgapped-operations
+  - confidential-containers
+  - post-quantum-key-exchange
+  - operator-lifecycle-governance
+intent: whats-new
+why_they_ask: >-
+  Sovereign-cloud and defense architects upgrading to the 5.0 generation want a concise briefing on what actually
+  improved for air-gapped mirroring, confidential computing, and offline registries.
+say_it_like_this: >-
+  The 5.0 wave strengthens every sovereign layer: cleaner disconnected mirroring and
+  extensions, read-only private registry hardening, offline confidential containers, and
+  standardized air-gapped vulnerability scanning.
+variants:
+  - openshift 5.0 quay 5.0 air gapped sovereign enhancements
+  - sandboxed containers 1.14 disconnected confidential containers
+difficulty: intermediate
+owner: ralvares
+status: draft

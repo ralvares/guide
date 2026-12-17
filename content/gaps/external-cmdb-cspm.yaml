@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../schemas/gap.schema.json
 name: Inventory of assets outside clusters
-statement: Assets outside Kubernetes clusters (external VMs, SaaS, endpoints) are not inventoried by RHACS or RHACM.
+statement: Assets outside Kubernetes clusters (external VMs, SaaS, endpoints) are not inventoried by Red Hat Advanced Cluster Security (RHACS) or Red Hat Advanced Cluster Management (RHACM).
 mitigation: Feed cluster inventory data into the organization's CMDB or CSPM.
 who_does_it: Customer CMDB or Cloud Security Posture Management (CSPM) platform.
 owner: ralvares

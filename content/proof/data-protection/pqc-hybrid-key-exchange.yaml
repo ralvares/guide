@@ -1,17 +1,18 @@
 # yaml-language-server: $schema=../../../schemas/demo.schema.json
 title: Show that the cluster already speaks post-quantum
 capabilities: [post-quantum-key-exchange, crypto-agility]
+lab: pqc-tls-and-fips-verification
 minutes: 5
 audiences: [ciso, security-architect, platform-engineer]
 environment:
   needs: Non-FIPS OpenShift 4.22+ or 5.0 cluster (hybrid PQC key exchange is unavailable when strict FIPS mode is enabled); a laptop with OpenSSL 3.5 or later (RHEL 10.1+ or Fedora). Verify output wording on your OpenSSL version.
 steps:
   - say: The headlines asked whether encryption is broken. Let's look at what this cluster negotiates today.
-    do: openssl s_client -connect "api.<cluster-domain>:6443" -groups X25519MLKEM768 </dev/null 2>&1 | grep -i -E 'protocol|group'
+    do: openssl s_client -connect "api.<cluster-domain>:6443" -servername "api.<cluster-domain>" -groups X25519MLKEM768 </dev/null 2>&1 | grep -i -E 'protocol|group'
     show: TLS 1.3 and the hybrid group X25519MLKEM768
     expect: The handshake succeeds with the hybrid post-quantum group
   - say: Hybrid means classical and post-quantum together; if either holds, the session holds.
-    do: openssl s_client -connect "api.<cluster-domain>:6443" -groups X25519 </dev/null 2>&1 | grep -i -E 'protocol|group'
+    do: openssl s_client -connect "api.<cluster-domain>:6443" -servername "api.<cluster-domain>" -groups X25519 </dev/null 2>&1 | grep -i -E 'protocol|group'
     show: Older clients still work; they just don't get the post-quantum protection
     expect: Handshake with classical X25519
   - say: The API server's TLS policy is controlled declaratively on APIServer/cluster (with matching TLS profiles available on IngressController and KubeletConfig).

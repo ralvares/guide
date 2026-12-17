@@ -54,6 +54,7 @@ export interface BuiltCapabilityPage {
       notes?: string;
     };
     product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+    product_summary?: string;
     /**
      * This interface was referenced by `undefined`'s JSON-Schema definition
      * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -99,19 +100,50 @@ export interface BuiltCapabilityPage {
     coverage: 'full' | 'partial';
     coverage_note?: string;
     compliance_blueprint?: {
+      hub_summary?: string;
       platform_capabilities: {
         id: string;
         name: string;
         products: string[];
+        concept?: string;
+        coverage_note?: string;
+        features?: {
+          id: string;
+          name: string;
+          summary: string;
+          product_id: string;
+          product_short: string;
+          product_name: string;
+          product_summary?: string;
+          product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+          maturity: string;
+          docs_url: string;
+        }[];
       }[];
       addon_capabilities: {
         id: string;
         name: string;
         products: string[];
+        concept?: string;
+        coverage_note?: string;
+        features?: {
+          id: string;
+          name: string;
+          summary: string;
+          product_id: string;
+          product_short: string;
+          product_name: string;
+          product_summary?: string;
+          product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+          maturity: string;
+          docs_url: string;
+        }[];
       }[];
       process_capabilities: {
         id: string;
         name: string;
+        concept?: string;
+        coverage_note?: string;
       }[];
       customer_responsibility?: string;
     };
@@ -352,6 +384,7 @@ export interface BuiltCapabilityPage {
           notes?: string;
         };
         product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+        product_summary?: string;
         /**
          * This interface was referenced by `undefined`'s JSON-Schema definition
          * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -397,19 +430,50 @@ export interface BuiltCapabilityPage {
         coverage: 'full' | 'partial';
         coverage_note?: string;
         compliance_blueprint?: {
+          hub_summary?: string;
           platform_capabilities: {
             id: string;
             name: string;
             products: string[];
+            concept?: string;
+            coverage_note?: string;
+            features?: {
+              id: string;
+              name: string;
+              summary: string;
+              product_id: string;
+              product_short: string;
+              product_name: string;
+              product_summary?: string;
+              product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+              maturity: string;
+              docs_url: string;
+            }[];
           }[];
           addon_capabilities: {
             id: string;
             name: string;
             products: string[];
+            concept?: string;
+            coverage_note?: string;
+            features?: {
+              id: string;
+              name: string;
+              summary: string;
+              product_id: string;
+              product_short: string;
+              product_name: string;
+              product_summary?: string;
+              product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+              maturity: string;
+              docs_url: string;
+            }[];
           }[];
           process_capabilities: {
             id: string;
             name: string;
+            concept?: string;
+            coverage_note?: string;
           }[];
           customer_responsibility?: string;
         };
@@ -1187,6 +1251,126 @@ export interface BuiltFrameworkPage {
     dont_say_this: string[];
     evidence_artifacts: string[];
   };
+  hub_data?: {
+    [k: string]: {
+      other_controls: {
+        id: string;
+        framework: string;
+        framework_name: string;
+        key: string;
+        title: string;
+        hub: string;
+        relation: 'equal' | 'subset' | 'superset' | 'intersects';
+        resolution: string;
+        stub?: boolean;
+      }[];
+      regulations: {
+        id: string;
+        file: string;
+        owner: string;
+        status: 'draft' | 'reviewed';
+        reviewed?: string;
+        stale?: boolean;
+        tags?: string[];
+        links?: {
+          type: string;
+          title: string;
+          url: string;
+        }[];
+        region: string;
+        name: string;
+        aliases?: string[];
+        countries?: string[];
+        segments: string[];
+        hubs: string[];
+        resolution: string;
+        kind?: string;
+        summary?: string;
+        enforcement_note?: string;
+        in_force?: string;
+        url: string;
+        /**
+         * This interface was referenced by `undefined`'s JSON-Schema definition
+         * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+         */
+        [k: string]:
+          | string
+          | number
+          | boolean
+          | (string | number | boolean)[]
+          | 'draft'
+          | 'reviewed'
+          | string[]
+          | {
+              type: string;
+              title: string;
+              url: string;
+            }[]
+          | undefined;
+      }[];
+      capabilities: {
+        id: string;
+        name: string;
+        coverage: 'full' | 'partial';
+        coverage_note?: string;
+      }[];
+      compliance_blueprint?: {
+        hub_summary?: string;
+        platform_capabilities: {
+          id: string;
+          name: string;
+          products: string[];
+          concept?: string;
+          coverage_note?: string;
+          features?: {
+            id: string;
+            name: string;
+            summary: string;
+            product_id: string;
+            product_short: string;
+            product_name: string;
+            product_summary?: string;
+            product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+            maturity: string;
+            docs_url: string;
+          }[];
+        }[];
+        addon_capabilities: {
+          id: string;
+          name: string;
+          products: string[];
+          concept?: string;
+          coverage_note?: string;
+          features?: {
+            id: string;
+            name: string;
+            summary: string;
+            product_id: string;
+            product_short: string;
+            product_name: string;
+            product_summary?: string;
+            product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+            maturity: string;
+            docs_url: string;
+          }[];
+        }[];
+        process_capabilities: {
+          id: string;
+          name: string;
+          concept?: string;
+          coverage_note?: string;
+        }[];
+        customer_responsibility?: string;
+      };
+      questions: {
+        id: string;
+        slug: string;
+        track: string;
+        text: string;
+      }[];
+      hub_summary?: string;
+    };
+  };
   controls: {
     id: string;
     key: string;
@@ -1272,19 +1456,50 @@ export interface BuiltFrameworkPage {
       coverage_note?: string;
     }[];
     compliance_blueprint?: {
+      hub_summary?: string;
       platform_capabilities: {
         id: string;
         name: string;
         products: string[];
+        concept?: string;
+        coverage_note?: string;
+        features?: {
+          id: string;
+          name: string;
+          summary: string;
+          product_id: string;
+          product_short: string;
+          product_name: string;
+          product_summary?: string;
+          product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+          maturity: string;
+          docs_url: string;
+        }[];
       }[];
       addon_capabilities: {
         id: string;
         name: string;
         products: string[];
+        concept?: string;
+        coverage_note?: string;
+        features?: {
+          id: string;
+          name: string;
+          summary: string;
+          product_id: string;
+          product_short: string;
+          product_name: string;
+          product_summary?: string;
+          product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+          maturity: string;
+          docs_url: string;
+        }[];
       }[];
       process_capabilities: {
         id: string;
         name: string;
+        concept?: string;
+        coverage_note?: string;
       }[];
       customer_responsibility?: string;
     };
@@ -1317,6 +1532,126 @@ export interface BuiltFrameworkPage {
         what_auditors_ask: string[];
         dont_say_this: string[];
         evidence_artifacts: string[];
+      }
+    | {
+        [k: string]: {
+          other_controls: {
+            id: string;
+            framework: string;
+            framework_name: string;
+            key: string;
+            title: string;
+            hub: string;
+            relation: 'equal' | 'subset' | 'superset' | 'intersects';
+            resolution: string;
+            stub?: boolean;
+          }[];
+          regulations: {
+            id: string;
+            file: string;
+            owner: string;
+            status: 'draft' | 'reviewed';
+            reviewed?: string;
+            stale?: boolean;
+            tags?: string[];
+            links?: {
+              type: string;
+              title: string;
+              url: string;
+            }[];
+            region: string;
+            name: string;
+            aliases?: string[];
+            countries?: string[];
+            segments: string[];
+            hubs: string[];
+            resolution: string;
+            kind?: string;
+            summary?: string;
+            enforcement_note?: string;
+            in_force?: string;
+            url: string;
+            /**
+             * This interface was referenced by `undefined`'s JSON-Schema definition
+             * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+             */
+            [k: string]:
+              | string
+              | number
+              | boolean
+              | (string | number | boolean)[]
+              | 'draft'
+              | 'reviewed'
+              | string[]
+              | {
+                  type: string;
+                  title: string;
+                  url: string;
+                }[]
+              | undefined;
+          }[];
+          capabilities: {
+            id: string;
+            name: string;
+            coverage: 'full' | 'partial';
+            coverage_note?: string;
+          }[];
+          compliance_blueprint?: {
+            hub_summary?: string;
+            platform_capabilities: {
+              id: string;
+              name: string;
+              products: string[];
+              concept?: string;
+              coverage_note?: string;
+              features?: {
+                id: string;
+                name: string;
+                summary: string;
+                product_id: string;
+                product_short: string;
+                product_name: string;
+                product_summary?: string;
+                product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+                maturity: string;
+                docs_url: string;
+              }[];
+            }[];
+            addon_capabilities: {
+              id: string;
+              name: string;
+              products: string[];
+              concept?: string;
+              coverage_note?: string;
+              features?: {
+                id: string;
+                name: string;
+                summary: string;
+                product_id: string;
+                product_short: string;
+                product_name: string;
+                product_summary?: string;
+                product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+                maturity: string;
+                docs_url: string;
+              }[];
+            }[];
+            process_capabilities: {
+              id: string;
+              name: string;
+              concept?: string;
+              coverage_note?: string;
+            }[];
+            customer_responsibility?: string;
+          };
+          questions: {
+            id: string;
+            slug: string;
+            track: string;
+            text: string;
+          }[];
+          hub_summary?: string;
+        };
       }
     | {
         id: string;
@@ -1403,19 +1738,50 @@ export interface BuiltFrameworkPage {
           coverage_note?: string;
         }[];
         compliance_blueprint?: {
+          hub_summary?: string;
           platform_capabilities: {
             id: string;
             name: string;
             products: string[];
+            concept?: string;
+            coverage_note?: string;
+            features?: {
+              id: string;
+              name: string;
+              summary: string;
+              product_id: string;
+              product_short: string;
+              product_name: string;
+              product_summary?: string;
+              product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+              maturity: string;
+              docs_url: string;
+            }[];
           }[];
           addon_capabilities: {
             id: string;
             name: string;
             products: string[];
+            concept?: string;
+            coverage_note?: string;
+            features?: {
+              id: string;
+              name: string;
+              summary: string;
+              product_id: string;
+              product_short: string;
+              product_name: string;
+              product_summary?: string;
+              product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+              maturity: string;
+              docs_url: string;
+            }[];
           }[];
           process_capabilities: {
             id: string;
             name: string;
+            concept?: string;
+            coverage_note?: string;
           }[];
           customer_responsibility?: string;
         };
@@ -1762,6 +2128,7 @@ export interface BuiltNewsPage {
         notes?: string;
       };
       product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+      product_summary?: string;
       /**
        * This interface was referenced by `undefined`'s JSON-Schema definition
        * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -2102,6 +2469,7 @@ export interface BuiltNewsPage {
             notes?: string;
           };
           product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+          product_summary?: string;
           /**
            * This interface was referenced by `undefined`'s JSON-Schema definition
            * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -2750,6 +3118,76 @@ export interface BuiltNewsPage {
     resolution: string;
     stub?: boolean;
   }[];
+  features?: {
+    id: string;
+    file: string;
+    owner: string;
+    status: 'draft' | 'reviewed';
+    reviewed?: string;
+    stale?: boolean;
+    tags?: string[];
+    links?: {
+      type: string;
+      title: string;
+      url: string;
+    }[];
+    product: string;
+    product_short: string;
+    product_name: string;
+    name: string;
+    summary: string;
+    stages: string[];
+    maturity: string;
+    since?: string;
+    docs_ref?: string;
+    docs?: string;
+    docs_url: string;
+    versions?: {
+      ga_in?: string;
+      deprecated_in?: string;
+      removed_in?: string;
+    };
+    support?: string;
+    sku?: {
+      offerings?: string[];
+      sku_ids?: string[];
+      notes?: string;
+    };
+    product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+    product_summary?: string;
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+     */
+    [k: string]:
+      | string
+      | number
+      | boolean
+      | (string | number | boolean)[]
+      | 'draft'
+      | 'reviewed'
+      | string[]
+      | {
+          type: string;
+          title: string;
+          url: string;
+        }[]
+      | {
+          ga_in?: string;
+          deprecated_in?: string;
+          removed_in?: string;
+        }
+      | {
+          offerings?: string[];
+          sku_ids?: string[];
+          notes?: string;
+        }
+      | 'core-platform'
+      | 'included-operator'
+      | 'add-on-product'
+      | 'partner-ecosystem'
+      | undefined;
+  }[];
   /**
    * This interface was referenced by `BuiltNewsPage`'s JSON-Schema definition
    * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -2946,6 +3384,7 @@ export interface BuiltNewsPage {
             notes?: string;
           };
           product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+          product_summary?: string;
           /**
            * This interface was referenced by `undefined`'s JSON-Schema definition
            * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -3286,6 +3725,7 @@ export interface BuiltNewsPage {
                 notes?: string;
               };
               product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+              product_summary?: string;
               /**
                * This interface was referenced by `undefined`'s JSON-Schema definition
                * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -3934,6 +4374,76 @@ export interface BuiltNewsPage {
         resolution: string;
         stub?: boolean;
       }[]
+    | {
+        id: string;
+        file: string;
+        owner: string;
+        status: 'draft' | 'reviewed';
+        reviewed?: string;
+        stale?: boolean;
+        tags?: string[];
+        links?: {
+          type: string;
+          title: string;
+          url: string;
+        }[];
+        product: string;
+        product_short: string;
+        product_name: string;
+        name: string;
+        summary: string;
+        stages: string[];
+        maturity: string;
+        since?: string;
+        docs_ref?: string;
+        docs?: string;
+        docs_url: string;
+        versions?: {
+          ga_in?: string;
+          deprecated_in?: string;
+          removed_in?: string;
+        };
+        support?: string;
+        sku?: {
+          offerings?: string[];
+          sku_ids?: string[];
+          notes?: string;
+        };
+        product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+        product_summary?: string;
+        /**
+         * This interface was referenced by `undefined`'s JSON-Schema definition
+         * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
+         */
+        [k: string]:
+          | string
+          | number
+          | boolean
+          | (string | number | boolean)[]
+          | 'draft'
+          | 'reviewed'
+          | string[]
+          | {
+              type: string;
+              title: string;
+              url: string;
+            }[]
+          | {
+              ga_in?: string;
+              deprecated_in?: string;
+              removed_in?: string;
+            }
+          | {
+              offerings?: string[];
+              sku_ids?: string[];
+              notes?: string;
+            }
+          | 'core-platform'
+          | 'included-operator'
+          | 'add-on-product'
+          | 'partner-ecosystem'
+          | undefined;
+      }[]
     | undefined;
 }
 
@@ -4039,6 +4549,7 @@ export interface BuiltProductPage {
       notes?: string;
     };
     product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+    product_summary?: string;
     /**
      * This interface was referenced by `undefined`'s JSON-Schema definition
      * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -4090,6 +4601,7 @@ export interface BuiltProductPage {
     track: string;
     track_name: string;
     text: string;
+    why_they_ask?: string;
     answer: string;
     say_it_like_this?: string;
     product_features?: {
@@ -4191,6 +4703,7 @@ export interface BuiltProductPage {
           notes?: string;
         };
         product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+        product_summary?: string;
         /**
          * This interface was referenced by `undefined`'s JSON-Schema definition
          * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -4245,6 +4758,7 @@ export interface BuiltProductPage {
         track: string;
         track_name: string;
         text: string;
+        why_they_ask?: string;
         answer: string;
         say_it_like_this?: string;
         product_features?: {
@@ -4335,19 +4849,50 @@ export interface BuiltRegulationRegionPage {
         coverage_note?: string;
       }[];
       compliance_blueprint?: {
+        hub_summary?: string;
         platform_capabilities: {
           id: string;
           name: string;
           products: string[];
+          concept?: string;
+          coverage_note?: string;
+          features?: {
+            id: string;
+            name: string;
+            summary: string;
+            product_id: string;
+            product_short: string;
+            product_name: string;
+            product_summary?: string;
+            product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+            maturity: string;
+            docs_url: string;
+          }[];
         }[];
         addon_capabilities: {
           id: string;
           name: string;
           products: string[];
+          concept?: string;
+          coverage_note?: string;
+          features?: {
+            id: string;
+            name: string;
+            summary: string;
+            product_id: string;
+            product_short: string;
+            product_name: string;
+            product_summary?: string;
+            product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+            maturity: string;
+            docs_url: string;
+          }[];
         }[];
         process_capabilities: {
           id: string;
           name: string;
+          concept?: string;
+          coverage_note?: string;
         }[];
         customer_responsibility?: string;
       };
@@ -4403,19 +4948,50 @@ export interface BuiltRegulationRegionPage {
             coverage_note?: string;
           }[];
           compliance_blueprint?: {
+            hub_summary?: string;
             platform_capabilities: {
               id: string;
               name: string;
               products: string[];
+              concept?: string;
+              coverage_note?: string;
+              features?: {
+                id: string;
+                name: string;
+                summary: string;
+                product_id: string;
+                product_short: string;
+                product_name: string;
+                product_summary?: string;
+                product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+                maturity: string;
+                docs_url: string;
+              }[];
             }[];
             addon_capabilities: {
               id: string;
               name: string;
               products: string[];
+              concept?: string;
+              coverage_note?: string;
+              features?: {
+                id: string;
+                name: string;
+                summary: string;
+                product_id: string;
+                product_short: string;
+                product_name: string;
+                product_summary?: string;
+                product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+                maturity: string;
+                docs_url: string;
+              }[];
             }[];
             process_capabilities: {
               id: string;
               name: string;
+              concept?: string;
+              coverage_note?: string;
             }[];
             customer_responsibility?: string;
           };
@@ -5439,6 +6015,7 @@ export interface BuiltTrackPage {
         notes?: string;
       };
       product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+      product_summary?: string;
       /**
        * This interface was referenced by `undefined`'s JSON-Schema definition
        * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -5779,6 +6356,7 @@ export interface BuiltTrackPage {
             notes?: string;
           };
           product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+          product_summary?: string;
           /**
            * This interface was referenced by `undefined`'s JSON-Schema definition
            * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -6306,6 +6884,7 @@ export interface BuiltTrackPage {
             notes?: string;
           };
           product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+          product_summary?: string;
           /**
            * This interface was referenced by `undefined`'s JSON-Schema definition
            * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -6646,6 +7225,7 @@ export interface BuiltTrackPage {
                 notes?: string;
               };
               product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
+              product_summary?: string;
               /**
                * This interface was referenced by `undefined`'s JSON-Schema definition
                * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".

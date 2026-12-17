@@ -12,4 +12,4 @@ sources: # required: Red Hat CVE page first
   - "https://access.redhat.com/security/cve/CVE-2026-00000"
 owner: "" # required: GitHub handle
 status: draft # required: draft | reviewed
-# reviewed: 2026-01-01 # required when status is reviewed
+# reviewed: '2026-01-01' # required when status is reviewed

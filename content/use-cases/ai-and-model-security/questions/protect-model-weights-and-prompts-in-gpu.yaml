@@ -14,10 +14,9 @@ why_they_ask: >-
   High-value fine-tuned models and regulated healthcare/finance inference need data-in-use protection on
   shared or cloud GPU servers.
 say_it_like_this: >-
-  Standard encryption stops at the disk. Included OpenShift Sandboxed Containers and Trustee (hosted in your
-  own trusted zone with your HSM) plus optional OpenShift AI Confidential GPUs (Tech Preview on supported
-  Intel TDX/AMD SEV-SNP + NVIDIA Confidential GPU hardware) keep weights and live prompts encrypted in memory —
-  just verify the hardware matrix and performance trade-offs first.
+  Standard encryption stops at the disk. Confidential computing hardware paired with
+  customer-hosted attestation keeps model weights and live prompts encrypted in memory --
+  just validate hardware support and overhead first.
 variants:
   - Confidential GPUs OpenShift AI
   - NVIDIA Confidential Computing Trustee

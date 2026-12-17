@@ -9,25 +9,22 @@ answer: >-
   3.2) provides PQC SBOM cryptography assessment to flag quantum-vulnerable algorithms across SBOMs (see the
   Visibility & Inventory track for SBOM inventory). What remains is customer process and certificate readiness:
   building a full cryptographic bill of materials (CBOM) across custom apps and databases, upgrading legacy TLS
-  1.2 clients using OpenShift TLS Security Profiles, and automating certificate rotation via included
-  cert-manager Operator alongside optional Red Hat Certificate System for enterprise PKI and ML-DSA migration.
+  1.2 clients using OpenShift TLS Security Profiles, and automating certificate rotation via opt-in included
+  cert-manager Operator alongside optional Red Hat Certificate System for enterprise PKI and ML-DSA migration
+  (verify target RHCS release support for ML-DSA signing algorithms).
 capabilities:
   - post-quantum-key-exchange
   - crypto-agility
   - crypto-inventory
-  - certificate-lifecycle-automation
 intent: whats-new
 why_they_ask: >-
   Regulated industries and government agencies are facing harvest-now, decrypt-later threats and early
   regulatory timelines to inventory classical cryptography. CISOs want to know what the platform already
   upgrades today and what cryptographic migration work still sits with their teams.
 say_it_like_this: >-
-  OpenShift 4.22+ and 5.0 already protect TLS 1.3 key exchange with hybrid post-quantum ML-KEM out of the box
-  against harvest-now, decrypt-later collection when both peers support it (excluded under strict FIPS mode) --
-  while optional RHTPA 3.2 flags quantum-vulnerable crypto in container SBOMs (see the Visibility & Inventory
-  track), and your team owns full custom-app CBOM inventory, retiring legacy TLS 1.2 apps with OpenShift TLS
-  profiles, and automating certificate rotation with included cert-manager and optional Red Hat Certificate
-  System.
+  Modern OpenShift protects TLS 1.3 key exchange with hybrid post-quantum encryption on
+  non-FIPS clusters today, while your team builds a crypto inventory, retires legacy TLS
+  1.2 apps, and automates certificate rotation.
 variants:
   - post quantum cryptography openshift pqc
   - ml-kem harvest now decrypt later

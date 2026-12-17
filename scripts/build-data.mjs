@@ -3,7 +3,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import MiniSearch from 'minisearch';
-import { parseStrictYaml } from './lib/yaml-loader.mjs';
 import { validateRepository } from './validate.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -121,10 +120,11 @@ function computeWhatChanged(store, contentDir, now) {
         const diff = gitExec(['log', '-p', `-n`, '1', `--since=${sinceDate}`, '--', filePath]);
         if (/^[-+]maturity:/m.test(diff)) {
           seen.add(`maturity:${fRec.id}`);
+          const matLabel = store.vocab.maturity.find((m) => m.key === fRec.data.maturity)?.label ?? fRec.data.maturity;
           changes.push({
             kind: 'maturity',
             title: fRec.data.name,
-            detail: `Maturity: ${fRec.data.maturity}`,
+            detail: `Maturity: ${matLabel}`,
             route: `/feature/${fRec.product}/${fRec.slug}`,
             date: currentDate,
           });
@@ -231,7 +231,7 @@ export function buildData({
         return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/networking-understand_ovn_kubernetes_network_plugin_con`;
       }
       if (rel.startsWith('backup_and_restore/control_plane_backup_and_restore')) {
-        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/backup_and_restore/control-plane-backup-and-restore`;
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/backup_and_restore/index`;
       }
       if (rel.startsWith('backup_and_restore/')) {
         return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/administer-oadp_intro`;
@@ -303,6 +303,7 @@ export function buildData({
       maturity: rec.data.maturity,
       docs_url: docsUrl,
       ...(prod.data.tier ? { product_tier: prod.data.tier } : {}),
+      ...(!fixedMeta && prod.data.summary ? { product_summary: prod.data.summary } : {}),
     };
     if (rec.data.since) obj.since = rec.data.since;
     if (rec.data.docs_ref) obj.docs_ref = rec.data.docs_ref;
@@ -404,9 +405,22 @@ export function buildData({
     capTierInfo.set(rec.id, {
       id: rec.id,
       name: rec.data.name,
+      concept: rec.data.concept,
       hasFeatures: feats.length > 0,
       platformProducts,
       addonProducts,
+      features: feats.map((f) => ({
+        id: f.id,
+        name: f.name,
+        summary: f.summary,
+        product_id: f.product,
+        product_short: f.product_short,
+        product_name: f.product_name,
+        ...(f.product_summary ? { product_summary: f.product_summary } : {}),
+        ...(f.product_tier ? { product_tier: f.product_tier } : {}),
+        maturity: f.maturity,
+        docs_url: f.docs_url,
+      })),
     });
     for (const h of rec.data.hubs ?? []) {
       if (!capsByHub.has(h.hub)) capsByHub.set(h.hub, []);
@@ -419,7 +433,7 @@ export function buildData({
     }
   }
 
-  function buildHubBlueprint(hubId, excludeCapId = null) {
+  function buildHubBlueprint(hubId, excludeCapId = null, includeFeatures = true) {
     const hubRec = store.hubs.get(hubId);
     const hubCaps = capsByHub.get(hubId) ?? [];
     const platform_capabilities = [];
@@ -429,19 +443,38 @@ export function buildData({
       if (excludeCapId && hc.id === excludeCapId) continue;
       const info = capTierInfo.get(hc.id);
       if (!info) continue;
+      const capMeta = {
+        ...(info.concept ? { concept: info.concept } : {}),
+        ...(hc.coverage_note ? { coverage_note: hc.coverage_note } : {}),
+      };
       if (info.platformProducts.length > 0 && info.addonProducts.length === 0) {
-        platform_capabilities.push({ id: info.id, name: info.name, products: info.platformProducts });
+        platform_capabilities.push({
+          id: info.id,
+          name: info.name,
+          products: info.platformProducts,
+          ...capMeta,
+          ...(includeFeatures ? { features: info.features } : {}),
+        });
       } else if (info.addonProducts.length > 0) {
         addon_capabilities.push({
           id: info.id,
           name: info.name,
           products: [...info.platformProducts, ...info.addonProducts],
+          ...capMeta,
+          ...(includeFeatures ? { features: info.features } : {}),
         });
       } else if (!info.hasFeatures) {
-        process_capabilities.push({ id: info.id, name: info.name });
+        process_capabilities.push({
+          id: info.id,
+          name: info.name,
+          ...capMeta,
+        });
       }
     }
     const bp = { platform_capabilities, addon_capabilities, process_capabilities };
+    if (hubRec?.data.summary) {
+      bp.hub_summary = hubRec.data.summary;
+    }
     if (hubRec?.data.customer_responsibility) {
       bp.customer_responsibility = hubRec.data.customer_responsibility;
     }
@@ -751,6 +784,7 @@ export function buildData({
   }
 
   const builtCves = new Map();
+  const resolvedVexByCve = new Map();
   for (const rec of [...store.cves.values()].sort((a, b) => a.id.localeCompare(b.id))) {
     const comp = componentMap.get(rec.data.component);
     const vexRec = store.vex.get(rec.id)?.data ?? {
@@ -761,9 +795,48 @@ export function buildData({
       products: [],
     };
 
+    const rawVexProducts = vexRec.products ?? [];
+    let resolvedVexProducts = rawVexProducts;
+    if (!fixedMeta) {
+      const vexRank = { known_affected: 0, under_investigation: 1, fixed: 2, known_not_affected: 3 };
+      const byKey = new Map();
+      for (const vp of rawVexProducts) {
+        const cleanName = String(vp.name ?? '').trim();
+        const cleanCpe = String(vp.cpe ?? '').trim();
+        const k = `${cleanName}||${cleanCpe}`;
+        const existing = byKey.get(k);
+        if (!existing) {
+          byKey.set(k, {
+            ...vp,
+            name: cleanName,
+            cpe: cleanCpe,
+            fixed_versions: [...(vp.fixed_versions ?? [])],
+            advisories: [...(vp.advisories ?? [])],
+          });
+        } else {
+          if ((vexRank[vp.status] ?? 9) < (vexRank[existing.status] ?? 9)) {
+            existing.status = vp.status;
+          }
+          existing.fixed_versions = [...new Set([...existing.fixed_versions, ...(vp.fixed_versions ?? [])])].sort();
+          existing.advisories = [...new Set([...existing.advisories, ...(vp.advisories ?? [])])].sort();
+          if (!existing.justification && vp.justification) existing.justification = vp.justification;
+        }
+      }
+      resolvedVexProducts = [...byKey.values()]
+        .map((p) => {
+          if (p.status !== 'known_not_affected') {
+            const { justification: _j, ...rest } = p;
+            return rest;
+          }
+          return p;
+        })
+        .sort((a, b) => a.name.localeCompare(b.name) || a.status.localeCompare(b.status));
+    }
+    resolvedVexByCve.set(rec.id, { ...vexRec, products: resolvedVexProducts });
+
     const matchedProducts = [];
     const otherProducts = [];
-    for (const vp of vexRec.products ?? []) {
+    for (const vp of resolvedVexProducts) {
       const m = matchVexProduct(vp);
       if (m) {
         matchedProducts.push({ ...vp, product_id: m.id, product_short: m.data.short });
@@ -890,6 +963,28 @@ export function buildData({
     if (rec.data.cves) newsPage.cves = rec.data.cves;
     if (rec.data.segments) newsPage.segments = rec.data.segments;
     if (rec.data.audiences) newsPage.audiences = rec.data.audiences;
+    if (!fixedMeta) {
+      const nFeatSeen = new Set();
+      const nFeatures = [];
+      for (const cap of nCaps) {
+        for (const fid of cap.features ?? []) {
+          const fObj = builtFeatures.get(fid);
+          if (fObj && !nFeatSeen.has(fObj.id)) {
+            nFeatSeen.add(fObj.id);
+            nFeatures.push(fObj);
+          }
+        }
+      }
+      for (const q of nQuestions) {
+        for (const fObj of q.features ?? []) {
+          if (fObj && !nFeatSeen.has(fObj.id)) {
+            nFeatSeen.add(fObj.id);
+            nFeatures.push(fObj);
+          }
+        }
+      }
+      newsPage.features = nFeatures;
+    }
     writeOutJson(`news/${rec.id}.json`, newsPage);
 
     // Shelf life check: date + shelf_life_days > now
@@ -1082,26 +1177,41 @@ export function buildData({
 
   // 12. Controls per framework (controls/<framework>.json)
   for (const fw of [...store.frameworks.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+    const fwHubData = {};
+    const getFwHubData = (hubId) => {
+      if (fwHubData[hubId]) return fwHubData[hubId];
+      const otherControls = (controlsByHub.get(hubId) ?? []).filter((oc) => oc.framework !== fw.id);
+      const rawHubRegs = regsByHub.get(hubId) ?? [];
+      const hubRegs = fixedMeta
+        ? rawHubRegs
+        : rawHubRegs.map(({ summary: _s, enforcement_note: _e, auditor_guidance: _ag, links: _l, tags: _t, ...compactReg }) => compactReg);
+      const hubCaps = capsByHub.get(hubId) ?? [];
+      const qSeen = new Set();
+      const ctrlQuestions = [];
+      for (const hc of hubCaps) {
+        for (const q of questionsByCap.get(hc.id) ?? []) {
+          if (!qSeen.has(q.id)) {
+            qSeen.add(q.id);
+            ctrlQuestions.push(q);
+          }
+        }
+      }
+      fwHubData[hubId] = {
+        ...(!fixedMeta && store.hubs.get(hubId)?.data.summary ? { hub_summary: store.hubs.get(hubId).data.summary } : {}),
+        other_controls: otherControls,
+        regulations: hubRegs,
+        capabilities: hubCaps,
+        ...(!fixedMeta ? { compliance_blueprint: buildHubBlueprint(hubId) } : {}),
+        questions: ctrlQuestions,
+      };
+      return fwHubData[hubId];
+    };
+
     const fwControls = [...builtControls.values()]
       .filter((c) => c.framework === fw.id)
       .map((c) => {
         const hubRec = store.hubs.get(c.hub);
-        const otherControls = (controlsByHub.get(c.hub) ?? []).filter((oc) => oc.framework !== fw.id);
-        const rawHubRegs = regsByHub.get(c.hub) ?? [];
-        const hubRegs = fixedMeta
-          ? rawHubRegs
-          : rawHubRegs.map(({ summary: _s, enforcement_note: _e, auditor_guidance: _ag, links: _l, tags: _t, ...compactReg }) => compactReg);
-        const hubCaps = capsByHub.get(c.hub) ?? [];
-        const qSeen = new Set();
-        const ctrlQuestions = [];
-        for (const hc of hubCaps) {
-          for (const q of questionsByCap.get(hc.id) ?? []) {
-            if (!qSeen.has(q.id)) {
-              qSeen.add(q.id);
-              ctrlQuestions.push(q);
-            }
-          }
-        }
+        const hData = getFwHubData(c.hub);
         const mappedRules = (rulesByControl.get(c.id) ?? []).map((r) => {
           const mr = manualRuleMap.get(r.name);
           return {
@@ -1124,12 +1234,11 @@ export function buildData({
           resolution: c.resolution,
           ...(controlNotes.has(c.id) ? { resolution_note: controlNotes.get(c.id) } : {}),
           ...(c.stub ? { stub: true } : {}),
-          other_controls: otherControls,
-          regulations: hubRegs,
+          other_controls: fixedMeta ? hData.other_controls : [],
+          regulations: fixedMeta ? hData.regulations : [],
           rules: mappedRules,
-          capabilities: hubCaps,
-          ...(!fixedMeta ? { compliance_blueprint: buildHubBlueprint(c.hub) } : {}),
-          questions: ctrlQuestions,
+          capabilities: fixedMeta ? hData.capabilities : [],
+          questions: fixedMeta ? hData.questions : [],
         };
       });
 
@@ -1140,6 +1249,7 @@ export function buildData({
       publisher: fw.data.publisher,
       url: fw.data.url,
       aliases: fw.data.aliases,
+      ...(!fixedMeta ? { hub_data: fwHubData } : {}),
       controls: fwControls,
     };
     if (fw.data.scannable_by) fwPage.scannable_by = fw.data.scannable_by;
@@ -1237,6 +1347,7 @@ export function buildData({
           track: q.track,
           track_name: tr?.data.name ?? q.track,
           text: q.text,
+          ...(q.why_they_ask ? { why_they_ask: q.why_they_ask } : {}),
           answer: q.answer,
           ...(q.say_it_like_this ? { say_it_like_this: q.say_it_like_this } : {}),
           product_features: ownFeatures.map((f) => ({
@@ -1250,7 +1361,13 @@ export function buildData({
         });
         trackQuestionCounts.set(q.track, (trackQuestionCounts.get(q.track) ?? 0) + 1);
       }
-      prodPage.questions = prodQuestions;
+      const trackRank = new Map(sortedTracks.map((tr, i) => [tr.id, i]));
+      const qOrderByTrack = new Map(
+        sortedTracks.map((tr) => [
+          tr.id,
+          new Map((tr.data.question_order ?? []).map((slug, idx) => [slug, idx])),
+        ]),
+      );
       prodPage.tracks = sortedTracks
         .filter((tr) => trackQuestionCounts.has(tr.id))
         .map((tr) => ({
@@ -1258,7 +1375,24 @@ export function buildData({
           name: tr.data.name,
           quote: tr.data.quote,
           question_count: trackQuestionCounts.get(tr.id) ?? 0,
-        }));
+        }))
+        .sort(
+          (a, b) =>
+            b.question_count - a.question_count ||
+            (trackRank.get(a.id) ?? 999) - (trackRank.get(b.id) ?? 999),
+        );
+      prodQuestions.sort((a, b) => {
+        const tcDiff = (trackQuestionCounts.get(b.track) ?? 0) - (trackQuestionCounts.get(a.track) ?? 0);
+        if (tcDiff !== 0) return tcDiff;
+        const trDiff = (trackRank.get(a.track) ?? 999) - (trackRank.get(b.track) ?? 999);
+        if (trDiff !== 0) return trDiff;
+        const featDiff = (b.product_features?.length ?? 0) - (a.product_features?.length ?? 0);
+        if (featDiff !== 0) return featDiff;
+        const oa = qOrderByTrack.get(a.track)?.get(a.slug) ?? 999;
+        const ob = qOrderByTrack.get(b.track)?.get(b.slug) ?? 999;
+        return oa - ob || a.id.localeCompare(b.id);
+      });
+      prodPage.questions = prodQuestions;
       const relRec = store.releases.get(prod.id);
       if (relRec?.data?.releases?.length > 0) {
         prodPage.releases = relRec.data.releases;
@@ -1275,7 +1409,7 @@ export function buildData({
       name: store.hubs.get(h.hub)?.data.name ?? h.hub,
       coverage: h.coverage,
       ...(h.coverage_note ? { coverage_note: h.coverage_note } : {}),
-      ...(!fixedMeta ? { compliance_blueprint: buildHubBlueprint(h.hub, rec.id) } : {}),
+      ...(!fixedMeta ? { compliance_blueprint: buildHubBlueprint(h.hub, rec.id, false) } : {}),
       controls: controlsByHub.get(h.hub) ?? [],
     }));
     const cGaps = (rec.data.gaps ?? []).map((g) => builtGaps.get(g)).filter(Boolean);
@@ -1350,10 +1484,15 @@ export function buildData({
       ? fs.readFileSync(contributingPath, 'utf8')
       : '# Contributing\n',
   });
+  const rawJourneyMd = readmePath && fs.existsSync(readmePath) ? fs.readFileSync(readmePath, 'utf8') : '# Security Prep Kit\n';
+  const journeyMd =
+    !fixedMeta && repoMeta.repoUrl
+      ? rawJourneyMd.replace(/\]\((docs\/[^)]+)\)/g, `](${repoMeta.repoUrl}/blob/${repoMeta.branch}/$1)`)
+      : rawJourneyMd;
   writeOutJson('pages/journey.json', {
     title: 'How the kit works',
     file: 'README.md',
-    markdown: readmePath && fs.existsSync(readmePath) ? fs.readFileSync(readmePath, 'utf8') : '# Security Prep Kit\n',
+    markdown: journeyMd,
   });
 
   // 18. Today (today.json)
@@ -1363,7 +1502,13 @@ export function buildData({
       .map((t) => ({ id: t.id, kind: 'term', title: t.data.term, summary: t.data.definition, route: `/glossary/${t.id}` })),
     ...[...store.questions.values()]
       .filter((q) => q.data.status === 'reviewed')
-      .map((q) => ({ id: q.id, kind: 'question', title: q.data.text, summary: q.data.answer, route: `/track/${q.track}?q=${q.slug}` })),
+      .map((q) => ({
+        id: q.id,
+        kind: 'question',
+        title: q.data.text,
+        summary: fixedMeta ? q.data.answer : (q.data.say_it_like_this ?? q.data.answer),
+        route: `/track/${q.track}?q=${q.slug}`,
+      })),
   ].sort((a, b) => a.id.localeCompare(b.id));
   if (oneThing.length === 0 && !fixedMeta) {
     oneThing = [
@@ -1581,14 +1726,23 @@ export function buildData({
       });
     }
   }
+  const resolutionLabels = new Map((store.vocab.resolution ?? []).map((r) => [r.key, r.label]));
   for (const f of builtFeatures.values()) {
     searchDocs.push({
       id: `feature:${f.id}`,
       type: 'feature',
       title: f.name,
-      text: `${f.product_short} ${f.product_name} ${f.summary} ${f.stages.join(' ')}`,
+      text: fixedMeta
+        ? `${f.product_short} ${f.product_name} ${f.summary} ${f.stages.join(' ')}`
+        : `${f.product_name}: ${f.summary}`,
       aliases: f.id,
-      tags: (f.tags ?? []).join(' '),
+      tags: fixedMeta
+        ? (f.tags ?? []).join(' ')
+        : [
+            ...(f.tags ?? []),
+            ...f.stages,
+            ...(f.product_name.toLowerCase().includes(f.product_short.toLowerCase()) ? [] : [f.product_short]),
+          ].join(' '),
       route: `/feature/${f.product}/${f.id.split('/')[1]}`,
       official_url: f.docs_url,
       segments: '',
@@ -1611,26 +1765,32 @@ export function buildData({
     const fw = store.frameworks.get(c.framework);
     const aliasPairs = (fw?.data.aliases ?? []).map((a) => `${a} ${c.key}`);
     aliasPairs.push(`${c.framework} ${c.key}`, c.id);
+    const hubName = store.hubs.get(c.hub)?.data.name ?? c.hub;
+    const resLabel = resolutionLabels.get(c.resolution) ?? c.resolution;
     searchDocs.push({
       id: `control:${c.id}`,
       type: 'control',
       title: `${c.framework_name} ${c.key} — ${c.title}`,
-      text: `${c.title} ${c.hub} ${c.resolution}`,
+      text: fixedMeta ? `${c.title} ${c.hub} ${c.resolution}` : `${c.title} — ${hubName} (${resLabel})`,
       aliases: aliasPairs.join(' | '),
-      tags: '',
+      tags: fixedMeta ? '' : `${c.hub} ${c.resolution}`,
       route: `/control/${c.framework}/${encodeURIComponent(c.key)}`,
       official_url: fw?.data.url ?? '',
       segments: '',
     });
   }
   for (const r of allRegulationsList) {
+    const regRec = store.regulations.get(r.id);
+    const hubNames = r.hubs.map((hid) => store.hubs.get(hid)?.data.name ?? hid).join(', ');
     searchDocs.push({
       id: `regulation:${r.id}`,
       type: 'regulation',
       title: r.name,
-      text: `${r.region} ${r.segments.join(' ')} ${r.hubs.join(' ')}`,
+      text: fixedMeta
+        ? `${r.region} ${r.segments.join(' ')} ${r.hubs.join(' ')}`
+        : regRec?.data.summary || `${r.region.toUpperCase()} — ${hubNames}`,
       aliases: (r.aliases ?? []).join(' | '),
-      tags: (r.tags ?? []).join(' '),
+      tags: fixedMeta ? (r.tags ?? []).join(' ') : [...(r.tags ?? []), r.region, ...r.segments, ...r.hubs].join(' '),
       route: `/regulation/${r.region}/${r.id.split('/')[1]}`,
       official_url: r.url,
       segments: r.segments.join(','),
@@ -1761,13 +1921,16 @@ export function buildData({
   writeOutJson('search-index.json', miniSearch.toJSON());
 
   // 21. RSS feed (rss.xml)
-  const siteBase = repoMeta.repoUrl ? `${repoMeta.repoUrl}` : 'https://localhost';
+  const ghPagesMatch = repoMeta.repoUrl?.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+?)(?:\.git)?\/?$/i);
+  const siteBase =
+    process.env.SITE_URL?.replace(/\/?$/, '/') ||
+    (ghPagesMatch ? `https://${ghPagesMatch[1]}.github.io/${ghPagesMatch[2]}/` : repoMeta.repoUrl ? `${repoMeta.repoUrl.replace(/\/?$/, '/')}` : 'https://localhost/');
   const rssItems = sortedNews
     .map(
       (n) => `    <item>
       <title>${escapeXml(n.data.title)}</title>
       <link>${escapeXml(`${siteBase}#/news/${n.id}`)}</link>
-      <guid>${escapeXml(n.id)}</guid>
+      <guid isPermaLink="false">${escapeXml(n.id)}</guid>
       <pubDate>${new Date(`${n.data.date}T00:00:00Z`).toUTCString()}</pubDate>
       <description>${escapeXml(n.data.talk_track_30s)}</description>
     </item>`,
@@ -1850,7 +2013,7 @@ ${rssItems}
     news: mapToObj(store.news, (r) => ({ ...r.data, file: r.file })),
     rules: mapToObj(store.co_rules),
     techniques: mapToObj(store.mitre),
-    vex: mapToObj(store.vex, (v) => v.data),
+    vex: mapToObj(store.vex, (v) => resolvedVexByCve.get(v.data.cve) ?? v.data),
   };
   writeOutJson('graph.json', graph);
 
@@ -1867,7 +2030,7 @@ ${rssItems}
       ).length;
       const inferredTier =
         prod.data.tier ??
-        (prod.id === 'ocp' || prod.id === 'rhel'
+        (prod.id === 'ocp'
           ? 'core-platform'
           : (prod.data.sku?.offerings ?? []).some((o) => /included with/i.test(o))
             ? 'included-operator'
@@ -1908,46 +2071,6 @@ ${rssItems}
     })
     .sort((a, b) => (tierOrder[a.tier] - tierOrder[b.tier]) || a.name.localeCompare(b.name));
 
-  const whatsNew = [];
-  const docsRoot = path.join(importedDir, 'docs');
-  if (fs.existsSync(docsRoot)) {
-    for (const prodDir of fs.readdirSync(docsRoot).sort()) {
-      const fullProdDir = path.join(docsRoot, prodDir);
-      if (!fs.statSync(fullProdDir).isDirectory()) continue;
-      const wnFiles = fs
-        .readdirSync(fullProdDir)
-        .filter((f) => f.endsWith('-whats-new.yaml'))
-        .sort()
-        .reverse();
-      for (const f of wnFiles) {
-        const version = f.replace(/-whats-new\.yaml$/, '');
-        try {
-          const parsed = parseStrictYaml(path.join(fullProdDir, f));
-          const list = Array.isArray(parsed.data) ? parsed.data : [];
-          const cleanEntries = list
-            .filter((e) => e && e.title && e.url && e.summary && !/^\.(Procedure|Additional resources)$/i.test(String(e.summary).trim()))
-            .slice(0, 12)
-            .map((e) => ({
-              title: String(e.title),
-              change_type: e.tech_preview
-                ? 'tech-preview'
-                : /deprecat|remov/i.test(`${e.title} ${e.summary}`)
-                  ? 'deprecated'
-                  : /fix|bug|stuck|fail/i.test(`${e.title} ${e.summary}`)
-                    ? 'fix-or-known-issue'
-                    : 'highlight',
-              summary: String(e.summary).slice(0, 240),
-              url: String(e.url),
-            }));
-          if (cleanEntries.length > 0) {
-            whatsNew.push({ product: prodDir, version, entries: cleanEntries });
-          }
-        } catch {
-          // ignore unreadable release-notes file
-        }
-      }
-    }
-  }
   if (!fixedMeta) {
     // Curated per-product releases.yaml powers What's New directly; keep whats_new clean (no raw scraped AsciiDoc noise)
     writeOutJson('portfolio.json', { products: portfolioProducts, whats_new: [] });
@@ -1982,6 +2105,7 @@ ${rssItems}
     }
   }
   const prodTierByShort = new Map();
+  const prodLabelByShort = new Map();
   for (const prod of store.products.values()) {
     const inferredTier =
       prod.data.tier ??
@@ -1991,6 +2115,11 @@ ${rssItems}
           ? 'included-operator'
           : 'add-on-product');
     prodTierByShort.set(prod.data.short, inferredTier);
+    const fullLabel =
+      prod.data.name.toLowerCase().includes(prod.data.short.toLowerCase()) || prod.data.name.includes('(')
+        ? prod.data.name
+        : `${prod.data.name} (${prod.data.short})`;
+    prodLabelByShort.set(prod.data.short, fullLabel);
   }
 
   for (const t of fundamentalTerms) {
@@ -2036,10 +2165,12 @@ ${rssItems}
         const tier = prodTierByShort.get(p);
         return tier === 'core-platform' || tier === 'included-operator';
       })
-      .slice(0, 6);
+      .slice(0, 6)
+      .map((p) => prodLabelByShort.get(p) ?? p);
     const addonNames = allShortProds
       .filter((p) => prodTierByShort.get(p) === 'add-on-product')
-      .slice(0, 5);
+      .slice(0, 5)
+      .map((p) => prodLabelByShort.get(p) ?? p);
     const parts = [hub.data.summary];
     if (platNames.length > 0) parts.push(`Included with OpenShift: ${platNames.join(', ')}.`);
     if (addonNames.length > 0) parts.push(`Optional add-ons: ${addonNames.join(', ')}.`);

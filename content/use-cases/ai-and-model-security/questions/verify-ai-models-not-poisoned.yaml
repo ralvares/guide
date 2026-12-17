@@ -5,8 +5,8 @@ answer: >-
   package them as OCI ModelCars in an approved private registry, and configure day-2 built-in `allowedRegistries`
   plus opt-in native manifest-digest `ClusterImagePolicy` signature verification on every node (neither is enabled
   by default for application or model images). Layer optional add-ons modularly
-  — OpenShift AI Model Registry for catalog lineage, private Red Hat Quay for storage/scanning, RHTAS
-  (Sigstore) for keyless signing, and RHACS for deploy-time policy gates — while remembering that signatures
+  — OpenShift AI Model Registry for catalog lineage, private Red Hat Quay for storage/scanning, and Red Hat
+  Trusted Artifact Signer (RHTAS) for Sigstore keyless signing — while remembering that signatures
   prove provenance and integrity, not training-data safety, so model evaluation and red-teaming remain your
   team's process.
 capabilities:
@@ -14,12 +14,9 @@ capabilities:
 intent: how-it-works
 why_they_ask: Open-weight models and pickle files can carry hidden malicious code or unauthorized licenses.
 say_it_like_this: >-
-  Treat every AI model like a production container image: configure built-in OpenShift registry allowlists and
-  native image signature checks at pull time with no extra add-on. Layer optional add-ons independently where
-  needed — Red Hat OpenShift AI Model Registry for model lineage, private Red Hat Quay for registry storage and
-  scanning, Red Hat Trusted Artifact Signer (RHTAS) for keyless signing, and Red Hat Advanced Cluster Security
-  (RHACS) for deploy-time policy gates — while keeping human vetting and red-teaming in place for training-data
-  safety and backdoors.
+  Treat every AI model like a production container image: lock pulls to an approved
+  private registry, verify cryptographic signatures before deployment, and keep human
+  vetting in place for training-data safety.
 variants:
   - AI model supply chain security
   - sign AI models Sigstore

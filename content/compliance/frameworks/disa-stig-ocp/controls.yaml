@@ -8,7 +8,8 @@
   title: Enforce TLS 1.2+ across platform communications
   hub: secrets-and-cryptography
   relation: subset
-  resolution_note: "Automated Compliance Operator rule (ocp4-api-server-tls-cipher-suites) checks kube-apiserver TLS only, NOT IngressController TLS, route re-encrypt, or east-west mTLS/IPsec."
+  resolution: via-product
+  resolution_note: "Automated Compliance Operator rules (ocp4-api-server-tls-cipher-suites and ocp4-ingress-controller-tls-cipher-suites) verify API server and ingress TLS profiles only, NOT route re-encrypt, KubeletConfig TLS, or east-west mTLS/IPsec."
 - key: "CNTR-OS-000030"
   title: Integrate centralized enterprise identity provider
   hub: identity-and-access-control
@@ -19,8 +20,8 @@
   title: Disable and remove default kubeadmin account
   hub: identity-and-access-control
   relation: subset
-  resolution: process
-  resolution_note: "kubeadmin is enabled at cluster installation and requires manual Day-2 deletion (oc delete secret kubeadmin -n kube-system) once enterprise IdP and cluster-admin access are verified."
+  resolution: via-product
+  resolution_note: "kubeadmin is enabled at cluster installation and requires manual Day-2 deletion (oc delete secret kubeadmin -n kube-system) once enterprise IdP and cluster-admin access are verified; verifiable via Compliance Operator ocp4-stig checks."
 - key: "CNTR-OS-000090"
   title: Enforce least-privilege RBAC and limit cluster-admin
   hub: identity-and-access-control
@@ -30,6 +31,7 @@
   title: Enforce namespace NetworkPolicies for pod traffic isolation
   hub: network-segmentation
   relation: subset
+  resolution: via-product
   resolution_note: "Automated Compliance Operator rule (ocp4-configure-network-policies-namespaces) checks ONLY that at least one NetworkPolicy object exists per namespace, NOT default-deny effectiveness; auditors inspect actual YAML rules and test connectivity."
 - key: "CNTR-OS-000110"
   title: Enforce namespace isolation and authorized information flow
@@ -40,6 +42,7 @@
   title: Generate Kubernetes API and platform audit logs
   hub: audit-and-logging
   relation: subset
+  resolution: via-product
   resolution_note: "Automated cluster check verifies Kubernetes API audit profiles only; host-level auditd rules are assessed separately via ocp4-stig-node and rhcos4-stig."
 - key: "CNTR-OS-000220"
   title: Forward audit logs to a central enterprise repository
@@ -51,12 +54,12 @@
   hub: audit-and-logging
   relation: subset
   resolution: process
-  resolution_note: "Local OpenShift node audit logs are NOT immutable to cluster-admin; satisfying this STIG requires real-time forwarding to an external WORM SIEM with separation of duties plus RHCOS auditd -e 2 immutable rules via rhcos4-stig."
+  resolution_note: "Local OpenShift node audit logs are NOT immutable to cluster-admin; satisfying this STIG requires real-time forwarding to an external WORM SIEM with separation of duties plus Red Hat Enterprise Linux CoreOS (RHCOS) auditd -e 2 immutable rules via rhcos4-stig."
 - key: "CNTR-OS-000400"
   title: Disable direct root login and enforce session timeouts
   hub: configuration-hardening
   relation: intersects
-  resolution_note: "Opt-in Day-2 configuration combining RHCOS host SSH hardening via MachineConfig with OAuth inactivity timeout limits (not set to 15 minutes out of the box)."
+  resolution_note: "Opt-in Day-2 MachineConfig hardening /etc/ssh/sshd_config on Red Hat Enterprise Linux CoreOS (RHCOS) nodes (PermitRootLogin no, ClientAliveInterval <= 600s / 10 minutes, ClientAliveCountMax 0); OAuth session inactivity timeouts (<= 600s / 10 minutes) are assessed separately under CNTR-OS-000490."
 - key: "CNTR-OS-000430"
   title: Support enterprise MFA-capable authentication
   hub: identity-and-access-control
@@ -87,25 +90,25 @@
   title: Apply default namespace ResourceQuotas against DoS
   hub: configuration-hardening
   relation: subset
-  resolution_note: "Opt-in Day-2 configuration via a cluster project-request template or GitOps/RHACM to enforce default ResourceQuotas across application namespaces."
+  resolution_note: "Opt-in Day-2 configuration via a cluster project-request template or GitOps/Red Hat Advanced Cluster Management (RHACM) to enforce default ResourceQuotas across application namespaces."
 - key: "CNTR-OS-000890"
-  title: Restrict container image imports to trusted registries
+  title: Restrict container images to authorized registries and current updates
   hub: supply-chain-integrity
   relation: subset
-  resolution_note: "Opt-in Day-2 configuration via cluster Image allowedRegistries, ClusterImagePolicy, or RHACS/admission policy to restrict container image sources."
+  resolution_note: "Opt-in Day-2 configuration via image.config.openshift.io/cluster (spec.registrySources.allowedRegistries and spec.allowedRegistriesForImport), ClusterImagePolicy, or Red Hat Advanced Cluster Security (RHACS)/admission policy to restrict container image sources to authorized trusted registries."
 - key: "CNTR-OS-000900"
   title: Apply runtime and image updates within mandated timelines
   hub: vulnerability-management
   relation: intersects
   resolution: process
-  resolution_note: "Meeting mandated DoD IAVA/CAT I patching timelines is a customer operational SLA supported by OpenShift update channels and RHACS/Quay vulnerability alerts."
+  resolution_note: "Meeting mandated DoD IAVA/CAT I patching timelines is a customer operational SLA supported by OpenShift update channels, scheduled ImageStream imports (importPolicy.scheduled: true, which CNTR-OS-000900 inspects on ImageStream tags), and Red Hat Advanced Cluster Security (RHACS)/Quay vulnerability alerts."
 - key: "CNTR-OS-000910"
   title: Configure Compliance Operator for continuous monitoring
   hub: platform-compliance
-  relation: equal
+  relation: subset
   resolution_note: "Opt-in Day-2 installation of the included Compliance Operator plus scheduled ScanSettingBinding profiles covering ocp4-stig, ocp4-stig-node, and rhcos4-stig."
 - key: "CNTR-OS-001010"
-  title: Disable SSH daemon on immutable RHCOS cluster nodes
+  title: Disable SSH daemon on immutable Red Hat Enterprise Linux CoreOS (RHCOS) cluster nodes
   hub: configuration-hardening
   relation: subset
-  resolution_note: "sshd is NOT disabled by default on RHCOS; disabling it requires an explicit MachineConfig or rhcos4-stig remediation, AND oc debug node access must also be restricted via RBAC and SCCs."
+  resolution_note: "sshd is NOT disabled by default on Red Hat Enterprise Linux CoreOS (RHCOS); disabling it requires an explicit MachineConfig or rhcos4-stig remediation, AND oc debug node access must also be restricted via RBAC and SCCs."

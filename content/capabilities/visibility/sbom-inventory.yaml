@@ -21,10 +21,10 @@ outcomes:
   metric: Time to answer whether an organization uses a newly vulnerable library.
   effort: Ingests SBOMs directly from CI pipelines.
   money: Avoids emergency manual audits across hundreds of development teams.
-mitigates:
-  - T1190
+gaps:
+  - external-cmdb-cspm
 labs:
-  - shift-left-cicd-scanning-signing
+  - vex-cve-impact-triage
 owner: ralvares
 status: draft
 delivery_mode: product

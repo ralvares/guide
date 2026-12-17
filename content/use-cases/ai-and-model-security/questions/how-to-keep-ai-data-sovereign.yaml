@@ -5,8 +5,8 @@ answer: >-
   jurisdiction, host clusters on-premises or in a local sovereign cloud with zero calls to public LLM APIs, and
   mirror approved open-weight models as OCI ModelCars into a private in-country registry. Built-in OpenShift
   `allowedRegistries` and opt-in `ClusterImagePolicy` verification keep model pulls inside approved private
-  registries with no extra SKU, while optional OpenShift AI (with Model Registry), private Red Hat Quay, RHTAS,
-  and RHACS let teams serve, sign, and govern private models completely inside your national boundary. For full
+  registries with no extra SKU, while optional OpenShift AI (with Model Registry), private Red Hat Quay, and Red Hat Trusted Artifact Signer (RHTAS)
+  let teams serve, sign, and govern private models completely inside your national boundary. For full
   air-gapped cluster operations, telemetry opt-out, local logging, and backup architecture, see the Digital
   Sovereignty track.
 capabilities:
@@ -17,11 +17,9 @@ why_they_ask: >-
   Shadow usage of public LLM APIs is the #1 immediate AI risk CISOs want to replace with a safe internal
   platform.
 say_it_like_this: >-
-  Replace shadow public LLM APIs with sovereign AI hosting inside your chosen jurisdiction: lock model pulls to a
-  private OCI registry using built-in OpenShift registry allowlists and signature checks, then serve and track
-  private open models with optional OpenShift AI and private Red Hat Quay so prompts and weights never call out
-  to public AI endpoints — see the Digital Sovereignty track for full air-gapped cluster operations and local
-  logging.
+  Replace shadow public AI APIs by hosting approved open models inside your own
+  jurisdiction, pulling only signed models from a private registry so prompts and weights
+  never leave your boundary.
 variants:
   - sovereign AI on OpenShift
   - private LLM hosting without data leaving country

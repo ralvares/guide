@@ -1,13 +1,17 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Sovereign enterprise OIDC/SAML SSO & MFA
 summary: >-
-  Provides on-premises or in-country identity brokering, MFA and group claims for OpenShift, RHACS, RHACM and
-  Developer Hub with zero dependency on foreign cloud IdPs.
+  Provides on-premises or in-country identity brokering, MFA and group claims for OpenShift, Red Hat Advanced
+  Cluster Security (RHACS), Red Hat Advanced Cluster Management (RHACM) and Developer Hub with zero dependency
+  on foreign cloud IdPs.
 stages:
   - platform
   - runtime
 maturity: ga
 since: '24.0'
+support: >-
+  Production deployments require a customer-managed, highly available external relational database (such as
+  PostgreSQL) plus HA/DR backups; the Keycloak Operator does not manage production databases.
 docs: https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/
 owner: ralvares
 status: draft

@@ -15,13 +15,23 @@ const DOCS_PRODUCT_SLUG = {
   acm: 'red_hat_advanced_cluster_management_for_kubernetes',
   quay: 'red_hat_quay',
   'service-mesh': 'red_hat_openshift_service_mesh',
-  lightspeed: 'openshift_lightspeed',
+  lightspeed: 'red_hat_openshift_lightspeed',
+};
+
+const PRODUCT_TITLE_OVERRIDES = {
+  ocp: { 'product-title': 'OpenShift Container Platform', 'product-title-short': 'OpenShift' },
+  rhacs: { 'product-title': 'Red Hat Advanced Cluster Security for Kubernetes', 'product-title-short': 'RHACS' },
+  acm: { 'product-title': 'Red Hat Advanced Cluster Management for Kubernetes', 'product-title-short': 'RHACM' },
+  quay: { 'product-title': 'Red Hat Quay', 'product-title-short': 'Quay' },
+  'service-mesh': { 'product-title': 'Red Hat OpenShift Service Mesh', 'product-title-short': 'Service Mesh' },
+  lightspeed: { 'product-title': 'Red Hat OpenShift Lightspeed', 'product-title-short': 'Lightspeed' },
 };
 
 const KNOWN_ATTRS = {
   'product-title': 'OpenShift Container Platform',
   'product-title-short': 'OpenShift',
   'ocp-short': 'OpenShift',
+  ocp: 'OpenShift Container Platform',
   'rhacs-short': 'RHACS',
   'rhacs-full': 'Red Hat Advanced Cluster Security for Kubernetes',
   'cert-manager-operator': 'cert-manager Operator for Red Hat OpenShift',
@@ -35,8 +45,14 @@ const KNOWN_ATTRS = {
   'nbde-tang': 'NBDE Tang Server Operator',
   'oadp-short': 'OADP',
   'osc-full': 'OpenShift sandboxed containers',
+  'osc-short': 'OpenShift sandboxed containers',
   'sm-product-name': 'Red Hat OpenShift Service Mesh',
   'acm-short': 'Red Hat Advanced Cluster Management',
+  'aap-short': 'Ansible Automation Platform',
+  'gk-op': 'Gatekeeper Operator',
+  'gatekeeper-operator': 'Gatekeeper Operator',
+  mce: 'multicluster engine for Kubernetes',
+  'mce-short': 'multicluster engine',
 };
 
 function walkAdoc(dir) {
@@ -53,11 +69,12 @@ function walkAdoc(dir) {
   return out.sort();
 }
 
-function loadRepoAttrs(repoDir) {
-  const attrs = { ...KNOWN_ATTRS };
+function loadRepoAttrs(repoDir, product) {
+  const attrs = { ...KNOWN_ATTRS, ...(PRODUCT_TITLE_OVERRIDES[product] ?? {}) };
   const candidates = [
     path.join(repoDir, '_attributes', 'common-attributes.adoc'),
     path.join(repoDir, 'security', '_attributes', 'common-attributes.adoc'),
+    path.join(repoDir, 'modules', 'attributes.adoc'),
   ];
   for (const file of candidates) {
     if (!fs.existsSync(file)) continue;
@@ -84,7 +101,14 @@ function cleanAdocText(s, attrs) {
   return out
     .replace(/link:[^\[]+\[([^\]]+)\]/g, '$1')
     .replace(/xref:[^\[]+\[([^\]]+)\]/g, '$1')
+    .replace(/^\s*(?:\.|-)\s+/gm, '')
+    .replace(/^\s*\.(?:Prerequisites|Procedure|Verification|Additional resources)\b/gm, '')
+    .replace(/^([^:\n]+)::\s+/gm, '$1: ')
+    .replace(/::\s*$/gm, '')
     .replace(/[*_`]+/g, '')
+    .replace(/\bRedHat\b/g, 'Red Hat')
+    .replace(/\s+([.,])/g, '$1')
+    .replace(/([^.])\.\.(?!\.)/g, '$1.')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -96,7 +120,7 @@ function parseAdocTopic(rootDir, filePath, product, version, attrs) {
   const title = cleanAdocText(titleMatch ? titleMatch[1] : path.basename(rel), attrs) || path.basename(rel);
   const headings = [...raw.matchAll(/^={2,6}[ \t]+(.+)$/gm)]
     .map((m) => cleanAdocText(m[1], attrs))
-    .filter((h) => h && h.length <= 120 && h !== 'Additional resources')
+    .filter((h) => h && h.length >= 3 && h.length <= 120 && /[a-zA-Z0-9]/.test(h) && !/:$/.test(h) && h !== 'Additional resources' && !/^\.[A-Z]/.test(h))
     .slice(0, 12);
 
   const summaryMatch = raw
@@ -108,6 +132,7 @@ function parseAdocTopic(rootDir, filePath, product, version, attrs) {
         !p.startsWith('=') &&
         !p.startsWith('====') &&
         !p.startsWith('----') &&
+        !p.startsWith('|') &&
         !p.startsWith(':') &&
         !p.startsWith('[') &&
         !p.startsWith('//') &&
@@ -116,10 +141,11 @@ function parseAdocTopic(rootDir, filePath, product, version, attrs) {
         !p.startsWith('ifdef::') &&
         !p.startsWith('ifndef::') &&
         !p.startsWith('endif::') &&
+        !/::\s*$/.test(p) &&
         !/^\.[A-Z]/.test(p),
     );
 
-  let summary = cleanAdocText(summaryMatch || title, attrs).slice(0, 280) || title;
+  let summary = cleanAdocText(summaryMatch || title, attrs).slice(0, 280).trim() || title;
   if (summary.length < 10) summary = title;
 
   const techPreview = /Technology Preview|TechPreview|snippets\/technology-preview/i.test(raw);
@@ -142,10 +168,18 @@ function discoverLatestBranches(sources) {
       .map((l) => l.split('\t')[1]?.replace('refs/heads/', ''))
       .filter(Boolean);
     for (const s of items) {
-      const prefix = s.ref.replace(/\d+(?:\.\d+)*.*$/, '');
-      const matching = branches
-        .filter((b) => prefix && b.startsWith(prefix) && !b.includes('archive') && !b.includes('revert') && !b.includes('backup'))
-        .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+      const m = s.ref.match(/^(.*?)(\d+(?:\.\d+)*)(.*)$/);
+      let matching = [];
+      if (m) {
+        const esc = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const [, prefix, , suffix] = m;
+        if (prefix || suffix) {
+          const pattern = new RegExp(`^${esc(prefix)}\\d+(?:\\.\\d+)*${esc(suffix)}$`);
+          matching = branches
+            .filter((b) => pattern.test(b) && !b.includes('archive') && !b.includes('revert') && !b.includes('backup'))
+            .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+        }
+      }
       const newest = matching[matching.length - 1] || s.ref;
       console.log(`- ${s.product} (${s.version}): configured=${s.ref} | newest_detected=${newest}`);
     }
@@ -176,11 +210,27 @@ function harvestFiles(tmp, relPaths, product, version, attrs) {
 function main() {
   const args = process.argv.slice(2);
   const discoverOnly = args.includes('--discover');
+  const getFlag = (flag) => {
+    const idx = args.indexOf(flag);
+    return idx >= 0 && idx + 1 < args.length ? args[idx + 1] : null;
+  };
+  const productFilter = getFlag('--product');
+  const versionFilter = getFlag('--version');
   const sourcesPath = path.join(ROOT, 'imported', 'docs', '_sources.yaml');
-  const sources = parseStrictYaml(sourcesPath).data || [];
+  let sources = parseStrictYaml(sourcesPath).data || [];
   if (sources.length === 0) {
     console.log('No documentation repositories configured in imported/docs/_sources.yaml.');
     return;
+  }
+
+  if (productFilter || versionFilter) {
+    sources = sources.filter(
+      (s) => (!productFilter || s.product === productFilter) && (!versionFilter || String(s.version) === String(versionFilter)),
+    );
+    if (sources.length === 0) {
+      console.error(`No matching entries in imported/docs/_sources.yaml for product=${productFilter ?? '*'} version=${versionFilter ?? '*'}`);
+      process.exit(1);
+    }
   }
 
   if (discoverOnly) {
@@ -193,7 +243,7 @@ function main() {
     try {
       const docPaths = Array.isArray(src.paths) && src.paths.length > 0 ? src.paths : null;
       const rnPaths = Array.isArray(src.release_notes_paths) && src.release_notes_paths.length > 0 ? src.release_notes_paths : null;
-      const sparseSet = [...new Set([...(docPaths || []), ...(rnPaths || []), '_attributes'])];
+      const sparseSet = [...new Set([...(docPaths || []), ...(rnPaths || []), '_attributes', 'modules/attributes.adoc'])];
 
       if (docPaths) {
         execFileSync(
@@ -206,7 +256,7 @@ function main() {
         execFileSync('git', ['clone', '--depth', '1', '--branch', src.ref, src.repo, tmp], { stdio: 'pipe' });
       }
 
-      const attrs = loadRepoAttrs(tmp);
+      const attrs = loadRepoAttrs(tmp, src.product);
       const topics = harvestFiles(tmp, docPaths, src.product, src.version, attrs);
       const outPath = path.join(ROOT, 'imported', 'docs', src.product, `${src.version}.yaml`);
       writeImportedYaml(

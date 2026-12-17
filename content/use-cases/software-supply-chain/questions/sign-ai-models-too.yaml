@@ -3,20 +3,18 @@ text: Can we sign AI models too?
 answer: >-
   Yes — when AI models are packaged as standard OCI artifacts (like a container image or ModelCar), optional Red
   Hat Trusted Artifact Signer signs them with the same keyless Sigstore workflow used for apps, and built-in OpenShift
-  `ClusterImagePolicy` (or optional RHACS) verifies the signature before serving. Honest limit: signing proves origin
+  `ClusterImagePolicy` verifies the signature before serving. Honest limit: signing proves origin
   and tamper-evidence, not training-data safety or model output behavior.
 capabilities:
   - model-provenance
-  - signature-verification-at-admission
 intent: whats-new
 why_they_ask: >-
   AI model weights are large external artifacts often downloaded from public hubs, raising concerns that a
   tampered or swapped model could slip into production undetected.
 say_it_like_this: >-
-  When you package AI models as standard container artifacts, optional Red Hat Trusted Artifact Signer seals them
-  with the same keyless signature used for apps, and OpenShift's built-in image signature checks — or optional
-  Red Hat Advanced Cluster Security (RHACS) — verify that seal before serving. That proves origin and integrity,
-  though you still need separate AI guardrails for training data and model outputs.
+  Yes. Package AI models as standard container artifacts, sign them with the same keyless workflow
+  used for apps, and verify the seal before serving. Signing proves origin and integrity, not
+  training-data or model-output safety.
 variants:
   - ai model signing oci sigstore
   - prevent ai model tampering

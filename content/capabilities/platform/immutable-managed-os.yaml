@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Immutable, managed host OS
 concept: >-
-  Run cluster nodes on a container-optimized Linux host operating system with a read-only /usr filesystem (while
-  /etc and /var remain writable and declaratively managed) updated atomically through managed cluster update
-  channels.
+  Run cluster nodes on a container-optimized Linux host operating system with a read-only /usr filesystem updated
+  atomically through managed cluster update channels, declaratively managed /etc configuration, and writable local
+  persistent /var state.
 features:
   - ocp/rhcos-immutable-os
   - ocp/update-channels
@@ -11,10 +11,10 @@ hubs:
   - hub: configuration-hardening
     coverage: partial
     coverage_note: >-
-      Covered: eliminating host OS configuration drift via immutable RHCOS nodes with a read-only /usr filesystem
-      (and declaratively governed writable /etc and /var) updated atomically through managed channels. Still
-      needed: workload privilege/admission guardrails (SCCs, CEL, seccomp), host file integrity monitoring, and
-      infrastructure/hypervisor hardening.
+      Covered: eliminating host OS configuration drift via immutable Red Hat Enterprise Linux CoreOS (RHCOS) nodes with a read-only /usr filesystem
+      updated atomically through managed channels, declaratively managed /etc, and writable local persistent /var.
+      Still needed: workload privilege/admission guardrails (SCCs, CEL, seccomp), host file integrity monitoring,
+      and infrastructure/hypervisor hardening.
 outcomes:
   risk: Prevents host configuration drift and persistent unauthorized tampering on cluster nodes.
   metric: Zero manual SSH host configuration drift across cluster nodes.
@@ -23,7 +23,7 @@ outcomes:
 gaps:
   - physical-hypervisor-security
 mitigates:
-  - T1611
+  - T1543
 owner: ralvares
 status: draft
 delivery_mode: platform
@@ -32,9 +32,9 @@ solution_layers:
     Prohibit ad-hoc SSH changes on worker nodes and establish predictable rolling upgrade cadences aligned
     with OpenShift update channels (Fast, Stable, EUS).
   architecture: >-
-    Manage host-level configuration declaratively in Git — setting install-time-only controls (FIPS mode, RHCOS
-    LUKS disk encryption) in install manifests before provisioning, and managing day-2 host settings (kernel
-    sysctls, chrony) via MachineConfigs rather than ad-hoc SSH scripts.
+    Manage host-level configuration declaratively in Git — setting install-time-only controls such as FIPS mode and
+    Red Hat Enterprise Linux CoreOS (RHCOS) LUKS disk encryption in install manifests before provisioning, and
+    managing day-2 host settings (kernel sysctls, chrony) via MachineConfigs rather than ad-hoc SSH scripts.
   platform: >-
     OpenShift runs nodes on immutable Red Hat Enterprise Linux CoreOS (RHCOS) and applies atomic over-the-air
     updates via the Machine Config Operator.

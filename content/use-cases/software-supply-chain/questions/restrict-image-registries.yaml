@@ -3,22 +3,21 @@ text: Can we restrict which registries images come from?
 answer: >-
   Built-in OpenShift enforces configured cluster-wide `allowedRegistries` at the
   node level and `ValidatingAdmissionPolicy` (CEL) at the API server with zero
-  extra add-ons (while preserving core Red Hat registries or your disconnected
-  mirror). Optional Red Hat Advanced Cluster Security (RHACS) Admission
-  Controller adds centralized multi-cluster registry policies and deploy-time
-  enforcement when teams reference unapproved registries.
+  extra add-ons — blocking unapproved public registries such as Docker Hub while
+  preserving core Red Hat registries or your disconnected mirror. Optional Red
+  Hat Advanced Cluster Security (RHACS) Admission Controller adds centralized
+  multi-cluster registry policies and deploy-time enforcement when teams
+  reference unapproved registries.
 capabilities:
   - trusted-sources
-  - admission-control
 intent: how-it-works
 why_they_ask: >-
   Developers pulling unvetted images directly from public registries introduce unpatched software, license risk,
   and potential malware into cluster workloads.
 say_it_like_this: >-
-  OpenShift lets you configure a built-in cluster registry allowlist and admission guardrails that block pulls
-  from unapproved registries with no extra add-on, while keeping core Red Hat registries or your disconnected
-  mirror working. If you want centralized multi-cluster registry policies and deploy-time admission enforcement,
-  optional Red Hat Advanced Cluster Security (RHACS) layers cleanly on top.
+  Set a cluster registry allowlist and admission rule to block unapproved public registries while
+  keeping approved or private mirrors working. Layer centralized policies on top when you manage
+  multiple clusters.
 variants:
   - block docker hub pulls
   - allowed container registries openshift

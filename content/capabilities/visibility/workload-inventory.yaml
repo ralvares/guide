@@ -4,6 +4,7 @@ concept: >-
   Maintain a live inventory of every running deployment, pod and resource across clusters with security
   context such as privileges and network exposure.
 features:
+  - ocp/cluster-workload-visibility
   - rhacs/deployment-image-inventory
   - acm/fleet-search
 hubs:
@@ -16,21 +17,25 @@ hubs:
 outcomes:
   risk: Eliminates blind spots where unmanaged or shadow workloads run without security controls.
   metric: Percentage of clusters and deployments inventoried continuously.
-  effort: Automated by RHACS Secured Cluster services and RHACM hub search.
+  effort: Automated by Red Hat Advanced Cluster Security (RHACS) Secured Cluster services and Red Hat Advanced Cluster Management (RHACM) hub search.
   money: Replaces manual spreadsheet inventories and redundant cluster discovery scripts.
 gaps:
   - external-cmdb-cspm
 labs:
+  - cluster-workload-image-inventory
   - threat-modeling-control-mapping
 owner: ralvares
 status: draft
-delivery_mode: product
+delivery_mode: hybrid
 solution_layers:
   process: >-
     Enforce mandatory owner and cost-center labels on namespaces and deployments so every inventoried
     workload maps clearly to an accountable team.
+  platform: >-
+    Built-in OpenShift Web Console and Kubernetes APIs show every running pod, image digest, SCC assignment,
+    and external Route per cluster out of the box with no extra SKU.
   products: >-
-    RHACS continuously inventories running workloads with privilege and exposure context, while RHACM Fleet
+    Red Hat Advanced Cluster Security (RHACS) continuously inventories running workloads with privilege and exposure context, while Red Hat Advanced Cluster Management (RHACM) Fleet
     Search indexes Kubernetes resources across every managed cluster.
   partners: >-
     Enterprise CMDB and CSPM platforms track assets outside Kubernetes clusters (external VMs, SaaS, and

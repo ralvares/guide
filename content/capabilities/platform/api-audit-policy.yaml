@@ -12,8 +12,8 @@ solution_layers:
     Keep log aggregation and SIEM storage inside national borders so sensitive audit metadata never leaks to
     external SaaS.
   platform: >-
-    OpenShift API Audit Log Policy records every control-plane action; OpenShift Logging forwards logs over
-    mTLS to your SIEM.
+    Built-in OpenShift API Audit Log Policy records every control-plane action locally; the opt-in included
+    OpenShift Logging Operator (ClusterLogForwarder) forwards logs over mTLS to your external SIEM.
   partners: >-
     Enterprise SIEM/SOAR platforms (Splunk, QRadar, Sentinel, Chronicle) store, correlate and alert on
     forwarded audit logs.
@@ -32,6 +32,8 @@ outcomes:
   metric: 100% of control-plane API events captured with tamper-resistant forwarding to the SOC SIEM.
   effort: API audit logging is enabled out of the box; off-cluster forwarding requires installing and configuring the included OpenShift Logging operator (ClusterLogForwarder).
   money: Included with OpenShift - no separate host-agent license needed for Kubernetes API audit trails.
+mitigates:
+  - T1070
 labs:
   - audit-forensics-who-did-what
 owner: ralvares

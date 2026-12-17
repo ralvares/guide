@@ -1,22 +1,23 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Can I explore our security posture in plain language?
 answer: >-
-  Optional OpenShift Lightspeed paired with optional RHACS AI security workflows
-  is currently **Technology Preview** (evaluate today; do not commit for
-  production SLAs until GA). It lets teams ask plain-language security questions
-  as a triage helper alongside deterministic OpenShift and RHACS dashboards.
+  Optional Red Hat OpenShift Lightspeed 2.0 (GA for the interactive OpenShift console assistant) paired with
+  optional Red Hat Advanced Cluster Security (RHACS) AI security workflows is currently **Technology Preview** and self-managed only (not supported
+  on RHACS Cloud Service — evaluate today; do not commit for production SLAs until GA). It lets teams ask
+  plain-language security questions as a triage helper alongside deterministic OpenShift and RHACS dashboards.
+  Lightspeed runs against your own bring-your-own LLM endpoint (`OLSConfig`, including self-hosted vLLM on
+  OpenShift AI for data residency), supports explicit telemetry opt-out, and remains read-only in interactive
+  mode with zero cluster mutations unless explicitly approved.
 capabilities:
   - assisted-triage
-  - workload-inventory
 intent: whats-new
 why_they_ask: >-
   Navigating complex query filters and dashboards across clusters slows down incident triage, especially for busy
   operators or managers who need quick answers during an escalation.
 say_it_like_this: >-
-  Optional OpenShift Lightspeed paired with optional Red Hat Advanced Cluster Security (RHACS) AI workflows is
-  available in Technology Preview to evaluate today ahead of general availability — it acts as a plain-English
-  triage helper, while your deterministic OpenShift and RHACS dashboards remain the system of record for
-  production.
+  Plain-English AI security queries are available in Technology Preview to evaluate today for faster
+  triage summaries, while your deterministic cluster and security dashboards remain the system of
+  record for production.
 variants:
   - ai security assistant openshift lightspeed
   - natural language query acs

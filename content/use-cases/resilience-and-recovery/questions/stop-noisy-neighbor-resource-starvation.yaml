@@ -7,20 +7,19 @@ answer: >-
   Start VPA in recommendation (`Off`) mode first to validate sizing before enabling automated pod restarts on
   critical applications -- protecting the Availability pillar so a memory leak or cryptominer spike stays
   trapped inside one small budget. Because `ResourceQuotas`, `LimitRanges`, and `VPA` govern CPU and memory,
-  pair them with dedicated worker node pools (or storage and network QoS) where disk I/O or network bandwidth
+  pair them with dedicated worker node pools (see the Segmentation & Isolation
+  track) or storage and network QoS where disk I/O or network bandwidth
   isolation is required.
 capabilities:
   - workload-availability-and-quotas
-  - dedicated-compute-pools
 intent: how-it-works
 why_they_ask: >-
   Multi-tenant teams worry that one runaway pod or resource-exhaustion attack
   can take down neighboring business apps.
 say_it_like_this: >-
-  OpenShift's built-in namespace quotas and container limits -- paired with the included Vertical Pod Autoscaler
-  once installed -- keep every team inside strict CPU and memory budgets. Start autoscaling in recommendation
-  mode before turning on automated restarts for critical apps, and add dedicated node pools where disk or network
-  bandwidth isolation is needed so one runaway workload never starves its neighbors.
+  OpenShift enforces namespace quotas and container limits to keep every team inside strict CPU and
+  memory budgets. Add right-sizing recommendations and dedicated node pools where needed so one
+  runaway app cannot starve others.
 variants:
   - Vertical Pod Autoscaler VPA OpenShift security
   - prevent noisy neighbor denial of service

@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: RHACS offline / air-gapped vulnerability feeds
 summary: >-
-  Runs RHACS completely disconnected from the internet using signed offline vulnerability database bundles
-  imported across air-gapped transfer boundaries.
+  Runs Red Hat Advanced Cluster Security (RHACS) completely disconnected via install-time Central CR egress connectivityPolicy: Offline and signed
+  offline vulnerability definition bundles uploaded under System Health -> Vulnerability Definitions (no UI toggle).
 stages:
   - platform
   - runtime

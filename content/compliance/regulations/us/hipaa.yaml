@@ -28,26 +28,22 @@ auditor_guidance:
     - Show me signed Business Associate Agreements (BAAs) for every cloud provider, managed service, SIEM, or backup vendor that receives, maintains, or transmits ePHI.
     - Show me ePHI encryption in transit and at rest (including application databases and PVs, not just etcd), unique user IDs/MFA, immutable audit logs with regular review (164.312(b)), and your 60-day HIPAA Breach Notification procedures.
   dont_say_this:
-    - Do not ever say OpenShift is HIPAA-certified or promise that Red Hat will sign a HIPAA BAA for self-managed on-prem or BYOC OpenShift subscriptions.
+    - Do not ever say OpenShift is HIPAA-certified or promise that Red Hat will sign a HIPAA BAA for self-managed OpenShift Container Platform subscriptions (on-prem or self-managed in a public cloud); Red Hat BAAs apply only to HIPAA-qualified managed cloud services such as ROSA or OpenShift Dedicated Customer Cloud Subscriptions.
     - Do not claim Kubernetes etcd encryption protects ePHI stored inside EHR databases, persistent volumes, or object buckets (etcd encryption covers Kubernetes Secrets, ConfigMaps, Routes, and OAuth tokens only).
     - Do not ignore the Security Risk Analysis (lack of a thorough, updated enterprise Risk Analysis is the number-one HHS OCR enforcement finding and fine driver).
   evidence_artifacts:
     - Current enterprise-wide HIPAA Security Risk Analysis, Risk Management Plan, workforce HIPAA training/sanction logs, and signed BAAs for all in-scope infrastructure/SIEM/backup vendors.
-    - "Technical Safeguard (164.312) evidence pack: TLS/mTLS and database/PV encryption configurations, IdP unique-user/MFA and automatic logoff settings, least-privilege RBAC exports, and Compliance Operator/RHACS posture reports."
-    - Immutable external SIEM audit logs tracking ePHI and platform access with documented periodic review records, OADP/etcd contingency and emergency-mode restore drill logs (164.308(a)(7)), and breach-assessment playbooks.
+    - "Technical Safeguard (164.312) evidence pack: TLS/mTLS and database/PV encryption configurations, IdP unique-user/MFA and automatic logoff settings, least-privilege RBAC exports, and Compliance Operator and Red Hat Advanced Cluster Security (RHACS) posture reports."
+    - Immutable external SIEM audit logs tracking ePHI and platform access with documented periodic review records, OpenShift API for Data Protection (OADP) and etcd contingency and emergency-mode restore drill logs (164.308(a)(7)), and breach-assessment playbooks.
 segments:
   - healthcare
 hubs:
   - identity-and-access-control
   - audit-and-logging
   - secrets-and-cryptography
-  - network-segmentation
   - configuration-hardening
+  - network-segmentation
   - resilience-and-recovery
-  - runtime-threat-detection
-  - vulnerability-management
-  - asset-inventory
-  - platform-compliance
 resolution: process
 in_force: '2005-04-20'
 url: https://www.hhs.gov/hipaa/for-professionals/security/index.html

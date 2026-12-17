@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../../schemas/question.schema.json
+text: What is the difference between protecting data in transit, at rest, and in use on OpenShift?
+answer: >-
+  Protecting data requires three distinct layers, and each relies on opt-in or install-time OpenShift configuration:
+  (1) **in transit** uses built-in TLS Security Profiles on ingress and API servers plus opt-in OVN-Kubernetes IPsec
+  (inter-node only) or opt-in included OpenShift Service Mesh `STRICT` mTLS (covering same-node and inter-node pod
+  traffic); (2) **at rest** uses opt-in `etcd` encryption (for Secrets, ConfigMaps, Routes, and OAuth tokens) and
+  install-time opt-in Red Hat Enterprise Linux CoreOS (RHCOS) LUKS/NBDE node disk encryption (while application databases and persistent storage
+  encryption stay on your storage and database layers); and (3) **in use** uses included OpenShift Sandboxed
+  Containers (Confidential Containers) with Red Hat build of Trustee (verify target CPU TEE support matrix and host
+  Trustee in a customer-controlled trusted zone) to keep running workload memory encrypted inside hardware enclaves.
+capabilities:
+  - encryption-in-transit
+  - tls-policy
+  - disk-encryption
+  - encryption-at-rest-for-secrets
+  - confidential-containers
+intent: what-is-it
+why_they_ask: >-
+  Executives and architects often conflate disk encryption with full data protection, missing that running memory
+  and east-west traffic need separate controls.
+say_it_like_this: >-
+  Data lives in three states: moving over the wire with TLS and opt-in cluster encryption,
+  resting on disk with opt-in secret-store and node encryption, and active in memory with
+  hardware-encrypted enclaves when required.
+variants:
+  - data in transit vs at rest vs in use openshift
+  - three states of data protection kubernetes
+difficulty: basic
+owner: ralvares
+status: draft
