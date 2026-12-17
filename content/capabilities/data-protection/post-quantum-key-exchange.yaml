@@ -16,7 +16,7 @@ outcomes:
   risk: Defends long-lived sensitive data in transit against future quantum
     decryption immediately.
   metric: Cluster API and TLS 1.3 ingress endpoints negotiating hybrid X25519MLKEM768.
-  effort: Enabled by default on OpenShift 4.22+ and RHCOS node crypto policies.
+  effort: Enabled by default on OpenShift 4.22+ and RHCOS node crypto policies (non-FIPS clusters; unavailable in strict FIPS mode).
   money: Built into standard platform upgrades with no third-party TLS appliances.
 tags:
   - pqc
@@ -29,7 +29,8 @@ solution_layers:
     2.0, BSI, ANSSI, NIST) starting with external ingress and long-lived data.
   platform: >-
     OpenShift 4.22+/5.0 and RHCOS negotiate hybrid post-quantum key exchange
-    (X25519MLKEM768) automatically alongside classical TLS 1.3.
+    (X25519MLKEM768) automatically alongside classical TLS 1.3 (non-FIPS clusters;
+    unavailable in strict FIPS mode).
   products: >-
     Optional Red Hat Certificate System prepares internal enterprise PKI and CAs for
     future post-quantum ML-DSA certificate signing transitions.

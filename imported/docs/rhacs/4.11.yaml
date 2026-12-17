@@ -2,7 +2,7 @@
 # source_version: 4.11
 # imported: 2026-12-16
 # license: Apache-2.0 (Red Hat Documentation)
-# checksum: sha256:5f2dc7ae93bbd9e4b0a608d3939845393370ba1d1e6a59fb8efa65caefd6fb7b
+# checksum: sha256:c0d7f5eff51dc2a440be5c8ae01f84c9711fd736a39d1079b354ee162a27a07e
 - id: operating/audit-listening-endpoints
   title: Auditing listening endpoints
   headings: []
@@ -47,12 +47,7 @@
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-compliance/compliance-feature-overview
 - id: operating/manage-compliance/using-openshift-compliance
   title: Using OpenShift compliance
-  headings:
-    - To access the Compliance menu and API, a user must have at least read permissions for the Compliance resource and
-      read permissions for the Cluster resource. Additionally, to use email notifiers in the scan schedule
-      configuration, the user requires read permissions for the Integration resource.
-    - You can create and manage compliance scan schedules on the schedules page that meet your operational needs. You
-      can only have one schedule that scans the same profile on the same cluster.
+  headings: []
   summary: You can create and manage compliance scan schedules on the schedules page that meet your operational needs. You
     can only have one schedule that scans the same profile on the same cluster.
   tech_preview: false
@@ -108,9 +103,9 @@
 - id: operating/manage-user-access/manage-role-based-access-control-3630
   title: Managing RBAC in Red Hat Advanced Cluster Security for Kubernetes
   headings: []
-  summary: "Beginning with version 3.63, OpenShift includes a scoped access control feature. You can configure
-    fine-grained and specific sets of permissions that define how a given OpenShift user or a group of users can
-    interact with OpenShift, the resources they can access, and the actions "
+  summary: Beginning with version 3.63, OpenShift includes a scoped access control feature. You can configure fine-grained
+    and specific sets of permissions that define how a given OpenShift user or a group of users can interact with
+    OpenShift, the resources they can access, and the actions
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-user-access/manage-role-based-access-control-3630
 - id: operating/manage-user-access/remove-admin-user
@@ -139,9 +134,7 @@
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-vulnerabilities/common-vuln-management-tasks
 - id: operating/manage-vulnerabilities/field-trial
   title: field-trial
-  headings:
-    - '[subs="attributes+"]'
-    - // Undefine attribute, so that any mistakes are easily spotted
+  headings: []
   summary: field-trial
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-vulnerabilities/field-trial
@@ -160,21 +153,14 @@
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-vulnerabilities/scanner-generate-sbom
 - id: operating/manage-vulnerabilities/technology-preview
   title: technology-preview
-  headings:
-    - '[subs="attributes+"]'
-    - // Undefine attribute, so that any mistakes are easily spotted
-  summary: "For more information about the support scope of RedHat Technology Preview features, see Technology Preview
-    Features Support Scope. ==== // Undefine attribute, so that any mistakes are easily spotted :!FeatureName:"
+  headings: []
+  summary: For more information about the support scope of RedHat Technology Preview features, see Technology Preview
+    Features Support Scope.
   tech_preview: true
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-vulnerabilities/technology-preview
 - id: operating/manage-vulnerabilities/vulnerability-management-dashboard
   title: Using the vulnerability management dashboard (deprecated)
-  headings:
-    - To perform actions on vulnerabilities, such as view additional information about a vulnerability, defer a
-      vulnerability, or mark a vulnerability as a false positive, go to Vulnerability Management -> Results and click
-      the User Workloads tab. To review requests for deferring and marking CVEs as false positives, click Vulnerability
-      Management -> Exception Management.
-    - //Viewing application vulnerabilities by using the dashboard
+  headings: []
   summary: Using the vulnerability management dashboard (deprecated)
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/manage-vulnerabilities/vulnerability-management-dashboard
@@ -273,10 +259,7 @@
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/verify-image-signatures
 - id: operating/view-dashboard
   title: Viewing the dashboard
-  headings:
-    - When you open the OpenShift portal for the first time, the Dashboard might be empty. After you deploy Sensor in at
-      least one cluster, the Dashboard reflects the status of your environment.
-    - //Status bar
+  headings: []
   summary: Viewing the dashboard
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/operating/view-dashboard
@@ -318,21 +301,13 @@
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/configure-api-token
 - id: configuration/configure-audit-logging
   title: Configuring audit logging
-  headings:
-    - Audit logging is not enabled by default.
-    - "[WARNING]"
-    - Currently there is no message delivery guarantee for audit log messages.
-    - //Enabling audit logging
+  headings: []
   summary: Configuring audit logging
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/configure-audit-logging
 - id: configuration/configure-automatic-upgrades
   title: Configuring automatic upgrades for manifest-installed secured clusters
-  headings:
-    - Automatic upgrades are only available for OpenShift systems that you installed by using the manifest installation
-      method. If you installed OpenShift by using the Operator, controls upgrades. If you installed OpenShift by using
-      Helm charts, you must use Helm to upgrade.
-    - //Automatic upgrades overview
+  headings: []
   summary: Troubleshooting the cluster upgrader
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/configure-automatic-upgrades
@@ -382,11 +357,7 @@
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/enable-alert-data-retention
 - id: configuration/enable-offline-mode
   title: Enabling offline mode
-  headings:
-    - OpenShift Container Platform does not find if the user-supplied hostnames, IP addresses, or other resources are on
-      the internet. For example, if you try to integrate with a Docker registry hosted on the internet, OpenShift
-      Container Platform will not block this request.
-    - //Deployment steps for offline mode
+  headings: []
   summary: Operator Lifecycle Manager (OLM) Downloading images for offline use
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/enable-offline-mode
@@ -418,11 +389,9 @@
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/inviting-users-to-your-rhacs-instance
 - id: configuration/managing-preview-features
   title: Managing Technology Preview features
-  headings:
-    - '[subs="attributes+"]'
-    - //Managing feature flags
+  headings: []
   summary: For more information about the support scope of RedHat Technology Preview features, see the "Technology Preview
-    Features Support Scope". ====
+    Features Support Scope".
   tech_preview: true
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/configuration/managing-preview-features
 - id: configuration/monitor-acs

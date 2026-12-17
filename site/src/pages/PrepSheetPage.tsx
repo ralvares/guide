@@ -149,11 +149,8 @@ export function PrepSheetPage() {
   }
   const nonGaFeatures = [...nonGaMap.values()];
 
-  // Labs
-  const labMap = new Map<string, BuiltTrackPage['labs'][number]>();
-  for (const l of track.labs) labMap.set(l.key, l);
-  for (const q of questions) for (const l of q.labs) labMap.set(l.key, l);
-  const labs = filterLabsForAudiences([...labMap.values()], filters.audiences);
+  // Labs: ONLY curated track labs (never dump unrelated transitive capability labs)
+  const labs = filterLabsForAudiences(track.labs, filters.audiences);
 
   const builtDate = meta?.built.slice(0, 10) ?? '';
 

@@ -100,7 +100,7 @@ export function LabsIndexPage() {
           <Stack hasGutter>
             <StackItem>
               <Title headingLevel="h1" size="2xl">
-                {strings.labsPage.heading} ({data.labs.length})
+                {strings.labsPage.heading}
               </Title>
               <Content>
                 <p>{strings.labsPage.subtitle}</p>
@@ -110,8 +110,8 @@ export function LabsIndexPage() {
               <Flex spaceItems={{ default: 'spaceItemsMd' }} alignItems={{ default: 'alignItemsCenter' }} flexWrap={{ default: 'wrap' }}>
                 <FlexItem className="spk-hero-search" style={{ flex: '1 1 320px' }}>
                   <SearchInput
-                    aria-label={strings.search.label}
-                    placeholder={strings.portfolioPage.filterPlaceholder}
+                    aria-label={strings.labsPage.filterPlaceholder}
+                    placeholder={strings.labsPage.filterPlaceholder}
                     value={filterText}
                     onChange={(_e, v) => setFilterText(v)}
                     onClear={() => setFilterText('')}

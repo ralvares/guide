@@ -1,25 +1,25 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Can we enforce admission rules on every cluster?
 answer: >-
-  Start with OpenShift's built-in admission controls — Security Context Constraints (SCCs), Pod Security
-  Admission, and native CEL ValidatingAdmissionPolicies — synced identically across clusters with included
-  OpenShift GitOps (no extra SKU). Optional RHACM extends fleet-wide configuration policies (including OPA
-  Gatekeeper) from a central hub, and optional RHACS adds deploy-time blocking for CVEs, secrets, and untrusted
-  signatures across every secured cluster.
+  Start with OpenShift's built-in admission controls — Pod Security Admission and native CEL
+  `ValidatingAdmissionPolicy` rules (see the Platform Hardening track for non-root SCC defaults). Optional RHACM
+  distributes those policies consistently from a central hub and extends fleet-wide admission governance with
+  OPA Gatekeeper across every managed cluster, while optional RHACS adds deploy-time blocking for CVEs, secrets,
+  and untrusted signatures across every secured cluster (for single-cluster or GitOps-only cluster rebuild
+  patterns, see the Resilience & Recovery track).
 capabilities:
   - native-admission-guardrails
-  - workload-privilege-guardrails
-  - declarative-rebuild
   - fleet-admission-control
+  - policy-distribution
 intent: how-it-works
 why_they_ask: >-
   If one cluster relaxes admission checks, misconfigured or vulnerable workloads inevitably slip into
   production through the weakest environment. Security architects want consistent deploy-time guardrails
   enforced across every cluster without maintaining policy copies by hand.
 say_it_like_this: >-
-  OpenShift already enforces built-in SCCs and native admission guardrails synced via included OpenShift GitOps
-  — and optional RHACM or RHACS independently add central fleet Gatekeeper policies and deploy-time CVE or
-  signature blocking when you need them.
+  Start with OpenShift's built-in Pod Security Admission and native CEL admission guardrails, then optionally
+  add RHACM to distribute policies and OPA Gatekeeper centrally across the fleet and RHACS for deploy-time CVE
+  or signature blocking.
 variants:
   - multi cluster opa gatekeeper acs admission
 difficulty: intermediate

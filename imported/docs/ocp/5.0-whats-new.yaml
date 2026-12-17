@@ -2,13 +2,10 @@
 # source_version: 5.0 release notes
 # imported: 2026-12-16
 # license: Apache-2.0 (Red Hat Documentation)
-# checksum: sha256:1f8991adae5df7637dc5cd5f3d5b99e4baffa40494378ddcb55d8c158cde63e6
+# checksum: sha256:9d96de98acb6de31a024f02cc9ddee4481ae6de91bd1236314e64b7ef2b25678
 - id: release_notes/addtl-release-notes
   title: Additional release notes
-  headings:
-    - The following release notes are for downstream Red Hat products only; upstream or community release notes for
-      related products are not included.
-    - "A::"
+  headings: []
   summary: Release notes for additional related components and products not included in the core OpenShift Container
     Platform release notes are available in the following documentation.
   tech_preview: false

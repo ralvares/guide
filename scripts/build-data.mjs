@@ -241,6 +241,23 @@ export function buildData({
       }
       if (rel.split('/').length > 2) return fallbackUrl;
     }
+    const rhacsMatch = /^https:\/\/docs\.redhat\.com\/en\/documentation\/red_hat_advanced_cluster_security_for_kubernetes\/([^/]+)\/html\/(.+)$/.exec(rawUrl);
+    if (rhacsMatch) {
+      const [, ver, rel] = rhacsMatch;
+      if (rel === 'configuration/enable-offline-mode') {
+        return `https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/${ver}/html/configuring/enabling-offline-mode`;
+      }
+      if (rel.startsWith('configuration/')) {
+        return `https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/${ver}/html/configuring/index`;
+      }
+    }
+    const acmMatch = /^https:\/\/docs\.redhat\.com\/en\/documentation\/red_hat_advanced_cluster_management_for_kubernetes\/([^/]+)\/html\/(.+)$/.exec(rawUrl);
+    if (acmMatch) {
+      const [, ver, rel] = acmMatch;
+      if (rel.startsWith('governance/') && rel.includes('_')) {
+        return `https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/${ver}/html/governance/index`;
+      }
+    }
     const prodSubpathMatch = /^https:\/\/docs\.redhat\.com\/en\/documentation\/([^/]+)\/([^/]+)\/html\/(.+)$/.exec(rawUrl);
     if (prodSubpathMatch && prodSubpathMatch[3].split('/').length > 2) {
       return fallbackUrl;

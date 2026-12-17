@@ -7,11 +7,13 @@ stages:
   - deploy
   - runtime
 maturity: verify
-since: '0.4'
+since: '1.1'
 support: >-
-  CPU TEE remote attestation support varies by cloud and bare-metal hardware matrix (verify target
-  infrastructure); Confidential GPU attestation is Technology Preview. Trustee must be deployed and
-  operated inside the customer's own trusted/sovereign zone, not on the untrusted workload host.
+  Red Hat build of Trustee 1.1 and bare-metal CPU TEE remote attestation (Intel TDX, AMD SEV-SNP,
+  IBM SEL) reached GA alongside OpenShift Sandboxed Containers 1.12, while cloud TEE matrices vary
+  (verify target infrastructure) and Confidential GPU attestation remains Technology Preview. Trustee
+  must be deployed and operated inside the customer's own trusted/sovereign zone, not on the untrusted
+  workload host.
 docs: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/
 owner: ralvares
 status: draft

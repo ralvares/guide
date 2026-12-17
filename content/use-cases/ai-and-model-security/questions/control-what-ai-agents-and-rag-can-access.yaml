@@ -9,7 +9,6 @@ answer: >-
   inside your RAG/vector-DB application against your corporate IdP and requiring human approval for high-impact
   actions.
 capabilities:
-  - workload-identity
   - ai-inference-guardrails-and-rag
   - agent-sandboxing-and-mcp-security
 intent: how-to-roll-out

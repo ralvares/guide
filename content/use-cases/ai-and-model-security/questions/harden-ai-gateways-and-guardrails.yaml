@@ -2,29 +2,29 @@
 text: What if an attacker targets our AI guardrails, Model-as-a-Service (MaaS) gateway, or training
   operators directly?
 answer: >-
-  Start with built-in OpenShift defense-in-depth (no extra SKU): configure opt-in default-deny egress
-  `NetworkPolicy` and `AdminNetworkPolicy` rules (L3/L4 IP, CIDR, and port controls) paired with `EgressFirewall`
-  (L3/L4 CIDR and DNS-name egress rules) and an L7 egress proxy or included OpenShift Service Mesh egress gateway
-  where HTTP/URL filtering is required to block server-side request forgery (SSRF) to internal networks or cloud
-  metadata, alongside default restricted non-root SCCs, least-privilege RBAC, and corporate OIDC authentication on
-  training and serving namespaces. Layer optional OpenShift AI (TrustyAI Guardrails) for inline prompt/response
-  checks and optional RHACS to detect runtime anomalies if anyone targets the AI servers directly.
+  Start with built-in OpenShift defense-in-depth on your AI serving and training namespaces (no extra SKU): keep
+  default restricted non-root SCCs, configure opt-in `AdminNetworkPolicy` and `EgressFirewall` rules alongside an
+  included OpenShift Service Mesh egress gateway (for L7 HTTP/URL filtering and mTLS authorization) to block
+  server-side request forgery (SSRF) toward internal APIs or cloud metadata, use short-lived Bound ServiceAccount
+  Tokens plus included Zero Trust Workload Identity Manager (ZTWIM) for workload authentication, and isolate
+  high-risk agent or tool execution inside included Sandboxed Containers (Kata VMs). Layer optional OpenShift AI
+  NVIDIA NeMo Guardrails (managed via the TrustyAI Operator; replacing the deprecated FMS Guardrails Orchestrator
+  in 3.5) for inline prompt/response checks and optional Red Hat Connectivity Link (Kuadrant) AI/MCP gateways
+  (Tech Preview) for gateway auth and rate limiting — see the Identity & Access and Threat Detection & Forensics
+  tracks for human OIDC federation and cluster runtime anomaly detection.
 capabilities:
-  - cluster-wide-network-guardrails
-  - egress-control
-  - workload-privilege-guardrails
-  - federated-authentication
   - ai-inference-guardrails-and-rag
-  - runtime-threat-detection
+  - agent-sandboxing-and-mcp-security
 intent: limits
 why_they_ask: >-
   Security architects know that guardrails and model gateways are themselves network-facing services that
   attackers probe for SSRF, privilege escalation, or bypass. They want proof that the underlying AI platform is
   hardened against direct compromise, not just prompt-level tricks.
 say_it_like_this: >-
-  Built-in OpenShift egress firewalls, non-root security policies (SCCs), role-based access (RBAC), and corporate
-  OIDC login contain the blast radius on the AI servers themselves — while optional OpenShift AI TrustyAI
-  Guardrails filter prompts and optional RHACS watches for runtime tampering.
+  Built-in OpenShift non-root SCCs, egress firewalls, short-lived workload tokens, and included Service Mesh,
+  ZTWIM, and Kata Sandboxed Containers contain the blast radius on the AI gateways themselves — while optional
+  OpenShift AI NVIDIA NeMo Guardrails (TrustyAI Operator) filter prompts and optional Red Hat Connectivity Link
+  (Tech Preview) enforces AI/MCP gateway auth and rate limits.
 variants:
   - ai guardrails ssrf maas gateway security
   - secure openshift ai training operators rbac

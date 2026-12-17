@@ -4,8 +4,9 @@ answer: >-
   Once installed and scheduled, the included Compliance Operator (no extra
   license) continuously **audits** (rather than enforces or blocks) direct
   `cluster-admin` bindings against your approved allow-list — pair it with
-  native `ValidatingAdmissionPolicy` or included OpenShift GitOps to block
-  unapproved bindings, and also review indirect privilege-escalation paths (such
+  built-in `ValidatingAdmissionPolicy` to block unapproved bindings (and see the
+  Multi-cluster Governance or Resilience & Recovery tracks for Git-managed RBAC
+  reconciliation), while also reviewing indirect privilege-escalation paths (such
   as wildcard RBAC, impersonation, or secret/webhook modification rights). If
   you also use optional Red Hat Advanced Cluster Security (RHACS), it adds a
   visual effective-permission explorer across every user, group, and service
@@ -13,7 +14,6 @@ answer: >-
 capabilities:
   - privilege-review
   - native-admission-guardrails
-  - declarative-rebuild
 intent: how-to-prove
 why_they_ask: >-
   Standing cluster-admin privileges tend to accumulate quietly during early rollouts and emergency

@@ -8,6 +8,7 @@ stages:
   - runtime
 maturity: ga
 since: "4.22"
+support: Enabled by default on non-FIPS OpenShift 4.22+/5.0 clusters; unavailable when strict FIPS mode is enabled.
 docs: https://access.redhat.com/security/pqc/openshift
 owner: ralvares
 status: draft

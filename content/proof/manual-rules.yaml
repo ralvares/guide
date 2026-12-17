@@ -5,3 +5,21 @@
   note: >-
     Covered continuously via RHACS effective RBAC analysis and a Compliance Operator CEL CustomRule allow-list
     for cluster-admin; periodic human approval and recertification of the allow-list remain customer IAM governance.
+- rule: ocp4-scc-drop-container-capabilities
+  resolution: via-product
+  capability: workload-privilege-guardrails
+  note: >-
+    OpenShift enforces the restricted-v2 SCC by default (requiring containers to drop ALL Linux capabilities);
+    periodic review of custom SCCs and RBAC bindings via oc get scc remains customer governance.
+- rule: ocp4-scc-limit-privileged-containers
+  resolution: via-product
+  capability: workload-privilege-guardrails
+  note: >-
+    OpenShift denies privileged containers by default under the restricted-v2 SCC and Pod Security Admission;
+    periodic review of privileged SCC grants to system or custom workloads remains customer governance.
+- rule: ocp4-scc-limit-root-containers
+  resolution: via-product
+  capability: workload-privilege-guardrails
+  note: >-
+    OpenShift assigns randomized non-root UIDs under the restricted-v2 SCC by default; periodic review of
+    anyuid or custom SCC exceptions remains customer governance.

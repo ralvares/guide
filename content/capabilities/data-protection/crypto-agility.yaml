@@ -19,7 +19,7 @@ outcomes:
   risk: Enables rapid response to regulatory PQC deadlines and deprecated cipher
     advisories.
   metric: Time to rotate cluster-wide TLS or OS crypto policy across the fleet.
-  effort: Declarative TLS security profiles, default hybrid PQC TLS 1.3 on OpenShift 4.22+/5.0, and included cert-manager automation.
+  effort: Declarative TLS security profiles, default hybrid PQC TLS 1.3 on OpenShift 4.22+/5.0 (TLS 1.3 with peer support; excluded under strict FIPS mode), and included cert-manager automation.
   money: Avoids per-application cryptographic re-engineering.
 tags:
   - pqc
@@ -36,4 +36,5 @@ solution_layers:
   platform: >-
     OpenShift TLS Security Profiles and RHCOS system-wide crypto policies switch protocol versions and cipher
     suites declaratively, OpenShift 4.22+/5.0 negotiates hybrid PQC TLS 1.3 key exchange (X25519MLKEM768) by
-    default, and the included cert-manager Operator automates X.509 certificate issuance and rotation.
+    default (TLS 1.3 with peer support; excluded under strict FIPS mode), and the included cert-manager Operator
+    automates X.509 certificate issuance and rotation.

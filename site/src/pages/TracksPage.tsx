@@ -144,62 +144,45 @@ export function TracksPage() {
                   </Content>
                 </FlexItem>
                 <FlexItem>
-                  <Flex spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
-                    <FlexItem>
-                      <Button variant="primary" component={(props) => <Link {...props} to={buildHref('/prep')} />}>
-                        {strings.home.prepCardCta}
-                      </Button>
-                    </FlexItem>
-                    <FlexItem>
-                      <Button variant="secondary" component={(props) => <Link {...props} to={buildHref('/practice')} />}>
-                        {strings.home.practiceCardCta}
-                      </Button>
-                    </FlexItem>
-                  </Flex>
+                  <Button variant="primary" component={(props) => <Link {...props} to={buildHref('/prep')} />}>
+                    {strings.home.prepCardCta}
+                  </Button>
                 </FlexItem>
               </Flex>
             </StackItem>
 
-            {/* Step 1: Compact Customer Segment Selector */}
+            {/* Sleek single-row industry lens pill bar */}
             <StackItem>
-              <Title headingLevel="h2" size="lg" style={{ marginBottom: 'var(--pf-t--global--spacer--sm)' }}>
-                {strings.tracks.segmentsHeading}
-              </Title>
-              <Gallery hasGutter minWidths={{ default: '185px' }}>
-                {catalog.segments.map((seg) => {
-                  const isSelected =
-                    seg.id === 'cross-industry'
-                      ? !filters.segment || filters.segment === 'cross-industry'
-                      : filters.segment === seg.id;
-                  return (
-                    <GalleryItem key={seg.id}>
-                      <Card
-                        isSelectable
-                        isSelected={isSelected}
-                        isFullHeight
-                        isCompact
-                        className={`spk-clickable-card ${isSelected ? 'spk-segment-selected' : ''}`}
-                      >
-                        <CardHeader
-                          selectableActions={{
-                            variant: 'single',
-                            name: 'segment-select',
-                            selectableActionId: `seg-${seg.id}`,
-                            selectableActionAriaLabelledby: `seg-title-${seg.id}`,
-                            isChecked: isSelected,
-                            onChange: () => setSegment(seg.id === 'cross-industry' ? '' : seg.id),
-                          }}
+              <Flex
+                alignItems={{ default: 'alignItemsCenter' }}
+                flexWrap={{ default: 'wrap' }}
+                spaceItems={{ default: 'spaceItemsSm' }}
+              >
+                <FlexItem>
+                  <strong>{strings.tracks.segmentsHeading}:</strong>
+                </FlexItem>
+                <FlexItem>
+                  <LabelGroup numLabels={10}>
+                    {catalog.segments.map((seg) => {
+                      const isSelected =
+                        seg.id === 'cross-industry'
+                          ? !filters.segment || filters.segment === 'cross-industry'
+                          : filters.segment === seg.id;
+                      return (
+                        <Label
+                          key={seg.id}
+                          id={`seg-${seg.id}`}
+                          color={isSelected ? 'blue' : 'grey'}
+                          variant={isSelected ? 'filled' : 'outline'}
+                          onClick={() => setSegment(seg.id === 'cross-industry' ? '' : seg.id)}
                         >
-                          <CardTitle id={`seg-title-${seg.id}`}>{seg.name}</CardTitle>
-                        </CardHeader>
-                        <CardBody>
-                          <small>{seg.hint}</small>
-                        </CardBody>
-                      </Card>
-                    </GalleryItem>
-                  );
-                })}
-              </Gallery>
+                          {seg.name}
+                        </Label>
+                      );
+                    })}
+                  </LabelGroup>
+                </FlexItem>
+              </Flex>
             </StackItem>
           </Stack>
         </div>
@@ -208,7 +191,6 @@ export function TracksPage() {
       <PageSection className="spk-page-canvas">
         <div className="spk-container">
           <Stack hasGutter>
-            {/* Step 2: Big Conversation Tracks Header + Live Search + Topic Filter Pills */}
             <StackItem>
               <Flex
                 justifyContent={{ default: 'justifyContentSpaceBetween' }}
@@ -217,11 +199,11 @@ export function TracksPage() {
                 spaceItems={{ default: 'spaceItemsMd' }}
               >
                 <FlexItem>
-                  <Title headingLevel="h2" size="2xl">
-                    {strings.tracks.tracksHeading} ({filteredTracks.length})
+                  <Title headingLevel="h2" size="xl">
+                    {strings.tracks.tracksHeading}
                   </Title>
                 </FlexItem>
-                <FlexItem style={{ flex: '1 1 340px', maxWidth: '480px' }}>
+                <FlexItem style={{ flex: '1 1 320px', maxWidth: '460px' }}>
                   <SearchInput
                     aria-label={strings.tracks.filterPlaceholder}
                     placeholder={strings.tracks.filterPlaceholder}
@@ -246,7 +228,7 @@ export function TracksPage() {
                     color={!selectedCategory ? 'blue' : 'grey'}
                     onClick={() => setSelectedCategory('')}
                   >
-                    {strings.tracks.allTopics} ({orderedTracks.length})
+                    {strings.tracks.allTopics}
                   </Label>
                   {CATEGORY_ORDER.map((cat) => {
                     const cnt = orderedTracks.filter((t) => t.category === cat).length;
@@ -257,7 +239,7 @@ export function TracksPage() {
                         color={selectedCategory === cat ? 'blue' : 'grey'}
                         onClick={() => setSelectedCategory(selectedCategory === cat ? '' : cat)}
                       >
-                        {strings.tracks.categories[cat]} ({cnt})
+                        {strings.tracks.categories[cat]}
                       </Label>
                     );
                   })}

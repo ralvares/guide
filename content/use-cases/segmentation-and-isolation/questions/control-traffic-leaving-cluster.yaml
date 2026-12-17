@@ -2,21 +2,25 @@
 text: How do we control traffic leaving the cluster?
 answer: >-
   Built directly into OpenShift (OVN-Kubernetes, no extra add-on needed) as
-  opt-in day-2 configurations, `AdminNetworkPolicy` egress rules (by IP, CIDR,
-  and port) and `EgressFirewall` (by IP CIDRs and DNS-resolved IPs at L3/L4)
-  restrict which external destinations pods can reach, while `EgressIP` assigns
-  each tenant a fixed outbound IP address that corporate firewalls recognize.
-  Where L7 HTTP/URL or TLS SNI inspection is required, pair them with an
-  enterprise egress proxy or the included OpenShift Service Mesh egress gateway.
+  opt-in day-2 configurations, `EgressFirewall` (L3/L4 CIDR and DNS-name rules)
+  and `AdminNetworkPolicy` egress rules (by IP, CIDR, and port) restrict which
+  external destinations pods can reach, while `EgressIP` assigns each tenant a
+  deterministic outbound source IP address that external corporate firewalls
+  recognize. Because `EgressFirewall` operates at L3/L4 only, L7 HTTP/URL or TLS
+  SNI egress inspection requires an external enterprise egress proxy or a service
+  mesh egress gateway (covered alongside in-cluster mesh traffic controls).
 capabilities:
   - egress-control
 intent: how-it-works
 why_they_ask: >-
   Unrestricted outbound internet access lets a compromised pod download exploit tools or exfiltrate data, while
   unpredictable node IPs frustrate firewall teams trying to allowlist partner traffic.
-say_it_like_this: Built right into OpenShift with no extra add-on, EgressIP lets every tenant leave the cluster through
-  one predictable front door instead of random node IPs, while EgressFirewall and AdminNetworkPolicy restrict where they
-  can go.
+say_it_like_this: >-
+  Built right into OpenShift with no extra add-on, EgressIP lets every tenant
+  leave the cluster through one predictable source IP instead of random node
+  IPs, while EgressFirewall and AdminNetworkPolicy enforce L3/L4 CIDR and
+  DNS-name egress rules — and when you need L7 HTTP/URL or TLS SNI inspection,
+  pair them with an external egress proxy or a service mesh egress gateway.
 variants:
   - outbound traffic control egressip
   - restrict pod internet access

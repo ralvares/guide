@@ -119,4 +119,15 @@ objections:
       SBOM/VEX governance (RHTPA).
 owner: ralvares
 status: draft
+question_order:
+  - are-open-source-libraries-safe
+  - start-from-cleaner-bases
+  - restrict-image-registries
+  - prove-image-not-tampered
+  - block-unsigned-images
+  - check-release-against-rules
+  - automate-secure-builds-and-dependency-updates
+  - high-leverage-open-source-remediation
+  - developers-without-slowing-down
+  - sign-ai-models-too
 category: see-and-prevent

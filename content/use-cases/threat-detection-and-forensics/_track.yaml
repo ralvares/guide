@@ -114,4 +114,11 @@ objections:
       with your SOC/SIEM.
 owner: ralvares
 status: draft
+question_order:
+  - spot-unusual-without-rules
+  - detect-cryptominer-or-shell
+  - detect-shell-or-secret-read
+  - stop-attack-automatically
+  - reconstruct-incident
+  - alerts-to-soc-siem
 category: detect-and-govern

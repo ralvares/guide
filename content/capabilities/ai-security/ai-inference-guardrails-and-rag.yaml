@@ -18,9 +18,10 @@ solution_layers:
     cryptographically attested agent identities, and Service Mesh L7 AuthorizationPolicies restrict exactly
     which APIs an agent can call.
   products: >-
-    OpenShift AI TrustyAI & FMS Guardrails (with Llama Stack Guardrails Orchestrator integration in Tech
-    Preview) detect PII, toxicity and policy violations in prompts and responses, while Red Hat Connectivity
-    Link (Kuadrant) enforces OIDC auth and rate limiting on MCP tool gateways (Tech Preview).
+    OpenShift AI TrustyAI Operator with NVIDIA NeMo Guardrails (GA in OpenShift AI 3.4+, replacing
+    deprecated FMS Guardrails Orchestrator in 3.5; Llama Stack integration remains Tech Preview) detects PII,
+    toxicity and policy violations in prompts and responses, while Red Hat Connectivity Link (Kuadrant)
+    enforces OIDC auth and rate limiting on MCP tool gateways (Tech Preview in 3.5).
   partners: Specialized AI firewall and red-teaming partners add deeper
     adversarial prompt-injection defenses.
 features:

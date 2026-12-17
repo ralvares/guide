@@ -1,14 +1,12 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we know when a cluster drifts — and fix it?
 answer: >-
-  Once installed and configured with `automated.selfHeal`, included OpenShift GitOps (no extra SKU) continuously
-  spots and reconciles configuration drift for Git-managed resources whenever a cluster diverges from Git — note
-  that untracked manual objects outside Git still require admission guardrails or policy audits. For
-  multi-cluster visibility, optional RHACM runs policies in `inform` mode to record exact non-compliant drift
-  history across the fleet and supports opt-in `enforce` mode to self-heal changes — paired with clear
-  change-control and break-glass governance so automated enforcement does not clobber approved emergency fixes.
+  Store your security baselines declaratively in Git and use optional RHACM Governance policies in `inform` mode
+  to record exact non-compliant drift history across the fleet before enabling opt-in `enforce` mode to
+  self-heal changes — paired with clear change-control and break-glass governance so automated enforcement does
+  not clobber approved emergency fixes (for single-cluster GitOps reconciliation without a central hub, see the
+  Resilience & Recovery track).
 capabilities:
-  - declarative-rebuild
   - policy-distribution
 intent: how-to-roll-out
 why_they_ask: >-
@@ -16,8 +14,8 @@ why_they_ask: >-
   ends. Operations and security teams want continuous drift visibility and safe remediation that respects
   change-control and break-glass workflows.
 say_it_like_this: >-
-  Included OpenShift GitOps flags and reconciles drift against Git, and optional RHACM lets you track fleet
-  drift safely in inform mode before enabling enforce mode under clear break-glass rules.
+  Keep your baseline declarative in Git and use optional RHACM to track fleet drift safely in inform mode before
+  turning on enforce mode under clear break-glass rules.
 variants:
   - detect cluster config drift acm
   - inform vs enforce mode acm

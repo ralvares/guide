@@ -97,4 +97,11 @@ objections:
       using Compliance Operator for scheduled Kubernetes and RHCOS node benchmark evidence.
 owner: ralvares
 status: draft
+question_order:
+  - continuous-or-snapshot
+  - which-frameworks-automatic
+  - what-to-hand-auditor
+  - help-with-dora-nis2-local
+  - fix-failed-checks-automatically
+  - custom-benchmark-requirements
 category: detect-and-govern

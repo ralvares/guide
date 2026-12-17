@@ -13,7 +13,6 @@ capabilities:
   - sovereign-telemetry-and-logging
   - api-audit-policy
   - egress-control
-  - federated-authentication
   - disconnected-airgapped-operations
 intent: how-to-roll-out
 why_they_ask: >-

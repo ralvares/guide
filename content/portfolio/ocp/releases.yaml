@@ -5,13 +5,14 @@ releases:
   - version: "5.0"
     status: current
     released: "2026"
-    headline: "Kubernetes 1.36 & CRI-O 1.36 baseline, zero-trust & PQC confidential computing readiness, mandatory shift from runc to crun, and OLM v1 least-privilege operator isolation."
+    headline: "Kubernetes 1.36 & CRI-O 1.36 baseline, zero-trust & PQC confidential computing readiness, mandatory shift from runc to crun, and OLM v1 declarative ClusterExtension GA."
     summary: >
       Red Hat OpenShift Container Platform 5.0 establishes the next-generation enterprise Kubernetes
       baseline (Kubernetes 1.36 and CRI-O 1.36) with stronger zero-trust defaults, post-quantum
-      readiness for confidential computing, and tighter operator privilege boundaries under OLM v1.
-      Platform teams planning upgrades must verify clusters have transitioned from legacy runc to
-      crun and migrated away from deprecated SQLite operator catalogs and DeploymentConfigs.
+      readiness for confidential computing, and OLM v1 GA for declarative ClusterExtension management
+      (governed via RBAC and ValidatingAdmissionPolicies). Platform teams planning upgrades must
+      verify clusters have transitioned from legacy runc to crun and migrated away from deprecated
+      SQLite operator catalogs and DeploymentConfigs.
     highlights:
       - title: "Kubernetes 1.36 & CRI-O 1.36 Security Baseline"
         kind: new
@@ -26,22 +27,26 @@ releases:
       - title: "Zero-Trust Controls & Post-Quantum Confidential Computing Readiness"
         kind: security
         what_changed: >
-          Expands zero-trust identity isolation controls and prepares confidential computing layers
-          for post-quantum cryptography (PQC) alongside RHEL CoreOS FIPS-validated cryptographic
-          modules.
+          Expands zero-trust identity isolation controls and carries forward default hybrid
+          post-quantum key exchange (X25519MLKEM768) for TLS 1.3 with peer support on non-FIPS
+          OpenShift 4.22+/5.0 clusters, alongside confidential computing readiness and RHEL CoreOS
+          FIPS-validated cryptographic modules (hybrid PQC key exchange is unavailable when strict
+          FIPS mode is enabled).
         why_it_matters: >
           Directly answers European CISO questions on sovereign cloud protection, "harvest now,
           decrypt later" quantum risk, and protecting sensitive AI/FSI workloads in memory.
         source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/release_notes/ocp-5-0-release-notes
-      - title: "OLM v1 Dedicated Operator Service Accounts (Least Privilege)"
+      - title: "OLM v1 Declarative ClusterExtension GA & Privilege Governance"
         kind: security
         what_changed: >
-          Standardizes Operator Lifecycle Manager (OLM) v1 ClusterExtensions on dedicated built-in
-          service accounts (`Operator.Controller`) with strict cluster-admin isolation, deprecating
-          the custom `spec.serviceAccount` override field.
+          Operator Lifecycle Manager (OLM) v1 reaches GA with declarative ClusterExtension
+          management powered by the Operator Controller service account (cluster-admin), deprecates
+          per-extension .spec.serviceAccount overrides, and relies on RBAC and
+          ValidatingAdmissionPolicies to control who can manage ClusterExtension resources.
         why_it_matters: >
-          Reduces over-privileged operator blast radius and simplifies auditing what permissions
-          each installed operator holds.
+          Simplifies declarative operator lifecycle management while making it critical for platform
+          teams to govern who can create or modify ClusterExtension resources using Kubernetes RBAC
+          and ValidatingAdmissionPolicies.
         source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/release_notes/ocp-5-0-release-notes
       - title: "Container Runtime Transition: runc Deprecated in Favor of crun"
         kind: deprecated

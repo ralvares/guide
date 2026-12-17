@@ -5,6 +5,25 @@ import { writeImportedYaml } from './lib/imported-writer.mjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
+export function extractVexVersion(name, cpe) {
+  const cleanedName = String(name || '').replace(/\s+for\s+RHEL\s+\d+(?:\.\d+)*\s*(?:Server)?\s*$/i, '');
+  const parenMatch = cleanedName.match(/\((?:v\.?\s*)(\d+(?:\.\d+)*)\)/i);
+  const trailingMatch = cleanedName.match(/(?:^|\s|v\.?\s*)(\d+(?:\.\d+)*)\s*$/i);
+  const inlineMatch = cleanedName.match(/(?:^|\s)(\d+(?:\.\d+)+)(?:\s|$)/);
+  const nameVer = parenMatch?.[1] || trailingMatch?.[1] || inlineMatch?.[1] || '';
+
+  let cpeVer = '';
+  if (typeof cpe === 'string' && cpe.startsWith('cpe:/')) {
+    const seg = (cpe.split(':')[4] || '').trim();
+    if (/^\d+(?:\.\d+)*$/.test(seg)) cpeVer = seg;
+  }
+
+  if (!nameVer) return cpeVer;
+  if (!cpeVer) return nameVer;
+  if (cpeVer.startsWith(`${nameVer}.`)) return cpeVer;
+  return nameVer;
+}
+
 function parseCsafVex(cveId, json) {
   const updated = (json.document?.tracking?.current_release_date || new Date().toISOString()).slice(0, 10);
   const cveUrl = `https://access.redhat.com/security/cve/${cveId}`;
@@ -71,9 +90,7 @@ function parseCsafVex(cveId, json) {
       const base = baseProductMap.get(pid);
       const name = rel?.parentName || base?.name || pid;
       const cpe = rel?.parentCpe || base?.cpe || pid;
-      const cleanedName = name.replace(/\s+for\s+RHEL\s+\d+(?:\.\d+)*\s*$/i, '');
-      const versionMatch = cleanedName.match(/(?:^|\s|v\.?\s*)(\d+(?:\.\d+)*)\s*$/);
-      const version = versionMatch ? versionMatch[1] : '';
+      const version = extractVexVersion(name, cpe);
       const groupKey = `${name}||${cpe}||${st}`;
 
       if (!grouped.has(groupKey)) {
@@ -164,7 +181,9 @@ async function main() {
   console.log(`Wrote ${path.relative(ROOT, outPath)} (found=${payload.found}, ${payload.products.length} product entries).`);
 }
 
-main().catch((err) => {
-  console.error(err.message || err);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error(err.message || err);
+    process.exit(1);
+  });
+}

@@ -16,13 +16,31 @@ async function main() {
   }
 
   for (const src of sources) {
+    const outFile = `${src.source_framework}-to-${src.target_framework}.yaml`;
+    const outPath = path.join(ROOT, 'imported', 'crosswalks', outFile);
+
+    if (src.snapshot_only) {
+      console.log(`Skipping snapshot-only crosswalk "${src.name}" (keeping imported/crosswalks/${outFile}).`);
+      continue;
+    }
+
     let rawText;
     if (src.path) {
       rawText = fs.readFileSync(path.resolve(ROOT, src.path), 'utf8');
     } else if (src.url) {
+      // Guard non-raw GitHub directory/HTML pages (e.g. /tree/ or /blob/) so we never YAML-parse HTML
+      if (/^https:\/\/github\.com\/[^/]+\/[^/]+\/(?:tree|blob)\//.test(src.url)) {
+        console.log(`Skipping non-raw HTML URL for "${src.name}" (${src.url}); keeping existing imported/crosswalks/${outFile}.`);
+        continue;
+      }
       const res = await fetch(src.url);
       if (!res.ok) throw new Error(`Failed to fetch ${src.url}: HTTP ${res.status}`);
+      const contentType = res.headers.get('content-type') || '';
       rawText = await res.text();
+      if (contentType.includes('text/html') || /^\s*</.test(rawText)) {
+        console.log(`Skipping HTML response for "${src.name}" (${src.url}); keeping existing imported/crosswalks/${outFile}.`);
+        continue;
+      }
     } else {
       continue;
     }
@@ -38,8 +56,11 @@ async function main() {
         }))
       : [];
 
-    const outFile = `${src.source_framework}-to-${src.target_framework}.yaml`;
-    const outPath = path.join(ROOT, 'imported', 'crosswalks', outFile);
+    if (rows.length === 0 && fs.existsSync(outPath)) {
+      console.log(`No array rows parsed for "${src.name}"; keeping existing imported/crosswalks/${outFile}.`);
+      continue;
+    }
+
     writeImportedYaml(
       outPath,
       {

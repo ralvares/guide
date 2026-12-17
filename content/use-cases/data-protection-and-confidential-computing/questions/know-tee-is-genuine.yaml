@@ -1,15 +1,15 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we know the confidential environment is genuine before sending secrets?
 answer: >-
-  Red Hat build of Trustee and Zero Trust Workload Identity Manager (ZTWIM) are both included OpenShift
-  operators (no extra SKU): Trustee remotely verifies cryptographic TEE hardware measurements AND your configured
-  OPA/Rego policy (guest measurements plus signed `initdata` and image policy) before releasing keys, and ZTWIM
-  can issue workload identities only after attestation succeeds. By architecture, Trustee must run inside your
-  own trusted or sovereign zone (outside the untrusted cloud host) paired with your HSM/KMS, and you should
-  confirm the target bare-metal or cloud TEE support matrix for Confidential Containers.
+  Red Hat build of Trustee and OpenShift Sandboxed Containers (Confidential Containers) are both included
+  OpenShift operators (no extra SKU): Trustee remotely verifies cryptographic TEE hardware measurements AND your
+  configured OPA/Rego policy (guest measurements plus signed `initdata` and image policy) before releasing
+  decryption keys or secrets into the confidential enclave. By architecture, Trustee must run inside your own
+  trusted or sovereign zone (outside the untrusted cloud host) paired with your HSM/KMS, and you should confirm
+  the target bare-metal or cloud TEE support matrix for Confidential Containers — if you also want short-lived
+  SPIFFE workload identities across clusters, see the Identity & Access track.
 capabilities:
   - confidential-containers
-  - workload-identity
 intent: how-to-prove
 why_they_ask: >-
   Encrypted memory alone is not trustworthy if an attacker can spoof a confidential VM or tamper with the

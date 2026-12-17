@@ -42,7 +42,6 @@ gaps:
 labs:
   - trusted-sources-allowed-registries
   - audit-forensics-who-did-what
-  - security-compliance-addons-layered-defense
 segment_notes:
   public-sector: >-
     Lead with Operational Sovereignty, air-gapped DDIL readiness (oc-mirror v2

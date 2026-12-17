@@ -12,6 +12,7 @@ aliases:
 scannable_by:
   - ocp4-stig
   - ocp4-stig-node
+  - ocp4-stig-vm-extension
   - rhcos4-stig
 co_annotation:
   name: DISA-STIG

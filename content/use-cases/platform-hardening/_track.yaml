@@ -69,7 +69,7 @@ discovery:
   - ask: Are you planning an upgrade to OpenShift 5.0 — and have you checked
       whether any older clusters still rely on the legacy runc container runtime
       or deprecated SQLite operator catalogs?
-    listen_for: Unaware of OpenShift 5.0 crun shift or OLM v1 operator least privilege
+    listen_for: Unaware of OpenShift 5.0 crun migration requirement or OLM v1 ClusterExtension RBAC governance
     leads_to:
       - platform-hardening/runc-to-crun-and-openshift-5-security
 objections:

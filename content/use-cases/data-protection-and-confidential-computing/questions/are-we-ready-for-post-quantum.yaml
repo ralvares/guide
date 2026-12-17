@@ -2,17 +2,17 @@
 text: Are we ready for post-quantum cryptography?
 answer: >-
   OpenShift 4.22+ and 5.0 negotiate built-in hybrid post-quantum key exchange (`X25519MLKEM768`) over TLS 1.3 by
-  default when both peers support TLS 1.3 and `X25519MLKEM768` (falling back to classical TLS for older peers,
-  and subject to FIPS-validated algorithm constraints on FIPS-mode clusters) to protect in-transit traffic against
-  harvest-now, decrypt-later collection — note that this covers key exchange only, not ML-DSA certificates. What
-  remains is customer process and optional tooling: building a cryptographic bill of materials (CBOM) across your
-  apps and databases, upgrading legacy TLS 1.2 clients, planning ML-DSA certificate migration with your
-  enterprise PKI (or optional Red Hat Certificate System), and using optional RHTPA for SBOM PQC assessment.
+  default when both peers support TLS 1.3 and `X25519MLKEM768` (falling back to classical TLS for older peers;
+  note that `X25519MLKEM768` is excluded under strict FIPS mode where only FIPS-validated algorithms are
+  permitted, and covers key exchange only — not ML-DSA certificates). What remains is customer process and
+  certificate readiness: building a cryptographic bill of materials (CBOM) across your apps and databases,
+  upgrading legacy TLS 1.2 clients using OpenShift TLS Security Profiles, and automating certificate rotation via
+  included cert-manager Operator alongside optional Red Hat Certificate System for enterprise PKI and ML-DSA
+  migration (see the Visibility & Inventory track for container SBOM dependency scanning).
 capabilities:
   - post-quantum-key-exchange
   - crypto-agility
   - crypto-inventory
-  - sbom-inventory
   - certificate-lifecycle-automation
 intent: whats-new
 why_they_ask: >-
@@ -20,10 +20,10 @@ why_they_ask: >-
   regulatory timelines to inventory classical cryptography. CISOs want to know what the platform already
   upgrades today and what cryptographic migration work still sits with their teams.
 say_it_like_this: >-
-  OpenShift 4.22+ and 5.0 already protect TLS 1.3 key exchange with hybrid post-quantum crypto out of the box —
-  your real work is customer cryptographic inventory (CBOM), retiring legacy TLS 1.2 apps, and planning
-  PKI/certificate migration (with optional Red Hat Trusted Profile Analyzer and Red Hat Certificate System
-  helping along the way).
+  OpenShift 4.22+ and 5.0 already protect TLS 1.3 key exchange with hybrid post-quantum crypto out of the box
+  when both peers support it (excluded under strict FIPS mode) — your real work is customer cryptographic
+  inventory (CBOM), retiring legacy TLS 1.2 apps with OpenShift TLS profiles, and automating certificate rotation
+  with included cert-manager and optional Red Hat Certificate System.
 variants:
   - post quantum cryptography openshift pqc
   - ml-kem harvest now decrypt later

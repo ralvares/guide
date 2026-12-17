@@ -1,28 +1,27 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we run enterprise AI without sending sensitive customer or citizen data to public AI providers?
 answer: >-
-  Start with governance and architecture: set an AI acceptable-use policy, enforce egress firewalls that block
-  shadow public LLM APIs, and host clusters and log sinks inside your chosen national boundary. Built-in OpenShift
-  disconnected operations, explicit Telemetry opt-out (removing cloud.openshift.com from the cluster pull secret),
-  and the included OpenShift Logging operator (once installed and configured to forward to an in-jurisdiction
-  SIEM) keep cluster traffic and logs local with no extra SKU, while optional OpenShift AI and a private OCI
-  registry (such as optional Red Hat Quay) let teams host and fine-tune open models so prompts, RAG documents,
-  and weights remain inside your jurisdiction when backed by those egress and hosting controls.
+  Start with governance and sovereign AI architecture: classify which prompts and datasets cannot leave your
+  jurisdiction, host clusters on-premises or in a local sovereign cloud with zero calls to public LLM APIs, and
+  mirror approved open-weight models as OCI ModelCars into a private in-country registry. Built-in OpenShift
+  `allowedRegistries` and opt-in `ClusterImagePolicy` verification keep model pulls inside approved private
+  registries with no extra SKU, while optional OpenShift AI (with Model Registry), private Red Hat Quay, RHTAS,
+  and RHACS let teams serve, sign, and govern private models completely inside your national boundary. For full
+  air-gapped cluster operations, telemetry opt-out, local logging, and backup architecture, see the Digital
+  Sovereignty track.
 capabilities:
-  - egress-control
   - sovereign-governance-and-portability
-  - disconnected-airgapped-operations
-  - sovereign-telemetry-and-logging
   - sovereign-model-supply-chain
 intent: what-is-it
 why_they_ask: >-
   Shadow usage of public LLM APIs is the #1 immediate AI risk CISOs want to replace with a safe internal
   platform.
 say_it_like_this: >-
-  Block shadow public AI APIs at your egress firewall, host clusters and log sinks inside your country, explicitly
-  opt out of OpenShift Telemetry, and install and configure included OpenShift Logging for local log forwarding —
-  then optionally run OpenShift AI with a private container/model registry (such as optional Red Hat Quay) so
-  private prompts and models stay within your jurisdiction.
+  Replace shadow public LLM APIs with sovereign AI hosting inside your chosen jurisdiction: lock model pulls to a
+  private OCI registry using built-in OpenShift registry allowlists and signature checks, then serve and track
+  private open models with optional OpenShift AI and private Red Hat Quay so prompts and weights never call out
+  to public AI endpoints — see the Digital Sovereignty track for full air-gapped cluster operations and local
+  logging.
 variants:
   - sovereign AI on OpenShift
   - private LLM hosting without data leaving country

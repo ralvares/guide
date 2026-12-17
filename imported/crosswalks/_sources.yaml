@@ -1,9 +1,14 @@
 # yaml-language-server: $schema=../../schemas/imported/crosswalks-sources.schema.json
-- name: CIS OpenShift 1.8 to CIS Controls v8 and MITRE ATT&CK
+- name: CIS OpenShift 1.8 to CIS Controls v8
   url: https://raw.githubusercontent.com/ralvares/openshift-security-framework/main/data/cis-mitre-mapping.json
   source_framework: cis-ocp
   target_framework: cis-controls-v8
   license: Apache-2.0 (openshift-security-framework)
+- name: CIS OpenShift 1.8 to MITRE ATT&CK
+  url: https://raw.githubusercontent.com/ralvares/openshift-security-framework/main/data/cis-mitre-mapping.json
+  source_framework: cis-ocp
+  target_framework: mitre-attack
+  license: MITRE ATT&CK Terms of Use / Apache-2.0 (openshift-security-framework)
 - name: CIS Controls v8.1 to NIST SP 800-53 Rev 5
   url: https://github.com/ralvares/openshift-security-framework/tree/main/data
   source_framework: cis-controls-v8

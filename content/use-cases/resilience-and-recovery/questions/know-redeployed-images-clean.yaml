@@ -2,17 +2,16 @@
 text: How do we know the images we redeploy during recovery are clean?
 answer: >-
   Start with OpenShift's built-in opt-in controls (no extra SKU), configured in
-  CRI-O at image pull time: `allowedRegistries` restricts pulls to approved
-  registries and native `ClusterImagePolicy` (Sigstore/public-key manifest
-  signature verification) verifies image signatures right on the node before
-  anything starts. Optional add-ons deepen this modularly — RHTAS provides
-  keyless enterprise signing, Conforma validates build attestations against
-  policy, and RHACS enforces deploy-time CVE and signature gates — while keeping
-  CI pipelines and signing keys clean remains a critical customer governance
-  process.
+  CRI-O at image pull time: `allowedRegistries` restricts recovery pulls to
+  approved registries and native `ClusterImagePolicy` (Sigstore/public-key
+  manifest signature verification) verifies image signatures right on the node
+  before anything starts. Optional add-ons deepen clean-room recovery modularly
+  — Red Hat Trusted Artifact Signer (RHTAS) provides keyless enterprise signing
+  and Red Hat Conforma validates build attestations against release policy (for
+  ongoing CI/CD and deploy-time admission policies, see the Software Supply
+  Chain track) — while keeping CI pipelines and signing keys clean remains a
+  critical customer governance process.
 capabilities:
-  - trusted-sources
-  - signature-verification-at-admission
   - trusted-rebuild-artifacts
 intent: how-to-prove
 why_they_ask: >-
@@ -22,9 +21,9 @@ why_they_ask: >-
 say_it_like_this: >-
   Once configured, built-in OpenShift registry allowlists and native image signature checks verify every image at
   pull time with no extra add-on so tampered or untrusted images do not sneak back in during recovery. Optional
-  add-ons extend this independently — Red Hat Trusted Artifact Signer (RHTAS) for keyless signing, Red Hat
-  Conforma for build attestation gates, and Red Hat Advanced Cluster Security (RHACS) for deploy-time
-  vulnerability and signature checks — all backed by your own clean CI and signing-key governance.
+  Red Hat Trusted Artifact Signer (RHTAS) and Red Hat Conforma extend this with keyless signing and build
+  attestation gates (see the Software Supply Chain track for ongoing deploy-time admission policies), all backed
+  by your own clean CI and signing-key governance.
 variants:
   - verify clean images after ransomware
   - signed rebuild artifacts

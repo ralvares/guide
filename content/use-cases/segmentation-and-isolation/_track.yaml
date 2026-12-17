@@ -115,4 +115,13 @@ objections:
       cluster.
 owner: ralvares
 status: draft
+question_order:
+  - keep-pci-workloads-separate
+  - enforce-default-deny
+  - help-writing-network-policies
+  - control-traffic-leaving-cluster
+  - is-traffic-encrypted-inside
+  - hard-network-separation-tenants
+  - untrusted-or-sensitive-workloads
+  - prove-segmentation-auditor
 category: protect-and-isolate

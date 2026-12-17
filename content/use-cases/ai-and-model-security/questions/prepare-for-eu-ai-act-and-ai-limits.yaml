@@ -1,14 +1,16 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How does this help with the EU AI Act, and where are the honest limits of platform tooling?
 answer: >-
-  Built-in OpenShift controls (API audit logs, RBAC, OIDC, and included OpenShift Logging — no extra SKU)
-  provide detailed access and activity audit trails (which you forward off-cluster to immutable SIEM/WORM storage
-  for tamper-evidence), while optional OpenShift AI and supply-chain add-ons
-  (RHTAS, Quay, RHACS) add model lineage, signed ModelCar provenance, and runtime guardrails. Stay honest about
-  the limits: AI risk classification, dataset legality, human oversight governance, and ongoing red-teaming
-  remain organizational processes — and no guardrail alone guarantees 100% prompt-injection immunity.
+  Built-in OpenShift controls (registry allowlists, opt-in `ClusterImagePolicy` signature checks, and short-lived
+  workload tokens, plus included ZTWIM and Service Mesh L7 authorization — no extra SKU) anchor model supply-chain
+  integrity and least-privilege inference access, while optional OpenShift AI (Model Registry and NVIDIA NeMo
+  Guardrails managed via the TrustyAI Operator in 3.5, replacing the deprecated FMS Guardrails Orchestrator) and
+  optional supply-chain add-ons (RHTAS, Quay, RHACS) add auditable model lineage, signed ModelCar provenance, and
+  inline runtime safety guardrails. For cluster API audit logging and immutable SIEM retention, see the Compliance
+  & Audit track — and stay honest about the limits: AI risk classification, dataset legality, human oversight
+  governance, and ongoing red-teaming remain organizational processes, and no guardrail alone guarantees 100%
+  prompt-injection immunity.
 capabilities:
-  - api-audit-policy
   - sovereign-model-supply-chain
   - ai-inference-guardrails-and-rag
 intent: limits
@@ -16,9 +18,10 @@ why_they_ask: >-
   Compliance officers need to separate what the platform automates from what Legal and Risk teams must own
   under the EU AI Act.
 say_it_like_this: >-
-  Built-in OpenShift audit and access controls plus optional OpenShift AI and supply-chain add-ons give you
-  technical lineage, guardrails, and logs — while your risk and legal teams own AI risk classification,
-  dataset legality, human oversight, and red-teaming.
+  Built-in OpenShift provenance and workload identity controls plus optional OpenShift AI (Model Registry and
+  NVIDIA NeMo Guardrails via TrustyAI Operator) and supply-chain add-ons give you technical lineage, signed
+  ModelCars, and inline safety checks (see the Compliance & Audit track for cluster audit logging) — while your
+  risk and legal teams own AI risk classification, dataset legality, human oversight, and red-teaming.
 variants:
   - EU AI Act compliance OpenShift AI
   - what does OpenShift AI security not cover

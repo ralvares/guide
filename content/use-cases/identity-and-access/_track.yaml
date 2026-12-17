@@ -142,4 +142,15 @@ objections:
       from your enterprise vault via included External Secrets Operator or Secrets Store CSI.
 owner: ralvares
 status: draft
+question_order:
+  - who-has-cluster-admin
+  - plug-into-corporate-idp-mfa
+  - oauth-vs-external-oidc-keycloak
+  - service-accounts-too-much-power
+  - cloud-credentials-safely
+  - authenticate-without-static-secrets
+  - multi-cluster-rbac-governance
+  - break-glass-and-jit-admin
+  - notice-secret-read-or-shell
+  - dora-nis2-access-audit-evidence
 category: protect-and-isolate

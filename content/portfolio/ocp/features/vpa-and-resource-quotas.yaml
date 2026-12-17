@@ -9,7 +9,7 @@ stages:
   - runtime
   - platform
 maturity: ga
-since: '4.12'
+since: '4.8'
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/html/nodes/working-with-pods#nodes-pods-vertical-autoscaler-about
 owner: ralvares
 status: draft

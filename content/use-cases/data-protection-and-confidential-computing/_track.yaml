@@ -128,4 +128,10 @@ objections:
       or a cloud hoster never touches your root keys.
 owner: ralvares
 status: draft
+question_order:
+  - is-data-encrypted-transit-rest
+  - do-you-support-fips
+  - protect-data-from-cloud-provider
+  - know-tee-is-genuine
+  - are-we-ready-for-post-quantum
 category: protect-and-isolate

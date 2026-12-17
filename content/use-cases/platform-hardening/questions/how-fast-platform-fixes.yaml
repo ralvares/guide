@@ -2,23 +2,21 @@
 text: How quickly do platform security fixes arrive and conform to benchmarks?
 answer: >-
   Built-in OpenShift update channels deliver tested platform and RHCOS rolling patches that administrators apply
-  during planned maintenance windows, while the included Compliance Operator (no extra SKU) verifies CIS and
-  STIG conformance once installed and scheduled on each cluster. Optional RHACS adds continuous RHCOS node CVE
-  visibility across the fleet, and actual patch speed depends on your chosen update channel (Fast, Stable, or
-  EUS) and planned maintenance windows.
+  during planned maintenance windows, while optional RHACS adds continuous RHCOS node CVE visibility across the
+  fleet. Actual patch speed depends on your chosen update channel (Fast, Stable, or EUS) and planned maintenance
+  windows — see the Compliance & Audit track for scheduled CIS and STIG benchmark scanning after updates.
 capabilities:
   - immutable-managed-os
-  - benchmark-scanning
   - platform-vulnerability-management
 intent: how-to-roll-out
 why_they_ask: >-
   CISOs and vulnerability managers face strict SLA clocks when critical Linux or Kubernetes CVEs drop, while
   operations teams worry about destabilizing production with rushed patches. They want to know how rapidly
-  security updates ship and how benchmark conformance is verified afterward.
+  security updates ship and how node vulnerability exposure is tracked afterward.
 say_it_like_this: >-
-  Built-in OpenShift update channels and the included Compliance Operator keep nodes patched and checked
-  against CIS and STIG, optional RHACS adds continuous node CVE visibility, and your chosen update channel and
-  maintenance windows control the rollout pace.
+  Built-in OpenShift update channels roll out tested platform and RHCOS patches on your chosen cadence (Fast,
+  Stable, or EUS), while optional RHACS gives continuous RHCOS node CVE visibility across the fleet — see the
+  Compliance & Audit track for automated post-patch benchmark verification.
 variants:
   - openshift patching cadence updates
   - platform cis stig conformance

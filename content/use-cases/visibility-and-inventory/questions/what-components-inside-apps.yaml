@@ -1,8 +1,10 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: What components are inside each application?
-answer: Every build can produce a Software Bill of Materials (SBOM — an automated ingredients list in SPDX or
-  CycloneDX format) using included OpenShift Pipelines build tasks or your existing CI, while optional Red Hat Trusted
-  Profile Analyzer (RHTPA) stores those SBOMs centrally and links every library to known CVEs and vendor advisories.
+answer: >-
+  CI/CD build pipelines (covered in the Software Supply Chain track) generate a Software Bill of Materials
+  (SBOM — an automated ingredients list in SPDX or CycloneDX format) at build time, and optional Red Hat Trusted
+  Profile Analyzer (RHTPA) ingests, stores, and indexes those SBOMs centrally while linking every library to
+  known CVEs and vendor VEX advisories.
 capabilities:
   - sbom-inventory
 intent: how-it-works
@@ -10,10 +12,9 @@ why_they_ask: >-
   When a major open-source flaw or supply-chain regulation hits, teams lose days trying to figure out which
   third-party libraries are bundled inside dozens of container images.
 say_it_like_this: >-
-  Once configured in CI, included OpenShift Pipelines (or your existing CI)
-  generates a Software Bill of Materials (SBOM — an automated ingredients list)
-  during every build, and optional Red Hat Trusted Profile Analyzer lets you
-  search every library across your whole company in seconds.
+  CI/CD build pipelines (covered in the Software Supply Chain track) generate a Software Bill of Materials
+  (SBOM — an automated ingredients list) at build time, and optional Red Hat Trusted Profile Analyzer (RHTPA)
+  ingests and indexes them so you can search every library across your whole company in seconds.
 variants:
   - software bill of materials inventory
   - list open source libraries inside containers

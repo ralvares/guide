@@ -13,7 +13,6 @@ import {
   Stack,
   StackItem,
   Title,
-  type LabelProps,
 } from '@patternfly/react-core';
 import { Link, useNavigate } from 'react-router';
 import { useApp } from '../lib/context';
@@ -21,12 +20,6 @@ import { strings } from '../strings';
 import type { TodayNewsItem } from '../types/generated';
 import { MarkdownText } from './MarkdownText';
 import { NodeMetaBar } from './NodeMetaBar';
-
-function heatColor(heat: 'high' | 'medium' | 'low'): LabelProps['color'] {
-  if (heat === 'high') return 'red';
-  if (heat === 'medium') return 'orange';
-  return 'grey';
-}
 
 export interface NewsAccordionEntry {
   item: TodayNewsItem;
@@ -60,42 +53,29 @@ export function NewsAccordionList({
             <AccordionToggle id={`news-toggle-${item.id}`} onClick={() => onToggle(isOpen ? '' : item.id)}>
               <Stack hasGutter={false}>
                 <StackItem>
-                  <LabelGroup numLabels={10}>
-                    <Label color={heatColor(item.heat)} isCompact>
-                      {strings.enums.heat[item.heat]}
+                  <strong>{item.title}</strong>
+                </StackItem>
+                <StackItem style={{ marginTop: 'var(--pf-t--global--spacer--xs)' }}>
+                  <LabelGroup numLabels={6}>
+                    <Label variant="outline" isCompact>
+                      {item.date}
                     </Label>
-                    {archived && (
-                      <Label color="grey" isCompact variant="outline">
-                        {strings.today.archivedBadge}
-                      </Label>
-                    )}
                     {firstTopicId && (
                       <Label color="blue" isCompact>
                         {topicMap.get(firstTopicId) ?? firstTopicId}
                       </Label>
                     )}
-                    {(item.products ?? []).slice(0, 4).map((p) => (
-                      <Label
-                        key={p.id}
-                        isCompact
-                        variant="outline"
-                        color={p.tier === 'core-platform' ? 'blue' : p.tier === 'included-operator' ? 'green' : 'orange'}
-                      >
-                        {p.short}
+                    {archived && (
+                      <Label color="grey" isCompact variant="outline">
+                        {strings.today.archivedBadge}
                       </Label>
-                    ))}
+                    )}
                     {(item.cves ?? []).map((cid) => (
                       <Label key={cid} color="red" isCompact variant="outline">
                         {cid}
                       </Label>
                     ))}
-                    <Label variant="outline" isCompact>
-                      {item.date}
-                    </Label>
                   </LabelGroup>
-                </StackItem>
-                <StackItem style={{ marginTop: 'var(--pf-t--global--spacer--xs)' }}>
-                  <strong>{item.title}</strong>
                 </StackItem>
               </Stack>
             </AccordionToggle>

@@ -104,7 +104,7 @@ export function PortfolioPage() {
           <Stack hasGutter>
             <StackItem>
               <Title headingLevel="h1" size="2xl">
-                {strings.portfolioPage.heading} ({filteredProducts.length})
+                {strings.portfolioPage.heading}
               </Title>
               <Content>
                 <p>{strings.portfolioPage.subtitle}</p>

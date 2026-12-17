@@ -119,4 +119,12 @@ objections:
       CSI Driver.
 owner: ralvares
 status: draft
+question_order:
+  - are-secrets-actually-encrypted
+  - keep-secrets-in-existing-vault
+  - avoid-etcd-completely
+  - certificates-keep-expiring
+  - passwords-hardcoded-images
+  - skip-secrets-entirely
+  - one-place-see-secrets-certs
 category: protect-and-isolate

@@ -2,7 +2,7 @@
 # source_version: Compliance Operator (OCP 4.20-5.0)
 # imported: 2026-12-16
 # license: BSD-3-Clause (ComplianceAsCode)
-# checksum: sha256:80a224b6dfaeb38ab5c57604f1b411e327f6ba1a6d08fde4943233037c6fd550
+# checksum: sha256:803d48089820c02cc2ddac26f614040be48cee9d63c64c2b7a438f69a755b4ef
 - name: ocp4-api-server-api-priority-gate-enabled
   title: Enable API priority and fairness gate on the API server
   severity: medium
@@ -92,11 +92,11 @@
     DISA-STIG:
       - CNTR-OS-000150
 - name: ocp4-scc-drop-container-capabilities
-  title: Ensure containers drop unnecessary Linux capabilities and avoid root
+  title: Ensure containers drop unnecessary Linux capabilities
   severity: high
-  description: Verifies default Security Context Constraints restrict privileged execution.
+  description: Verifies Security Context Constraints drop unnecessary Linux capabilities (such as NET_RAW or ALL).
   rationale: Reduces container breakout blast radius on host nodes.
-  manual: false
+  manual: true
   remediation: false
   profiles:
     - ocp4-cis
@@ -104,13 +104,52 @@
     - ocp4-stig
   controls:
     CIS-OCP:
-      - "5.2.1"
-      - "5.2.6"
       - "5.2.7"
       - "5.2.8"
       - "5.2.9"
     NIST-800-53:
       - CM-6
+  instructions: Review custom SCCs and RBAC bindings using oc get scc and verify workloads use restricted-v2 to drop
+    unnecessary Linux capabilities.
+- name: ocp4-scc-limit-privileged-containers
+  title: Ensure privileged containers are limited via Security Context Constraints
+  severity: high
+  description: Verifies Security Context Constraints restrict admission of privileged containers to authorized system
+    workloads only.
+  rationale: Prevents containers from gaining full host-level kernel capabilities and escaping isolation.
+  manual: true
+  remediation: false
+  profiles:
+    - ocp4-cis
+    - ocp4-moderate
+    - ocp4-high
+    - ocp4-pci-dss
+  controls:
+    CIS-OCP:
+      - "5.2.1"
+    NIST-800-53:
+      - CM-6
+  instructions: Review custom SCCs and RBAC bindings using oc get scc and verify privileged container admission is
+    restricted to authorized system workloads.
+- name: ocp4-scc-limit-root-containers
+  title: Ensure containers do not run as root via Security Context Constraints
+  severity: high
+  description: Verifies Security Context Constraints restrict admission of containers running as UID 0 (root).
+  rationale: Reduces the impact of container breakouts by enforcing non-root execution by default.
+  manual: true
+  remediation: false
+  profiles:
+    - ocp4-cis
+    - ocp4-moderate
+    - ocp4-high
+    - ocp4-pci-dss
+  controls:
+    CIS-OCP:
+      - "5.2.6"
+    NIST-800-53:
+      - CM-6
+  instructions: Review custom SCCs and RBAC bindings using oc get scc and verify non-system workloads use restricted-v2
+    and do not run as UID 0 (root).
 - name: ocp4-api-server-tls-cipher-suites
   title: Ensure strong TLS security profile is configured on the API server
   severity: high

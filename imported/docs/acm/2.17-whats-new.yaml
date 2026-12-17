@@ -2,7 +2,7 @@
 # source_version: 2.17 release notes
 # imported: 2026-12-16
 # license: Apache-2.0 (Red Hat Documentation)
-# checksum: sha256:047ecef0b440519118671bcd224febaa16115a76dec253388c48bc29decc0308
+# checksum: sha256:db4564f0b40a85196d89821c0375f791926b2576ee33f01493a3a10492ad1d6c
 - id: release_notes/acm_add_on_stuck_update
   title: The kubevirt-hyperconverged add-on is stuck in in progress during update
   headings: []
@@ -145,9 +145,9 @@
 - id: release_notes/acm_changes_not_automatic
   title: Changes to the multiclusteroperatorssubscription image do not take effect automatically
   headings: []
-  summary: "If the image that is used by the subscription operator is overrided by changing the
+  summary: If the image that is used by the subscription operator is overrided by changing the
     multiclusteroperatorssubscription image in the multicluster-hub image manifest config map, the application-manager
-    add-on on the managed clusters does not use the new image until the subscription "
+    add-on on the managed clusters does not use the new image until the subscription
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_changes_not_automatic
 - id: release_notes/acm_cluster_id_ocm_console
@@ -191,8 +191,7 @@
 - id: release_notes/acm_configurationpolicy_crd_terminating
   title: ConfigurationPolicy stuck in terminating
   headings: []
-  summary: "---- template-error; Failed to create policy template: create not allowed while custom resource definition is
-    terminating ----"
+  summary: ConfigurationPolicy stuck in terminating
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_configurationpolicy_crd_terminating
 - id: release_notes/acm_deprecate_remove
@@ -288,9 +287,7 @@
 - id: release_notes/acm_kyverno_no_status
   title: Kyverno policies no longer report a status for the latest version
   headings: []
-  summary: ---- violation - couldn't find mapping resource with kind ClusterPolicyReport, please check if you have CRD
-    deployed; violation - couldn't find mapping resource with kind PolicyReport, please check if you have CRD deployed
-    ----
+  summary: Kyverno policies no longer report a status for the latest version
   tech_preview: false
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/html/release_notes/acm_kyverno_no_status
 - id: release_notes/acm_lack_of_support_for_proxy_settings

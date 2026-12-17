@@ -92,16 +92,8 @@ function isNavItemActive(itemPath: string, currentPath: string): boolean {
 function AppMasthead() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { catalog, buildHref } = useApp();
+  const { buildHref } = useApp();
   const [query, setQuery] = useState('');
-
-  const badgeCount = (path: string): number | undefined => {
-    if (!catalog) return undefined;
-    if (path === '/tracks') return catalog.counts.tracks;
-    if (path === '/frameworks') return catalog.counts.frameworks;
-    if (path === '/glossary') return catalog.counts.glossary;
-    return undefined;
-  };
 
   return (
     <Masthead className="spk-masthead">
@@ -120,20 +112,16 @@ function AppMasthead() {
             <ToolbarItem className="spk-masthead-nav-item">
               <Nav variant="horizontal" aria-label={strings.nav.label}>
                 <NavList>
-                  {navItems.map((item) => {
-                    const cnt = badgeCount(item.path);
-                    return (
-                      <NavItem
-                        key={item.path}
-                        itemId={item.path}
-                        to={`#${buildHref(item.path)}`}
-                        isActive={isNavItemActive(item.path, pathname)}
-                      >
-                        {item.label}
-                        {cnt !== undefined && cnt > 0 ? ` (${cnt})` : ''}
-                      </NavItem>
-                    );
-                  })}
+                  {navItems.map((item) => (
+                    <NavItem
+                      key={item.path}
+                      itemId={item.path}
+                      to={`#${buildHref(item.path)}`}
+                      isActive={isNavItemActive(item.path, pathname)}
+                    >
+                      {item.label}
+                    </NavItem>
+                  ))}
                 </NavList>
               </Nav>
             </ToolbarItem>

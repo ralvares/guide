@@ -39,8 +39,9 @@ gaps:
   - llm-prompt-injection-advanced
   - confidential-tee-hardware-limits
 labs:
-  - shift-left-cicd-scanning-signing
-  - trusted-sources-allowed-registries
+  - ai-modelcar-provenance-signing
+  - ai-nemo-guardrails-safety
+  - ai-agent-sandboxing-kata-egress
 segment_notes:
   fsi: >-
     Emphasize private in-country Sovereign AI (no customer financial data sent
@@ -64,14 +65,17 @@ story:
     model introduces a backdoor, or an over-privileged AI agent accesses
     restricted internal systems.
   after: >-
-    OpenShift's built-in air-gap controls, Zero Trust defaults, and included
-    security operators keep AI workloads and logs inside your sovereign boundary
-    with no extra license. Optional add-ons then layer on independently where
-    needed: Red Hat OpenShift AI for private model serving, inline TrustyAI
-    guardrails, and Confidential GPUs (Tech Preview); Red Hat Quay for private
-    model and container registry storage; Red Hat Trusted Artifact Signer
-    (RHTAS) for keyless ModelCar signing; and Red Hat Advanced Cluster Security
-    (RHACS) for deploy-time policy and runtime checks.
+    OpenShift's built-in non-root defaults, egress controls, and included
+    operators (Sandboxed Containers, Trustee, Zero Trust Workload Identity
+    Manager, and Service Mesh) keep AI workloads isolated inside your sovereign
+    boundary with no extra license. Optional add-ons then layer on independently
+    where needed: Red Hat OpenShift AI for private ModelCar serving, inline
+    NVIDIA NeMo Guardrails (managed via the TrustyAI Operator), OpenShell agent
+    sandboxing (Dev Preview), and Confidential GPUs (Tech Preview); Red Hat Quay
+    for private model registry storage; Red Hat Trusted Artifact Signer (RHTAS)
+    for keyless ModelCar signing; Red Hat Connectivity Link for MCP gateway
+    controls (Tech Preview); and Red Hat Advanced Cluster Security (RHACS) for
+    deploy-time signature policy checks.
 discovery:
   - ask: Where are your teams running LLMs and AI agents today — and how do you
       guarantee proprietary European customer data and prompts never leave your
@@ -107,7 +111,7 @@ objections:
     audiences:
       - ciso
       - security-architect
-    reply: "Prompt filters are essential for PII and toxicity (optional OpenShift AI TrustyAI Guardrails),
+    reply: "Prompt filters are essential for PII and toxicity (optional OpenShift AI NVIDIA NeMo Guardrails managed via the TrustyAI Operator),
       but clever indirect prompt injections can still trick an autonomous agent.
       Layer OS-enforced isolation: OpenShift non-root SCCs and NetworkPolicies
       (built in), Kata Sandboxed Containers (included), and OpenShell
@@ -118,24 +122,26 @@ objections:
       - ciso
     reply: >-
       Stay honest: EU AI Act compliance requires legal risk classification,
-      data governance, and human oversight processes. Built-in OpenShift audit
-      logs and OIDC/RBAC boundaries plus optional OpenShift AI and supply-chain
-      add-ons provide auditable technical controls — signed ModelCars, TrustyAI
-      Guardrails, and Confidential GPUs (Technology Preview; verify target
-      release/hardware matrix — requires NVIDIA Hopper/Blackwell Confidential
-      GPUs plus Intel TDX or AMD SEV-SNP CPUs) — that back up your governance.
+      data governance, and human oversight processes. Built-in OpenShift
+      provenance and workload identity controls plus optional OpenShift AI and
+      supply-chain add-ons provide auditable technical controls — signed
+      ModelCars, NVIDIA NeMo Guardrails (managed via the TrustyAI Operator), and
+      Confidential GPUs (Technology Preview; verify target release/hardware
+      matrix — requires NVIDIA Hopper/Blackwell Confidential GPUs plus Intel TDX
+      or AMD SEV-SNP CPUs) — that back up your governance (see the Compliance &
+      Audit track for cluster audit log archiving).
   - they_say: How do we stop an AI model or agent from accidentally leaking another
       department's RAG documents?
     audiences:
       - security-architect
       - developer
     reply: >-
-      Propagate user-scoped identity from your corporate OIDC IdP (or optional
-      Red Hat build of Keycloak), gate tool access with optional Red Hat
-      Connectivity Link (Kuadrant) MCP Gateway (Tech Preview), and enforce
-      document-level ACL filtering inside your RAG application and vector
-      database so retrieval is scoped to what the logged-in user is authorized
-      to see.
+      Propagate user-scoped identity from your corporate OIDC IdP, gate tool
+      access with optional Red Hat Connectivity Link (Kuadrant) MCP Gateway
+      (Tech Preview) and included Service Mesh authorization policies, and
+      enforce document-level ACL filtering inside your RAG application and
+      vector database so retrieval is scoped to what the logged-in user is
+      authorized to see.
   - they_say: Running private sovereign AI models sounds impossible in an air-gapped
       environment.
     audiences:

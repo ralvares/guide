@@ -12,6 +12,7 @@ aliases:
 scannable_by:
   - ocp4-nerc-cip
   - ocp4-nerc-cip-node
+  - rhcos4-nerc-cip
 co_annotation:
   name: NERC-CIP
 license_note: Standard identifiers and concise summaries only; consult official NERC Reliability Standards for authoritative requirements and effective dates.

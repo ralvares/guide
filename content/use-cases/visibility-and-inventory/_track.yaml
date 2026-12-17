@@ -103,4 +103,11 @@ objections:
       centrally.
 owner: ralvares
 status: draft
+question_order:
+  - what-is-running-across-clusters
+  - which-images-in-production
+  - what-components-inside-apps
+  - what-talks-to-what
+  - which-workloads-are-riskiest
+  - ask-security-questions-plain-language
 category: see-and-prevent

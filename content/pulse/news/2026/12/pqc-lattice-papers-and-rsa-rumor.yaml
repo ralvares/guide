@@ -24,14 +24,17 @@ answer_with:
     - crypto-agility
     - crypto-inventory
 audiences:
-  ciso: RSA was not broken and NIST post-quantum standards stand. OpenShift 4.22+ / 5.0 already protects TLS 1.3
-    cluster traffic with hybrid post-quantum key exchange by default — focus your budget on inventorying legacy
-    TLS 1.2 apps and long-lived secrets.
-  platform-engineer: OpenShift 4.22+ / 5.0 negotiates X25519MLKEM768 over TLS 1.3 automatically. Audit which
-    ingress routes still accept TLS 1.2 and evaluate switching to the Modern TLS profile.
+  ciso: RSA was not broken and NIST post-quantum standards stand. Non-FIPS OpenShift 4.22+ / 5.0 clusters
+    already protect TLS 1.3 traffic with hybrid post-quantum key exchange by default when peers support it
+    (excluded under strict FIPS mode) — focus your budget on inventorying legacy TLS 1.2 apps and long-lived
+    secrets.
+  platform-engineer: Non-FIPS OpenShift 4.22+ / 5.0 clusters negotiate X25519MLKEM768 over TLS 1.3
+    automatically with supporting peers (unavailable when strict FIPS mode is enabled). Audit which ingress
+    routes still accept TLS 1.2 and evaluate switching to the Modern TLS profile.
 talk_track_30s: "The headline was wrong, the trend is right. Nobody broke RSA, but regulators are pulling post-quantum
-  deadlines forward. Good news: OpenShift 4.22+ / 5.0 already speaks hybrid post-quantum TLS 1.3 automatically —
-  your job is inventorying legacy TLS 1.2 apps and long-lived secrets."
+  deadlines forward. Good news: non-FIPS OpenShift 4.22+ / 5.0 clusters already speak hybrid post-quantum TLS 1.3
+  automatically with supporting peers (excluded under strict FIPS mode) — your job is inventorying legacy TLS 1.2
+  apps and long-lived secrets."
 sources:
   - https://www.redhat.com/en/blog/road-to-quantum-safe-cryptography-red-hat-openshift
   - https://access.redhat.com/security/pqc/openshift

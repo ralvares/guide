@@ -1,23 +1,24 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we stop users from tricking an LLM into leaking PII or generating unsafe outputs?
 answer: >-
-  Start with built-in OpenShift least-privilege RBAC, restricted SCCs, and `AdminNetworkPolicy` egress controls
-  so an LLM workload cannot reach sensitive internal data it should not see. Then place optional OpenShift AI
-  TrustyAI & Foundation Model Stack (FMS) Guardrails inline in the serving path to detect and filter PII, toxicity, and policy
-  violations on both prompts and responses — always paired with least-privilege data access, red-teaming, and
-  human-in-the-loop reviews, because no single filter stops every novel jailbreak.
+  First restrict what the inference service and RAG pipeline can legitimately access using built-in OpenShift
+  short-lived Bound ServiceAccount Tokens plus included ZTWIM workload identity and Service Mesh L7 authorization
+  policies (see the Segmentation & Isolation track for namespace egress firewalls). Then place optional OpenShift
+  AI **NVIDIA NeMo Guardrails** (GA in 3.4+, managed via the TrustyAI Operator — replacing the deprecated FMS
+  Guardrails Orchestrator in OpenShift AI 3.5) inline in the serving path to detect and filter PII, toxicity,
+  prompt injection, and policy violations on both prompts and responses — always paired with least-privilege data
+  access, red-teaming, and human-in-the-loop reviews, because no single filter stops every novel jailbreak.
 capabilities:
-  - workload-privilege-guardrails
-  - egress-control
   - ai-inference-guardrails-and-rag
 intent: how-it-works
 why_they_ask: >-
   Security teams worry about prompt injection, accidental PII exposure and reputational damage from live
   chatbots.
 say_it_like_this: >-
-  First limit what the model can touch using built-in OpenShift RBAC and egress policies, then place optional
-  OpenShift AI TrustyAI Guardrails inline as a real-time checkpoint for PII and unsafe text — while staying
-  honest that no guardrail alone catches every novel jailbreak.
+  First limit what the model can access with built-in OpenShift workload identity and included Service Mesh
+  authorization, then place optional OpenShift AI NVIDIA NeMo Guardrails (managed via the TrustyAI Operator in
+  3.5, replacing the deprecated FMS Guardrails Orchestrator) inline as a real-time checkpoint for PII and unsafe
+  prompts — while staying honest that no guardrail alone catches every novel jailbreak.
 variants:
   - LLM guardrails OpenShift AI
   - TrustyAI PII detection

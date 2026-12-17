@@ -1,19 +1,24 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do developers get all this without slowing down?
-answer: Start with included OpenShift Pipelines and OpenShift GitOps templates that wire scanning, SBOM generation, and
-  deployment guardrails into CI/CD automatically; optional Red Hat Developer Hub adds a self-service portal of
-  golden-path templates so the fastest path for developers is automatically the secure path.
+answer: >-
+  Start with included OpenShift Pipelines (with Tekton Chains) to wire build provenance, SBOM generation, and
+  security checks into CI automatically with no extra license. Optional Red Hat Developer Hub then wraps
+  self-service golden-path templates around Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC)
+  and Red Hat Trusted Artifact Signer (RHTAS) so the fastest path for developers is automatically the signed,
+  compliant path (for declarative GitOps cluster reconciliation, see the Multi-cluster Governance or Resilience &
+  Recovery track).
 capabilities:
   - golden-paths
   - signing-and-provenance
-  - declarative-rebuild
 intent: how-to-roll-out
 why_they_ask: >-
   When security adds slow manual review gates and complex pipeline setup, developers work around controls or miss
   delivery deadlines.
-say_it_like_this: Included OpenShift Pipelines and OpenShift GitOps automate the security checks behind the scenes,
-  and optional Red Hat Developer Hub wraps them in self-service templates — far faster than waiting two weeks for a manual
-  security ticket.
+say_it_like_this: >-
+  Included OpenShift Pipelines automates build provenance and security checks behind the scenes with no extra
+  license, and optional Red Hat Developer Hub wraps RHADS-SSC and keyless RHTAS signing into self-service
+  golden-path templates — far faster than waiting two weeks for a manual security ticket (for GitOps cluster
+  reconciliation, see the Multi-cluster Governance or Resilience & Recovery track).
 variants:
   - developer hub golden paths security
   - devsecops without friction

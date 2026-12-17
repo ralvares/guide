@@ -10,7 +10,6 @@ answer: >-
   prove provenance and integrity, not training-data safety, so model evaluation and red-teaming remain your
   team's process.
 capabilities:
-  - trusted-sources
   - sovereign-model-supply-chain
 intent: how-it-works
 why_they_ask: Open-weight models and pickle files can carry hidden malicious code or unauthorized licenses.

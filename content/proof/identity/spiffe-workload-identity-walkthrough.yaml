@@ -20,7 +20,7 @@ steps:
     show: SPIRE server and node agents issuing short-lived X.509 SVIDs.
     expect: Active SPIFFE IDs bound to workload namespaces and service accounts.
   - say: Inspect the short-lived attested certificate automatically rotated inside a workload.
-    do: oc exec -n <demo-ns> deploy/<spiffe-workload> -- /opt/spire/bin/spire-agent api fetch x509 -socketPath /run/spire/sockets/spire-agent.sock
+    do: oc exec -n "<demo-ns>" "deploy/<spiffe-workload>" -- /opt/spire/bin/spire-agent api fetch x509 -socketPath /run/spire/sockets/spire-agent.sock
     show: SPIFFE URI identity (spiffe://<trust-domain>/ns/<ns>/sa/<sa>) with short TTL.
     expect: Valid short-lived X.509 SVID without any static Kubernetes Secret.
 proof: Workloads and AI agents authenticate to SPIFFE-aware services and federated cloud APIs with short-lived, cryptographically attested SPIFFE identities — eliminating static API keys for those paths (legacy DBs/SaaS APIs still use Vault + ESO/CSI).

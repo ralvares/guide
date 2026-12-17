@@ -130,21 +130,12 @@ export function TodayPage() {
         <div className="spk-container">
           <Stack hasGutter>
             <StackItem>
-              <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsFlexStart' }} flexWrap={{ default: 'wrap' }}>
-                <FlexItem>
-                  <Title headingLevel="h1" size="2xl">
-                    {strings.today.heading}
-                  </Title>
-                  <Content>
-                    <p>{strings.home.heroSubtitle}</p>
-                  </Content>
-                </FlexItem>
-                <FlexItem>
-                  <Label variant="outline">
-                    {strings.common.built}: {today.built_date}
-                  </Label>
-                </FlexItem>
-              </Flex>
+              <Title headingLevel="h1" size="2xl">
+                {strings.today.heading}
+              </Title>
+              <Content>
+                <p>{strings.home.heroSubtitle}</p>
+              </Content>
             </StackItem>
 
             <StackItem>
@@ -300,19 +291,20 @@ export function TodayPage() {
                       <Title headingLevel="h2" size="xl">
                         {strings.today.areWeAffectedHeading}
                       </Title>
-                    </StackItem>
-                    <StackItem>
-                      <Alert isInline isPlain variant="info" title={strings.today.areWeAffectedScopeTitle}>
-                        {strings.today.areWeAffectedScopeBody}{' '}
-                        <a
-                          href={strings.today.areWeAffectedCveDbUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {strings.today.areWeAffectedCveDbLink} <ExternalLinkAltIcon />
-                        </a>
-                        .
-                      </Alert>
+                      <Content>
+                        <p style={{ color: 'var(--pf-t--global--text--color--subtle)', marginTop: 'var(--pf-t--global--spacer--xs)' }}>
+                          <strong>{strings.today.areWeAffectedScopeTitle}.</strong>{' '}
+                          {strings.today.areWeAffectedScopeBody}{' '}
+                          <a
+                            href={strings.today.areWeAffectedCveDbUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {strings.today.areWeAffectedCveDbLink} <ExternalLinkAltIcon />
+                          </a>
+                          .
+                        </p>
+                      </Content>
                     </StackItem>
                     <StackItem>
                       <Accordion asDefinitionList={false} isBordered displaySize="lg">

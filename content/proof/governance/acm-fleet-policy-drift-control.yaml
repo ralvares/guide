@@ -22,13 +22,15 @@ steps:
     show: Violation history pinpointing exactly which cluster drifted and why.
     expect: Policy status showing Inform and exact non-compliant cluster details.
   - say: Switch a vetted policy to enforce mode so RHACM reconciles drift automatically.
-    do: oc patch policy <policy-name> -n <ns> --type=merge -p '{"spec":{"remediationAction":"enforce"}}'
+    do: oc patch policy "<policy-name>" -n "<ns>" --type=merge -p '{"spec":{"remediationAction":"enforce"}}'
     show: The drifted cluster returns to Compliant automatically.
     expect: Cluster status transitions to Compliant.
 proof: One policy definition governs every cluster in the fleet with continuous drift visibility and optional automated
   enforcement.
 if_it_fails:
   - "Live oc patch reverts back to inform: if policies are managed via OpenShift GitOps (Argo CD), commit the remediationAction: enforce change in Git instead of patching directly so GitOps does not overwrite it."
+cleanup:
+  - 'oc patch policy "<policy-name>" -n "<ns>" --type=merge -p ''{"spec":{"remediationAction":"inform"}}'''
 evidence: RHACM Governance compliance history export annotated by standard and control.
 sources:
   - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/html/governance/index

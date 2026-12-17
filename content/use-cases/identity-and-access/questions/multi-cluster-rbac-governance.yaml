@@ -2,14 +2,16 @@
 text: How do we enforce consistent RBAC and remove leavers across dozens of OpenShift clusters?
 answer: >-
   Layer three clean controls: (1) use built-in OpenShift IdP federation (removing
-  `kubeadmin` and setting short token lifetimes or External OIDC so offboarded
-  users lose access promptly) and bind permissions strictly to corporate IdP
-  groups; (2) use included OpenShift GitOps to stamp declarative RoleBindings
-  across clusters; and (3) add optional RHACM (`MulticlusterRoleAssignment`)
-  when you want centralized fleet RBAC governance from one hub.
+  `kubeadmin` and setting short token lifetimes or External OIDC — or optional
+  Red Hat build of Keycloak for sovereign brokering — so offboarded users lose
+  access promptly) and bind permissions strictly to corporate IdP groups; (2) add
+  optional RHACM (`MulticlusterRoleAssignment` and PolicySets) for centralized
+  fleet RBAC governance from one hub (for smaller fleets using Git-managed
+  manifests, see the Resilience & Recovery track); and (3) audit standing
+  privileged bindings continuously with included Compliance Operator or optional
+  RHACS.
 capabilities:
   - federated-authentication
-  - declarative-rebuild
   - policy-distribution
   - privilege-review
 intent: how-to-roll-out
@@ -19,9 +21,9 @@ why_they_ask: >-
   governance so offboarding takes effect consistently across every cluster.
 say_it_like_this: >-
   Remove kubeadmin, grant access to corporate IdP groups with short token
-  lifetimes or External OIDC so offboarding ends access promptly, use included
-  OpenShift GitOps to enforce RoleBindings declaratively, and add optional RHACM
-  for centralized fleet-wide RBAC governance.
+  lifetimes or External OIDC so offboarding ends access promptly, audit standing
+  privileged roles with included Compliance Operator or optional RHACS, and add
+  optional RHACM for centralized fleet-wide RBAC governance.
 variants:
   - multi cluster rbac governance acm
   - offboarding leavers across multiple clusters

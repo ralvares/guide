@@ -1,12 +1,11 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we keep dozens of clusters configured the same way?
 answer: >-
-  Start with a single Git baseline reconciled by included OpenShift GitOps (no extra SKU), which is often all a
-  small fleet needs to keep cluster configurations identical. Once you grow to dozens of clusters and need
-  central compliance rollups and targeted cluster placement, optional RHACM Governance distributes PolicySets
-  consistently from a hub cluster across the entire fleet.
+  Keep one declarative security baseline in Git (for small 2–3 cluster fleets, Git-based reconciliation alone is
+  often enough — see the Resilience & Recovery track for GitOps rebuild workflows). Once you grow to dozens of
+  clusters and need central compliance rollups and label-based cluster placement, optional RHACM Governance
+  distributes PolicySets consistently from a central hub across the entire fleet.
 capabilities:
-  - declarative-rebuild
   - policy-distribution
 intent: how-it-works
 why_they_ask: >-
@@ -14,8 +13,8 @@ why_they_ask: >-
   inconsistent posture between regions and environments. Platform leads want a single declarative source of
   truth that scales cleanly as cluster counts grow.
 say_it_like_this: >-
-  Define your security baseline once in Git and let included OpenShift GitOps apply it — then optionally add
-  RHACM PolicySets when you need central fleet rollups and governance across dozens of clusters.
+  Start with a single declarative baseline in Git for small fleets, and optionally add RHACM PolicySets when you
+  need centralized fleet rollups, placement rules, and consistent governance across dozens of clusters.
 variants:
   - acm governance policysets
   - consistent multi cluster security config

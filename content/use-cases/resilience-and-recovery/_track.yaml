@@ -21,7 +21,7 @@ featured_for:
 gaps:
   - air-gapped-backup-storage
 labs:
-  - security-compliance-addons-layered-defense
+  - quotas-and-limits
   - vpa-and-quotas-availability
 segment_notes:
   fsi: >-

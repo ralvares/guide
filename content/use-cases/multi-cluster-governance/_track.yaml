@@ -21,7 +21,6 @@ gaps:
   - cloud-account-cspm
 labs:
   - admission-governance-gatekeeper
-  - security-compliance-addons-layered-defense
 segment_notes:
   telco: Essential for distributed 5G core and edge fleets where manual
     per-cluster hardening is impossible.
@@ -105,4 +104,10 @@ objections:
       to an immutable SIEM.
 owner: ralvares
 status: draft
+question_order:
+  - keep-clusters-same
+  - know-when-cluster-drifts
+  - roll-out-security-stack
+  - enforce-admission-every-cluster
+  - also-run-eks-aks-gke
 category: detect-and-govern

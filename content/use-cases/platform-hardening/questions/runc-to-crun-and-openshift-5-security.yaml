@@ -2,28 +2,34 @@
 text: What security changes in OpenShift 5.0 do we need to plan for before upgrading from 4.x?
 answer: >-
   OpenShift 5.0 builds on 4.22's hybrid post-quantum TLS 1.3 key exchange (TLS 1.3 only with peer support; not
-  TLS 1.2 or ML-DSA certificates, and subject to FIPS-mode algorithm constraints) and opt-in
-  `ClusterImagePolicy` manifest-digest signature verification in CRI-O, and adds Kubernetes 1.36 / CRI-O 1.36
-  plus stricter OLM v1 dedicated operator service accounts. It also formally deprecates the legacy `runc`
-  runtime (clusters still on `runc` cannot update RHCOS nodes on 5.0 until switched to `crun`), SQLite operator
-  catalogs (use File-Based Catalogs), and `DeploymentConfig`s — so teams should run a pre-upgrade readiness
-  audit before moving to 5.0.
+  TLS 1.2 or ML-DSA certificates, and subject to FIPS-mode algorithm constraints) and adds Kubernetes 1.36 /
+  CRI-O 1.36 plus OLM v1 declarative `ClusterExtension` GA powered by the Operator Controller service account
+  (deprecating `.spec.serviceAccount`), governed by Kubernetes RBAC and `ValidatingAdmissionPolicy` (see the
+  Software Supply Chain track for opt-in native image signature verification). For upgrade readiness, separate
+  blocking changes from ongoing
+  deprecations: OpenShift 5.0 formally deprecates the legacy `runc` runtime and clusters still on `runc` cannot
+  update RHCOS nodes until switched to `crun`; separately, already-deprecated SQLite operator catalogs
+  (deprecated since 4.11; move to File-Based Catalogs) and `DeploymentConfig`s (deprecated since 4.14; migrate
+  to standard `Deployment`, though `DeploymentConfig` remains supported for backward compatibility on 5.0 and
+  does not block 5.0 upgrades) continue on their deprecation path.
 capabilities:
   - immutable-managed-os
   - post-quantum-key-exchange
   - tls-policy
   - workload-privilege-guardrails
-  - signature-verification-at-admission
 intent: whats-new
 why_they_ask: >-
   Major platform upgrades stall when teams discover deprecated runtimes, legacy workload APIs, or tightened
   defaults late in the maintenance window. Platform and security leads want an early checklist of both the
   security gains and the breaking prerequisites for OpenShift 5.0.
 say_it_like_this: >-
-  OpenShift 5.0 builds on 4.22's hybrid post-quantum key exchange for TLS 1.3 (not TLS 1.2) and opt-in image
-  signature checks, while adding Kubernetes 1.36 and tighter least-privilege permissions for operators. Before
-  upgrading, run a readiness check because clusters still using the legacy runc container runtime, legacy SQLite
-  operator catalogs, or legacy DeploymentConfigs must migrate first.
+  OpenShift 5.0 carries forward hybrid post-quantum TLS 1.3 key exchange while adding Kubernetes 1.36 and OLM v1
+  declarative ClusterExtension GA powered by the Operator Controller service account (deprecating .spec.serviceAccount),
+  governed by Kubernetes RBAC and ValidatingAdmissionPolicy (see the Software Supply Chain track for image signature checks).
+  Before upgrading, switch any clusters still on the newly deprecated legacy runc runtime to crun because runc
+  blocks RHCOS node updates on 5.0 — while planning steady migrations off already-deprecated SQLite operator
+  catalogs (deprecated since 4.11) and DeploymentConfigs (deprecated since 4.14, still supported on 5.0 without
+  blocking the upgrade).
 variants:
   - openshift 5.0 security changes deprecations
   - runc deprecated crun migration openshift 5

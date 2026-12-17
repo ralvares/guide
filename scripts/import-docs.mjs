@@ -71,6 +71,12 @@ function loadRepoAttrs(repoDir) {
 
 function cleanAdocText(s, attrs) {
   let out = String(s || '');
+  out = out
+    .replace(/^\s*\/\/.*$/gm, '')
+    .replace(/(?:ifdef|ifndef|endif)::[^\[]*\[[^\]]*\]/g, '')
+    .replace(/include::[^\[]*\[[^\]]*\]/g, '')
+    .replace(/^\s*(?:====+|----+)\s*$/gm, '')
+    .replace(/:![a-zA-Z0-9_-]+:/g, '');
   // Resolve attributes up to 2 passes
   for (let pass = 0; pass < 2; pass++) {
     out = out.replace(/\{([a-zA-Z0-9_-]+)\}/g, (_m, k) => attrs[k] ?? '');
@@ -88,9 +94,9 @@ function parseAdocTopic(rootDir, filePath, product, version, attrs) {
   const raw = fs.readFileSync(filePath, 'utf8');
   const titleMatch = raw.match(/^=\s+(.+)$/m);
   const title = cleanAdocText(titleMatch ? titleMatch[1] : path.basename(rel), attrs) || path.basename(rel);
-  const headings = [...raw.matchAll(/^==+\s+(.+)$/gm)]
+  const headings = [...raw.matchAll(/^={2,6}[ \t]+(.+)$/gm)]
     .map((m) => cleanAdocText(m[1], attrs))
-    .filter((h) => h && h !== 'Additional resources')
+    .filter((h) => h && h.length <= 120 && h !== 'Additional resources')
     .slice(0, 12);
 
   const summaryMatch = raw
@@ -100,6 +106,8 @@ function parseAdocTopic(rootDir, filePath, product, version, attrs) {
       (p) =>
         p &&
         !p.startsWith('=') &&
+        !p.startsWith('====') &&
+        !p.startsWith('----') &&
         !p.startsWith(':') &&
         !p.startsWith('[') &&
         !p.startsWith('//') &&

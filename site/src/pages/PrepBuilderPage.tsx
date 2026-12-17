@@ -168,7 +168,6 @@ export function PrepBuilderPage() {
 
     for (const q of questions) {
       for (const g of q.gaps) gapMap.set(g.id, g);
-      for (const l of q.labs) labMap.set(l.key, l);
       for (const c of q.controls) controlMap.set(c.id, c);
       for (const f of q.features) featMap.set(f.id, f);
       for (const d of filterDemosForAudiences(q.demos, filters.audiences, audienceMap)) {

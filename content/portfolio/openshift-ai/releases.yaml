@@ -5,14 +5,16 @@ releases:
   - version: "3.5"
     status: current
     released: "2026"
-    headline: "OpenShell kernel-level AI agent sandboxing (Dev Preview), Confidential GPU inference (Tech Preview), MCP Gateway with Red Hat Connectivity Link (Kuadrant) (Tech Preview), TrustyAI Guardrails + Llama Stack (Tech Preview), and OCI ModelCar sovereign serving."
+    headline: "OpenShell kernel-level AI agent sandboxing (Dev Preview), Confidential GPU inference (Tech Preview), NVIDIA NeMo Guardrails via TrustyAI Operator (GA since 3.4; replacing deprecated FMS Guardrails Orchestrator), MCP Gateway and Llama Stack integration (Tech Preview), and OCI ModelCar sovereign serving."
     summary: >
       Red Hat OpenShift AI 3.5 makes agentic AI and sovereign LLM hosting genuinely enterprise-safe:
       it introduces OpenShell kernel-level agent sandboxing (Developer Preview, built with NVIDIA as part of the Open
       Agent Safety Platform) to contain autonomous AI coding/tool agents at the OS kernel boundary,
       advances hardware-backed Confidential GPU memory encryption (Technology Preview on supported
-      TEE hardware), secures Model Context Protocol (MCP) gateways with Red Hat Connectivity Link (Kuadrant)
-      (Technology Preview), and integrates TrustyAI Guardrails with Llama Stack (Technology Preview).
+      TEE hardware), standardizes inference safety on NVIDIA NeMo Guardrails managed via the TrustyAI
+      Operator (GA since 3.4, replacing the deprecated FMS Guardrails Orchestrator and standalone LM-Eval),
+      and introduces Technology Preview integrations for Model Context Protocol (MCP) gateways with Red Hat
+      Connectivity Link (Kuadrant) and Llama Stack.
     highlights:
       - title: "OpenShell Kernel-Level AI Agent Sandboxing (Developer Preview)"
         kind: dev-preview
@@ -38,15 +40,25 @@ releases:
           protection for sensitive AI workloads on supported confidential hardware without committing
           prematurely to production SLAs.
         source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/release_notes/index
-      - title: "MCP Gateway Security (Red Hat Connectivity Link / Kuadrant) & TrustyAI Guardrails"
+      - title: "NVIDIA NeMo Guardrails via TrustyAI Operator (GA since 3.4)"
+        kind: security
+        what_changed: >
+          Standardizes LLM prompt and response safety filtering on NVIDIA NeMo Guardrails managed via the
+          TrustyAI Operator (GA since OpenShift AI 3.4), replacing the deprecated FMS Guardrails Orchestrator
+          in OpenShift AI 3.5 to block prompt injections, toxicity, and PII leaks inline.
+        why_it_matters: >
+          Gives regulated AI teams a production-supported runtime safety layer and auditable technical
+          controls for EU AI Act high-risk system safety.
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/release_notes/index
+      - title: "MCP Gateway Security (Red Hat Connectivity Link / Kuadrant) & Llama Stack Integration (Technology Preview)"
         kind: tech-preview
         what_changed: >
           Integrates Model Context Protocol (MCP) gateways with Red Hat Connectivity Link (Kuadrant) for
-          OIDC authentication, rate limiting, and egress control, while pairing TrustyAI Guardrails
-          Orchestrator with Llama Stack (Tech Preview) to block prompt injections and PII leaks.
+          OIDC authentication, rate limiting, and egress control, and introduces Technology Preview Llama Stack
+          integration alongside TrustyAI-managed NeMo Guardrails.
         why_it_matters: >
-          Prevents unauthenticated AI tool exposure ("NeighborJack"-style MCP risks) and delivers
-          auditable technical controls for EU AI Act high-risk system safety.
+          Prevents unauthenticated AI tool exposure ("NeighborJack"-style MCP risks) while letting teams
+          evaluate unified Llama Stack agent and guardrails workflows ahead of GA.
         source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/release_notes/index
       - title: "OCI ModelCar Distribution for Sovereign & Disconnected AI"
         kind: enhanced
@@ -58,4 +70,11 @@ releases:
           Solves sovereign AI provenance: run approved models strictly inside national or on-premises
           boundaries with zero public internet HuggingFace dependencies.
         source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/release_notes/index
+    deprecations:
+      - item: "FMS Guardrails Orchestrator"
+        impact: "Officially deprecated in OpenShift AI 3.5; new guardrail deployments should standardize on NVIDIA NeMo Guardrails."
+        replacement: "NVIDIA NeMo Guardrails managed via the TrustyAI Operator"
+      - item: "Standalone LM-Eval"
+        impact: "Officially deprecated in OpenShift AI 3.5 in favor of unified model evaluation workflows."
+        replacement: "EvalHub"
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/3.5/html/release_notes/index

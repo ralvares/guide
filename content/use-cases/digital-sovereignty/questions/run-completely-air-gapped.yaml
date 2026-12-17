@@ -3,22 +3,23 @@ text: Can we run OpenShift and its security stack completely disconnected from t
 answer: >-
   Yes. Built-in OpenShift supports full disconnected installs and upgrades via `oc-mirror` v2 into any private
   OCI registry, lets you disable external telemetry completely (by removing `cloud.openshift.com` from the pull
-  secret and blocking outbound egress), and runs included Compliance Operator, OpenShift GitOps, and OpenShift
-  Logging fully offline once installed from your mirrored catalog (no extra SKU). Optional self-hosted add-ons —
-  such as private Red Hat Quay, RHACS in offline mode using signed vulnerability bundles, and private RHTAS — run
-  inside the same enclave, backed by your team's repeatable offline bundle-refresh process.
+  secret and blocking outbound egress), and runs included OpenShift Logging and local API audit trails fully
+  offline once installed from your mirrored catalog (no extra SKU). Optional self-hosted add-ons — such as
+  private Red Hat Quay, RHACS in offline mode using signed vulnerability bundles, private RHTAS, Red Hat build of
+  Keycloak, and an in-enclave RHACM hub — run inside the same disconnected enclave backed by your team's
+  repeatable offline bundle-refresh process. For offline benchmark scanning or declarative GitOps disaster
+  recovery, see the Compliance & Audit and Resilience & Recovery tracks.
 capabilities:
   - disconnected-airgapped-operations
   - sovereign-telemetry-and-logging
-  - declarative-rebuild
-  - benchmark-scanning
 intent: how-it-works
 why_they_ask: Defense, government, energy and core banking enclaves forbid any outbound internet connection.
 say_it_like_this: >-
   OpenShift runs completely disconnected from the internet using its built-in mirroring tool, any local container
-  registry, and its included security operators with external telemetry turned off. Optional self-hosted Red Hat
-  Quay, Red Hat Advanced Cluster Security (RHACS) with signed offline vulnerability feeds, and private Red Hat
-  Trusted Artifact Signer (RHTAS) run inside the same air-gapped enclave on your scheduled offline refresh cycle.
+  registry, and included local logging with external telemetry turned off. Optional self-hosted Red Hat Quay,
+  RHACS with signed offline vulnerability feeds, and private RHTAS run inside the same air-gapped enclave on
+  your scheduled offline refresh cycle — see the Compliance & Audit and Resilience & Recovery tracks for offline
+  benchmark scans and GitOps recovery.
 variants:
   - air-gapped OpenShift security
   - disconnected RHACS and Quay
