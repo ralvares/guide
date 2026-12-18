@@ -7,7 +7,12 @@ stages:
   - runtime
   - platform
 maturity: ga
-since: "4.0"
+support: >-
+  User workload monitoring is opt-in via enableUserWorkload: true in cluster-monitoring-config. Insights
+  Operator reports configuration and component failure status every two hours by default (without
+  usernames, passwords, or certificates). For runtime exec/rsh/debug user correlation, pair with Security
+  Profiles Operator Advanced Audit Logging (GA).
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

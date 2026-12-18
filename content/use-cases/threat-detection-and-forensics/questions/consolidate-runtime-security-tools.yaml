@@ -25,4 +25,5 @@ variants:
   - reduce siem noise with rhacs and openshift logging
 difficulty: basic
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

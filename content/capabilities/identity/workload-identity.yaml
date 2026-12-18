@@ -36,7 +36,8 @@ tags:
   - ai-workloads
   - secrets
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 delivery_mode: platform
 solution_layers:
   process: >-

@@ -1,11 +1,18 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: SBOM dependency and package impact search
-summary: Searches across the organization's SBOM inventory by package name or PURL to locate every affected artifact rapidly.
+name: SBOM storage, indexing, and PQC/dependency search
+summary: >-
+  Stores, indexes, and queries SBOMs formatted in CycloneDX (1.3–1.7) and SPDX (2.2–2.3), and evaluates
+  CycloneDX 1.6/1.7 CBOM cryptographic algorithms against a built-in NIST FIPS 203/204/205 PQC policy.
 stages:
   - source
   - at-rest
   - evidence
 maturity: ga
+support: >-
+  Deployable on RHEL or OpenShift (including OpenShift 5.0 via the RHTPA Operator). Known limitation in
+  RHTPA 3.2: Exploit Intelligence supports CycloneDX 1.7 on the API side only and rejects direct CycloneDX
+  1.7 SBOM uploads in its UI (submit CycloneDX 1.7 SBOMs through RHTPA instead).
 docs: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

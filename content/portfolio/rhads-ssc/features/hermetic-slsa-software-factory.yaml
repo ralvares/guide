@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Hermetic SLSA Level 3 software factory (Konflux downstream)
+name: Integrated SLSA Build L3/L2 software supply chain framework
 summary: >-
-  Runs isolated, reproducible container builds on OpenShift that automatically generate SBOMs, cryptographic
-  signatures, SLSA Level 3 build provenance, and Conforma promotion checks from commit to release.
+  Integrates OpenShift Pipelines (Tekton, SLSA Build L3; external CI providers Jenkins, GitHub Actions,
+  GitLab CI, and Tech Preview Azure CI conform to SLSA Build L2) with automated SBOMs, RHTAS signing,
+  RHTPA analysis, and Conforma policy evaluation from commit to release.
 stages:
   - build
   - deploy
@@ -10,9 +11,14 @@ stages:
 maturity: ga
 since: "1.6"
 support: >-
-  Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC) 1.9 adds Conforma 0.7 centralized policies, in-toto SBOM attestations, PAT-free GitHub App
-  setup, and optional deployment without Red Hat Developer Hub (RHDH). Note: RHADS-SSC 1.9 does not support air-gapped environments
-  or OpenShift FIPS mode.
+  RHADS-SSC 1.9 supports OpenShift Container Platform 4.18, 4.19, and 4.20 only (bundling RHDH 1.9, RHTAS
+  1.3, RHTPA 2.2, and Conforma 0.7), moves Conforma 0.7 policies into RHADS-SSC repositories (non-blocking
+  build default), adopts SBOM attestations, adds PAT-free GitHub App setup, and allows optional deployment
+  without RHDH. Note: SLSA Build L3 applies to default Tekton pipelines (all other CI providers conform to
+  SLSA Build L2); RHADS-SSC 1.9 does not support air-gapped environments, OpenShift FIPS mode, IBM Power,
+  IBM Z, or ARM64; the TSSC installer sizes deployments for a PoC or very small team and does not automate
+  upgrades or uninstallation.
 docs: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

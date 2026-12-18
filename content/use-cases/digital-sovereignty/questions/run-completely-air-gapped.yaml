@@ -31,4 +31,5 @@ audiences:
     optional Quay), disable Telemetry/Insights, schedule repeatable offline bundle refreshes, and import signed
     offline scanner bundles if running optional Red Hat Advanced Cluster Security (RHACS) Central.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

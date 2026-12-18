@@ -12,8 +12,10 @@ sku:
   offerings:
     - Red Hat Advanced Developer Suite
   notes: >-
-    Not sold as a standalone commercial SKU; packaged and entitled within Red Hat Advanced Developer Suite —
-    Software Supply Chain (standalone Conforma CLI/Tekton task images are also usable in OpenShift Pipelines).
+    Packaged within Red Hat Advanced Developer Suite — Software Supply Chain (Conforma 0.7 in RHADS-SSC
+    1.9, where build pipeline violations are non-blocking by default); the ec CLI is also documented in
+    Red Hat Trusted Artifact Signer 1.5 (with OCI Referrers bundle verification opt-in via new_bundle_format).
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 tier: add-on-product

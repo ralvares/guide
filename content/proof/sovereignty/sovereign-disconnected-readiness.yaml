@@ -37,7 +37,8 @@ steps:
   - say: Third, confirm RHACS runs in offline mode with locally imported vulnerability definitions.
     do: |
       oc get central -n stackrox -o jsonpath='{.items[0].spec.egress.connectivityPolicy}'; echo ""
-      # RHACS Central UI: Platform Configuration → System Health → Vulnerability Definitions
+      # Upload offline Scanner vulnerability bundle via CLI: roxctl scanner upload-db --scanner-db-file <bundle.zip>
+      # Verify status in RHACS Central UI: Platform Configuration → System Health → Scanner V4 Vulnerabilities
     show: Full vulnerability and runtime policy enforcement works with zero outbound internet connectivity.
     expect: Central CR reports Offline connectivity policy, and RHACS System Health displays the timestamp of the latest locally imported Scanner vulnerability definitions bundle.
   - say: Fourth, confirm private Red Hat Trusted Artifact Signer (RHTAS) runs Fulcio, Rekor, Timestamp Authority, and TUF inside the enclave with zero calls to public Sigstore.

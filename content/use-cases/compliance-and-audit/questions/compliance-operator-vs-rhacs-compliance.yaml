@@ -27,4 +27,5 @@ variants:
   - do we need both compliance operator and acs
 difficulty: basic
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

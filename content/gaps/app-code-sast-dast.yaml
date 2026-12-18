@@ -4,4 +4,5 @@ statement: Static and dynamic testing of custom application source code (SAST/DA
 mitigation: Integrate existing AppSec scanners into pipelines and surface findings in Red Hat Developer Hub.
 who_does_it: Customer's existing AppSec tooling (SAST/DAST) integrated via CI and Developer Hub.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

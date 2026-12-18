@@ -7,6 +7,11 @@ stages:
   - deploy
   - runtime
 maturity: ga
+support: >-
+  Maximum 1 EgressFirewall CR and 8,000 rules per project (first-match order). EgressFirewall does not
+  apply to host-networked pods or traffic through routers (users permitted to create Route CRs can bypass
+  egress firewall rules), and a 0.0.0.0/0 deny rule blocks API server access unless allowed first.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: ocp-5.0:networking/network_security/egress_firewall/configuring-egress-firewall-ovn

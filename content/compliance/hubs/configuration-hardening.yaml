@@ -10,4 +10,5 @@ nist_pivot:
   - CM-6
   - CM-7
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

@@ -8,4 +8,5 @@ cares_about:
 speak_in: Control mappings, automated vs process resolution, audit trails, SLAs and exception governance.
 avoid: Claiming a tool alone makes an organization compliant or certified.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

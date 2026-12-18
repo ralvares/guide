@@ -53,15 +53,15 @@ story:
     Pipelines for build provenance — establish a verified baseline with no extra
     license. From there, you can adopt optional add-ons independently: Red Hat
     Trusted Artifact Signer for keyless signing, Red Hat Conforma for promotion
-    gates, Red Hat Dependency Analytics (RHDA) and Red Hat Trusted Libraries
-    (Tech Preview) for curated dependencies, Red Hat Trusted Profile Analyzer
+    gates, Red Hat Dependency Analytics (RHDA) and Red Hat Trusted Libraries 1.0
+    (GA for Python 3.12.x manylinux wheels) for curated dependencies, Red Hat Trusted Profile Analyzer
     (RHTPA) for SBOM and VEX tracking, Red Hat Hardened Images for ultra-lean
     bases (subject to catalog coverage), Red Hat Lightwell for pinned library
     backports, Red Hat Advanced Developer Suite — Software Supply Chain
-    (RHADS-SSC 1.9, not supported in air-gapped or OpenShift FIPS environments)
-    for hermetic builds (paired with third-party open-source Mend Renovate
-    presets for automated dependency PRs — verify downstream MintMaker/Renovate
-    support with Red Hat), and Red Hat Developer Hub for golden templates.
+    (RHADS-SSC 1.9, not supported in air-gapped, OpenShift FIPS, IBM Power, IBM Z,
+    or ARM64 environments) for SLSA Build L3 Tekton / L2 external-CI pipelines
+    (paired with third-party open-source Mend Renovate presets for schedule-based
+    automated dependency PRs), and Red Hat Developer Hub for golden templates.
 discovery:
   - ask: Today, what physically stops someone from deploying an unsigned container
       image pulled straight from a random public internet registry?
@@ -130,7 +130,8 @@ objections:
       Trusted Artifact Signer (RHTAS) and Red Hat Conforma, and SBOM/VEX
       governance via Red Hat Trusted Profile Analyzer (RHTPA).
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 question_order:
   - are-open-source-libraries-safe
   - start-from-cleaner-bases

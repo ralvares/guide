@@ -9,8 +9,7 @@ answer: >-
   should be planned at install time or via a tested migration. Neither built-in
   OpenShift OAuth nor External OIDC supports SAML 2.0 natively, so organizations
   with SAML 2.0-only enterprise IdPs broker SAML-to-OIDC through optional Red Hat
-  build of Keycloak (entitled via Red Hat OpenShift Container Platform, Application
-  Foundations, or Runtimes — excluded from OpenShift Kubernetes Engine [OKE]) for
+  build of Keycloak (verify subscription entitlement scope with your Red Hat account team) for
   SAML 2.0 brokering, sovereign on-premises/air-gapped SSO, or unified application
   authentication; self-hosting Keycloak adds day-2 ownership of an external HA
   relational database (such as PostgreSQL) and failover topology.
@@ -33,4 +32,5 @@ variants:
   - sovereign identity provider air gapped openshift
 difficulty: basic
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

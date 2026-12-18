@@ -3,10 +3,10 @@ text: Why does a hardened-by-default immutable platform matter more than post-in
 answer: >-
   Hand-tuned Ansible or shell hardening scripts drift the moment an engineer SSHs into a node to fix an incident,
   and permissive upstream Kubernetes defaults allow root containers and host mounts until every team remembers to
-  opt into guardrails. OpenShift ships **immutable Red Hat Enterprise Linux CoreOS (RHCOS)** (read-only `/usr`
-  updated atomically through managed update channels via the Machine Config Operator, declaratively managed `/etc`,
-  and writable local persistent `/var`) and enforces non-root **`restricted-v2` SCCs** alongside synced
-  **Pod Security Admission** guardrails (`warn`/`audit` by default; `enforce=restricted` opt-in per namespace)
+  opt into guardrails. OpenShift ships **Red Hat Enterprise Linux CoreOS (RHCOS)** updated atomically through
+  managed update channels (defaulting to RHCOS 10.2 on new OpenShift 5.0 installs) and enforces non-root
+  **`restricted-v2` SCCs** (and OCP 5.0 `restricted-v3`) alongside synced **Pod Security Admission**
+  `warn`/`audit` labels (note: PSA `restricted` enforcement remains Technology Preview across OpenShift 4.20–5.0)
   out of the box — closing entire classes of container-escape and host-drift
   paths before the first workload ever deploys, at zero extra license.
 capabilities:
@@ -25,4 +25,5 @@ variants:
   - why openshift secure defaults beat diy kubernetes
 difficulty: basic
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

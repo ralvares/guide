@@ -23,4 +23,5 @@ variants:
   - fleet posture reporting across openshift eks aks gke
 difficulty: basic
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

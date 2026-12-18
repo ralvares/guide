@@ -4,6 +4,12 @@ summary: Delivers tested control plane and Red Hat Enterprise Linux CoreOS (RHCO
 stages:
   - platform
 maturity: ga
+support: >-
+  Offers candidate, fast, and stable channels (graduation from fast to stable depends on observed upgrade
+  success rates). Even-numbered EUS releases carry a 24-month lifecycle across x86_64, aarch64, ppc64le,
+  and s390x (36 months with Additional EUS Term 2). Disconnected clusters use the OpenShift Update Service
+  (OSUS) Operator serving local update graphs published by oc-mirror v2.
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

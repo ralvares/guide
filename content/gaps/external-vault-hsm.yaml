@@ -4,4 +4,5 @@ statement: OpenShift integrates with external secret vaults rather than replacin
 mitigation: Use External Secrets Operator or Secrets Store CSI Driver to consume secrets from your existing vault.
 who_does_it: HashiCorp Vault, cloud KMS/Secrets Managers, or partner HSM vaults.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

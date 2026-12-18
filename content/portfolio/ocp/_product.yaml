@@ -18,5 +18,6 @@ sku:
     - Red Hat OpenShift Container Platform
     - Red Hat OpenShift Platform Plus
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 tier: core-platform

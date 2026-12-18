@@ -10,5 +10,6 @@ sku:
   offerings:
     - Red Hat OpenShift Lightspeed
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 tier: add-on-product

@@ -145,7 +145,8 @@ objections:
       transparently (see Segmentation & Isolation for Service Mesh mTLS). For legacy databases or third-party SaaS APIs that still require static keys, pull those
       from your enterprise vault (see the Secrets & Certificates track for External Secrets Operator and Secrets Store CSI).
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 question_order:
   - who-has-cluster-admin
   - plug-into-corporate-idp-mfa

@@ -9,32 +9,33 @@ countries:
   - gb
 kind: assessment-framework
 summary: >-
-  UK National Cyber Security Centre (NCSC) outcome-based Cyber Assessment Framework used by UK
-  Competent Authorities under the UK NIS Regulations and GovAssure for critical national
-  infrastructure and government systems.
+  UK National Cyber Security Centre (NCSC) outcome-based Cyber Assessment Framework (CAF v4.0, 2025)
+  providing a sector-agnostic common core of 4 Objectives, 14 Principles, and 41 contributing outcomes
+  backed by Indicators of Good Practice (IGPs) for organisations operating essential functions.
 enforcement_note: >-
-  Active UK assessment framework used for UK NIS and GovAssure oversight (CAF v4.0 released August
-  2025 alongside v3.2 transition)
+  NCSC CAF v4.0 (2025); NCSC holds no regulatory powers — UK regulators and cyber oversight bodies
+  apply CAF via sector profiles (verify UK NIS / GovAssure overlay profiles separately)
 auditor_guidance:
   scope_and_isolation: >-
-    The UK NCSC Cyber Assessment Framework (CAF v4.0 released Aug 2025 alongside v3.2 transition) is an
-    OUTCOME-BASED assessment framework used by UK Competent Authorities under the UK NIS Regulations
-    and by UK government under GovAssure. Auditors grade Achieved / Partially Achieved / Not Achieved
-    against 4 Objectives (A-D), 14 Principles, and Indicators of Good Practice (IGPs) across the
-    organization's Essential Functions and Critical Systems - never by ticking off a software product
-    list.
+    The UK NCSC Cyber Assessment Framework (CAF v4.0, © Crown copyright 2025) is an OUTCOME-BASED,
+    sector-agnostic assessment framework rather than a prescriptive checklist. Applying CAF 4.0
+    produces 41 individual contributing-outcome assessments across 4 Objectives (A-D: 9 in A, 20 in B,
+    7 in C, 5 in D) and 14 Principles, judged against Achieved (GREEN), Partially Achieved, and Not
+    Achieved (RED) Indicators of Good Practice (IGPs — any single RED indicator normally justifies Not
+    Achieved). NCSC has no regulatory powers; sector regulators and UK oversight bodies define target
+    CAF profiles (such as UK NIS / GovAssure overlays, which are external to the core CAF 4.0 PDF).
   what_auditors_ask:
-    - Which Essential Functions and Critical Systems are in scope, and what is your target CAF profile (Baseline vs Enhanced under GovAssure or sector Competent Authority rules)?
-    - Show me concrete operational evidence proving Indicators of Good Practice are Achieved in practice - not just that tools are installed - across Asset Management (A3), System Security (B4), Monitoring (C1), and Response and Recovery Planning (D1).
-    - Show me how privileged access, supply-chain dependencies (A4), and network separation protect your Essential Functions from compromise originating in corporate IT networks.
+    - Which Essential Functions are in scope, and what target CAF profile has your regulator or cyber oversight body specified across the 41 contributing outcomes?
+    - Show me concrete operational evidence proving Indicators of Good Practice are Achieved in practice - not just that tools are installed - across Asset Management (A3), System Security (B4), Security Monitoring (C1), and Response and Recovery Planning (D1).
+    - Show me how privileged access, supply-chain security and software provenance (A4 / A4.b), and network separation protect your Essential Functions from compromise originating in corporate IT networks.
   dont_say_this:
-    - Do not hand a UK CAF or GovAssure assessor a feature checklist claiming OpenShift achieves CAF Principles B2, B4, or C1 without operational evidence tied to the Essential Function.
-    - Do not conflate EU NIS2 legal obligations with UK NIS Regulations and UK GovAssure CAF assessments.
+    - Do not hand a CAF assessor a feature checklist claiming OpenShift achieves CAF Principles B2, B4, or C1 without operational evidence tied to the Essential Function.
+    - Do not conflate EU NIS2 statutory mandates with UK CAF assessments or sector-specific UK regulator profiles.
     - Do not ignore Objective A (governance, board risk ownership, supply chain A4) and Objective D (response and recovery planning D1 and lessons learned D2), which software alone cannot achieve.
   evidence_artifacts:
-    - Completed CAF v4.0/v3.2 self-assessment and GovAssure Independent Assurance Review (IAR) evidence pack mapped explicitly to Essential Functions and target Baseline/Enhanced IGP profiles.
-    - Timestamped cluster/SBOM inventories (A3/A4), Compliance Operator and Red Hat Advanced Cluster Security (RHACS) vulnerability/hardening evidence (B4), privileged-access recertification records (B2), and dedicated network-separation diagrams (B4/B5).
-    - SOC SIEM detection playbooks and alert-triage metrics fed by OpenShift Logging, Network Observability Operator (NetObserv), and Red Hat Advanced Cluster Security (RHACS) (C1/C2), plus rehearsed D1/D2 incident-response and OpenShift API for Data Protection (OADP) and OpenShift GitOps recovery drill reports.
+    - Completed CAF v4.0 assessment across all 41 contributing outcomes mapped explicitly to Essential Functions and target regulator CAF profile IGPs.
+    - Timestamped cluster/SBOM inventories (A3/A4.b), Compliance Operator and Red Hat Advanced Cluster Security (RHACS) vulnerability/hardening evidence (B4), privileged-access recertification records (B2), and dedicated network-separation diagrams (B4/B5).
+    - SOC SIEM detection playbooks and alert-triage metrics (C1 / C1.d Triage of Security Alerts) plus proactive TTP-focused threat-hunting records (C2 / C2.a Threat Hunting) fed by OpenShift Logging, Network Observability Operator (NetObserv), and Red Hat Advanced Cluster Security (RHACS), alongside rehearsed D1/D2 incident-response and OpenShift API for Data Protection (OADP) and OpenShift GitOps recovery drill reports.
 segments:
   - public-sector
   - energy-and-utilities
@@ -52,4 +53,5 @@ hubs:
 resolution: process
 url: https://www.ncsc.gov.uk/collection/cyber-assessment-framework
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

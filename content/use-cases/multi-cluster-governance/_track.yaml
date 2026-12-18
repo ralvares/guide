@@ -108,7 +108,8 @@ objections:
       break-glass controls, separation of duties, and hub audit logs forwarded
       to an immutable SIEM.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 question_order:
   - keep-clusters-same
   - gitops-vs-rhacm-governance

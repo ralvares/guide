@@ -4,6 +4,13 @@ summary: Records, distributes, and enforces least-privilege Linux containment pr
 stages:
   - runtime
 maturity: ga
+support: >-
+  Opt-in Operator (v0.10.0 in OCP 5.0 docs, with GA Advanced Audit Logging Framework and cluster-wide
+  profile management). Does not restrict allowed syscalls in seccomp profiles by default (opt in via
+  allowedSyscalls in spod). Recording or applying custom SELinux policies requires an SCC with
+  seLinuxContext: RunAsAny (such as privileged) AND pod-security.kubernetes.io/enforce: privileged on the
+  workload namespace.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: ocp-5.0:security/security_profiles_operator/spo-overview

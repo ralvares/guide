@@ -889,7 +889,7 @@ for (const prod of portfolio.products) {
       `ocp/etcd-backup-restore docs_url incorrectly points to OADP: ${etcdFeat?.docs_url}`,
     );
   }
-  if (prod.id === 'trusted-libraries' || prod.id === 'lightspeed') {
+  if (prod.id === 'lightspeed') {
     check(
       'Pillar 7: Portfolio',
       `product:${prod.id}:tech_preview_in_summary`,
@@ -905,6 +905,26 @@ for (const cf of walkYamlFiles(CONTENT_DIR)) {
   const raw = fs.readFileSync(cf, 'utf8');
   for (const rule of FORBIDDEN_CONTENT_PHRASES) {
     check('Pillar 7: Regression Guards', `${rel}:${rule.id}`, !rule.re.test(raw), rule.msg);
+  }
+}
+
+// Status promotion gate: any portfolio feature marked status: reviewed MUST have a bound upstream quote in docs/evidence-map.yaml
+const evidenceMapPath = path.join(ROOT, 'docs', 'evidence-map.yaml');
+const evidenceMapData = fs.existsSync(evidenceMapPath) ? readYaml('docs/evidence-map.yaml') : null;
+for (const ff of walkYamlFiles(path.join(CONTENT_DIR, 'portfolio'))) {
+  if (!ff.includes(`${path.sep}features${path.sep}`)) continue;
+  const rel = path.relative(ROOT, ff);
+  const feat = readYaml(rel);
+  if (feat?.status === 'reviewed') {
+    const parts = rel.split(path.sep);
+    const fid = `${parts[2]}/${path.basename(parts[4], '.yaml')}`;
+    const entries = evidenceMapData?.features?.[fid];
+    check(
+      'Pillar 7: Evidence Grounding',
+      `reviewed_feature:${fid}`,
+      Array.isArray(entries) && entries.length > 0 && entries.every((e) => Boolean(e.doc && e.quote)),
+      `Feature "${fid}" is marked status: reviewed without a verbatim .docs-cache/ quote in docs/evidence-map.yaml`,
+    );
   }
 }
 

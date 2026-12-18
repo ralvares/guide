@@ -135,12 +135,23 @@ export function DemoViewer({
       </StackItem>
 
       <StackItem>
-        <NodeMetaBar
-          file={demo.file}
-          status={demo.status}
-          reviewed={demo.reviewed}
-          stale={demo.stale}
-        />
+        <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
+          <FlexItem>
+            <NodeMetaBar
+              file={demo.file}
+              status={demo.status}
+              reviewed={demo.reviewed}
+              stale={demo.stale}
+            />
+          </FlexItem>
+          <FlexItem>
+            <Label isCompact color={demo.rehearsed ? 'green' : 'orange'}>
+              {demo.rehearsed
+                ? `${strings.provenance.tier3RehearsedPrefix}: ${demo.rehearsed}`
+                : strings.provenance.tier3Unrehearsed}
+            </Label>
+          </FlexItem>
+        </Flex>
       </StackItem>
 
       <StackItem>

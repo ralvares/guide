@@ -5,4 +5,5 @@ statement: Web application firewalling, deep packet IDS/IPS and north-south peri
 mitigation: Use EgressIP and AdminNetworkPolicy to integrate cleanly with external perimeter firewalls.
 who_does_it: Network security partners or the customer's existing perimeter firewall/WAF stack.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

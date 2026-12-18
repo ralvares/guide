@@ -26,7 +26,8 @@ gaps:
 labs:
   - vex-cve-impact-triage
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 delivery_mode: product
 solution_layers:
   process: >-

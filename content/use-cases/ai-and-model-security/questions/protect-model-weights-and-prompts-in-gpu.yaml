@@ -4,8 +4,8 @@ answer: >-
   Confidential AI combines included OpenShift Sandboxed Containers and Red Hat build of Trustee (no extra SKU)
   with optional OpenShift AI (Confidential GPU inference is currently Technology Preview — verify the target
   release and bare-metal/cloud hardware matrix). Trustee must be hosted inside your own trusted zone paired
-  with your customer HSM so it verifies both CPU (Intel TDX or AMD SEV-SNP) and GPU (NVIDIA Hopper/Blackwell
-  Confidential GPUs) hardware attestation before releasing model decryption keys; plan for TEE hardware
+  with your customer HSM so it verifies both CPU (Intel TDX or AMD SEV-SNP) and GPU (NVIDIA H100
+  Confidential Computing GPUs only in the current Technology Preview) hardware attestation before releasing model decryption keys; plan for TEE hardware
   availability, throughput overhead, and encrypted-storage trade-offs.
 capabilities:
   - confidential-ai-gpu-protection
@@ -23,4 +23,5 @@ variants:
   - encrypt AI weights in memory
 difficulty: advanced
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

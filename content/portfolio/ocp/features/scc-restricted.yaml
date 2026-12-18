@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Security Context Constraints and restricted Pod Security
 summary: >-
-  Enforces non-root, unprivileged container defaults cluster-wide so any elevated privilege requires an
-  explicit, auditable exception.
+  Enforces non-root, unprivileged container defaults cluster-wide (restricted-v2 dropping ALL capabilities
+  except optional NET_BIND_SERVICE with seccomp runtime/default; OCP 5.0 also documents restricted-v3
+  requiring hostUsers: false Linux user namespaces as the most restrictive default SCC on new installations).
 stages:
   - deploy
   - runtime
 maturity: ga
+support: >-
+  Never modify default SCCs directly (create custom SCCs instead). Legacy restricted SCC is unavailable on
+  new 4.11+ installations unless explicitly granted. Setting the openshift.io/run-level label on any
+  namespace disables SCC enforcement.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: ocp-5.0:authentication/managing-security-context-constraints

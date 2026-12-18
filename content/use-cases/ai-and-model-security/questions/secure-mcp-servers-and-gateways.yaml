@@ -8,7 +8,7 @@ answer: >-
   (`0.0.0.0` binding) lateral-exposure risk directly: bind local or sidecar MCP servers strictly to `127.0.0.1`
   instead of `0.0.0.0`, or front remote MCP endpoints behind an authenticated MCP Gateway plus default-deny pod
   NetworkPolicies so neighboring pods cannot hijack unauthenticated MCP ports. Optionally place Red Hat
-  Connectivity Link 1.5 (Kuadrant) MCP Gateway 1.0 (GA -- supporting OIDC and 1.5.1 OAuth 2.0 client
+  Connectivity Link 1.5 (Kuadrant) MCP Gateway (GA -- supporting OIDC and 1.5.1 OAuth 2.0 client
   credentials, per-tool authorization, NeMo Guardrails inspection/blocking/masking of MCP tool calls, audit
   trails, and rate limiting; RHCL 1.5 Egress Gateway management requiring OpenShift Service Mesh and
   OpenShift AI 3.6 spec.gateway / AI Hub MCP Catalog integration remain Tech Preview, with OpenShift web console
@@ -30,4 +30,5 @@ variants:
   - model context protocol authentication authorization
 difficulty: intermediate
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

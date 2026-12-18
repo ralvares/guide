@@ -1,10 +1,15 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: roxctl pipeline image scan and check
-summary: Runs image vulnerability and policy checks in CI pipelines (Tekton, Jenkins, GitHub Actions) using the same
-  policies enforced in clusters.
+name: roxctl CLI image scan and deployment check
+summary: >-
+  Runs image vulnerability scans (pre-scanning images so the RHACS 5.0 admission controller reuses digest
+  results) and deployment YAML policy checks (--cluster) in CI workflows such as GitHub Actions.
 stages:
   - build
 maturity: ga
+support: >-
+  roxctl central login is for interactive local use only (CI automation uses API tokens via ROX_API_TOKEN
+  or short-lived tokens). Legacy roxctl --admission-controller-* flags are deprecated.
 docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

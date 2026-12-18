@@ -14,4 +14,5 @@ see_also:
   - compensating-control
   - cve-vs-cvss-vs-kev
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

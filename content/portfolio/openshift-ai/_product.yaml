@@ -16,4 +16,5 @@ sku:
   offerings:
     - Red Hat OpenShift AI
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

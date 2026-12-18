@@ -1,10 +1,10 @@
 # yaml-language-server: $schema=../../../../schemas/resource.schema.json
-title: Red Hat Trusted Libraries Documentation (Technology Preview)
+title: Red Hat Trusted Libraries 1.0 Documentation
 url: https://docs.redhat.com/en/documentation/red_hat_trusted_libraries/
 read_this_if: >-
-  You want curated, built-from-source open-source packages (starting with Python via pip/uv from
-  packages.redhat.com/trusted-libraries in Tech Preview) with SLSA Level 3 build attestations and SBOMs from Red
-  Hat's hardened Konflux build factory.
+  You want curated, built-from-source enterprise Python 3.12.x manylinux wheels (GA 1.0, served directly via
+  pip at https://packages.redhat.com/trusted-libraries/python/ without service account credentials) rebuilt by
+  Red Hat from verified upstream source code.
 topics:
   - software-supply-chain-attacks
   - ai-found-vulnerabilities
@@ -17,4 +17,5 @@ audiences:
   - devsecops-engineer
   - security-architect
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

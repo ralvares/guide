@@ -13,10 +13,11 @@ segments:
   - telco
   - healthcare
 what_happened: >-
-  Red Hat Lightwell (a joint Red Hat and IBM open-source supply-chain initiative) delivers cryptographically
-  signed, SLSA Level 3 backported vulnerability fixes directly onto pinned Java (Maven) and Python (PyPI)
-  versions — complete with CycloneDX SBOMs, CSAF VEX advisories, Lightwell Lens visibility, and both
-  self-service (Lightwell Network) and high-touch (Lightwell Clearinghouse) tiers.
+  Red Hat Lightwell Network delivers cryptographically signed, SLSA Level 3 backported vulnerability fixes
+  directly onto pinned Java (Maven) and Python (PyPI/uv) versions across three signed repositories per
+  ecosystem (Validated, Remediated, and Predisclosure — excluding R1 Institutions from Predisclosure),
+  complete with CycloneDX SBOMs, Disclosure-stage VEX/OSV data, Lightwell Lens catalog coverage evaluation,
+  and a Technology Preview JavaScript/npm Validated repository.
 why_customers_care: >-
   With AI accelerating vulnerability discovery and EU CRA / DORA tightening vulnerability-handling and risk-based remediation expectations, enterprises
   face an impossible choice: leave critical CVEs open in nested third-party libraries or force breaking major
@@ -28,18 +29,20 @@ they_will_ask:
       pinned Java (Maven) and Python (PyPI) package versions for eligible curated libraries. Engineering teams pull
       the remediated drop-in build (such as a .rhlw-00001 version) instead of jumping across breaking major upstream
       releases, while still running standard CI test suites before promoting to production.
-  - ask: "What is the difference between Lightwell Network and Lightwell Clearinghouse?"
+  - ask: "How are Lightwell Network repositories structured (Validated, Remediated, and Predisclosure)?"
     answer: >-
-      Lightwell Network is the self-service tier providing secured repositories and Lightwell Lens visibility for
-      curated, eligible open-source packages. Lightwell Clearinghouse is the high-touch tier for enterprise teams
-      that need custom package or CVE remediation requests, early disclosure coordination, and dedicated Security
-      Technical Account Manager (TAM) onboarding.
+      Lightwell Network membership provides three SLSA Level 3 signed repositories per ecosystem: Validated
+      (verified upstream packages), Remediated (community-approved security fixes backported to pinned
+      versions), and Predisclosure (fixes for novel moderate+ vulnerabilities before public disclosure or
+      upstream acceptance; note Predisclosure is not available in memberships for R1 Institutions).
   - ask: "How does Lightwell integrate with Red Hat Trusted Profile Analyzer (RHTPA) for EU CRA SBOM and VEX proof?"
     answer: >-
-      Every Lightwell remediated artifact ships with CycloneDX SBOMs and CSAF VEX advisories exposed via HTTP Pulp
-      manifests. Optional Red Hat Trusted Profile Analyzer (RHTPA) 3.2 includes an HTTP Pulp importer (using
-      PULP_MANIFEST discovery) that ingests those Lightwell SBOMs and VEX advisories automatically, helping teams
-      assemble auditable EU CRA and DORA vulnerability-handling evidence alongside their own governance processes.
+      Lightwell Network membership provides CycloneDX SBOMs and SLSA L3 provenance (with VEX and OSV data
+      released publicly as appropriate at the Disclosure stage), and exposes Remediated advisories via HTTP
+      Pulp manifests. Optional Red Hat Trusted Profile Analyzer (RHTPA) 3.2 includes an HTTP Pulp importer
+      (using PULP_MANIFEST discovery) that ingests Lightwell advisories and SBOMs automatically, helping
+      teams assemble auditable EU CRA and DORA vulnerability-handling evidence alongside their own governance
+      processes.
 answer_with:
   questions:
     - software-supply-chain/high-leverage-open-source-remediation
@@ -69,4 +72,5 @@ sources:
   - https://www.redhat.com/en/lightwell
   - https://www.redhat.com/en/blog/open-source-security-signals-q3-2026
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

@@ -3,16 +3,14 @@ text: How do we catch bad libraries in the IDE and automate trusted builds and d
 answer: >-
   Start with opt-in included OpenShift Pipelines (once installed and configured with Tekton Chains and signing keys or optional Red Hat Trusted Artifact Signer (RHTAS)) for automated build provenance and free minimal Red Hat Universal Base Image (UBI)
   bases (no extra SKU). Then layer modular optional Red Hat add-ons depending on what you need: Red Hat
-  Dependency Analytics (RHDA) flags vulnerable libraries directly inside VS Code, IntelliJ, or OpenShift Dev
-  Spaces backed by Red Hat Trusted Profile Analyzer (RHTPA) and Red Hat VEX; Red Hat Advanced Developer Suite — Software
-  Supply Chain (RHADS-SSC 1.9, powered downstream by Konflux) runs hermetic SLSA Level 3 builds with Conforma
-  promotion gates (note honestly that RHADS-SSC 1.9 does not support air-gapped environments or OpenShift FIPS
-  mode);
-  and Mend Renovate (a third-party/open-source tool configured with Red Hat
-  Lightwell presets to trigger RHADS-SSC CI pipelines; note MintMaker is an upstream Konflux component) automatically
-  opens pull requests for base images and pinned Red Hat Lightwell (Java/Maven `.rhlw-*` and Python PEP 440
-  `+rhlw`) security backports so patches reach production without manual ticket chasing. Dedicated source-code
-  SAST/DAST scanners remain complementary.
+  Dependency Analytics (RHDA) IDE plugin queries the Red Hat Trusted Profile Analyzer (RHTPA) Exhort backend
+  endpoint for dependency vulnerability reports; Red Hat Advanced Developer Suite — Software Supply Chain
+  (RHADS-SSC 1.9, OCP 4.18–4.20) runs SLSA Build L3 Tekton pipelines (SLSA Build L2 for external CI
+  providers) with Conforma promotion gates (note honestly that RHADS-SSC 1.9 does not support air-gapped
+  environments, OpenShift FIPS mode, IBM Power, IBM Z, or ARM64); and Renovate configured with Red Hat
+  Lightwell presets (schedule-based rather than real-time) automatically opens pull requests for pinned
+  Lightwell `.rhlw-*` security backports so patches reach production without manual ticket chasing. Dedicated
+  source-code SAST/DAST scanners remain complementary.
 capabilities:
   - policy-gate-on-promotion
   - automated-dependency-updates
@@ -33,12 +31,13 @@ variants:
 difficulty: intermediate
 audiences:
   developer: >-
-    Install the free Red Hat Dependency Analytics extension in VS Code or IntelliJ to see vulnerable packages
-    and safe upgrade recommendations as you edit pom.xml or package.json, and let Renovate open clean pull
-    requests for optional Lightwell backports automatically.
+    Connect the Red Hat Dependency Analytics IDE plugin to your Trusted Profile Analyzer Exhort endpoint to
+    see vulnerable dependencies as you code, and let Renovate open clean pull requests for optional Lightwell
+    backports automatically.
   ciso: >-
     Moves vulnerability remediation from slow manual spreadsheets to an auditable software factory — catching
     risky libraries before commit, producing SLSA Level 3 build evidence, and shrinking mean time to patch via
     automated pull requests.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

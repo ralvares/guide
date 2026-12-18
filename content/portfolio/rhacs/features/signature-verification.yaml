@@ -1,12 +1,12 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Deploy-time Cosign/Sigstore signature verification
 summary: >-
-  Verifies cryptographic container image signatures against trusted public keys or private Red Hat Trusted Artifact Signer (RHTAS)/Sigstore
-  authorities at deploy time and blocks unsigned or tampered workloads when enforced.
+  Verifies container image signatures including Cosign v3 signature discovery via OCI 1.1 referrers and
+  Dead Simple Signing Envelope (DSSE) verification for Sigstore bundle-format signatures in RHACS 5.0.
 stages:
   - deploy
 maturity: ga
-since: '4.0'
 docs_ref: rhacs-5.0:operating/verify-image-signatures
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

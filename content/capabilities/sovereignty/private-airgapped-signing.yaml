@@ -34,4 +34,5 @@ outcomes:
   effort: Deployed as a managed operator inside the disconnected enclave using internal OIDC and PKI roots.
   money: Reuses standard Sigstore tooling offline instead of building bespoke air-gapped signing infrastructure.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

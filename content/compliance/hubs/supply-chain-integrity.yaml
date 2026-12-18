@@ -11,4 +11,5 @@ nist_pivot:
   - SA-11
   - SI-7
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

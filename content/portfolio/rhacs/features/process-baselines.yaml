@@ -1,11 +1,15 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Container behavioral process baselines
 summary: >-
-  Learns each container's normal process set during an initial observation window and lets operators lock the
-  baseline (manually or via opt-in auto-lock) so unexpected shells, tools or miners raise runtime violations.
+  Tracks deployment process activity and behavioral baselines in Central (with optimized process filter
+  memory footprint in RHACS 5.0) to surface unexpected container process executions.
 stages:
   - runtime
 maturity: ga
+support: >-
+  The Graph view within the Risk section of the Event Timeline in the Process discovery tab is deprecated
+  in RHACS 5.0 and anticipated to be removed in a future release.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: rhacs-5.0:operating/evaluate-security-risks

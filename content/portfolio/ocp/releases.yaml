@@ -5,66 +5,68 @@ releases:
   - version: "5.0"
     status: current
     released: "2026"
-    headline: "Kubernetes 1.36 & CRI-O 1.36 baseline, zero-trust, hybrid PQC TLS 1.3 (non-FIPS) & confidential computing readiness, mandatory shift from runc to crun, and OLM v1 declarative ClusterExtension GA."
+    headline: "Kubernetes 1.36 / CRI-O runtime baseline, default RHCOS 10.2, default hybrid PQC TLS 1.3 (X25519MLKEM768, non-FIPS), runc RHCOS 10.2 update block, and OLM v1 cluster-admin Operator Controller model."
     summary: >
       Red Hat OpenShift Container Platform 5.0 establishes the next-generation enterprise Kubernetes
-      baseline (Kubernetes 1.36 and CRI-O 1.36) with stronger zero-trust defaults, hybrid post-quantum
-      TLS 1.3 key exchange (non-FIPS), confidential computing readiness, and OLM v1 GA for declarative
-      ClusterExtension management (governed via RBAC and ValidatingAdmissionPolicies). Platform teams
-      planning upgrades must switch any clusters still using legacy runc to crun so RHCOS node updates
-      are not blocked, and separately plan migrations off already-deprecated SQLite operator catalogs
-      (deprecated since 4.11) and DeploymentConfigs (deprecated since 4.14, which remain supported for
-      backward compatibility and do not block 5.0 upgrades).
+      baseline (Kubernetes 1.36 with CRI-O runtime and default RHCOS 10.2 on new installations),
+      enables hybrid post-quantum TLS 1.3 key exchange (X25519MLKEM768) by default across Go-based
+      platform TLS servers using predefined TLS profiles (non-FIPS), updates OLM v1 ClusterExtension
+      lifecycle management to use the Operator Controller service account (cluster-admin, deprecating
+      .spec.serviceAccount), graduates advanced direct OIDC fields and self-managed HCP on Azure to
+      GA, and blocks RHCOS 10.2 node updates on clusters still using legacy runc (deprecated since
+      OpenShift 4.22) until switched to crun.
     highlights:
-      - title: "Kubernetes 1.36 & CRI-O 1.36 Security Baseline"
+      - title: "Kubernetes 1.36 / CRI-O Runtime Baseline, Default RHCOS 10.2 & Direct OIDC GA"
         kind: new
         what_changed: >
-          Ships with upstream Kubernetes 1.36 and CRI-O 1.36, bringing native ValidatingAdmissionPolicy
-          (CEL) maturity, tightened Pod Security Admission, and modern container runtime isolation
-          compiled and supported by Red Hat.
+          Ships with upstream Kubernetes 1.36 and CRI-O runtime, defaults new installations to RHCOS
+          10.2 (RHEL 10.2 packages; automatic x86_64/ARM boot loader updates), graduates advanced
+          direct external OIDC authentication fields (CEL claim mapping/validation and custom
+          discovery URLs) and self-managed Hosted Control Planes on Azure to GA, and adds Technology
+          Preview Configurable PKI (PKI CR) and OLM-managed KMS v2 updates.
         why_it_matters: >
-          Gives customers built-in API guardrails and hardened container execution with zero extra
-          add-on licenses required.
+          Modernizes the immutable OS and identity baseline with GA direct external OIDC controls
+          and zero extra add-on licenses required.
         source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/whats_new-rn_ocp_about_this_release
-      - title: "Zero-Trust Controls, Hybrid PQC TLS 1.3 & Confidential Computing Readiness"
+      - title: "Default Hybrid Post-Quantum TLS 1.3 Key Exchange (X25519MLKEM768) & Zero-Trust Controls"
         kind: security
         what_changed: >
-          Expands zero-trust identity isolation controls and carries forward default hybrid
-          post-quantum key exchange (X25519MLKEM768) for TLS 1.3 with peer support on non-FIPS
-          OpenShift 4.22+/5.0 clusters, alongside confidential computing readiness and RHEL CoreOS
-          FIPS-validated cryptographic modules (hybrid PQC key exchange is unavailable when strict
-          FIPS mode is enabled).
+          Enables NIST-standardized hybrid post-quantum key encapsulation (X25519MLKEM768) by default
+          in OpenShift 5.0 across Go-based platform TLS servers using predefined Old, Intermediate, or
+          Modern TLS security profiles for TLS 1.3 connections with peer support (Custom profiles start
+          with an empty key exchange groups list unless spec.tlsSecurityProfile.custom.groups is set;
+          components running in FIPS mode automatically ignore X25519MLKEM768).
         why_it_matters: >
-          Directly answers European CISO questions on sovereign cloud protection, "harvest now,
-          decrypt later" quantum risk, and protecting sensitive AI/FSI workloads in memory.
+          Directly answers European CISO questions on "harvest now, decrypt later" quantum risk and
+          sovereign cloud protection without administrator action on non-FIPS clusters.
         source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/whats_new-rn_ocp_about_this_release
-      - title: "OLM v1 Declarative ClusterExtension GA & Privilege Governance"
+      - title: "OLM v1 Operator Controller Permission Model & .spec.serviceAccount Deprecation"
         kind: security
         what_changed: >
-          Operator Lifecycle Manager (OLM) v1 reaches GA with declarative ClusterExtension
-          management powered by the Operator Controller service account (cluster-admin), deprecates
-          per-extension .spec.serviceAccount overrides, and relies on RBAC and
-          ValidatingAdmissionPolicies to control who can manage ClusterExtension resources.
+          Updates Operator Lifecycle Manager (OLM) v1 ClusterExtension management (GA prior to 5.0;
+          Sigstore image validation GA since 4.22) to run under the Operator Controller service account
+          with cluster-admin permissions, deprecating per-extension .spec.serviceAccount overrides and
+          relying on RBAC and ValidatingAdmissionPolicies to govern ClusterExtension access.
         why_it_matters: >
           Simplifies declarative operator lifecycle management while making it critical for platform
           teams to govern who can create or modify ClusterExtension resources using Kubernetes RBAC
           and ValidatingAdmissionPolicies.
         source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/whats_new-rn_ocp_about_this_release
-      - title: "Container Runtime Transition: runc Deprecated in Favor of crun"
+      - title: "Container Runtime Transition: runc Blocks RHCOS 10.2 Updates (Deprecated Since 4.22)"
         kind: deprecated
         what_changed: >
-          `runc` is formally deprecated in OpenShift 5.0 in favor of `crun` (the faster, lighter
-          OCI container runtime written in C with lower memory footprint and faster container
-          startup). Clusters still configured to use `runc` cannot update underlying Red Hat Enterprise Linux CoreOS (RHCOS) node
-          versions until switched to `crun`.
+          The runc container runtime (deprecated as of OpenShift 4.22 in favor of crun) blocks updating
+          underlying Red Hat Enterprise Linux CoreOS (RHCOS) node versions to RHCOS 10.2 in OpenShift
+          5.0 until the cluster is configured to use crun (RHCOS 9.x is also deprecated in 5.0 for
+          removal in 5.3).
         why_it_matters: >
-          A must-know upgrade check for SAs advising existing OpenShift 4.x customers: `crun` is
-          faster, lowers memory overhead, and avoids recurring Go-runtime container escape pitfalls.
+          A must-know upgrade check for SAs advising existing OpenShift 4.x customers: crun is faster,
+          lowers memory overhead, and is mandatory to advance RHCOS node versions on OpenShift 5.0.
         source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/whats_new-rn_ocp_about_this_release
     deprecations:
-      - item: "runc container runtime"
-        impact: "Clusters still using runc cannot update RHCOS nodes on OpenShift 5.0."
-        replacement: "crun (default OpenShift container runtime)"
+      - item: "runc container runtime (deprecated since 4.22) & RHCOS 9.x"
+        impact: "Clusters still using runc cannot update RHCOS nodes to RHCOS 10.2 on OpenShift 5.0; RHCOS 9.x is deprecated in 5.0 for removal in 5.3."
+        replacement: "crun (default OpenShift container runtime) and RHCOS 10.x"
       - item: "SQLite operator catalog format"
         impact: "Disconnected and custom operator catalogs using legacy SQLite indexes are deprecated."
         replacement: "File-Based Catalogs (FBC) with oc-mirror v2"
@@ -74,139 +76,121 @@ releases:
       - item: "DeploymentConfig workload objects"
         impact: "Continues deprecation path; new workloads should not use DeploymentConfig."
         replacement: "Standard Kubernetes Deployments (with GitOps / Argo CD)"
-      - item: "ClusterExtension .spec.serviceAccount field (OLM v1)"
-        impact: "Deprecated and ignored in OpenShift 5.0; OLM v1 uses the Operator Controller service account (cluster-admin) instead."
-        replacement: "Omit .spec.serviceAccount and govern ClusterExtension permissions with Kubernetes RBAC and ValidatingAdmissionPolicy"
+      - item: "ClusterExtension .spec.serviceAccount, Helm v3 CLI, PolicyGenTemplate & removed components"
+        impact: "In OpenShift 5.0: ClusterExtension .spec.serviceAccount (ignored; OLM v1 uses Operator Controller cluster-admin), Helm v3 CLI (unavailable in 5.1+), and PolicyGenTemplate CR are deprecated; adding kernel modules with kvc, Node Observability Operator, and OLM v1 permissions preflight check are removed."
+        replacement: "Govern ClusterExtension with RBAC + ValidatingAdmissionPolicy, migrate to supported Helm/ClusterInstance tooling, and follow 5.0 removal guidance"
     release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/whats_new-rn_ocp_about_this_release
 
   - version: "4.22"
     status: eus
     released: "2026"
-    headline: "Hybrid post-quantum TLS 1.3 (X25519MLKEM768), Kubernetes 1.35 / CRI-O 1.35 EUS baseline, and tightened default operator RBAC."
+    headline: "Kubernetes 1.35 / CRI-O 1.35 EUS baseline, OCI Image Volume mounting with SCC support, OLM v1 Sigstore validation GA, and runc / oc adm release mirror deprecations."
     summary: >
       OpenShift 4.22 is the even-numbered Extended Update Support (EUS) release (Kubernetes 1.35 & CRI-O 1.35)
-      enabling hybrid post-quantum TLS 1.3 key exchange (X25519MLKEM768) by default on non-FIPS clusters,
-      carrying forward native `ClusterImagePolicy` manifest-level cryptographic signature verification (GA since
-      4.20), and tightening certificate lifecycle management and default operator RBAC permissions.
+      adding OCI image volume mounting into pods (with image added as a supported SCC volume type),
+      graduating OLM v1 runtime Sigstore image validation to GA, carrying forward native ClusterImagePolicy
+      manifest-level verification (GA since 4.20; default openshift policy since 4.21), tightening TLS/operator
+      defaults, and deprecating runc and oc adm release mirror.
     highlights:
-      - title: "Manifest-level Sigstore & Public-Key Image Signature Verification in ClusterImagePolicy (GA since 4.20)"
+      - title: "OCI Image Volume Mounting & OLM v1 Sigstore Image Validation (GA)"
         kind: security
         what_changed: >
-          Carries forward GA `ClusterImagePolicy` and namespace-scoped `ImagePolicy` (introduced in 4.20) on the
-          4.22 EUS baseline to enforce Sigstore and public-key signature verification directly in CRI-O when
-          pulling OCI image manifests and digests (paired with `oc-mirror` v2 for disconnected release signatures).
-          Because an OCI manifest cryptographically binds every layer digest underneath it, tampered or unsigned
-          images are blocked at pull time without requiring external admission webhooks.
+          Adds support for mounting OCI-compliant artifacts directly into pods via image volumes (and
+          adds image as a supported volume type in Security Context Constraints so pods mount OCI
+          volumes without SCC errors, OCPBUGS-65807), graduates OLM v1 runtime Sigstore image
+          validation to GA, and carries forward native ClusterImagePolicy CRI-O signature enforcement.
         why_it_matters: >
-          Delivers built-in container provenance enforcement with zero extra add-on licenses —
-          helping stop tampered or unapproved images from reaching nodes and supporting EU CRA and
-          NIS2 software integrity evidence.
+          Enables cleaner OCI artifact distribution (such as ModelCars and read-only data bundles)
+          under standard SCC guardrails while extending built-in Sigstore verification to OLM v1
+          cluster extensions.
         source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/whats_new-rn_ocp_about_this_release
-      - title: "Hybrid Post-Quantum TLS 1.3 Key Exchange (X25519MLKEM768)"
+      - title: "Default Platform NetworkPolicies, Kubelet Pull-Secret Verification & Mozilla TLS v5.7"
         kind: security
         what_changed: >
-          Enables NIST-standardized hybrid post-quantum key exchange (`X25519MLKEM768`) by default
-          for TLS 1.3 connections with peer support across OpenShift 4.22 platform endpoints
-          (key exchange only, not TLS 1.2 or ML-DSA certificates, and excluded when strict FIPS
-          mode is enabled).
+          Enables kubelet cached-image credential verification by default (KubeletEnsureSecretPulledImages),
+          adds default deny-all NetworkPolicies in DNS, Ingress, and openshift-cluster-version namespaces,
+          moves platform components and Operators to dedicated service accounts, aligns predefined TLS
+          profiles with Mozilla Server Side TLS v5.7 (removing unsupported DHE ciphers), moves
+          multi-network policy to nftables (removing iptables backend), and adds bucketless GCP workload
+          identity.
         why_it_matters: >
-          Protects sensitive traffic against harvest-now, decrypt-later quantum threats out of the
-          box on standard clusters while giving architects a clear crypto-agility baseline ahead of
-          OpenShift 5.0.
-        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/whats_new-rn_ocp_about_this_release
-      - title: "External Secrets Management Console Plug-in (Technology Preview)"
-        kind: tech-preview
-        what_changed: >
-          Introduces a Technology Preview OpenShift web console plug-in giving platform teams a
-          unified view of cert-manager Operator, External Secrets Operator, and Secrets Store CSI
-          Driver Operator custom resources.
-        why_it_matters: >
-          Reduces day-2 vault integration blind spots across namespaces while clearly separating
-          Tech Preview visibility from GA secret sync and mount mechanics.
-        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/whats_new-rn_ocp_about_this_release
-      - title: "Tightened Default Operator RBAC & Certificate Lifecycle"
-        kind: enhanced
-        what_changed: >
-          Further reduced default RBAC scopes across core platform operators and refined automated
-          internal certificate rotation workflows.
-        why_it_matters: >
-          Demonstrates OpenShift's "secure by default" engineering posture — security improves
-          automatically with every minor platform upgrade.
+          Hardens multi-tenant image pull verification, control-plane network isolation, and default TLS
+          hygiene automatically with the 24-month EUS release.
         source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/whats_new-rn_ocp_about_this_release
     deprecations:
-      - item: "Red Hat Marketplace integration"
+      - item: "runC container runtime, oc adm release mirror & KVC kernel modules"
+        impact: "Formally deprecated as of OpenShift 4.22 (runC later blocks RHCOS 10.2 updates in OpenShift 5.0; KVC is removed in 5.0)."
+        replacement: "crun container runtime and oc-mirror plugin v2 (oc mirror)"
+      - item: "Red Hat Marketplace, Dynamic Accelerator Slicer (DAS) Operator & iptables multi-network backend"
         impact: "Removed in OpenShift 4.22."
-        replacement: "Red Hat Ecosystem Catalog / OperatorHub"
-      - item: "Red Hat Quay Container Security Operator (deprecated since 4.20)"
-        impact: "Legacy inline image vulnerability console widget is being phased out."
-        replacement: "Red Hat Advanced Cluster Security for Kubernetes (RHACS)"
+        replacement: "Red Hat Ecosystem Catalog / OperatorHub and nftables multi-network policy backend"
     release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/whats_new-rn_ocp_about_this_release
 
   - version: "4.21"
     status: previous
     released: "2026"
-    headline: "Kubernetes 1.34 & CRI-O 1.34 standard-support release with default openshift ClusterImagePolicy Sigstore verification, disconnected pre-upgrade signature checks, and Bare Metal Operator read-only root filesystems."
+    headline: "Kubernetes 1.34 / CRI-O runtime standard-support release with default openshift ClusterImagePolicy, GA Sigstore BYOPKI, oc-mirror v2 default signature mirroring, and Bare Metal Operator read-only rootfs."
     summary: >
-      OpenShift 4.21 is the odd-numbered standard-support release (Kubernetes 1.34 and CRI-O 1.34)
-      bridging the 4.20 Extended Update Support baseline and OpenShift 4.22, activating the default
-      openshift ClusterImagePolicy for automatic CRI-O Sigstore verification of release payloads
-      (with disconnected pre-upgrade AdminAckRequired checks when mirrored signatures are absent) and
-      hardening the Bare Metal Operator with readOnlyRootFilesystem enabled by default.
+      OpenShift 4.21 is the odd-numbered standard-support release (Kubernetes 1.34 with CRI-O runtime)
+      activating the default openshift ClusterImagePolicy for automatic CRI-O Sigstore verification of
+      release payloads, graduating Sigstore BYOPKI to GA, mirroring image signatures by default in
+      oc-mirror v2, hardening the Bare Metal Operator with readOnlyRootFilesystem enabled by default,
+      and removing swap memory, oVirt CSI Driver Operator, and SiteConfig CR.
     highlights:
-      - title: "Default openshift ClusterImagePolicy & Disconnected Sigstore Pre-Upgrade Verification"
+      - title: "Default openshift ClusterImagePolicy & Disconnected Mirroring Caveat (OCPBUGS-70297)"
         kind: security
         what_changed: >
-          Activated the default openshift ClusterImagePolicy so CRI-O verifies Sigstore cryptographic
-          signatures on OpenShift release payloads automatically, and added pre-upgrade
-          AdminAckRequired checks for disconnected clusters to confirm required signatures are
-          mirrored before upgrading from 4.20 to 4.21.
+          Activated the default openshift ClusterImagePolicy so CRI-O automatically verifies Sigstore
+          cryptographic signatures on OpenShift release payloads (any pre-existing user-created
+          ClusterImagePolicy named openshift sets Upgradeable=False until removed). Note for
+          disconnected clusters: mirroring release images with legacy oc adm release mirror omits
+          release Sigstore signatures and can cause post-upgrade Cluster Version Operator pod
+          failures (OCPBUGS-70297) — use oc-mirror plugin v2 (oc mirror) instead.
         why_it_matters: >
-          Enforces continuous node-level release signature verification and prevents air-gapped
-          defense, banking, and telco clusters from hitting broken signature trust chains
-          mid-maintenance window.
+          Enforces continuous node-level release signature verification and gives air-gapped defense,
+          banking, and telco teams the exact oc-mirror v2 prerequisite to avoid broken trust chains
+          after upgrading.
         source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/whats_new-rn_ocp_about_this_release
       - title: "Bare Metal Operator Read-Only Root Filesystem Default"
         kind: security
         what_changed: >
           Enabled readOnlyRootFilesystem by default on the Bare Metal Operator alongside Kubernetes
-          1.34 and CRI-O 1.34 security updates so bare-metal infrastructure control pods cannot have
-          binaries modified at runtime.
+          1.34 / CRI-O runtime updates, Sigstore BYOPKI GA, oc-mirror v2 default signature mirroring,
+          and ccoctl AWS permissions boundaries / GCP actAs scoping.
         why_it_matters: >
           Reinforces immutable-infrastructure posture on sovereign on-premises bare-metal clusters
           while advancing Kubernetes CVE remediation between 4.20 EUS and 4.22.
         source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/whats_new-rn_ocp_about_this_release
+    deprecations:
+      - item: "Swap memory, oVirt CSI Driver Operator, SiteConfig CR & Fujitsu iRMC"
+        impact: "Swap memory support, oVirt CSI Driver Operator, and SiteConfig CR are removed in OpenShift 4.21; Fujitsu iRMC bare-metal BMC driver is deprecated."
+        replacement: "ClusterInstance CR (replacing SiteConfig) and supported bare-metal BMC drivers"
     release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/whats_new-rn_ocp_about_this_release
 
   - version: "4.20"
     status: eus
     released: "2025"
-    headline: "24-month EUS baseline on Kubernetes 1.33 / CRI-O 1.33 with native ClusterImagePolicy GA, User Namespaces, and OCI Image Volume Source GA."
+    headline: "24-month EUS baseline with native Sigstore ClusterImagePolicy GA, Linux User Namespaces GA, and Fleet Management superseding Selectable Cluster Inventory."
     summary: >
-      OpenShift 4.20 is the even-numbered Extended Update Support (EUS) release providing a 24-month
-      lifecycle baseline on Kubernetes 1.33 and CRI-O 1.33, delivering native ClusterImagePolicy /
-      ImagePolicy (config.openshift.io/v1) GA for opt-in CRI-O image signature verification, Go 1.24
-      control-plane hybrid PQC foundations (X25519MLKEM768), bolstered container User Namespaces
-      isolation, and OCI Image Volume Source GA.
+      OpenShift 4.20 is an even-numbered Extended Update Support (EUS) release (24-month lifecycle;
+      note standalone 4.20 release notes are not cached locally — milestones below are verified from
+      OCP 4.21–5.0 release notes) delivering native ClusterImagePolicy / ImagePolicy Sigstore support
+      GA, Linux container User Namespaces GA, IBM Power/Z HCP node pools on x86_64/s390x control
+      planes, and Fleet Management.
     highlights:
-      - title: "Native ClusterImagePolicy & ImagePolicy GA (config.openshift.io/v1)"
+      - title: "Native ClusterImagePolicy Sigstore Support & Linux User Namespaces (GA)"
         kind: security
         what_changed: >
-          Graduated ClusterImagePolicy and ImagePolicy (config.openshift.io/v1) to General
-          Availability so administrators can enforce opt-in CRI-O Sigstore and public-key image
-          signature verification directly on worker nodes for application registry scopes with zero
-          extra add-on subscriptions.
+          Graduated ClusterImagePolicy / ImagePolicy Sigstore support and Linux container User
+          Namespaces isolation to General Availability, added Fleet Management superseding Selectable
+          Cluster Inventory, and enabled IBM Power/Z HCP node pools on x86_64 or s390x control planes
+          (CRI-O 1.33 baseline; CSI Changed Block Tracking introduced as Developer Preview).
         why_it_matters: >
-          Gives regulated environments native, zero-add-on pull-time signature enforcement for
-          application container images and ModelCar artifacts on a 24-month EUS baseline.
-        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/release_notes/index
-      - title: "Kubernetes 1.33 / CRI-O 1.33 Baseline, User Namespaces & Control-Plane PQC Foundations"
-        kind: security
-        what_changed: >
-          Shipped Kubernetes 1.33 and CRI-O 1.33 with expanded container User Namespaces isolation,
-          OCI Image Volume Source GA, and Go 1.24 control-plane hybrid post-quantum TLS 1.3
-          foundations (X25519MLKEM768 on non-FIPS clusters).
-        why_it_matters: >
-          Strengthens kernel-level multi-tenant container isolation and establishes the 24-month EUS
-          upgrade stepping stone toward OpenShift 4.22 and 5.0.
-        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/release_notes/index
+          Gives regulated environments native, zero-add-on pull-time signature enforcement and
+          kernel-level UID isolation on a 24-month EUS baseline.
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/whats_new-rn_ocp_about_this_release
+    deprecations:
+      - item: "Confidential Computing with AMD SEV for Google Cloud, Docker v2 registries & RHCOS WASM"
+        impact: "Tracked in 4.21–4.22 release notes: AMD SEV on GCP and Docker v2 registries were deprecated in 4.20, and the RHCOS WebAssembly (WASM) extension was removed."
+        replacement: "Supported OCI registries and current confidential computing platforms"
     release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/release_notes/index

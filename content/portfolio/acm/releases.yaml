@@ -5,96 +5,103 @@ releases:
   - version: "5.0"
     status: current
     released: "2026"
-    headline: "OpenShift 5.0 & multicluster engine (MCE) 5.0 alignment, GA Red Hat build of Perses multicluster dashboards, deletion safety flags, and Search MCP Server (Tech Preview)."
+    headline: "OpenShift 5.0 & multicluster engine (MCE) 5.0 alignment, GA Red Hat build of Perses dashboards, Kyverno CEL policy governance, console deletion safety flags, and automatic alert forwarding."
     summary: >
-      Red Hat Advanced Cluster Management (RHACM) 5.0 jumps from 2.17 to align major versioning directly
-      with OpenShift 5.0 and multicluster engine (MCE) 5.0. It brings GA Red Hat build of Perses
-      multicluster dashboards, console deletion safety flags (`preserveOnDelete` /
-      `preserveResourcesOnDeletion`), Search MCP Server (Technology Preview), and continued PolicySet,
-      OpenShift Virtualization, and FIPS-ready fleet governance inside the OpenShift console plug-in.
+      Red Hat Advanced Cluster Management (RHACM) 5.0 jumps from 2.17 to align major versioning
+      directly with OpenShift 5.0 and multicluster engine (MCE) 5.0 (stable-5.0 channel). It brings
+      GA Red Hat build of Perses multicluster observability dashboards, Kyverno CEL policy support
+      in Governance and Search, console deletion safety flags (preserveOnDelete /
+      preserveResourcesOnDeletion), ManagedClusterImageRegistry GitOps add-on integration, and
+      continued FIPS-ready fleet governance inside the OpenShift console plug-in.
     highlights:
       - title: "OpenShift 5.0 Alignment, GA Perses Dashboards & Console Deletion Safety Flags"
         kind: enhanced
         what_changed: >
-          Aligns RHACM 5.0 directly with OpenShift 5.0 and MCE 5.0 inside the OpenShift Fleet Management
-          console plug-in, graduates Red Hat build of Perses built-in multicluster observability dashboards
-          to GA, adds console deletion guardrails (`preserveOnDelete` for cluster infrastructure and
-          `ApplicationSet` `preserveResourcesOnDeletion`), and surfaces unsupported upgrade-path warnings.
+          Aligns RHACM 5.0 directly with OpenShift 5.0 and MCE 5.0 (stable-5.0 channel) inside the
+          OpenShift Fleet Management console plug-in, graduates Red Hat build of Perses built-in
+          multicluster observability dashboards to GA, adds console deletion guardrails
+          (preserveOnDelete for cluster infrastructure and ApplicationSet
+          preserveResourcesOnDeletion), and surfaces NodePool error/warning health status for hosted
+          clusters.
         why_it_matters: >
-          Gives platform engineers and auditors consistent observability and safer lifecycle guardrails
-          across on-premises sovereign clusters, edge sites, and public cloud fleets while lowering the risk
-          of accidental cluster or workload deletion.
+          Gives platform engineers and auditors consistent observability and safer lifecycle
+          guardrails across on-premises sovereign clusters, edge sites, and public cloud fleets
+          while lowering the risk of accidental cluster or workload deletion.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/whats_new-acm_release_notes
-      - title: "Search MCP Server (Technology Preview) & Ongoing Fleet Governance"
-        kind: tech-preview
+      - title: "Kyverno CEL Policy Types, GitOps Disconnected Registry & Observability Alert Forwarding"
+        kind: new
         what_changed: >
-          Introduces the Technology Preview Search MCP Server for AI-assisted read-only fleet resource
-          queries alongside continued PolicySet governance, RBAC placement guardrails, and GitOps-first
-          application delivery across managed clusters.
+          Adds Governance and Search support for Kyverno CEL policy types (ValidatingPolicy,
+          MutatingPolicy, GeneratingPolicy, CleanupPolicy, ImageValidatingPolicy), integrates the
+          GitOps add-on with ManagedClusterImageRegistry for disconnected registries, enables
+          automatic Observability alert forwarding, and adds Technology Preview high-resolution
+          (under 90s) metrics collection.
         why_it_matters: >
-          Lets teams evaluate natural-language multi-cluster search safely while relying on deterministic
-          PolicySets and GitOps for regulated CIS, DORA, and NIS2 fleet enforcement.
+          Expands modern CEL-based policy governance across managed clusters and simplifies
+          air-gapped GitOps add-on delivery and fleet-wide incident alerting.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/whats_new-acm_release_notes
-      - title: "FIPS-Ready Fleet Control Plane & Continuous Security Errata"
+      - title: "FIPS-Ready Fleet Control Plane (Install-Time Hub Requirement)"
         kind: security
         what_changed: >
-          Regular z-stream security updates harden Go/OpenTelemetry control plane components and
-          maintain FIPS cryptographic compliance across hub and managed cluster agents.
+          Maintains FIPS-ready control plane components across hub and managed cluster agents (hub
+          cluster must be installed with fips: true at install time; RHACM does not encrypt Search
+          or Observability PVCs or S3 storage itself).
         why_it_matters: >
           Required by European financial and defense customers operating multi-cluster fleets under
-          strict cryptographic mandates.
+          strict cryptographic mandates while keeping storage encryption boundaries explicit.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/whats_new-acm_release_notes
     deprecations:
-      - item: "Legacy subscription-based application delivery"
-        impact: "Phased out across RHACM 2.16–5.0 in favor of declarative GitOps delivery."
-        replacement: "OpenShift GitOps (Argo CD ApplicationSets with RHACM pull model)"
+      - item: "Legacy subscription-based application delivery & PlacementRule"
+        impact: "Subscription deprecated since RHACM 2.13 (extended for five releases before removal); PlacementRule deprecated since RHACM 2.8 (unsupported). RHACM 2.12 and earlier are no longer supported."
+        replacement: "OpenShift GitOps (Argo CD ApplicationSets with RHACM pull model; non-default namespaces require a PlacementDecision via ManagedClusterSetBinding + Placement) and Placement CR"
+      - item: "Maestro component (multicluster engine operator)"
+        impact: "Deprecated and disabled in multicluster engine (MCE) 5.0."
+        replacement: "Standard RHACM/MCE cluster management workflows"
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/whats_new-acm_release_notes
 
-  - version: "2.17 & 2.16"
+  - version: "2.17"
     status: previous
     released: "2026"
-    headline: "Scoped multi-cluster RBAC placement governance, Global Hub fleet compliance visibility, VM & VolSync disaster recovery, and GitOps-first delivery."
+    headline: "Search MCP Server, OpenShift Lightspeed Attach workflow, custom ClusterRoles with MulticlusterRoleAssignment for VMs, OperatorPolicy cross-channel detection, and TP argocd-agent & Perses."
     summary: >
-      Red Hat Advanced Cluster Management (RHACM) 2.16 and 2.17 tightened multi-cluster identity governance (making placement selectors
-      mandatory on `MulticlusterRoleAssignment`), expanded Multicluster Global Hub compliance
-      rollups and OpenShift Virtualization VM fleet management, and completed the shift from legacy
-      subscriptions to GitOps (Argo CD).
+      Red Hat Advanced Cluster Management (RHACM) 2.17 (with MCE 2.12) supports all CNCF Kubernetes
+      Conformance Program certified providers, adds custom ClusterRole distribution with
+      MulticlusterRoleAssignment for virtualization, introduces the RHACM Search MCP Server and
+      OpenShift Lightspeed Attach workflow, adds spec.complianceConfig OperatorPolicy minor-update
+      detection across channels, and previews Argo CD argocd-agent mode and Perses dashboards.
     highlights:
-      - title: "Strict MulticlusterRoleAssignment Placement Governance"
+      - title: "Custom ClusterRoles for Virtualization & OperatorPolicy Cross-Channel Detection"
         kind: security
         what_changed: >
-          The `clusterSelection.placements` field on `MulticlusterRoleAssignment` became mandatory
-          starting in 2.16 so every multi-cluster RBAC grant is explicitly bound to an approved
-          cluster placement set.
+          Adds custom ClusterRole distribution alongside MulticlusterRoleAssignment for OpenShift
+          Virtualization VMs in 2.17, plus spec.complianceConfig minor-update detection across
+          operator channels.
         why_it_matters: >
-          Stops accidental fleet-wide privilege sprawl — admins can grant access only to "EU-FSI-Prod"
-          or "Dev-Sandbox" cluster sets with full auditability.
+          Stops accidental fleet-wide privilege sprawl — admins can grant VM and cluster access
+          only to approved cluster placement sets with full auditability.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/whats_new-acm_release_notes
-      - title: "Global Hub Fleet Governance & VolSync VM Disaster Recovery"
+      - title: "Search MCP Server & OpenShift Lightspeed Attach Workflow"
+        kind: new
+        what_changed: >
+          Introduced the RHACM Search MCP Server so AI assistants (such as OpenShift Lightspeed and
+          Claude Code) can query search data and Kubernetes resources across managed clusters,
+          alongside the OpenShift Lightspeed Attach workflow passing managed-cluster YAML context
+          for faster troubleshooting.
+        why_it_matters: >
+          Helps operators inspect multi-cluster inventory and diagnose cross-cluster policy
+          violations faster without manual context switching.
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/whats_new-acm_release_notes
+      - title: "Hosted Cluster Label Propagation & Technology Preview argocd-agent / Perses"
         kind: enhanced
         what_changed: >
-          Deepened Multicluster Global Hub historical compliance tracking alongside fleet-wide
-          OpenShift Virtualization VM lifecycle and asynchronous persistent volume replication via
-          VolSync.
+          Added hosted cluster label propagation in 2.17 alongside Technology Preview Argo CD
+          argocd-agent mode and Perses observability dashboards (which graduated to GA in RHACM 5.0).
         why_it_matters: >
-          Directly supports EU DORA ICT operational resilience testing by proving both compliance
-          history and cross-site workload recovery across clusters.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/whats_new-acm_release_notes
-      - title: "OpenShift Lightspeed Attach Workflow & OPA Gatekeeper System-Namespace Exclusions"
-        kind: enhanced
-        what_changed: >
-          Introduced the Lightspeed "Attach" workflow (passing managed cluster YAML context into
-          OpenShift Lightspeed) and enhanced existing OPA Gatekeeper policy distribution with safe
-          default exclusions for `openshift-*` and `kube-*` system namespaces.
-        why_it_matters: >
-          Helps operators diagnose cross-cluster policy violations faster without risking accidental
-          lockout of core platform namespaces.
+          Streamlines pull-based multi-cluster GitOps and observability scaling across regulated
+          fleets.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/whats_new-acm_release_notes
     deprecations:
-      - item: "Legacy subscription-based application delivery"
-        impact: "Being phased out across 2.16–5.0 in favor of declarative GitOps."
-        replacement: "OpenShift GitOps (Argo CD ApplicationSets with RHACM pull model)"
-      - item: "Unscoped MulticlusterRoleAssignment CRDs (pre-2.16)"
-        impact: "Upgrades from 2.15 to 2.16+ require recreating CRs missing clusterSelection.placements."
-        replacement: "MulticlusterRoleAssignment with explicit clusterSelection.placements"
+      - item: "Legacy subscription-based application delivery & PlacementRule"
+        impact: "Subscription deprecated since RHACM 2.13 (extended for five releases before removal); PlacementRule deprecated since RHACM 2.8; RHACM 2.12 and earlier are unsupported."
+        replacement: "OpenShift GitOps (Argo CD ApplicationSets with RHACM pull model) and Placement CR"
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/whats_new-acm_release_notes

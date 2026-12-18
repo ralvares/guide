@@ -1,13 +1,21 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: eBPF flow visibility, drops and policy events
 summary: >-
-  Opt-in FlowCollector telemetry that captures live pod flows, with opt-in PacketDrop and NetworkEvents
-  (requiring privileged eBPF agents) and IPsec status (when cluster IPsec is enabled) for network and audit
-  evidence via Loki flow storage, Prometheus metrics, or Kafka/IPFIX/OpenTelemetry flow exporters.
+  Opt-in FlowCollector telemetry that captures live pod flows, GA opt-in PacketDrop diagnostics and IPsec
+  status (when cluster IPsec is enabled), and Technology Preview NetworkEvents (OVN Observability policy
+  allow/deny events) via Loki flow storage, Prometheus metrics, or Kafka/IPFIX/OpenTelemetry flow exporters.
 stages:
   - runtime
   - evidence
 maturity: ga
+support: >-
+  Only a single FlowCollector CR per cluster is supported (automatic installation during OCP 5.0 install
+  via NetworkObservabilityInstall is Technology Preview only). Flow collection, PacketDrop (requires
+  spec.agent.ebpf.privileged: true and increases CPU/memory usage), and IPsec tracking are GA opt-in
+  FlowCollector features; however, OVN-Kubernetes NetworkEvents (NetworkPolicy/ANP/EgressFirewall
+  allow/deny event tracking) is Technology Preview only and requires enabling OVNObservability via the
+  TechPreviewNoUpgrade FeatureGate (blocks cluster upgrades and carries no Red Hat production SLA).
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: ocp-5.0:observability/network_observability/configuring-operator

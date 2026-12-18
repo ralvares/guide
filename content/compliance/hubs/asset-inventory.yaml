@@ -8,4 +8,5 @@ customer_responsibility: Enterprise CMDB and cloud CSPM for non-Kubernetes IT as
 nist_pivot:
   - CM-8
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

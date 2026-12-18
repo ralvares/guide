@@ -46,7 +46,7 @@ they_will_ask:
       Each product covers a distinct technical control slice while legal risk classification, human oversight, and
       governance documentation remain customer-owned: built-in OpenShift provides isolation and audit logging,
       optional OpenShift AI 3.6 with TrustyAI Operator runs GA NVIDIA NeMo Guardrails (and optional Red Hat
-      Connectivity Link (RHCL) 1.5 MCP Gateway 1.0 GA governs tool calls), optional Red Hat Trusted Artifact Signer
+      Connectivity Link (RHCL) 1.5 MCP Gateway GA governs tool calls), optional Red Hat Trusted Artifact Signer
       (RHTAS) signs and verifies OCI ModelCar artifacts, and optional Red Hat Advanced Cluster Security (RHACS)
       scans images and monitors cluster runtime anomalies. Combining these technical controls with organizational
       governance supports EU AI Act readiness without claiming any single tool certifies compliance.
@@ -70,7 +70,7 @@ talk_track_30s: >-
   and strict RBAC/OIDC multitenancy — then layer optional add-ons as needed: Red Hat OpenShift AI 3.6 with NVIDIA
   NeMo Guardrails (GA via the TrustyAI Operator, including bidirectional MaaS gateway enforcement — monitor Red
   Hat Connectivity Link (RHCL) MissingDependency status to avoid fail-open gaps; legacy FMS Guardrails
-  Orchestrator is removed in 3.6), optional RHCL 1.5 MCP gateway 1.0 (GA), Red Hat Trusted Artifact Signer
+  Orchestrator is removed in 3.6), optional RHCL 1.5 MCP gateway (GA), Red Hat Trusted Artifact Signer
   (RHTAS) signed OCI ModelCars, and Red Hat Advanced Cluster Security (RHACS) runtime detection so one component
   flaw never becomes a data breach.
 audiences:
@@ -78,17 +78,18 @@ audiences:
     Explain AI security as layered defense-in-depth aligned with the EU AI Act: start with built-in OpenShift
     isolation and RBAC, then layer optional add-ons as needed — prompt safety via optional OpenShift AI 3.6
     (NVIDIA NeMo Guardrails with bidirectional MaaS gateway enforcement GA via the TrustyAI Operator), GA tool
-    governance via optional Red Hat Connectivity Link (RHCL) 1.5 MCP gateway 1.0, model provenance via optional
+    governance via optional Red Hat Connectivity Link (RHCL) 1.5 MCP gateway, model provenance via optional
     Red Hat Trusted Artifact Signer (RHTAS) signed ModelCars, and runtime threat detection via optional Red Hat
     Advanced Cluster Security (RHACS).
   platform-engineer: >-
     Lock down AI serving namespaces with default-deny egress AdminNetworkPolicies (blocking cloud metadata and
     lateral SSRF), dedicated non-privileged ServiceAccounts, OIDC-authenticated MaaS gateways with NeMo Guardrails
     bidirectional enforcement (GA in OpenShift AI 3.6; monitor Red Hat Connectivity Link (RHCL) MissingDependency
-    status conditions because missing dependencies can fail open), and RHCL 1.5 MCP gateway 1.0 (GA; OpenShift
+    status conditions because missing dependencies can fail open), and RHCL 1.5 MCP gateway (GA; OpenShift
     AI 3.6 spec.gateway / AI Hub MCP Catalog integration remains Tech Preview).
 sources:
   - https://www.redhat.com/en/blog/channel/security
   - https://docs.redhat.com/en/documentation/red_hat_openshift_ai/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

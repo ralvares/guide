@@ -1,17 +1,18 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Are we ready for post-quantum cryptography?
 answer: >-
-  OpenShift 4.22+ and 5.0 negotiate built-in hybrid ML-KEM post-quantum key exchange (`X25519MLKEM768`) over TLS
-  1.3 by default, protecting TLS 1.3 traffic today against "harvest now, decrypt later" collection whenever both
-  peers support TLS 1.3 and `X25519MLKEM768` (falling back to classical TLS for older peers; excluded under
-  strict FIPS mode where only FIPS-validated algorithms are permitted, and covering key exchange only -- not
-  ML-DSA certificates). For container dependency visibility, optional Red Hat Trusted Profile Analyzer (RHTPA
-  3.2) provides PQC SBOM cryptography assessment to flag quantum-vulnerable algorithms across SBOMs (see the
-  Visibility & Inventory track for SBOM inventory). What remains is customer process and certificate readiness:
-  building a full cryptographic bill of materials (CBOM) across custom apps and databases, upgrading legacy TLS
-  1.2 clients using OpenShift TLS Security Profiles, and automating certificate rotation via opt-in included
-  cert-manager Operator alongside optional Red Hat Certificate System for enterprise PKI and ML-DSA migration
-  (verify target RHCS release support for ML-DSA signing algorithms).
+  OpenShift 5.0 negotiates built-in hybrid ML-KEM post-quantum key encapsulation (`X25519MLKEM768`) over TLS 1.3
+  by default across Go-based platform TLS servers using predefined `Old`, `Intermediate`, or `Modern` TLS profiles,
+  protecting TLS 1.3 traffic today against "harvest now, decrypt later" collection whenever peers support TLS 1.3
+  and `X25519MLKEM768` (`Custom` profiles start with an empty key exchange groups list unless configured; components
+  running in strict FIPS mode ignore `X25519MLKEM768`, and this covers key exchange only -- not ML-DSA
+  certificates). For container dependency visibility, optional Red Hat Trusted Profile Analyzer (RHTPA 3.2) provides
+  PQC CBOM cryptography assessment for ingested CycloneDX 1.6/1.7 SBOMs containing CBOMs (see the Visibility &
+  Inventory track for SBOM inventory). What remains is customer process and certificate readiness: building a full
+  cryptographic bill of materials (CBOM) across custom apps and databases, upgrading legacy TLS 1.2 clients using
+  OpenShift TLS Security Profiles, and automating certificate rotation via opt-in included cert-manager Operator
+  alongside optional Red Hat Certificate System (RHCS) 11.0 (which delivers GA ML-DSA FIPS 204 certificate signing
+  and GA ML-KEM FIPS 203 KRA key archival).
 capabilities:
   - post-quantum-key-exchange
   - crypto-agility
@@ -31,4 +32,5 @@ variants:
 difficulty: intermediate
 demo: pqc-hybrid-key-exchange
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

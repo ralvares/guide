@@ -5,13 +5,15 @@ summary: Runs workloads inside hardware TEEs (Intel TDX, AMD SEV-SNP, and IBM Se
 stages:
   - runtime
 maturity: verify
-since: "1.12"
 support: >-
-  Bare-metal CPU TEE Confidential Containers with Red Hat build of Trustee reached GA in OpenShift
-  Sandboxed Containers (OSC) 1.12; OSC 1.14 adds GA disconnected Azure and Azure Red Hat OpenShift (ARO) Confidential Containers, pre-built
-  IBM Secure Execution images for IBM Z and LinuxONE, Hosted Control Planes support, and mixed-node
-  clusters. Confidential GPU (KATA-4784) remains Technology Preview; confirm the target cloud or
-  bare-metal TEE support matrix.
+  OpenShift Sandboxed Containers 1.14 delivers GA disconnected Azure and Azure Red Hat OpenShift (ARO)
+  Confidential Containers, pre-built IBM Secure Execution images for IBM Z and LinuxONE, Intel TDX UDS by
+  default, and x86_64 mixed-node clusters (note: kata-cc and kata-cc-nvidia-gpu run on bare-metal nodes
+  only, and mixed-node clusters require MachineConfig mode, not Hosted Control Planes / DaemonSet mode).
+  Confidential GPU workloads (NVIDIA H100 GPUs only; Azure peer pods and bare-metal NRAS) and web console
+  dynamic plugins (OCP 4.22+, disabled by default, bare metal only for confidential containers and
+  attestation) remain Technology Preview; confirm the target cloud or bare-metal TEE support matrix.
 docs: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

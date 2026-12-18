@@ -1,19 +1,19 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Virtual machine isolation, SCC/SELinux & UDN
+name: Virtual machine hypervisor boundary, KubeVirt CSI & UDN isolation
 summary: >-
-  Opt-in included operator isolating VMs inside KVM/QEMU virt-launcher pods with Kubernetes RBAC, SCC/SELinux
-  confinement, dedicated node pools, and User-Defined Networks (underlying CSI storage or guest-OS encryption
-  handles VM disk encryption; physical host and guest-OS hardening remain required).
+  Opt-in included KubeVirt-based operator providing hypervisor VM boundaries (including pinning Hosted
+  Control Planes to dedicated VMs with controlled KubeVirt CSI storage isolation), User-Defined Networks
+  (CUDN Localnet GA since 4.19), OADP VM backups, and Compliance Operator 1.10 VM extension profiles.
 stages:
   - platform
   - runtime
-maturity: ga
-since: '4.18'
+maturity: verify
 support: >-
-  Core OpenShift Virtualization VM isolation has been GA since OpenShift 4.x, while User-Defined Networks
-  (UserDefinedNetwork and ClusterUserDefinedNetwork) reached GA in OpenShift 4.18, and
-  ClusterUserDefinedNetwork Localnet topology (Secondary role only; unsupported on namespace-scoped
-  UserDefinedNetwork) reached GA in OpenShift 4.19.
+  Cached OpenShift 5.0 docs verify Hosted Control Planes VM hypervisor pinning, KubeVirt CSI storage
+  isolation, CUDN Localnet (GA since OCP 4.19, Secondary role only), OADP VM backup, and Compliance
+  Operator VM extension profiles. Standalone OpenShift Virtualization VM security internals (sVirt, vTPM,
+  live-migration TLS) are not yet locally verified and should be checked against official OpenShift
+  Virtualization documentation.
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/install-virt_planning_bare_metal_cluster_for_ocp_virt_prepare_to_install_on_bare_metal
 owner: ralvares
 status: draft

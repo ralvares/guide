@@ -7,13 +7,15 @@ stages:
   - runtime
   - platform
 maturity: tech-preview
-since: '3.5'
+since: '3.6'
 support: >-
-  Technology Preview requiring supported host CPU TEEs (Intel TDX or AMD SEV-SNP), NVIDIA Confidential Computing
-  GPUs (Hopper H100/H200 or Blackwell B200 in CC mode), and customer-hosted Red Hat build of Trustee (Key Broker
-  Service in your separate trusted/sovereign zone) for composite CPU+GPU remote attestation prior to model key
-  release; verify target bare-metal/cloud hardware matrix and throughput overhead, and do not commit for
+  Technology Preview introduced in OpenShift AI 3.6 for InferenceService and LLMInferenceService
+  deployments (model weights stay encrypted at rest and in transit, decrypting inside a hardware-isolated
+  TEE only after cryptographic pod attestation). Underlying confidential GPU TEE hardware requirements
+  (NVIDIA H100 GPUs only; bare-metal NRAS with NVIDIA license or Azure peer-pod H100 CVM TEE + Trustee)
+  are governed by OpenShift Sandboxed Containers 1.14 and Red Hat build of Trustee; do not commit for
   production SLAs.
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

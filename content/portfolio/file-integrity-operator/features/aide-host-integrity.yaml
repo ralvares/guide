@@ -7,6 +7,12 @@ stages:
   - platform
   - evidence
 maturity: ga
+support: >-
+  Deploys privileged AIDE DaemonSet pods per FileIntegrity CR. On OpenShift 5.0, the
+  openshift-file-integrity namespace must be labeled pod-security.kubernetes.io/enforce: privileged. On
+  clusters with schedulable control-plane nodes (master and worker labels), use a single FileIntegrity CR
+  whose nodeSelector targets each node only once to avoid redundant DaemonSets.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: ocp-5.0:security/file_integrity_operator/file-integrity-operator-configuring

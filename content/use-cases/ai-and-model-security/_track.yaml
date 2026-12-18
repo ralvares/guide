@@ -82,11 +82,11 @@ story:
     Guardrails (managed via the TrustyAI Operator, with bidirectional MaaS
     gateway enforcement GA in 3.6; monitor Red Hat Connectivity Link (RHCL)
     MissingDependency status conditions to avoid fail-open gaps), OpenShell
-    agent sandboxing (Tech Preview standalone Helm deployment requiring Agent
-    Sandbox 1.0 GA in OSC 1.14), and Confidential GPUs (Tech Preview); Red Hat
+    agent sandboxing (Tech Preview standalone Helm deployment requiring the
+    separate opt-in Agent Sandbox 1.0 GA Operator via agentSandbox=true), and Confidential GPUs (Tech Preview); Red Hat
     Quay for private model registry storage; Red Hat Trusted Artifact Signer
     (RHTAS) for keyless ModelCar signing; and Red Hat Connectivity Link 1.5 for
-    GA MCP gateway 1.0 controls (with OpenShift AI 3.6 gateway/AI Hub MCP
+    GA MCP gateway controls (with OpenShift AI 3.6 gateway/AI Hub MCP
     Catalog integration in Tech Preview).
 discovery:
   - ask: Where are your teams running LLMs and AI agents today — and how do you
@@ -142,7 +142,7 @@ objections:
       provide auditable technical controls — signed ModelCars, NVIDIA NeMo
       Guardrails (managed via the TrustyAI Operator), and Confidential GPUs
       (Technology Preview; verify target release/hardware matrix — requires
-      NVIDIA Hopper/Blackwell Confidential GPUs plus Intel TDX or AMD SEV-SNP
+      NVIDIA H100 Confidential Computing GPUs only plus Intel TDX or AMD SEV-SNP
       CPUs) — that back up your governance (see the Compliance & Audit track for
       cluster audit log archiving).
   - they_say: How do we stop an AI model or agent from accidentally leaking another
@@ -153,7 +153,7 @@ objections:
     reply: >-
       Propagate user-scoped identity from your corporate OIDC IdP, gate tool
       access with optional Red Hat Connectivity Link 1.5 (Kuadrant) MCP Gateway
-      1.0 (GA; OpenShift AI 3.6 gateway/AI Hub MCP Catalog integration remains
+      (GA; OpenShift AI 3.6 gateway/AI Hub MCP Catalog integration remains
       Tech Preview) and included Service Mesh authorization policies, and
       enforce document-level ACL filtering inside your RAG application and
       vector database so retrieval is scoped to what the logged-in user is
@@ -170,5 +170,6 @@ objections:
       Red Hat Quay, and Red Hat Trusted Artifact Signer (RHTAS) layer on model serving, registry management, and
       offline signing inside that air-gapped perimeter.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 category: sovereignty-resilience-ai

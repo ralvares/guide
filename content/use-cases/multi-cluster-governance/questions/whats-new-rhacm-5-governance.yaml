@@ -2,15 +2,15 @@
 text: What is new for multi-cluster security governance in Red Hat Advanced Cluster Management (RHACM) 5.0 and OpenShift 5.0?
 answer: >-
   On the platform layer, OpenShift 5.0 carries forward mature GA native Kubernetes `ValidatingAdmissionPolicy`
-  (CEL, GA since 4.17) guardrails (see the Platform Hardening track for new OpenShift 5.0 GA OLM v1
-  `ClusterExtension` governance) that can be distributed declaratively across clusters via included Red Hat
-  OpenShift GitOps (Argo CD, replacing
-  legacy subscription workflows) or optional Red Hat Advanced Cluster Management (RHACM) without deploying
+  (CEL, GA since 4.17) guardrails (see the Platform Hardening track for OpenShift 5.0 OLM v1
+  `ClusterExtension` Operator Controller governance) that can be distributed declaratively across clusters via included Red Hat
+  OpenShift GitOps (Argo CD, replacing legacy subscription workflows deprecated since RHACM 2.13) or optional Red Hat Advanced Cluster Management (RHACM) without deploying
   external webhooks everywhere. Optional **RHACM 5.0** aligns directly with OpenShift 5.0 and multicluster engine for Kubernetes (MCE) 5.0 inside
   the OpenShift Fleet Management console plug-in, adding GA Red Hat build of Perses multicluster dashboards,
-  console deletion safety flags (`preserveOnDelete` / `preserveResourcesOnDeletion`), unsupported upgrade
-  warnings, Technology Preview Search MCP Server, and FIPS-ready PolicySet and RBAC placement governance across
-  hybrid and sovereign clusters (see the admission enforcement question for OPA Gatekeeper fleet policies).
+  Kyverno CEL policy types in Governance and Search, console deletion safety flags (`preserveOnDelete` /
+  `preserveResourcesOnDeletion`), `ManagedClusterImageRegistry` GitOps add-on integration, and FIPS-ready
+  PolicySet and RBAC placement governance (building on the RHACM 2.17 Search MCP Server; see the admission
+  enforcement question for OPA Gatekeeper fleet policies).
 capabilities:
   - policy-distribution
   - native-admission-guardrails
@@ -27,4 +27,5 @@ variants:
   - multi cluster admission governance openshift 5
 difficulty: intermediate
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

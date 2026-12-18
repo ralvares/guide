@@ -1,10 +1,18 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Control-plane etcd snapshot backup and restore
-summary: Backs up and restores etcd cluster state as part of documented disaster recovery runbooks.
+summary: >-
+  Backs up and restores etcd cluster state from a single control-plane host as part of documented disaster
+  recovery runbooks.
 stages:
   - platform
   - evidence
 maturity: ga
+support: >-
+  Take snapshots from a single control-plane host only (never every host), wait until after the first
+  24-hour certificate rotation after installation, and restore only from a snapshot matching the exact same
+  z-stream release. Automated etcd backups via FeatureGate/CRs are Technology Preview only (requires
+  TechPreviewNoUpgrade, preventing minor upgrades).
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: ocp-5.0:backup_and_restore/control_plane_backup_and_restore/backing-up-etcd

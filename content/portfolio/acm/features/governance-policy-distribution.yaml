@@ -6,6 +6,13 @@ summary: >-
 stages:
   - platform
 maturity: ga
+support: >-
+  Externally deployed policies (such as via OpenShift GitOps) appear in Discovered policies (not the
+  Governance Overview dashboard), require Search enabled on managed clusters, and lack PolicyDependencies,
+  PolicyGenerator, and PolicyAutomation. Hub policies cannot be created in managed cluster namespaces,
+  namespaceName.policyName cannot exceed 63 characters, and ConfigurationPolicy remediationAction InformOnly
+  prevents parent policy enforcement even when the parent policy is set to enforce.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: acm-5.0:governance/config_policy_ctrl

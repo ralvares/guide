@@ -3,4 +3,5 @@ name: Financial Services
 hint: Banks, insurers, central banks, capital markets, payments
 classification: Classified by business activity, not legal form. Covers banks, insurers, central banks, capital markets, and payment processors subject to EU DORA, PCI DSS, EBA ICT guidelines, and national financial supervisors.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

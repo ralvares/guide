@@ -109,7 +109,8 @@ objections:
       or SPDX SBOMs automatically in CI during every build, and optional Red
       Hat Trusted Profile Analyzer indexes them centrally.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 question_order:
   - what-is-running-across-clusters
   - which-images-in-production

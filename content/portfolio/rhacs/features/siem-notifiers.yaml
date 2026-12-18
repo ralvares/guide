@@ -1,11 +1,16 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Alert notifiers and violation forensic details
+name: SIEM, webhook & incident notifiers and audit logging
 summary: >-
-  Captures process arguments and ancestor trees per violation and forwards alerts to Splunk, syslog, webhooks
-  and SOAR tools.
+  Integrates with SIEM systems, log aggregators, incident management, and chat tools (including Splunk with
+  Splunk TA 3.0.0 File Activity support, Generic Webhook, syslog, Sumo Logic, PagerDuty, and Slack), with
+  declarative notifier management and opt-in HTTP POST audit logging.
 stages:
   - evidence
 maturity: ga
+support: >-
+  RHACS audit logging (capturing PUT and POST API modifications to Splunk or Generic Webhook notifiers) is
+  disabled by default and has no message delivery guarantee.
 docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/discover-welcome_integrating_with_other_products
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

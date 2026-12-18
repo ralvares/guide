@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import MiniSearch from 'minisearch';
+import { parseStrictYaml } from './lib/yaml-loader.mjs';
 import { validateRepository } from './validate.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -1176,6 +1177,36 @@ export function buildData({
   }
 
   // 12. Controls per framework (controls/<framework>.json)
+  // Load claim-level upstream evidence ledger when building full site data (skipped for golden fixtures)
+  let evidenceMap = null;
+  if (!fixedMeta) {
+    const evPath = path.join(ROOT, 'docs', 'evidence-map.yaml');
+    if (fs.existsSync(evPath)) {
+      evidenceMap = parseStrictYaml(evPath).data;
+    }
+  }
+  const mapEvidenceList = (subject, entries) =>
+    (entries ?? [])
+      .filter((e) => e && e.claim && e.doc && e.quote)
+      .map((e) => ({
+        subject,
+        claim: e.claim,
+        doc: e.doc,
+        ...(typeof e.page === 'number' ? { page: e.page } : {}),
+        quote: e.quote,
+      }));
+  const PARTIAL_CACHE_PRODUCTS = new Set(['rhda', 'openshift-virtualization']);
+  const REG_TO_EVIDENCE_KEY = {
+    'eu/eu-cloud-sovereignty': { key: 'eu-cloud-sovereignty', tier1: true },
+    'us/hipaa': { key: 'us-hipaa', tier1: true },
+    'gb/ncsc-caf': { key: 'gb-ncsc-caf', tier1: true },
+    'sa/nca-ecc': {
+      key: 'sa-nca-ecc',
+      tier1: false,
+      note: 'Partial local cache — cached NCA PDF is ECC-1:2018 (5 domains); ECC-2:2024 (4 domains) text is not cached locally yet.',
+    },
+  };
+
   for (const fw of [...store.frameworks.values()].sort((a, b) => a.id.localeCompare(b.id))) {
     const fwHubData = {};
     const getFwHubData = (hubId) => {
@@ -1255,6 +1286,16 @@ export function buildData({
     if (fw.data.scannable_by) fwPage.scannable_by = fw.data.scannable_by;
     if (fw.data.license_note) fwPage.license_note = fw.data.license_note;
     if (fw.data.auditor_guidance) fwPage.auditor_guidance = fw.data.auditor_guidance;
+    if (!fixedMeta && evidenceMap) {
+      const fwClaims = mapEvidenceList(fw.id, evidenceMap.compliance?.[fw.id]);
+      if (fwClaims.length > 0) {
+        fwPage.trust_tier = 'tier1_source_verified';
+        fwPage.evidence = fwClaims;
+      } else {
+        fwPage.trust_tier = 'tier2_external_reference';
+        fwPage.trust_note = 'External reference — official licensed or restricted standard text is not cached locally in this repository.';
+      }
+    }
     writeOutJson(`controls/${fw.id}.json`, fwPage);
   }
 
@@ -1267,9 +1308,26 @@ export function buildData({
   for (const [region, regs] of [...regsByRegion.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
     const enriched = regs.map((r) => {
       const regRec = store.regulations.get(r.id);
+      let trustFields = {};
+      if (!fixedMeta && evidenceMap) {
+        const regMap = REG_TO_EVIDENCE_KEY[r.id];
+        const regClaims = regMap ? mapEvidenceList(r.id, evidenceMap.compliance?.[regMap.key]) : [];
+        if (regMap?.tier1 && regClaims.length > 0) {
+          trustFields = { trust_tier: 'tier1_source_verified', evidence: regClaims };
+        } else {
+          trustFields = {
+            trust_tier: 'tier2_external_reference',
+            trust_note:
+              regMap?.note ||
+              'External reference — official regulatory PDF is not cached locally (add official PDF to sources/pdfs/ to promote to Tier 1).',
+            ...(regClaims.length > 0 ? { evidence: regClaims } : {}),
+          };
+        }
+      }
       return {
         ...r,
         ...(regRec?.data.auditor_guidance ? { auditor_guidance: regRec.data.auditor_guidance } : {}),
+        ...trustFields,
         hub_details: r.hubs.map((hid) => {
           const h = store.hubs.get(hid);
           return {
@@ -1396,6 +1454,23 @@ export function buildData({
       const relRec = store.releases.get(prod.id);
       if (relRec?.data?.releases?.length > 0) {
         prodPage.releases = relRec.data.releases;
+      }
+      if (evidenceMap) {
+        const prodClaims = [];
+        for (const f of pFeats) {
+          prodClaims.push(...mapEvidenceList(f.name, evidenceMap.features?.[f.id]));
+        }
+        for (const rel of prodPage.releases ?? []) {
+          prodClaims.push(...mapEvidenceList(`Release ${rel.version}`, evidenceMap.releases?.[`${prod.id}@${rel.version}`]));
+        }
+        if (PARTIAL_CACHE_PRODUCTS.has(prod.id) || prodClaims.length === 0) {
+          prodPage.trust_tier = 'tier2_external_reference';
+          prodPage.trust_note =
+            'Partial local cache — standalone product security documentation is not cached locally; listed quotes cover references verified in cached Red Hat platform PDFs.';
+        } else {
+          prodPage.trust_tier = 'tier1_source_verified';
+        }
+        if (prodClaims.length > 0) prodPage.evidence = prodClaims;
       }
     }
     writeOutJson(`products/${prod.id}.json`, prodPage);
@@ -2192,6 +2267,7 @@ ${rssItems}
       route: '/frameworks',
     });
   }
+
   for (const fw of [...store.frameworks.values()].sort((a, b) => a.id.localeCompare(b.id))) {
     const profs = fw.data.scannable_by ?? [];
     const verSuffix = fw.data.name.includes(fw.data.version)

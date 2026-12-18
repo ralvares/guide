@@ -1,11 +1,15 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Multi-cluster workload and image inventory
 summary: >-
-  Maintains a live inventory of all running deployments, pods and backing container images with security
-  context across secured clusters.
+  Maintains a live inventory of active deployments and backing container images (uniquely identified by name
+  and digest since RHACS 4.11) using discovered pull secrets across secured clusters.
 stages:
   - runtime
 maturity: ga
+support: >-
+  RHACS automatically configures registry integrations for active images using discovered image pull
+  secrets; scanning inactive images requires manually configuring registry integrations.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: rhacs-5.0:operating/examine-images-for-vulnerabilities

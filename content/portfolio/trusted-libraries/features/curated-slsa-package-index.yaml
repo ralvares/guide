@@ -1,19 +1,21 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Curated built-from-source package index with SLSA Level 3 provenance
+name: Curated built-from-source Python package repository
 summary: >-
-  Distributes popular open-source packages (starting with Python libraries like NumPy, Pandas, and Flask) built
-  from upstream source inside Red Hat's hardened Konflux factory with signed SLSA Level 3 attestations and
-  SBOMs, directly compatible with pip and uv.
+  Distributes curated Python 3.12.x manylinux binary wheels verified, tested, and safely rebuilt from
+  upstream source by Red Hat and consumed directly through standard pip configuration at
+  https://packages.redhat.com/trusted-libraries/python/.
 stages:
   - source
   - build
   - evidence
-maturity: tech-preview
-since: "2026"
+maturity: ga
+since: "1.0"
 support: >-
-  Technology Preview starting with curated Python packages (pip/uv compatible via
-  packages.redhat.com/trusted-libraries); confirm current language ecosystem coverage before committing
-  production SLAs.
+  Generally available (Red Hat Trusted Libraries 1.0, July 2026) for Python 3.12.x manylinux wheels via
+  pip.conf (index-url = https://packages.redhat.com/trusted-libraries/python/) with direct access requiring
+  no service account credentials. Verify current package coverage and Python version prerequisites before
+  standardizing application builds.
 docs: https://docs.redhat.com/en/documentation/red_hat_trusted_libraries/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

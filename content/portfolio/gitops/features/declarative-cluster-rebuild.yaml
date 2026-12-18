@@ -5,6 +5,16 @@ stages:
   - platform
   - evidence
 maturity: ga
+support: >-
+  Red Hat OpenShift GitOps is an opt-in included Operator (1.23 GA on OpenShift 4.18 through 4.22).
+  Rebuilding cluster-scoped resources (namespaces, CRDs, ClusterRoles) requires a cluster-scoped Argo CD
+  instance (the default openshift-gitops instance or namespaces listed in ARGOCD_CLUSTER_CONFIG_NAMESPACES);
+  namespace-scoped instances cannot manage cluster-scoped resources. Do not use the default cluster-scoped
+  openshift-gitops instance for application delivery or grant non-cluster-admin users access to it. Its
+  default role is narrower than cluster-admin and must be extended explicitly via ClusterRoleBindings.
+  Built-in Keycloak authentication is no longer supported starting in GitOps 1.18 (use Dex or self-managed
+  Red Hat build of Keycloak).
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

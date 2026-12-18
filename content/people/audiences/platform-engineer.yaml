@@ -8,4 +8,5 @@ cares_about:
 speak_in: Operators, declarative GitOps, MachineConfig, default SCCs, upgrade safety and maintenance windows.
 avoid: Manual snowflakes or policies that break workloads during upgrades without inform mode.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

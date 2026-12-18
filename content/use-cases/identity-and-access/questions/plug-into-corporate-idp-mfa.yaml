@@ -21,4 +21,5 @@ variants:
   - connect active directory okta entra
 difficulty: basic
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

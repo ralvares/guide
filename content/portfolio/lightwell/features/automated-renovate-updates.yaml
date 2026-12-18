@@ -1,13 +1,17 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Automated Lightwell patch pull requests (Mend Renovate)
+name: Automated Lightwell patch pull requests (Renovate)
 summary: >-
-  Uses shareable open-source Mend Renovate (third-party) presets that understand Lightwell Java/Maven .rhlw-*
-  and Python PEP 440 +rhlw backport version identifiers so repositories open automated pull requests for
-  pinned security patches without triggering risky major version upgrades.
+  Uses shareable Renovate presets that identify applicable Lightwell-suffixed artifact versions
+  (such as .rhlw-00001) so repositories open automated pull or merge requests for pinned security
+  patches within existing source control and CI/CD workflows.
 stages:
   - source
   - build
 maturity: ga
-docs: https://developers.redhat.com/articles/2026/11/20/automate-lightwell-updates-mend-renovate
+support: >-
+  Renovate update frequency depends on your Renovate configuration schedule, so automated pull requests
+  are schedule-based rather than real-time.
+docs: https://docs.redhat.com/en/documentation/lightwell_network/current
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

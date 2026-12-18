@@ -33,4 +33,5 @@ segment_notes:
     Hosted Control Planes) behind external stateful Network Security Controls plus Req. 11.4.5 segmentation
     testing.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

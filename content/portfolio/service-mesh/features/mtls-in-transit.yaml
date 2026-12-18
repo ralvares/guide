@@ -6,6 +6,14 @@ summary: >-
 stages:
   - runtime
 maturity: ga
+support: >-
+  Auto mTLS is enabled inside the mesh, but incoming traffic defaults to PERMISSIVE mode (accepting both
+  encrypted and plaintext) until PeerAuthentication mode: STRICT is configured. Mesh mTLS does not encrypt
+  mesh boundary traffic (configure ingress and egress gateway TLS separately). In ambient mode, ztunnel
+  encrypts L4 traffic over HBONE and ignores PeerAuthentication mode: DISABLE. Mesh-internal PQC is opt-in
+  via COMPLIANCE_POLICY: pqc on the Istio CR (Service Mesh 3.5.1 default X25519MLKEM768 excludes mesh mTLS
+  and is unavailable in FIPS mode).
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_service_mesh/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

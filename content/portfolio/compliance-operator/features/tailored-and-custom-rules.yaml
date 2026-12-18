@@ -8,5 +8,6 @@ stages:
   - evidence
 maturity: ga
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: ocp-5.0:security/compliance_operator/co-scans/compliance-operator-tailor

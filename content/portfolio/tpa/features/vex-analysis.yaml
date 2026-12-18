@@ -8,4 +8,5 @@ stages:
 maturity: ga
 docs: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

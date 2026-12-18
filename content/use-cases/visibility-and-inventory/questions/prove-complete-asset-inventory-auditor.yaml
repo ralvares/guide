@@ -25,4 +25,5 @@ variants:
   - dora article 8 ict asset inventory openshift
 difficulty: basic
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

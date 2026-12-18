@@ -2,8 +2,8 @@
 
 > **Zero-Memory-Reliance Tracking Spec:** Auto-generated from live compiled repo state by `npm run audit:checklist` (`scripts/audit-matrix.mjs --write-checklist`) and enforced deterministically by `npm run audit:strict` (`scripts/audit-strict.mjs`). Never check off an item from memory — re-run `npm run audit:strict && npm run audit:checklist` after every change.
 
-- **Last synced:** `2026-12-18T06:46:59.305Z` (`schema_version: 1.0`)
-- **Total compiled nodes:** 14 tracks · 143 Q&As · 34 OpenShift-ecosystem products · 91 capabilities · 7 frameworks (547 controls) · 13 regulations · 41 hands-on labs · 32 walkthroughs · 11 Pulse briefings · 4 CVEs · 399 flashcards · 69 glossary terms
+- **Last synced:** `2026-12-18T10:19:27.400Z` (`schema_version: 1.0`)
+- **Total compiled nodes:** 14 tracks · 143 Q&As · 34 OpenShift-ecosystem products · 91 capabilities · 7 frameworks (544 controls) · 13 regulations · 41 hands-on labs · 32 walkthroughs · 11 Pulse briefings · 4 CVEs · 399 flashcards · 69 glossary terms
 
 ---
 
@@ -36,7 +36,7 @@ Run the full deterministic verification suite after every change (this script in
 | [x] | `disa-stig-ocp` — DISA STIG for Red Hat OpenShift | V2R6 | 21 | 1 | 16 | 4 | 6 | 4 | Yes |
 | [x] | `iso-27001-2022` — ISO/IEC 27001:2022 Annex A | 2022 | 30 | 0 | 9 | 21 | 0 | 0 | Yes |
 | [x] | `nerc-cip` — NERC CIP Reliability Standards | 2026 | 13 | 0 | 4 | 9 | 9 | 3 | Yes |
-| [x] | `nist-800-53-r5` — NIST SP 800-53 Rev 5 | 5.2.0 | 183 | 0 | 41 | 142 | 16 | 6 | Yes |
+| [x] | `nist-800-53-r5` — NIST SP 800-53 Rev 5 | r5 (Dec 2020) | 180 | 0 | 41 | 139 | 16 | 6 | Yes |
 | [x] | `pci-dss-4` — PCI DSS v4.0.1 | 4.0.1 | 32 | 0 | 10 | 22 | 10 | 2 | Yes |
 
 ### Regulations (13 / 13)
@@ -93,30 +93,30 @@ Run the full deterministic verification suite after every change (this script in
 | [x] | `oadp` (OADP) — OpenShift API for Data Protection | included-operator | 1 | 1 | 7 | 0 | - |
 | [x] | `sandboxed-containers` (Sandboxed Containers) — OpenShift Sandboxed Containers | included-operator | 3 | 5 | 12 | 1 | 1.14 |
 | [x] | `trustee` (Trustee) — Red Hat build of Trustee | included-operator | 1 | 3 | 11 | 0 | - |
-| [x] | `gitops` (OpenShift GitOps) — Red Hat OpenShift GitOps | included-operator | 1 | 4 | 16 | 0 | - |
-| [x] | `openshift-logging` (OpenShift Logging) — Red Hat OpenShift Logging | included-operator | 1 | 4 | 14 | 0 | - |
-| [x] | `openshift-pipelines` (OpenShift Pipelines) — Red Hat OpenShift Pipelines | included-operator | 1 | 2 | 4 | 0 | - |
-| [x] | `service-mesh` (Service Mesh) — Red Hat OpenShift Service Mesh | included-operator | 2 | 2 | 4 | 0 | - |
+| [x] | `gitops` (OpenShift GitOps) — Red Hat OpenShift GitOps | included-operator | 1 | 4 | 16 | 1 | 1.23 |
+| [x] | `openshift-logging` (OpenShift Logging) — Red Hat OpenShift Logging | included-operator | 1 | 4 | 14 | 1 | 6.7 |
+| [x] | `openshift-pipelines` (OpenShift Pipelines) — Red Hat OpenShift Pipelines | included-operator | 1 | 2 | 4 | 1 | 1.24 |
+| [x] | `service-mesh` (Service Mesh) — Red Hat OpenShift Service Mesh | included-operator | 2 | 2 | 4 | 1 | 3.5 |
 | [x] | `openshift-virtualization` (OpenShift Virt) — Red Hat OpenShift Virtualization | included-operator | 1 | 1 | 3 | 0 | - |
 | [x] | `secrets-store-csi` (Secrets Store CSI) — Secrets Store CSI Driver Operator | included-operator | 1 | 1 | 7 | 0 | - |
 | [x] | `security-profiles-operator` (SPO) — Security Profiles Operator | included-operator | 1 | 1 | 1 | 0 | - |
 | [x] | `ztwim` (ZTWIM) — Zero Trust Workload Identity Manager | included-operator | 1 | 1 | 3 | 0 | - |
 | [x] | `acm` (RHACM) — Red Hat Advanced Cluster Management for Kubernetes | add-on-product | 5 | 7 | 25 | 2 | 5.0 |
-| [x] | `rhacs` (RHACS) — Red Hat Advanced Cluster Security for Kubernetes | add-on-product | 19 | 29 | 57 | 3 | 5.0 |
-| [x] | `rhads-ssc` (RHADS-SSC) — Red Hat Advanced Developer Suite — Software Supply Chain (Konflux) | add-on-product | 2 | 2 | 2 | 2 | 1.9 |
-| [x] | `keycloak` (Keycloak) — Red Hat build of Keycloak | add-on-product | 1 | 1 | 3 | 0 | - |
-| [x] | `rhcs` (RHCS) — Red Hat Certificate System | add-on-product | 1 | 1 | 2 | 0 | - |
+| [x] | `rhacs` (RHACS) — Red Hat Advanced Cluster Security for Kubernetes | add-on-product | 19 | 29 | 57 | 2 | 5.0 |
+| [x] | `rhads-ssc` (RHADS-SSC) — Red Hat Advanced Developer Suite — Software Supply Chain | add-on-product | 1 | 2 | 2 | 2 | 1.9 |
+| [x] | `keycloak` (Keycloak) — Red Hat build of Keycloak | add-on-product | 1 | 1 | 3 | 1 | 26.6 |
+| [x] | `rhcs` (RHCS) — Red Hat Certificate System | add-on-product | 1 | 1 | 2 | 1 | 11.0 |
 | [x] | `conforma` (Conforma) — Red Hat Conforma | add-on-product | 1 | 2 | 3 | 0 | - |
 | [x] | `connectivity-link` (Connectivity Link) — Red Hat Connectivity Link (Kuadrant) | add-on-product | 1 | 1 | 3 | 1 | 1.5 |
 | [x] | `rhda` (RHDA) — Red Hat Dependency Analytics | add-on-product | 1 | 3 | 3 | 0 | - |
-| [x] | `rhdh` (Developer Hub) — Red Hat Developer Hub | add-on-product | 1 | 1 | 1 | 0 | - |
+| [x] | `rhdh` (Developer Hub) — Red Hat Developer Hub | add-on-product | 1 | 1 | 1 | 1 | 2.1 |
 | [x] | `hardened-images` (Hardened Images) — Red Hat Hardened Images | add-on-product | 1 | 1 | 3 | 0 | - |
 | [x] | `lightwell` (Lightwell) — Red Hat Lightwell | add-on-product | 4 | 3 | 5 | 1 | 2026 |
 | [x] | `openshift-ai` (OpenShift AI) — Red Hat OpenShift AI | add-on-product | 4 | 4 | 8 | 2 | 3.6 |
 | [x] | `lightspeed` (Lightspeed) — Red Hat OpenShift Lightspeed | add-on-product | 1 | 1 | 2 | 1 | 2.0 |
 | [x] | `quay` (Quay) — Red Hat Quay | add-on-product | 2 | 4 | 10 | 2 | 5.0 |
 | [x] | `tas` (RHTAS) — Red Hat Trusted Artifact Signer | add-on-product | 2 | 5 | 9 | 1 | 1.5 |
-| [x] | `trusted-libraries` (Trusted Libraries) — Red Hat Trusted Libraries | add-on-product | 1 | 1 | 1 | 1 | 2026 (Tech Preview) |
+| [x] | `trusted-libraries` (Trusted Libraries) — Red Hat Trusted Libraries | add-on-product | 1 | 1 | 1 | 1 | 1.0 |
 | [x] | `tpa` (RHTPA) — Red Hat Trusted Profile Analyzer | add-on-product | 2 | 6 | 15 | 1 | 3.2 |
 
 ---
@@ -236,7 +236,7 @@ Run the full deterministic verification suite after every change (this script in
 | [x] | sovereignty | `sovereign-governance-and-portability` | process | 0 | 0 | Explicit |
 | [x] | sovereignty | `sovereign-key-and-data-control` | platform | 4 | 1 | - |
 | [x] | sovereignty | `sovereign-telemetry-and-logging` | platform | 3 | 1 | - |
-| [x] | supply-chain | `automated-dependency-updates` | product | 4 | 1 | - |
+| [x] | supply-chain | `automated-dependency-updates` | product | 3 | 1 | - |
 | [x] | supply-chain | `golden-paths` | product | 2 | 1 | - |
 | [x] | supply-chain | `model-provenance` | hybrid | 2 | 1 | - |
 | [x] | supply-chain | `policy-gate-on-promotion` | hybrid | 2 | 1 | - |
@@ -308,7 +308,27 @@ Run the full deterministic verification suite after every change (this script in
 
 ---
 
-## 8. Live-Environment Verification Items (Explicitly Tracked — Never Faked)
+## 8. Upstream Evidence Grounding & `reviewed` Promotion Status
 
-- [ ] Rehearse the 32 walkthroughs and 41 hands-on labs on a live OpenShift 5.0 cluster and promote `rehearsed:` dates + `status: reviewed`
-- [ ] Re-verify `public.cyber.mil/stigs/downloads/` and `ncsc.gov.uk/collection/cyber-assessment-framework` in interactive browser when approving external domain navigation (verified canonical via web search; Docs 2.0 URLs verified HTTP 200 live in Chrome)
+- Cached upstream docs locked (`docs/upstream-sources.lock.yaml`): **69** official PDFs/guides
+- Verbatim upstream evidence bindings (`docs/evidence-map.yaml`): **97** features, **28** releases, **5** open compliance sources
+- Content promotion status: **542** `reviewed` / **52** `draft` (594 status-tracked YAML files)
+
+| Content Layer | `reviewed` | `draft` |
+| --- | ---: | ---: |
+| `content/capabilities/` | 91 | 0 |
+| `content/compliance/` | 18 | 16 |
+| `content/gaps/` | 18 | 0 |
+| `content/library/` | 101 | 0 |
+| `content/people/` | 15 | 0 |
+| `content/portfolio/` | 127 | 4 |
+| `content/proof/` | 0 | 32 |
+| `content/pulse/` | 15 | 0 |
+| `content/use-cases/` | 157 | 0 |
+
+---
+
+## 9. Live-Environment Verification Items (Explicitly Tracked — Never Faked)
+
+- [ ] Rehearse the 32 walkthroughs and 41 hands-on labs on a live OpenShift 5.0 cluster and record real `rehearsed:` dates
+- [ ] Re-verify `public.cyber.mil/stigs/downloads/` and `ncsc.gov.uk/collection/cyber-assessment-framework` in interactive browser when approving external domain navigation (Docs 2.0 URLs verified HTTP 200 live)

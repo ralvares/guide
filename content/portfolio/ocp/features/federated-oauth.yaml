@@ -1,11 +1,18 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Federated OAuth with OIDC/LDAP and IdP MFA
 summary: >-
-  Integrates cluster authentication with enterprise identity providers (OIDC and LDAP natively; SAML 2.0
-  brokered via OIDC or optional Keycloak) where MFA is enforced.
+  Integrates cluster authentication with enterprise identity providers via the built-in OAuth server (OIDC
+  and LDAP natively; SAML 2.0 via optional Red Hat build of Keycloak) or direct external OIDC authentication
+  bypassing the built-in OAuth server.
 stages:
   - platform
 maturity: ga
+support: >-
+  Direct external OIDC authentication supports only one external OIDC provider and removes the built-in
+  OAuth server, *.oauth.openshift.io, and *.user.openshift.io APIs. In OpenShift 5.0, advanced direct OIDC
+  fields (custom discovery URLs, CEL claim mapping and user validation rules) are GA for standalone and
+  HCP clusters; external claims sourcing and component-scoped auth proxy remain Technology Preview.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: ocp-5.0:authentication/understanding-identity-provider

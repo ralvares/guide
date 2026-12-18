@@ -4,8 +4,8 @@ answer: >-
   Two long-horizon threats already exist today: **harvest-now, decrypt-later** adversaries can record encrypted
   regulated traffic now and decrypt it years later when quantum hardware matures, and **shared or sovereign cloud
   mandates** increasingly scrutinize whether infrastructure operators can inspect sensitive workloads in memory.
-  Because OpenShift 4.22+ and 5.0 already enable hybrid post-quantum TLS 1.3 key exchange on non-FIPS clusters with
-  supporting peers at zero extra SKU, and included Confidential Containers with customer-hosted Trustee let you
+  Because OpenShift 5.0 enables hybrid post-quantum TLS 1.3 key encapsulation by default on non-FIPS clusters using
+  predefined TLS profiles with supporting peers at zero extra SKU, and included Confidential Containers with customer-hosted Trustee let you
   isolate crown-jewel workloads selectively (verifying your target CPU TEE support matrix), teams can reduce
   long-term exposure now without waiting for emergency regulatory deadlines.
 capabilities:
@@ -24,4 +24,5 @@ variants:
   - why prepare for harvest now decrypt later today
 difficulty: basic
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

@@ -5,4 +5,5 @@ statement: Cloud account posture checks for cloud IAM, object storage buckets an
 mitigation: Use Red Hat Advanced Cluster Management (RHACM) and Red Hat Advanced Cluster Security (RHACS) for multi-cluster Kubernetes posture while keeping CSPM for cloud account configuration.
 who_does_it: Cloud Security Posture Management (CSPM) platforms.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

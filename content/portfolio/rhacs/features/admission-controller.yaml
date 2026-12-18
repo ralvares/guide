@@ -1,11 +1,17 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Deploy-time admission controller enforcement
 summary: >-
-  Evaluates deploy-time policies (CVEs, signatures, registries, privileged settings) and blocks non-compliant
-  workloads when enforced.
+  Prevents creation of workloads violating enforced security policies, reusing existing scan results for
+  unchanged image digests in RHACS 5.0 and evaluating all container types including init containers by
+  default on build and deploy policies.
 stages:
   - deploy
 maturity: ga
+support: >-
+  RHACS 4.11 raised the default admission controller pod memory limit from 500 Mi to 1 Gi. In RHACS 5.0,
+  existing and new build/deploy policies evaluate init containers by default (opt-out configurable), which
+  may report new violations after upgrade. Legacy admissionControl.* parameters are deprecated.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: rhacs-5.0:operating/manage_security_policies/use-admission-controller-enforcement

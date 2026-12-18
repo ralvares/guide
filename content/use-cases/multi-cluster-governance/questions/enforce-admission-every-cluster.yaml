@@ -22,4 +22,5 @@ variants:
   - multi cluster opa gatekeeper acs admission
 difficulty: intermediate
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

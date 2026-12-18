@@ -15,4 +15,5 @@ sku:
   offerings:
     - Included with Red Hat OpenShift Container Platform
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

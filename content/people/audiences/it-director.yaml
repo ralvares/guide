@@ -9,4 +9,5 @@ speak_in: Total cost of ownership, operational simplicity, standardization acros
 avoid: Deep exploit mechanics, obscure compliance clauses without operational context.
 first_demo_minutes: 5
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

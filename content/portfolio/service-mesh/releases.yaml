@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../../../schemas/releases.schema.json
+product: service-mesh
+updated: "2026-12-18"
+releases:
+  - version: "3.5"
+    status: current
+    released: "2026-12"
+    headline: "GA ZTWIM/SPIRE workload identity integration (sidecar mode), GA ambient multi-cluster HBONE mTLS, gateway EDGE hardening profile, and 3.5.1 default PQC TLS & Kiali RBAC fixes."
+    summary: >
+      Red Hat OpenShift Service Mesh 3.5 (including 3.5.1, December 2026; supported on OpenShift
+      4.20+) graduates Zero Trust Workload Identity Manager (ZTWIM) SPIRE integration and
+      federation to GA (sidecar mode only), graduates ambient multi-primary multi-network HBONE
+      mTLS and IPv6 ambient mode to GA, adds the internet-facing gateway EDGE hardening profile,
+      offers default X25519MLKEM768 hybrid PQC TLS in 3.5.1 (excluding internal mesh mTLS and
+      unavailable in FIPS mode), and fixes Kiali Server namespace RBAC enforcement.
+    highlights:
+      - title: "GA ZTWIM / SPIRE Workload Identity & Federation (Sidecar Mode Only)"
+        kind: security
+        what_changed: >
+          Graduates OpenShift Service Mesh integration with Zero Trust Workload Identity Manager
+          (ZTWIM / SPIRE) and multi-cluster SPIRE federation to GA: Envoy sidecars and gateways
+          obtain X.509 SVIDs from the SPIRE Agent via SDS instead of the built-in Istio CA
+          (sidecar mode only; ClusterSPIFFEID registrations must exist before workload pods start
+          or pods wait indefinitely for an identity).
+        why_it_matters: >
+          Delivers cryptographic platform-attested workload identities and cross-cluster SPIFFE
+          federation for strict zero-trust architectures.
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_service_mesh/3.5
+      - title: "GA Ambient Multi-Cluster HBONE mTLS, Gateway EDGE Profile & 3.5.1 PQC TLS / Kiali RBAC"
+        kind: security
+        what_changed: >
+          Graduates ambient multi-primary multi-network HBONE mTLS and IPv6 ambient mode to GA,
+          adds the opt-in ProxyConfig.connectionSettings.profile EDGE hardening profile for
+          internet-facing gateways, enables default X25519MLKEM768 hybrid PQC key exchange in
+          3.5.1 for non-mesh TLS connections (excluded in FIPS mode and internal service-to-service
+          mesh mTLS), and enforces namespace RBAC (403 Forbidden) on Kiali Server endpoints.
+        why_it_matters: >
+          Hardens internet-facing Envoy gateways, closes Kiali cross-namespace information
+          disclosure, and enables sidecarless multi-cluster mTLS with PQC edge readiness.
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_service_mesh/3.5
+      - title: "External RHEL VM Mesh Integration & RHACM Fleet Service Mesh Console (Technology Preview)"
+        kind: tech-preview
+        what_changed: >
+          Previews adding external RHEL VMs (OpenShift Virtualization or standalone) into Service
+          Mesh via a Red Hat-built Istio proxy RPM, plus the Fleet Service Mesh Kiali perspective
+          for RHACM-managed clusters.
+        why_it_matters: >
+          Extends mesh mTLS and authorization visibility toward hybrid VM + container fleets while
+          keeping Technology Preview boundaries clear.
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_service_mesh/3.5
+    deprecations:
+      - item: "Dedicated Service Mesh must-gather image, cross-namespace Gateway merging & tracing flag"
+        impact: "The dedicated Service Mesh must-gather image and PILOT_SPAWN_UPSTREAM_SPAN_FOR_GATEWAY flag are removed in 3.5 (gateway tracing is always enabled); PILOT_ENABLE_STRICT_GATEWAY_MERGING defaults to true (blocking cross-namespace merging of Istio Gateways with managed Gateway API Gateways)."
+        replacement: "Use the default OpenShift Container Platform must-gather image; refactor cross-namespace gateways or set PILOT_ENABLE_STRICT_GATEWAY_MERGING=false"
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_openshift_service_mesh/3.5

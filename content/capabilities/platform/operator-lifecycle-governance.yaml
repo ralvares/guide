@@ -28,4 +28,5 @@ outcomes:
   effort: Native ClusterExtension CRs managed cleanly via Git-reviewed cluster manifests.
   money: Built into OpenShift 5.0 with zero extra licensing or external extension managers.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

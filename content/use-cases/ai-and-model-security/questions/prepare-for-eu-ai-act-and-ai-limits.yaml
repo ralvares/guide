@@ -29,4 +29,5 @@ variants:
   - what does OpenShift AI security not cover
 difficulty: basic
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

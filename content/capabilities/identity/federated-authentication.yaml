@@ -26,7 +26,8 @@ gaps:
 mitigates:
   - T1078
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 delivery_mode: platform
 solution_layers:
   process: Enforce MFA, disable shared admin logins and tie cluster roles to central HR-driven identity groups.

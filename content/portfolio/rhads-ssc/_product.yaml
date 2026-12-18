@@ -1,12 +1,12 @@
 # yaml-language-server: $schema=../../../schemas/product.schema.json
-name: Red Hat Advanced Developer Suite — Software Supply Chain (Konflux)
+name: Red Hat Advanced Developer Suite — Software Supply Chain
 short: RHADS-SSC
 summary: >-
-  Enterprise OpenShift software factory powered downstream by Konflux (evolving Red Hat Trusted Application
-  Pipeline 1.6+), delivering hermetic SLSA Level 3 builds, automated SBOMs, cryptographic signing, and Conforma
-  policy gates, with optional third-party Mend Renovate CI/CD dependency-update integration.
+  Enterprise OpenShift DevSecOps software supply chain framework (formerly Red Hat Trusted Application
+  Pipeline, renamed from 1.6 onward) that integrates Red Hat Developer Hub (optional in 1.9), Red Hat
+  Trusted Artifact Signer, Red Hat Trusted Profile Analyzer, Conforma, OpenShift Pipelines (Tekton, SLSA
+  Build L3; external CI providers SLSA Build L2), and OpenShift GitOps.
 upstream:
-  - Konflux
   - Tekton
   - Sigstore
   - Conforma
@@ -14,11 +14,12 @@ docs: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_
 sku:
   offerings:
     - Red Hat Advanced Developer Suite
-  notes: Unifies Konflux-based trusted software factory workflows with Red Hat Developer Hub, Trusted Artifact Signer, Trusted Profile Analyzer, and Conforma on OpenShift.
+  notes: Unifies trusted software supply chain workflows across Red Hat Developer Hub, Trusted Artifact Signer, Trusted Profile Analyzer, Conforma, OpenShift Pipelines, and OpenShift GitOps on OpenShift.
 links:
   - type: blog
     title: Red Hat Developer — Security & Supply Chain Articles
     url: https://developers.redhat.com/topics/security
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 tier: add-on-product

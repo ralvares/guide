@@ -7,6 +7,13 @@ summary: >-
 stages:
   - platform
 maturity: ga
+support: >-
+  NBDE with Tang servers (including Shamir's Secret Sharing across multiple Tang servers or combined
+  TPM+Tang) protects against both single-disk and entire-server theft without sending keys over the network
+  (TPM-only protects against single-disk theft, not entire-server theft). Key escrow-based disk encryption
+  is not supported; enabling disk encryption with TPM and PCR protection remains Technology Preview in
+  OpenShift 4.21, 4.22, and 5.0.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: ocp-5.0:security/network_bound_disk_encryption/nbde-about-disk-encryption-technology

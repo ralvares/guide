@@ -5,4 +5,5 @@ mitigation: Combine OpenShift disk encryption, etcd encryption, mTLS and Confide
   protection.
 who_does_it: Customer data security and DLP platforms.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

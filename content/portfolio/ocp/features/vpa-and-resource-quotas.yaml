@@ -9,11 +9,13 @@ stages:
   - runtime
   - platform
 maturity: ga
-since: '4.8'
 support: >-
-  ResourceQuotas and LimitRanges are built into core OpenShift as opt-in namespace or project-template controls
-  (not enforced by default on fresh namespaces); Vertical Pod Autoscaler (VPA) is an opt-in included operator
-  installed from OperatorHub.
+  ResourceQuotas and LimitRanges are built into core OpenShift as opt-in namespace or project-template
+  controls (admission-based quotas do not work in highly privileged default/system projects). VPA is an
+  opt-in included Operator supporting InPlaceOrRecreate updates (since 4.21) and pausing via deleting the
+  VerticalPodAutoscalerController CR (5.0). Cluster Resource Override requires container limits set via
+  LimitRange or Pod specs.
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/optimize-nodes_pods_vertical_autoscaler_about
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

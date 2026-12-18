@@ -13,7 +13,7 @@ minutes: 5
 environment:
   needs: >-
     OpenShift 4.22+ or 5.0 cluster with OpenShift Sandboxed Containers 1.14 (Kata RuntimeClass and GA Agent Sandbox
-    1.0) and optional Red Hat Connectivity Link 1.5 (GA MCP Gateway 1.0) for tool-call auth and rate limiting.
+    1.0) and optional Red Hat Connectivity Link 1.5 (GA MCP Gateway) for tool-call auth and rate limiting.
     OpenShell on OpenShift AI 3.6 is Technology Preview (standalone Helm requiring GA Agent Sandbox 1.0, OIDC, and
     PostgreSQL).
 steps:
@@ -59,7 +59,7 @@ proof: >-
   gateways that prompt injection cannot bypass.
 if_it_fails:
   - "RuntimeClass kata not found: confirm OpenShift Sandboxed Containers Operator and a KataConfig CR are installed on target worker nodes."
-  - "AuthPolicy or RateLimitPolicy resource type missing: explain that Red Hat Connectivity Link 1.5 is an optional add-on delivering GA MCP Gateway 1.0 for centralized tool authentication, rate limiting, and audit trails."
+  - "AuthPolicy or RateLimitPolicy resource type missing: explain that Red Hat Connectivity Link 1.5 is an optional add-on delivering GA MCP Gateway for centralized tool authentication, rate limiting, and audit trails."
 cleanup:
   - oc delete project lab-agent-demo --wait=false
 evidence: Kata RuntimeClass pod kernel output, default-deny egress NetworkPolicy drop verification, and Connectivity Link MCP AuthPolicy and RateLimitPolicy listings.

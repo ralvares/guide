@@ -4,6 +4,13 @@ summary: Applies automated platform (Kubernetes object) and node (MachineConfig)
 stages:
   - platform
 maturity: ga
+support: >-
+  Automated remediation is opt-in: the built-in default ScanSetting runs daily scans without applying or
+  updating remediations (use default-auto-apply or set spec.apply: true on individual
+  ComplianceRemediations). MachineConfig-backed remediations trigger node reboots across the target
+  MachineConfigPool; generic Platform Kubernetes object remediations (ConfigMap/Secret) are typically
+  applied manually by administrators.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: ocp-5.0:security/compliance_operator/co-scans/compliance-operator-remediation

@@ -3,4 +3,5 @@ name: Public Sector
 hint: Ministries, defense, national agencies, municipalities, sovereign clouds
 classification: Government bodies, national agencies, and defense contractors subject to NIS2, national assurance and sovereignty frameworks (such as BSI C5/IT-Grundschutz, SecNumCloud, and ENS), alongside DISA STIG.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

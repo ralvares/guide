@@ -10,4 +10,5 @@ nist_pivot:
   - AC-21
   - PM-17
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

@@ -20,7 +20,8 @@ outcomes:
 labs:
   - enforcing-tls-end-to-end
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 delivery_mode: platform
 solution_layers:
   process: >-

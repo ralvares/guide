@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: RHACS SPDX 2.3 SBOM scanning (Technology Preview)
+summary: >-
+  Scanner V4 APIs ingest SPDX version 2.3 Software Bill of Materials (SBOM) files to report component
+  vulnerabilities without requiring direct container image access, complementing image scanning in
+  air-gapped environments.
+stages:
+  - build
+  - evidence
+maturity: tech-preview
+since: "5.0"
+support: >-
+  Technology Preview in RHACS 5.0 (enabled by default via Scanner V4 APIs; not intended for production SLAs).
+docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0
+owner: ralvares
+status: reviewed
+reviewed: '2026-12-18'

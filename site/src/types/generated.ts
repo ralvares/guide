@@ -1510,6 +1510,15 @@ export interface BuiltFrameworkPage {
       text: string;
     }[];
   }[];
+  trust_tier?: 'tier1_source_verified' | 'tier2_external_reference';
+  trust_note?: string;
+  evidence?: {
+    subject?: string;
+    claim: string;
+    doc: string;
+    page?: number;
+    quote: string;
+  }[];
   /**
    * This interface was referenced by `BuiltFrameworkPage`'s JSON-Schema definition
    * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -1791,6 +1800,15 @@ export interface BuiltFrameworkPage {
           track: string;
           text: string;
         }[];
+      }[]
+    | 'tier1_source_verified'
+    | 'tier2_external_reference'
+    | {
+        subject?: string;
+        claim: string;
+        doc: string;
+        page?: number;
+        quote: string;
       }[]
     | undefined;
 }
@@ -4645,6 +4663,15 @@ export interface BuiltProductPage {
     }[];
     release_notes_url: string;
   }[];
+  trust_tier?: 'tier1_source_verified' | 'tier2_external_reference';
+  trust_note?: string;
+  evidence?: {
+    subject?: string;
+    claim: string;
+    doc: string;
+    page?: number;
+    quote: string;
+  }[];
   /**
    * This interface was referenced by `BuiltProductPage`'s JSON-Schema definition
    * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -4802,6 +4829,15 @@ export interface BuiltProductPage {
         }[];
         release_notes_url: string;
       }[]
+    | 'tier1_source_verified'
+    | 'tier2_external_reference'
+    | {
+        subject?: string;
+        claim: string;
+        doc: string;
+        page?: number;
+        quote: string;
+      }[]
     | undefined;
 }
 
@@ -4909,6 +4945,15 @@ export interface BuiltRegulationRegionPage {
     };
     in_force?: string;
     url: string;
+    trust_tier?: 'tier1_source_verified' | 'tier2_external_reference';
+    trust_note?: string;
+    evidence?: {
+      subject?: string;
+      claim: string;
+      doc: string;
+      page?: number;
+      quote: string;
+    }[];
     /**
      * This interface was referenced by `undefined`'s JSON-Schema definition
      * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -5002,6 +5047,15 @@ export interface BuiltRegulationRegionPage {
           dont_say_this: string[];
           evidence_artifacts: string[];
         }
+      | 'tier1_source_verified'
+      | 'tier2_external_reference'
+      | {
+          subject?: string;
+          claim: string;
+          doc: string;
+          page?: number;
+          quote: string;
+        }[]
       | undefined;
   }[];
 }

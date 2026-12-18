@@ -5,7 +5,16 @@ stages:
   - build
 maturity: ga
 since: "2026"
-support: Generally available since May 2026; Red Hat Advanced Cluster Security (RHACS) 5.0 resolves the temporary RHACS 4.11 VEX vulnerability-reporting suspension for Red Hat Hardened Images.
+support: >-
+  Generally available via the no-subscription catalog at images.redhat.com. Runtime images are distroless
+  (non-root default, no shell or package manager) paired with -builder tags (dnf + bash) for multi-stage
+  builds; choose Red Hat Universal Base Image (UBI) instead when interactive shell debugging or dynamic
+  runtime package installs are required. Do not use :latest in production; pin immutable sha256-<checksum>
+  digests. FIPS variants (-fips / -fips-builder) are available for select images, but not all images have
+  a FIPS variant. Note: RHACS 4.11 suspended vulnerability reporting for Red Hat Hardened Images (Project
+  Hummingbird) as of July 15, 2026 due to an upstream VEX feed data gap; verify current RHACS VEX coverage
+  against Red Hat Security Data and the Hardened Images CVE Reporting tab.
 docs: https://images.redhat.com/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

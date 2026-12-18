@@ -16,5 +16,6 @@ sku:
     - Included with Red Hat OpenShift Container Platform
   notes: Delivered via the OpenShift Sandboxed Containers Operator.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 tier: included-operator

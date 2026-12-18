@@ -5,41 +5,49 @@ releases:
   - version: "3.2"
     status: current
     released: "2026"
-    headline: "Built-in Post-Quantum Cryptography (PQC) supply-chain assessment, CycloneDX 1.7 SBOMs, Entra ID OIDC, and Lightwell Pulp manifest ingestion."
+    headline: "Built-in Post-Quantum Cryptography (PQC) CBOM assessment, CycloneDX 1.7 SBOMs, OpenShift 5.0 CCO/TLS 1.3, Exploit Intelligence Operator OIDC, and HTTP Pulp ingestion."
     summary: >
       Red Hat Trusted Profile Analyzer (RHTPA) 3.2 turns SBOM and VEX management into a forward-looking
-      European compliance engine: it adds a built-in Post-Quantum Cryptography (PQC) assessment view,
-      supports CycloneDX v1.7 SBOMs, integrates natively with enterprise OIDC/Entra ID, and ingests
-      advisories directly from HTTP Pulp repositories (including Red Hat Lightwell).
+      compliance engine on OpenShift 5.0: it adds Post-Quantum Cryptography (PQC) assessment for
+      CycloneDX 1.6/1.7 CBOMs (aligned to NIST FIPS 203/204/205 and NIST IR 8547), adds OpenShift 5.0
+      CCO short-lived credentials and TLS 1.3, expands enterprise OIDC on the Exploit Intelligence
+      Operator, and ingests advisories from HTTP Pulp repositories (including Red Hat Lightwell).
     highlights:
-      - title: "Post-Quantum Cryptography (PQC) Supply-Chain Assessment"
+      - title: "Post-Quantum Cryptography (PQC) CBOM Supply-Chain Assessment"
         kind: new
         what_changed: >
-          Adds a dedicated PQC assessment capability on the Cryptography page to evaluate
-          cryptographic algorithms discovered across ingested SBOMs against post-quantum readiness
-          policies.
+          Adds PQC assessment for ingested CycloneDX 1.6 and 1.7 SBOMs containing Cryptographic
+          Bills of Materials (CBOMs), aligning PQC-safe algorithm lists with NIST FIPS 203/204/205
+          (ML-KEM, ML-DSA, SLH-DSA) and importing NIST IR 8547 CSV/JSON remediation mappings.
         why_it_matters: >
-          European banks and governments now face formal PQC inventory deadlines — RHTPA lets them
-          spot weak legacy algorithms across their software supply chain automatically.
+          Banks and governments face formal PQC inventory deadlines — RHTPA lets teams identify
+          quantum-vulnerable algorithms automatically when CBOM-enriched SBOMs are ingested.
         source: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/whats_new-release_notes_for_red_hat_trusted_profile_analyzer
-      - title: "CycloneDX v1.7 SBOM & HTTP Pulp Manifest Ingestion"
+      - title: "CycloneDX v1.7 SBOM, HTTP Pulp Importer & OpenShift 5.0 CCO / TLS 1.3"
         kind: enhanced
         what_changed: >
-          Adds CycloneDX SBOM v1.7 support and an HTTP Pulp importer using `PULP_MANIFEST` discovery
-          to automatically pull SBOMs and advisories (including Red Hat Lightwell remediated
-          advisories).
+          Adds CycloneDX v1.7 schema support (note: Exploit Intelligence supports CycloneDX 1.7 via
+          API only and does not support direct CycloneDX 1.7 upload in its UI), an HTTP Pulp
+          importer using PULP_MANIFEST discovery for SBOMs and advisories (including Lightwell), and
+          OpenShift 5.0 support with Cloud Credential Operator (CCO) short-lived credentials and
+          configurable TLS 1.3.
         why_it_matters: >
-          Directly streamlines EU Cyber Resilience Act (CRA) SBOM + VEX reporting pipelines across
-          internal builds and Red Hat Trusted Libraries (Technology Preview).
+          Streamlines EU Cyber Resilience Act (CRA) SBOM + VEX reporting across internal builds and
+          curated packages while removing static cloud keys on OpenShift 5.0.
         source: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/whats_new-release_notes_for_red_hat_trusted_profile_analyzer
-      - title: "Enterprise OIDC & Microsoft Entra ID OAuth 2.0 Integration"
+      - title: "Exploit Intelligence Operator OIDC & Unified Quay/Pulp Importer Credentials"
         kind: security
         what_changed: >
-          Supports Keycloak, Microsoft Entra ID, and AWS Cognito for user login, enables OAuth 2.0
-          client-credentials callbacks for the Exploit Intelligence Operator, and unifies Basic,
-          Bearer, and API-key credential resolution with external secrets for Quay imports.
+          Enables Keycloak, Microsoft Entra ID, and AWS Cognito OIDC login plus Entra ID OAuth 2.0
+          client-credentials callbacks on the Exploit Intelligence Operator, and unifies Basic,
+          Bearer, and API-key credential resolution with external secrets for both Quay and HTTP
+          Pulp importers.
         why_it_matters: >
-          Eliminates long-lived static service tokens when connecting RHTPA to enterprise identity
-          providers and private Quay registries.
+          Eliminates long-lived static service tokens when connecting Exploit Intelligence to
+          enterprise identity providers and connecting importers to private Quay and Pulp feeds.
         source: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/whats_new-release_notes_for_red_hat_trusted_profile_analyzer
+    deprecations:
+      - item: "Known issues: Exploit Intelligence CycloneDX 1.7 UI upload & NIM 503 failure"
+        impact: "In RHTPA 3.2, Exploit Intelligence rejects direct CycloneDX 1.7 uploads in the UI (API-only via RHTPA, no workaround), and scans fail with HTTP 422 when the configured NIM embedding service is unavailable (HTTP 503)."
+        replacement: "Route CycloneDX 1.7 SBOM ingestion through RHTPA and ensure the configured NIM embedding service is reachable before scanning."
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2/whats_new-release_notes_for_red_hat_trusted_profile_analyzer

@@ -13,4 +13,5 @@ capabilities:
   - declarative-rebuild
   - vulnerability-evidence
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

@@ -26,4 +26,5 @@ variants:
   - why boards care about cloud exit and ddil resilience
 difficulty: basic
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

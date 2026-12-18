@@ -8,12 +8,13 @@ stages:
   - at-rest
   - deploy
 maturity: ga
-since: '2.25'
 support: >-
-  Model Registry is a metadata catalog and does not automatically sign models or block unvetted pulls on its
-  own; pair it with CI cryptographic signing (such as Red Hat Trusted Artifact Signer / Sigstore) and OpenShift
-  allowedRegistries plus opt-in ClusterImagePolicy enforcement to block unsigned or unapproved ModelCar
-  artifacts.
+  Model Registry API v1beta1 is latest (v1alpha1 has been deprecated since OpenShift AI 2.24; in OpenShift
+  AI 3.6 DataScienceCluster v3, Model Registry is consolidated under spec.components.aiHub). Cryptographic
+  artifact signing and verification via the Model Registry Python client API is a Technology Preview
+  feature (serving-time verification is not GA in 3.6); pair with CI signing (such as RHTAS/Sigstore) and
+  OpenShift allowedRegistries / opt-in ClusterImagePolicy to enforce cluster-level pull gates.
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

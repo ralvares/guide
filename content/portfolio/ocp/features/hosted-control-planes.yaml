@@ -6,10 +6,13 @@ summary: >-
 stages:
   - platform
 maturity: ga
-since: '4.14'
 support: >-
-  Opt-in architecture delivered via the multicluster engine for Kubernetes (MCE) operator (included with OpenShift
-  Container Platform subscriptions at no extra cost, or bundled with Red Hat Advanced Cluster Management (RHACM)) on a management cluster.
+  Opt-in architecture delivered via the HyperShift Operator (enabled through multicluster engine Operator
+  5.0 on OCP 5.0). Self-managed HCP on Microsoft Azure is GA in 5.0 and HCP on OpenShift Virtualization on
+  IBM Z is GA (since 4.22); mixed RHEL 9/10 compute NodePools are supported in 5.0. HCP on RHOSP,
+  non-bare-metal agent machines, etcd snapshot backup/restore, and OADP restore to a new management cluster
+  remain Technology Preview.
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/discover-hosted_control_planes_overview
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

@@ -7,6 +7,12 @@ stages:
   - platform
   - evidence
 maturity: ga
+support: >-
+  Uses the Default audit profile (metadata only without request bodies) out of the box via APIServer
+  spec.audit.profile (Default, WriteRequestBodies, AllRequestBodies, None). Even under WriteRequestBodies
+  or AllRequestBodies, sensitive resources (Secret, Route, OAuthClient) and OpenShift OAuth server events
+  are logged at metadata level only.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: ocp-5.0:security/audit-log-policy-config

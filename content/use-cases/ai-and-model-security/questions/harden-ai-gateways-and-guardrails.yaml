@@ -9,14 +9,14 @@ answer: >-
   Tokens (see Identity & Access for SPIFFE and Zero Trust Workload Identity Manager (ZTWIM) workload attestation)
   for workload authentication (see the
   autonomous AI agent sandboxing question for Kata micro-VMs and OpenShell). Harden training jobs
-  explicitly (note Kubeflow Training Operator is removed in OpenShift AI 3.6 and replaced by Kubeflow Trainer)
+  explicitly (note Kubeflow Training Operator is removed from DataScienceCluster v3 in OpenShift AI 3.6 — retained in DSC v2 for compatibility — and replaced by Kubeflow Trainer for new jobs)
   by isolating training namespaces with least-privilege ServiceAccount RoleBindings (never `cluster-admin`),
   mounting training datasets read-only where possible, and scheduling untrusted runs onto dedicated GPU node
   pools (see the GPU multi-tenancy question for dedicated GPU node pools and Hosted Control Planes). Layer optional OpenShift AI 3.6 NVIDIA NeMo Guardrails (GA via the TrustyAI Operator, with bidirectional
   MaaS gateway enforcement GA in 3.6; monitor Red Hat Connectivity Link (RHCL) `MissingDependency` status conditions because missing gateway
   dependencies can fail open; FMS Guardrails Orchestrator and Llama Stack Operator in DataScienceCluster v3 are also removed in
   3.6, with Llama Stack replaced by GA Open GenAI Stack (OGX)) for inline prompt/response checks and optional Red Hat Connectivity
-  Link 1.5 (Kuadrant) MCP Gateway 1.0 (GA; OpenShift AI 3.6 spec.gateway / AI Hub MCP Catalog integration
+  Link 1.5 (Kuadrant) MCP Gateway (GA; OpenShift AI 3.6 spec.gateway / AI Hub MCP Catalog integration
   remains Tech Preview) for gateway auth, tool-call guardrails, and rate limiting -- see the Identity & Access
   and Threat Detection & Forensics tracks for human OIDC federation and cluster runtime anomaly detection.
 capabilities:
@@ -38,4 +38,5 @@ variants:
   - defense in depth for llm infrastructure
 difficulty: advanced
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

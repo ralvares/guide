@@ -107,7 +107,8 @@ objections:
       independently of Red Hat Advanced Cluster Security (RHACS) or Red Hat Advanced Cluster Management (RHACM). Keep your existing container vulnerability scanner for image CVEs while
       using Compliance Operator for scheduled Kubernetes and Red Hat Enterprise Linux CoreOS (RHCOS) node benchmark evidence.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 question_order:
   - continuous-or-snapshot
   - what-is-continuous-compliance

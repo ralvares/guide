@@ -17,5 +17,6 @@ sku:
     - Red Hat Advanced Cluster Management for Kubernetes
     - Red Hat OpenShift Platform Plus
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 tier: add-on-product

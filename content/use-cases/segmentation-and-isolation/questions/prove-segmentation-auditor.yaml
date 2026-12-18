@@ -7,8 +7,9 @@ answer: >-
   scheduled) runs CIS checks verifying that namespaces have a `NetworkPolicy`
   present, the included Network Observability Operator (once installed and
   configured with Loki flow retention or Kafka/IPFIX/OpenTelemetry flow exporters (alongside Prometheus metrics)
-  and PacketDrop plus NetworkEvents eBPF features enabled with privileged eBPF agents) records
-  kernel packet drops and OVN-Kubernetes NetworkPolicy allow/deny events, and
+  and GA PacketDrop enabled with privileged eBPF agents; note OVN-Kubernetes NetworkEvents
+  allow/deny policy-event tracking is Technology Preview only via OVNObservability / TechPreviewNoUpgrade) records
+  kernel packet drops and flow telemetry, and
   optional Red Hat Advanced Cluster Security (RHACS)
   maps live observed-vs-allowed traffic across clusters. Honest limit:
   Compliance Operator CIS checks verify policy presence and do not replace
@@ -28,4 +29,5 @@ variants:
   - network policy audit evidence
 difficulty: basic
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

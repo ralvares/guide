@@ -123,7 +123,8 @@ objections:
     reply: No — the File Integrity Operator (AIDE-based) and Security Profiles
       Operator are both included with OpenShift at no extra SKU.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 question_order:
   - how-host-os-protected
   - why-immutable-hardened-platform-matters

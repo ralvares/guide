@@ -1,14 +1,20 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Red Hat build of Agent Sandbox (Kata micro-VM isolation for AI agents)
 summary: >-
-  Runs autonomous AI agent workloads and untrusted code execution inside dedicated Kata micro-VM sandboxes
-  with Kubernetes-native lifecycle APIs, AWS STS / GCP WIF support, and Hosted Control Planes support (GA in
-  OpenShift Sandboxed Containers 1.14).
+  Runs autonomous AI agent workloads and untrusted code execution inside ephemeral Kata or kata-remote
+  micro-VM sandboxes via Sandbox, SandboxTemplate (with managed default NetworkPolicy permitting ingress
+  only from the sandbox router), SandboxWarmPool, and SandboxClaim CRDs.
 stages:
   - runtime
   - platform
 maturity: ga
-since: "1.14"
+since: "1.0"
+support: >-
+  Red Hat build of Agent Sandbox 1.0 (GA, replacing 0.9 Technology Preview) ships under the OpenShift
+  Sandboxed Containers umbrella as a separate opt-in Operator on its own independent version line, enabled
+  via the agentSandbox=true feature gate (disabled by default). Persistent volumes are not supported with
+  the kata-remote (cloud peer pods) runtime class.
 docs: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/1.14/whats_new-osc_1_14_release_notes
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

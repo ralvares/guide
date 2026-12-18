@@ -1,12 +1,17 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Effective RBAC privilege analysis
+name: RBAC and security configuration visibility
 summary: >-
-  Inspects users, groups and service accounts with their effective permissions and flags privileged service
-  accounts or automounted tokens.
+  Surfaces Kubernetes RBAC and Secrets configuration context via APIs and integrated risk and policy
+  management workflows.
 stages:
   - runtime
   - deploy
 maturity: ga
+support: >-
+  The standalone Configuration Management Dashboard and all of its sub-menus are deprecated in RHACS 4.10,
+  4.11, and 5.0 and planned for removal in a future release; API access for Secrets and Kubernetes RBAC
+  remains available as configuration data integrates into risk and policy workflows.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: rhacs-5.0:operating/review-cluster-configuration

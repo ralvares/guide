@@ -16,4 +16,5 @@ see_also:
   - encryption-states
   - rpo-rto
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

@@ -551,4 +551,13 @@ export const strings = {
       platform: 'Platform (check nodes & runtime)',
     },
   },
+  provenance: {
+    tier1Label: 'Tier 1 · Verbatim-verified against official docs',
+    tier2Label: 'Tier 2 · External reference (official PDF not cached locally)',
+    tier3Unrehearsed: 'Tier 3 · Syntax-checked only (unrehearsed on live cluster)',
+    tier3RehearsedPrefix: 'Rehearsed on live cluster',
+    claimsUnit: 'claims',
+    showQuotes: 'Inspect verified upstream claims & verbatim quotes',
+    hideQuotes: 'Hide verified upstream claims',
+  },
 } as const;

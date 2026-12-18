@@ -1,10 +1,17 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Developer Hub security golden-path templates
-summary: Provides self-service software templates with scanning, signing and policy gates wired into developer pipelines
-  by default.
+summary: >-
+  Enables platform teams to author self-service golden-path Software Templates and enable dynamic security
+  plugins that wire scanning, signing, and policy gates into developer pipelines consistently.
 stages:
   - source
 maturity: ga
+support: >-
+  Red Hat Developer Hub 2.1 (Backstage 1.54.9, RHEL 10 images) ships the RBAC plugin disabled by default
+  (administrators must enable RBAC and declare policy admins) and requires installing authentication
+  providers as dynamic plugins rather than statically bundled defaults. Default NetworkPolicies are
+  created by the Operator/Helm chart; PostgreSQL 14 support is removed (PostgreSQL 15-18 supported).
 docs: https://docs.redhat.com/en/documentation/red_hat_developer_hub/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

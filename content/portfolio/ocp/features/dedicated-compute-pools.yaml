@@ -7,6 +7,12 @@ summary: >-
 stages:
   - platform
 maturity: ga
+support: >-
+  Custom MachineConfigPools (MCPs) inherit worker-pool MachineConfigs (changes to the worker pool also
+  affect custom pools, while matching files/units override). Infrastructure nodes should retain the dual
+  infra,worker label alongside taints and tolerations; supported infra-only nodes do not count toward
+  worker subscriptions.
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

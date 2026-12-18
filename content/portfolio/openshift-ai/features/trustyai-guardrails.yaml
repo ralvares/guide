@@ -8,16 +8,19 @@ stages:
   - runtime
   - evidence
 maturity: ga
-since: "3.4"
 support: >-
-  NVIDIA NeMo Guardrails (managed via the TrustyAI Operator, GA since OpenShift AI 3.4, with MaaS bidirectional
-  gateway enforcement GA in 3.6) is the sole supported guardrailing solution — FMS Guardrails Orchestrator and
-  Llama Stack Operator are removed in OpenShift AI 3.6 (Llama Stack Operator replaced by GA Open GenAI Stack
-  (OGX)). OpenShift AI spec.gateway and AI Hub MCP Catalog integrations remain Technology Preview in
-  3.6. Guardrails provide probabilistic defense-in-depth (not 100% prompt-injection immunity; pair with
-  least-privilege RAG/agent permissions and red-teaming), and teams enabling MaaS bidirectional enforcement
-  must monitor Red Hat Connectivity Link (RHCL) MissingDependency status conditions because missing gateway
-  dependencies can fail open.
+  NVIDIA NeMo Guardrails (managed via the TrustyAI Operator, with fail-closed MaaS bidirectional gateway
+  enforcement GA in 3.6 and preconfigured CPU-only/disconnected profiles) is the sole supported guardrailing
+  solution — FMS Guardrails Orchestrator and NemoGuardrails.spec.MCPGatewayConfig are removed in OpenShift
+  AI 3.6 (and Llama Stack Operator is removed from DSC v3, superseded by OGX GA since 3.5). OpenShift AI
+  spec.gateway and AI Hub MCP Catalog remain Technology Preview in 3.6. Note key 3.6 operational limits:
+  spec.exposeRoute defaults to true; streaming inference (stream: true) is rejected when output guardrails
+  are attached; attaching an AIGuardrail breaks ExternalModel requests in the same tenant;
+  TokenRateLimitPolicy is not enforced on /v1/messages or /v1/responses; and on RHCL 1.4.3/1.5.0, if the
+  RHCL operator starts before Authorino/Limitador CRDs or the Gateway API provider exist, Kuadrant reports
+  Ready=False (MissingDependency) and AuthPolicy/RateLimitPolicy fail open until the RHCL operator pod is
+  restarted. Guardrails provide probabilistic defense-in-depth (not 100% prompt-injection immunity).
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

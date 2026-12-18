@@ -1,0 +1,558 @@
+# Official Upstream Documentation Manifest (PDF-First Local Reference Cache)
+#
+# Purpose:
+#   Defines the exact official Red Hat PDFs (and static CloudFront release-notes
+#   HTML where Red Hat does not publish a standalone PDF) + public regulatory PDFs
+#   converted once into clean local Markdown under `.docs-cache/` (gitignored).
+#
+# Usage:
+#   npm run docs:sync                 # Fetch & convert ONLY missing cached guides
+#   npm run docs:sync -- --product rhacs
+#   npm run docs:sync -- --force      # Re-download & refresh all cached guides
+#   npm run docs:check                # Zero-network verification against lockfile
+
+portfolio:
+  # ---------------------------------------------------------------------------
+  # Core Platform & Included OpenShift Operators
+  # ---------------------------------------------------------------------------
+  - id: ocp
+    name: Red Hat OpenShift Container Platform
+    guides:
+      - guide: whats-new
+        version: "5.0"
+        title: "OpenShift Container Platform 5.0 — What's new"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/openshift_container_platform/5.0/pdfs/ocp-whats-new-5-0-pdf.pdf
+      - guide: secure
+        version: "5.0"
+        title: "OpenShift Container Platform 5.0 — Secure"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/openshift_container_platform/5.0/pdfs/ocp-secure-5-0-pdf.pdf
+      - guide: networking
+        version: "5.0"
+        title: "OpenShift Container Platform 5.0 — Networking"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/openshift_container_platform/5.0/pdfs/ocp-networking-5-0-pdf.pdf
+      - guide: disconnected-environments
+        version: "5.0"
+        title: "OpenShift Container Platform 5.0 — Disconnected environments"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/openshift_container_platform/5.0/pdfs/ocp-disconnected-environments-5-0-pdf.pdf
+      - guide: administer
+        version: "5.0"
+        title: "OpenShift Container Platform 5.0 — Administer (OADP, backup, quotas)"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/openshift_container_platform/5.0/pdfs/ocp-administer-5-0-pdf.pdf
+      - guide: whats-new
+        version: "4.22"
+        title: "OpenShift Container Platform 4.22 — What's new"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/openshift_container_platform/4.22/pdfs/ocp-whats-new-4-22-pdf.pdf
+      - guide: whats-new
+        version: "4.21"
+        title: "OpenShift Container Platform 4.21 — What's new"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/openshift_container_platform/4.21/pdfs/ocp-whats-new-4-21-pdf.pdf
+
+  # Included OpenShift Operators documented inside the OpenShift 5.0 official PDFs
+  - id: cert-manager
+    name: cert-manager Operator for Red Hat OpenShift
+    inherits_from: ocp
+    notes: Documented inside OpenShift Container Platform 5.0 Secure & What's new PDFs.
+  - id: compliance-operator
+    name: Compliance Operator for Red Hat OpenShift
+    inherits_from: ocp
+    notes: Documented inside OpenShift Container Platform 5.0 Secure & What's new PDFs.
+  - id: external-secrets
+    name: External Secrets Operator for Red Hat OpenShift
+    inherits_from: ocp
+    notes: Documented inside OpenShift Container Platform 5.0 Secure & What's new PDFs.
+  - id: file-integrity-operator
+    name: File Integrity Operator
+    inherits_from: ocp
+    notes: Documented inside OpenShift Container Platform 5.0 Secure & What's new PDFs.
+  - id: netobserv
+    name: Network Observability Operator
+    inherits_from: ocp
+    notes: Documented inside OpenShift Container Platform 5.0 Networking & What's new PDFs.
+  - id: oadp
+    name: OpenShift API for Data Protection
+    inherits_from: ocp
+    notes: Documented inside OpenShift Container Platform 5.0 Administer & What's new PDFs.
+  - id: openshift-virtualization
+    name: Red Hat OpenShift Virtualization
+    inherits_from: ocp
+    notes: Documented inside OpenShift Container Platform 5.0 Secure, Administer & What's new PDFs.
+  - id: secrets-store-csi
+    name: Secrets Store CSI Driver Operator
+    inherits_from: ocp
+    notes: Documented inside OpenShift Container Platform 5.0 Secure & What's new PDFs.
+  - id: security-profiles-operator
+    name: Security Profiles Operator
+    inherits_from: ocp
+    notes: Documented inside OpenShift Container Platform 5.0 Secure & What's new PDFs.
+  - id: ztwim
+    name: Zero Trust Workload Identity Manager
+    inherits_from: ocp
+    notes: Documented inside OpenShift Container Platform 5.0 Secure & What's new PDFs.
+
+  # ---------------------------------------------------------------------------
+  # Security, Fleet Governance & Registry Add-ons
+  # ---------------------------------------------------------------------------
+  - id: rhacs
+    name: Red Hat Advanced Cluster Security for Kubernetes
+    guides:
+      - guide: discover
+        version: "5.0"
+        title: "RHACS 5.0 — Discover"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/pdfs/rhacs-discover-5-0-pdf.pdf
+      - guide: secure
+        version: "5.0"
+        title: "RHACS 5.0 — Secure"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/pdfs/rhacs-secure-5-0-pdf.pdf
+      - guide: observe
+        version: "5.0"
+        title: "RHACS 5.0 — Observe"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/pdfs/rhacs-observe-5-0-pdf.pdf
+      - guide: configure
+        version: "5.0"
+        title: "RHACS 5.0 — Configure (Offline Mode, Integrations, Policies)"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/pdfs/rhacs-configure-5-0-pdf.pdf
+      - guide: whats-new-overview
+        version: "5.0"
+        title: "RHACS 5.0 — Overview of RHACS 5.0"
+        format: cloudfront_html
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-overview_of_rhacs_5_0.html
+      - guide: whats-new-features
+        version: "5.0"
+        title: "RHACS 5.0 — New features and enhancements"
+        format: cloudfront_html
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-new_features_and_enhancements.html
+      - guide: whats-new-tech-preview
+        version: "5.0"
+        title: "RHACS 5.0 — Technology preview features"
+        format: cloudfront_html
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-technology_preview_features.html
+      - guide: whats-new-deprecated-removed
+        version: "5.0"
+        title: "RHACS 5.0 — Deprecated and removed features"
+        format: cloudfront_html
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-deprecated_and_removed_features.html
+      - guide: whats-new-notable-changes
+        version: "5.0"
+        title: "RHACS 5.0 — Notable technical changes"
+        format: cloudfront_html
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-notable_technical_changes.html
+      - guide: whats-new-patch-releases
+        version: "5.0"
+        title: "RHACS 5.0 — Patch releases"
+        format: cloudfront_html
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-patch_releases.html
+      - guide: release-notes
+        version: "4.11"
+        title: "RHACS 4.11 — Release Notes"
+        format: pdf
+        url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/pdf/release_notes/Red_Hat_Advanced_Cluster_Security_for_Kubernetes-4.11-Release_Notes-en-US.pdf
+
+  - id: acm
+    name: Red Hat Advanced Cluster Management for Kubernetes
+    guides:
+      - guide: whats-new
+        version: "5.0"
+        title: "RHACM 5.0 — What's new"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/pdfs/rhacm-whats-new-5-0-pdf.pdf
+      - guide: secure
+        version: "5.0"
+        title: "RHACM 5.0 — Secure"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/pdfs/rhacm-secure-5-0-pdf.pdf
+      - guide: whats-new
+        version: "2.17"
+        title: "RHACM 2.17 — What's new"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.17/pdfs/rhacm-whats-new-2-17-pdf.pdf
+
+  - id: quay
+    name: Red Hat Quay
+    guides:
+      - guide: whats-new
+        version: "5.0"
+        title: "Red Hat Quay 5.0 — What's new"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_quay/5.0/pdfs/quay-whats-new-5-0-pdf.pdf
+      - guide: secure
+        version: "5.0"
+        title: "Red Hat Quay 5.0 — Secure"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_quay/5.0/pdfs/quay-secure-5-0-pdf.pdf
+      - guide: release-notes
+        version: "3.16"
+        title: "Red Hat Quay 3.16 — Release Notes"
+        format: pdf
+        url: https://docs.redhat.com/en/documentation/red_hat_quay/3.16/pdf/red_hat_quay_release_notes/Red_Hat_Quay-3.16-Red_Hat_Quay_release_notes-en-US.pdf
+
+  # ---------------------------------------------------------------------------
+  # AI, Confidential Computing, Connectivity & Mesh
+  # ---------------------------------------------------------------------------
+  - id: openshift-ai
+    name: Red Hat OpenShift AI
+    guides:
+      - guide: whats-new
+        version: "3.6"
+        title: "Red Hat OpenShift AI 3.6 — What's new"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_openshift_ai/3.6/pdfs/rhoai-whats-new-3-6-pdf.pdf
+      - guide: secure
+        version: "3.6"
+        title: "Red Hat OpenShift AI 3.6 — Secure"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_openshift_ai/3.6/pdfs/rhoai-secure-3-6-pdf.pdf
+      - guide: release-notes
+        version: "3.5"
+        title: "Red Hat OpenShift AI 3.5 — Release Notes"
+        format: pdf
+        url: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.5/pdf/release_notes/Red_Hat_OpenShift_AI-3.5-Release_notes-en-US.pdf
+
+  - id: lightspeed
+    name: Red Hat OpenShift Lightspeed
+    guides:
+      - guide: whats-new
+        version: "2.0"
+        title: "Red Hat OpenShift Lightspeed 2.0 — What's new"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_openshift_lightspeed/2.0/pdfs/ols-whats-new-2-0-pdf.pdf
+      - guide: secure
+        version: "2.0"
+        title: "Red Hat OpenShift Lightspeed 2.0 — Secure"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_openshift_lightspeed/2.0/pdfs/ols-secure-2-0-pdf.pdf
+
+  - id: sandboxed-containers
+    name: OpenShift Sandboxed Containers
+    guides:
+      - guide: whats-new
+        version: "1.14"
+        title: "OpenShift Sandboxed Containers 1.14 — What's new"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/openshift_sandboxed_containers/1.14/pdfs/osc-whats-new-1-14-pdf.pdf
+      - guide: secure
+        version: "1.14"
+        title: "OpenShift Sandboxed Containers 1.14 — Secure (Confidential Containers & Trustee)"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/openshift_sandboxed_containers/1.14/pdfs/osc-secure-1-14-pdf.pdf
+      - guide: discover
+        version: "1.14"
+        title: "OpenShift Sandboxed Containers 1.14 — Discover"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/openshift_sandboxed_containers/1.14/pdfs/osc-discover-1-14-pdf.pdf
+
+  - id: trustee
+    name: Red Hat build of Trustee
+    inherits_from: sandboxed-containers
+    notes: Documented inside OpenShift Sandboxed Containers 1.14 What's new, Discover & Secure PDFs.
+
+  - id: connectivity-link
+    name: Red Hat Connectivity Link (Kuadrant)
+    guides:
+      - guide: whats-new-features
+        version: "1.5"
+        title: "Red Hat Connectivity Link 1.5 — New features"
+        format: cloudfront_html
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_connectivity_link/1.5/whats_new-ref_relnotes_new_features.html
+      - guide: whats-new-tech-preview
+        version: "1.5"
+        title: "Red Hat Connectivity Link 1.5 — Technology Preview features"
+        format: cloudfront_html
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_connectivity_link/1.5/whats_new-ref_relnotes_tech_preview.html
+      - guide: whats-new-dev-preview
+        version: "1.5"
+        title: "Red Hat Connectivity Link 1.5 — Developer Preview features"
+        format: cloudfront_html
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_connectivity_link/1.5/whats_new-ref_relnotes_dev_preview.html
+      - guide: whats-new-1-5-1
+        version: "1.5"
+        title: "Red Hat Connectivity Link 1.5.1 — Bug fixes and security update"
+        format: cloudfront_html
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_connectivity_link/1.5/whats_new-connectivity_link_1_5_1_bug_fixes_and_security_update.html
+
+  - id: service-mesh
+    name: Red Hat OpenShift Service Mesh
+    guides:
+      - guide: whats-new
+        version: "3.5"
+        title: "Red Hat OpenShift Service Mesh 3.5 — What's new"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_openshift_service_mesh/3.5/pdfs/ossm-whats-new-3-5-pdf.pdf
+      - guide: secure
+        version: "3.5"
+        title: "Red Hat OpenShift Service Mesh 3.5 — Secure"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_openshift_service_mesh/3.5/pdfs/ossm-secure-3-5-pdf.pdf
+
+  # ---------------------------------------------------------------------------
+  # Software Supply Chain, GitOps, Pipelines, Developer Hub & Images
+  # ---------------------------------------------------------------------------
+  - id: tas
+    name: Red Hat Trusted Artifact Signer
+    guides:
+      - guide: whats-new
+        version: "1.5"
+        title: "Red Hat Trusted Artifact Signer 1.5 — What's new"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_trusted_artifact_signer/1.5/pdfs/rhtas-whats-new-1-5-pdf.pdf
+      - guide: secure
+        version: "1.5"
+        title: "Red Hat Trusted Artifact Signer 1.5 — Secure"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_trusted_artifact_signer/1.5/pdfs/rhtas-secure-1-5-pdf.pdf
+
+  - id: tpa
+    name: Red Hat Trusted Profile Analyzer
+    guides:
+      - guide: whats-new
+        version: "3.2"
+        title: "Red Hat Trusted Profile Analyzer 3.2 — What's new"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_trusted_profile_analyzer/3.2/pdfs/tpa-whats-new-3-2-pdf.pdf
+      - guide: discover
+        version: "3.2"
+        title: "Red Hat Trusted Profile Analyzer 3.2 — Discover"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_trusted_profile_analyzer/3.2/pdfs/tpa-discover-3-2-pdf.pdf
+
+  - id: rhda
+    name: Red Hat Dependency Analytics
+    inherits_from: tpa
+    notes: IDE/CI dependency vulnerability analysis backed by Red Hat Trusted Profile Analyzer (Exhort/Trustify).
+
+  - id: rhads-ssc
+    name: Red Hat Advanced Developer Suite — Software Supply Chain (Konflux)
+    guides:
+      - guide: release-notes
+        version: "1.9"
+        title: "RHADS-SSC 1.9 — Release Notes"
+        format: pdf
+        url: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.9/pdf/release_notes_for_red_hat_advanced_developer_suite_-_software_supply_chain_1.9/Red_Hat_Advanced_Developer_Suite_-_software_supply_chain-1.9-Release_notes_for_Red_Hat_Advanced_Developer_Suite_-_software_supply_chain-1.9-en-US.pdf
+      - guide: understanding
+        version: "1.9"
+        title: "RHADS-SSC 1.9 — Understanding RHADS-SSC"
+        format: pdf
+        url: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.9/pdf/understanding_red_hat_advanced_developer_suite_-_software_supply_chain/Red_Hat_Advanced_Developer_Suite_-_software_supply_chain-1.9-Understanding_Red_Hat_Advanced_Developer_Suite_-_software_supply_chain-en-US.pdf
+      - guide: managing-compliance
+        version: "1.9"
+        title: "RHADS-SSC 1.9 — Managing Compliance (Conforma)"
+        format: pdf
+        url: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.9/pdf/managing_compliance/Red_Hat_Advanced_Developer_Suite_-_software_supply_chain-1.9-Managing_compliance-en-US.pdf
+      - guide: release-notes
+        version: "1.8"
+        title: "RHADS-SSC 1.8 — Release Notes"
+        format: pdf
+        url: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.8/pdf/release_notes_for_red_hat_advanced_developer_suite_-_software_supply_chain_1.8/Red_Hat_Advanced_Developer_Suite_-_software_supply_chain-1.8-Release_notes_for_Red_Hat_Advanced_Developer_Suite_-_software_supply_chain-1.8-en-US.pdf
+
+  - id: conforma
+    name: Red Hat Conforma
+    inherits_from: rhads-ssc
+    notes: Documented inside RHADS-SSC 1.9 Managing Compliance & Release Notes PDFs.
+
+  - id: trusted-libraries
+    name: Red Hat Trusted Libraries
+    guides:
+      - guide: discover
+        version: "1.0"
+        title: "Red Hat Trusted Libraries 1.0 — Discover"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_trusted_libraries/1.0/pdfs/rhtl-discover-1-0-pdf.pdf
+      - guide: get-started
+        version: "1.0"
+        title: "Red Hat Trusted Libraries 1.0 — Get started"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_trusted_libraries/1.0/pdfs/rhtl-get-started-1-0-pdf.pdf
+
+  - id: hardened-images
+    name: Red Hat Hardened Images
+    guides:
+      - guide: discover
+        version: "1-latest"
+        title: "Red Hat Hardened Images 1-latest — Discover"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_hardened_images/1-latest/pdfs/rhhi-discover-1-latest-pdf.pdf
+      - guide: plan
+        version: "1-latest"
+        title: "Red Hat Hardened Images 1-latest — Plan"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_hardened_images/1-latest/pdfs/rhhi-plan-1-latest-pdf.pdf
+
+  - id: lightwell
+    name: Red Hat Lightwell
+    guides:
+      - guide: whats-new
+        version: "current"
+        title: "Red Hat Lightwell Network — What's new"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/lightwell_network/current/pdfs/rhln-whats-new-pdf.pdf
+      - guide: discover
+        version: "current"
+        title: "Red Hat Lightwell Network — Discover"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/lightwell_network/current/pdfs/rhln-discover-pdf.pdf
+
+  - id: gitops
+    name: Red Hat OpenShift GitOps
+    guides:
+      - guide: whats-new
+        version: "1.23"
+        title: "Red Hat OpenShift GitOps 1.23 — What's new"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_openshift_gitops/1.23/pdfs/gitops-whats-new-1-23-pdf.pdf
+      - guide: secure
+        version: "1.23"
+        title: "Red Hat OpenShift GitOps 1.23 — Secure"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_openshift_gitops/1.23/pdfs/gitops-secure-1-23-pdf.pdf
+
+  - id: openshift-pipelines
+    name: Red Hat OpenShift Pipelines
+    guides:
+      - guide: whats-new
+        version: "1.24"
+        title: "Red Hat OpenShift Pipelines 1.24 — What's new"
+        format: cloudfront_html
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_openshift_pipelines/1.24/whats_new-review_the_latest_changes__1_24_.html
+      - guide: secure
+        version: "1.24"
+        title: "Red Hat OpenShift Pipelines 1.24 — Secure (Tekton Chains)"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_openshift_pipelines/1.24/pdfs/pipelines-secure-1-24-pdf.pdf
+
+  - id: openshift-logging
+    name: Red Hat OpenShift Logging
+    guides:
+      - guide: whats-new
+        version: "6.7"
+        title: "Red Hat OpenShift Logging 6.7 — What's new"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_openshift_logging/6.7/pdfs/logging-whats-new-6-7-pdf.pdf
+      - guide: secure
+        version: "6.7"
+        title: "Red Hat OpenShift Logging 6.7 — Secure"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_openshift_logging/6.7/pdfs/logging-secure-6-7-pdf.pdf
+
+  - id: rhdh
+    name: Red Hat Developer Hub
+    guides:
+      - guide: whats-new
+        version: "2.1"
+        title: "Red Hat Developer Hub 2.1 — What's new"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_developer_hub/2.1/pdfs/rhdh-whats-new-2-1-pdf.pdf
+      - guide: secure
+        version: "2.1"
+        title: "Red Hat Developer Hub 2.1 — Secure"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_developer_hub/2.1/pdfs/rhdh-secure-2-1-pdf.pdf
+
+  # ---------------------------------------------------------------------------
+  # Identity & PKI
+  # ---------------------------------------------------------------------------
+  - id: keycloak
+    name: Red Hat build of Keycloak
+    guides:
+      - guide: release-notes
+        version: "26.6"
+        title: "Red Hat build of Keycloak 26.6 — Release Notes"
+        format: pdf
+        url: https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/26.6/pdf/release_notes/Red_Hat_build_of_Keycloak-26.6-Release_Notes-en-US.pdf
+      - guide: operator-guide
+        version: "26.6"
+        title: "Red Hat build of Keycloak 26.6 — Operator Guide"
+        format: pdf
+        url: https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/26.6/pdf/operator_guide/Red_Hat_build_of_Keycloak-26.6-Operator_Guide-en-US.pdf
+
+  - id: rhcs
+    name: Red Hat Certificate System
+    guides:
+      - guide: whats-new
+        version: "11"
+        title: "Red Hat Certificate System 11 — What's new"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_certificate_system/11/pdfs/rhcs-whats-new-11-pdf.pdf
+      - guide: discover
+        version: "11"
+        title: "Red Hat Certificate System 11 — Discover"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_certificate_system/11/pdfs/rhcs-discover-11-pdf.pdf
+
+# -----------------------------------------------------------------------------
+# Compliance Frameworks & Regulations (Open Official PDFs + Restricted Notes)
+# -----------------------------------------------------------------------------
+compliance:
+  - id: nist-800-53-r5
+    name: NIST SP 800-53 Rev. 5
+    guides:
+      - guide: sp-800-53-r5
+        version: "r5"
+        title: "NIST SP 800-53 Revision 5 — Security and Privacy Controls"
+        format: pdf
+        url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
+
+  - id: eu-cloud-sovereignty
+    name: EU Cloud Sovereignty Framework
+    guides:
+      - guide: cloud-sovereignty-framework
+        version: "2025"
+        title: "European Commission Cloud Sovereignty Framework (SEAL)"
+        format: pdf
+        url: https://commission.europa.eu/document/download/09579818-64a6-4dd5-9577-446ab6219113_en?filename=Cloud-Sovereignty-Framework.pdf
+
+  - id: us-hipaa
+    name: US HIPAA Security Rule (45 CFR Part 164)
+    guides:
+      - guide: 45-cfr-part-164
+        version: "2025"
+        title: "US 45 CFR Part 164 — Security and Privacy (HIPAA)"
+        format: pdf
+        url: https://www.govinfo.gov/content/pkg/CFR-2025-title45-vol2/pdf/CFR-2025-title45-vol2-part164.pdf
+
+  - id: gb-ncsc-caf
+    name: UK NCSC Cyber Assessment Framework (CAF)
+    guides:
+      - guide: caf-4-0
+        version: "4.0"
+        title: "UK NCSC Cyber Assessment Framework v4.0"
+        format: pdf
+        url: https://www.ncsc.gov.uk/sites/default/files/documents/NCSC-Cyber-Assessment-Framework-4.0.pdf
+
+  - id: sa-nca-ecc
+    name: Saudi NCA Essential Cybersecurity Controls (ECC)
+    guides:
+      - guide: ecc-en
+        version: "1-2018"
+        title: "Saudi NCA Essential Cybersecurity Controls (ECC-1:2018 PDF; ECC-2:2024 updated 4-domain structure on NCA portal)"
+        format: pdf
+        url: https://nca.gov.sa/ecc-en.pdf
+
+  - id: cis-controls-v8
+    name: CIS Controls v8 / CIS OpenShift Benchmark
+    access: restricted
+    reason: Licensed CIS publication; verify against Compliance Operator profiles (imported/compliance-operator/rules.yaml) and authorized CIS downloads. Never copy verbatim licensed text.
+
+  - id: iso-27001-2022
+    name: ISO/IEC 27001:2022
+    access: restricted
+    reason: Copyrighted ISO standard (paywalled); never scrape or reproduce licensed control text.
+
+  - id: pci-dss-4
+    name: PCI DSS 4.0.1
+    access: restricted
+    reason: PCI Security Standards Council document library requires click-through license agreement; verify manually against official PCI SSC PDF.
+
+  - id: eur-lex-regulations
+    name: EU DORA, NIS2, CRA, AI Act, GDPR (EUR-Lex)
+    access: restricted
+    reason: eur-lex.europa.eu enforces AWS WAF JS challenge against automated CLI fetchers; download official EUR-Lex PDFs manually into sources/pdfs/ if local offline text is desired.

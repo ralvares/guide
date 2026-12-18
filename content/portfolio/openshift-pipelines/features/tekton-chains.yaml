@@ -1,14 +1,24 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Tekton Chains automated SLSA provenance
 summary: >-
-  Opt-in Tekton Chains controller (once installed and configured with signing keys or Red Hat Trusted Artifact Signer (RHTAS)) that observes
-  pipeline builds, generates SLSA provenance attestations, and signs container images without developers
-  handling signing keys directly.
+  Included Tekton Chains controller (installed and observing TaskRuns by default once the opt-in
+  OpenShift Pipelines Operator is deployed; requires configuring signing keys or Red Hat Trusted
+  Artifact Signer (RHTAS)) that generates SLSA provenance attestations and signs container images
+  without developers handling signing keys directly.
 stages:
   - build
   - evidence
 maturity: ga
-since: '1.11'
+support: >-
+  OpenShift Pipelines Operator is an opt-in included Operator (1.24 GA on OpenShift 4.14, 4.16, 4.18,
+  4.19, 4.20, 4.21, and 4.22 — note 4.15 and 4.17 are not listed as supported). Once installed, Tekton
+  Chains installs and observes TaskRuns by default, while actual signing requires configuring
+  signing-secrets, KMS, or Fulcio/RHTAS via TektonConfig spec.chain. Transparency log uploads
+  (transparency.enabled), Fulcio keyless signing (signers.x509.fulcio.enabled), and deep PipelineRun
+  inspection default to false; OCI 1.1 Referrers / Sigstore protobuf v0.3 bundle storage is opt-in via
+  storage.oci.encoding-format set to sigstore-bundle (default dsse; re-signing accumulates referrers due
+  to non-deterministic ECDSA signatures).
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

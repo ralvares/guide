@@ -2,17 +2,16 @@
 name: Red Hat Dependency Analytics
 short: RHDA
 summary: >-
-  IDE and CI/CD software composition analysis (VS Code, IntelliJ, OpenShift Dev Spaces, Tekton) backed by Red Hat
-  Trusted Profile Analyzer and Red Hat VEX to surface vulnerable dependencies and remediation advice while
-  developers write code.
+  Integrated development environment (IDE) plugin that queries the Red Hat Trusted Profile Analyzer Exhort
+  backend endpoint to generate dependency and vulnerability reports inside the IDE. Standalone RHDA
+  documentation is not cached locally in this repository.
 upstream:
   - Exhort
-  - Trustify
 docs: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/
 sku:
   offerings:
     - Red Hat Advanced Developer Suite
-  notes: Free IDE extensions on VS Code, Open VSX, and IntelliJ; enterprise air-gapped and private VEX analysis connects to Red Hat Trusted Profile Analyzer on OpenShift.
+  notes: Connects to the Exhort backend endpoint in Red Hat Trusted Profile Analyzer; standalone RHDA SKU and IDE support matrices require verifying official RHDA documentation directly.
 links:
   - type: blog
     title: Red Hat Developer — Security & Dependency Analytics

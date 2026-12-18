@@ -1,12 +1,17 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Immutable Red Hat Enterprise Linux CoreOS (RHCOS) host OS and managed updates
 summary: >-
-  Runs an immutable container-optimized Red Hat Enterprise Linux CoreOS (RHCOS) host operating system (read-only /usr updated atomically via the Machine
-  Config Operator, declaratively managed /etc configuration, and writable local persistent /var) updated through
-  managed cluster update channels.
+  Runs Red Hat Enterprise Linux CoreOS (RHCOS) on control-plane and compute machines updated through managed
+  cluster update channels (defaulting to RHCOS 10.2 on new OCP 5.0 installs, with automatic x86_64/ARM boot
+  loader updates and Image Mode custom layered RHCOS support).
 stages:
   - platform
 maturity: ga
+support: >-
+  In OpenShift 5.0, RHCOS 10.2 is the default OS and RHCOS 9.x is deprecated (planned removal in 5.3).
+  Mixed RHCOS 9.x and 10.2 nodes in a standalone cluster are not supported, downgrading from 10.2 to 9.x is
+  unsupported, and updating to RHCOS 10.2 requires crun (not deprecated runC).
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

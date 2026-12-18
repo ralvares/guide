@@ -10,7 +10,8 @@ see_also:
   - sbom
   - kev
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 category: fundamentals
 analogy: >-
   Like a numbered safety recall notice for a specific car part — it tells everyone which exact model and part

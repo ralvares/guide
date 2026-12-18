@@ -16,8 +16,8 @@ minutes: 5
 environment:
   needs: >-
     OpenShift 4.x or 5.0 cluster with cluster-admin read access, plus optional Red Hat Developer Hub (RHDH),
-    Red Hat Advanced Developer Suite (RHADS-SSC) 1.9 (Konflux downstream with Conforma 0.7 - note RHADS-SSC 1.9 does not support air-gapped or FIPS
-    clusters), and Red Hat Trusted Profile Analyzer (RHTPA) 3.2 / Red Hat Dependency Analytics (RHDA) / Red Hat Trusted Libraries (Tech Preview) / Lightwell for full software supply
+    Red Hat Advanced Developer Suite (RHADS-SSC) 1.9 (with Conforma 0.7 - note RHADS-SSC 1.9 does not support air-gapped, FIPS,
+    IBM Power, IBM Z, or ARM64 clusters), and Red Hat Trusted Profile Analyzer (RHTPA) 3.2 / Red Hat Dependency Analytics (RHDA) / Red Hat Trusted Libraries 1.0 / Lightwell for full software supply
     chain inspection.
 steps:
   - say: >-
@@ -28,23 +28,23 @@ steps:
     expect: JSON showing configured trusted registry rules (or empty on unrestricted lab clusters before opt-in configuration).
   - say: >-
       Move upstream to how apps are built and promoted: developers scaffold secure services from Red Hat Developer
-      Hub golden paths backed by RHADS-SSC hermetic SLSA Level 3 pipelines, and Conforma enforces declarative release
+      Hub golden paths backed by RHADS-SSC SLSA Build L3 Tekton pipelines (SLSA Build L2 for external CI providers), and Conforma enforces declarative release
       policy gates before promotion to production.
     do: |
       # RHDH Console -> Create -> select hardened Golden Path Software Template
       oc get enterprisecontractpolicy -A || true
       (oc get pipelinerun -A || true) | head -n 10
-    show: Pre-vetted developer golden path templates paired with centralized Conforma 0.7 policy-as-code checks validating signatures, SLSA provenance, and in-toto SBOM attestations before release promotion.
+    show: Pre-vetted developer golden path templates paired with centralized Conforma 0.7 policy-as-code checks validating signatures, SLSA provenance, and SBOM attestations before release promotion.
     expect: Active Conforma policy resources and recent build/verification PipelineRuns (or RHDH template catalog) demonstrating automated promotion gating.
   - say: >-
       Close the loop on open-source dependencies: inspect RHTPA SBOM and VEX context alongside Red Hat Dependency
-      Analytics (IDE/CI), Red Hat Trusted Libraries (Tech Preview SLSA L3 curated packages), and Lightwell Renovate
+      Analytics (IDE/CI), Red Hat Trusted Libraries 1.0 (GA curated Python 3.12.x manylinux packages), and Lightwell Renovate
       automation so developers consume vetted dependencies from day one.
     do: >-
       RHTPA Console -> SBOMs -> select application SBOM -> inspect package VEX advisories, then open an automated
-      Mend Renovate dependency-update PR in your Git repository (configured with Lightwell or RHADS-SSC presets)
+      Renovate dependency-update PR in your Git repository (configured with Lightwell Network presets)
     show: Curated dependency provenance, VEX exploitability status, and an automated Git pull request bumping vulnerable dependencies to vetted releases without manual ticket triage.
-    expect: Searchable package dependency tree with VEX verdicts alongside an open Mend Renovate pull request updating a vulnerable dependency with CI checks attached.
+    expect: Searchable package dependency tree with VEX verdicts alongside an open Renovate pull request updating a vulnerable dependency with CI checks attached.
 proof: >-
   Teams build from vetted golden paths and trusted dependencies, pass automated Conforma promotion gates, and run
   images pulled strictly from approved registries.
@@ -52,7 +52,7 @@ if_it_fails:
   - "registrySources is empty on a connected lab cluster: walk through how blockedRegistries or allowedRegistries (including quay.io and registry.redhat.io on connected clusters) restricts pulls at the node runtime."
   - "EnterpriseContractPolicy resource type missing: explain that Conforma ships inside RHADS-SSC 1.9 (optional add-on; confirm non-FIPS and connected topology requirements before deployment)."
   - "PipelineRun resource type missing: explain that OpenShift Pipelines (Tekton) is an opt-in included operator installed via OperatorHub or as part of RHADS-SSC."
-evidence: Cluster registrySources configuration, RHDH golden path template catalog, Conforma release policy gate status, RHTPA SBOM/VEX dependency report, and Mend Renovate dependency-update PR.
+evidence: Cluster registrySources configuration, RHDH golden path template catalog, Conforma release policy gate status, RHTPA SBOM/VEX dependency report, and Renovate dependency-update PR.
 sources:
   - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
   - https://docs.redhat.com/en/documentation/red_hat_developer_hub/

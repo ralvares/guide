@@ -4,4 +4,5 @@ statement: Assets outside Kubernetes clusters (external VMs, SaaS, endpoints) ar
 mitigation: Feed cluster inventory data into the organization's CMDB or CSPM.
 who_does_it: Customer CMDB or Cloud Security Posture Management (CSPM) platform.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

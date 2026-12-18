@@ -9,7 +9,8 @@ see_also:
   - vex
   - cve
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 category: compliance
 analogy: >-
   Like the ingredients label on the back of a cereal box — when a supplier recalls peanuts, you know in

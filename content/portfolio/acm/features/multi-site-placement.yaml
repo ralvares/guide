@@ -8,11 +8,13 @@ stages:
   - evidence
 maturity: ga
 support: >-
-  Hub cluster backup and active-passive recovery require the opt-in Cluster Backup and Restore operator with
-  OpenShift API for Data Protection (OADP / Velero) and external object storage. Cross-cluster stateful PVC
-  replication requires the opt-in VolSync managed cluster add-on (with CSI snapshot-capable storage or
-  Rsync-TLS) or OpenShift Data Foundation (ODF) Regional-DR / Metro-DR, plus Submariner where cross-cluster
-  service networking is needed.
+  Each hub policy or PolicySet requires a Placement resource (binding a ManagedClusterSet to the namespace
+  via ManagedClusterSetBinding) and PlacementBinding; PlacementRule has been deprecated since RHACM 2.8 and
+  is unsupported. For ManifestWork-based GitOps pull-model ApplicationSets in non-default namespaces,
+  tenant-isolation checks silently reject applications unless a PlacementDecision selects the target cluster.
+  Hub cluster backup and recovery use the Cluster Backup and Restore operator (Velero), with Submariner
+  available where cross-cluster networking is required.
 docs: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

@@ -23,7 +23,8 @@ outcomes:
   effort: Optional AI assistant (Technology Preview) layered on existing Red Hat Advanced Cluster Security (RHACS) security telemetry.
   money: Improves analyst productivity without replacing core security engines.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 delivery_mode: product
 solution_layers:
   process: >-
@@ -32,11 +33,12 @@ solution_layers:
   architecture: >-
     OpenShift Lightspeed requires a customer-configured bring-your-own LLM endpoint via OLSConfig (such as
     self-hosted vLLM on OpenShift AI for sovereign data residency or an approved enterprise provider),
-    supports explicit telemetry opt-out via OLSConfig and cluster telemetry settings, and runs read-only in
-    interactive mode with zero automated cluster mutations without human-approved ApprovalPolicy gates.
+    supports explicit transcript/feedback opt-out via spec.ols.userDataCollection, and enables Kubernetes MCP
+    read/write tools by default (introspectionEnabled: true) gated by UI human-in-the-loop approval
+    (toolsApprovalConfig.approvalType: tool_annotations), while ApprovalPolicy CRs govern Technology Preview
+    Autonomous Lightspeed on OpenShift 5.0.
   products: >-
     In Red Hat Advanced Cluster Security (RHACS) 5.0 (Technology Preview, self-managed only — not supported on
     RHACS Cloud Service), OpenShift Lightspeed risk enrichment explains deployment risk scores inside the RHACS
-    portal (requiring Lightspeed on the same cluster as Central) and the read-only RHACS Model Context Protocol
-    (MCP) server lets AI assistants query cluster vulnerabilities, deployments, and security posture in plain
-    English.
+    portal (requiring Lightspeed on the same cluster as Central) and the RHACS Model Context Protocol (MCP)
+    server lets AI assistants query and interact with cluster vulnerabilities, policies, and deployments.

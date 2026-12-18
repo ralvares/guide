@@ -22,4 +22,5 @@ variants:
   - does rhacs replace wiz prisma cloud aws config
 difficulty: basic
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

@@ -1,13 +1,20 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: RHACS offline / air-gapped vulnerability feeds
 summary: >-
-  Runs Red Hat Advanced Cluster Security (RHACS) completely disconnected via install-time Central CR egress connectivityPolicy: Offline and signed
-  offline vulnerability definition bundles uploaded under System Health -> Vulnerability Definitions (no UI toggle).
+  Prevents Red Hat Advanced Cluster Security (RHACS) components from connecting to internet addresses when
+  configured at installation time (Central CR egress.connectivityPolicy: Offline or Operator Form view
+  Connectivity Policy: Offline), with offline Scanner vulnerability definition bundles downloaded and
+  uploaded via roxctl scanner download-db / upload-db.
 stages:
   - platform
   - runtime
 maturity: ga
-since: '4.0'
+support: >-
+  Offline mode can only be enabled during installation, not during an upgrade. It does not detect or block
+  user-supplied internet hostnames or registries; operators must upload Scanner vulnerability definitions to
+  Central at least once per day (Scanner checks Central every 5 minutes by default). Kernel support packages
+  are deprecated and have no effect on secured clusters running version 4.5 or later.
 docs_ref: rhacs-5.0:configuration/enable-offline-mode
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

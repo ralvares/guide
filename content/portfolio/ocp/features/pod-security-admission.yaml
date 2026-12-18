@@ -1,13 +1,18 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Pod Security Admission (PSA) & SCC synchronization
 summary: >-
-  Synchronizes Kubernetes Pod Security Admission warn and audit labels automatically from OpenShift SCCs by
-  default, with opt-in enforce=restricted per namespace for portable upstream pod-security guardrails.
+  Synchronizes Kubernetes Pod Security Admission warn and audit labels automatically from namespace
+  ServiceAccount SCC permissions; globally enforces the privileged profile while using restricted for
+  warnings and audits.
 stages:
   - deploy
   - platform
 maturity: ga
-since: '4.12'
+support: >-
+  Pod Security Admission and SCCs operate as two independent mechanisms (workloads must comply with both).
+  System namespaces (default, kube-public, kube-system) are locked to privileged. Note: Pod security
+  admission restricted enforcement remains Technology Preview in OpenShift 4.20, 4.21, 4.22, and 5.0.
 docs_ref: ocp-5.0:authentication/understanding-and-managing-pod-security-admission
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

@@ -9,4 +9,5 @@ nist_pivot:
   - CP-9
   - CP-10
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

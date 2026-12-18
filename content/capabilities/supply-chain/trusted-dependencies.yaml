@@ -10,8 +10,8 @@ features:
 hubs:
   - hub: supply-chain-integrity
     coverage: partial
-    coverage_note: "Covered: IDE/CI dependency analysis via Red Hat Dependency Analytics (RHDA), curated SLSA L3 packages (Red Hat Trusted
-      Libraries, Technology Preview), and SBOM/VEX advisory correlation via Red Hat Trusted Profile Analyzer (RHTPA). Still needed: container image
+    coverage_note: "Covered: IDE/CI dependency analysis via Red Hat Dependency Analytics (RHDA), curated Python 3.12.x manylinux wheels (Red Hat Trusted
+      Libraries 1.0, GA), and SBOM/VEX advisory correlation via Red Hat Trusted Profile Analyzer (RHTPA). Still needed: container image
       signing, admission policy gates, backported library patching, and CI/CD pipeline integrity."
   - hub: vulnerability-management
     coverage: partial
@@ -26,7 +26,8 @@ outcomes:
 gaps:
   - git-secret-scanning
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 delivery_mode: product
 solution_layers:
   process: >-
@@ -34,7 +35,7 @@ solution_layers:
     merging new third-party packages.
   products: >-
     Red Hat Dependency Analytics (RHDA) flags vulnerable direct and transitive packages in IDEs and CI, Red Hat
-    Trusted Libraries (Tech Preview) supplies curated SLSA Level 3 built-from-source Python packages, and Red Hat
+    Trusted Libraries 1.0 (GA) supplies curated built-from-source Python 3.12.x manylinux wheels, and Red Hat
     Trusted Profile Analyzer (RHTPA) correlates SBOMs with VEX advisories continuously.
   partners: >-
     Git platform secret scanners and source-code AppSec tools cover credential leaks and custom code flaws

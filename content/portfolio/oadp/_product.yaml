@@ -3,10 +3,11 @@ name: OpenShift API for Data Protection
 short: OADP
 summary: >-
   Opt-in included operator (configured via DataProtectionApplication) that backs up and restores OpenShift
-  application namespaces, Kubernetes resources, and persistent volumes (via CSI snapshots or Kopia; Restic is
-  deprecated in OADP 1.5 and removed for new backups in 1.6) to external object storage (supporting versioned
-  AWS S3 Object Lock in OADP 1.4+; generic S3-compatible, Azure container-level, and GCS bucket-level
-  immutability are not supported) using Velero-based workflows, separate from native etcd control-plane snapshots.
+  application namespaces, Kubernetes resources, and persistent volumes (via CSI snapshots or Kopia; creating
+  new file-system backups with Restic is removed in OADP 1.6.0, remaining restore-only for existing backups)
+  to external object storage (supporting versioned AWS S3 Object Lock in OADP 1.4+; generic S3-compatible,
+  Azure container-level, and GCS bucket-level immutability are not supported) using Velero-based workflows.
+  Full cluster backup/restore are not supported, and OADP is not a DR solution for etcd or OpenShift Operators.
 upstream:
   - Velero
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/administer-oadp_intro
@@ -16,5 +17,6 @@ sku:
   offerings:
     - Included with Red Hat OpenShift Container Platform
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 tier: included-operator

@@ -7,4 +7,5 @@ mitigation: >-
   admins.
 who_does_it: Infrastructure or cloud provider.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

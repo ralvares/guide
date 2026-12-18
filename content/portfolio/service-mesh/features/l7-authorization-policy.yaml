@@ -1,12 +1,16 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Service Mesh L7 Zero Trust authorization policies
 summary: >-
-  Opt-in included operator feature enforcing fine-grained HTTP/gRPC allow-rules tied to cryptographic workload
-  identities so even a compromised pod cannot call unauthorized API endpoints.
+  Opt-in included operator feature evaluating source workload service account, HTTP method, and request
+  path via Istio AuthorizationPolicy so even a compromised pod cannot call unauthorized API endpoints.
 stages:
   - runtime
 maturity: ga
-since: '2.0'
+support: >-
+  Works in both sidecar mode (enforced by the destination Envoy sidecar) and ambient mode. In ambient mode,
+  L7 AuthorizationPolicy requires routing traffic through a waypoint proxy (attaching via targetRef to the
+  waypoint or a Service using that waypoint); ztunnel alone handles L4 enforcement.
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_service_mesh/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

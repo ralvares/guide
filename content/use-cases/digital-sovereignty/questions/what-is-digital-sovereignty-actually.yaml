@@ -29,4 +29,5 @@ audiences:
     Map directly to EU Cloud Sovereignty (SEAL), DORA exit requirements, UAE National Cloud Security Policy
     and SAMA/CST data tiers.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

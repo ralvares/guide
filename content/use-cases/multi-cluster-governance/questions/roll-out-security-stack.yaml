@@ -23,4 +23,5 @@ variants:
   - policy as code gitops acm
 difficulty: basic
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

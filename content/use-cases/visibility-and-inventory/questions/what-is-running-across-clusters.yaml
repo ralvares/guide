@@ -17,4 +17,5 @@ variants:
   - how do we see all running pods and apps
 difficulty: basic
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

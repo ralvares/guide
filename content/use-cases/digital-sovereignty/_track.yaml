@@ -168,5 +168,6 @@ objections:
       OpenShift Logging (forwarded to your local SIEM) and metrics in built-in
       cluster monitoring.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 category: sovereignty-resilience-ai

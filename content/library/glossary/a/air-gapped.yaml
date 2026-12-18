@@ -11,7 +11,8 @@ definition: >-
 see_also:
   - digital-sovereignty
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 category: architecture
 analogy: >-
   A submarine running deep underwater with the radio mast down — every supply it needs is already on board and

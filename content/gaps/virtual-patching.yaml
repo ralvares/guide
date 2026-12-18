@@ -6,4 +6,5 @@ mitigation: >-
   strict Kubernetes NetworkPolicies with optional Red Hat Advanced Cluster Security (RHACS) runtime detection and pod enforcement policies.
 who_does_it: WAF or runtime virtual-patching partner tools.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

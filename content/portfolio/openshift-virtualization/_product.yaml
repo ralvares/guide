@@ -3,10 +3,10 @@ name: Red Hat OpenShift Virtualization
 short: OpenShift Virt
 tier: included-operator
 summary: >-
-  Opt-in included KubeVirt-based operator that runs virtual machines alongside containers on OpenShift using
-  shared RBAC, SCC/SELinux pod isolation, dedicated node pools, and User-Defined Networks (VM disk encryption
-  depends on the underlying CSI storage provider or guest-OS encryption with vTPM, and backups rely on opt-in
-  OpenShift API for Data Protection (OADP) or storage backup partners).
+  Opt-in included KubeVirt-based operator that runs virtual machines alongside containers on OpenShift
+  (adding a hypervisor VM boundary and controlled KubeVirt CSI storage isolation for Hosted Control Planes,
+  OADP VM backups, and Compliance Operator 1.10 VM extension profiles; verify standalone OpenShift
+  Virtualization security internals against official OpenShift Virtualization documentation).
 upstream:
   - KubeVirt
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/install-virt_planning_bare_metal_cluster_for_ocp_virt_prepare_to_install_on_bare_metal

@@ -55,4 +55,5 @@ sources:
   - https://access.redhat.com/security/cve/CVE-2024-21626
   - https://access.redhat.com/security/cve/CVE-2024-6387
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

@@ -11,8 +11,9 @@ sku:
   offerings:
     - Red Hat Hardened Images
   notes: >-
-    No-cost, freely redistributable minimal container image catalog (images.redhat.com); enterprise technical
-    support is provided under active Red Hat Enterprise Linux or Red Hat OpenShift subscriptions.
+    Minimal, distroless, non-root-by-default container image catalog (images.redhat.com) usable without a
+    subscription; verify commercial support terms directly with Red Hat documentation.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 tier: add-on-product

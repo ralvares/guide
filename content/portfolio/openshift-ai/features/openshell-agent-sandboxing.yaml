@@ -1,10 +1,9 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: OpenShell kernel-level AI agent sandboxing
+name: OpenShell AI agent sandboxing
 summary: >-
-  Runs autonomous AI agents inside an OS-enforced sandbox that restricts filesystem access, system calls, and
-  outbound network traffic — paired with OpenShift Sandboxed Containers (Kata) to contain blast radius against
-  unauthorized file access, unapproved egress, and host escape (pair with least-privilege tokens and human
-  approvals for authorized tools).
+  Provides isolated execution environments ("sandboxes") for AI agents using the Kubernetes compute driver
+  and Agent Sandbox with gateway-mediated access controls, credential management, workspace-based access
+  management, mTLS, and controlled network egress.
 stages:
   - runtime
 maturity: tech-preview
@@ -16,4 +15,5 @@ support: >-
   Containers (Kata) and strict NetworkPolicies for defense-in-depth.
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

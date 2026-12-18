@@ -1,12 +1,20 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: OpenShift Lightspeed querying Red Hat Advanced Cluster Security (RHACS) data
-summary: Allows teams to query cluster security posture and vulnerability data in plain language.
+name: OpenShift Lightspeed & RHACS AI integrations (risk enrichment + MCP)
+summary: >-
+  Connects OpenShift Lightspeed with Red Hat Advanced Cluster Security (RHACS) 5.0 through two distinct
+  Technology Preview integrations: RHACS portal risk enrichment (Central calling same-cluster Lightspeed via
+  ROX_LIGHTSPEED_ENDPOINT) and the RHACS MCP server for querying vulnerabilities, policies, and deployments.
 stages:
   - runtime
 maturity: tech-preview
 support: >-
-  AI-assisted security workflows in Red Hat Advanced Cluster Security (RHACS) 5.0 are Technology Preview and
-  self-managed only (not supported on RHACS Cloud Service); confirm availability for your target release.
+  Both RHACS 5.0 Lightspeed risk enrichment (requiring OpenShift Lightspeed on the same cluster as Central;
+  self-managed only, not supported on RHACS Cloud Service) and the RHACS MCP server are Technology Preview.
+  In OpenShift Lightspeed 2.0, introspectionEnabled defaults to true (queryFilters do not redact MCP tool
+  responses), custom querySystemPrompt replaces default safety guardrails verbatim, and transcript/feedback
+  collection is enabled by default unless opted out via spec.ols.userDataCollection. Autonomous Lightspeed
+  agents are Technology Preview and require OpenShift Container Platform 5.0.
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_lightspeed/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

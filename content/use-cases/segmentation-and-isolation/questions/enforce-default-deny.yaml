@@ -20,4 +20,5 @@ variants:
   - prevent developers overriding network policy
 difficulty: intermediate
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

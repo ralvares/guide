@@ -2,21 +2,21 @@
 name: Red Hat Trusted Libraries
 short: Trusted Libraries
 summary: >-
-  Curated, built-from-source open-source package index (Technology Preview, starting with Python via pip/uv at
-  packages.redhat.com/trusted-libraries) produced in Red Hat's hardened Konflux build factory with SLSA Level 3
-  provenance, cryptographic signatures, and SBOMs.
+  Curated, built-from-source enterprise Python 3.12.x package repository (GA 1.0, pre-built manylinux
+  wheels served via pip at https://packages.redhat.com/trusted-libraries/python/) rebuilt by Red Hat from
+  verified upstream source code to guard against upstream malware and build-time tampering.
 upstream:
-  - Konflux
-  - Sigstore
+  - PyPI / manylinux
 docs: https://docs.redhat.com/en/documentation/red_hat_trusted_libraries/
 sku:
   offerings:
     - Red Hat Trusted Libraries
-  notes: Technology Preview starting with curated Python packages (such as NumPy, Pandas, and Flask) built from source with SLSA Level 3 attestations and SBOMs; complements Red Hat Advanced Developer Suite and Red Hat Lightwell.
+  notes: Generally available (1.0, July 2026) for curated Python 3.12.x manylinux wheels via standard pip configuration without service account credentials.
 links:
   - type: blog
     title: Red Hat Developer — Security Topics
     url: https://developers.redhat.com/topics/security
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 tier: add-on-product

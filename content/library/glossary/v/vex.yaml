@@ -11,7 +11,8 @@ see_also:
   - sbom
   - csaf
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 category: compliance
 analogy: >-
   Like a manufacturer's exact VIN recall bulletin confirming whether a recalled part was actually installed in

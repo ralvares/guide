@@ -1,14 +1,20 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Native image signature verification (ClusterImagePolicy & ImagePolicy)
 summary: >-
-  Opt-in CRI-O pull-time enforcement that verifies Sigstore and public-key cryptographic signatures on OCI
-  container image manifests via cluster-scoped ClusterImagePolicy or namespace-scoped ImagePolicy, blocking
-  unsigned or tampered images at node pull time (not Kubernetes API admission) with zero extra add-on licenses.
+  CRI-O pull-time enforcement that verifies Sigstore and public-key cryptographic signatures on OCI
+  container image manifests: the default openshift ClusterImagePolicy is active by default since OpenShift
+  4.21 for OpenShift release payload images, while custom ClusterImagePolicy or namespace-scoped
+  ImagePolicy rules for application registries are opt-in (GA since 4.20) with zero extra add-on licenses.
 stages:
   - deploy
   - platform
 maturity: ga
 since: "4.20"
+support: >-
+  Supports publicKey (optionally with Rekor), FulcioCAWithRekor, and Bring Your Own PKI (BYOPKI, GA since
+  OCP 4.21). If a namespace ImagePolicy scope is nested under a ClusterImagePolicy scope, only the
+  ClusterImagePolicy applies.
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

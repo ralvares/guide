@@ -1,14 +1,18 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: ValidatingAdmissionPolicy (Kubernetes-native CEL guardrails)
 summary: >-
-  Opt-in Kubernetes-native CEL admission engine built into the OpenShift API server so teams can author and bind
-  custom guardrails (via ValidatingAdmissionPolicy + ValidatingAdmissionPolicyBinding) for required labels,
-  approved registries, or pod specs without external webhook latency or outage risk.
+  Opt-in Kubernetes-native admission policy resource supported on OpenShift API resources (such as
+  BuildConfig and DeploymentConfig) and recommended in OpenShift 5.0 alongside RBAC to govern OLM v1
+  ClusterExtension access.
 stages:
   - deploy
   - platform
 maturity: ga
-since: '4.17'
+support: >-
+  OpenShift 4.21 and 5.0 release notes confirm OpenShift API resource coverage and OLM v1 ClusterExtension
+  governance usage; refer to official OpenShift and Kubernetes admission documentation for full CEL authoring
+  syntax.
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

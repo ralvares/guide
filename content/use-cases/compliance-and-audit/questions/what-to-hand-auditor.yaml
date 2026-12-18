@@ -29,4 +29,5 @@ variants:
 difficulty: basic
 demo: workload-and-fleet-compliance-walkthrough
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

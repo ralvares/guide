@@ -5,7 +5,7 @@ lab: pqc-tls-and-fips-verification
 minutes: 5
 audiences: [ciso, security-architect, platform-engineer]
 environment:
-  needs: Non-FIPS OpenShift 4.22+ or 5.0 cluster (hybrid PQC key exchange is unavailable when strict FIPS mode is enabled); a laptop with OpenSSL 3.5 or later on Red Hat Enterprise Linux (RHEL) 10.1+ or Fedora. Verify output wording on your OpenSSL version.
+  needs: Non-FIPS OpenShift 5.0 cluster using a predefined TLS security profile (Old, Intermediate, or Modern; Custom profiles start empty unless configured and hybrid PQC key exchange is ignored under strict FIPS mode); a laptop with OpenSSL 3.5 or later on Red Hat Enterprise Linux (RHEL) 10.1+ or Fedora. Verify output wording on your OpenSSL version.
 steps:
   - say: The headlines asked whether encryption is broken. Let's look at what this cluster negotiates today.
     do: openssl s_client -connect "api.<cluster-domain>:6443" -servername "api.<cluster-domain>" -groups X25519MLKEM768 </dev/null 2>&1 | grep -i -E 'protocol|group'
@@ -21,7 +21,7 @@ steps:
     expect: The profile type, or empty for the default (Intermediate)
 proof: Your platform already protects its traffic with hybrid post-quantum key exchange; the remaining work is your inventory and your long-lived secrets.
 if_it_fails:
-  - "No hybrid group negotiated: your local OpenSSL is older than 3.5, the cluster is older than 4.22, or strict FIPS mode is enabled on the cluster."
+  - "No hybrid group negotiated: your local OpenSSL is older than 3.5, the cluster is older than OpenShift 5.0, the component uses a Custom TLS profile without X25519MLKEM768 configured, or strict FIPS mode is enabled on the cluster."
 evidence: TLS handshake output showing the negotiated group.
 sources:
   - https://www.redhat.com/en/blog/road-to-quantum-safe-cryptography-red-hat-openshift

@@ -12,11 +12,14 @@ since: "1.5"
 support: >-
   Separate add-on subscription (not included in base OpenShift) requiring a Kubernetes Gateway API / Istio
   (OpenShift Service Mesh) Envoy data-plane provider alongside bundled Kuadrant Authorino (auth) and Limitador
-  (rate-limiting) controllers. MCP gateway 1.0 reached GA in Red Hat Connectivity Link 1.5 with NeMo Guardrails
-  tool-call inspection, blocking, and masking, audit trails, and OAuth 2.0 client credentials in 1.5.1 (monitor
-  MissingDependency policy status conditions to prevent fail-open gaps). Egress Gateway management and OpenShift
-  AI spec.gateway / AI Hub MCP Catalog integration remain Technology Preview, and the OpenShift web console UI is
-  Developer Preview.
+  (rate-limiting) controllers (TLS policies also require cert-manager Operator). MCP gateway reached GA in
+  Red Hat Connectivity Link 1.5 (supporting both 2025-11-25 stateful and 2026-07-28 stateless MCP protocols)
+  with NeMo Guardrails tool-call inspection, blocking, and masking, audit trails, and OAuth 2.0 client
+  credentials plus NeMo tracing/metrics in 1.5.1. If the RHCL operator starts before dependent CRDs/Gateway
+  provider exist, the Kuadrant CR reports Ready=False (MissingDependency) and policies report Accepted=False
+  (fail open) until the RHCL operator pod is restarted. Egress Gateway management and OpenShift AI
+  spec.gateway / AI Hub MCP Catalog remain Technology Preview; OpenShift web console UI is Developer Preview.
 docs: https://docs.redhat.com/en/documentation/red_hat_connectivity_link/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

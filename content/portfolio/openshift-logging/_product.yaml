@@ -3,12 +3,10 @@ name: Red Hat OpenShift Logging
 short: OpenShift Logging
 tier: included-operator
 summary: >-
-  Opt-in included operator using Vector-based ClusterLogForwarder pipelines to collect, filter, and forward
-  OpenShift API audit, infrastructure, and application logs over TLS/mTLS to external in-jurisdiction WORM SIEMs
-  (optional in-cluster log storage requires the separate Loki Operator / LokiStack and is not tamper-proof to a
-  cluster-admin).
-upstream:
-  - Vector
+  Opt-in included operator using observability.openshift.io/v1 ClusterLogForwarder pipelines (6.7 requires
+  OpenShift 4.22+) to forward OpenShift audit, infrastructure, and application logs with cluster TLS profile
+  adherence and optional LokiStack log storage (access to Loki logs is deny-by-default unless
+  cluster-logging-*-view roles are bound).
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_logging/
 vex_match:
   - "cpe:/a:redhat:logging:"
@@ -17,4 +15,5 @@ sku:
   offerings:
     - Included with Red Hat OpenShift Container Platform
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

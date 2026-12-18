@@ -8,6 +8,13 @@ stages:
   - source
   - build
 maturity: ga
-docs: https://www.redhat.com/en/lightwell
+support: >-
+  Covers Validated, Remediated, and Predisclosure repositories for Java/Maven and Python (PyPI/uv);
+  JavaScript/npm Validated repository is Technology Preview (not for production), and Predisclosure
+  is excluded for R1 Institutions. Verification covers the specific vulnerabilities targeted by a
+  remediation using defined requirements and tests — it does not guarantee a package is free of other
+  vulnerabilities or compatible with every application without customer CI testing.
+docs: https://docs.redhat.com/en/documentation/lightwell_network/current
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

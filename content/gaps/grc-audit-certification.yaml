@@ -5,4 +5,5 @@ statement: Compliance Operator verifies technical platform controls; it is not a
 mitigation: Export automated compliance and vulnerability evidence into the organization's GRC system.
 who_does_it: Accredited external auditors and customer GRC platforms.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

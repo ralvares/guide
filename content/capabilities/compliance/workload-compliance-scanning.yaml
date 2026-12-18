@@ -2,7 +2,7 @@
 name: Workload compliance policy scanning
 concept: >-
   Evaluate deployed container workloads, images, and Kubernetes manifests continuously against security
-  standards (PCI DSS, HIPAA, NIST, CIS) and export audit-ready violation reports.
+  standards (PCI DSS, NIST 800-53, CIS, DISA STIG) and export audit-ready violation reports.
 features:
   - rhacs/workload-compliance-policies
 delivery_mode: product
@@ -27,4 +27,5 @@ outcomes:
   effort: Out-of-the-box security policy views and scheduled or on-demand CSV compliance evidence exports in optional Red Hat Advanced Cluster Security (RHACS) once deployed.
   money: Cuts manual spreadsheet collection across application teams during recurring audits.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

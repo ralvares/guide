@@ -5,21 +5,23 @@ releases:
   - version: "5.0"
     status: current
     released: "2026"
-    headline: "Unified container + Red Hat Enterprise Linux (RHEL) VM vulnerability management, CISA KEV prioritization, authoritative Red Hat VEX matching, and extended 5-year ELC lifecycle."
+    headline: "GA Virtual Machine vulnerability management on OpenShift Virtualization, CISA KEV prioritization, authoritative Red Hat VEX matching, GA File Activity Monitoring, and OCP 5.0 lifecycle alignment."
     summary: >
       Red Hat Advanced Cluster Security (RHACS) 5.0 expands beyond container workloads to bring
-      Red Hat Enterprise Linux (RHEL) virtual machines running on OpenShift Virtualization into the same vulnerability and
-      policy console. It dramatically cuts alert fatigue by pairing CISA Known Exploited
-      Vulnerabilities (KEV) prioritization with official Red Hat VEX security feeds, while aligning
-      support lifecycles closer to OpenShift with 24 months of standard support plus an optional
-      36-month Extended Life Cycle (ELC) add-on (up to 5 years total on designated releases).
+      virtual machines running on OpenShift Virtualization into the same vulnerability and
+      policy console via an in-guest VM agent. It cuts alert fatigue by pairing CISA Known Exploited
+      Vulnerabilities (KEV) prioritization with official Red Hat VEX security feeds, promotes File
+      Activity Monitoring to GA, removes legacy StackRox Scanner (Scanner V2), and aligns its
+      versioning and extended support lifecycle with OpenShift 5.0.
     highlights:
-      - title: "Red Hat Enterprise Linux (RHEL) Virtual Machine Vulnerability Management"
+      - title: "Virtual Machine Vulnerability Management on OpenShift Virtualization (GA)"
         kind: new
         what_changed: >
-          RHACS 5.0 scans and tracks known CVEs inside Red Hat Enterprise Linux (RHEL) virtual
-          machines running on OpenShift Virtualization alongside containers, presenting a single
-          unified vulnerability inventory and remediation workflow.
+          RHACS 5.0 graduates runtime vulnerability management for virtual machine (VM) workloads
+          on Red Hat OpenShift Virtualization to General Availability (introduced as Technology
+          Preview in 4.10), requiring a VM agent inside each VM for continuous package scanning
+          alongside container and node workflows, with filtering and sorting by VM name, severity,
+          CVSS score, and guest OS.
         why_it_matters: >
           Customers migrating VMs from VMware onto OpenShift Virtualization no longer need two
           separate vulnerability tools for VMs and containers — one security console covers both.
@@ -45,108 +47,101 @@ releases:
           Eliminates false-positive arguments with auditors and application teams when Red Hat has
           backported a fix or confirmed a Red Hat image is not affected by an upstream CVE.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-new_features_and_enhancements
-      - title: "Aligned OpenShift Support Lifecycle (24-Month Base + Optional 36-Month ELC Add-On)"
+      - title: "Aligned OpenShift 5.0 Support Lifecycle & Central-to-Sensor ±3 Compatibility Limit"
         kind: enhanced
         what_changed: >
-          RHACS 5.0 aligns its major version numbering and support cadence with OpenShift 5.0,
-          providing 24 months of standard support (12 months Full Support plus 12 months Maintenance
-          Support) and an optional 36-month Extended Life Cycle (ELC) add-on on designated releases
-          for up to 60 months (5 years) of total coverage.
+          RHACS 5.0 aligns its major version numbering and support lifecycle with OpenShift 5.0 and
+          enforces a ±3 major-version compatibility limit between Central and non-EOL secured
+          cluster Sensors (for example, Central 5.0 supports Sensor 4.9 through 5.3). Also promotes
+          File Activity Monitoring (with ACL and xattr detection) to GA and enables Init Container
+          policy evaluation by default for existing and new build/deploy policies (not runtime
+          policies), which may surface new violations after upgrade.
         why_it_matters: >
-          Banks, public sector agencies, and telcos with strict change-freeze windows can plan
-          security upgrades on the same multi-year schedule as their OpenShift platform.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-new_features_and_enhancements
-      - title: "AI-Assisted Security Workflows"
+          Lets regulated enterprises align security upgrades with OpenShift 5.0 while planning fleet
+          Sensor upgrades inside the ±3 version compatibility window and auditing init-container
+          exposures automatically.
+        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-notable_technical_changes
+      - title: "AI-Assisted Security Workflows & SPDX 2.3 SBOM Scanning"
         kind: tech-preview
         what_changed: >
-          Introduces two Technology Preview AI capabilities in RHACS 5.0: Red Hat OpenShift
-          Lightspeed-assisted risk enrichment (self-managed only; not supported on RHACS Cloud
-          Service) to explain deployment risk scores in plain language, and the RHACS Model Context
-          Protocol (MCP) server for read-only natural-language vulnerability queries.
+          Introduces three Technology Preview capabilities in RHACS 5.0: Red Hat OpenShift
+          Lightspeed risk enrichment (requires Lightspeed deployed on the same cluster as Central;
+          self-managed only, not supported on RHACS Cloud Service), the RHACS Model Context
+          Protocol (MCP) server for querying and interacting with RHACS vulnerabilities, policies,
+          and deployments, and SPDX 2.3 SBOM vulnerability scanning (enabled by default via Scanner
+          V4 APIs).
         why_it_matters: >
-          Speeds up triage for junior operators and SOC analysts while keeping deterministic policy
-          enforcement and audit exports under strict human control.
+          Speeds up triage for analysts via standardized AI integrations and extends Scanner V4 to
+          direct SPDX 2.3 SBOM analysis while keeping deterministic enforcement under strict human
+          control.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-technology_preview_features
     deprecations:
       - item: "Legacy StackRox Scanner (Clair v2 fork)"
-        impact: "Removed completely in RHACS 5.0 (Scanner V4 became default for new installs in 4.8); all upgrading clusters must migrate to Scanner V4."
+        impact: "Removed completely in RHACS 5.0. StackRox Scanner settings do not migrate automatically to Scanner V4, manifest-based installs require manual cleanup, and Kubernetes node scanning now requires Scanner V4."
         replacement: "RHACS Scanner V4 (Claircore-based)"
+      - item: "Google Container Registry (GCR) integration"
+        impact: "Removed in RHACS 5.0."
+        replacement: "Google Artifact Registry integration"
+      - item: "Priority API field, attached-collection reports & legacy dashboards/install methods"
+        impact: "Deprecated in RHACS 5.0: API priority field / Risk Priority sort (use risk_score), attached-collection vulnerability reports & Vulnerability Report Creator permission (use view-based filter scoping, adding Node CVE reporting in 5.0), Configuration Management Dashboard & sub-menus, Process discovery Event Timeline Graph view, Init bundle APIs, Images by Severity counts, app.k8s.io/v1beta1/Application, OpenShift auth IdP, Kubernetes components view, and Manifest install method."
+        replacement: "risk_score API field, view-based vulnerability reports, Operator-based installs, and integrated risk/policy workflows"
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-new_features_and_enhancements
 
   - version: "4.11"
     status: previous
     released: "2026"
-    headline: "Red Hat Universal Base Image (UBI) 9 Minimal base images, oc debug and pods attach policy enforcement, dynamic label-based policy scoping, and CRS/admission hardening."
+    headline: "Red Hat Universal Base Image (UBI) 9 Minimal base images, oc debug and pods attach policy enforcement, dynamic label-based policy scoping, and admission controller caching."
     summary: >
-      Red Hat Advanced Cluster Security (RHACS) 4.11 focused on day-2 operational precision and reduced platform attack surface for large
-      multi-tenant OpenShift estates: migrating all RHACS Operator and operand images to Red Hat Universal Base Image (UBI) 9 Minimal,
-      adding policy-based detection and enforcement for `oc debug` and `pods attach`, introducing dynamic
-      cluster and namespace label policy scoping, adding Cluster Registration Secret (CRS) expiration and
-      limit controls, and improving admission controller caching and memory (`1 Gi`) efficiency. Note that
-      RHACS 4.11 temporarily suspended vulnerability reporting for Red Hat Hardened Images due to a VEX
-      feed data gap, which is resolved via RHACS 5.0 authoritative Red Hat VEX matching.
+      Red Hat Advanced Cluster Security (RHACS) 4.11 focused on day-2 operational precision and
+      reduced platform attack surface: migrating RHACS Operator and operand images to Red Hat
+      Universal Base Image (UBI) 9 Minimal, adding policy detection and enforcement for oc debug
+      and pods attach, introducing dynamic cluster and namespace label policy scoping, adding
+      Cluster Registration Secret (CRS) expiration and usage-limit controls, and improving
+      admission controller speed via longer-lived image caching (increasing the default pod memory
+      limit from 500 Mi to 1 Gi). Note: as of July 15, 2026, RHACS 4.11 no longer supports
+      vulnerability reporting for Red Hat Hardened Images (Project Hummingbird) due to an upstream
+      Red Hat VEX feed data gap.
     highlights:
       - title: "Dynamic Cluster & Namespace Label Policy Scoping"
         kind: new
         what_changed: >
           Security teams can scope build, deploy, and runtime policies dynamically using Kubernetes
-          cluster and namespace labels (such as `tier=pci` or `env=prod`) rather than maintaining
+          cluster and namespace labels (such as tier=pci or env=prod) rather than maintaining
           fragile static lists of cluster or namespace names.
         why_it_matters: >
           When a new regulated namespace or cluster is spun up via GitOps with the right labels,
           strict enforcement automatically attaches on day one without manual ticket handoffs.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/release_notes/index
-      - title: "Red Hat Universal Base Image (UBI) 9 Minimal Base Images, oc debug / pods attach Enforcement & CRS/Admission Hardening"
+      - title: "UBI 9 Minimal Base Images, oc debug / pods attach Enforcement & Faster Admission Controller"
         kind: security
         what_changed: >
-          Migrated all RHACS Operator and operand images to Red Hat Universal Base Image (UBI) 9 Minimal base images, added policy-based
-          detection and enforcement for `oc debug` and `pods attach` events, introduced Cluster
-          Registration Secret (CRS) expiration and usage-limit controls, and improved admission controller
-          caching and memory (`1 Gi`) behavior.
+          Migrated RHACS Operator and operand images to Red Hat Universal Base Image (UBI) 9 Minimal
+          base images, added policy detection and enforcement for oc debug and pods attach events,
+          introduced Cluster Registration Secret (CRS) expiration and usage-limit controls, and
+          improved admission controller speed by keeping the image cache warm longer and skipping
+          unneeded image fetches (raising default pod memory limit from 500 Mi to 1 Gi).
         why_it_matters: >
-          Shrinks RHACS's own base-image vulnerability footprint while giving security teams enforceable
-          guardrails over interactive container debugging and attach sessions, tighter cluster onboarding
-          credentials, and more predictable admission controller resource usage.
+          Shrinks RHACS's own base-image vulnerability footprint while giving security teams
+          enforceable guardrails over interactive debugging/attach sessions, tighter cluster
+          onboarding credentials, and faster admission decisions.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/release_notes/index
-      - title: "Enhanced Vulnerability Management Reporting & Hardened Images VEX Caveat"
+      - title: "View-Based Vulnerability Reporting & Hardened Images VEX Caveat"
         kind: enhanced
         what_changed: >
-          Upgraded vulnerability filtering, fixable-CVE views, and exportable compliance reports so
-          platform teams can slice exposure by image, deployment, namespace, or cluster in seconds.
-          Note that RHACS 4.11 temporarily suspended vulnerability reporting for Red Hat Hardened Images
-          due to a VEX feed data gap (resolved in RHACS 5.0 via authoritative Red Hat VEX matching).
+          Upgraded view-based vulnerability filtering, fixable-CVE views, and scheduled/on-demand
+          CSV exports (plus Red Hat VEX prioritization over OSV.dev in 4.11.6). Note: as of July 15,
+          2026, RHACS 4.11 no longer supports vulnerability reporting for Red Hat Hardened Images
+          (Project Hummingbird) due to an upstream Red Hat VEX feed data gap while Red Hat Product
+          Security addresses the feed.
         why_it_matters: >
-          Makes weekly remediation meetings and auditor evidence requests take minutes while giving teams
-          an accurate upgrade trigger to RHACS 5.0 when scanning Red Hat Hardened Images.
+          Streamlines weekly remediation triage while setting accurate expectations around Red Hat
+          Hardened Images vulnerability reporting until the upstream VEX feed gap is resolved.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/release_notes/index
+    deprecations:
+      - item: "Compliance Dashboard (Compliance 1.0) & PDF report export"
+        impact: "Removed in RHACS 4.11 (NIST SP 800-190 and HIPAA benchmarks were only visible in the removed Compliance Dashboard; compliance support for non-OpenShift Kubernetes is deprecated)."
+        replacement: "Compliance (2.0) backed by OpenShift Compliance Operator with CSV exports"
+      - item: "Direct Helm chart installations (central-services and secured-cluster-services) & ROX-PLAINTEXT_ENDPOINTS"
+        impact: "Deprecated in RHACS 4.11."
+        replacement: "RHACS Operator or Operator-based Helm chart with TLS-encrypted endpoints"
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/release_notes/index
-
-  - version: "4.8"
-    status: previous
-    released: "2025"
-    headline: "Scanner V4 default, Policy as Code GA, OpenShift Infrastructure Compliance GA, and keyless Sigstore verification."
-    summary: >
-      Red Hat Advanced Cluster Security (RHACS) 4.8 modernized the underlying platform architecture by making Scanner V4 and PostgreSQL
-      15 standard defaults, graduating Policy as Code and Infrastructure Compliance to General
-      Availability, and enabling keyless signature verification for supply-chain security.
-    highlights:
-      - title: "Scanner V4 & PostgreSQL 15 Become Defaults"
-        kind: enhanced
-        what_changed: >
-          Scanner V4 became the default image scanner for new installations and Central DB moved to
-          PostgreSQL 15, improving scanning throughput, accuracy, and database resilience.
-        why_it_matters: >
-          Delivers faster CI/CD pipeline gates and enterprise-grade database performance out of the
-          box.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.8/html/release_notes/index
-      - title: "Policy as Code & OpenShift Infrastructure Compliance (GA)"
-        kind: new
-        what_changed: >
-          Both GitOps-managed SecurityPolicy CRDs (Policy as Code) and automated OpenShift
-          Infrastructure Compliance views graduated to General Availability, alongside ARM64 support
-          and keyless signature verification for Quay/Sigstore.
-        why_it_matters: >
-          Security teams can version-control every RHACS policy in Git alongside application code
-          and prove CIS/NIST/PCI infrastructure compliance from the same dashboard.
-        source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.8/html/release_notes/index
-    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.8/html/release_notes/index

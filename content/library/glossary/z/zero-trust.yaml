@@ -9,7 +9,8 @@ see_also:
   - spiffe
   - anp
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 category: fundamentals
 analogy: >-
   Like an embassy where showing your badge at the front gate is not enough — you verify your identity again at

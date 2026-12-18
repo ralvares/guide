@@ -778,7 +778,7 @@
   hub: supply-chain-integrity
   relation: subset
   resolution: via-product
-  resolution_note: "Free Red Hat Universal Base Image (UBI) and optional Hardened Images, Quay, Trusted Libraries (Technology Preview), and Lightwell cover container base images and curated packages only; sourcing governance for non-container software and vendor binaries remains customer-owned."
+  resolution_note: "Free Red Hat Universal Base Image (UBI) and optional Hardened Images, Quay, Trusted Libraries 1.0 (GA for Python 3.12.x), and Lightwell cover container base images and curated packages only; sourcing governance for non-container software and vendor binaries remains customer-owned."
 - key: "16.6"
   title: Apply a standardized severity scoring model for application flaws
   hub: vulnerability-management
@@ -814,7 +814,7 @@
   hub: supply-chain-integrity
   relation: intersects
   resolution: process
-  resolution_note: "Application-developer reuse of vetted custom code modules is an engineering SDLC process complemented by optional Red Hat Trusted Libraries (Technology Preview) and Conforma."
+  resolution_note: "Application-developer reuse of vetted custom code modules is an engineering SDLC process complemented by optional Red Hat Trusted Libraries 1.0 (GA for Python 3.12.x) and Conforma."
 - key: "16.12"
   title: Run automated static and dynamic code security checks in CI/CD
   hub: supply-chain-integrity

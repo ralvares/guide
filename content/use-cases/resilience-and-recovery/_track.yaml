@@ -126,7 +126,8 @@ objections:
       disrupts critical apps — pair with dedicated node pools or storage/network
       QoS where disk I/O or bandwidth isolation is needed.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 question_order:
   - how-fast-rebuild
   - what-is-declarative-recovery

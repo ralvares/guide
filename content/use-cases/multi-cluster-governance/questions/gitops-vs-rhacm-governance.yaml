@@ -23,4 +23,5 @@ variants:
   - do we need acm if we already use argo cd
 difficulty: basic
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

@@ -8,7 +8,8 @@ definition: >-
 see_also:
   - zero-trust
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 category: platform
 analogy: >-
   Like building safety rules enforced automatically by the elevator — a container cannot even start if it asks

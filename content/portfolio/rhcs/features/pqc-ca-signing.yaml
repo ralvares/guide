@@ -1,15 +1,24 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Enterprise sovereign PKI & PQC CA readiness
+name: Enterprise sovereign PKI & PQC CA (ML-DSA / ML-KEM)
 summary: >-
   Operates an in-house Hardware Security Module-backed Certificate Authority supporting internal enterprise
-  PKI governance and post-quantum algorithm transitions.
+  PKI governance, GA ML-DSA (FIPS 204) post-quantum certificate signing, and GA ML-KEM (FIPS 203) KRA
+  key archival and recovery.
 stages:
   - platform
 maturity: ga
 since: '11.0'
 support: >-
-  Enterprise PKI and HSM-backed CA operations are GA; verify specific post-quantum signing algorithm
-  (ML-DSA) support for your target Red Hat Certificate System (RHCS) release.
+  Generally available in Red Hat Certificate System (RHCS) 11.0 (requires RHEL 10.2+, Red Hat Directory
+  Server 11.9+, NSS 3.124+ for upgrades, and Mozilla Firefox 60+ for Web UIs; legacy pkiconsole is removed
+  in favor of pki CLI). Supports ML-DSA-44/65/87 (FIPS 204) for CA/OCSP/audit/subsystem certificates and
+  ML-KEM-512/768/1024 (FIPS 203) for KRA key transport and archival. General HSMs listed include Thales
+  TCT Luna T-Series and Entrust nShield 5c, while hardware PQC mechanisms are documented only for Entrust
+  nShield 5c firmware 13.8+ (13.8.6 FIPS certification pending vs. FIPS-certified 13.4.5 firmware on
+  Security World 13.6.18 LTS). ML-DSA certificates grow to 5-15 KB and may require raising LDAP
+  nsslapd-sizelimit. Preliminary KRATool cross-scheme key migration has known key-size, DES3 unwrap, and
+  HSM wrap-algorithm issues.
 docs: https://docs.redhat.com/en/documentation/red_hat_certificate_system/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

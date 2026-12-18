@@ -15,4 +15,5 @@ see_also:
   - shift-left
   - immutable-os
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

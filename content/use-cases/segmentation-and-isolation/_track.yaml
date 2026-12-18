@@ -127,7 +127,8 @@ objections:
       EgressIP/EgressFirewall rules, and opt-in IPsec/mTLS encryption inside the
       cluster.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 question_order:
   - what-is-kubernetes-segmentation-layers
   - why-network-segmentation-matters

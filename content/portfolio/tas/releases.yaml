@@ -5,55 +5,68 @@ releases:
   - version: "1.5"
     status: current
     released: "2026"
-    headline: "New visual Red Hat Trusted Artifact Signer (RHTAS) Console (GA), Go-based PQC-ready tufcli with KMS signing backends (PKCS#11 HSM signing for Fulcio/CTLog in Tech Preview), and Cosign v3 bundle verification."
+    headline: "New visual Red Hat Trusted Artifact Signer (RHTAS) Console (GA), Fulcio external KMS key delegation (GA), Go-based tufcli, model-transparency-go (GA), and opt-in Cosign v3 bundle verification."
     summary: >
-      Red Hat Trusted Artifact Signer (RHTAS) 1.5 makes enterprise cryptographic signing far easier
-      to operate and audit on OpenShift: a brand-new visual RHTAS Console replaces the legacy Rekor
-      Search UI, `tufcli` replaces `tuftool` with enterprise signing backends ready for post-quantum
-      crypto, and the policy controller adds Cosign v3 bundle verification for Kubernetes admission.
+      Red Hat Trusted Artifact Signer (RHTAS) 1.5 strengthens enterprise cryptographic signing and
+      FIPS 140 posture on OpenShift: a visual RHTAS Console replaces the removed Rekor Search UI,
+      Fulcio adds GA external KMS key delegation (AWS KMS, Google Cloud KMS, Azure Key Vault,
+      HashiCorp Vault, OpenBao; file-based remains default), native Go tufcli replaces tuftool,
+      model-transparency-go (GA) signs ML models per Open Model Signing v1.0, and the policy
+      controller adds opt-in Cosign v3 bundle verification via the OCI 1.1 Referrers API.
     highlights:
-      - title: "Red Hat Trusted Artifact Signer Console (GA)"
+      - title: "Red Hat Trusted Artifact Signer Console (GA) & External KMS Key Delegation for Fulcio"
         kind: new
         what_changed: >
-          Introduces a generally available, centralized visual console managed by the RHTAS operator
-          that replaces the legacy Rekor Search UI and displays certificate health, signing
-          activity, and artifact verification records in one place.
+          Introduces the generally available RHTAS Console managed by the Operator (automatically
+          migrating legacy Rekor Search UI configurations on 1.5.0 upgrade and removing the old
+          Search UI), adds GA external KMS key delegation for Fulcio (AWS KMS, Google Cloud KMS,
+          Azure Key Vault, HashiCorp Vault, and OpenBao; file-based signing remains the default),
+          and enforces authentication and authorization on the Operator metrics endpoint.
         why_it_matters: >
-          Auditors and security leads can visually inspect signing provenance and certificate health
-          without running raw CLI queries against Rekor transparency logs.
+          Auditors and platform leads can inspect signing health visually while regulated teams keep
+          Fulcio CA private signing keys inside enterprise KMS vaults instead of local key files.
         source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/whats_new-release_notes_for_red_hat_trusted_artifact_signer
-      - title: "tufcli Replaces tuftool with Enterprise Signing Backends (PQC-Ready)"
+      - title: "tufcli Replaces tuftool & model-transparency-go Reaches GA (OMS v1.0)"
         kind: security
         what_changed: >
           Migrates TUF (The Update Framework) root and repository management to native Go-based
-          `tufcli` (`go-tuf`) with enterprise cryptographic signing backends instead of plaintext
-          file keys, laying the technical groundwork for post-quantum cryptography.
+          tufcli with production-grade signing backends beyond legacy tuftool plaintext keys, and
+          includes model-transparency-go (Go CLI and library) conforming to the Open Model Signing
+          (OMS) v1.0 specification for cryptographic ML model signing and verification (note that
+          CLI-based AI/ML model signing and verification via model-transparency-rhel9 or
+          rh-model-signing is marked Technology Preview in the RHTAS 1.5 Secure guide).
         why_it_matters: >
-          Meets strict European financial and government key-protection policies where root trust
-          material must never sit as flat files on disk.
+          Hardens TUF root key management for strict financial and government key policies and gives
+          AI platform teams a GA, standards-based signer for machine learning models.
         source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/whats_new-release_notes_for_red_hat_trusted_artifact_signer
-      - title: "Cosign v3 Bundle Verification in Policy Controllers"
+      - title: "Opt-In Cosign v3 Bundle Verification in Policy Controllers"
         kind: enhanced
         what_changed: >
-          Adds Cosign v3 bundle-format verification in the Sigstore policy controller on OpenShift
-          and Kubernetes, verifying signed bundles, transparency log inclusion proofs, and trusted
-          timestamps in a single self-contained artifact format.
+          Adds opt-in Cosign v3 bundle-format verification via the OCI 1.1 Referrers API in the
+          Sigstore policy controller when signatureFormat: bundle is configured on ClusterImagePolicy
+          authorities (legacy .sig tag lookup remains the default, and Conforma new_bundle_format
+          defaults to false).
         why_it_matters: >
-          Simplifies enterprise admission enforcement for container images and AI model artifacts
-          while aligning OpenShift policy checks with modern Sigstore v3 attestation bundles.
+          Lets teams adopt self-contained Sigstore v3 attestation bundles for container images and AI
+          artifacts without breaking existing .sig verification pipelines.
         source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/whats_new-release_notes_for_red_hat_trusted_artifact_signer
       - title: "AI Agent Card Signing & PKCS#11 HSM Support"
         kind: tech-preview
         what_changed: >
-          Introduces Technology Preview `rh-sigstore-a2a` tooling for signing/verifying AI Agent
-          Cards alongside PKCS#11 Hardware Security Module (HSM) signing support for Fulcio and
-          CTLog.
+          Introduces Technology Preview rh-sigstore-a2a tooling for signing/verifying AI Agent Cards
+          alongside PKCS#11 Hardware Security Module (HSM) signing support for Fulcio and CTLog.
         why_it_matters: >
-          Addresses two emerging European CISO priorities at once: hardware-backed sovereign signing
-          keys and cryptographic trust for agentic AI workflows.
+          Addresses two emerging CISO priorities at once: hardware-backed sovereign signing keys and
+          cryptographic trust for agentic AI workflows.
         source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/whats_new-release_notes_for_red_hat_trusted_artifact_signer
     deprecations:
-      - item: "Legacy Rekor Search UI & tuftool CLI"
-        impact: "Superseded by the new GA RHTAS Console and native Go tufcli."
-        replacement: "RHTAS Console & tufcli"
+      - item: "Password-protected (encrypted) PEM signer keys for new instances and rotations"
+        impact: "Removed in RHTAS 1.5.0 for Fulcio, CTLog, Rekor, and TSA to enforce FIPS 140 compliance because traditional PEM password encryption uses a non-FIPS algorithm (existing instances keep working until signer key rotation)."
+        replacement: "External KMS key delegation (GA for Fulcio) or unencrypted keys protected by Kubernetes RBAC and etcd encryption at rest"
+      - item: "Legacy Rekor Search UI & in-cluster CLI server component"
+        impact: "Removed in RHTAS 1.5.0; upgrading automatically migrates Rekor Search UI to the Console CR, and the in-cluster CLI server component is eliminated to shrink the deployment footprint."
+        replacement: "GA RHTAS Console, native Go tufcli, and CLI downloads from Red Hat Developers Portal / OpenShift Web Console Command Line Tools"
+      - item: "KMS-to-File signer rollback known issues (RHTAS 1.5.0)"
+        impact: "Reverting Securesign components from external KMS mode back to File mode causes Fulcio/TSA pods to fail with FailedMount and can silently reactivate historical deterministic File signer keys without key rotation."
+        replacement: "Follow RHTAS 1.5 rollback procedures (manually delete generated Fulcio/TimestampAuthority CRs and rotate keys rather than reverting in place)."
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/whats_new-release_notes_for_red_hat_trusted_artifact_signer

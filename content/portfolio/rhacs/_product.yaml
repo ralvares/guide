@@ -17,5 +17,6 @@ sku:
     - Red Hat OpenShift Platform Plus
   notes: Also available as a managed cloud service.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 tier: add-on-product

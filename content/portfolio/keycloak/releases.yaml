@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../../../schemas/releases.schema.json
+product: keycloak
+updated: "2026-12-18"
+releases:
+  - version: "26.6"
+    status: current
+    released: "2026"
+    headline: "RFC 7523 JWT Authorization Grant, Federated Client Auth (Kubernetes SA tokens), MCP authorization guidance, zero-downtime rolling patch updates, and PostgreSQL 13 / view-system removal."
+    summary: >
+      Red Hat build of Keycloak 26.6 strengthens enterprise identity brokering with JWT
+      Authorization Grant (RFC 7523), federated client authentication (including Kubernetes Service
+      Account tokens), MCP authorization server guidance, automatic Kubernetes/OpenShift CA
+      truststore discovery, and opt-in zero-downtime rolling patch updates (spec.update.strategy:
+      Auto), while ending PostgreSQL 13 support and removing the view-system admin role.
+    highlights:
+      - title: "RFC 7523 JWT Authorization Grant, Federated Client Auth & MCP Auth Guidance"
+        kind: security
+        what_changed: >
+          Adds JWT Authorization Grant (RFC 7523), federated client authentication including
+          Kubernetes Service Account tokens, MCP authorization server guidance, DPoP documentation,
+          automatic Kubernetes/OpenShift CA truststore discovery, and opt-in zero-downtime rolling
+          patch updates via spec.update.strategy: Auto (RecreateOnImageChange remains default; the
+          container image remains on OpenJDK 21 for FIPS mode while Java 25 is supported).
+        why_it_matters: >
+          Eliminates static client secrets between OpenShift workloads and enterprise SSO while
+          standardizing OAuth/OIDC authorization for MCP servers and AI agents.
+        source: https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/26.6
+      - title: "Step-Up SAML Auth, OpenTelemetry Logs & Identity Brokering APIs v2 (Technology Preview)"
+        kind: tech-preview
+        what_changed: >
+          Introduces Technology Preview step-up authentication for SAML, OpenTelemetry Logs,
+          Identity Brokering APIs v2, and Enhanced HTTP Performance (http-optimized-serializers).
+        why_it_matters: >
+          Lets identity architects pilot adaptive SAML assurance and modern telemetry ahead of GA.
+        source: https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/26.6
+    deprecations:
+      - item: "PostgreSQL 13 support & view-system admin role"
+        impact: "Removed in Red Hat build of Keycloak 26.6 (PostgreSQL 13 reached EOL; view-system removed for security reasons; legacy client-initiated account linking endpoint is disabled by default and Admin REST inviteLink returns null)."
+        replacement: "Supported PostgreSQL version and least-privilege Fine-Grained Admin Permissions (FGAP v2)"
+      - item: "v2alpha1 CRDs, FGAP v1, Legacy Token Exchange V1 & non-UTF-8 DB charsets"
+        impact: "Deprecated in 26.6 (migrate Keycloak/KeycloakRealmImport CRDs to k8s.keycloak.org/v2beta1; note Operator supports single-namespace scope only and manual OLM approval is strongly recommended)."
+        replacement: "k8s.keycloak.org/v2beta1 CRDs, FGAP v2, Token Exchange V2 / RFC 7523 JWT Authorization Grant (and TP Identity Brokering APIs v2), and UTF-8 DB charsets"
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/26.6

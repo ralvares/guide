@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../../../schemas/releases.schema.json
+product: rhcs
+updated: "2026-12-18"
+releases:
+  - version: "11.0"
+    status: current
+    released: "2026"
+    headline: "GA post-quantum ML-DSA (FIPS 204) certificate signing and ML-KEM (FIPS 203) KRA key archival on RHEL 10.2+, with legacy pkiconsole removed."
+    summary: >
+      Red Hat Certificate System (RHCS) 11.0 brings generally available post-quantum cryptography to
+      sovereign enterprise PKI on RHEL 10.2+ and Red Hat Directory Server 11.9+: supporting
+      ML-DSA-44/65/87 (FIPS 204) for CA, OCSP, audit, and subsystem certificates plus
+      ML-KEM-512/768/1024 (FIPS 203) for KRA key transport and archival, while removing the legacy
+      pkiconsole UI in favor of the pki CLI.
+    highlights:
+      - title: "GA ML-DSA (FIPS 204) Certificate Signing & ML-KEM (FIPS 203) KRA Key Archival"
+        kind: security
+        what_changed: >
+          Adds generally available support for ML-DSA keys and signatures (ML-DSA-44, ML-DSA-65,
+          ML-DSA-87) across CA, OCSP, audit, and subsystem certificates, and ML-KEM (ML-KEM-512,
+          ML-KEM-768, ML-KEM-1024) in KRA for post-quantum key transport and recovery. General HSMs
+          listed include Thales TCT Luna T-Series and Entrust nShield 5c, while hardware PQC
+          mechanisms are documented only for Entrust nShield 5c firmware 13.8+ (13.8.6 FIPS
+          certification pending vs. FIPS-certified 13.4.5 firmware on Security World 13.6.18 LTS;
+          ML-DSA certificates expand to 5-15 KB so LDAP nsslapd-sizelimit may need raising;
+          preliminary KRATool cross-scheme key migration has known key-size/DES3/HSM-wrap issues).
+        why_it_matters: >
+          Gives European governments, defense agencies, and financial institutions a production GA
+          post-quantum internal root/subordinate CA for sovereign enterprise PKI today.
+        source: https://docs.redhat.com/en/documentation/red_hat_certificate_system/11
+    deprecations:
+      - item: "Legacy pkiconsole management UI & older OS/directory baselines"
+        impact: "pkiconsole is removed in RHCS 11.0; RHCS 11.0 requires RHEL 10.2+, Red Hat Directory Server 11.9+, NSS 3.124+ for upgrades, and Mozilla Firefox 60+ for Web UIs."
+        replacement: "pki CLI (plus limited Web UI) on RHEL 10.2+ and RHDS 11.9+"
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_certificate_system/11

@@ -1,19 +1,22 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: ClusterLogForwarder to sovereign SIEMs
+name: ClusterLogForwarder log forwarding & TLS adherence
 summary: >-
-  Opt-in Vector-based ClusterLogForwarder pipeline (configured with collector RBAC and TLS/mTLS) that routes
-  official audit, infrastructure, and application log inputs off-cluster to external in-country WORM SIEMs and
-  archives without streaming regulated logs to external SaaS.
+  Opt-in observability.openshift.io/v1 ClusterLogForwarder pipeline (supporting multi-endpoint
+  Elasticsearch failover in 6.7 and strict cluster TLS profile adherence) for forwarding audit,
+  infrastructure, and application logs off-cluster alongside deny-by-default LokiStack access roles.
 stages:
   - platform
   - evidence
 maturity: ga
-since: '6.0'
 support: >-
-  ClusterLogForwarder existed in Logging 5.x (with Vector GA in 5.5), while Logging 6.0+ uses the
-  observability.openshift.io/v1 ClusterLogForwarder API with Vector only (Fluentd and ClusterLogging removed)
-  and explicit collector ServiceAccount RBAC (collect-audit-logs, collect-infrastructure-logs,
-  collect-application-logs).
+  OpenShift Logging 6.7 requires OpenShift Container Platform 4.22+ and removes Loki BoltDB v11/v12 storage
+  (requiring TSDB v13 with explicit spec.storage.schemas). If spec.collector.networkPolicy is omitted on
+  ClusterLogForwarder, the Operator creates no collector NetworkPolicy at all, which can break log
+  forwarding under restrictive AdminNetworkPolicy rules (configure ruleSet: RestrictIngressEgress or
+  AllowAllIngressEgress). Workload Identity Federation (CCO Manual mode) applies to LokiStack cloud object
+  storage authentication. User access to Loki logs requires explicit cluster-logging-application-view,
+  infrastructure-view, or audit-view roles.
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_logging/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

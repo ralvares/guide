@@ -11,4 +11,5 @@ nist_pivot:
   - SI-7
   - AC-3
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

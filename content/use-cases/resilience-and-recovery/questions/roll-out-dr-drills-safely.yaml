@@ -26,4 +26,5 @@ variants:
   - ransomware recovery rollout plan openshift
 difficulty: intermediate
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

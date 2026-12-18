@@ -10,4 +10,5 @@ mitigation: >-
   data at rest rather than active memory, pair it with hardware TEEs (Confidential Containers plus
   customer-hosted Trustee) whenever workloads also need data-in-use protection in memory.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

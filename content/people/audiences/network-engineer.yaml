@@ -8,4 +8,5 @@ cares_about:
 speak_in: AdminNetworkPolicy, EgressIP, User-Defined Networks, eBPF flow observability, VLAN/Multus and firewall boundaries.
 avoid: Treating Kubernetes networking as magic without clear north-south and east-west boundaries.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

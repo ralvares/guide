@@ -4,4 +4,5 @@ statement: Session recording and just-in-time human privilege elevation are hand
 mitigation: Enforce MFA at the corporate IdP, audit cluster-admin bindings via Compliance Operator CustomRules, and log every API call.
 who_does_it: Customer Privileged Access Management (PAM) platform.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

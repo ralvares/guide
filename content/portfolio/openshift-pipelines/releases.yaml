@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../../../schemas/releases.schema.json
+product: openshift-pipelines
+updated: "2026-12-18"
+releases:
+  - version: "1.24"
+    status: current
+    released: "2026"
+    headline: "Tekton Chains OCI 1.1 Referrers & Sigstore protobuf v0.3 bundles, default Operator NetworkPolicies, Pipelines as Code OCP TLS profile inheritance, and Tekton Hub removal."
+    summary: >
+      Red Hat OpenShift Pipelines 1.24 (GA on OpenShift 4.14, 4.16, and 4.18 through 4.22) adds
+      opt-in OCI 1.1 Referrers API and Sigstore protobuf v0.3 bundle support in Tekton Chains,
+      enables default NetworkPolicies for Operator controllers and ManualApprovalGate, inherits the
+      OpenShift APIServer TLS security profile in Pipelines as Code for PQC readiness, and removes
+      Tekton Hub integration from Pipelines as Code.
+    highlights:
+      - title: "Tekton Chains OCI 1.1 Referrers & Sigstore Protobuf v0.3 Bundle Format"
+        kind: security
+        what_changed: >
+          Adds opt-in OCI 1.1 Referrers API and Sigstore protobuf v0.3 bundle encoding in Tekton
+          Chains when storage.oci.encoding-format is set to sigstore-bundle (legacy dsse remains
+          the default; re-signing in sigstore-bundle mode accumulates referrers due to
+          non-deterministic ECDSA signatures; Tekton Chains installs and observes TaskRuns by
+          default once the Operator is deployed, while signing keys, transparency log, and Fulcio
+          keyless signing are configured via TektonConfig spec.chain).
+        why_it_matters: >
+          Aligns OpenShift CI/CD provenance signing with modern OCI 1.1 Referrers and Cosign v3 /
+          RHTAS 1.5 bundle verification workflows.
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/1.24
+      - title: "Default Operator NetworkPolicies & Pipelines as Code TLS Profile Inheritance"
+        kind: security
+        what_changed: >
+          Enables default NetworkPolicy resources for the OpenShift Pipelines Operator controller,
+          proxy-webhook, and ManualApprovalGate (opt-out via spec.networkPolicy.disabled: true),
+          and inherits the cluster APIServer TLS Security Profile (config.openshift.io/v1) in
+          Pipelines as Code for post-quantum readiness.
+        why_it_matters: >
+          Reduces CI/CD control-plane lateral exposure out of the box and keeps pipeline webhook TLS
+          aligned with cluster-wide cryptography policies.
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/1.24
+      - title: "Multi-Cluster CEL Routing Policies in Tekton Kueue (Technology Preview)"
+        kind: tech-preview
+        what_changed: >
+          Introduces Technology Preview MultiCluster CEL-based routing policies in Tekton Kueue
+          for scheduling pipeline workloads across clusters.
+        why_it_matters: >
+          Lets platform teams evaluate declarative CEL-based CI workload routing without committing
+          Technology Preview features to production SLAs.
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/1.24
+    deprecations:
+      - item: "Tekton Hub CLI commands & Pipelines as Code Tekton Hub integration"
+        impact: "Tekton Hub integration is removed from Pipelines as Code and Tekton Hub tkn CLI commands are deprecated in 1.24."
+        replacement: "Artifact Hub and cluster/OCI Tekton resolvers"
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_openshift_pipelines/1.24

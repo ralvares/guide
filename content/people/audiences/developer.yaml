@@ -8,4 +8,5 @@ cares_about:
 speak_in: Which exact package or base image to update, non-root defaults, self-service templates and fewer false-positive CVEs.
 avoid: Dumping thousands of unprioritized CVEs or requiring manual security tickets for every release.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

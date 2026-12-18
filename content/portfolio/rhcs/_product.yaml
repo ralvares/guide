@@ -3,9 +3,9 @@ name: Red Hat Certificate System
 short: RHCS
 tier: add-on-product
 summary: >-
-  Enterprise Public Key Infrastructure (PKI) and Certificate Authority with HSM integration and post-quantum
-  (ML-DSA) readiness for sovereign internal certificate issuance; integrates with OpenShift as an enterprise
-  root or subordinate CA backing cert-manager.
+  Enterprise Public Key Infrastructure (PKI) and Certificate Authority with HSM integration and GA
+  post-quantum cryptography (ML-DSA FIPS 204 signing and ML-KEM FIPS 203 KRA key archival in RHCS 11.0)
+  for sovereign internal certificate issuance.
 upstream:
   - Dogtag PKI
 docs: https://docs.redhat.com/en/documentation/red_hat_certificate_system/
@@ -15,4 +15,5 @@ sku:
   offerings:
     - Red Hat Certificate System
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

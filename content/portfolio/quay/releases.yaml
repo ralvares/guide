@@ -5,14 +5,13 @@ releases:
   - version: "5.0"
     status: current
     released: "2026-11"
-    headline: "Clair 4.9 scanning, GA OIDC superuser group sync, GA default Operator NetworkPolicy, Cloud Credential Operator (CCO) AWS STS without static S3 keys, Operator read-only mode, Redis data model cache, and 24-month lifecycle."
+    headline: "Clair 4.9 scanning, GA OIDC superuser group sync, GA default Operator NetworkPolicy, Cloud Credential Operator (CCO) AWS STS without static S3 keys, Operator read-only mode, and Redis data model cache."
     summary: >
-      Red Hat Quay 5.0 aligns with the OpenShift 5.0 generation and a 24-month support lifecycle while
-      hardening registry security and day-2 operations. It delivers Clair 4.9 vulnerability scanning,
-      GA OIDC superuser group synchronization, GA default NetworkPolicies for Operator-managed components,
-      Cloud Credential Operator (CCO) AWS STS authentication eliminating static S3 keys, Operator-managed
-      read-only mode, a GA Redis data model cache component, and Technology Preview expiring robot tokens
-      with STS robot federation.
+      Red Hat Quay 5.0 (released November 2026) hardens registry security and day-2 operations. It
+      delivers Clair 4.9 vulnerability scanning, GA OIDC superuser group synchronization, GA default
+      NetworkPolicies for Operator-managed components, Cloud Credential Operator (CCO) AWS STS
+      authentication eliminating static S3 keys, Operator-managed read-only mode, a GA Redis data
+      model cache component, and Technology Preview expiring robot tokens with STS robot federation.
     highlights:
       - title: "Clair 4.9 Continuous Vulnerability Scanning"
         kind: security
@@ -29,72 +28,81 @@ releases:
         kind: security
         what_changed: >
           Reaches General Availability for OIDC group synchronization via SUPERUSER_GROUP and
-          GLOBAL_READONLY_SUPERUSER_GROUP so registry superuser privileges track the corporate identity
-          provider automatically, and enables default NetworkPolicy isolation for Quay Operator-managed
-          components.
+          GLOBAL_READONLY_SUPERUSER_GROUP so registry superuser privileges track the corporate
+          identity provider automatically, and creates default NetworkPolicy resources for
+          QuayRegistry components marked managed: true (unmanaged components receive no
+          NetworkPolicy; default policies are not user-configurable and retain intentionally broad
+          egress for cloud storage, proxying, and CVE database updates).
         why_it_matters: >
-          Eliminates manual superuser drift during employee offboarding and locks down east-west pod
-          traffic around the registry control plane out of the box.
+          Eliminates manual superuser drift during employee offboarding and adds baseline east-west
+          isolation for managed registry components while keeping egress boundaries transparent.
         source: https://docs.redhat.com/en/documentation/red_hat_quay/5.0/whats_new-red_hat_quay_release_notes
       - title: "GA CCO-Based AWS STS Authentication (Zero Static S3 Keys)"
         kind: security
         what_changed: >
           Integrates Quay storage configuration with the OpenShift Cloud Credential Operator (CCO)
-          for AWS Security Token Service (STS), letting Quay authenticate to S3 buckets using short-lived
-          federated tokens instead of long-lived static AWS access keys.
+          for AWS Security Token Service (STS) on OpenShift 4.14+ clusters running CCO in Manual
+          mode: administrators set ROLEARN on the Quay Operator Subscription with unmanaged
+          S3Storage (if static AWS keys remain in S3Storage while ROLEARN is set, the Operator
+          blocks rollout with ConflictingCredentials).
         why_it_matters: >
           Closes a common cloud audit finding by removing static object-storage credentials from
           registry configuration secrets.
         source: https://docs.redhat.com/en/documentation/red_hat_quay/5.0/whats_new-red_hat_quay_release_notes
-      - title: "GA Operator Read-Only Mode, Redis Data Model Cache & 24-Month Lifecycle"
+      - title: "GA Operator Read-Only Mode, Redis Data Model Cache & Configurable Gunicorn Timeouts"
         kind: new
         what_changed: >
-          Graduates Operator-managed spec.readOnly: true mode for safe maintenance and disaster-recovery
-          windows, introduces a GA Redis data model cache component for registry performance, and
-          establishes a 24-month support lifecycle aligned with OpenShift 5.0.
+          Graduates Operator-managed spec.readOnly: true mode for safe maintenance and disaster
+          recovery windows, introduces a GA Redis data model cache component, and exposes configurable
+          Gunicorn timeouts (GUNICORN_REGISTRY_TIMEOUT default 300s, GUNICORN_WEB_TIMEOUT default
+          60s).
         why_it_matters: >
-          Simplifies controlled freeze windows during regulated migrations and provides multi-year
-          lifecycle predictability for enterprise registry operators.
+          Simplifies controlled freeze windows during regulated migrations, prevents large image
+          push timeouts, and provides multi-year lifecycle predictability.
         source: https://docs.redhat.com/en/documentation/red_hat_quay/5.0/whats_new-red_hat_quay_release_notes
       - title: "Expiring Robot API Tokens (qro_) & Robot STS Federation (Technology Preview)"
         kind: tech-preview
         what_changed: >
-          Introduces Technology Preview support for time-bounded qro_ Robot API tokens and federated
-          robot token exchange via POST /sts/token, reducing reliance on non-expiring machine credentials.
+          Introduces Technology Preview support (disabled by default via FEATURE_ROBOT_API_TOKENS
+          and FEATURE_ROBOT_API_TOKEN_EXCHANGE) for time-bounded qro_ Robot API tokens (30-day
+          default, 90-day max, 20 active tokens max by default) and federated token exchange via
+          POST /sts/token (1-hour non-renewable tokens requiring exact iss/sub string matching, no
+          wildcards).
         why_it_matters: >
-          Lets security architects evaluate short-lived, federated CI/CD registry credentials ahead of
-          full GA adoption.
+          Lets security architects evaluate short-lived, federated CI/CD registry credentials ahead
+          of full GA adoption while understanding exact token TTL and claim-matching limits.
         source: https://docs.redhat.com/en/documentation/red_hat_quay/5.0/whats_new-red_hat_quay_release_notes
     deprecations:
-      - item: "One-way OperatorHub upgrade from Quay 3.x to 5.0"
-        impact: "After upgrading to Red Hat Quay 5.0, OperatorHub enforces a one-way restriction that prevents re-installing Quay 3.x in the cluster."
+      - item: "One-way OperatorHub restriction after installing Quay 5.0 Operator"
+        impact: "After you install the Red Hat Quay 5.0 Operator on a cluster, you cannot install a 3.x version of the Quay Operator from OperatorHub on that cluster."
         replacement: "Validate backups and upgrade readiness before transitioning from Quay 3.x to Quay 5.0."
-      - item: "Custom DATA_MODEL_CACHE_CONFIG setting (3.18 to 5.0 upgrade blocker)"
-        impact: "Clusters upgrading from Quay 3.18 to 5.0 with a custom DATA_MODEL_CACHE_CONFIG block the upgrade until migrated."
-        replacement: "Migrate to the GA Operator-managed Redis data model cache component before upgrading to Quay 5.0."
+      - item: "Custom DATA_MODEL_CACHE_CONFIG with managed Redis (3.18 to 5.0 upgrade blocker)"
+        impact: "Clusters upgrading from Quay 3.18 to 5.0 with a custom DATA_MODEL_CACHE_CONFIG when Redis is managed are blocked (RolloutBlocked=True, ConfigInvalid)."
+        replacement: "Either remove custom DATA_MODEL_CACHE_CONFIG before upgrading to accept managed cache defaults, or set cache.managed: false (retaining redis.managed: true) after the 5.0 Operator and CRD are installed."
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_quay/5.0/whats_new-red_hat_quay_release_notes
 
-  - version: "3.16 & 3.15"
+  - version: "3.16"
     status: previous
-    released: "2026"
-    headline: "Clair 4.8 scanning, AI Model Card UI enabled by default, global notification drawer, and formal deprecation of legacy v1 UI."
+    released: "2025-12"
+    headline: "v2 React UI GA and default, opt-in OIDC PKCE support, Clair 4.8 scanning, opt-in image pull activity tracking, and formal deprecation of legacy v1 UI."
     summary: >
-      Red Hat Quay 3.15 and 3.16 modernize private enterprise container and AI model registries:
-      Clair 4.8 provides continuous vulnerability scanning, AI Model Cards render by default in the
-      PatternFly v2 UI (ideal for ModelCar OCI registries), and legacy v1 UI and the old Container
-      Security Operator enter formal deprecation.
+      Red Hat Quay 3.16 (initial GA December 2025 through 3.16.8 in December 2026) modernized
+      private enterprise container and AI model registries: graduating the v2 React UI
+      (FEATURE_UI_V2) to GA and default, adding opt-in OIDC PKCE support (USE_PKCE, default False),
+      shipping Clair 4.8 scanning, adding opt-in image pull activity tracking, and formally
+      deprecating the legacy v1 UI and Container Security Operator (note y-stream rollbacks from
+      3.16 to 3.15 are unsupported due to non-backwards-compatible database schema upgrades).
     highlights:
-      - title: "AI Model Cards Enabled by Default in v2 UI"
+      - title: "v2 React UI Graduates to GA Default (with AI Model Cards & Superuser Panel)"
         kind: new
         what_changed: >
-          Quay's modern v2 UI now renders AI Model Cards natively by default (no longer requiring
-          manual FEATURE_UI_MODELCARD configuration), making OCI ModelCar artifacts first-class
-          citizens alongside container images.
+          Graduates the PatternFly/React v2 UI (FEATURE_UI_V2) from Technology Preview to GA and
+          default in Quay 3.16, adding the v2 Superuser panel and global read-only superuser
+          enhancements alongside AI Model Card views (GA since 3.14) for OCI ModelCar artifacts.
         why_it_matters: >
-          Sovereign AI teams can store, host Cosign/RHTAS signatures for, scan container base layers of,
-          and govern approved ModelCar OCI artifacts in the same private air-gapped registry they already
-          trust for production containers (Clair scans OS and supported language packages, not raw LLM
-          model weights).
+          Gives sovereign AI and platform teams one modern registry UI to govern both container
+          images and OCI ModelCar artifacts (Clair scans OS and supported language packages, not
+          raw LLM model weights).
         source: https://docs.redhat.com/en/documentation/red_hat_quay/3.16/html/red_hat_quay_release_notes/index
       - title: "Clair 4.8 Continuous Vulnerability Scanning"
         kind: security
@@ -105,21 +113,25 @@ releases:
           Catches newly disclosed vulnerabilities in images sitting in your registry before a single
           pod is even deployed to production.
         source: https://docs.redhat.com/en/documentation/red_hat_quay/3.16/html/red_hat_quay_release_notes/index
-      - title: "Global v2 UI Notification Drawer & Large-Layer Push Reliability"
+      - title: "OIDC PKCE, Opt-In Image Pull Activity Tracking & Custom PVC Storage Classes"
         kind: enhanced
         what_changed: >
-          Added a global notification drawer in the v2 navigation bar, refined Google Cloud Storage (GCS) compressed build
-          log handling, and exposed configurable route timeouts and automated secret garbage
-          collection in the Quay Operator (introduced in 3.14+).
+          Adds opt-in OIDC Proof Key for Code Exchange (USE_PKCE, defaults to False) for stronger
+          browser login flows, adds opt-in image pull activity tracking (FEATURE_IMAGE_PULL_STATS,
+          default False), and lets administrators set immutable install-time storageClassName
+          values on managed Postgres and ClairPostgres PVCs.
         why_it_matters: >
-          Improves day-2 operations when pushing multi-gigabyte AI ModelCar layers and keeps
-          registry credentials tidy automatically.
+          Strengthens OIDC authentication security and gives platform operators visibility into
+          active image pulls and storage placement for managed database volumes.
         source: https://docs.redhat.com/en/documentation/red_hat_quay/3.16/html/red_hat_quay_release_notes/index
     deprecations:
       - item: "Legacy Red Hat Quay v1 User Interface"
         impact: "Formally deprecated in Quay 3.16; teams should standardize on the PatternFly v2 UI."
         replacement: "Red Hat Quay v2 UI"
       - item: "Legacy Container Security Operator"
-        impact: "Deprecated across Quay 3.16 / OpenShift 4.20+."
+        impact: "Deprecated and planned for removal in a future release of Red Hat Quay and OpenShift Container Platform."
         replacement: "Red Hat Advanced Cluster Security for Kubernetes (RHACS)"
+      - item: "Y-stream rollbacks (3.16 to 3.15)"
+        impact: "Unsupported due to non-backwards-compatible database schema upgrades applied during updates."
+        replacement: "Take verified database backups before y-stream upgrades."
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_quay/3.16/html/red_hat_quay_release_notes/index

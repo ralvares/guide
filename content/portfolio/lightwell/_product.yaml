@@ -2,14 +2,16 @@
 name: Red Hat Lightwell
 short: Lightwell
 summary: >-
-  Joint Red Hat and IBM open-source supply chain remediation service delivering cryptographically signed,
-  SLSA Level 3 backported vulnerability fixes at pinned versions (Java/Maven, Python/PyPI) with CycloneDX
-  SBOMs and VEX advisories — securing production apps without risky major upgrades.
-docs: https://www.redhat.com/en/lightwell
+  Open-source supply chain remediation service delivering three SLSA Level 3 signed artifact repositories
+  per ecosystem (Validated, Remediated, and Predisclosure — excluding R1 Institutions from Predisclosure)
+  with pinned-version backports for Java/Maven and Python/PyPI (plus a Technology Preview JavaScript/npm
+  Validated repository), CycloneDX SBOMs, public Disclosure-stage VEX/OSV data, and Lightwell Lens
+  catalog-coverage evaluation.
+docs: https://docs.redhat.com/en/documentation/lightwell_network/current
 sku:
   offerings:
     - Red Hat Lightwell Network
-    - Red Hat Lightwell Clearinghouse
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 tier: add-on-product

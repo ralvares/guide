@@ -5,8 +5,13 @@ stages:
   - runtime
 maturity: ga
 support: >-
-  OpenShift Sandboxed Containers 1.14 delivers GA AWS STS and GCP WIF short-lived cloud credentials for
-  peer-pod provisioning, Hosted Control Planes support, and mixed-node clusters via Node Feature Discovery.
+  OpenShift Sandboxed Containers 1.14 (Kata Containers 3.32.0, targeting OCP 4.22) delivers GA nested
+  virtualization on GCP/AWS/Azure, GA AWS STS and GCP WIF short-lived cloud credentials for peer-pod
+  provisioning, GA Hosted Control Planes support (bare metal, Azure, AWS via DaemonSet mode; MCD not
+  supported), and GA x86_64 mixed-node clusters (enableMixedCluster: true via NFD; requires MachineConfig
+  mode — mutually exclusive with Hosted Control Planes / DaemonSet mode, and live migration across node
+  classes is unsupported).
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: ocp-5.0:sandboxed_containers/about-openshift-sandboxed-containers

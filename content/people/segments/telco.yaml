@@ -3,4 +3,5 @@ name: Telco
 hint: Mobile operators, fixed-line carriers, 5G core and RAN networks
 classification: Telecommunications providers operating critical network infrastructure under NIS2 or national telecom mandates.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

@@ -25,7 +25,8 @@ labs:
   - cluster-workload-image-inventory
   - threat-modeling-control-mapping
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 delivery_mode: hybrid
 solution_layers:
   process: >-

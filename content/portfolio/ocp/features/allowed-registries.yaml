@@ -8,8 +8,10 @@ stages:
   - platform
 maturity: ga
 support: >-
-  Opt-in day-2 configuration; allowedRegistries and blockedRegistries are mutually exclusive, and connected
-  clusters must keep required Red Hat platform registries (such as quay.io and registry.redhat.io) allowed.
+  Opt-in day-2 configuration; allowedRegistries and blockedRegistries are mutually exclusive. When
+  allowedRegistries is set, all registries — including registry.redhat.io, quay.io, the default OpenShift
+  internal image registry, and disconnected mirror registries — are blocked unless explicitly listed.
 docs_ref: ocp-5.0:security/container_security/security-registries
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

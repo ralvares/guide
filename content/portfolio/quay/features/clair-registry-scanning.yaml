@@ -6,10 +6,12 @@ stages:
   - at-rest
 maturity: ga
 support: >-
-  Clair v4 (Clair 4.9 in Red Hat Quay 5.0) scans OS packages and supported language packages in stored container
-  images at rest only — it does not provide runtime workload monitoring, Kubernetes admission blocking,
-  source-code SAST, or raw AI model weight scanning. Disconnected deployments require a separate offline
-  vulnerability-database refresh pipeline to stay current.
+  Clair v4 (Clair 4.9 in Red Hat Quay 5.0; Clair 4.8 in Quay 3.16) scans packages in stored container images
+  at rest only — it does not provide runtime workload monitoring or Kubernetes admission blocking. TLS for
+  Operator-managed clairpostgres is opt-in (overrides.tls.enabled: true) and does not provide mTLS or
+  automatic certificate rotation. Clair Disconnected is supported on IBM Power, IBM Z, and IBM LinuxONE. The
+  legacy Container Security Operator is deprecated (official replacement: RHACS).
 docs: https://docs.redhat.com/en/documentation/red_hat_quay/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

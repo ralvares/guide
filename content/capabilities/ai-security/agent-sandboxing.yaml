@@ -54,4 +54,5 @@ gaps:
 labs:
   - ai-agent-sandboxing-kata-egress
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

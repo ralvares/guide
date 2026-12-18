@@ -4,7 +4,7 @@ export const CLUSTER_SCOPED_ALL_NS_RE =
 export const FORBIDDEN_CONTENT_PHRASES = [
   { id: 'no_ibm_sel_acronym', re: /\bIBM SEL\b/, msg: 'Use full name "IBM Secure Execution for IBM Z and LinuxONE" instead of opaque "IBM SEL"' },
   { id: 'no_trustee_coco_conflation', re: /\bTrustee Confidential Containers\b/i, msg: 'Use "OpenShift Sandboxed Containers (Confidential Containers)" paired with "Red Hat build of Trustee"' },
-  { id: 'no_agentless_rhacs_vm', re: /\bagentless RHACS VM\b/i, msg: 'RHACS 5.0 RHEL VM scanning uses the roxagent guest VM agent over vsock, not agentless scanning' },
+  { id: 'no_agentless_rhacs_vm', re: /\bagentless RHACS VM\b/i, msg: 'RHACS 5.0 VM vulnerability management on OpenShift Virtualization requires an in-guest VM agent, not agentless scanning' },
   { id: 'no_trusteeconfig_restrictive', re: /TrusteeConfig Permissive and Restrictive\b/, msg: 'TrusteeConfig spec.profileType enum is Permissive and Restricted (not Restrictive)' },
   { id: 'no_lowercase_core_bpf', re: /\bcore-bpf\b/, msg: 'RHACS Collector eBPF enum is uppercase CORE_BPF, not core-bpf' },
   { id: 'no_built_into_built_in', re: /\bBuilt into built-in\b/i, msg: 'Garbled duplicated wording "Built into built-in"' },
@@ -29,6 +29,23 @@ export const FORBIDDEN_CONTENT_PHRASES = [
   { id: 'no_unqualified_mintmaker_option', re: /\bor MintMaker automatically opens\b/i, msg: 'MintMaker is an upstream Konflux service, not a verified GA downstream RHADS-SSC component' },
   { id: 'no_unqualified_tufcli_hsm_kms', re: /\btufcli(?:\s+and|\s+with)\s+HSM\/KMS\b/i, msg: 'RHTAS 1.5 PKCS#11 HSM signing for Fulcio/CTLog is Technology Preview alongside GA KMS backends' },
   { id: 'no_llama_stack_ahead_of_ga', re: /Llama Stack[^\n.]*ahead of GA/i, msg: 'Llama Stack Operator was removed in OpenShift AI 3.6 and superseded by GA Open GenAI Stack (OGX)' },
+  { id: 'no_ocp_421_adminack_required', re: /\bAdminAckRequired\b/, msg: 'OpenShift 4.21 release notes do not document AdminAckRequired for ClusterImagePolicy (document Upgradeable=False and OCPBUGS-70297 oc-mirror v2 instead)' },
+  { id: 'no_unsupported_conf_gpu_models', re: /\b(?:H100\/H200|Hopper\/Blackwell|Blackwell B200|H100 or B200)\b/i, msg: 'OpenShift Sandboxed Containers 1.14 / OpenShift AI 3.6 Confidential GPU Technology Preview supports NVIDIA H100 GPUs only' },
+  { id: 'no_trusted_libraries_tech_preview', re: /Trusted Libraries\s*\(Tech(?:nology)?\s*Preview/i, msg: 'Red Hat Trusted Libraries 1.0 reached GA (July 2026) for Python 3.12.x manylinux wheels' },
+  { id: 'no_trusted_libraries_missing_python_path', re: /packages\.redhat\.com\/trusted-libraries(?!\/python)/i, msg: 'Official Red Hat Trusted Libraries 1.0 pip index URL is https://packages.redhat.com/trusted-libraries/python/' },
+  { id: 'no_rhacs5_resolves_hardened_images_vex', re: /RHACS\s*5\.0[^\n]{0,120}(?:resolves|re-introduces)[^\n]{0,80}(?:Hardened Images|VEX[^\n]{0,40}suspension)/i, msg: 'RHACS 5.0 release notes do not state that the RHACS 4.11 Project Hummingbird Hardened Images VEX gap is resolved' },
+  { id: 'no_rhads_ssc_konflux_powered', re: /(?:Konflux-powered|powered downstream by Konflux|Konflux downstream)[^\n]{0,80}RHADS-SSC|RHADS-SSC[^\n]{0,80}(?:Konflux-powered|powered downstream by Konflux|Konflux downstream)/i, msg: 'Official RHADS-SSC 1.8/1.9 docs never describe RHADS-SSC as Konflux-powered or hermetic' },
+  { id: 'no_eu_seal_operator_citizenship', re: /\boperator citizenship\b|\bstaffing\/citizenship\b/i, msg: 'EU Cloud Sovereignty Framework v1.2.1 SOV-4 specifies EU-based operators and support delivered from within the EU under EU legal frameworks, not "operator citizenship"' },
+  { id: 'no_hcp_mixed_node_kata', re: /combine Hosted Control Planes[^\n.]{0,80}(?:Kata|mixed-node)/i, msg: 'OSC 1.14 mixed-node clusters require x86_64 MachineConfig mode and are NOT supported on Hosted Control Planes (DaemonSet mode)' },
+  { id: 'no_lightwell_lens_hcc', re: /Lightwell Lens on (?:the )?Red Hat Hybrid Cloud Console/i, msg: 'Lightwell Lens is an SBOM/manifest catalog-coverage evaluator (not described as hosted on Red Hat Hybrid Cloud Console in Lightwell Network docs)' },
+  { id: 'no_rhacm5_unsupported_upgrade_warnings', re: /unsupported upgrade(?:-path)? warnings/i, msg: 'RHACM 5.0 release notes do not document "unsupported upgrade-path warnings"' },
+  { id: 'no_pqc_422_default', re: /OpenShift\s+4\.22\+?(?:\s*(?:\/|or|and)\s*5\.0)?[^\n.]{0,120}(?:X25519MLKEM768|hybrid\s+post-quantum|post-quantum\s+TLS\s+1\.3)/i, msg: 'Hybrid PQC TLS 1.3 key exchange (X25519MLKEM768) is enabled by default in OpenShift 5.0 on predefined TLS profiles (not OpenShift 4.22)' },
+  { id: 'no_mcp_gateway_1_0', re: /\bMCP\s+[Gg]ateway\s+1\.0\b/, msg: 'Red Hat Connectivity Link 1.5 docs refer to "MCP gateway" (no "1.0" version label; supports MCP protocol 2025-11-25 and 2026-07-28)' },
+  { id: 'no_rhacs_hipaa_compliance_2', re: /(?:Compliance\s*(?:2\.0|Operator)|RHACS\s*5\.0)[^\n.]{0,100}\bHIPAA\b[^\n.]{0,60}(?:profile|benchmark|scan|support)/i, msg: 'HIPAA and NIST SP 800-190 benchmarks were removed with legacy RHACS Compliance 1.0 in RHACS 4.11/5.0' },
+  { id: 'no_short_secrets_console_plugin', re: /(?<!External\s)(?<!Management\s)\bSecrets\s+Console\s+Plug-in\b/, msg: 'Use full official OpenShift name "External Secrets Management Console Plug-in"' },
+  { id: 'no_internal_docs_cache_leak', re: /\bNOT_IN_CACHED_DOCS\b|\.docs-cache\b/i, msg: 'Never leak internal audit sentinels (NOT_IN_CACHED_DOCS) or local cache paths (.docs-cache) into customer-facing content' },
+  { id: 'no_unverified_rhacs_rhel_only_vm', re: /\bnon-RHEL\s+(?:guest\s+)?VMs\b/i, msg: 'RHACS 5.0 VM vulnerability management docs specify an in-guest VM agent and guest OS filtering (do not assert an unverified RHEL-only exclusion)' },
+  { id: 'no_unverified_keycloak_oke_matrix', re: /excluded from OpenShift Kubernetes Engine/i, msg: 'Keycloak entitlement matrix (Application Foundations / Runtimes / OKE exclusion) is not verified in cached docs; refer readers to verify subscription entitlement scope' },
 ];
 
 export function lintShellCli(cmd) {

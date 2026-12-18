@@ -1,11 +1,18 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: RHACS Scanner V4 continuous image scanning
 summary: >-
-  Scans images used by active deployments and continuously rescans as vulnerability feeds and Red Hat CSAF VEX
-  data update.
+  Default and sole vulnerability scanner in RHACS 5.0 (built on Claircore with Indexer, Matcher, and DB),
+  matching Red Hat images against authoritative Red Hat VEX data while suppressing duplicate OSV.dev
+  records and publishing resilient bundles when at least one vulnerability feed updates.
 stages:
   - runtime
 maturity: ga
+support: >-
+  Legacy StackRox Scanner (Scanner V2) is removed in RHACS 5.0 (Scanner V2 settings do not migrate). The
+  optional ROX_SCANNER_V4_RED_HAT_LAYERS_RED_HAT_VULNS_ONLY flag defaults to disabled, must now be set on
+  the Central deployment, and can cause false negatives (such as EOL products or Middleware). Existing scans
+  show CVE Origin as Other until Scanner V4 re-scans images.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: rhacs-5.0:operating/examine-images-for-vulnerabilities

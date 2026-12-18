@@ -40,6 +40,7 @@ import { OptionalBlocks } from '../blocks';
 import { BackNavBar } from '../components/BackNavBar';
 import { ComplianceBlueprint } from '../components/ComplianceBlueprint';
 import { DemoViewer } from '../components/DemoViewer';
+import { EvidenceProvenancePanel } from '../components/EvidenceProvenancePanel';
 import { FeaturesTable } from '../components/FeaturesTable';
 import { MarkdownText } from '../components/MarkdownText';
 import { MaturityLabel } from '../components/MaturityLabel';
@@ -495,6 +496,11 @@ export function ProductDetailPage() {
                 status={prod.status}
                 reviewed={prod.reviewed}
                 stale={prod.stale}
+              />
+              <EvidenceProvenancePanel
+                trustTier={prod.trust_tier}
+                trustNote={prod.trust_note}
+                evidence={prod.evidence}
               />
             </StackItem>
             <StackItem>

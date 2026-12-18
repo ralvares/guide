@@ -3,9 +3,10 @@ name: Network Observability Operator
 short: NetObserv
 summary: >-
   Opt-in included operator that captures eBPF-based network flow visibility (configured via FlowCollector with
-  Loki flow storage, Prometheus metrics, or Kafka/IPFIX/OpenTelemetry flow exporters), with opt-in packet drop
-  diagnostics, NetworkPolicy allow/deny events (requiring privileged eBPF agents), and IPsec encryption status
-  (when cluster OVN-Kubernetes IPsec is enabled).
+  Loki flow storage, Prometheus metrics, or Kafka/IPFIX/OpenTelemetry flow exporters), with GA opt-in packet
+  drop diagnostics and IPsec encryption status (when cluster OVN-Kubernetes IPsec is enabled), plus
+  Technology Preview NetworkPolicy/ANP/EgressFirewall allow/deny NetworkEvents (requiring OVNObservability
+  via TechPreviewNoUpgrade, not for production SLAs).
 upstream:
   - NetObserv
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/networking-network_observability_con
@@ -13,5 +14,6 @@ sku:
   offerings:
     - Included with Red Hat OpenShift Container Platform
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 tier: included-operator

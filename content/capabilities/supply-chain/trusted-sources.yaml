@@ -25,7 +25,8 @@ mitigates:
 labs:
   - trusted-sources-allowed-registries
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 delivery_mode: hybrid
 solution_layers:
   process: >-

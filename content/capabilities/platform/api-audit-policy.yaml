@@ -37,4 +37,5 @@ mitigates:
 labs:
   - audit-forensics-who-did-what
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

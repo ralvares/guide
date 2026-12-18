@@ -9,7 +9,7 @@ answer: >-
   Identity Manager (ZTWIM / SPIFFE)
   to give each agent a short-lived cryptographic identity (see the Segmentation & Isolation track for Service Mesh
   L7 AuthorizationPolicies), with optional Red Hat Connectivity Link 1.5 (Kuadrant)
-  MCP Gateway 1.0 (GA, supporting OAuth 2.0 client credentials in 1.5.1, NeMo Guardrails tool-call inspection, and
+  MCP Gateway (GA, supporting OAuth 2.0 client credentials in 1.5.1, NeMo Guardrails tool-call inspection, and
   audit trails; OpenShift AI 3.6 spec.gateway and AI Hub MCP Catalog integration remains Tech Preview) adding
   per-tool MCP authorization — while enforcing document-level RAG authorization
   inside your RAG/vector-DB application against your corporate IdP and requiring human approval for high-impact
@@ -31,4 +31,5 @@ variants:
   - RAG authorization security
 difficulty: intermediate
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

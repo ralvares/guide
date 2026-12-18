@@ -11,4 +11,5 @@ nist_pivot:
   - IA-2
   - IA-5
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

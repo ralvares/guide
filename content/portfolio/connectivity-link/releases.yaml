@@ -5,30 +5,36 @@ releases:
   - version: "1.5"
     status: current
     released: "2026-12"
-    headline: "MCP Gateway 1.0 GA with NeMo Guardrails tool-call inspection, OAuth 2.0 client credentials (1.5.1), AI TokenRateLimitPolicy, and disconnected install GA."
+    headline: "MCP Gateway GA with NeMo Guardrails tool-call inspection, OAuth 2.0 client credentials (1.5.1), AI TokenRateLimitPolicy, and disconnected install GA."
     summary: >
       Red Hat Connectivity Link 1.5 (including 1.5.1, December 2026) graduates Model Context Protocol (MCP) Gateway
-      1.0 to General Availability on Kubernetes Gateway API, Istio/Envoy, and CNCF Kuadrant. It brings GA NeMo
+      to General Availability on Kubernetes Gateway API, Istio/Envoy, and CNCF Kuadrant. It brings GA NeMo
       Guardrails inspection, blocking, and masking of MCP tool calls, audit trails, OAuth 2.0 client credentials
       for upstream MCP backends, multi-provider AI token rate limiting, and disconnected deployment support.
     highlights:
-      - title: "Model Context Protocol (MCP) Gateway 1.0 with NeMo Guardrails & OAuth 2.0 (GA)"
+      - title: "Model Context Protocol (MCP) Gateway with NeMo Guardrails & OAuth 2.0 (GA)"
         kind: new
         what_changed: >
-          Graduates MCP Gateway 1.0 to General Availability with support for the stateless MCP protocol, structured
-          audit trail configuration, and NVIDIA NeMo Guardrails integration for inspecting, blocking, and masking
-          MCP tool calls. The 1.5.1 update adds OAuth 2.0 client credentials flow for authenticating upstream MCP
-          backends plus NeMo Guardrails tracing and metrics.
+          Graduates MCP Gateway to General Availability supporting both 2025-11-25 (stateful) and
+          2026-07-28 (stateless) MCP protocol versions from a single instance, structured audit
+          trail configuration, and NVIDIA NeMo Guardrails integration for inspecting, blocking, and
+          masking MCP tool calls. The 1.5.1 update (RHSA-2026:109592, Dec 2026) adds OAuth 2.0
+          client credentials flow for authenticating upstream MCP backends (CONNLINK-1714),
+          NeMo Guardrails tracing and metrics without logging content/credentials (CONNLINK-1882),
+          enforces AuthPolicy before TokenRateLimitPolicy on shared HTTPRoutes (CONNLINK-2033),
+          and rejects TelemetryPolicy expressions reading sensitive headers (CONNLINK-1884).
         why_it_matters: >
           Gives security teams a single authenticated, auditable policy gateway in front of enterprise MCP servers
           so autonomous AI agents cannot invoke unauthorized tools or leak sensitive data.
         source: https://docs.redhat.com/en/documentation/red_hat_connectivity_link/1.5/whats_new-ref_relnotes_intro
-      - title: "AI Gateway TokenRateLimitPolicy and Disconnected Installation (GA)"
+      - title: "AI Gateway TokenRateLimitPolicy Enhancements, GRPCRoute & Disconnected Installation (GA)"
         kind: security
         what_changed: >
-          TokenRateLimitPolicy reaches GA with support for OpenAI, Google Gemini, and AWS Bedrock APIs, JSON
-          Pointer extraction, and token reservation. Disconnected (air-gapped) installation, GRPCRoute policy
-          attachment, IBM Power/LinuxONE support, and the Red Hat Developer Hub plugin are also GA.
+          Enhances TokenRateLimitPolicy with OpenAI, Google Gemini, and AWS Bedrock usage
+          extraction, JSON Pointer extraction, and token reservation. Disconnected (air-gapped)
+          installation, GRPCRoute policy attachment (for AuthPolicy and RateLimitPolicy CRs,
+          excluding TokenRateLimitPolicy CRs), IBM Power/LinuxONE support, and the Red Hat
+          Developer Hub plugin reach GA (TLS policies additionally require cert-manager Operator).
         why_it_matters: >
           Prevents runaway token spend and denial-of-wallet abuse across sovereign and air-gapped Model-as-a-Service
           deployments without writing custom proxy plugins.
@@ -44,7 +50,7 @@ releases:
           while clearly distinguishing preview console and egress extensions.
         source: https://docs.redhat.com/en/documentation/red_hat_connectivity_link/1.5/whats_new-ref_relnotes_intro
     deprecations:
-      - item: "MissingDependency fail-open monitoring caveat on Gateway policies"
-        impact: "If a required external auth or guardrail dependency is missing, AuthPolicy or gateway enforcement can report MissingDependency; operators must monitor policy status conditions so enforcement does not silently fail open."
-        replacement: "Alert on Connectivity Link AuthPolicy and Kuadrant CR status conditions in Prometheus/Alertmanager and validate fail-closed policy enforcement in staging."
+      - item: "MissingDependency startup fail-open bug on Kuadrant CR (RHCL 1.4.3 / 1.5.0)"
+        impact: "If the RHCL operator starts before Authorino/Limitador CRDs or the Gateway API provider are installed, the Kuadrant CR reports Ready=False (MissingDependency) and AuthPolicy, RateLimitPolicy, and TokenRateLimitPolicy report Accepted=False and fail open."
+        replacement: "Restart the RHCL operator pod (oc delete pod -n <namespace> -l app=kuadrant,control-plane=controller-manager) after dependent operators are installed and verify Kuadrant Ready=True and policy Enforced=True."
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_connectivity_link/1.5/whats_new-ref_relnotes_intro

@@ -25,4 +25,5 @@ variants:
   - business case for zero trust east west segmentation
 difficulty: basic
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

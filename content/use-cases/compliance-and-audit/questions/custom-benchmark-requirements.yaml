@@ -21,4 +21,5 @@ variants:
   - custom compliance checks openshift
 difficulty: intermediate
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

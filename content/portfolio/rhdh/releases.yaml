@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../../schemas/releases.schema.json
+product: rhdh
+updated: "2026-12-18"
+releases:
+  - version: "2.1"
+    status: current
+    released: "2026"
+    headline: "Backstage 1.54.9 on RHEL 10, default NetworkPolicies, MCP server OIDC/RBAC + audit logging, dynamic-only auth plugins, and removal of Old Frontend System & PostgreSQL 14."
+    summary: >
+      Red Hat Developer Hub 2.1 (productized Backstage 1.54.9 rebased on RHEL 10) hardens platform
+      security with default Operator/Helm NetworkPolicies, MCP server Bearer/OIDC authentication
+      and Backstage RBAC action filtering with audit logging, OAuth unverified-email rejection, and
+      TechDocs custom MkDocs plugin allowlisting. Note that RBAC remains disabled by default until
+      explicitly enabled, authentication providers must be installed as dynamic plugins, and
+      PostgreSQL 14 and the Old Frontend System (Scalprum) are removed.
+    highlights:
+      - title: "Default NetworkPolicies, MCP Server Auth/Audit & OAuth/TechDocs Hardening (GA)"
+        kind: security
+        what_changed: >
+          Adds default NetworkPolicy resources via Operator and Helm, secures the RHDH MCP server
+          with Bearer/OIDC authentication, Backstage RBAC, readOnly/destructive action filters, and
+          audit logging, rejects unverified OAuth email addresses at sign-in, requires explicit
+          allowlisting of custom TechDocs MkDocs plugins, and enforces short-lived GitHub App tokens
+          for GA Bulk Import in Orchestrator mode. Note: the RBAC plugin is installed but disabled
+          by default until administrators enable it and declare policy admins.
+        why_it_matters: >
+          Eliminates default-open portal networking, prevents unverified OAuth account takeovers,
+          and applies auditable RBAC to AI/MCP developer-portal queries.
+        source: https://docs.redhat.com/en/documentation/red_hat_developer_hub/2.1
+      - title: "Backstage 1.54.9 on RHEL 10 & Intelligent Assistant (GA)"
+        kind: new
+        what_changed: >
+          Rebases RHDH 2.1 container images on RHEL 10 with Backstage 1.54.9, renames Developer
+          Lightspeed to Red Hat Developer Hub intelligent assistant with feature-based permissions,
+          and keeps Scorecard plugins in Technology Preview (with ARM64, DevHubPluginCatalog, and
+          MCP Registry entity provider in Developer Preview).
+        why_it_matters: >
+          Provides an enterprise-supported portal foundation with granular permissions over
+          AI-assisted developer workflows.
+        source: https://docs.redhat.com/en/documentation/red_hat_developer_hub/2.1
+    deprecations:
+      - item: "Old Frontend System (Scalprum), static auth providers & PostgreSQL 14"
+        impact: "Removed in RHDH 2.1 (New Frontend System is now the sole frontend; auth providers must be installed as dynamic plugins under auth.providers.<id>; Guest login is no longer auto-enabled in development; supported databases are PostgreSQL 15 through 18, and the default local PostgreSQL image jumps from 15 to 18 without auto-migration; Helm chart values are incompatibly restructured)."
+        replacement: "New Frontend System, dynamic authentication plugins, migrated/pinned PostgreSQL 15-18, and updated 2.1 Helm values"
+      - item: "Generic fast OLM channel, disabled plugin flag & legacy orchestrator.workflow.<id> RBAC"
+        impact: "Deprecated in RHDH 2.1 (disabled flag slated for removal in 2.3; minor/major upgrades cannot skip versions; legacy per-workflow orchestrator.workflow.<workflow_id> permission strings are deprecated without automatic migration)."
+        replacement: "Versioned fast-2.1 OLM channel, enabled plugin flag, and IS_ALLOWED_WORKFLOW_ID RBAC conditional policies"
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_developer_hub/2.1

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../../../schemas/resource.schema.json
-title: Red Hat Connectivity Link 1.5 (MCP Gateway 1.0) Security Documentation
+title: Red Hat Connectivity Link 1.5 (MCP Gateway) Security Documentation
 url: https://docs.redhat.com/en/documentation/red_hat_connectivity_link/
 read_this_if: >-
   You are securing Model Context Protocol (MCP) tool servers and AI API gateways with OAuth 2.0, token rate
@@ -13,4 +13,5 @@ audiences:
   - platform-engineer
   - devsecops-engineer
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

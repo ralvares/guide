@@ -7,4 +7,5 @@ nist_pivot:
   - CA-2
   - CA-7
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

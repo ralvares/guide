@@ -1437,13 +1437,13 @@
     - title: Check install-time FIPS mode configuration on the cluster
       why: FIPS mode is install-time only and excludes hybrid PQC key exchange (X25519MLKEM768) when strict FIPS mode is active.
       command: oc get configmap cluster-config-v1 -n kube-system -o jsonpath='{.data.install-config}' | grep -i fips || echo "fips not enabled in install-config"
-      expect: Prints fips true on FIPS-installed clusters or confirms standard non-FIPS mode where hybrid PQC TLS 1.3 is enabled by default on OpenShift Container Platform (OCP) 4.22+.
+      expect: Prints fips true on FIPS-installed clusters or confirms standard non-FIPS mode where hybrid PQC TLS 1.3 is enabled by default on OpenShift Container Platform (OCP) 5.0 predefined TLS profiles.
     - title: Test TLS 1.3 hybrid post-quantum key exchange negotiation
-      why: On non-FIPS OpenShift 4.22+/5.0 clusters, TLS 1.3 endpoints negotiate X25519MLKEM768 automatically with OpenSSL 3.5+ / modern clients.
+      why: On non-FIPS OpenShift 5.0 clusters using predefined Old, Intermediate, or Modern TLS profiles, Go-based TLS 1.3 endpoints negotiate X25519MLKEM768 automatically with OpenSSL 3.5+ / modern clients.
       command: |-
         API_HOST=$(oc whoami --show-server | sed -E 's#https?://([^/:]+).*#\1#')
         openssl s_client -connect "${API_HOST}:6443" -servername "$API_HOST" -tls1_3 </dev/null 2>/dev/null | grep -E "Protocol|Cipher|Server Temp Key|Negotiated TLS1.3 group" || true
-      expect: Displays TLSv1.3 protocol and X25519MLKEM768 key exchange group on non-FIPS OpenShift Container Platform (OCP) 4.22+/5.0 clusters with a PQC-capable OpenSSL client.
+      expect: Displays TLSv1.3 protocol and X25519MLKEM768 key exchange group on non-FIPS OpenShift Container Platform (OCP) 5.0 clusters (predefined TLS profiles) with a PQC-capable OpenSSL client.
 - key: cert-manager-automated-certificates
   title: Automated X.509 Certificate Lifecycle with cert-manager Operator
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication

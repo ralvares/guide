@@ -13,28 +13,31 @@ summary: >-
   OpenShift technical controls support access control, audit logs, integrity, and encryption while
   BAAs, workforce policies, and risk analyses stay customer-owned.
 enforcement_note: >-
-  In force for U.S. healthcare covered entities and business associates (enforced by HHS OCR)
+  In force for U.S. healthcare covered entities and business associates (45 CFR Part 164 Subpart C)
 auditor_guidance:
   scope_and_isolation: >-
-    The HIPAA Security Rule (45 CFR Part 164, Subpart C, enforced by HHS OCR) requires Covered Entities
+    The HIPAA Security Rule (45 CFR Part 164, Subpart C, 10-1-25 CFR edition) requires Covered Entities
     and Business Associates to safeguard electronic Protected Health Information (ePHI) via
-    Administrative, Physical, and Technical Safeguards. There is NO such thing as HIPAA-certified
-    software. Self-managed OpenShift runs inside the customer's environment (Red Hat does not sign a
-    BAA for self-managed software; BAAs apply only where a vendor creates, receives, maintains, or
-    transmits ePHI on eligible managed services). Customer owns the enterprise Security Risk Analysis,
-    BAAs, workforce sanctions, and Breach Notification Rule compliance.
+    Administrative (§164.308), Physical (§164.310), and Technical (§164.312) Safeguards, separating
+    Required implementation specifications from Addressable specifications (§164.306(d): addressable
+    must be implemented if reasonable and appropriate, or else documented with an equivalent
+    alternative) and mandating 6-year documentation retention (§164.316(b)(2)(i)). There is NO such
+    thing as HIPAA-certified software. Self-managed OpenShift runs inside the customer's environment
+    (verify Red Hat BAA eligibility directly for managed cloud services vs self-managed software).
+    Customer owns the enterprise Security Risk Analysis, BAAs (§164.314), workforce sanctions, and
+    Breach Notification Rule compliance.
   what_auditors_ask:
-    - Show me your accurate, thorough, enterprise-wide Security Risk Analysis (45 CFR 164.308(a)(1)(ii)(A)) and Risk Management Plan covering every cluster, database, PV, backup, and log that touches ePHI.
-    - Show me signed Business Associate Agreements (BAAs) for every cloud provider, managed service, SIEM, or backup vendor that receives, maintains, or transmits ePHI.
-    - Show me ePHI encryption in transit and at rest (including application databases and PVs, not just etcd), unique user IDs/MFA, immutable audit logs (164.312(b)) with regular information system activity review (164.308(a)(1)(ii)(D)), and your 60-day HIPAA Breach Notification procedures.
+    - Show me your accurate, thorough, enterprise-wide Security Risk Analysis (45 CFR 164.308(a)(1)(ii)(A)) and Risk Management Plan covering every cluster, database, PV, backup, and log that touches ePHI, plus 6-year documentation retention (164.316(b)(2)(i)).
+    - Show me signed Business Associate Agreements (BAAs, 164.314) for every cloud provider, managed service, SIEM, or backup vendor that receives, maintains, or transmits ePHI.
+    - Show me your ePHI encryption assessment and controls at rest (164.312(a)(2)(iv), Addressable) and in transit (164.312(e)(2)(ii), Addressable) across application databases and PVs (not just etcd), unique user identification (164.312(a)(2)(i), Required) and person/entity authentication (164.312(d)), audit controls recording and examining ePHI system activity (164.312(b)) with periodic information system activity review (164.308(a)(1)(ii)(D)), and 60-day HIPAA Breach Notification procedures (164.404(b)).
   dont_say_this:
-    - Do not ever say OpenShift is HIPAA-certified or promise that Red Hat will sign a HIPAA BAA for self-managed OpenShift Container Platform subscriptions (on-prem or self-managed in a public cloud); Red Hat BAAs apply only to HIPAA-qualified managed cloud services such as Red Hat OpenShift Service on AWS (ROSA) or OpenShift Dedicated Customer Cloud Subscriptions.
+    - Do not ever say OpenShift is HIPAA-certified or promise that Red Hat will sign a HIPAA BAA for self-managed OpenShift Container Platform subscriptions (verify Red Hat BAA eligibility directly for managed cloud services).
     - Do not claim Kubernetes etcd encryption protects ePHI stored inside EHR databases, persistent volumes, or object buckets (etcd encryption covers Kubernetes Secrets, ConfigMaps, Routes, and OAuth tokens only).
-    - Do not ignore the Security Risk Analysis (lack of a thorough, updated enterprise Risk Analysis is the number-one HHS OCR enforcement finding and fine driver).
+    - Do not treat Addressable encryption specifications as optional without a documented risk assessment and equivalent alternative under 45 CFR 164.306(d), and do not skip the Required enterprise Security Risk Analysis (164.308(a)(1)(ii)(A)).
   evidence_artifacts:
-    - Current enterprise-wide HIPAA Security Risk Analysis, Risk Management Plan, workforce HIPAA training/sanction logs, and signed BAAs for all in-scope infrastructure/SIEM/backup vendors.
-    - "Technical Safeguard (164.312) evidence pack: TLS/mTLS and database/PV encryption configurations, IdP unique-user/MFA and automatic logoff settings, least-privilege RBAC exports, and Compliance Operator and Red Hat Advanced Cluster Security (RHACS) posture reports."
-    - Immutable external SIEM audit logs tracking ePHI and platform access with documented periodic review records, OpenShift API for Data Protection (OADP) and etcd contingency and emergency-mode restore drill logs (164.308(a)(7)), and breach-assessment playbooks.
+    - Current enterprise-wide HIPAA Security Risk Analysis, Risk Management Plan, workforce HIPAA training/sanction logs, 6-year policy/procedure retention records (164.316), and signed BAAs (164.314) for all in-scope infrastructure/SIEM/backup vendors.
+    - "Technical Safeguard (164.312) evidence pack: TLS/mTLS and database/PV encryption configurations (164.312(a)(2)(iv) & (e)(2)(ii)), IdP unique-user authentication (164.312(a)(2)(i) & (d)) and automatic logoff settings, least-privilege RBAC exports, and Compliance Operator and Red Hat Advanced Cluster Security (RHACS) posture reports."
+    - External SIEM audit logs supporting 164.312(b) activity recording/examination with documented periodic review records (164.308(a)(1)(ii)(D)), OpenShift API for Data Protection (OADP) and etcd contingency and emergency-mode restore drill logs (164.308(a)(7)), and breach-assessment playbooks.
 segments:
   - healthcare
 hubs:
@@ -48,4 +51,5 @@ resolution: process
 in_force: '2005-04-20'
 url: https://www.hhs.gov/hipaa/for-professionals/security/index.html
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

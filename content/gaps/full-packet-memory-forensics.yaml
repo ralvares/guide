@@ -4,4 +4,5 @@ statement: Continuous full packet capture, live memory dumps and forensic disk i
 mitigation: Use Red Hat Advanced Cluster Security (RHACS) process trees, OpenShift API audit logs and Network Observability Operator (NetObserv) flow records for rapid container forensics.
 who_does_it: Customer SOC forensic and NDR partner tools.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

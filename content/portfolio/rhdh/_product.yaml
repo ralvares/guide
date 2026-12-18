@@ -2,8 +2,9 @@
 name: Red Hat Developer Hub
 short: Developer Hub
 summary: >-
-  Internal developer portal providing golden-path software templates with built-in scanning, signing and
-  security policy integrations.
+  Internal developer portal (productized Backstage) where platform teams author self-service golden-path
+  Software Templates and enable dynamic plugins to wire scanning, signing, and security policy gates into
+  developer workflows.
 upstream:
   - Backstage
 docs: https://docs.redhat.com/en/documentation/red_hat_developer_hub/
@@ -14,5 +15,6 @@ sku:
     - Red Hat Developer Hub
     - Red Hat Advanced Developer Suite
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 tier: add-on-product

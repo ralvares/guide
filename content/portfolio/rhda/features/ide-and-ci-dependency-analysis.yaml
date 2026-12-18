@@ -1,13 +1,15 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: IDE and CI software composition analysis (RHDA)
+name: IDE dependency analysis via Trusted Profile Analyzer Exhort endpoint
 summary: >-
-  Scans application dependency manifests (Maven, npm, Python, Go) directly inside VS Code, IntelliJ, OpenShift
-  Dev Spaces, and CI pipelines using Trusted Profile Analyzer and Red Hat VEX before vulnerable libraries are
-  even committed.
+  IDE plugin that sends dependency analysis requests to the Red Hat Trusted Profile Analyzer Exhort
+  backend endpoint to generate package dependency and vulnerability reports within the IDE framework.
 stages:
   - source
-  - build
-maturity: ga
+maturity: verify
+support: >-
+  Verified only from the Exhort backend reference in Red Hat Trusted Profile Analyzer 3.2 documentation;
+  standalone RHDA IDE/CI support matrices are not cached locally and must be verified against official
+  RHDA product documentation.
 docs: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/
 links:
   - type: blog

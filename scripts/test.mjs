@@ -8,6 +8,16 @@ import MiniSearch from 'minisearch';
 import { buildData } from './build-data.mjs';
 import { parseStrictYaml, walkYamlFiles } from './lib/yaml-loader.mjs';
 import { FORBIDDEN_CONTENT_PHRASES, lintShellCli } from './lib/audit-guards.mjs';
+import {
+  MANIFEST_REL_PATH,
+  formatCachedMarkdown,
+  isValidPdfBuffer,
+  normalizePdfText,
+  parseFrontmatter,
+  resolveCacheRelPath,
+  validateUpstreamManifest,
+} from './lib/docs-cache.mjs';
+import { quoteExistsInDoc, verifyEvidenceMap } from './lib/evidence.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -277,6 +287,23 @@ function runGuardSelfTests(dataDir) {
     no_unqualified_mintmaker_option: 'Mend Renovate or MintMaker automatically opens PRs',
     no_unqualified_tufcli_hsm_kms: 'PQC-ready tufcli with HSM/KMS backends',
     no_llama_stack_ahead_of_ga: 'evaluate unified Llama Stack agent workflows ahead of GA',
+    no_ocp_421_adminack_required: 'pre-upgrade AdminAckRequired checks when mirrored signatures are absent',
+    no_unsupported_conf_gpu_models: 'NVIDIA Hopper/Blackwell Confidential GPUs',
+    no_trusted_libraries_tech_preview: 'Red Hat Trusted Libraries (Technology Preview)',
+    no_trusted_libraries_missing_python_path: 'packages.redhat.com/trusted-libraries',
+    no_rhacs5_resolves_hardened_images_vex: 'RHACS 5.0 resolves the temporary RHACS 4.11 VEX suspension for Red Hat Hardened Images',
+    no_rhads_ssc_konflux_powered: 'Konflux-powered Red Hat Advanced Developer Suite (RHADS-SSC)',
+    no_eu_seal_operator_citizenship: 'EU operator citizenship required by SOV-4',
+    no_hcp_mixed_node_kata: 'combine Hosted Control Planes isolation with selective Kata VM worker nodes',
+    no_lightwell_lens_hcc: 'Lightwell Lens on Red Hat Hybrid Cloud Console',
+    no_rhacm5_unsupported_upgrade_warnings: 'surfaces unsupported upgrade-path warnings',
+    no_pqc_422_default: 'OpenShift 4.22+ and 5.0 negotiate X25519MLKEM768 hybrid post-quantum TLS 1.3 by default',
+    no_mcp_gateway_1_0: 'Red Hat Connectivity Link 1.5 delivers GA MCP Gateway 1.0',
+    no_rhacs_hipaa_compliance_2: 'RHACS 5.0 Compliance 2.0 supports HIPAA benchmark profiles',
+    no_short_secrets_console_plugin: 'Enable the Secrets Console Plug-in for visibility',
+    no_internal_docs_cache_leak: 'Details are not cached locally in .docs-cache/ (NOT_IN_CACHED_DOCS)',
+    no_unverified_rhacs_rhel_only_vm: 'non-RHEL guest VMs remain out of scope for RHACS 5.0',
+    no_unverified_keycloak_oke_matrix: 'Keycloak is excluded from OpenShift Kubernetes Engine [OKE]',
   };
   for (const rule of FORBIDDEN_CONTENT_PHRASES) {
     const sample = badSamples[rule.id];
@@ -332,6 +359,178 @@ function runGuardSelfTests(dataDir) {
   console.log(`PASS guard self-tests (${FORBIDDEN_CONTENT_PHRASES.length} phrase guards + ${badCommands.length} CLI negatives + ${goodCommands.length} CLI positives + regulation product_id check).`);
 }
 
+function runDocsCacheSelfTests() {
+  // 1. Validate docs/upstream-sources.yaml covers every portfolio product
+  const portfolioDir = path.join(ROOT, 'content', 'portfolio');
+  const prodIds = fs
+    .readdirSync(portfolioDir, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && fs.existsSync(path.join(portfolioDir, d.name, '_product.yaml')))
+    .map((d) => d.name)
+    .sort();
+  const manifest = parseStrictYaml(path.join(ROOT, MANIFEST_REL_PATH)).data;
+  const errors = validateUpstreamManifest(manifest, prodIds);
+  if (errors.length > 0) {
+    throw new Error(`Upstream docs manifest failed validation:\n${errors.join('\n')}`);
+  }
+
+  // 2. Verify PDF magic check rejects HTML error pages and accepts real PDF headers
+  if (!isValidPdfBuffer(Buffer.from('%PDF-1.7\n1 0 obj\n<<>>\nendobj'))) {
+    throw new Error('isValidPdfBuffer failed to accept valid PDF header');
+  }
+  if (isValidPdfBuffer(Buffer.from('<!DOCTYPE html><html>403 Forbidden</html>'))) {
+    throw new Error('isValidPdfBuffer failed to reject HTML payload');
+  }
+
+  // 3. Verify PDF text normalization + frontmatter round-trip
+  const norm = normalizePdfText('Title\uFB01le\n12\nContents..........4\fSecond page\n');
+  if (!norm.includes('<!-- page 1 -->') || !norm.includes('Titlefile') || !norm.includes('<!-- page 2 -->') || norm.includes('..........4')) {
+    throw new Error(`normalizePdfText output unexpected: ${norm}`);
+  }
+  const md = formatCachedMarkdown(
+    {
+      category: 'portfolio',
+      id: 'rhacs',
+      version: '5.0',
+      guide: 'discover',
+      format: 'pdf',
+      source_url: 'https://example.com/a.pdf',
+      sha256: 'abc123',
+      pages: 10,
+      fetched_at: '2026-12-18T00:00:00.000Z',
+    },
+    norm,
+  );
+  const fm = parseFrontmatter(md);
+  if (fm?.id !== 'rhacs' || fm?.sha256 !== 'abc123' || fm?.pages !== 10) {
+    throw new Error(`parseFrontmatter round-trip failed: ${JSON.stringify(fm)}`);
+  }
+  const rel = resolveCacheRelPath('portfolio', 'openshift-ai', '3.6', 'whats-new');
+  if (rel !== '.docs-cache/portfolio/openshift-ai/3.6/whats-new.md') {
+    throw new Error(`resolveCacheRelPath unexpected: ${rel}`);
+  }
+
+  console.log(`PASS docs-cache self-tests (${prodIds.length} portfolio products covered in ${MANIFEST_REL_PATH}, PDF/frontmatter helpers verified).`);
+}
+
+function runEvidenceSelfTests() {
+  // 1. Positive match across PDF line-wrap & hyphenation
+  const sampleDoc = 'OpenShift Container Platform 5.0 adds support for quantum-\nsafe key encapsulation across all Go-based TLS servers.';
+  if (!quoteExistsInDoc(sampleDoc, 'quantum-safe key encapsulation across all Go-based TLS servers')) {
+    throw new Error('quoteExistsInDoc failed to match wrapped PDF quote');
+  }
+  // 2. Negative match rejects fabricated claim & too-short quotes
+  if (quoteExistsInDoc(sampleDoc, 'AdminAckRequired pre-upgrade check for disconnected clusters')) {
+    throw new Error('quoteExistsInDoc falsely matched fabricated quote');
+  }
+  if (quoteExistsInDoc(sampleDoc, 'OpenShift 5.0')) {
+    throw new Error('quoteExistsInDoc failed to reject short (<20 char) quote');
+  }
+  // 3. verifyEvidenceMap catches missing feature & frontmatter-only quotes
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'spk-ev-'));
+  try {
+    fs.mkdirSync(path.join(tmpDir, '.docs-cache', 'portfolio', 'ocp', '5.0'), { recursive: true });
+    fs.writeFileSync(
+      path.join(tmpDir, '.docs-cache', 'portfolio', 'ocp', '5.0', 'test.md'),
+      '---\ntitle: "Fake frontmatter secret phrase that should not match"\n---\n\n# Heading\nActual upstream body text verifying the feature.\n',
+      'utf8',
+    );
+    const badRes = verifyEvidenceMap({
+      rootDir: tmpDir,
+      evidenceMap: {
+        features: {
+          'ocp/demo': [{ doc: 'portfolio/ocp/5.0/test.md', quote: 'Fake frontmatter secret phrase that should not match' }],
+        },
+        releases: {},
+        compliance: {},
+      },
+      requiredFeatureIds: ['ocp/demo', 'ocp/missing'],
+      requiredReleaseKeys: [],
+      requiredComplianceIds: [],
+    });
+    if (badRes.errors.length !== 2) {
+      throw new Error(`Expected 2 errors from verifyEvidenceMap negative test, got ${badRes.errors.length}: ${badRes.errors.join('; ')}`);
+    }
+    const goodRes = verifyEvidenceMap({
+      rootDir: tmpDir,
+      evidenceMap: {
+        features: {
+          'ocp/demo': [{ doc: 'portfolio/ocp/5.0/test.md', quote: 'Actual upstream body text verifying the feature.' }],
+        },
+        releases: {},
+        compliance: {},
+      },
+      requiredFeatureIds: ['ocp/demo'],
+      requiredReleaseKeys: [],
+      requiredComplianceIds: [],
+    });
+    if (goodRes.errors.length !== 0 || goodRes.checkedQuotes !== 1) {
+      throw new Error(`Expected 0 errors from verifyEvidenceMap positive test, got: ${goodRes.errors.join('; ')}`);
+    }
+    // 4. Reject Table-of-Contents snippet as low-quality quote
+    const tocRes = verifyEvidenceMap({
+      rootDir: tmpDir,
+      evidenceMap: {
+        features: {
+          'ocp/demo': [{ doc: 'portfolio/ocp/5.0/test.md', quote: 'Contents 1 Secure User access Manage RBAC concepts overview' }],
+        },
+        releases: {},
+        compliance: {},
+      },
+      requiredFeatureIds: ['ocp/demo'],
+      requiredReleaseKeys: [],
+      requiredComplianceIds: [],
+      structuralOnly: true,
+    });
+    if (tocRes.errors.length === 0) {
+      throw new Error('verifyEvidenceMap failed to reject PDF Table-of-Contents snippet');
+    }
+    // 5. Reject page-marker and Markdown heading quotes
+    const headerRes = verifyEvidenceMap({
+      rootDir: tmpDir,
+      evidenceMap: {
+        features: {
+          'ocp/demo': [{ doc: 'portfolio/ocp/5.0/test.md', quote: '# Document Title <!-- page 1 -->' }],
+        },
+        releases: {},
+        compliance: {},
+      },
+      requiredFeatureIds: ['ocp/demo'],
+      requiredReleaseKeys: [],
+      requiredComplianceIds: [],
+      structuralOnly: true,
+    });
+    if (headerRes.errors.length === 0) {
+      throw new Error('verifyEvidenceMap failed to reject Markdown title / page-marker quote');
+    }
+    // 6. Reject internal extraction sentinels or .docs-cache paths leaked into claim strings
+    const sentinelRes = verifyEvidenceMap({
+      rootDir: tmpDir,
+      evidenceMap: {
+        features: {
+          'ocp/demo': [{
+            claim: 'Feature matrix is NOT_IN_CACHED_DOCS under .docs-cache/portfolio/ocp/.',
+            doc: 'portfolio/ocp/5.0/test.md',
+            quote: 'Actual upstream body text verifying the feature.',
+          }],
+        },
+        releases: {},
+        compliance: {},
+      },
+      requiredFeatureIds: ['ocp/demo'],
+      requiredReleaseKeys: [],
+      requiredComplianceIds: [],
+      structuralOnly: true,
+      requireClaims: true,
+    });
+    if (sentinelRes.errors.length === 0) {
+      throw new Error('verifyEvidenceMap failed to reject NOT_IN_CACHED_DOCS / .docs-cache sentinel in claim');
+    }
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+  console.log('PASS evidence-binding self-tests (quote matcher, hyphen unwrap, frontmatter strip, TOC rejection, missing-feature guard).');
+}
+
 function main() {
   // 1. Build primary data & validate every output JSON against schemas/built/
   const dataDir = path.join(ROOT, 'site', 'public', 'data');
@@ -350,6 +549,12 @@ function main() {
 
   // 5. Audit guard & CLI linter self-tests
   runGuardSelfTests(dataDir);
+
+  // 6. Upstream docs cache manifest & helper self-tests
+  runDocsCacheSelfTests();
+
+  // 7. Evidence-binding verifier self-tests
+  runEvidenceSelfTests();
 }
 
 main();

@@ -12,7 +12,8 @@ see_also:
   - air-gapped
   - confidential-computing
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 category: architecture
 analogy: >-
   Owning the house, holding the only copy of the keys, and being able to run your own power generator even if

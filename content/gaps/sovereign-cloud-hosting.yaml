@@ -8,4 +8,5 @@ mitigation: >-
   Run OpenShift on your own in-country bare metal / private cloud or on a vetted national sovereign cloud
   provider while retaining full workload portability.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

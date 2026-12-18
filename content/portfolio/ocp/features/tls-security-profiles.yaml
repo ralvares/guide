@@ -10,5 +10,6 @@ support: >-
   Defaults to Intermediate (TLS 1.2+) when unset; switching to Modern (TLS 1.3-only) requires updating APIServer,
   IngressController, and KubeletConfig separately after testing legacy client compatibility.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: ocp-5.0:security/tls-security-profiles

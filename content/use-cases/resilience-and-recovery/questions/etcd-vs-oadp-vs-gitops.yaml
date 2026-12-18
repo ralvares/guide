@@ -25,4 +25,5 @@ variants:
   - which backup tool to use on openshift
 difficulty: basic
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

@@ -9,3 +9,4 @@ site/public/data/
 report.md
 exports/
 sources/pdfs/
+.docs-cache/

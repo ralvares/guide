@@ -32,7 +32,7 @@ steps:
     do: |
       oc get namespaces --show-labels | grep -i pod-security | head -n 10 || true
       oc get seccompprofile,selinuxprofile -A || true
-    show: Namespace Pod Security Admission labels (warn/audit synced by default; enforce=restricted opt-in per namespace) and recorded Seccomp/SELinux profiles locking down container syscalls.
+    show: Namespace Pod Security Admission labels (warn/audit synced by default; PSA restricted enforcement remains Technology Preview across 4.20-5.0) and recorded Seccomp/SELinux profiles locking down container syscalls.
     expect: Pod Security Admission labels and active SPO Seccomp or SELinux profiles where configured.
 proof: >-
   OpenShift hardens the host OS with immutable RHCOS, monitors node file integrity periodically, and locks down

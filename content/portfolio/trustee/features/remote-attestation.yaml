@@ -7,13 +7,18 @@ stages:
   - deploy
   - runtime
 maturity: verify
-since: '1.1'
 support: >-
-  Red Hat build of Trustee 1.1 and bare-metal CPU TEE remote attestation (Intel TDX, AMD SEV-SNP,
-  IBM Secure Execution for IBM Z and LinuxONE) reached GA alongside OpenShift Sandboxed Containers 1.12, while cloud TEE matrices vary
-  (verify target infrastructure) and Confidential GPU attestation remains Technology Preview. Trustee
-  must be deployed and operated inside the customer's own trusted/sovereign zone, not on the untrusted
-  workload host.
+  Red Hat build of Trustee (trustee-operator.v1.3.0 in OpenShift Sandboxed Containers 1.14 documentation)
+  attests hardware TEEs across bare metal (Intel TDX, AMD SEV-SNP), Azure/ARO, and IBM Z/LinuxONE (verify
+  target infrastructure matrices). Confidential GPU attestation remains Technology Preview and supports
+  NVIDIA H100 GPUs only (bare-metal NRAS remote attestation requires an NVIDIA NRAS licensing agreement
+  and outbound HTTPS connectivity; Azure peer-pod H100 GPU verifier is separately Technology Preview). The
+  trustee-console-plugin dynamic web console plugin is Technology Preview, disabled by default, requires
+  OCP 4.22+, and supports bare metal only. Trustee must run on a separate OpenShift cluster in a trusted
+  environment, and production deployments must use TrusteeConfig Restricted profile with HTTPS TLS and a
+  persistent signing key in attestationTokenVerificationSpec (never Permissive, which uses an ephemeral
+  in-memory signing key invalidated on KBS restart).
 docs: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

@@ -27,7 +27,8 @@ not_demonstrable: Process-led enterprise cryptographic inventory (CBOM) spanning
 tags:
   - pqc
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 delivery_mode: hybrid
 solution_layers:
   process: >-

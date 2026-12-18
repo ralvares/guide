@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../../../schemas/releases.schema.json
+product: openshift-logging
+updated: "2026-12-18"
+releases:
+  - version: "6.7"
+    status: current
+    released: "2026"
+    headline: "OpenShift 4.22+ baseline, strict cluster TLS profile adherence, multi-endpoint Elasticsearch failover, and breaking Loki BoltDB v11/v12 storage removal."
+    summary: >
+      Red Hat OpenShift Logging 6.7.0 (requiring OpenShift Container Platform 4.22 and later) adds
+      strict cluster-wide TLS profile adherence (tlsAdherence: strict), ClusterLogForwarder
+      multi-endpoint Elasticsearch failover, Loki AWS S3 VPC endpoint validation with 35-day
+      certificate rotation, and unified ObservabilityInstaller deployment while removing legacy
+      Loki BoltDB v11/v12 storage schemas.
+    highlights:
+      - title: "Strict Cluster TLS Adherence, Multi-Endpoint Failover & Loki S3 Hardening"
+        kind: security
+        what_changed: >
+          Applies the central OpenShift TLS security profile automatically when tlsAdherence:
+          strict is configured (auto-restarting pods on profile changes), adds multi-endpoint
+          Elasticsearch failover in ClusterLogForwarder, adds Loki AWS S3 VPC endpoint validation
+          and 35-day internal certificate rotation, and supports unified deployment via Cluster
+          Observability Operator ObservabilityInstaller. Note: omitting spec.collector.networkPolicy
+          creates no collector NetworkPolicy at all, which can break log forwarding when restrictive
+          AdminNetworkPolicy rules are active (set ruleSet: RestrictIngressEgress).
+        why_it_matters: >
+          Strengthens regulated SIEM log forwarding resilience and keeps logging transport ciphers
+          synchronized with cluster cryptographic mandates.
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_logging/6.7
+    deprecations:
+      - item: "Loki BoltDB storage backend (v11/v12) & LokiStorageSlowWrite/SlowRead alerts"
+        impact: "BoltDB v11/v12 is removed from the Loki Operator in 6.7 (clusters must migrate to TSDB v13 before upgrading, and spec.storage.schemas is required in v1 LokiStack); LokiStorageSlowWrite and LokiStorageSlowRead alerts are removed with no replacement."
+        replacement: "Loki TSDB v13 storage schema with explicit spec.storage.schemas"
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_openshift_logging/6.7

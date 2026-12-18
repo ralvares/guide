@@ -3,4 +3,5 @@ name: Energy & Utilities
 hint: Power generation, grid operators, oil & gas, water and critical OT/IT
 classification: Critical infrastructure operators governed by NERC CIP, NIS2 essential entities, or national energy regulators.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

@@ -11,8 +11,13 @@ stages:
 maturity: ga
 since: '1.0'
 support: >-
-  Zero Trust Workload Identity Manager 1.0 reached GA in December 2025 (SPIFFE/SPIRE workload attestation,
-  SPIRE Federation); version 1.1 adds SPIFFE Helper support and enhanced external CA / Service Mesh integrations.
+  Zero Trust Workload Identity Manager (GA since 1.0.0; v1.1.1 in OCP 5.0 docs) uses sqlite3 by default
+  (external PostgreSQL or MySQL is required for production HA). OpenShift Service Mesh 3.5 ZTWIM/SPIRE
+  integration is GA in sidecar mode only (not ambient mode). Starting in ZTWIM 1.1.0, the custom
+  spire-spiffe-csi-driver SCC is deprecated in favor of a RoleBinding to the built-in privileged SCC
+  (manually delete the legacy custom SCC after upgrade; SPIRE Agent and SPIFFE CSI Driver still require
+  privileged container mode).
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: ocp-5.0:security/zero_trust_workload_identity_manager/zero-trust-manager-components

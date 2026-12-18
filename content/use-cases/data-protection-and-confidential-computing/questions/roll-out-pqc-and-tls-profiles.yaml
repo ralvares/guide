@@ -6,10 +6,11 @@ answer: >-
   optional Red Hat Trusted Profile Analyzer (RHTPA 3.2) SBOM inspection alongside partner cryptographic discovery
   scanners to build your CBOM; (2) **Test TLS profiles across all three OpenShift CRs** (`APIServer/cluster`,
   `IngressController`, and `KubeletConfig`) in staging before moving from the default `Intermediate` profile to
-  TLS 1.3-only `Modern` (remembering non-FIPS OpenShift 4.22+/5.0 already negotiates hybrid `X25519MLKEM768` with
-  supporting TLS 1.3 peers while falling back cleanly for older clients); and (3) **Automate certificate rotation**
-  with the opt-in included `cert-manager` Operator and optional Red Hat Certificate System (verify target RHCS
-  release support for ML-DSA signing algorithms) so future algorithm changes happen without manual outages.
+  TLS 1.3-only `Modern` (remembering non-FIPS OpenShift 5.0 already negotiates hybrid `X25519MLKEM768` across
+  Go-based TLS servers on predefined profiles with supporting TLS 1.3 peers while `Custom` profiles start with empty
+  key exchange groups); and (3) **Automate certificate rotation** with the opt-in included `cert-manager` Operator
+  and optional Red Hat Certificate System (RHCS) 11.0 (GA ML-DSA FIPS 204 signing and ML-KEM FIPS 203 KRA archival)
+  so future algorithm changes happen without manual outages.
 capabilities:
   - crypto-agility
   - crypto-inventory
@@ -26,4 +27,5 @@ variants:
   - phased post quantum crypto rollout plan
 difficulty: intermediate
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

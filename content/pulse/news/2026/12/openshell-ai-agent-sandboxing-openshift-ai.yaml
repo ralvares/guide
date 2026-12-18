@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../../../../schemas/news.schema.json
-title: "Beyond container boundaries: OpenShell kernel-level AI agent sandboxing in Red Hat OpenShift AI 3.6"
+title: "Beyond container boundaries: OpenShell AI agent sandboxing in Red Hat OpenShift AI 3.6"
 date: '2026-12-14'
 shelf_life_days: 150
 heat: high
@@ -12,12 +12,13 @@ segments:
   - telco
   - healthcare
 what_happened: >-
-  OpenShell (created with NVIDIA as part of the Open Agent Safety Platform) graduated from Developer Preview in
+  OpenShell graduated from Developer Preview in
   3.5 to Technology Preview in Red Hat OpenShift AI 3.6 as a standalone Helm deployment requiring Red Hat build
   of Agent Sandbox 1.0 GA (included in OpenShift Sandboxed Containers 1.14), customer-managed OIDC, and PostgreSQL
   (not managed by the OpenShift AI Operator). OpenShell wraps autonomous AI coding and tool-calling agents in
-  kernel-enforced boundaries (Linux Landlock LSM, seccomp, network namespaces, and default-deny proxies), layered
-  with OpenShift Sandboxed Containers (Kata VM isolation) and Red Hat Connectivity Link 1.5 MCP gateway 1.0 (GA,
+  gateway-mediated access controls, credential management, workspace-based access management, mTLS, and
+  controlled network egress, layered with OpenShift Sandboxed Containers (Kata VM isolation) and Red Hat
+  Connectivity Link 1.5 MCP gateway (GA,
   supporting NeMo Guardrails tool-call inspection/blocking/masking, audit trails, and OAuth 2.0 client credentials
   in 1.5.1; OpenShift AI 3.6 spec.gateway and AI Hub MCP Catalog integration remains Tech Preview).
 why_customers_care: >-
@@ -34,17 +35,16 @@ they_will_ask:
   - ask: "How do OpenShell and OpenShift Sandboxed Containers (Kata) work together with minimal latency overhead?"
     answer: >-
       OpenShift Sandboxed Containers 1.14 (an included operator delivering Kata VM isolation and Red Hat build of
-      Agent Sandbox 1.0 GA) runs each untrusted agent pod inside a lightweight micro-VM kernel using fast
-      virtio/vhost data paths. Inside that boundary, OpenShell (Technology Preview standalone Helm deployment in
+      Agent Sandbox 1.0 GA) runs each untrusted agent pod inside a lightweight micro-VM kernel. Inside that boundary, OpenShell (Technology Preview standalone Helm deployment in
       optional OpenShift AI 3.6 requiring Agent Sandbox 1.0 GA, customer-managed OIDC, and PostgreSQL, not managed by
-      the OpenShift AI Operator) enforces Linux Landlock LSM, seccomp, and default-deny proxy rules directly in the
-      kernel/OS layer with no extra LLM round-trip - keeping runtime overhead small compared to multi-second LLM
-      inference and external tool-call latency.
+      the OpenShift AI Operator) adds gateway-mediated access controls, credential management, workspace-based
+      access management, and controlled network egress with no extra LLM round-trip - keeping runtime overhead
+      small compared to multi-second LLM inference and external tool-call latency.
   - ask: "How do we lock down Model Context Protocol (MCP) servers so agents cannot call unauthorized tools?"
     answer: >-
       Containerize every MCP server on OpenShift using built-in default non-root restricted-v2 SCCs alongside
       explicitly configured read-only root filesystems and strict NetworkPolicies (no extra SKU). In front of those
-      servers, optional Red Hat Connectivity Link 1.5 (Kuadrant) MCP Gateway 1.0 (GA) enforces OIDC and OAuth 2.0
+      servers, optional Red Hat Connectivity Link 1.5 (Kuadrant) MCP Gateway (GA) enforces OIDC and OAuth 2.0
       client credentials (1.5.1), per-tool authorization, NVIDIA NeMo Guardrails tool-call inspection, blocking, and
       masking, audit trails, and rate limits (note that OpenShift AI 3.6 spec.gateway and AI Hub MCP Catalog
       integration remains Technology Preview, and the OpenShift console UI is Developer Preview).
@@ -64,23 +64,24 @@ talk_track_30s: >-
   Sandbox 1.0 GA, no extra SKU once installed and assigned via the kata RuntimeClass) isolate untrusted agent code
   in dedicated micro-VM kernels with minimal latency overhead. For tighter agent tool governance, OpenShell
   graduated to Technology Preview in optional Red Hat OpenShift AI 3.6 (standalone Helm deployment requiring Agent
-  Sandbox 1.0 GA, customer-managed OIDC, and PostgreSQL) as a kernel-enforced exoskeleton blocking unauthorized
-  file access, network calls, and secret leaks.
+  Sandbox 1.0 GA, customer-managed OIDC, and PostgreSQL) to wrap autonomous agents in gateway-mediated access
+  controls, credential management, workspace-based access management, and controlled network egress.
 audiences:
   ciso: >-
     Emphasize honest defense-in-depth for agentic AI: built-in OpenShift Security Context Constraints (SCCs),
     NetworkPolicies, opt-in included OpenShift Sandboxed Containers 1.14 (Kata + Agent Sandbox 1.0 GA), and
-    optional Red Hat Connectivity Link 1.5 Model Context Protocol (MCP) Gateway 1.0 are GA today for blast-radius
+    optional Red Hat Connectivity Link 1.5 Model Context Protocol (MCP) Gateway are GA today for blast-radius
     containment and tool-call governance, while OpenShell (Technology Preview standalone Helm deployment in
     optional Red Hat OpenShift AI 3.6) and OpenShift AI 3.6 MCP Catalog integration (Technology Preview) extend
     hard boundaries directly around AI tool calls.
   platform-engineer: >-
     Pair opt-in included OpenShift Sandboxed Containers 1.14 (kata RuntimeClass and Agent Sandbox 1.0 GA) for
     VM-level kernel separation with OpenShell (Technology Preview standalone Helm deployment in optional OpenShift
-    AI 3.6 requiring customer-managed OIDC and PostgreSQL) Landlock/seccomp/default-deny proxy rules and optional
-    Connectivity Link 1.5 / Kuadrant MCP Gateway 1.0 (GA) OIDC/OAuth 2.0 and NeMo Guardrails tool-call policies.
+    AI 3.6 requiring customer-managed OIDC and PostgreSQL) gateway-mediated access controls and optional
+    Connectivity Link 1.5 / Kuadrant MCP Gateway (GA) OIDC/OAuth 2.0 and NeMo Guardrails tool-call policies.
 sources:
   - https://www.redhat.com/en/blog/channel/security
   - https://docs.redhat.com/en/documentation/red_hat_openshift_ai/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

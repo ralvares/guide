@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Three-repository signed artifact model (Validated, Remediated & Predisclosure)
+summary: >-
+  Lightwell Network membership provides three SLSA Level 3-compliant signed repositories per ecosystem:
+  Validated (verified upstream artifacts), Remediated (pinned-version community-approved security
+  backports), and Predisclosure (fixes for moderate and higher severity novel vulnerabilities before
+  public disclosure or upstream acceptance, promoted to Remediated once disclosed).
+stages:
+  - source
+  - build
+  - evidence
+maturity: ga
+support: >-
+  Java/Maven and Python (PyPI/uv) are supported; the JavaScript Validated repository for npm is Technology
+  Preview (not for production). The Predisclosure repository is not available in Lightwell Network
+  memberships for R1 Institutions.
+docs: https://docs.redhat.com/en/documentation/lightwell_network/current
+owner: ralvares
+status: reviewed
+reviewed: '2026-12-18'

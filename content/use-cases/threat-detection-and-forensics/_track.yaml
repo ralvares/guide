@@ -120,7 +120,8 @@ objections:
       cross-enterprise log retention and 24/7 human incident response remain
       with your SOC/SIEM.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 question_order:
   - what-is-container-runtime-security
   - spot-unusual-without-rules

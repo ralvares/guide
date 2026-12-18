@@ -24,4 +24,5 @@ variants:
   - attested workload identity
 difficulty: advanced
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

@@ -3,9 +3,10 @@ name: Secrets Store CSI Driver Operator
 short: Secrets Store CSI
 summary: >-
   Opt-in included operator (paired with your vault's CSI provider) that mounts secrets directly from external
-  vaults into pods as ephemeral tmpfs memory volumes with automatic secret rotation enabled by default
-  (2-minute polling interval, configurable via ClusterCSIDriver), keeping secret values out of etcd unless
-  Kubernetes Secret syncing (secretObjects) is enabled.
+  vaults into pods as CSI inline ephemeral volumes (which do not persist after pod termination) with
+  automatic secret rotation enabled by default (2-minute polling interval, configurable via
+  ClusterCSIDriver), keeping secret values out of etcd unless Kubernetes Secret syncing (secretObjects) is
+  enabled. IBM Z supports only HashiCorp Vault.
 upstream:
   - secrets-store-csi-driver
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
@@ -13,5 +14,6 @@ sku:
   offerings:
     - Included with Red Hat OpenShift Container Platform
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 tier: included-operator

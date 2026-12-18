@@ -23,4 +23,5 @@ variants:
   - automated cis pci nist stig scan
 difficulty: basic
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

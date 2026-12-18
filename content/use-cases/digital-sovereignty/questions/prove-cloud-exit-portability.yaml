@@ -23,4 +23,5 @@ variants:
   - workload portability between sovereign cloud and hyperscaler
 difficulty: basic
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

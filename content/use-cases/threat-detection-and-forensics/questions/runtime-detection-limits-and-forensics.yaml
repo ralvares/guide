@@ -28,4 +28,5 @@ variants:
   - does rhacs do full packet capture or memory forensics
 difficulty: intermediate
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

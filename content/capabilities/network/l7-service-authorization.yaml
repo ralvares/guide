@@ -29,7 +29,8 @@ not_demonstrable: >-
   proxies or ambient mode paired with L7 waypoint proxies (ztunnel alone enforces L4 only), and configuring
   mTLS identities before testing L7 allow/deny calls.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 delivery_mode: platform
 solution_layers:
   process: >-

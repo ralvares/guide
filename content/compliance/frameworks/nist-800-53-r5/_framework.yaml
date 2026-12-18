@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../schemas/framework.schema.json
 name: NIST SP 800-53 Rev 5
-version: "5.2.0"
+version: "r5 (Dec 2020)"
 publisher: NIST
 url: https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final
 aliases:
@@ -19,23 +19,25 @@ co_annotation:
 license_note: Public domain (U.S. Government / NIST); control keys and short titles follow NIST SP 800-53 Rev 5.
 auditor_guidance:
   scope_and_isolation: >-
-    NIST SP 800-53 Rev 5 (used by FedRAMP and NIST RMF) applies across the customer's entire
-    Authorization Boundary, including IaaS/datacenter, hypervisors, perimeter gateways, IdP, SIEM,
-    databases, custom apps, and OpenShift. OpenShift is a system component inside that boundary, not an
-    accredited boundary itself, and most controls contain customer or agency Organization-Defined
-    Parameters (ODPs). This kit catalogues 183 cloud/platform-relevant controls, not the full FedRAMP
-    Moderate (323) or High (410) catalog.
+    NIST SP 800-53 Rev 5 (September 2020, updated 12-10-2020; 20 control families) applies across the
+    customer's entire Authorization Boundary, including IaaS/datacenter, hypervisors, perimeter
+    gateways, IdP, SIEM, databases, custom apps, and OpenShift. OpenShift is a system component inside
+    that boundary, not an accredited boundary itself, and most controls contain customer or agency
+    Organization-Defined Parameters (ODPs). This kit catalogues 180 cloud/platform-relevant controls
+    verified directly against the cached NIST SP 800-53 Rev 5 PDF (FedRAMP or agency baseline counts
+    and ODPs are external overlays defined by the authorizing body).
   what_auditors_ask:
-    - Show me your System Security Plan (SSP) authorization boundary diagram, inherited vs customer-implemented control matrix, and exact Organization-Defined Parameters for FedRAMP/agency baselines.
-    - Show me monthly authenticated vulnerability scans across OS, databases, web apps, and containers (RA-5), plus your POA&M proving 30-day High / 90-day Moderate / 180-day Low remediation SLAs (SI-2).
-    - Show me proof that audit logs are protected in an external WORM SIEM with separation of duties from cluster-admins (AU-9/AU-9(4)), FIPS 140-3 was enabled at install time (SC-13), and PIV/CAC MFA is enforced via your IdP (IA-2(1)/IA-5(2)).
+    - Show me your System Security Plan (SSP) authorization boundary diagram, inherited vs customer-implemented control matrix, and exact Organization-Defined Parameters for your target baseline.
+    - Show me periodic authenticated vulnerability scans across OS, databases, web apps, and containers (RA-5), plus your flaw-remediation tracking proving organization-defined remediation timelines (SI-2).
+    - Show me proof that audit logs are protected in an external WORM SIEM with separation of duties from cluster-admins (AU-9/AU-9(1)), FIPS 140-3 was enabled at install time (SC-13), and MFA is enforced via your IdP (IA-2(1)/IA-2(2)).
   dont_say_this:
-    - Do not claim self-managed OpenShift gives a customer FedRAMP ATO or inherits FedRAMP authorization (only eligible managed cloud services on FedRAMP-authorized boundaries provide partial inheritance).
-    - Do not claim local OpenShift node logs satisfy AU-9/AU-9(4), or that Red Hat Advanced Cluster Security (RHACS) and Quay replace monthly authenticated OS, database, and web-application DAST scanning under RA-5.
+    - Do not claim self-managed OpenShift gives a customer an authorization to operate (ATO) or inherits cloud authorization boundaries automatically.
+    - Do not claim local OpenShift node logs satisfy AU-9, or that Red Hat Advanced Cluster Security (RHACS) and Quay replace authenticated OS, database, and web-application scanning under RA-5.
     - Do not claim FIPS mode can be toggled on after cluster installation, or that OpenShift FIPS mode validates third-party statically linked non-FIPS binaries inside customer container images.
   evidence_artifacts:
-    - Signed System Security Plan (SSP), Authorization Boundary diagram, Customer Responsibility Matrix (CRM), and current POA&M tracker (CA-5).
-    - Timestamped Compliance Operator ocp4-moderate/high and rhcos4-moderate/high ARF/XCCDF results (converted to OSCAL via external tooling if required), install-time FIPS verification output (fips-mode-setup --check), and immutable MachineConfig/GitOps baselines (CM-2/CM-6).
-    - Monthly RA-5 scan bundles combining Red Hat Advanced Cluster Security (RHACS) and Quay container scans with external OS/DB/DAST scanner reports, external WORM SIEM AU-9 access-control proof, and IdP PIV/CAC MFA logs.
+    - Signed System Security Plan (SSP), Authorization Boundary diagram, Customer Responsibility Matrix (CRM), and Plan of Action and Milestones (POA&M, CA-5).
+    - Timestamped Compliance Operator ocp4-moderate/high and rhcos4-moderate/high ARF/XCCDF results, install-time FIPS verification output (fips-mode-setup --check), and immutable MachineConfig/GitOps baselines (CM-2/CM-6).
+    - RA-5 scan bundles combining Red Hat Advanced Cluster Security (RHACS) and Quay container scans with external OS/DB/DAST scanner reports, external WORM SIEM AU-9 access-control proof, and IdP MFA logs (IA-2).
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

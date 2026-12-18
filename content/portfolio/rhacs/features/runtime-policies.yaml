@@ -1,13 +1,17 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Default runtime policies and pod enforcement
+name: Runtime policies, pod attach/exec controls & file activity monitoring
 summary: >-
-  Detects cryptominers, reverse shells, package managers, exec/attach/debug-node and secret access, with
-  optional asynchronous detect-and-terminate enforcement (kill pod on runtime process violations; not synchronous
-  kernel syscall blocking) plus optional Admission Controller webhook blocking for exec, attach, and
-  port-forward requests.
+  Monitors runtime container activity using kernel-independent CORE_BPF eBPF probes, enforces Kubernetes pod
+  exec, attach (including oc debug and oc debug node), and port-forward policies, and provides GA File
+  Activity Monitoring (wildcard paths, process/ancestor filters, renames, ACLs, and xattr changes in 5.0).
 stages:
   - runtime
 maturity: ga
+support: >-
+  File Activity Monitoring is GA in RHACS 5.0. Note that runtime policies do not evaluate init containers
+  (unlike build and deploy stage policies, which evaluate init containers by default in RHACS 5.0).
+  CORE_BPF probes do not require kernel support packages on secured clusters running 4.5 or later.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: rhacs-5.0:operating/manage_security_policies/about-security-policies

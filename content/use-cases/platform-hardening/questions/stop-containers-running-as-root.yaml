@@ -4,7 +4,8 @@ answer: >-
   OpenShift enforces the `restricted-v2` Security Context Constraint (SCC) by default for user workloads —
   assigning a random non-root UID, dropping Linux capabilities, and blocking host mounts unless an explicit,
   auditable SCC exception is granted — while built-in Pod Security Admission automatically sets warn/audit
-  labels (and supports opt-in `enforce=restricted` per namespace).
+  labels (note: Pod Security Admission `restricted` enforcement remains Technology Preview across OpenShift
+  4.20–5.0; SCCs provide the GA enforcement layer).
 capabilities:
   - workload-privilege-guardrails
 intent: how-it-works
@@ -20,4 +21,5 @@ variants:
 difficulty: basic
 demo: scc-non-root
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

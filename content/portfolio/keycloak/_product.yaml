@@ -13,12 +13,11 @@ vex_match:
   - "cpe:/a:redhat:red_hat_single_sign_on:"
 sku:
   offerings:
-    - Red Hat Application Foundations
-    - Red Hat Runtimes
-    - Red Hat OpenShift Container Platform (excluded from OKE)
+    - Red Hat build of Keycloak
   notes: >-
-    Not sold as a standalone SKU; entitled via Red Hat Application Foundations, Red Hat Runtimes, or full Red
-    Hat OpenShift Container Platform subscriptions (excluded from OpenShift Kubernetes Engine [OKE]; verify
-    deployment scope with your Red Hat account team). Requires a customer-managed external production database.
+    Verify subscription entitlement scope with Red Hat documentation or your Red Hat account team.
+    Production Operator deployments require a customer-managed external relational database (the Operator
+    does not provision or manage production databases).
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

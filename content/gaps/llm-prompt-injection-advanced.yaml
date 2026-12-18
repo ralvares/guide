@@ -11,4 +11,5 @@ mitigation: >-
   integration remains Tech Preview), strict least-privilege RAG document access, bounded agent tool
   permissions, human-in-the-loop approvals for risky actions, and continuous AI red-teaming.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

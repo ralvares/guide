@@ -518,6 +518,46 @@
           },
           "url": {
             "type": "string"
+          },
+          "trust_tier": {
+            "type": "string",
+            "enum": [
+              "tier1_source_verified",
+              "tier2_external_reference"
+            ]
+          },
+          "trust_note": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "claim",
+                "doc",
+                "quote"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "subject": {
+                  "type": "string"
+                },
+                "claim": {
+                  "type": "string"
+                },
+                "doc": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "quote": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       }

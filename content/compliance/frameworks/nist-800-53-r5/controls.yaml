@@ -28,7 +28,7 @@
   hub: identity-and-access-control
   relation: subset
   resolution: process
-  resolution_note: "OpenShift OAuth inactivity timeout is opt-in and covers cluster API/console sessions only; corporate IdP, VPN, SSH, OS, and application inactivity timeouts (e.g., FedRAMP 15-minute ODP) are customer-owned."
+  resolution_note: "User behavior and policy requirement (rules of behavior requiring users to manually log out when expecting extended inactivity); customer-owned governance (automatic session/device timeout enforcement is covered separately under AC-11 and AC-12)."
 - key: "AC-2(12)"
   title: "Account Management | Account Monitoring for Atypical Usage"
   hub: runtime-threat-detection
@@ -298,7 +298,7 @@
   hub: audit-and-logging
   relation: subset
   resolution: process
-  resolution_note: "Authoritative internal stratum-1/2 NTP/PTP time servers (within 1 second of UTC for FedRAMP) and time sync for non-OpenShift systems are customer infrastructure; Red Hat Enterprise Linux CoreOS (RHCOS) chronyd via MachineConfig is a client consumer only."
+  resolution_note: "Authoritative internal stratum-1/2 NTP/PTP time servers meeting organization-defined clock granularity and time sync for non-OpenShift systems are customer infrastructure; Red Hat Enterprise Linux CoreOS (RHCOS) chronyd via MachineConfig is a client consumer only."
 - key: "AU-9"
   title: Protection of Audit Information
   hub: audit-and-logging
@@ -556,7 +556,7 @@
   hub: identity-and-access-control
   relation: subset
   resolution: process
-  resolution_note: "Enterprise password complexity, rotation, and reuse rules live in the corporate IdP/IAM or optional Keycloak; OpenShift federates authentication via OAuth/OIDC."
+  resolution_note: "Enterprise password-based authentication controls (compromised-password blocklists, salted KDF storage, long passphrases, recovery resets, and any organization-defined composition rules) live in the corporate IdP/IAM or optional Keycloak; OpenShift federates authentication via OAuth/OIDC."
 - key: "IA-5(2)"
   title: "Authenticator Management | Public Key-based Authentication"
   hub: identity-and-access-control
@@ -803,24 +803,12 @@
   relation: intersects
   resolution: process
   resolution_note: "Mandated developer security standards, threat modeling, and SAST/DAST process governance; owned by customer engineering teams."
-- key: "SA-15(13)"
-  title: "Development Process, Standards, and Tools | Logging Syntax"
-  hub: audit-and-logging
-  relation: subset
-  resolution: process
-  resolution_note: "Organizational developer standard for structured, parseable application logging syntax; OpenShift Logging forwards structured logs once applications emit them."
 - key: "SA-22"
   title: Unsupported System Components
   hub: vulnerability-management
   relation: intersects
   resolution: process
   resolution_note: "Enterprise unsupported and end-of-life (EOL) component governance across IT systems is customer-owned; OpenShift update channels manage cluster and Red Hat Enterprise Linux CoreOS (RHCOS) lifecycle only."
-- key: "SA-24"
-  title: Design for Cyber Resiliency
-  hub: resilience-and-recovery
-  relation: superset
-  resolution: process
-  resolution_note: "System-wide cyber resiliency engineering and architecture remain customer-owned; OpenShift declarative GitOps, included OpenShift API for Data Protection (OADP) backups, multi-AZ scheduling, and immutable Red Hat Enterprise Linux CoreOS (RHCOS) support the platform tier."
 - key: "SC-2"
   title: Separation of System and User Functionality
   hub: configuration-hardening
@@ -964,19 +952,13 @@
   hub: vulnerability-management
   relation: subset
   resolution: process
-  resolution_note: "Enterprise-wide flaw remediation within FedRAMP SLAs (30 days High, 90 days Moderate, 180 days Low) across firmware, hypervisors, network gear, VMs, databases, and custom applications is customer-owned; OpenShift update channels and optional Red Hat Advanced Cluster Security (RHACS)/Quay cover cluster/container layers only."
+  resolution_note: "Enterprise-wide flaw remediation within organization-defined remediation timelines across firmware, hypervisors, network gear, VMs, databases, and custom applications is customer-owned; OpenShift update channels and optional Red Hat Advanced Cluster Security (RHACS)/Quay cover cluster/container layers only."
 - key: "SI-2(2)"
   title: "Flaw Remediation | Automated Flaw Remediation Status"
   hub: vulnerability-management
   relation: subset
   resolution: via-product
   resolution_note: "OpenShift update status, optional Red Hat Advanced Cluster Security (RHACS), and optional Red Hat Advanced Cluster Management (RHACM) track cluster and container remediation state only; enterprise-wide patch-status reporting across non-OpenShift hosts, databases, and network devices remains customer-owned."
-- key: "SI-2(7)"
-  title: "Flaw Remediation | Root Cause Analysis"
-  hub: vulnerability-management
-  relation: subset
-  resolution: process
-  resolution_note: "Organizational root-cause analysis process for organization-defined issues or failures (such as failed updates or flaw-remediation failures), including developing, implementing, and monitoring corrective actions; optional Red Hat Advanced Cluster Security (RHACS) and Red Hat Trusted Profile Analyzer (RHTPA) vulnerability and SBOM history provide supporting evidence."
 - key: "SI-3"
   title: Malicious Code Protection
   hub: runtime-threat-detection

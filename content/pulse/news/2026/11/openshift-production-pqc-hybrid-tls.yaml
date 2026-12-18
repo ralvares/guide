@@ -13,13 +13,13 @@ segments:
   - telco
   - energy-and-utilities
 what_happened: >-
-  Red Hat Security engineering moved post-quantum cryptography (PQC) from theory into production OpenShift
-  deployments: powered by Go 1.24 (`crypto/mlkem`) and Red Hat Enterprise Linux CoreOS (RHCOS) OpenSSL, starting
-  in OpenShift 4.22+ / 5.0 on non-FIPS clusters, OpenShift automatically negotiates NIST FIPS 203 hybrid TLS 1.3
-  key exchanges (`X25519MLKEM768`) across cluster API servers, kubelets, and ingress controllers when both peers
-  support TLS 1.3 and `X25519MLKEM768` (hybrid PQC key exchange is excluded when strict FIPS mode is enabled) —
-  paired with optional Red Hat Trusted Profile Analyzer (RHTPA) 3.2's new built-in PQC cryptography assessment
-  across SBOMs.
+  Red Hat Security engineering moved post-quantum cryptography (PQC) into production OpenShift 5.0
+  deployments: starting in OpenShift 5.0, Go-based platform TLS servers using predefined Old, Intermediate,
+  or Modern TLS security profiles automatically negotiate NIST FIPS 203 hybrid TLS 1.3 key encapsulation
+  (`X25519MLKEM768`) when peers support it (Custom profiles start with empty key exchange groups unless
+  configured, and components in FIPS mode automatically ignore `X25519MLKEM768`) — paired with optional Red
+  Hat Trusted Profile Analyzer (RHTPA) 3.2's built-in PQC assessment for CycloneDX 1.6/1.7 CBOMs and Red
+  Hat Certificate System (RHCS) 11.0 GA ML-DSA (FIPS 204) and ML-KEM (FIPS 203) support.
 why_customers_care: >-
   European banks, ministries, and critical infrastructure operators face formal PQC inventory and transition
   deadlines to neutralize "harvest now, decrypt later" espionage against long-lived sensitive data. They want
@@ -27,26 +27,27 @@ why_customers_care: >-
 they_will_ask:
   - ask: 'Is OpenShift already protecting our cluster traffic against "harvest now, decrypt later" quantum attacks?'
     answer: >-
-      On non-FIPS OpenShift 4.22+ and 5.0 clusters, built-in TLS 1.3 automatically negotiates NIST FIPS 203 hybrid
-      post-quantum key exchange (X25519MLKEM768) across API servers, kubelets, and ingress controllers whenever both
-      peers support TLS 1.3 and X25519MLKEM768. Keep three limits clear: it covers key exchange only (not ML-DSA
-      certificates), legacy TLS 1.2 falls back to classical algorithms until upgraded, and hybrid PQC key exchange is
-      excluded when strict FIPS mode is enabled.
+      On non-FIPS OpenShift 5.0 clusters using predefined Old, Intermediate, or Modern TLS profiles, Go-based
+      platform TLS 1.3 servers automatically negotiate NIST FIPS 203 hybrid post-quantum key encapsulation
+      (X25519MLKEM768) whenever peers support it. Keep four limits clear: it covers key exchange only (not
+      ML-DSA certificates), Custom TLS profiles require configuring spec.tlsSecurityProfile.custom.groups
+      explicitly, legacy TLS 1.2 falls back to classical algorithms, and components running in FIPS mode
+      automatically ignore X25519MLKEM768.
   - ask: "How do we inventory weak legacy cryptography across our container images and SBOMs for EU auditors?"
     answer: >-
       Optional Red Hat Trusted Profile Analyzer (RHTPA) 3.2 includes a built-in Post-Quantum Cryptography (PQC)
-      assessment on its Cryptography page that evaluates cryptographic algorithms discovered across ingested
-      CycloneDX and SPDX SBOMs. Pair that software supply-chain inventory with customer-led auditing of OpenShift
-      TLS Security Profiles (APIServer, IngressController, and KubeletConfig) and application/database TLS 1.2
-      endpoints to build a complete cryptographic bill of materials (CBOM).
-  - ask: "What about post-quantum digital signatures for container images and AI models?"
+      assessment for ingested CycloneDX 1.6 and 1.7 SBOMs containing Cryptographic Bills of Materials (CBOMs),
+      aligned to NIST FIPS 203/204/205 and NIST IR 8547 remediation mappings. Pair that supply-chain inventory
+      with customer-led auditing of OpenShift TLS Security Profiles (APIServer, IngressController, and
+      KubeletConfig) and application/database TLS 1.2 endpoints.
+  - ask: "What about post-quantum digital signatures for container images and enterprise PKI?"
     answer: >-
-      Hybrid TLS 1.3 protects data in transit today, while post-quantum digital signatures such as ML-DSA (FIPS 204)
-      are a separate transition path. Optional Red Hat Trusted Artifact Signer (RHTAS) 1.5 lays the technical
-      foundation with its Go-based, PQC-ready tufcli and enterprise KMS signing backends (with PKCS#11 HSM signing
-      for Fulcio and CTLog in Technology Preview) alongside Cosign v3 bundle
-      verification, while customer PKI planning pairs included cert-manager Operator with optional Red Hat
-      Certificate System as ML-DSA standards and ecosystem tooling mature.
+      Hybrid TLS 1.3 protects data in transit today, while post-quantum digital signatures such as ML-DSA
+      (FIPS 204) follow a separate path. Optional Red Hat Certificate System (RHCS) 11.0 delivers GA ML-DSA
+      (44/65/87) certificate signing and GA ML-KEM (512/768/1024) KRA key archival for sovereign enterprise
+      PKI (verify HSM PQC firmware FIPS status), while optional Red Hat Trusted Artifact Signer (RHTAS) 1.5
+      ships Go-based tufcli, GA Fulcio external KMS key delegation (with PKCS#11 HSM signing for Fulcio and
+      CTLog in Technology Preview), and opt-in Cosign v3 bundle verification.
 answer_with:
   questions:
     - data-protection-and-confidential-computing/are-we-ready-for-post-quantum
@@ -59,25 +60,26 @@ answer_with:
     - sbom-management
     - signing-and-provenance
 talk_track_30s: >-
-  Post-quantum protection on OpenShift is not a future slide: starting in OpenShift 4.22+ and 5.0, built-in
-  TLS 1.3 traffic automatically negotiates NIST FIPS 203 hybrid key exchange (X25519MLKEM768) whenever both peers
-  support it (covering key exchange only, not ML-DSA certificates, and excluded when strict FIPS mode is
-  enabled), while legacy TLS 1.2 falls back to classical algorithms until upgraded. Separately,
-  optional Red Hat Trusted Profile Analyzer (RHTPA) 3.2 audits your software supply chain for legacy algorithms so
-  you can plan your European PQC transition calmly.
+  Post-quantum protection on OpenShift is not a future slide: on non-FIPS OpenShift 5.0 clusters using
+  predefined TLS profiles, Go-based TLS 1.3 servers automatically negotiate NIST FIPS 203 hybrid key
+  encapsulation (X25519MLKEM768) whenever peers support it (key exchange only, not ML-DSA certificates, and
+  ignored in FIPS mode). Separately, optional Red Hat Trusted Profile Analyzer (RHTPA) 3.2 assesses
+  CycloneDX 1.6/1.7 CBOMs and Red Hat Certificate System (RHCS) 11.0 brings GA ML-DSA and ML-KEM PKI.
 audiences:
   ciso: >-
-    Reassure executive boards that OpenShift mitigates "harvest now, decrypt later" risk at the transport layer
-    today on non-FIPS clusters (via hybrid TLS 1.3 key exchange in OpenShift 4.22+/5.0; note that hybrid PQC
-    key exchange is excluded when strict FIPS mode is enabled), while optional Red Hat Trusted Profile
-    Analyzer (RHTPA) 3.2 gives auditors an automated cryptographic inventory across container SBOMs.
+    Reassure executive boards that OpenShift 5.0 mitigates "harvest now, decrypt later" risk at the transport
+    layer today on non-FIPS clusters using predefined TLS profiles (X25519MLKEM768 is ignored in FIPS mode),
+    while optional Red Hat Trusted Profile Analyzer (RHTPA) 3.2 evaluates CycloneDX CBOMs and Red Hat
+    Certificate System (RHCS) 11.0 delivers GA ML-DSA and ML-KEM enterprise PKI.
   security-architect: >-
-    Highlight live X25519MLKEM768 hybrid TLS 1.3 negotiation on API servers, kubelets, and ingress on non-FIPS
-    OpenShift 4.22+/5.0 clusters (excluded when strict FIPS mode is enabled), Red Hat Trusted Artifact Signer
-    (RHTAS) 1.5's PQC-ready Go tufcli foundation, and upcoming ML-DSA (FIPS 204) artifact signing readiness.
+    Highlight live X25519MLKEM768 hybrid TLS 1.3 negotiation across Go-based TLS servers on non-FIPS OpenShift
+    5.0 clusters (predefined TLS profiles; Custom profiles require custom.groups), Red Hat Certificate System
+    11.0 GA ML-DSA/ML-KEM PKI, and Red Hat Trusted Artifact Signer (RHTAS) 1.5 Go tufcli + GA Fulcio external
+    KMS delegation.
 sources:
   - https://www.redhat.com/en/blog/road-to-quantum-safe-cryptography-red-hat-openshift
   - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/whats_new-rn_ocp_about_this_release
   - https://access.redhat.com/security/pqc/openshift
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

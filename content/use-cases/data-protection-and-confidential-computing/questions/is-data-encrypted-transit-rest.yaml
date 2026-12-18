@@ -27,4 +27,5 @@ variants:
   - mtls ipsec etcd encryption
 difficulty: basic
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

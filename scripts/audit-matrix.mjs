@@ -256,10 +256,50 @@ if (WRITE_CHECKLIST) {
     '',
     '---',
     '',
-    '## 8. Live-Environment Verification Items (Explicitly Tracked — Never Faked)',
+    '## 8. Upstream Evidence Grounding & `reviewed` Promotion Status',
     '',
-    `- [ ] Rehearse the ${demoFiles.length} walkthroughs and ${labsData.labs.length} hands-on labs on a live OpenShift 5.0 cluster and promote \`rehearsed:\` dates + \`status: reviewed\``,
-    '- [ ] Re-verify `public.cyber.mil/stigs/downloads/` and `ncsc.gov.uk/collection/cyber-assessment-framework` in interactive browser when approving external domain navigation (verified canonical via web search; Docs 2.0 URLs verified HTTP 200 live in Chrome)',
+    ...(() => {
+      const contentFiles = walkYamlFiles(path.join(ROOT, 'content'));
+      const byGroup = new Map();
+      let totalReviewed = 0;
+      let totalDraft = 0;
+      for (const f of contentFiles) {
+        const rel = path.relative(path.join(ROOT, 'content'), f);
+        const group = rel.split(path.sep)[0];
+        const raw = fs.readFileSync(f, 'utf8');
+        const m = raw.match(/^status:\s*(reviewed|draft)\b/m);
+        if (!m) continue;
+        if (!byGroup.has(group)) byGroup.set(group, { reviewed: 0, draft: 0 });
+        byGroup.get(group)[m[1]]++;
+        if (m[1] === 'reviewed') totalReviewed++;
+        else totalDraft++;
+      }
+      const evPath = path.join(ROOT, 'docs', 'evidence-map.yaml');
+      const ev = fs.existsSync(evPath) ? readYaml('docs/evidence-map.yaml') : null;
+      const evFeat = Object.keys(ev?.features || {}).length;
+      const evRel = Object.keys(ev?.releases || {}).length;
+      const evComp = Object.keys(ev?.compliance || {}).length;
+      const lockPath = path.join(ROOT, 'docs', 'upstream-sources.lock.yaml');
+      const lock = fs.existsSync(lockPath) ? readYaml('docs/upstream-sources.lock.yaml') : null;
+      return [
+        `- Cached upstream docs locked (\`docs/upstream-sources.lock.yaml\`): **${lock?.count ?? 0}** official PDFs/guides`,
+        `- Verbatim upstream evidence bindings (\`docs/evidence-map.yaml\`): **${evFeat}** features, **${evRel}** releases, **${evComp}** open compliance sources`,
+        `- Content promotion status: **${totalReviewed}** \`reviewed\` / **${totalDraft}** \`draft\` (${totalReviewed + totalDraft} status-tracked YAML files)`,
+        '',
+        '| Content Layer | `reviewed` | `draft` |',
+        '| --- | ---: | ---: |',
+        ...[...byGroup.entries()]
+          .sort((a, b) => a[0].localeCompare(b[0]))
+          .map(([g, c]) => `| \`content/${g}/\` | ${c.reviewed} | ${c.draft} |`),
+        '',
+      ];
+    })(),
+    '---',
+    '',
+    '## 9. Live-Environment Verification Items (Explicitly Tracked — Never Faked)',
+    '',
+    `- [ ] Rehearse the ${demoFiles.length} walkthroughs and ${labsData.labs.length} hands-on labs on a live OpenShift 5.0 cluster and record real \`rehearsed:\` dates`,
+    '- [ ] Re-verify `public.cyber.mil/stigs/downloads/` and `ncsc.gov.uk/collection/cyber-assessment-framework` in interactive browser when approving external domain navigation (Docs 2.0 URLs verified HTTP 200 live)',
     '',
   ];
   fs.writeFileSync(path.join(ROOT, 'docs', 'accuracy-checklist.md'), lines.join('\n'), 'utf8');

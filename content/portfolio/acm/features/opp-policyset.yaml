@@ -7,7 +7,11 @@ maturity: ga
 support: >-
   Requires Red Hat OpenShift Platform Plus (or respective individual subscriptions) to entitle Red Hat Quay,
   Red Hat Advanced Cluster Security (RHACS), and OpenShift Data Foundation (ODF) alongside RHACM; standalone
-  RHACM does not include entitlements for those add-on products.
+  RHACM does not include entitlements for those add-on products. Documented prerequisites in RHACM 5.0
+  include OpenShift on AWS, Policy Generator Kustomize plugin (Kustomize v4.5+), enforcing
+  policy-configure-subscription-admin-hub, and binding the policies namespace to a ClusterSet via
+  ManagedClusterSetBinding (unwanted components can be removed from policyGenerator.yaml).
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: acm-5.0:governance/opp_policyset

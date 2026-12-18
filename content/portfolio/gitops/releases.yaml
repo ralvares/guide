@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../../../schemas/releases.schema.json
+product: gitops
+updated: "2026-12-18"
+releases:
+  - version: "1.23"
+    status: current
+    released: "2026"
+    headline: "Argo CD 3.6.7 & Argo CD Agent 0.11.1 GA, central OpenShift TLS curve inheritance, HTTPS/GRPCS Ingress backends by default, and Tech Preview SPIFFE/SPIRE auth."
+    summary: >
+      Red Hat OpenShift GitOps 1.23.0 (available on OpenShift Container Platform 4.18 through 4.22)
+      ships GA Argo CD 3.6.7, Argo Rollouts 1.10.2, Dex 2.46.1, Argo CD Agent 0.11.1, and Argo CD
+      Image Updater 1.5.1, inherits the central OpenShift TLS curve profile, defaults Ingress
+      backends to HTTPS/GRPCS, and previews SPIFFE/SPIRE authentication for Argo CD Agent and
+      GitOps Promoter 0.49.0.
+    highlights:
+      - title: "Argo CD 3.6.7, Argo CD Agent 0.11.1 & TLS / Ingress Hardening (GA)"
+        kind: security
+        what_changed: >
+          Ships GA Argo CD 3.6.7, Argo CD Agent 0.11.1, Argo Rollouts 1.10.2, Dex 2.46.1, and Argo
+          CD Image Updater 1.5.1 (including a privilege-escalation fix for namespace-scoped Image
+          Updater instances, GITOPS-11825). Inherits the cluster-wide OpenShift TLS curve profile,
+          switches server/gRPC Ingress backends to TLS by default unless insecure mode is set,
+          stops auto-removing CR annotations removed from the spec, and adds a Helm-installed
+          Operator for non-OpenShift Kubernetes (xKS; creates no default Argo CD instance and does
+          not support GitopsService or ArgoCD v1alpha1 CRDs).
+        why_it_matters: >
+          Hardens declarative GitOps transport cryptography and namespace isolation automatically
+          on clusters running OpenShift 4.18 through 4.22.
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/1.23
+      - title: "SPIFFE/SPIRE Authentication for Argo CD Agent & GitOps Promoter 0.49.0 (Technology Preview)"
+        kind: tech-preview
+        what_changed: >
+          Previews SPIFFE/SPIRE workload identity authentication for Argo CD Agent, GitOps Promoter
+          0.49.0 (note breaking upgrade path from v0.35, GITOPS-12256), and AI recommendations in
+          the GitOps Console Plugin.
+        why_it_matters: >
+          Advances zero-trust, short-lived cryptographic workload identity for multi-cluster GitOps
+          reconciliation while keeping Technology Preview boundaries explicit.
+        source: https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/1.23
+    deprecations:
+      - item: "Built-in Keycloak authentication (no longer supported since GitOps 1.18)"
+        impact: "Keycloak-based built-in SSO authentication is no longer supported starting from OpenShift GitOps 1.18 (though the CR field remains with an unsupported warning)."
+        replacement: "Dex (included) or a self-managed Red Hat build of Keycloak (RHBK) instance"
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_openshift_gitops/1.23

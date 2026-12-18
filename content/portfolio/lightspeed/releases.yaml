@@ -5,23 +5,32 @@ releases:
   - version: "2.0"
     status: current
     released: "2026"
-    headline: "Unified Operator with FIPS-compatible assistant on OpenShift 4.16+, Autonomous OpenShift Lightspeed (Tech Preview on OpenShift 5.0), and prompt-injection tool inspection."
+    headline: "Unified Operator for interactive assistant (GA on OpenShift 4.16+) and Autonomous OpenShift Lightspeed (Tech Preview on OpenShift 5.0), audit logging/tracing, and prompt-injection tool inspection."
     summary: >
-      Red Hat OpenShift Lightspeed 2.0 (including 2.0.1 and 2.0.2) consolidates the interactive OpenShift console
-      assistant (GA on OpenShift 4.16+ with FIPS-mode support on x86_64, ppc64le, and s390x) and Autonomous OpenShift
-      Lightspeed (Technology Preview requiring OpenShift 5.0) into a single Operator. It adds human-in-the-loop
-      ApprovalPolicy CRs, active prompt-injection tool-result inspection, and customer-managed LiteLLM proxy
-      support while Red Hat Advanced Cluster Security (RHACS) Lightspeed risk enrichment remains Technology Preview in RHACS 5.0.
+      Red Hat OpenShift Lightspeed 2.0 (including 2.0.1 and 2.0.2) consolidates the interactive
+      OpenShift console assistant (GA on OpenShift 4.16+) and Autonomous OpenShift Lightspeed
+      (Technology Preview requiring OpenShift 5.0) into a single Operator. It adds audit logging
+      and tracing, human-in-the-loop ApprovalPolicy CRs, active prompt-injection tool-result
+      inspection, and customer-managed LiteLLM proxy support. Security teams should note two
+      default settings in OLSConfig: introspectionEnabled defaults to true (and queryFilters
+      redaction does not filter MCP tool return payloads), and user chat transcripts and feedback
+      are collected by default unless opted out via spec.ols.userDataCollection.
     highlights:
-      - title: "FIPS-mode support and interactive assistant hardening (GA)"
+      - title: "Unified Operator, Audit Logging & Interactive Assistant Hardening (GA)"
         kind: security
         what_changed: >
-          Supports FIPS-enabled OpenShift clusters across x86_64, ppc64le, and s390x architectures on OpenShift 4.16+,
-          enforces Kubernetes RBAC on every user query, resolves tool-result inspection issues for model tool calls,
-          and fixes OpenAI temperature parameter handling.
+          Consolidates interactive and agentic capabilities into one Operator on OpenShift 4.16+,
+          enforces Kubernetes RBAC on user queries, adds audit logging and tracing for AI-assisted
+          workflows, adds trust-boundary/prompt-injection guidance and tool-result inspection fixes,
+          fixes OpenAI temperature handling, and ships 2.0.1/2.0.2 security CVE fixes. Note:
+          introspectionEnabled defaults to true (MCP tool responses are not filtered by
+          queryFilters), custom querySystemPrompt replaces default safety guardrails verbatim, and
+          transcript/feedback collection is enabled by default unless disabled in
+          spec.ols.userDataCollection.
         why_it_matters: >
-          Regulated government and financial teams can enable plain-English cluster troubleshooting on FIPS clusters
-          without weakening existing RBAC boundaries or leaking unauthorized namespace state.
+          Lets teams adopt plain-English cluster troubleshooting with auditability and RBAC
+          enforcement while explicitly configuring transcript opt-out and MCP introspection controls
+          for regulated environments.
         source: https://docs.redhat.com/en/documentation/red_hat_openshift_lightspeed/2.0/whats_new-openshift_lightspeed_version_2_0_2
       - title: "Autonomous OpenShift Lightspeed with ApprovalPolicy & prompt-injection inspection (Technology Preview)"
         kind: tech-preview
@@ -34,18 +43,18 @@ releases:
           Demonstrates auditable, human-approved agentic cluster operations with built-in prompt-injection screening
           before any automated cluster mutation runs.
         source: https://docs.redhat.com/en/documentation/red_hat_openshift_lightspeed/2.0/whats_new-openshift_lightspeed_version_2_0_2
-      - title: "Red Hat Advanced Cluster Security (RHACS) Lightspeed risk enrichment (Technology Preview in RHACS 5.0)"
+      - title: "RHACS 5.0 Lightspeed Risk Enrichment & RHACS MCP Server (Technology Preview)"
         kind: tech-preview
         what_changed: >
-          Integration between OpenShift Lightspeed and Red Hat Advanced Cluster Security (RHACS) 5.0
-          (ROX_LIGHTSPEED_ENDPOINT with ClusterRoleBinding and NetworkPolicy on the same cluster as RHACS Central)
-          remains Technology Preview and is not supported on RHACS Cloud Service.
+          RHACS 5.0 introduces two distinct Technology Preview AI integrations: (1) OpenShift
+          Lightspeed risk enrichment (RHACS Central calls same-cluster Lightspeed via
+          ROX_LIGHTSPEED_ENDPOINT to generate deployment risk explanations in the RHACS portal;
+          self-managed only, not supported on RHACS Cloud Service), and (2) the RHACS MCP server,
+          which lets OpenShift Lightspeed and AI agents query RHACS vulnerabilities, policies, and
+          deployments through MCP.
         why_it_matters: >
-          Gives security analysts natural-language triage backed by real Red Hat Advanced Cluster Security (RHACS)
-          vulnerability and policy data while setting honest self-managed and Technology Preview expectations.
+          Gives security analysts both in-portal risk explanations and natural-language MCP triage
+          backed by live RHACS security data while setting clear same-cluster and Technology Preview
+          expectations.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-technology_preview_features
-    deprecations:
-      - item: "Autonomous OpenShift Lightspeed on OpenShift 4.x clusters"
-        impact: "Autonomous Lightspeed CRs (LLMProvider, Agent, ApprovalPolicy) require OpenShift Container Platform 5.0 and remain Technology Preview; interactive Lightspeed assistant remains GA on OpenShift 4.16+."
-        replacement: "Use the GA interactive OpenShift Lightspeed assistant on OpenShift 4.16+ and evaluate Autonomous Lightspeed on dedicated OpenShift 5.0 test clusters."
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_openshift_lightspeed/2.0/whats_new-openshift_lightspeed_version_2_0_2

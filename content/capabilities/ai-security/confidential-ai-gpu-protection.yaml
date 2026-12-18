@@ -20,8 +20,7 @@ solution_layers:
   products: >-
     Red Hat OpenShift AI runs enterprise inference servers (vLLM) inside attested confidential GPU enclaves
     (Tech Preview — do not commit for production SLAs).
-  partners: Requires TEE-capable server CPUs and NVIDIA Hopper/Blackwell
-    Confidential GPUs.
+  partners: Requires TEE-capable server CPUs and NVIDIA H100 Confidential Computing GPUs (the only GPU model supported in the current Technology Preview).
 features:
   - sandboxed-containers/confidential-containers-trustee
   - trustee/remote-attestation
@@ -37,7 +36,7 @@ hubs:
 gaps:
   - confidential-tee-hardware-limits
   - hsm-hyok-hardware
-not_demonstrable: Technology Preview requiring specialized confidential GPU hardware such as bare-metal NVIDIA H100 or B200 Confidential Computing nodes alongside CPU TEEs.
+not_demonstrable: Technology Preview requiring specialized confidential GPU hardware (NVIDIA H100 Confidential Computing nodes only — other GPU models are unsupported) alongside CPU TEEs.
 outcomes:
   risk: >-
     Protects proprietary AI weights and live prompts in use against hypervisor,
@@ -51,4 +50,5 @@ tags:
   - ai-workloads
   - sovereignty
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

@@ -1,12 +1,17 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: AdminNetworkPolicy and BaselineAdminNetworkPolicy
 summary: >-
-  Opt-in OVN-Kubernetes L3/L4 cluster-wide network guardrails (AdminNetworkPolicy) that application teams cannot
-  override, plus an optional singleton BaselineAdminNetworkPolicy default-deny floor (does not govern hostNetwork pods).
+  Opt-in OVN-Kubernetes L3/L4 cluster-scoped network guardrails (AdminNetworkPolicy, evaluated in tier 1
+  with Allow/Deny/Pass) that tenant NetworkPolicies cannot override, plus an optional singleton
+  BaselineAdminNetworkPolicy (must be named default, tier 3 floor).
 stages:
   - deploy
   - runtime
 maturity: ga
+support: >-
+  AdminNetworkPolicy ingress rules apply to in-cluster pods and namespaces only (cannot set rules for
+  ingress from the host network); cluster ingress traffic and FQDN peer matching are not supported.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: ocp-5.0:networking/network_security/AdminNetworkPolicy/ovn-k-anp

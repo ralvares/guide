@@ -7,6 +7,13 @@ stages:
   - runtime
   - platform
 maturity: ga
+support: >-
+  Opt-in Operator not installed by default (v1.20.1 in OCP 5.0 docs). Supports ACME, CA, Self-signed,
+  Vault, Venafi, Nokia NetGuard Certificate Manager (NCM), and Google CAS issuers (Issuer is
+  namespace-scoped; ClusterIssuer is cluster-scoped). TrustManager (disabled by default) and cluster TLS
+  adherence (spec.tlsAdherence: StrictAllComponents, unsupported for IstioCSR/TrustManager) remain
+  Technology Preview only.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: ocp-5.0:security/cert_manager_operator/cert-manager-creating-certificate

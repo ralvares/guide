@@ -24,4 +24,5 @@ variants:
   - vm level isolation per pod
 difficulty: intermediate
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

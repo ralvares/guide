@@ -75,4 +75,5 @@ sources:
   - https://www.redhat.com/en/blog/open-source-security-signals-q3-2026
   - https://www.redhat.com/en/blog/channel/security
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

@@ -36,6 +36,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { OptionalBlocks } from '../blocks';
 import { BackNavBar } from '../components/BackNavBar';
 import { ComplianceBlueprint, type BlueprintData } from '../components/ComplianceBlueprint';
+import { EvidenceProvenancePanel } from '../components/EvidenceProvenancePanel';
 import { NodeMetaBar } from '../components/NodeMetaBar';
 import { useApp } from '../lib/context';
 import { loadFrameworkPage, loadRegulationRegion } from '../lib/data';
@@ -834,6 +835,11 @@ export function FrameworkDetailPage() {
                 </p>
               )}
               <NodeMetaBar file={fw.file} status={fw.status} reviewed={fw.reviewed} stale={fw.stale} />
+              <EvidenceProvenancePanel
+                trustTier={fw.trust_tier}
+                trustNote={fw.trust_note}
+                evidence={fw.evidence}
+              />
             </StackItem>
           </Stack>
         </div>
@@ -1368,6 +1374,11 @@ export function RegulationDetailPage() {
                 </p>
               )}
               <NodeMetaBar file={reg.file} status={reg.status} reviewed={reg.reviewed} stale={reg.stale} />
+              <EvidenceProvenancePanel
+                trustTier={reg.trust_tier}
+                trustNote={reg.trust_note}
+                evidence={reg.evidence}
+              />
             </StackItem>
           </Stack>
         </div>

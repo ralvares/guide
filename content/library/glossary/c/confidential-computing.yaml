@@ -11,7 +11,8 @@ see_also:
   - tee
   - attestation
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 category: architecture
 analogy: >-
   A locked armored glovebox inside the processor itself so even the server's landlord cannot see what numbers

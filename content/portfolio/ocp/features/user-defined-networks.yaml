@@ -8,8 +8,13 @@ stages:
   - runtime
 maturity: ga
 support: >-
-  Isolates the tenant network data plane only (pair with Hosted Control Planes or dedicated clusters for control-plane
-  isolation); Localnet/VLAN topology requires cluster-scoped ClusterUserDefinedNetwork (GA since OpenShift 4.19).
+  Isolates the tenant network data plane only (pair with Hosted Control Planes or dedicated clusters for
+  control-plane isolation). Localnet/VLAN topology requires cluster-scoped ClusterUserDefinedNetwork (GA
+  since OCP 4.19; unavailable on namespace-scoped UDN). Primary CUDN namespaces require the immutable
+  k8s.ovn.org/primary-user-defined-network label at namespace creation, CUDNs must not select default or
+  openshift-* namespaces, pod DNS still resolves to the default cluster network IP (not UDN IP), and
+  NoOverlay BGP mode is Technology Preview.
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/networking-understand_ovn_kubernetes_network_plugin_con
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

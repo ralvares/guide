@@ -7,10 +7,12 @@ stages:
   - platform
   - deploy
 maturity: ga
-since: '4.11'
 support: >-
-  oc-mirror v1 reached GA in OpenShift 4.11 (after Technology Preview in 4.10); oc-mirror v2 reached GA in
-  OpenShift 4.18.
+  oc-mirror plugin v2 (--v2) is the preferred tool, generating full ImageDigestMirrorSet (IDMS) and
+  ImageTagMirrorSet (ITMS) manifests (replacing deprecated ICSP), mirroring container image signatures by
+  default since OCP 4.21 (--remove-signatures opts out), and pinning Operator catalogs by digest since 4.22.
+  oc-mirror v1 and oc adm release mirror (since 4.22) are deprecated.
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/install-installation_about_restricted_networks_install_on_bare_metal_in_a_disconnected_environment_upi
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

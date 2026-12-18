@@ -7,56 +7,66 @@ releases:
     released: "2026"
     headline: "Agent Sandbox 1.0 GA, Hosted Control Planes, AWS STS / GCP WIF short-lived cloud credentials, and disconnected Azure/ARO Confidential Containers."
     summary: >
-      OpenShift Sandboxed Containers 1.14 (Kata Containers 3.32.0, included with OpenShift with no extra SKU)
-      graduates Red Hat build of Agent Sandbox 1.0 to General Availability for running untrusted and AI-generated
-      code inside isolated micro-VM kernels. It also delivers GA short-lived cloud credentials (AWS STS and GCP
-      WIF), Hosted Control Planes support, disconnected Azure/ARO Confidential Containers, and mixed-node
-      clusters while keeping Confidential GPUs in Technology Preview.
+      OpenShift Sandboxed Containers 1.14 (targeting OpenShift Container Platform 4.22, Kata
+      Containers 3.32.0, included with OpenShift with no extra SKU) graduates Red Hat build of
+      Agent Sandbox 1.0 to General Availability for running untrusted and AI-generated code inside
+      isolated micro-VM kernels. It also delivers GA short-lived cloud credentials (AWS STS and GCP
+      WIF), Hosted Control Planes support, disconnected Azure/ARO Confidential Containers, and
+      mixed-node clusters while keeping Confidential GPUs in Technology Preview.
     highlights:
       - title: "Red Hat build of Agent Sandbox 1.0 (GA)"
         kind: new
         what_changed: >
-          Graduates Red Hat build of Agent Sandbox from 0.9 Technology Preview to 1.0 General Availability
-          (opt-in via agentSandbox=true). Introduces Sandbox, SandboxTemplate, SandboxWarmPool, and SandboxClaim
-          custom resources with managed default NetworkPolicies permitting ingress only from the sandbox router
-          and Kata / kata-remote micro-VM isolation for untrusted or AI-generated code and MCP code-execution
-          workloads.
+          Graduates Red Hat build of Agent Sandbox from 0.9 Technology Preview to 1.0 General
+          Availability (packaged as a separate opt-in Operator with its own version line, enabled
+          via the agentSandbox=true feature gate which is disabled by default). Introduces Sandbox,
+          SandboxTemplate, SandboxWarmPool, and SandboxClaim custom resources with managed default
+          NetworkPolicies permitting ingress only from the sandbox router and Kata / kata-remote
+          micro-VM isolation (note: persistent volumes are not supported with kata-remote).
         why_it_matters: >
-          Platform teams can isolate autonomous AI coding agents and untrusted tool execution in dedicated
-          micro-VM kernels with warm pools for fast startup today using an included OpenShift operator.
+          Platform teams can isolate autonomous AI coding agents and untrusted tool execution in
+          dedicated micro-VM kernels with warm pools for fast startup today using an included
+          OpenShift operator.
         source: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/1.14/whats_new-osc_1_14_release_notes
-      - title: "Short-lived cloud credentials (AWS STS & GCP WIF) and Hosted Control Planes (GA)"
+      - title: "Short-lived cloud credentials (AWS STS & GCP WIF), Hosted Control Planes & Mixed-Node Clusters (GA)"
         kind: security
         what_changed: >
-          Adds General Availability support for short-lived cloud identity tokens via AWS Security Token Service
-          (STS) and Google Cloud Workload Identity Federation (WIF) for peer-pod provisioning, eliminating static
-          cloud IAM keys. Also adds GA support for running OpenShift Sandboxed Containers on Hosted Control
-          Planes (bare metal, Azure, and AWS in DaemonSet mode) and mixed-node clusters via Node Feature
-          Discovery (enableMixedCluster: true).
+          Adds General Availability support for short-lived cloud identity tokens via AWS Security
+          Token Service (STS) and Google Cloud Workload Identity Federation (WIF) for peer-pod
+          provisioning, eliminating static cloud IAM keys. Separately adds GA support for running
+          Kata on Hosted Control Planes (bare metal, Azure, and AWS in DaemonSet mode; MCD is not
+          supported) and GA x86_64 mixed-node clusters via Node Feature Discovery
+          (enableMixedCluster: true; requires MachineConfig mode — NOT supported on Hosted Control
+          Planes / DaemonSet mode, and live migration across node classes is unsupported).
         why_it_matters: >
-          Removes static cloud credentials from sandboxed container infrastructure and lets regulated enterprises
-          combine Hosted Control Planes isolation with selective Kata VM worker nodes.
+          Removes static cloud credentials from sandboxed container infrastructure and gives
+          architects two distinct topology choices: DaemonSet-mode Kata on Hosted Control Planes,
+          or MachineConfig-mode x86_64 mixed-node clusters on standalone OpenShift.
         source: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/1.14/whats_new-osc_1_14_release_notes
       - title: "Disconnected Azure/ARO Confidential Containers and IBM Secure Execution images (GA)"
         kind: security
         what_changed: >
-          Delivers General Availability support for Confidential Containers in disconnected Azure and Azure Red Hat
-          OpenShift (ARO) environments, pre-built IBM Secure Execution images for IBM Z and LinuxONE, nested
-          virtualization on GCP/AWS/Azure, and Intel TDX UDS by default alongside the Red Hat build of Trustee
-          Operator (TrusteeConfig Permissive and Restricted profiles).
+          Delivers General Availability support for Confidential Containers in disconnected Azure and
+          Azure Red Hat OpenShift (ARO) environments, pre-built IBM Secure Execution images for IBM
+          Z and LinuxONE, nested virtualization on GCP/AWS/Azure, and Intel TDX UDS by default
+          alongside the Red Hat build of Trustee Operator (use TrusteeConfig Restricted profile with
+          HTTPS and persistent attestationTokenVerificationSpec keys in production — Permissive is
+          for dev/test only).
         why_it_matters: >
-          Enables air-gapped financial, public-sector, and mainframe-adjacent customers to deploy hardware-attested
-          confidential workloads without external internet dependencies.
+          Enables air-gapped financial, public-sector, and mainframe-adjacent customers to deploy
+          hardware-attested confidential workloads without external internet dependencies.
         source: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/1.14/whats_new-osc_1_14_release_notes
       - title: "Confidential GPU workloads & Console dynamic plugins (Technology Preview)"
         kind: tech-preview
         what_changed: >
-          Confidential GPU protection (NVIDIA H100 GPU with Confidential Containers on Azure peer pods, AMD
-          SEV-SNP, and Red Hat build of Trustee GPU verifier) and OpenShift web console dynamic plugins for
-          Sandboxed Containers, Confidential Containers, and Trustee remain Technology Preview in 1.14.
+          Confidential GPU protection (NVIDIA H100 GPUs only — Azure peer pods Standard_NC40ads_H100_v5
+          AMD SEV-SNP CVM TEE with Trustee GPU verifier in 1.14, and bare-metal NRAS remote attestation
+          requiring an NVIDIA NRAS license and outbound HTTPS connectivity) and OpenShift web console
+          dynamic plugins (requiring OpenShift 4.22+; disabled by default; Confidential Containers and
+          Trustee attestation plugins support bare metal only) remain Technology Preview in 1.14.
         why_it_matters: >
-          Lets AI security teams pilot encrypted GPU memory and hardware-attested inference today while setting
-          honest production expectations that Confidential GPUs are not yet GA.
+          Lets AI security teams pilot encrypted GPU memory and hardware-attested inference today
+          while setting honest production expectations on H100-only GPU and bare-metal plugin limits.
         source: https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/1.14/whats_new-osc_1_14_release_notes
     deprecations:
       - item: "Red Hat build of Agent Sandbox 0.9 Technology Preview"

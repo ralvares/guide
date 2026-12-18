@@ -10,4 +10,5 @@ nist_pivot:
   - IR-4
   - IR-5
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

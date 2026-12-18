@@ -8,4 +8,5 @@ cares_about:
 speak_in: Observable detections, process baselines, Kubernetes audit events, alert context and response automation.
 avoid: High-level business buzzwords without concrete detection or forensic workflow.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

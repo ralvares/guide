@@ -13,7 +13,8 @@ see_also:
   - digital-sovereignty
   - confidential-computing
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 category: architecture
 analogy: >-
   Putting a locked safe inside a rented storage unit where ONLY you carry the safe combination — the storage

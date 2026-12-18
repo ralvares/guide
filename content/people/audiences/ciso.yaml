@@ -9,4 +9,5 @@ speak_in: Risk, outcomes, timelines and money. One defensible number beats ten f
 avoid: CLI commands, YAML snippets, low-level product internals and feature lists.
 first_demo_minutes: 5
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

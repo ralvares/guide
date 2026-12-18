@@ -127,7 +127,8 @@ objections:
       and delivered via the included External Secrets Operator or Secrets Store
       CSI Driver.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 question_order:
   - are-secrets-actually-encrypted
   - keep-secrets-in-existing-vault

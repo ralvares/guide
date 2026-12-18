@@ -7,6 +7,13 @@ summary: >-
 stages:
   - runtime
 maturity: ga
+support: >-
+  Disabled by default (configure networks.operator.openshift.io ipsecConfig.mode to Full or External).
+  Requires reducing cluster MTU by 46 bytes for ESP header overhead. External IPsec requires
+  routingViaHost=true and the Kubernetes NMState Operator (supported on bare metal, Google Cloud, RHOSP,
+  and vSphere) and is not supported on Hosted Control Planes, IPv6 via NMState, or RHEL compute nodes.
+  Pod-to-pod IPsec does not encrypt host-network-to-host-network or pod-to-host-network traffic.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: ocp-5.0:networking/network_security/configuring-ipsec-ovn

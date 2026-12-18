@@ -1,10 +1,19 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Keyless image, attestation and AI model signing
-summary: Signs container images, attestations and OCI-packaged AI models using pipeline OIDC identity via Fulcio, Rekor
-  and cosign.
+name: Keyless image, Git commit, and AI/ML model signing
+summary: >-
+  Signs and verifies OCI container images and build artifacts with cosign (v3.0+ recommended) and Git commits
+  with gitsign using OIDC identity via Fulcio and Rekor; RHTAS 1.5 also includes model-transparency-go (OMS
+  v1.0) for ML model signing (CLI-based AI/ML model signing is marked Technology Preview in the RHTAS 1.5
+  Secure guide) and Technology Preview rh-sigstore-a2a for Agent-to-Agent (A2A) Agent Cards.
 stages:
   - build
 maturity: ga
+support: >-
+  Container image/artifact signing (cosign) and Git commit signing (gitsign) are GA on OCP 4.17+ or RHEL
+  9.4+ managed by Ansible. CLI-based AI/ML model signing/verification is marked Technology Preview in the
+  RHTAS 1.5 Secure guide; rh-sigstore-a2a Agent Card signing is Technology Preview. Password-protected
+  private signer keys are removed for new instances/rotations to enforce FIPS 140 compliance.
 docs: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

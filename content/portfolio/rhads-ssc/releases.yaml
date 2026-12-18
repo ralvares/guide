@@ -5,82 +5,89 @@ releases:
   - version: "1.9"
     status: current
     released: "2026"
-    headline: "Conforma 0.7 centralized policies, in-toto SBOM attestations replacing Cosign attachments, PAT-free GitHub App setup, optional deployment without Red Hat Developer Hub (RHDH), and Trusted Software Supply Chain (TSSC) MCP Server topology tool."
+    headline: "Centralized Conforma 0.7 policies in RHADS-SSC repos, SBOM attestations replacing Cosign attachments, PAT-free GitHub App setup, optional deployment without Red Hat Developer Hub (RHDH), and TSSC MCP Server topology tool."
     summary: >-
-      Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC) 1.9 streamlines secure
-      software factory governance with Conforma 0.7 centralized policies (defaulting to non-blocking
-      build violations), migrates SBOM storage to signed in-toto attestations, removes static GitHub
-      Personal Access Tokens via GitHub App setup, supports optional installation without Red Hat
-      Developer Hub, and introduces the Trusted Software Supply Chain (TSSC) MCP Server topology tool alongside standardized CI
-      variables and runners. Teams planning regulated deployments should note that RHADS-SSC 1.9 does
-      not support air-gapped environments or OpenShift FIPS mode.
+      Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC) 1.9 (supported on OpenShift
+      Container Platform 4.18, 4.19, and 4.20; bundling RHDH 1.9, RHTAS 1.3, RHTPA 2.2, and Conforma 0.7)
+      streamlines DevSecOps supply-chain governance by moving Conforma 0.7 policy configurations into
+      RHADS-SSC repositories (with non-blocking build violations by default), migrating SBOM storage to
+      SBOM attestations, replacing static GitHub Personal Access Tokens with GitHub App setup, enabling
+      optional deployment without Red Hat Developer Hub (RHDH), and adding the Trusted Software Supply
+      Chain (TSSC) MCP Server topology tool. Note: RHADS-SSC 1.9 does not support air-gapped
+      environments, OpenShift FIPS mode, IBM Power, IBM Z, or ARM64; the TSSC installer sizes
+      deployments for a proof of concept or very small team and does not provide automated upgrades or
+      uninstallation.
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.9/html/release_notes_for_red_hat_advanced_developer_suite_-_software_supply_chain_1.9/index
     highlights:
-      - title: "Conforma 0.7 Centralized Policies & In-Toto SBOM Attestations"
+      - title: "Centralized Conforma 0.7 Policies & SBOM Attestations"
         kind: security
         what_changed: >-
-          Upgrades to Conforma 0.7 with centralized supply-chain policy management and a non-blocking
-          build violation default so teams can onboard visibility before switching to strict blocking
-          gates, and shifts SBOM publishing to signed in-toto SBOM attestations replacing deprecated
-          Cosign SBOM attachments.
+          Moves Conforma 0.7 policy configurations into the RHADS-SSC repositories for centralized
+          supply-chain policy management, makes build pipeline policy violations non-blocking by
+          default so teams can onboard visibility before switching to hard gates, and updates SBOM
+          publishing to SBOM attestations replacing deprecated Cosign SBOM attachments.
         why_it_matters: >-
-          Lets platform teams roll out uniform SLSA and EU CRA policy baselines across repositories
-          without breaking developer velocity on day one, while aligning SBOM provenance with modern
-          Sigstore attestation standards.
+          Lets platform teams manage uniform SLSA and EU CRA policy baselines in Git without
+          breaking developer velocity on day one, while aligning SBOM provenance with attestation
+          workflows.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.9/html/release_notes_for_red_hat_advanced_developer_suite_-_software_supply_chain_1.9/index
-      - title: "PAT-Free GitHub App Setup, Optional Deployment Without Red Hat Developer Hub (RHDH) & Trusted Software Supply Chain (TSSC) MCP Server Topology Tool"
+      - title: "PAT-Free GitHub App Setup, Optional Deployment Without Red Hat Developer Hub (RHDH) & TSSC MCP Server Topology Tool"
         kind: new
         what_changed: >-
           Eliminates long-lived GitHub Personal Access Tokens (PATs) by configuring repository access
           through a GitHub App, allows deploying RHADS-SSC optionally without Red Hat Developer Hub
-          (RHDH), adds a Trusted Software Supply Chain (TSSC) MCP Server topology tool for inspecting supply-chain resources, and
-          standardizes CI variables and pipeline runners.
+          (RHDH), adds a Trusted Software Supply Chain (TSSC) MCP Server topology tool for inspecting
+          supply-chain resources, and standardizes CI variables and pipeline runners.
         why_it_matters: >-
           Cuts static credential risk in CI/CD integrations and lowers infrastructure footprint for
-          teams that want the trusted software factory without deploying a full developer portal.
+          teams that want the trusted supply-chain stack without deploying a full developer portal.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.9/html/release_notes_for_red_hat_advanced_developer_suite_-_software_supply_chain_1.9/index
     deprecations:
       - item: "Cosign SBOM attachments"
-        impact: "Deprecated in RHADS-SSC 1.9 in favor of standard in-toto SBOM attestations."
-        replacement: "Signed in-toto SBOM attestations"
-      - item: "MSSV plugin RBAC incompatibility"
-        impact: "Known compatibility limit: the MSSV plugin is incompatible with RBAC configurations in RHADS-SSC 1.9."
-        replacement: "Review RHADS-SSC 1.9 release notes and avoid pairing the MSSV plugin with incompatible RBAC setups."
-      - item: "Air-gapped environments and OpenShift FIPS mode (unsupported in 1.9)"
-        impact: "RHADS-SSC 1.9 does not support air-gapped (disconnected) environments or OpenShift clusters running in FIPS mode."
-        replacement: "For air-gapped or FIPS-mandated clusters, assemble disconnected supply-chain controls using standalone Red Hat Trusted Artifact Signer (RHTAS), Red Hat Trusted Profile Analyzer (RHTPA), OpenShift Pipelines, and Red Hat Quay."
+        impact: "Deprecated in RHADS-SSC 1.9 in favor of SBOM attestations."
+        replacement: "SBOM attestations"
+      - item: "MSSV plugin RBAC incompatibility & broken links"
+        impact: "Known limits in RHADS-SSC 1.9: the MSSV plugin is incompatible with RBAC configurations and displays broken links for Artifactory, Nexus, and SBOMs (no workaround)."
+        replacement: "Review RHADS-SSC 1.9 release notes and avoid pairing MSSV with incompatible RBAC setups."
+      - item: "Unsupported environments, PoC installer sizing, and manual per-product upgrades"
+        impact: "RHADS-SSC 1.9 does not support air-gapped environments, OpenShift FIPS mode, IBM Power, IBM Z, or ARM64. The TSSC installer sizes deployed products for a PoC or very small team, does not perform upgrades (each stack product must be upgraded separately), and has no automated uninstall command."
+        replacement: "For air-gapped, FIPS, or non-x86_64 clusters, assemble supply-chain controls directly with standalone Red Hat Trusted Artifact Signer (RHTAS), Red Hat Trusted Profile Analyzer (RHTPA), OpenShift Pipelines, and Red Hat Quay."
 
   - version: "1.8"
     status: previous
-    released: "2025"
-    headline: Konflux-powered trusted software factory with Conforma policy gates and unified SBOM/signing guardrails via Red Hat Trusted Profile Analyzer (RHTPA) and Red Hat Trusted Artifact Signer (RHTAS)
+    released: "2026-02"
+    headline: TSSC MCP Server introduction, Helm-metadata installer ordering with RHDH OIDC authentication, and standardized TSSC GitLab/task-runner templates
     summary: >-
-      Red Hat Advanced Developer Suite — Software Supply Chain (evolving Red Hat Trusted Application Pipeline
-      from v1.6 onward and powered downstream by Konflux) unifies hermetic SLSA Level 3 container builds,
-      automated CycloneDX/SPDX SBOM generation, keyless Sigstore signing (RHTAS), and policy-as-code release
-      gates (Conforma) directly on OpenShift.
+      Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC) 1.8 (released February 2026;
+      supported on OpenShift Container Platform 4.17, 4.18, and 4.19; bundling RHDH 1.8, RHTAS 1.3,
+      RHTPA 2.1, and Conforma 0.7; renamed from Red Hat Trusted Application Pipeline starting in 1.6)
+      introduces the TSSC CLI as a Model Context Protocol (MCP) server for AI-assisted installation
+      and diagnostics, hardens installer dependency ordering with RHDH OIDC authentication, and updates
+      GitLab and task-runner templates to TSSC conventions.
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.8/html/release_notes_for_red_hat_advanced_developer_suite_-_software_supply_chain_1.8/index
     highlights:
-      - title: Konflux-Backed Hermetic Builds & SLSA Level 3 Provenance
+      - title: TSSC MCP Server & Installer Hardening (Helm Metadata Ordering + RHDH OIDC)
         kind: new
         what_changed: >-
-          Brings upstream Konflux secure software factory patterns into Red Hat Advanced Developer Suite on
-          OpenShift — isolating builds, generating signed Tekton Chains attestations, and automating SBOM and
-          vulnerability checks before images ever reach production registries.
+          Introduces the tssc CLI as a Model Context Protocol (MCP) server for AI-assisted cluster
+          installation, configuration, and diagnostics; adds dependency and Helm-metadata chart
+          installation ordering, tssc --version, and OIDC authentication support for Red Hat
+          Developer Hub (replacing GitHub-only auth).
         why_it_matters: >-
-          Gives regulated organizations a repeatable, auditable build factory instead of hand-stitched Jenkins
-          scripts that fail SLSA and EU Cyber Resilience Act (CRA) evidence audits.
+          Simplifies day-one setup and troubleshooting of the multi-product supply-chain stack while
+          allowing enterprises to authenticate Developer Hub through standard OIDC providers.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.8/html/release_notes_for_red_hat_advanced_developer_suite_-_software_supply_chain_1.8/index
-      - title: Red Hat Conforma Policy Gates & Red Hat Trusted Profile Analyzer (RHTPA) / Red Hat Dependency Analytics (RHDA) Shift-Left Integration
-        kind: security
+      - title: Standardized TSSC Templates & Task Runner Migration
+        kind: enhanced
         what_changed: >-
-          Transitions Enterprise Contract to Red Hat Conforma for promotion policy gates and integrates RHDA
-          and RHTPA so IDE findings, CI SBOMs, and release gates share one consistent Red Hat VEX truth source.
+          Updates GitLab template paths from /work/rhtap to /work/tssc and moves the task-runner
+          container image to quay.io/redhat-tssc/task-runner:1.8 while maintaining Conforma 0.7
+          policy checks and Tekton SLSA Build L3 (external CI SLSA Build L2) pipelines.
         why_it_matters: >-
-          Developers catch vulnerable libraries in VS Code or IntelliJ before committing, and release gates verify
-          the exact same provenance and vulnerability standards before deployment.
+          Aligns pipeline templates and runner images consistently with the RHADS-SSC / TSSC stack
+          across Tekton, GitLab CI, GitHub Actions, and Jenkins.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.8/html/release_notes_for_red_hat_advanced_developer_suite_-_software_supply_chain_1.8/index
     deprecations:
-      - item: Red Hat Trusted Application Pipeline (RHTAP) standalone branding & Enterprise Contract naming
-        impact: Customers migrating from RHTAP 1.5 and earlier transition to Red Hat Advanced Developer Suite — Software Supply Chain (1.6+) and Red Hat Conforma CLI/policy naming.
-        replacement: Adopt Red Hat Advanced Developer Suite — Software Supply Chain (Konflux-backed) and Red Hat Conforma policy references.
+      - item: Legacy /work/rhtap GitLab template paths & RHTAP branding (renamed since 1.6)
+        impact: Customers migrating from earlier RHTAP templates must update GitLab paths to /work/tssc and adopt quay.io/redhat-tssc/task-runner images.
+        replacement: Updated RHADS-SSC / TSSC templates and Red Hat Conforma policy references.

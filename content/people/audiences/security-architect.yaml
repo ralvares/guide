@@ -8,4 +8,5 @@ cares_about:
 speak_in: Trust boundaries, control planes vs data planes, open standards (SPIFFE, Sigstore, OVN, OPA) and honest gaps.
 avoid: Hand-waving architecture limits or pretending Red Hat replaces every existing security tool.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

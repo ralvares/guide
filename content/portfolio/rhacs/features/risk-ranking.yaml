@@ -1,11 +1,17 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Risk ranking across deployments
-summary: Ranks deployments by combined risk from fixable CVEs, severity, KEV context, exposure and privileges.
+name: Risk score ranking across deployments
+summary: >-
+  Scores deployments by risk in RHACS (with optional Technology Preview OpenShift Lightspeed natural-language
+  deployment risk explanations in RHACS 5.0).
 stages:
   - runtime
   - deploy
 maturity: ga
-since: '4.0'
+support: >-
+  In RHACS 5.0, the API priority field and sorting by Risk Priority are deprecated in favor of risk_score
+  and Risk Score. Technology Preview Lightspeed risk enrichment requires OpenShift Lightspeed deployed on
+  the same cluster as Central and is not available for RHACS Cloud Service.
 docs_ref: rhacs-5.0:operating/evaluate-security-risks
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

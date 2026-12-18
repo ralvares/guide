@@ -27,6 +27,10 @@
     "import:crosswalks": "node scripts/import-crosswalks.mjs",
     "import:docs": "node scripts/import-docs.mjs",
     "import:vex": "node scripts/import-vex.mjs",
+    "docs:sync": "node scripts/sync-docs-cache.mjs",
+    "docs:check": "node scripts/sync-docs-cache.mjs --check",
+    "docs:verify-evidence": "node scripts/verify-evidence.mjs",
+    "labs:rehearse": "node scripts/rehearse-labs.mjs",
     "sync:forms": "node scripts/sync-forms.mjs",
     "export": "node scripts/export.mjs"
   },

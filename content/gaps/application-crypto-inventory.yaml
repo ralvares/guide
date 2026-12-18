@@ -10,4 +10,5 @@ mitigation: >-
   dependencies, and pair OpenShift TLS profiles with specialized CBOM crypto-discovery partners for
   proprietary code, databases, and legacy systems.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

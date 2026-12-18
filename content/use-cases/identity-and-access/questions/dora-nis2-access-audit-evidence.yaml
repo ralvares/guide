@@ -36,4 +36,5 @@ audiences:
     Logging and included Compliance Operator scan evidence, with optional Red Hat Advanced Cluster Security
     (RHACS) adding cross-cluster RBAC visibility (via console and Central API) and real-time secret/exec alerts.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

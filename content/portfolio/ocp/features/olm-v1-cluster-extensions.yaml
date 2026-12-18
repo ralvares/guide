@@ -8,10 +8,14 @@ stages:
   - platform
   - deploy
 maturity: ga
-since: "5.0"
 support: >-
-  GA in OpenShift 5.0; .spec.serviceAccount is deprecated and ignored because the Operator Controller service
-  account holds cluster-admin permissions, so lock down ClusterExtension RBAC and ValidatingAdmissionPolicies.
+  OLM v1 ClusterExtension Sigstore image validation graduated to GA in 4.22 and default ClusterCatalog tags
+  match the cluster version (v5.0 on OCP 5.0). In OpenShift 5.0, OLM v1 runs under the Operator Controller
+  service account (cluster-admin) and deprecates/ignores .spec.serviceAccount (and removes the permissions
+  preflight check), so govern ClusterExtension access with Kubernetes RBAC and ValidatingAdmissionPolicies.
+  OLM v1 software catalog, specified-namespace install modes, deadlines, and deploymentConfig remain
+  Technology Preview in 5.0.
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/whats_new-rn_ocp_about_this_release
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

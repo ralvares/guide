@@ -21,18 +21,19 @@ outcomes:
 gaps:
   - app-code-sast-dast
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 delivery_mode: product
 solution_layers:
   process: >-
     Standardize new service creation on platform-vetted software templates so security gates (scanning, SBOM,
     signing) are automatic rather than ad-hoc tickets.
   products: >-
-    Red Hat Developer Hub delivers self-service golden path templates wired into Red Hat Advanced Developer
-    Suite — Software Supply Chain (RHADS-SSC 1.9, powered by Konflux) for hermetic SLSA builds, CI scanning,
-    in-toto SBOM attestations, Sigstore signing, and Conforma 0.7 supply-chain policy checks. Note: RHADS-SSC
-    1.9 does not support air-gapped environments or OpenShift FIPS mode — use standalone Red Hat Trusted Artifact
-    Signer (RHTAS), Red Hat Trusted Profile Analyzer (RHTPA), OpenShift Pipelines, and Red Hat Quay for air-gapped
-    or FIPS clusters.
+    Red Hat Developer Hub enables platform teams to author self-service golden path templates wired into Red Hat
+    Advanced Developer Suite — Software Supply Chain (RHADS-SSC 1.9) for SLSA Build L3 Tekton pipelines (SLSA
+    Build L2 for external CI providers), CI scanning, SBOM attestations, Sigstore signing, and Conforma
+    0.7 supply-chain policy checks. Note: RHADS-SSC 1.9 does not support air-gapped environments, OpenShift FIPS
+    mode, IBM Power, IBM Z, or ARM64 — use standalone Red Hat Trusted Artifact Signer (RHTAS), Red Hat Trusted
+    Profile Analyzer (RHTPA), OpenShift Pipelines, and Red Hat Quay for those clusters.
   partners: >-
     Existing enterprise SAST/DAST AppSec scanners plug directly into Developer Hub templates and scorecards.

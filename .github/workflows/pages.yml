@@ -36,6 +36,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Validate YAML schemas and graph links
         run: npm run validate
+      - name: Verify upstream evidence-map coverage and structure
+        run: npm run docs:verify-evidence -- --structural
       - name: Run golden and swap tests
         run: npm run test
       - name: Build compiled JSON data

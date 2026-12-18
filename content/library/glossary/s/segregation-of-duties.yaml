@@ -12,4 +12,5 @@ see_also:
   - least-privilege
   - break-glass-pam
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

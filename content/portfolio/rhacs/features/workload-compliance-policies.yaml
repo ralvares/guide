@@ -1,12 +1,18 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Workload compliance and cross-cloud fleet view
+name: OpenShift compliance scheduling and tailored profiles
 summary: >-
-  Evaluates workload compliance policies (root, privileged, host mounts) across OpenShift, EKS, AKS and GKE
-  from one Central console.
+  Integrates with OpenShift Compliance Operator (1.10+) to schedule compliance scans, manage tailored
+  profiles and CustomRules (including OpenShift Virtualization extension profiles and RHCOS 10 nodes in
+  RHACS 5.0), and export CSV compliance reports.
 stages:
   - deploy
   - runtime
 maturity: ga
+support: >-
+  Compliance V1 (Compliance Dashboard) and PDF export were removed in RHACS 4.11 (dropping NIST SP 800-190
+  and HIPAA benchmarks, which Compliance Operator does not support). Compliance support for non-OpenShift
+  Kubernetes distributions is deprecated.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: rhacs-5.0:operating/manage-compliance/compliance-feature-overview

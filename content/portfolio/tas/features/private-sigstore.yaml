@@ -1,14 +1,20 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Private in-cluster Sigstore (Fulcio, Rekor & TSA)
 summary: >-
-  Deploys your own private certificate authority, transparency log and timestamp authority inside your
-  sovereign or air-gapped environment with zero calls to public Sigstore.
+  Deploys private Fulcio certificate authority, Rekor transparency log, and Timestamp Authority (TSA)
+  services under organizational control, supporting offline artifact verification via tufcli clone and
+  cosign verify --trusted-root using shared image registry access.
 stages:
   - build
   - deploy
   - evidence
 maturity: ga
-since: '1.0'
+support: >-
+  By default, Rekor, Fulcio, and TSA use internal signers (Kubernetes Secrets, files, or memory). External
+  KMS key delegation for Fulcio (AWS KMS, GCP KMS, Azure Key Vault, HashiCorp Vault, OpenBao) is opt-in GA
+  in 1.5, while PKCS#11/HSM signing for Fulcio and CTLog is Technology Preview. Offline verification
+  requires re-exporting the TUF Trust Root after TUF metadata or key/certificate rotation.
 docs: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

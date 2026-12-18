@@ -2,45 +2,35 @@
 product: trusted-libraries
 updated: "2026-12-16"
 releases:
-  - version: "2026 (Tech Preview)"
+  - version: "1.0"
     status: current
-    released: "2026"
-    headline: Curated built-from-source Python package index with SLSA Level 3 provenance and SBOMs
+    released: "2026-07"
+    headline: Generally available curated Python 3.12.x manylinux wheel repository built from verified source
     summary: >-
-      Red Hat Trusted Libraries introduces an enterprise-grade, built-from-source open-source package index
-      (starting in Technology Preview with popular Python libraries via packages.redhat.com/trusted-libraries).
-      Every package is compiled inside Red Hat's hardened Konflux software factory and shipped with signed SLSA
-      Level 3 build attestations and SBOMs, working seamlessly with standard pip and uv developer workflows.
-    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_trusted_libraries/
+      Red Hat Trusted Libraries 1.0 delivers a curated, enterprise-grade repository of pre-built
+      Python 3.12.x manylinux wheels at https://packages.redhat.com/trusted-libraries/python/. Every
+      library is verified, tested, and safely rebuilt by Red Hat from verified upstream source code
+      to eliminate local CI/CD compilation friction and reduce exposure to upstream malware and
+      build-time tampering.
+    release_notes_url: https://docs.redhat.com/en/documentation/red_hat_trusted_libraries/1.0
     highlights:
-      - title: Hardened Build-from-Source Package Index (Konflux + SLSA Level 3)
-        kind: tech-preview
-        what_changed: >-
-          Rebuilds heavily relied-upon open-source packages (including NumPy, Pandas, and Flask) cleanly from
-          upstream source inside Red Hat's isolated Konflux infrastructure, attaching cryptographic Sigstore
-          attestations (SLSA Level 3 provenance) and Software Bills of Materials (SBOMs) to every artifact.
-        why_it_matters: >-
-          Eliminates blind trust in opaque public package repositories where typosquatting, compromised maintainer
-          accounts, or tampered binary wheels can slip malware directly into enterprise AI and application builds.
-        source: https://docs.redhat.com/en/documentation/red_hat_trusted_libraries/
-      - title: Drop-In pip & uv Compatibility with Continuous Rebuilds
-        kind: tech-preview
-        what_changed: >-
-          Exposes curated packages via standard index URLs (packages.redhat.com/trusted-libraries) so developers
-          and CI pipelines can consume trusted wheels directly using pip or uv without local compilation
-          friction, while Red Hat continuously monitors and rebuilds packages as upstream patches publish.
-        why_it_matters: >-
-          Gives security teams verifiable supply-chain provenance without slowing down Python application and AI
-          data-science teams.
-        source: https://docs.redhat.com/en/documentation/red_hat_trusted_libraries/
-      - title: Complements Red Hat Lightwell & Red Hat Advanced Developer Suite
-        kind: tech-preview
-        what_changed: >-
-          Pairs cleanly with Red Hat Lightwell (pinned-version backported CVE fixes for legacy libraries), Red Hat
-          Dependency Analytics (IDE scanning), and Red Hat Trusted Profile Analyzer (RHTPA, SBOM/VEX governance) inside
-          Red Hat Advanced Developer Suite.
-        why_it_matters: >-
-          Gives customers a clear end-to-end open-source library strategy: pull verifiably built libraries from
-          Trusted Libraries for modern Python apps, apply Lightwell backports when legacy apps cannot major-upgrade,
-          and govern SBOMs/VEX continuously in RHTPA.
-        source: https://docs.redhat.com/en/documentation/red_hat_trusted_libraries/
+      - title: Verified Build-from-Source Python 3.12.x manylinux Repository (GA 1.0)
+        kind: new
+        what_changed: >
+          Provides pre-built manylinux binary wheels verified, tested, and safely rebuilt from
+          upstream source for Python 3.12.x, offering a consistent, hardened Red Hat-maintained
+          package index with a transparent audit trail for production-ready code.
+        why_it_matters: >
+          Eliminates blind trust in unverified third-party binary wheels and prevents upstream
+          malware or build-time tampering from entering enterprise Python workloads.
+        source: https://docs.redhat.com/en/documentation/red_hat_trusted_libraries/1.0
+      - title: Direct pip Configuration Without Service Account Credentials
+        kind: enhanced
+        what_changed: >
+          Connects directly to https://packages.redhat.com/trusted-libraries/python/ through
+          standard pip configuration (pip.conf) without requiring service account credentials,
+          skipping local build-from-source compiler dependencies in CI/CD pipelines.
+        why_it_matters: >
+          Accelerates Python 3.12.x application builds across diverse Linux environments while
+          removing common local compilation failures.
+        source: https://docs.redhat.com/en/documentation/red_hat_trusted_libraries/1.0

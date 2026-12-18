@@ -6,8 +6,14 @@ stages:
 maturity: ga
 support: >-
   Requires installing the opt-in Gatekeeper Operator on managed clusters (via OperatorHub or an RHACM policy).
-  Red Hat supports the Gatekeeper Operator itself under an RHACM or OpenShift Platform Plus subscription;
-  custom user-written Gatekeeper ConstraintTemplates and Rego policies are not supported by Red Hat.
+  Red Hat supports the Gatekeeper Operator itself under an RHACM or OpenShift Platform Plus subscription only
+  on OpenShift versions receiving standard support (not EOL or extended-support versions); custom user-written
+  Gatekeeper ConstraintTemplates and Rego policies are not supported by Red Hat. Excludes openshift-* and
+  kube-* namespaces by default unless overridden with spec.config.disableDefaultMatches: true. By default,
+  failurePolicy is Ignore (constraints are not enforced if the webhook is unavailable unless set to Fail).
+  Embedded in an RHACM Policy, spec.remediationAction inform overrides enforcementAction to warn and enforce
+  overrides it to deny.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 docs_ref: acm-5.0:governance/gatekeeper_operator/gk_operator_overview

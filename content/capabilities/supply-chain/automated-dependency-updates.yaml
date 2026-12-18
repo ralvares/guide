@@ -1,42 +1,44 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Automated trusted builds & dependency updates
 concept: >-
-  Catch vulnerable libraries in the IDE, run hermetic SLSA Level 3 software-factory builds, and open automated
-  pull requests for patched open-source dependencies.
+  Catch vulnerable libraries in the IDE, run automated SLSA provenance software-supply-chain builds, and open
+  automated pull requests for patched open-source dependencies.
 features:
   - rhda/ide-and-ci-dependency-analysis
   - lightwell/automated-renovate-updates
   - rhads-ssc/hermetic-slsa-software-factory
-  - rhads-ssc/automated-renovate-dependency-updates
 hubs:
   - hub: supply-chain-integrity
     coverage: partial
     coverage_note: >-
-      Covered: IDE/CI dependency checks via Red Hat Dependency Analytics (RHDA), hermetic SLSA Level 3 software-factory builds via Red Hat Advanced Developer Suite (RHADS-SSC) 1.9,
-      and automated Mend Renovate dependency update PRs (RHADS-SSC 1.9 and Lightwell; note RHADS-SSC 1.9 does not
-      support air-gapped environments or OpenShift FIPS mode). Still needed: keyless image signing, promotion
-      policy gates, cluster admission verification, and continuous runtime scanning.
+      Covered: IDE dependency checks via Red Hat Dependency Analytics (RHDA) Exhort backend, integrated SLSA Build
+      L3 Tekton (L2 external CI) supply-chain pipelines via Red Hat Advanced Developer Suite (RHADS-SSC) 1.9 on
+      OpenShift 4.18–4.20 (does not support air-gapped environments, OpenShift FIPS mode, IBM Power, IBM Z, or
+      ARM64), and schedule-based Renovate dependency update PRs with Lightwell Network presets. Still needed:
+      keyless image signing, promotion policy gates, cluster admission verification, and continuous runtime
+      scanning.
 outcomes:
-  risk: Keeps build pipelines hermetic and shrinks the window between upstream CVE fixes and merged updates.
-  metric: Share of production services built hermetically with automated dependency PR coverage.
-  effort: Uses declarative Red Hat Advanced Developer Suite (RHADS-SSC) 1.9 pipelines and Mend Renovate presets rather than manual ticket queues.
+  risk: Keeps build pipelines standardized and shrinks the window between upstream CVE fixes and merged updates.
+  metric: Share of production services built with SLSA provenance and automated dependency PR coverage.
+  effort: Uses declarative Red Hat Advanced Developer Suite (RHADS-SSC) 1.9 pipelines and Lightwell Renovate presets rather than manual ticket queues.
   money: Reduces developer toil chasing transitive CVE updates across hundreds of repositories.
 gaps:
   - git-secret-scanning
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 delivery_mode: product
 solution_layers:
   process: >-
     Standardize repository onboarding on approved CI build templates and require automated dependency update
     pull requests to pass CI checks before merge.
   products: >-
-    Red Hat Dependency Analytics (RHDA) flags vulnerable packages in developer IDEs and CI, Red Hat Advanced
-    Developer Suite — Software Supply Chain (RHADS-SSC 1.9, powered downstream by Konflux) runs hermetic SLSA
-    Level 3 builds in connected non-FIPS clusters (note RHADS-SSC 1.9 does not support air-gapped environments or
-    OpenShift FIPS mode), and third-party open-source Mend Renovate configured with Red Hat Lightwell presets
-    (noting MintMaker is an upstream Konflux service) triggers automated pull requests for signed backported
-    library releases.
+    Red Hat Dependency Analytics (RHDA) IDE plugin queries the Trusted Profile Analyzer Exhort endpoint for
+    dependency vulnerability reports, Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC 1.9)
+    runs SLSA Build L3 Tekton pipelines (SLSA Build L2 for external CI providers) on connected non-FIPS x86_64
+    OpenShift 4.18–4.20 clusters (does not support air-gapped environments, OpenShift FIPS mode, IBM Power,
+    IBM Z, or ARM64), and Renovate configured with Red Hat Lightwell presets triggers schedule-based automated
+    pull requests for signed backported library releases.
   partners: >-
-    Git platform secret scanners and third-party open-source Mend Renovate bots cover credential leaks and
-    upstream PR orchestration in source repositories.
+    Git platform secret scanners and Renovate bots cover credential leaks and upstream PR orchestration in
+    source repositories.
