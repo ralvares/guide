@@ -57,6 +57,10 @@ One self-enforcing skill governs every addition, edit, harvest, and audit in thi
   - **Tier 3 (`unrehearsed`)**: Live-cluster demos/walkthroughs without a real `rehearsed:` date on a live OpenShift 5.0 cluster — visibly badged as syntax-checked only (`npm run labs:rehearse`), **NEVER promoted or given fake `rehearsed:` dates**.
 
 ### Stage 4 — Full 6-Layer Blast-Radius Sweep & Permanent Guard Codification
+- **Structural Single-Owner Truth (Pillar 8 — Mechanically Enforced by `audit:strict`)**:
+  - Red Hat product version pins (`OpenShift 5.0`, `RHACS 5.0`, `OpenShift AI 3.6`, `RHADS-SSC 1.9`, etc.), hand-typed `Technology Preview` / `Tech Preview` / `Developer Preview` prose labels, and internal CR/FeatureGate/bug-ID tokens (`TechPreviewNoUpgrade`, `OVNObservability`, `MissingDependency`, `OCPBUGS-`, `CONNLINK-`, etc.) belong **EXCLUSIVELY in `content/portfolio/<product>/`** (plus dated `content/pulse/` briefings and explicit `intent: whats-new` Q&As).
+  - Both `<ProductBreakdown>` (on every Q&A and Track page) and `<FeaturesTable>` (on every Capability and Product page) render `since`, `<MaturityLabel>`, and `Verified scope & limits:` (`f.support`) **LIVE** from `content/portfolio/<product>/features/*.yaml`.
+  - Durable narrative files (`content/capabilities/**`, `content/use-cases/**/_track.yaml`, non-`whats-new` Q&As, `content/gaps/*.yaml`, and `content/library/glossary/**`) MUST stay conceptual, durable, and free of duplicated product version pins / preview tags / CR flags (enforced by `findNarrativeSpecDuplications()` in `scripts/lib/audit-guards.mjs`).
 - Whenever ANY product, feature, version, or regulatory fact changes:
   1. **Sweep ALL 6 layers** (`content/portfolio/`, `content/capabilities/`, `content/use-cases/`, `content/proof/` + `content/learn/`, `content/pulse/` + `content/library/`, `content/compliance/`) plus `skills/` and `docs/` in the same change so zero stale copies survive.
   2. **Codify the defect class permanently** in `scripts/lib/audit-guards.mjs`, add a negative unit-test sample in `scripts/test.mjs`, and update the Verified Ground-Truth Quick-Reference below.

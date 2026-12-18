@@ -99,3 +99,35 @@ export function lintShellCli(cmd) {
   }
   return errors;
 }
+
+export const NARRATIVE_SPEC_DUPLICATION_RULES = [
+  {
+    id: 'rh_product_version_pin',
+    re: /\b(?:OpenShift(?:\s+(?:Container Platform|AI|Sandboxed Containers|GitOps|Logging|Pipelines|Service Mesh|Lightspeed|Virtualization))?|OCP|RHOAI|RHACS|RHACM|Quay|OSC|Trustee|RHADS-SSC|Conforma|RHTPA|RHTAS|Keycloak|RHCS|Lightspeed|Connectivity Link|RHCL|OADP|Trusted Libraries|Agent Sandbox|Compliance Operator|Developer Hub|RHDH)\)?\s+(?:v?\d+\.\d+|4\.x)\b|\b(?:GA\s+)?since\s+(?:(?:OpenShift|OCP|RHACS|RHACM|Quay|OADP|RHOAI|OSC)\s+)?\d+\.\d+\b|\b(?:removed|deprecated|introduced|added)\s+in\s+(?:[A-Za-z]+\s+)?\d+\.\d+\b/gi,
+    msg: 'Do not hardcode Red Hat product version pins in durable narrative files (capabilities, tracks, non-whats-new Q&As, gaps, glossary); version specs live exclusively in content/portfolio/ and render live in the UI',
+  },
+  {
+    id: 'duplicated_preview_tag',
+    re: /\b(?:Technology|Tech|Developer|Dev)\s+Preview\b/gi,
+    msg: 'Do not hand-type Technology/Tech/Developer/Dev Preview labels in durable narrative files; maturity badges and support boundaries render live from content/portfolio/<product>/features/*.yaml',
+  },
+  {
+    id: 'duplicated_cr_bug_spec',
+    re: /\b(?:TechPreviewNoUpgrade|OCPBUGS-\d+|CONNLINK-\d+|RHSA-\d{4}:\d+|KATA-\d+|MissingDependency|DATA_MODEL_CACHE_CONFIG|IS_ALLOWED_WORKFLOW_ID|FEATURE_ROBOT_API_TOKENS|attestationTokenVerificationSpec|toolsApprovalConfig|userDataCollection|introspectionEnabled|OVNObservability|NemoGuardrails\.spec\.MCPGatewayConfig)\b/g,
+    msg: 'Do not copy internal CR flags, FeatureGates, or bug IDs into durable narrative files; keep them in single-owner content/portfolio/ files',
+  },
+];
+
+export function findNarrativeSpecDuplications(text) {
+  const hits = [];
+  if (!text || typeof text !== 'string') return hits;
+  // Normalize wrapped YAML newlines/indentation so multi-line phrases cannot bypass Pillar 8
+  const normalized = text.replace(/\s+/g, ' ');
+  for (const rule of NARRATIVE_SPEC_DUPLICATION_RULES) {
+    const matches = normalized.match(rule.re);
+    if (matches && matches.length > 0) {
+      hits.push({ id: rule.id, samples: [...new Set(matches)], msg: rule.msg });
+    }
+  }
+  return hits;
+}

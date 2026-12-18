@@ -2,7 +2,7 @@
 /**
  * Deterministic Zero-Memory-Reliance Invariant Audit Engine (`npm run audit:strict`).
  * Enforces every structural, compliance, technical, CLI, completeness, hygiene,
- * and search-ranking invariant across ALL 7 pillars of the Red Hat Security Field Guide.
+ * and search-ranking invariant across ALL 8 pillars of the Red Hat Security Field Guide.
  * Exits 1 on any objective violation.
  */
 import fs from 'node:fs';
@@ -12,7 +12,11 @@ import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import MiniSearch from 'minisearch';
 import { walkYamlFiles } from './lib/yaml-loader.mjs';
-import { FORBIDDEN_CONTENT_PHRASES, lintShellCli } from './lib/audit-guards.mjs';
+import {
+  FORBIDDEN_CONTENT_PHRASES,
+  findNarrativeSpecDuplications,
+  lintShellCli,
+} from './lib/audit-guards.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -1151,6 +1155,34 @@ for (const test of searchAssertions) {
 }
 
 // ============================================================================
+// Pillar 8: Single-Owner Truth (Anti-Duplication Across Durable Narrative Layers)
+// Product version pins, GA/Tech Preview prose tags, and internal CR/bug-ID specs
+// belong exclusively in content/portfolio/ (and dated release briefings: pulse/
+// news + explicit intent: whats-new Q&As) and render live via ProductBreakdown
+// and FeaturesTable. Never copy-paste them into durable narrative files.
+// ============================================================================
+const durableNarrativeFiles = [
+  ...walkYamlFiles(path.join(CONTENT_DIR, 'capabilities')),
+  ...walkYamlFiles(path.join(CONTENT_DIR, 'use-cases')),
+  ...walkYamlFiles(path.join(CONTENT_DIR, 'gaps')),
+  ...walkYamlFiles(path.join(CONTENT_DIR, 'library', 'glossary')),
+];
+for (const nf of durableNarrativeFiles) {
+  const rel = path.relative(ROOT, nf);
+  const raw = fs.readFileSync(nf, 'utf8');
+  const parsed = readYaml(rel);
+  // Explicit release-briefing Q&As (intent: whats-new) may cite release versions
+  if (rel.includes('/questions/') && parsed?.intent === 'whats-new') continue;
+  const dupHits = findNarrativeSpecDuplications(raw);
+  check(
+    'Pillar 8: Single-Owner Truth',
+    `${rel}:no_duplicated_product_specs`,
+    dupHits.length === 0,
+    dupHits.map((h) => `${h.id} (${h.samples.slice(0, 3).join(', ')}) — ${h.msg}`).join(' | '),
+  );
+}
+
+// ============================================================================
 // Report
 // ============================================================================
 if (failures.length > 0) {
@@ -1161,4 +1193,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log(`PASS audit:strict — 0 violations across ${checksRun} deterministic checks (all 7 pillars).`);
+console.log(`PASS audit:strict — 0 violations across ${checksRun} deterministic checks (all 8 pillars).`);

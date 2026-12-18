@@ -23,8 +23,8 @@ outcomes:
   effort: Keyless OIDC signing integrated into CI pipelines.
   money: >-
     Eliminates manual per-developer and per-pipeline signing key rotation overhead via short-lived OIDC
-    certificates while centralizing CA and TUF root key custody in enterprise KMS backends (PKCS#11 HSM signing
-    for Fulcio and CTLog is Technology Preview in RHTAS 1.5).
+    certificates while centralizing CA and TUF root key custody in enterprise KMS backends (see verified feature
+    scope below for PKCS#11 HSM maturity).
 mitigates:
   - T1525
 labs:

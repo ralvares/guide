@@ -10,14 +10,14 @@ hubs:
   - hub: configuration-hardening
     coverage: partial
     coverage_note: >-
-      Covered: default non-root execution and dropped Linux capabilities via restricted-v2 SCCs (and OCP 5.0
-      restricted-v3), plus built-in Pod Security Admission (warn/audit synced by default; restricted
-      enforcement remains Technology Preview across OpenShift 4.20–5.0). Still needed: custom seccomp/SELinux
-      profiles, CEL admission guardrails, host OS hardening, and formal exception governance.
+      Covered: default non-root execution and dropped Linux capabilities via restricted SCCs, plus built-in Pod
+      Security Admission (warn/audit synced by default — check verified feature scope below for restricted
+      enforcement maturity). Still needed: custom seccomp/SELinux profiles, CEL admission guardrails, host OS
+      hardening, and formal exception governance.
 outcomes:
   risk: Blocks container breakout paths that rely on UID 0 or host capabilities.
   metric: Percentage of workloads running under restricted non-root SCC.
-  effort: restricted-v2 SCC enforced out of the box on every OpenShift cluster (PSA warn/audit synced by default; PSA restricted enforcement is Technology Preview).
+  effort: Restricted non-root SCCs enforced out of the box on every OpenShift cluster (Pod Security Admission warn/audit synced by default; see verified feature maturity below for enforcement mode).
   money: Ships secure by default with zero add-on licensing.
 mitigates:
   - T1611
@@ -36,7 +36,6 @@ solution_layers:
     Require application teams to build non-root container images by default and govern any elevated Security
     Context Constraint exception through formal security sign-off.
   platform: >-
-    OpenShift enforces the restricted-v2 Security Context Constraint out of the box (assigning randomized UIDs
-    and blocking privilege escalation natively; OCP 5.0 also documents restricted-v3 enforcing hostUsers: false),
-    while built-in Kubernetes Pod Security Admission automatically sets warn/audit labels (PSA restricted
-    enforcement remains Technology Preview across OpenShift 4.20–5.0).
+    OpenShift enforces restricted Security Context Constraints out of the box (assigning randomized non-root UIDs
+    and blocking privilege escalation natively — see verified feature scope below for default restricted SCC
+    variants), while built-in Kubernetes Pod Security Admission automatically sets warn/audit labels.

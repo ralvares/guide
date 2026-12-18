@@ -2,15 +2,16 @@
 name: Confidential computing hardware & encrypted storage constraints
 statement: >-
   Confidential Containers depend on supported cloud or bare-metal CPU TEE matrices (Intel TDX, AMD SEV-SNP,
-  IBM Secure Execution for IBM Z and LinuxONE — verify target infrastructure support), Confidential GPUs (NVIDIA H100 only in current Technology
-  Preview; other GPU models are not supported), and both carry performance and persistent-storage design trade-offs. In addition, Red Hat build of
+  IBM Secure Execution for IBM Z and LinuxONE — verify target infrastructure support) and Confidential GPUs
+  (verify supported GPU models and current maturity in the linked feature card), and both carry performance and
+  persistent-storage design trade-offs. In addition, Red Hat build of
   Trustee must be deployed and operated inside the customer's own trusted/sovereign zone rather than on the
   untrusted workload host.
 who_does_it: Customer infrastructure architects and TEE-capable server or cloud hardware partners (Intel, AMD, IBM, NVIDIA).
 mitigation: >-
   Verify your cloud or bare-metal TEE support matrix early, host Trustee in a separate customer-controlled
-  trusted zone, avoid committing Tech Preview Confidential GPUs to production SLAs, and reserve Confidential
-  Containers for the highest-sensitivity workloads (keys, PII processing, proprietary AI weights).
+  trusted zone, verify Confidential GPU feature maturity before committing to production SLAs, and reserve
+  Confidential Containers for the highest-sensitivity workloads (keys, PII processing, proprietary AI weights).
 owner: ralvares
 status: reviewed
 reviewed: '2026-12-18'

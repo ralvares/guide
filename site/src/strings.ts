@@ -559,5 +559,7 @@ export const strings = {
     claimsUnit: 'claims',
     showQuotes: 'Inspect verified upstream claims & verbatim quotes',
     hideQuotes: 'Hide verified upstream claims',
+    sincePrefix: 'Since',
+    scopeNoteLabel: 'Verified scope & limits:',
   },
 } as const;

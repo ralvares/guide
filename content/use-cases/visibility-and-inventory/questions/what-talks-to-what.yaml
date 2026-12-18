@@ -2,7 +2,8 @@
 text: What talks to what inside our clusters?
 answer: "Two complementary tools answer this — and you can use either or both:
   Network Observability (opt-in operator included with OpenShift at no extra cost,
-  once installed and configured via FlowCollector) captures live eBPF packet flows across pods and nodes (with GA opt-in PacketDrop and Technology Preview NetworkEvents via OVNObservability), while Red Hat
+  once installed and configured via FlowCollector) captures live eBPF packet flows and opt-in PacketDrop across
+  pods and nodes (check the linked feature card below for policy-event tracking maturity), while Red Hat
   Advanced Cluster Security (RHACS, optional add-on) maps observed-vs-allowed
   service graphs and generates draft least-privilege NetworkPolicy YAML for review
   (see the Segmentation & Isolation track for enforcing network segmentation)."

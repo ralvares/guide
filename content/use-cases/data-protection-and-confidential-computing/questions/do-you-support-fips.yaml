@@ -4,9 +4,8 @@ answer: >-
   Yes — when FIPS mode (`fips: true`, installed via `openshift-install-fips` from a RHEL host in FIPS mode) is
   selected at cluster installation time on supported architectures (`x86_64`, `ppc64le`, and `s390x` only — not
   `aarch64`/ARM64), built-in OpenShift core components and supported Red Hat operators use RHEL/RHCOS
-  cryptographic libraries submitted to NIST for FIPS validation (FIPS validated or Modules In Process; note
-  OpenShift 5.0 documents that TLS FIPS support is not yet complete and lacks single-step hash-and-sign/validate
-  functions). Verify the exact NIST CMVP certificate status for your target OpenShift/RHCOS stream and each
+  cryptographic libraries submitted to NIST for FIPS validation (FIPS validated or Modules In Process — check the
+  linked feature card below for current TLS FIPS caveats). Verify the exact NIST CMVP certificate status for your target OpenShift/RHCOS stream and each
   operator's FIPS support matrix, remember that FIPS mode requires `aescbc` when etcd encryption is enabled,
   ignores `X25519MLKEM768` hybrid PQC TLS, and does not automatically enable opt-in encryption features (such as
   etcd encryption, OVN-Kubernetes IPsec, or Service Mesh mTLS); custom applications and third-party operators

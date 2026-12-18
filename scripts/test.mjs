@@ -7,7 +7,11 @@ import addFormats from 'ajv-formats';
 import MiniSearch from 'minisearch';
 import { buildData } from './build-data.mjs';
 import { parseStrictYaml, walkYamlFiles } from './lib/yaml-loader.mjs';
-import { FORBIDDEN_CONTENT_PHRASES, lintShellCli } from './lib/audit-guards.mjs';
+import {
+  FORBIDDEN_CONTENT_PHRASES,
+  findNarrativeSpecDuplications,
+  lintShellCli,
+} from './lib/audit-guards.mjs';
 import {
   MANIFEST_REL_PATH,
   formatCachedMarkdown,
@@ -369,7 +373,31 @@ function runGuardSelfTests(dataDir) {
     throw new Error(`Compiled eu/eu-ai-act blueprint missing expected product_id fields (found: ${[...aiProducts].join(', ')})`);
   }
 
-  console.log(`PASS guard self-tests (${FORBIDDEN_CONTENT_PHRASES.length} phrase guards + ${badCommands.length} CLI negatives + ${goodCommands.length} CLI positives + regulation product_id check).`);
+  // 4. Verify Pillar 8 anti-duplication guard catches Red Hat version pins / preview tags / CR flags and allows external standards
+  const badNarrative = [
+    'OpenShift 5.0 enables X25519MLKEM768 by default.',
+    'RHACS (RHACS) 5.0 introduces Technology Preview SPDX scanning.',
+    'Monitor RHCL MissingDependency and TechPreviewNoUpgrade flags.',
+    'AI workflows in Technology\n      Preview across clusters.',
+    'Red Hat Connectivity\n  Link 1.5 adds gateway auth in Dev Preview.',
+  ];
+  for (const s of badNarrative) {
+    if (findNarrativeSpecDuplications(s).length === 0) {
+      throw new Error(`Pillar 8 anti-duplication guard failed to catch: "${s}"`);
+    }
+  }
+  const goodNarrative = [
+    'Supports PCI DSS 4.0.1, ISO 27001:2022, TLS 1.3, OAuth 2.0, SAML 2.0, FIPS 140-3, ML-DSA (FIPS 204), SPDX 2.3, CycloneDX 1.6, and Python 3.12.',
+    'Optional Red Hat Advanced Cluster Security (RHACS) ranks runtime risk while OpenShift enforces non-root SCCs by default.',
+  ];
+  for (const s of goodNarrative) {
+    const hits = findNarrativeSpecDuplications(s);
+    if (hits.length > 0) {
+      throw new Error(`Pillar 8 anti-duplication guard false-positived on "${s}": ${hits.map((h) => h.id).join(', ')}`);
+    }
+  }
+
+  console.log(`PASS guard self-tests (${FORBIDDEN_CONTENT_PHRASES.length} phrase guards + 3 Pillar-8 anti-duplication rules + ${badCommands.length} CLI negatives + ${goodCommands.length} CLI positives + regulation product_id check).`);
 }
 
 function runDocsCacheSelfTests() {

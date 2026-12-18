@@ -11,7 +11,7 @@ hubs:
     coverage_note: >-
       Covered: surfacing cross-cluster Kubernetes RBAC context via Central APIs and integrated risk and policy
       management workflows in optional Red Hat Advanced Cluster Security (RHACS) (note: the standalone
-      Configuration Management Dashboard and its sub-menus are deprecated in RHACS 4.10–5.0). Still needed:
+      Configuration Management Dashboard and its sub-menus are deprecated). Still needed:
       federated human SSO/MFA, Compliance Operator cluster-admin allow-list rules, workload identity controls,
       and recurring human access-recertification workflows.
 gaps:
@@ -41,4 +41,4 @@ solution_layers:
   products: >-
     Red Hat Advanced Cluster Security (RHACS) surfaces Kubernetes RBAC configuration context via Central APIs
     and integrated risk and policy management workflows (the standalone Configuration Management Dashboard and
-    its sub-menus are deprecated in RHACS 4.10–5.0).
+    its sub-menus are deprecated).

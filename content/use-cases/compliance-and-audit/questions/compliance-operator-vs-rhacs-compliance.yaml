@@ -7,10 +7,10 @@ answer: >-
   800-53 Moderate/High, PCI DSS 4.0, DISA STIG, NERC CIP, BSI IT-Grundschutz, Essential Eight) and can apply
   declarative remediations. Optional **Red Hat Advanced Cluster Security (RHACS)** integrates with the OpenShift
   Compliance Operator to schedule, tailor, and aggregate those OpenShift infrastructure scans centrally with
-  scheduled and on-demand CSV compliance reports (note: legacy RHACS Compliance V1 and PDF export were removed
-  in RHACS 4.11, and Compliance support for non-OpenShift Kubernetes distributions is deprecated), while RHACS
-  build/deploy/runtime security policies and vulnerability scanning evaluate deployments and images across both
-  OpenShift and non-OpenShift clusters (EKS, AKS, GKE).
+  scheduled and on-demand CSV compliance reports (note: legacy RHACS Compliance V1 and PDF export were removed,
+  and Compliance support for non-OpenShift Kubernetes distributions is deprecated — see verified feature scope
+  below), while RHACS build/deploy/runtime security policies and vulnerability scanning evaluate deployments and
+  images across both OpenShift and non-OpenShift clusters (EKS, AKS, GKE).
 capabilities:
   - benchmark-scanning
   - workload-compliance-scanning

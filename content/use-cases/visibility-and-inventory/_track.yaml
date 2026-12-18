@@ -93,9 +93,9 @@ objections:
     audiences:
       - risk-compliance
       - ciso
-    reply: Nor should they — optional OpenShift Lightspeed, with Red Hat
-      Advanced Cluster Security (RHACS) AI security workflows in Technology
-      Preview, is strictly a fast plain-English triage assistant for humans,
+    reply: Nor should they — optional OpenShift Lightspeed (paired with Red Hat
+      Advanced Cluster Security AI security workflows — check linked feature
+      maturity below) is strictly a fast plain-English triage assistant for humans,
       while official audit exports always come from deterministic OpenShift,
       optional RHACS, or optional Red Hat Trusted Profile Analyzer (RHTPA)
       reports (and platform benchmark scans covered in the Compliance & Audit

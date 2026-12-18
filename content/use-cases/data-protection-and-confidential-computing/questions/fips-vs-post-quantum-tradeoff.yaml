@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Can we run strict FIPS 140-3 mode and hybrid post-quantum TLS 1.3 at the same time?
 answer: >-
-  No — not simultaneously today, so choose intentionally at cluster design time. OpenShift 5.0 negotiates
+  No — not simultaneously today, so choose intentionally at cluster design time. OpenShift negotiates
   hybrid post-quantum TLS 1.3 key encapsulation (`X25519MLKEM768`) by default across Go-based platform TLS servers
   using predefined TLS profiles on **non-FIPS** clusters when peers support it (key exchange only — not TLS 1.2 or
   ML-DSA certificates; `Custom` profiles start empty), whereas **install-time strict FIPS mode** (supported on

@@ -12,7 +12,7 @@ answer: >-
   secret/webhook modification rights). If you also use optional Red Hat Advanced
   Cluster Security (RHACS), it surfaces cross-cluster Kubernetes RBAC context via
   Central APIs and integrated risk and policy workflows (the standalone Configuration
-  Management Dashboard and its sub-menus are deprecated in RHACS 4.10–5.0).
+  Management Dashboard and its sub-menus are deprecated).
 capabilities:
   - custom-controls
   - privilege-review

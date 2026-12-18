@@ -44,7 +44,7 @@ solution_layers:
   platform: >-
     OpenShift User-Defined Networks (Layer2/Layer3 for pods; Layer2 and secondary Localnet for VMs) isolate
     tenant networks natively, opt-in included OpenShift Virtualization adds hypervisor VM boundaries, KubeVirt
-    CSI isolation for Hosted Control Planes, and Compliance Operator 1.10 VM extension profiles (verify
+    CSI isolation for Hosted Control Planes, and Compliance Operator VM extension profiles (verify
     standalone OpenShift Virtualization VM security internals directly against official documentation; physical
     host and guest-OS hardening remain required), and Hosted Control Planes give regulated tenants their own
     control plane.

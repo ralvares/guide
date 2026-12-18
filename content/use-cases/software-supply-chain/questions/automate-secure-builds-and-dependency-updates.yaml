@@ -5,9 +5,9 @@ answer: >-
   bases (no extra SKU). Then layer modular optional Red Hat add-ons depending on what you need: Red Hat
   Dependency Analytics (RHDA) IDE plugin queries the Red Hat Trusted Profile Analyzer (RHTPA) Exhort backend
   endpoint for dependency vulnerability reports; Red Hat Advanced Developer Suite — Software Supply Chain
-  (RHADS-SSC 1.9, OCP 4.18–4.20) runs SLSA Build L3 Tekton pipelines (SLSA Build L2 for external CI
-  providers) with Conforma promotion gates (note honestly that RHADS-SSC 1.9 does not support air-gapped
-  environments, OpenShift FIPS mode, IBM Power, IBM Z, or ARM64); and Renovate configured with Red Hat
+  (RHADS-SSC) runs SLSA Build L3 Tekton pipelines (SLSA Build L2 for external CI providers) with Conforma
+  promotion gates (check the linked feature cards below for supported OpenShift, air-gap, FIPS, and CPU
+  architecture limits); and Renovate configured with Red Hat
   Lightwell presets (schedule-based rather than real-time) automatically opens pull requests for pinned
   Lightwell `.rhlw-*` security backports so patches reach production without manual ticket chasing. Dedicated
   source-code SAST/DAST scanners remain complementary.

@@ -19,8 +19,8 @@ solution_layers:
     releasing model decryption keys.
   products: >-
     Red Hat OpenShift AI runs enterprise inference servers (vLLM) inside attested confidential GPU enclaves
-    (Tech Preview — do not commit for production SLAs).
-  partners: Requires TEE-capable server CPUs and NVIDIA H100 Confidential Computing GPUs (the only GPU model supported in the current Technology Preview).
+    (check the feature maturity badge and verified scope below before committing to production SLAs).
+  partners: Requires TEE-capable server CPUs and supported NVIDIA Confidential Computing GPUs (check the verified hardware scope below).
 features:
   - sandboxed-containers/confidential-containers-trustee
   - trustee/remote-attestation
@@ -30,20 +30,20 @@ hubs:
     coverage: partial
     coverage_note: >-
       Covered: hardware-encrypted CPU and GPU memory with remote attestation for AI weights and prompts in use
-      (Confidential GPUs remain Technology Preview). Still needed: supported TEE CPU/GPU hardware, customer-hosted
-      Red Hat build of Trustee Key Broker Service (KBS), model provenance, runtime guardrails, EU AI Act risk classification, and GA validation before
-      production SLAs.
+      (confirm current feature maturity below). Still needed: supported TEE CPU/GPU hardware, customer-hosted
+      Red Hat build of Trustee Key Broker Service (KBS), model provenance, runtime guardrails, EU AI Act risk
+      classification, and GA validation before production SLAs.
 gaps:
   - confidential-tee-hardware-limits
   - hsm-hyok-hardware
-not_demonstrable: Technology Preview requiring specialized confidential GPU hardware (NVIDIA H100 Confidential Computing nodes only — other GPU models are unsupported) alongside CPU TEEs.
+not_demonstrable: Requires specialized confidential GPU hardware alongside CPU TEEs (see verified feature maturity and hardware scope below).
 outcomes:
   risk: >-
     Protects proprietary AI weights and live prompts in use against hypervisor,
     insider or co-tenant memory scraping.
   metric: Composite CPU + GPU remote attestation verified prior to model weight
     decryption.
-  effort: Technology Preview (pilots only, not production SLAs); scoped to high-value AI inference clusters with supported CPU TEE and NVIDIA Confidential GPU hardware plus customer-hosted Trustee.
+  effort: Scoped to high-value AI inference clusters with supported CPU TEE and NVIDIA Confidential GPU hardware plus customer-hosted Trustee (verify current feature maturity before production SLAs).
   money: Unlocks sovereign AI adoption on shared or partner infrastructure without
     sacrificing IP privacy.
 tags:

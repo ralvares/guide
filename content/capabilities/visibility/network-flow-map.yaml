@@ -34,9 +34,9 @@ solution_layers:
     Review unexpected east-west and external flows regularly with application owners to classify legitimate
     service dependencies and tighten overly permissive namespaces.
   platform: >-
-    Opt-in included Network Observability Operator (NetObserv, once installed and configured with FlowCollector,
-    GA PacketDrop, and optional Technology Preview NetworkEvents via OVNObservability) captures real-time eBPF network flows and packet drops across
-    pods, VMs, and nodes without modifying application code.
+    Opt-in included Network Observability Operator (NetObserv, once installed and configured with FlowCollector
+    and PacketDrop) captures real-time eBPF network flows and packet drops across pods, VMs, and nodes without
+    modifying application code (see verified feature scope below for policy-event tracking maturity).
   products: >-
     Red Hat Advanced Cluster Security (RHACS) Network Graph maps observed service-to-service communication against allowed NetworkPolicies to
     surface anomalous connections across clusters.

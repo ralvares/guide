@@ -4,11 +4,10 @@ answer: >-
   Hand-tuned Ansible or shell hardening scripts drift the moment an engineer SSHs into a node to fix an incident,
   and permissive upstream Kubernetes defaults allow root containers and host mounts until every team remembers to
   opt into guardrails. OpenShift ships **Red Hat Enterprise Linux CoreOS (RHCOS)** updated atomically through
-  managed update channels (defaulting to RHCOS 10.2 on new OpenShift 5.0 installs) and enforces non-root
-  **`restricted-v2` SCCs** (and OCP 5.0 `restricted-v3`) alongside synced **Pod Security Admission**
-  `warn`/`audit` labels (note: PSA `restricted` enforcement remains Technology Preview across OpenShift 4.20–5.0)
-  out of the box — closing entire classes of container-escape and host-drift
-  paths before the first workload ever deploys, at zero extra license.
+  managed update channels and enforces non-root restricted Security Context Constraints (SCCs) alongside synced
+  **Pod Security Admission** `warn`/`audit` labels out of the box (check the linked feature cards below for
+  current default RHCOS/SCC variants and PSA enforcement maturity) — closing entire classes of container-escape
+  and host-drift paths before the first workload ever deploys, at zero extra license.
 capabilities:
   - immutable-managed-os
   - workload-privilege-guardrails

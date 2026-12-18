@@ -8,7 +8,7 @@ mitigation: >-
   Keep root encryption keys inside your own in-country HSM or HYOK KMS (for example Thales, Fortanix, Entrust
   or Utimaco) and integrate through supported HSM-backed external vaults (such as HashiCorp or IBM Vault via
   External Secrets Operator, Secrets Store CSI Driver, and Trustee, or PKCS#11 where supported by Red Hat
-  Certificate System and Tech Preview RHTAS). Because HYOK protects stored
+  Certificate System and RHTAS — verify current feature maturity in the portfolio). Because HYOK protects stored
   data at rest rather than active memory, pair it with hardware TEEs (Confidential Containers plus
   customer-hosted Trustee) whenever workloads also need data-in-use protection in memory.
 owner: ralvares

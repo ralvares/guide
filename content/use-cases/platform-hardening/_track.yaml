@@ -35,7 +35,7 @@ segment_notes:
     mode, and included File Integrity Operator (see the Compliance & Audit track
     for Compliance Operator DISA STIG profiles).
   fsi: >-
-    Emphasize non-root restricted-v2 (and OpenShift 5.0 restricted-v3) SCCs, native ValidatingAdmissionPolicy
+    Emphasize non-root restricted SCCs, native ValidatingAdmissionPolicy
     guardrails, TLS Security Profiles, and AIDE host integrity monitoring for
     PCI DSS Req. 2.2 and 11.5.2.
   healthcare: >-
@@ -79,10 +79,10 @@ discovery:
       policy tools to patch
     leads_to:
       - platform-hardening/native-admission-policies-without-webhooks
-  - ask: Are you planning an upgrade to OpenShift 5.0 — and have you checked
+  - ask: Are you planning a major OpenShift upgrade — and have you checked
       whether any older clusters still rely on the legacy runc container runtime
       or deprecated SQLite operator catalogs?
-    listen_for: Unaware of OpenShift 5.0 crun migration requirement or OLM v1 ClusterExtension RBAC governance
+    listen_for: Unaware of crun migration requirements or OLM v1 ClusterExtension RBAC governance
     leads_to:
       - platform-hardening/runc-to-crun-and-openshift-5-security
 objections:

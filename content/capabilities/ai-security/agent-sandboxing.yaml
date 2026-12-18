@@ -20,31 +20,31 @@ solution_layers:
     Separate agent execution sandboxes from production data zones and block direct outbound internet access by
     default.
   platform: >-
-    OpenShift enforces non-root restricted-v2 SCCs out of the box and supports configurable default-deny
+    OpenShift enforces non-root restricted SCCs out of the box and supports configurable default-deny
     AdminNetworkPolicies alongside EgressFirewall/EgressIP controls, while OpenShift Sandboxed Containers
-    1.14 (included operator) runs untrusted AI-generated code inside dedicated Kata VM kernels and includes
-    Red Hat build of Agent Sandbox 1.0 (GA).
+    (included operator) runs untrusted AI-generated code inside dedicated Kata VM kernels and includes
+    Red Hat build of Agent Sandbox.
   products: >-
-    Red Hat OpenShift AI 3.6 graduates OpenShell gateway-mediated agent sandboxing to Technology Preview
-    (standalone Helm deployment using the Kubernetes compute driver and requiring GA Red Hat build of Agent
-    Sandbox 1.0, customer-managed OIDC, and PostgreSQL).
+    Optional Red Hat OpenShift AI adds OpenShell gateway-mediated agent sandboxing (standalone Helm deployment
+    using the Kubernetes compute driver, Agent Sandbox, customer-managed OIDC, and PostgreSQL — check the feature
+    maturity badge and verified scope below).
   partners: >-
     Enterprise SIEM/SOAR for cross-domain incident response and human governance frameworks for EU AI Act sign-off.
 hubs:
   - hub: ai-governance
     coverage: partial
     coverage_note: >-
-      Covered: VM-enforced and gateway-mediated agent isolation (GA Agent Sandbox 1.0 and Kata, plus Tech Preview
-      OpenShell), non-root SCCs, and default-deny AdminNetworkPolicy/EgressFirewall boundaries for autonomous
-      AI agents. Still needed: authenticated MCP tool gateways, EU AI Act risk classification, human-in-the-loop
-      approval policies, and GA verification for Tech Preview OpenShell.
+      Covered: VM-enforced and gateway-mediated agent isolation (Kata, Agent Sandbox, and OpenShell), non-root
+      SCCs, and default-deny AdminNetworkPolicy/EgressFirewall boundaries for autonomous AI agents. Still needed:
+      authenticated MCP tool gateways, EU AI Act risk classification, human-in-the-loop approval policies, and
+      confirming feature maturity before production SLAs.
 outcomes:
   risk: >-
     Contains blast radius when indirect prompt injection hijacks an autonomous AI agent by blocking host escape
     and unauthorized filesystem or network access (pair with least-privilege credentials and human approvals for
     authorized tools).
   metric: Percentage of autonomous AI agents isolated with non-root/VM boundaries and default-deny egress controls.
-  effort: Enforced declaratively via GA OpenShift RuntimeClass (Kata / Agent Sandbox 1.0) and AdminNetworkPolicy, with optional OpenShell policies in Technology Preview (OpenShift AI 3.6 standalone Helm).
+  effort: Enforced declaratively via OpenShift RuntimeClass (Kata / Agent Sandbox) and AdminNetworkPolicy, with optional OpenShell standalone Helm policies (see feature maturity and scope below).
   money: Reduces AI agent breach blast radius with minimal runtime overhead compared to building custom isolation infrastructure.
 mitigates:
   - T1059

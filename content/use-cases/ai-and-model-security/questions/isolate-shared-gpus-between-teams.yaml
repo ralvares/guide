@@ -5,9 +5,10 @@ answer: >-
   into distinct OpenShift projects (or data science projects when using optional Red Hat OpenShift AI) scheduled onto **dedicated GPU node pools** (using MachineSets, taints, and
   tolerations), partition supported GPUs with **NVIDIA MIG** hardware slices, and use **Hosted Control Planes** or
   separate clusters for hard regulatory boundaries — note that software GPU time-slicing does not provide hardware
-  memory isolation between tenants. Where hardware-enforced in-memory GPU confidentiality is mandatory, Confidential
-  GPUs in optional OpenShift AI (paired with included Sandboxed Containers and Trustee) are currently Technology
-  Preview and require supported TEE CPUs (Intel TDX / AMD SEV-SNP) and NVIDIA H100 Confidential Computing GPUs (the only GPU model supported in Technology Preview).
+  memory isolation between tenants. Where hardware-enforced in-memory GPU confidentiality is mandatory, evaluate
+  Confidential GPUs in optional Red Hat OpenShift AI paired with included Sandboxed Containers and Trustee on
+  supported TEE CPUs and NVIDIA Confidential Computing GPUs (check the linked feature card below for current
+  maturity and exact GPU hardware scope).
   For general VLAN/UDN multi-tenant networking or container SCC hardening, see the Segmentation & Isolation and
   Platform Hardening tracks.
 capabilities:

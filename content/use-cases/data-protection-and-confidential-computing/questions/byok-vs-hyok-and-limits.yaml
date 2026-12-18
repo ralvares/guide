@@ -6,8 +6,8 @@ answer: >-
   Your Own Key (HYOK) keeps master keys exclusively inside a customer-controlled external HSM/KMS outside
   cloud-provider reach. OpenShift separates these mechanisms cleanly: install-time LUKS disk encryption uses TPM2
   or customer-hosted NBDE Tang servers (not key-escrow KMS/HSM), opt-in standalone `etcd` encryption uses
-  cluster-managed keys (`aesgcm`, or mandatory `aescbc` in FIPS mode) while Kubernetes KMS v2 etcd encryption
-  (externally hosted HashiCorp Vault Enterprise only) remains Technology Preview (`TechPreviewNoUpgrade`), and
+  cluster-managed keys (`aesgcm`, or mandatory `aescbc` in FIPS mode) while external KMS v2 etcd encryption
+  remains subject to its current feature maturity and provider scope (see verified feature card below), and
   application secrets integrate with external vaults or cloud KMS via External Secrets Operator or Secrets Store
   CSI Driver. Red Hat does not sell physical HSM hardware, and HYOK alone only protects stored data at rest (you must pair it with
   hardware TEEs for data in memory); (2) **Confidential

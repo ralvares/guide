@@ -9,7 +9,7 @@ answer: >-
   privileged role bindings automatically, while optional Red Hat Advanced
   Cluster Security (RHACS) adds cross-cluster RBAC visibility (via Central API and
   integrated risk/policy workflows; the standalone Configuration Management Dashboard is
-  deprecated in RHACS 4.10–5.0) and real-time secret/exec alerts. Quarterly human review sign-off and HR
+  deprecated) and real-time secret/exec alerts. Quarterly human review sign-off and HR
   offboarding stay with your organization's governance process.
 capabilities:
   - privilege-review
@@ -36,7 +36,7 @@ audiences:
     with built-in OpenShift API audit logs shipped via opt-in included OpenShift
     Logging and included Compliance Operator scan evidence, with optional Red Hat Advanced Cluster Security
     (RHACS) adding cross-cluster RBAC visibility (via Central API and integrated risk/policy workflows; the
-    standalone Configuration Management Dashboard is deprecated in RHACS 4.10–5.0) and real-time secret/exec alerts.
+    standalone Configuration Management Dashboard is deprecated) and real-time secret/exec alerts.
 owner: ralvares
 status: reviewed
 reviewed: '2026-12-18'

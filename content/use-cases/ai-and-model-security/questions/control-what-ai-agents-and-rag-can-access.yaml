@@ -8,10 +8,10 @@ answer: >-
   included Zero Trust Workload
   Identity Manager (ZTWIM / SPIFFE)
   to give each agent a short-lived cryptographic identity (see the Segmentation & Isolation track for Service Mesh
-  L7 AuthorizationPolicies), with optional Red Hat Connectivity Link 1.5 (Kuadrant)
-  MCP Gateway (GA, supporting OAuth 2.0 client credentials in 1.5.1, NeMo Guardrails tool-call inspection, and
-  audit trails; OpenShift AI 3.6 spec.gateway and AI Hub MCP Catalog integration remains Tech Preview) adding
-  per-tool MCP authorization — while enforcing document-level RAG authorization
+  L7 AuthorizationPolicies), with optional Red Hat Connectivity Link (Kuadrant)
+  MCP Gateway adding OIDC/OAuth 2.0 authentication, per-tool authorization, NeMo Guardrails tool-call
+  inspection, and audit trails (check the linked feature cards below for current integration maturity and
+  verified scope) — while enforcing document-level RAG authorization
   inside your RAG/vector-DB application against your corporate IdP and requiring human approval for high-impact
   actions.
 capabilities:

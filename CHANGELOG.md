@@ -4,6 +4,15 @@ Living record of implemented architecture, content, skills, and UX milestones.
 
 ---
 
+## 2026-12-18 (v3.0) — Structural Single-Owner Truth Architecture (Pillar 8 Anti-Duplication Gate + Live Portfolio Scope & Maturity Rendering Across All Q&A, Track, and Capability Pages)
+
+- **Live Single-Owner Rendering in the UI (`ProductBreakdown.tsx` & `FeaturesTable.tsx`)**:
+  - Extended [ProductBreakdown.tsx](site/src/components/ProductBreakdown.tsx) and [FeaturesTable.tsx](site/src/components/FeaturesTable.tsx) (using generic labels in [strings.ts](site/src/strings.ts)) to render each linked feature's canonical `since` version, interactive `<MaturityLabel>`, and visible **`Verified scope & limits:` (`f.support`)** live directly from `content/portfolio/<product>/features/*.yaml` on every Q&A card, Track overview, Capability page, and Product page.
+- **Pillar 8: Structural Anti-Duplication Gate (`findNarrativeSpecDuplications` in `audit-guards.mjs` + `audit-strict.mjs`)**:
+  - Added 3 permanent anti-duplication rules (`rh_product_version_pin`, `duplicated_preview_tag`, `duplicated_cr_bug_spec`) in [audit-guards.mjs](scripts/lib/audit-guards.mjs) with negative & positive unit tests in [test.mjs](scripts/test.mjs) and **Pillar 8: Single-Owner Truth** in [audit-strict.mjs](scripts/audit-strict.mjs) mechanically locking all **323 durable narrative files** (`91` capabilities, `14` tracks, `131` non-`whats-new` Q&As, `18` gaps, `69` glossary terms) against duplicated Red Hat product version pins, hand-typed `Tech/Technology/Developer Preview` prose labels, and internal CR/FeatureGate/bug-ID flags.
+  - Refactored all **74** narrative files (`28` capabilities, `5` gaps, `41` tracks & non-`whats-new` Q&As) to remove **190+** hand-typed product-spec duplications so future release updates (e.g., OpenShift 5.1, RHACS 5.1, or Tech Preview → GA graduations) require editing **1 canonical file in `content/portfolio/`** instead of chasing copies across 70+ files.
+  - Updated [SKILL.md](skills/security-prep-kit/SKILL.md) and [AGENTS.md](AGENTS.md) with Pillar 8 enforcement rules.
+
 ## 2026-12-18 (v2.16) — Exhaustive 100%-File Narrative Sweep (All 430 Remaining Files Read in Full), 82 Objective Defects Fixed, 57 Permanent Guards & 50,273-Check Zero-Defect Convergence
 
 - **100%-File Exhaustive Blind Audit Across Every Non-Portfolio/Non-Compliance File (430 / 430 Files Read in Full, Zero Sampling)**:

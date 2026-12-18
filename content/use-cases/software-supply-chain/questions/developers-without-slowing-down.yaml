@@ -7,8 +7,8 @@ answer: >-
   SBOM generation and security checks. Optional Red Hat Developer Hub then wraps
   self-service golden-path templates around Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC)
   and Red Hat Trusted Artifact Signer (RHTAS) so the fastest path for developers is automatically the signed,
-  compliant path (note RHADS-SSC 1.9 does not support air-gapped environments or OpenShift FIPS mode; use
-  standalone OpenShift Pipelines and RHTAS on disconnected or FIPS clusters, paired with SBOM/VEX governance
+  compliant path (check the linked feature cards below for RHADS-SSC air-gap, FIPS, and architecture limits;
+  use standalone OpenShift Pipelines and RHTAS on disconnected or FIPS clusters, paired with SBOM/VEX governance
   covered in the Vulnerability Management track; for declarative GitOps cluster reconciliation, see the
   Multi-cluster Governance or Resilience & Recovery track).
 capabilities:

@@ -20,14 +20,14 @@ solution_layers:
     OpenShift enforces default non-root restricted-v2 SCCs on gateway and tool pods, while opt-in EgressFirewall
     and default-deny pod NetworkPolicies confine outbound egress once explicitly configured.
   products: >-
-    Red Hat Connectivity Link 1.5 delivers GA MCP Gateway (with OIDC, OAuth 2.0 client credentials in
-    1.5.1, rate limiting, NeMo Guardrails tool-call inspection, and audit trails; OpenShift AI 3.6 spec.gateway
-    and AI Hub MCP Catalog integration remains Tech Preview).
+    Optional Red Hat Connectivity Link delivers the MCP Gateway with OIDC/OAuth 2.0 authentication, rate limiting,
+    NeMo Guardrails tool-call inspection, and audit trails (see verified feature scope below for current OpenShift
+    AI gateway and catalog integration maturity).
 hubs:
   - hub: ai-governance
     coverage: partial
     coverage_note: >-
-      Covered: GA Red Hat Connectivity Link 1.5 MCP Gateway authentication, rate limiting, and tool-call audit
+      Covered: Red Hat Connectivity Link MCP Gateway authentication, rate limiting, and tool-call audit
       trails paired with OpenShift non-root SCCs and EgressFirewall boundaries. Still needed: agent VM
       sandboxing, inline LLM prompt guardrails, and EU AI Act governance.
 outcomes:

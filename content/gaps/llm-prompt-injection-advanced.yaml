@@ -5,11 +5,11 @@ statement: >-
   jailbreak attacks.
 who_does_it: Customer AI red-teaming team and dedicated AI security partners.
 mitigation: >-
-  Combine TrustyAI-managed NVIDIA NeMo Guardrails (GA, with MaaS bidirectional enforcement GA in OpenShift AI
-  3.6) with micro-VM and gateway-mediated agent sandboxing (OpenShift Sandboxed Containers 1.14 with Kata and GA Agent Sandbox 1.0,
-  plus OpenShell in Tech Preview), GA Red Hat Connectivity Link 1.5 MCP Gateways (OpenShift AI spec.gateway
-  integration remains Tech Preview), strict least-privilege RAG document access, bounded agent tool
-  permissions, human-in-the-loop approvals for risky actions, and continuous AI red-teaming.
+  Combine TrustyAI-managed NVIDIA NeMo Guardrails (including MaaS bidirectional gateway enforcement in OpenShift
+  AI) with micro-VM and gateway-mediated agent sandboxing (OpenShift Sandboxed Containers with Kata and Agent
+  Sandbox, plus OpenShell — verify current feature maturity in the portfolio), Red Hat Connectivity Link MCP
+  Gateways, strict least-privilege RAG document access, bounded agent tool permissions, human-in-the-loop
+  approvals for risky actions, and continuous AI red-teaming.
 owner: ralvares
 status: reviewed
 reviewed: '2026-12-18'

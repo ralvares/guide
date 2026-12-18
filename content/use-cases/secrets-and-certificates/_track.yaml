@@ -88,13 +88,12 @@ objections:
       - ciso
       - security-architect
     reply: Base64 is only encoding, not encryption — which is why OpenShift
-      supports opt-in etcd encryption at rest (AES-GCM or AES-CBC natively;
-      Kubernetes KMS v2 etcd encryption with externally hosted HashiCorp Vault
-      Enterprise is Technology Preview only in OpenShift 5.0), and included
-      operators (External Secrets Operator & Secrets Store CSI) let you keep
-      master secrets in your corporate vault or mount them into pods as CSI
-      inline ephemeral volumes (which do not persist after pod termination)
-      without touching etcd at all.
+      supports opt-in etcd encryption at rest (AES-GCM or AES-CBC natively; see
+      linked feature cards below for external KMS v2 maturity and provider
+      scope), and included operators (External Secrets Operator & Secrets Store
+      CSI) let you keep master secrets in your corporate vault or mount them
+      into pods as CSI inline ephemeral volumes (which do not persist after pod
+      termination) without touching etcd at all.
   - they_say: We already pay for HashiCorp Vault / Azure Key Vault / CyberArk — we
       do not want another secret store.
     audiences:

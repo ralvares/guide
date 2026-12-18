@@ -42,8 +42,8 @@ solution_layers:
     OpenShift TLS Security Profiles standardize cluster-side cipher suites once
     your inventory identifies what can safely upgrade.
   products: >-
-    Optional Red Hat Trusted Profile Analyzer (RHTPA 3.2) inspects stored container SBOMs to surface
-    cryptographic libraries and packages requiring post-quantum migration.
+    Optional Red Hat Trusted Profile Analyzer (RHTPA) inspects ingested CycloneDX SBOMs containing CBOMs to
+    assess cryptographic libraries and packages requiring post-quantum migration.
   partners: >-
     Specialized cryptographic discovery scanners inspect legacy app code,
     databases and network traffic outside OpenShift.

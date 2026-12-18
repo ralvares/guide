@@ -18,12 +18,9 @@ solution_layers:
     with opt-in NetworkPolicies, AdminNetworkPolicies, and EgressFirewalls from the Segmentation & Isolation
     track to restrict network paths).
   products: >-
-    OpenShift AI 3.6 TrustyAI Operator with NVIDIA NeMo Guardrails (GA, with MaaS bidirectional
-    gateway enforcement GA in 3.6; monitor Red Hat Connectivity Link (RHCL) MissingDependency status conditions because missing gateway
-    dependencies can fail open; FMS Guardrails Orchestrator is removed in 3.6, and Training Operator and Llama Stack
-    Operator are removed from DataScienceCluster v3 in 3.6 — with trainingoperator retained in DSC v2 for
-    compatibility — replaced by Kubeflow Trainer and GA OGX (formerly Llama Stack)) detects PII, toxicity, and policy
-    violations in prompts and responses.
+    Optional Red Hat OpenShift AI (TrustyAI Operator with NVIDIA NeMo Guardrails, including bidirectional MaaS
+    gateway enforcement) detects PII, toxicity, and policy violations in prompts and responses (see verified
+    feature scope below for gateway dependency checks and runtime lifecycle details).
   partners: Specialized AI firewall and red-teaming partners add deeper
     adversarial prompt-injection defenses.
 features:

@@ -3,12 +3,10 @@ text: How do we stop users from tricking an LLM into leaking PII or generating u
 answer: >-
   First restrict what the inference service and RAG pipeline can legitimately access using built-in OpenShift
   short-lived Bound ServiceAccount Tokens and namespace RBAC (see the Segmentation & Isolation and Identity & Access
-  tracks for egress firewalls, SPIFFE workload identity, and Service Mesh L7 authorization). Then place optional OpenShift
-  AI NVIDIA NeMo Guardrails (GA, managed via the TrustyAI Operator, with bidirectional MaaS gateway
-  enforcement GA in 3.6 and preconfigured disconnected safety profiles — monitor Red Hat Connectivity Link (RHCL) `MissingDependency` status
-  conditions because missing gateway dependencies can fail open; NeMo Guardrails is the sole supported guardrails
-  framework now that FMS Guardrails Orchestrator is removed in OpenShift AI 3.6) inline in the serving path to
-  detect and filter PII, toxicity,
+  tracks for egress firewalls, SPIFFE workload identity, and Service Mesh L7 authorization). Then place optional
+  Red Hat OpenShift AI NVIDIA NeMo Guardrails (managed via the TrustyAI Operator, including bidirectional MaaS
+  gateway enforcement and preconfigured disconnected safety profiles — check the linked feature card below for
+  gateway dependency caveats) inline in the serving path to detect and filter PII, toxicity,
   prompt injection, and policy violations on both prompts and responses — always paired with least-privilege data
   access, red-teaming, and human-in-the-loop reviews, because no single filter stops every novel jailbreak.
 capabilities:

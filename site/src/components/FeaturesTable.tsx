@@ -42,12 +42,22 @@ export function FeaturesTable({ features }: { features: FeatureItem[] }) {
                     {f.summary}
                   </div>
                 )}
+                {f.support && (
+                  <div style={{ fontSize: 'var(--pf-t--global--font--size--xs)', color: 'var(--pf-t--global--text--color--subtle)', marginTop: '2px', maxWidth: '58ch', fontStyle: 'italic' }}>
+                    <strong>{strings.provenance.scopeNoteLabel}</strong> {f.support}
+                  </div>
+                )}
               </Td>
               <Td dataLabel={strings.trackPage.featuresTable.product}>
                 <Link to={buildHref(`/product/${f.product}`)}>{f.product_name}</Link>
               </Td>
               <Td dataLabel={strings.trackPage.featuresTable.maturity}>
                 <MaturityLabel maturityKey={f.maturity} support={f.support} />
+                {f.since && (
+                  <div style={{ fontSize: 'var(--pf-t--global--font--size--xs)', color: 'var(--pf-t--global--text--color--subtle)', marginTop: '2px' }}>
+                    {strings.provenance.sincePrefix} {f.since}
+                  </div>
+                )}
               </Td>
             </Tr>
           );

@@ -12,15 +12,14 @@ hubs:
     coverage: partial
     coverage_note: >-
       Covered: IDE dependency checks via Red Hat Dependency Analytics (RHDA) Exhort backend, integrated SLSA Build
-      L3 Tekton (L2 external CI) supply-chain pipelines via Red Hat Advanced Developer Suite (RHADS-SSC) 1.9 on
-      OpenShift 4.18–4.20 (does not support air-gapped environments, OpenShift FIPS mode, IBM Power, IBM Z, or
-      ARM64), and schedule-based Renovate dependency update PRs with Lightwell Network presets. Still needed:
-      keyless image signing, promotion policy gates, cluster admission verification, and continuous runtime
-      scanning.
+      L3 Tekton (L2 external CI) supply-chain pipelines via Red Hat Advanced Developer Suite (RHADS-SSC; see
+      verified feature scope below for cluster, FIPS, air-gap, and architecture limits), and schedule-based
+      Renovate dependency update PRs with Lightwell Network presets. Still needed: keyless image signing,
+      promotion policy gates, cluster admission verification, and continuous runtime scanning.
 outcomes:
   risk: Keeps build pipelines standardized and shrinks the window between upstream CVE fixes and merged updates.
   metric: Share of production services built with SLSA provenance and automated dependency PR coverage.
-  effort: Uses declarative Red Hat Advanced Developer Suite (RHADS-SSC) 1.9 pipelines and Lightwell Renovate presets rather than manual ticket queues.
+  effort: Uses declarative Red Hat Advanced Developer Suite (RHADS-SSC) pipelines and Lightwell Renovate presets rather than manual ticket queues.
   money: Reduces developer toil chasing transitive CVE updates across hundreds of repositories.
 gaps:
   - git-secret-scanning
@@ -34,11 +33,10 @@ solution_layers:
     pull requests to pass CI checks before merge.
   products: >-
     Red Hat Dependency Analytics (RHDA) IDE plugin queries the Trusted Profile Analyzer Exhort endpoint for
-    dependency vulnerability reports, Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC 1.9)
-    runs SLSA Build L3 Tekton pipelines (SLSA Build L2 for external CI providers) on connected non-FIPS x86_64
-    OpenShift 4.18–4.20 clusters (does not support air-gapped environments, OpenShift FIPS mode, IBM Power,
-    IBM Z, or ARM64), and Renovate configured with Red Hat Lightwell presets triggers schedule-based automated
-    pull requests for signed backported library releases.
+    dependency vulnerability reports, Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC) runs
+    SLSA Build L3 Tekton pipelines (SLSA Build L2 for external CI providers; see verified feature scope below for
+    supported OpenShift, air-gap, FIPS, and CPU architecture limits), and Renovate configured with Red Hat
+    Lightwell presets triggers schedule-based automated pull requests for signed backported library releases.
   partners: >-
     Git platform secret scanners and Renovate bots cover credential leaks and upstream PR orchestration in
     source repositories.

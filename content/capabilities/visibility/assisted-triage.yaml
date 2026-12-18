@@ -9,8 +9,9 @@ hubs:
   - hub: vulnerability-management
     coverage: partial
     coverage_note: >-
-      Covered: optional natural-language triage helper (Tech Preview) over existing Red Hat Advanced Cluster Security (RHACS) findings. Still needed:
-      deterministic vulnerability scanning, VEX governance, and remediation SLAs.
+      Covered: optional natural-language triage helper over existing Red Hat Advanced Cluster Security (RHACS)
+      findings (check verified feature maturity below). Still needed: deterministic vulnerability scanning, VEX
+      governance, and remediation SLAs.
   - hub: asset-inventory
     coverage: partial
     coverage_note: >-
@@ -20,7 +21,7 @@ outcomes:
   risk: Shortens investigation time for operators who do not memorize complex
     query syntax.
   metric: Time from question to actionable cluster security summary.
-  effort: Optional AI assistant (Technology Preview) layered on existing Red Hat Advanced Cluster Security (RHACS) security telemetry.
+  effort: Optional AI assistant layered on existing Red Hat Advanced Cluster Security (RHACS) security telemetry (see feature maturity and verified scope below).
   money: Improves analyst productivity without replacing core security engines.
 owner: ralvares
 status: reviewed
@@ -32,13 +33,12 @@ solution_layers:
     policy reports and exported audit views for formal compliance evidence.
   architecture: >-
     OpenShift Lightspeed requires a customer-configured bring-your-own LLM endpoint via OLSConfig (such as
-    self-hosted vLLM on OpenShift AI for sovereign data residency or an approved enterprise provider),
-    supports explicit transcript/feedback opt-out via spec.ols.userDataCollection, and enables Kubernetes MCP
-    read/write tools by default (introspectionEnabled: true) gated by UI human-in-the-loop approval
-    (toolsApprovalConfig.approvalType: tool_annotations), while ApprovalPolicy CRs govern Technology Preview
-    Autonomous Lightspeed on OpenShift 5.0.
+    self-hosted vLLM on OpenShift AI for sovereign data residency or an approved enterprise provider), supports
+    explicit transcript and feedback opt-out, and gates Kubernetes MCP write operations behind UI human-in-the-loop
+    approval by default (see verified feature scope below for current configuration keys and autonomous agent
+    maturity).
   products: >-
-    In Red Hat Advanced Cluster Security (RHACS) 5.0 (Technology Preview, self-managed only — not supported on
-    RHACS Cloud Service), OpenShift Lightspeed risk enrichment explains deployment risk scores inside the RHACS
-    portal (requiring Lightspeed on the same cluster as Central) and the RHACS Model Context Protocol (MCP)
-    server lets AI assistants query and interact with cluster vulnerabilities, policies, and deployments.
+    Optional Red Hat Advanced Cluster Security (RHACS) integrates with OpenShift Lightspeed for natural-language
+    deployment risk explanations (self-managed Central on the same cluster as Lightspeed) and exposes an MCP
+    server so AI assistants can query cluster vulnerabilities, policies, and deployments (check verified feature
+    maturity below before committing to production SLAs).

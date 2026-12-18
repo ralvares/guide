@@ -34,8 +34,8 @@ solution_layers:
     namespace to verify backup integrity.
   architecture: >-
     Write backups to off-cluster, access-separated object storage — noting that OADP supports WORM Object Lock
-    immutability only on versioned AWS S3 buckets (OADP 1.4+; generic S3-compatible WORM, Azure Storage Blob,
-    and GCS immutability are not supported by OADP).
+    immutability only on versioned AWS S3 buckets (generic S3-compatible WORM, Azure Storage Blob, and GCS
+    immutability are not supported by OADP).
   platform: >-
     OpenShift API for Data Protection (OADP, opt-in included operator) schedules Velero-based backups and
     restores of namespaces, Kubernetes objects, and persistent volumes once installed and configured.

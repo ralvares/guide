@@ -17,6 +17,8 @@ export interface ModularFeature {
   name: string;
   summary: string;
   maturity: string;
+  since?: string;
+  support?: string;
   docs_url: string;
 }
 
@@ -115,12 +117,34 @@ export function ProductBreakdown({
                   <strong>{f.name}:</strong> {f.summary}{' '}
                   {f.maturity && f.maturity !== 'ga' && (
                     <>
-                      <MaturityLabel maturityKey={f.maturity} />{' '}
+                      <MaturityLabel maturityKey={f.maturity} support={f.support} />{' '}
                     </>
+                  )}
+                  {f.since && (
+                    <span
+                      style={{
+                        fontSize: 'var(--pf-t--global--font--size--xs)',
+                        color: 'var(--pf-t--global--text--color--subtle)',
+                        marginInlineEnd: '4px',
+                      }}
+                    >
+                      ({strings.provenance.sincePrefix} {f.since})
+                    </span>
                   )}
                   <a href={f.docs_url} target="_blank" rel="noopener noreferrer" aria-label={f.name}>
                     <ExternalLinkAltIcon />
                   </a>
+                  {f.support && (
+                    <div
+                      style={{
+                        fontSize: 'var(--pf-t--global--font--size--xs)',
+                        color: 'var(--pf-t--global--text--color--subtle)',
+                        marginTop: '2px',
+                      }}
+                    >
+                      <strong>{strings.provenance.scopeNoteLabel}</strong> {f.support}
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>
