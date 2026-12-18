@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Writing network policies is hard. Can you help?
-answer: Start with built-in OpenShift `AdminNetworkPolicy` guardrails and the included Network Observability Operator
-  to watch real live traffic flows before blocking anything; optional Red Hat Advanced Cluster Security (RHACS) Network Graph then watches live pod-to-pod
+answer: Start with built-in OpenShift `AdminNetworkPolicy` guardrails and the opt-in included Network Observability Operator
+  (once installed and configured) to watch real live traffic flows before blocking anything; optional Red Hat Advanced Cluster Security (RHACS) Network Graph then watches live pod-to-pod
   traffic and drafts and simulates least-privilege Kubernetes `NetworkPolicies` for review before enforcing.
 capabilities:
   - cluster-wide-network-guardrails

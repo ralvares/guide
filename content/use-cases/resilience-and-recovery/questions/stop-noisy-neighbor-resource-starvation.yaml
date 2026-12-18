@@ -17,9 +17,9 @@ why_they_ask: >-
   Multi-tenant teams worry that one runaway pod or resource-exhaustion attack
   can take down neighboring business apps.
 say_it_like_this: >-
-  OpenShift enforces namespace quotas and container limits to keep every team inside strict CPU and
-  memory budgets. Add right-sizing recommendations and dedicated node pools where needed so one
-  runaway app cannot starve others.
+  Once configured per namespace or project template, built-in OpenShift quotas and container limits
+  keep every team inside strict CPU and memory budgets. Pair them with the opt-in Vertical Pod
+  Autoscaler and dedicated node pools where needed so one runaway app cannot starve others.
 variants:
   - Vertical Pod Autoscaler VPA OpenShift security
   - prevent noisy neighbor denial of service

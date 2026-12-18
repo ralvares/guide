@@ -1,10 +1,11 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: What is the difference between protecting data in transit, at rest, and in use on OpenShift?
 answer: >-
-  Protecting data requires three distinct layers, and each relies on opt-in or install-time OpenShift configuration:
-  (1) **in transit** uses built-in TLS Security Profiles on ingress and API servers plus opt-in OVN-Kubernetes IPsec
-  (inter-node only) or opt-in included OpenShift Service Mesh `STRICT` mTLS (covering same-node and inter-node pod
-  traffic); (2) **at rest** uses opt-in `etcd` encryption (for Secrets, ConfigMaps, Routes, and OAuth tokens) and
+  Protecting data requires three distinct layers, combining default-on north-south/control-plane TLS with opt-in
+  or install-time OpenShift controls: (1) **in transit** uses default-on built-in TLS Security Profiles
+  (`Intermediate`, TLS 1.2+, configurable separately across `APIServer/cluster`, `IngressController`, and
+  `KubeletConfig`) plus opt-in OVN-Kubernetes IPsec (inter-node only) or opt-in included OpenShift Service Mesh
+  `STRICT` mTLS (covering same-node and inter-node pod traffic); (2) **at rest** uses opt-in `etcd` encryption (for Secrets, ConfigMaps, Routes, and OAuth tokens) and
   install-time opt-in Red Hat Enterprise Linux CoreOS (RHCOS) LUKS/NBDE node disk encryption (while application databases and persistent storage
   encryption stay on your storage and database layers); and (3) **in use** uses included OpenShift Sandboxed
   Containers (Confidential Containers) with Red Hat build of Trustee (verify target CPU TEE support matrix and host

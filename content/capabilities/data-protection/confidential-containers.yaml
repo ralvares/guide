@@ -31,9 +31,9 @@ solution_layers:
     Classify which sensitive workloads (keys, regulated citizen/patient data,
     proprietary AI weights) truly require hardware memory encryption.
   architecture: >-
-    Run confidential pods inside hardware-encrypted CPU enclaves (Intel TDX /
-    AMD SEV-SNP) with remote attestation hosted inside your own trusted
-    sovereign boundary.
+    Run confidential pods inside hardware-encrypted CPU enclaves (Intel TDX,
+    AMD SEV-SNP, or IBM Secure Execution for IBM Z and LinuxONE) with remote
+    attestation hosted inside your own trusted sovereign boundary.
   platform: >-
     OpenShift Sandboxed Containers (Confidential Containers) isolates workloads
     in encrypted VMs while Red Hat build of Trustee verifies hardware

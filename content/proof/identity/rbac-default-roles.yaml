@@ -27,18 +27,19 @@ steps:
       oc auth can-i create rolebinding --as=dev-user
     show: Application deployment is allowed, while the privilege escalation path stops before permissions can be changed.
     expect: "yes, then no"
-  - say: Service accounts start with nothing.
+  - say: Service accounts start with nothing, and administrators can review effective cluster-admin grants across the cluster (and across fleets in optional RHACS) in seconds.
     do: |
       oc create sa app-sa
       oc auth can-i list secrets --as=system:serviceaccount:rbac-demo:app-sa
-    show: Default restraint for workloads.
-    expect: "no"
+      oc get clusterrolebinding -o jsonpath='{range .items[?(@.roleRef.name=="cluster-admin")]}{.metadata.name}{"\t"}{.subjects[*].name}{"\n"}{end}'
+    show: Default restraint for new service accounts alongside the live allow-list audit of every cluster-admin binding (complemented by optional RHACS Risk and Compliance privilege views across clusters).
+    expect: "no for app-sa secret access, followed by the exact list of cluster-admin ClusterRoleBindings and subjects."
 proof: Access follows documented built-in tiers, and every grant is checkable without logging in as the user.
 if_it_fails:
   - "'Forbidden' creating the binding: your own user lacks admin on the project; use a project you created."
 cleanup:
   - oc delete project rbac-demo --wait=false
-evidence: "'oc auth can-i' shows view is read-only, edit can create deployments without creating RoleBindings, and app-sa cannot list Secrets."
+evidence: "'oc auth can-i' shows view is read-only, edit can create deployments without creating RoleBindings, app-sa cannot list Secrets, and cluster-admin ClusterRoleBinding audit output lists every privileged grant."
 sources:
   - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-post_install_using_rbac_to_define_and_apply_permissions
 owner: ralvares

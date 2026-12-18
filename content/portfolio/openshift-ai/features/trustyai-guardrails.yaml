@@ -10,11 +10,14 @@ stages:
 maturity: ga
 since: "3.4"
 support: >-
-  NVIDIA NeMo Guardrails (managed via the TrustyAI Operator, GA since OpenShift AI 3.4, with MaaS
-  bidirectional gateway enforcement GA in 3.6) is the sole supported guardrailing solution — FMS
-  Guardrails Orchestrator and Llama Stack Operator are removed in OpenShift AI 3.6 (Llama Stack
-  Operator replaced by GA OpenShift Gen AI Experience (OGX)). OpenShift AI spec.gateway and AI Hub MCP Catalog integrations remain
-  Technology Preview in 3.6.
+  NVIDIA NeMo Guardrails (managed via the TrustyAI Operator, GA since OpenShift AI 3.4, with MaaS bidirectional
+  gateway enforcement GA in 3.6) is the sole supported guardrailing solution — FMS Guardrails Orchestrator and
+  Llama Stack Operator are removed in OpenShift AI 3.6 (Llama Stack Operator replaced by GA Open GenAI Stack
+  (OGX)). OpenShift AI spec.gateway and AI Hub MCP Catalog integrations remain Technology Preview in
+  3.6. Guardrails provide probabilistic defense-in-depth (not 100% prompt-injection immunity; pair with
+  least-privilege RAG/agent permissions and red-teaming), and teams enabling MaaS bidirectional enforcement
+  must monitor Red Hat Connectivity Link (RHCL) MissingDependency status conditions because missing gateway
+  dependencies can fail open.
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/
 owner: ralvares
 status: draft

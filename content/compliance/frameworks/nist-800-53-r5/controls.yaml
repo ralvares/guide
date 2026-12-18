@@ -382,7 +382,7 @@
   hub: configuration-hardening
   relation: superset
   resolution: via-product
-  resolution_note: "Automated Compliance Operator checks verify select OpenShift API server settings (such as API Priority and Fairness) while SCC rules (ocp4-scc-drop-container-capabilities, ocp4-scc-limit-privileged-containers, ocp4-scc-limit-root-containers) are manual review checks; enterprise configuration standards, deviation approvals, and non-OpenShift systems remain customer-owned."
+  resolution_note: "Automated Compliance Operator checks verify select OpenShift API server settings (such as API Priority and Fairness) while SCC rules (ocp4-scc-drop-container-capabilities, ocp4-scc-limit-container-allowed-capabilities, ocp4-scc-limit-privileged-containers, ocp4-scc-limit-root-containers) are manual review checks; enterprise configuration standards, deviation approvals, and non-OpenShift systems remain customer-owned."
 - key: "CM-7"
   title: Least Functionality
   hub: configuration-hardening
@@ -508,7 +508,7 @@
   hub: resilience-and-recovery
   relation: subset
   resolution: process
-  resolution_note: "Customer-owned external backup storage encryption, KMS/HSM backup key custody, and non-cluster database backup encryption govern full CP-9(8) compliance alongside OpenShift API for Data Protection (OADP)/Restic or storage-level encryption."
+  resolution_note: "Customer-owned external backup storage encryption, KMS/HSM backup key custody, and non-cluster database backup encryption govern full CP-9(8) compliance alongside OpenShift API for Data Protection (OADP) Kopia repository encryption or storage-level encryption."
 - key: "CP-10"
   title: System Recovery and Reconstitution
   hub: resilience-and-recovery
@@ -976,7 +976,7 @@
   hub: vulnerability-management
   relation: subset
   resolution: process
-  resolution_note: "Organizational root-cause analysis process for recurring flaws; optional Red Hat Advanced Cluster Security (RHACS) and Red Hat Trusted Profile Analyzer (RHTPA) vulnerability and SBOM history provide supporting evidence."
+  resolution_note: "Organizational root-cause analysis process for organization-defined issues or failures (such as failed updates or flaw-remediation failures), including developing, implementing, and monitoring corrective actions; optional Red Hat Advanced Cluster Security (RHACS) and Red Hat Trusted Profile Analyzer (RHTPA) vulnerability and SBOM history provide supporting evidence."
 - key: "SI-3"
   title: Malicious Code Protection
   hub: runtime-threat-detection
@@ -1018,19 +1018,19 @@
   hub: supply-chain-integrity
   relation: superset
   resolution: via-product
-  resolution_note: "Included opt-in File Integrity Operator runs periodic scheduled AIDE host-file integrity scans on Red Hat Enterprise Linux CoreOS (RHCOS) nodes (15-minute default, not real-time inline blocking), opt-in ClusterImagePolicy verifies container image manifest digest signatures at pull time, and optional Red Hat Trusted Artifact Signer (RHTAS) and Conforma verify build provenance; firmware integrity and broader software governance remain customer responsibilities."
+  resolution_note: "Included opt-in File Integrity Operator runs periodic scheduled AIDE host-file integrity scans on Red Hat Enterprise Linux CoreOS (RHCOS) nodes (15-minute default, not real-time inline blocking), the default openshift ClusterImagePolicy (OpenShift 4.21+) verifies release payloads while opt-in custom ClusterImagePolicy or ImagePolicy rules verify workload container image manifest digest signatures at pull time, and optional Red Hat Trusted Artifact Signer (RHTAS) and Conforma verify build provenance; firmware integrity and broader software governance remain customer responsibilities."
 - key: "SI-7(1)"
   title: "Software, Firmware, and Information Integrity | Integrity Checks"
   hub: supply-chain-integrity
   relation: subset
   resolution: via-product
-  resolution_note: "Included opt-in File Integrity Operator runs periodic scheduled AIDE scans on Red Hat Enterprise Linux CoreOS (RHCOS) host files (not real-time inline blocking) while opt-in ClusterImagePolicy and optional Red Hat Trusted Artifact Signer (RHTAS) verify container image digest signatures inside clusters only; hardware firmware, non-OpenShift OS, and database integrity checks remain customer-owned."
+  resolution_note: "Included opt-in File Integrity Operator runs periodic scheduled AIDE scans on Red Hat Enterprise Linux CoreOS (RHCOS) host files (not real-time inline blocking) while the default openshift ClusterImagePolicy (OpenShift 4.21+, for release payloads), opt-in custom ClusterImagePolicy or ImagePolicy rules (for workload images), and optional Red Hat Trusted Artifact Signer (RHTAS) verify container image digest signatures inside clusters only; hardware firmware, non-OpenShift OS, and database integrity checks remain customer-owned."
 - key: "SI-7(12)"
   title: "Software, Firmware, and Information Integrity | Integrity Verification"
   hub: supply-chain-integrity
   relation: subset
   resolution: via-product
-  resolution_note: "Opt-in OpenShift ClusterImagePolicy verifies container image manifest digest signatures at pull time while optional Red Hat Trusted Artifact Signer (RHTAS) and Conforma verify build provenance; firmware and non-container software integrity verification remain customer-owned."
+  resolution_note: "OpenShift verifies release payloads by default via the openshift ClusterImagePolicy (OpenShift 4.21+) and verifies workload container image manifest digest signatures at pull time via opt-in custom ClusterImagePolicy or ImagePolicy rules, while optional Red Hat Trusted Artifact Signer (RHTAS) and Conforma verify build provenance; firmware and non-container software integrity verification remain customer-owned."
 - key: "SI-8"
   title: Spam Protection
   hub: runtime-threat-detection

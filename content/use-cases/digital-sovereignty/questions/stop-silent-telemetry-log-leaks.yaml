@@ -7,7 +7,8 @@ answer: >-
   SKU): explicitly disable external Telemetry/Insights (removing `cloud.openshift.com` from the pull secret),
   keep Prometheus metrics in-country using built-in local OpenShift Cluster Monitoring while auditing and
   blocking external SaaS monitoring or APM forwarders, restrict outbound traffic with egress controls, route API
-  and app logs via included OpenShift Logging to your in-country SIEM, and connect your local identity provider
+  and app logs via opt-in included OpenShift Logging (once installed and configured) to your external WORM
+  in-country SIEM, and connect your local identity provider
   via OAuth/OIDC. Combined with those in-jurisdiction services and egress guardrails, optional self-hosted
   add-ons like Red Hat build of Keycloak keep identity and operational traffic within your chosen border (see the
   Multi-cluster Governance track for in-jurisdiction fleet hubs and the air-gapped operations question for private

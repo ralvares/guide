@@ -6,9 +6,10 @@ answer: >-
   guardrails, developer `NetworkPolicy` controls pod-to-pod traffic per namespace, and `BaselineAdminNetworkPolicy`
   enforces a default-deny floor; (2) **Outbound egress controls** — opt-in `EgressFirewall` (L3/L4 CIDR and DNS
   names, not L7/URL filtering) restricts destinations while `EgressIP` assigns deterministic source IPs for
-  corporate perimeter firewalls; and (3) **Hard L2/L3 multi-tenancy** — User-Defined Networks (UDN) and VLAN
-  attachments isolate both container and OpenShift Virtualization VM networks, with Hosted Control Planes or
-  dedicated clusters available when hard control-plane separation is required.
+  corporate perimeter firewalls; and (3) **Hard L2/L3 multi-tenancy** — User-Defined Networks (UDN) and
+  cluster-scoped `ClusterUserDefinedNetwork` (CUDN) `Localnet`/VLAN attachments (GA since 4.19) isolate both
+  container and opt-in included OpenShift Virtualization VM networks, with Hosted Control Planes (via opt-in
+  MCE/RHACM) or dedicated clusters available when hard control-plane separation is required.
 capabilities:
   - cluster-wide-network-guardrails
   - egress-control

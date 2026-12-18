@@ -4,10 +4,10 @@ answer: >-
   Yes — the Secrets Store CSI Driver Operator (included with OpenShift at no
   extra SKU, paired with your vault's CSI provider) mounts secrets directly from
   your external vault into ephemeral pod memory volumes without storing values in
-  etcd. Keep Kubernetes Secret mirroring (`secretObjects`) disabled, enable the
-  opt-in `enableSecretRotation=true` driver flag if you want automatic in-pod
-  file rotation, and note that apps must watch and reload mounted files to pick
-  up rotated values (environment variables do not hot-reload).
+  etcd. Keep Kubernetes Secret mirroring (`secretObjects`) disabled; the OpenShift
+  operator enables automatic in-pod file rotation by default (2-minute polling
+  interval, configurable via `ClusterCSIDriver`), and note that apps must watch
+  and reload mounted files to pick up rotated values (environment variables do not hot-reload).
 capabilities:
   - mounted-secrets
 intent: compliance

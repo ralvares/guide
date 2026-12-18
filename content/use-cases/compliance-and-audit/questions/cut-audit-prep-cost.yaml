@@ -3,8 +3,8 @@ text: How does continuous compliance cut recurring audit preparation effort and 
 answer: >-
   Annual screenshot scrambles burn weeks of platform-engineering hours collecting manual `oc` outputs and
   spreadsheets across clusters. Starting with the opt-in included **Compliance Operator** (once installed and scheduled) eliminates third-party node
-  benchmark agents on OpenShift at zero extra license; layering optional **Red Hat Advanced Cluster Security (RHACS)** adds scheduled compliance
-  PDF/CSV exports and scheduled vulnerability CSV SLA-tracking evidence, while optional **Red Hat Advanced Cluster Management (RHACM)** rolls up fleet
+  benchmark agents on OpenShift at zero extra license; layering optional **Red Hat Advanced Cluster Security (RHACS)** adds scheduled and on-demand CSV compliance
+  reports (via OpenShift Compliance Operator integration), workload security policy findings, and scheduled vulnerability CSV SLA-tracking evidence, while optional **Red Hat Advanced Cluster Management (RHACM)** rolls up fleet
   policy posture across clusters — giving internal risk teams and external auditors repeatable machine-readable
   artifacts on demand while keeping GRC workflow and formal sign-off in your existing GRC platform.
 capabilities:

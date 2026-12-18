@@ -4,6 +4,10 @@ summary: Deploys Red Hat Quay and Red Hat Advanced Cluster Security (RHACS) Cent
 stages:
   - platform
 maturity: ga
+support: >-
+  Requires Red Hat OpenShift Platform Plus (or respective individual subscriptions) to entitle Red Hat Quay,
+  Red Hat Advanced Cluster Security (RHACS), and OpenShift Data Foundation (ODF) alongside RHACM; standalone
+  RHACM does not include entitlements for those add-on products.
 owner: ralvares
 status: draft
 docs_ref: acm-5.0:governance/opp_policyset

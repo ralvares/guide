@@ -19,26 +19,30 @@ steps:
   - say: Watch what happens when an unsigned container image or OCI ModelCar tries to deploy into a protected namespace (start by checking built-in OpenShift ClusterImagePolicy alongside optional RHACS admission policies).
     do: |
       oc get clusterimagepolicy
-      oc create deployment unsigned-app --image="quay.io/<org>/demo-app:unsigned" -n "<protected-ns>"
+      oc create deployment unsigned-app --image="quay.io/<org>/demo-app:unsigned" -n "<protected-ns>" || true
+      sleep 10
+      oc get events -n "<protected-ns>" --sort-by=.lastTimestamp | tail -n 15
     show: OpenShift ClusterImagePolicy rejects unsigned image manifests at CRI-O pull time (and optional RHACS admission controller rejects them at Kubernetes API admission).
-    expect: "ClusterImagePolicy listed and unsigned image blocked by CRI-O signature verification or RHACS admission webhook."
+    expect: "ClusterImagePolicy listed; either optional RHACS admission webhook blocks deployment creation immediately, or deployment is created and namespace events show the pod blocked by a CRI-O ClusterImagePolicy signature verification failure."
   - say: Now sign the exact container or OCI ModelCar digest keylessly against your initialized private RHTAS TUF root (Fulcio/Rekor) and verify the OIDC identity and issuer.
     do: |-
       cosign sign "quay.io/<org>/demo-app@sha256:<digest>"
       cosign verify --certificate-identity="<signer-email-or-ci-uri>" --certificate-oidc-issuer="<oidc-issuer-url>" "quay.io/<org>/demo-app@sha256:<digest>"
     show: Short-lived OIDC certificate recorded in the Rekor transparency log.
     expect: Verified OK with pipeline identity.
-  - say: Redeploy the signed digest — admission checks the signature against the policy and allows it.
-    do: oc create deployment signed-app --image="quay.io/<org>/demo-app@sha256:<digest>" -n "<protected-ns>"
+  - say: Redeploy the signed digest — pull-time ClusterImagePolicy (or optional RHACS admission) verifies the signature against the policy and lets the workload start.
+    do: |
+      oc create deployment signed-app --image="quay.io/<org>/demo-app@sha256:<digest>" -n "<protected-ns>"
+      oc rollout status deployment/signed-app -n "<protected-ns>" --timeout=60s
     show: Signed workload admitted without manual tickets.
-    expect: deployment.apps/signed-app created
+    expect: deployment.apps/signed-app created and deployment "signed-app" successfully rolled out
 proof: Only cryptographically signed artifacts from trusted pipelines can run on your clusters.
 if_it_fails:
   - "cosign sign/verify fails to reach Fulcio/Rekor: verify TUF initialization (cosign initialize) and COSIGN_FULCIO_URL / COSIGN_REKOR_URL point to your RHTAS endpoints."
-  - "Unsigned image is admitted: verify the RHACS image signature policy is in Enforce mode and scoped to the target namespace."
+  - "Unsigned image starts cleanly: verify your ClusterImagePolicy scope covers the target registry path and Machine Config pools finished syncing (oc get mcp), or if using optional RHACS, verify the image signature policy is in Enforce mode and scoped to the target namespace."
 cleanup:
   - 'oc delete deployment signed-app unsigned-app -n "<protected-ns>" --ignore-not-found'
-evidence: RHACS admission denial event plus Rekor transparency log entry.
+evidence: CRI-O ClusterImagePolicy pull-rejection event (or optional RHACS admission denial event) plus Rekor transparency log entry.
 sources:
   - https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/
   - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/

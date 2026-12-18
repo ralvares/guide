@@ -1,12 +1,13 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: What exactly do I hand the auditor?
 answer: >-
-  Start with what is included in OpenShift: built-in API audit logs (forwarded off-cluster via included OpenShift
-  Logging to immutable/WORM SIEM storage for multi-month retention) and the included Compliance Operator (no
-  extra SKU), which produces scheduled CIS, NIST, PCI, and STIG scan results (ARF/XCCDF reports) that should be
+  Start with what is built in or included in OpenShift (no extra SKU): built-in API audit logs (forwarded
+  off-cluster via opt-in included OpenShift Logging, once installed and configured, to external immutable/WORM
+  SIEM storage for multi-month retention) and the opt-in included Compliance Operator (once installed and
+  scheduled), which produces CIS, NIST, PCI, and STIG scan results (ARF/XCCDF reports) that should be
   extracted and archived off-cluster for auditors. If you also run optional Red Hat Advanced Cluster Security
-  (RHACS) or Red Hat Advanced Cluster Management (RHACM), they add exportable workload compliance PDF/CSV reports,
-  container CVE trend reports, and multi-cluster fleet compliance summaries. Organizational policies, change approvals, and formal certification
+  (RHACS) or Red Hat Advanced Cluster Management (RHACM), they add exportable CSV compliance reports, workload
+  security policy findings, scheduled CSV container CVE trend reports, and multi-cluster fleet compliance summaries. Organizational policies, change approvals, and formal certification
   still stay with your GRC team and auditor.
 capabilities:
   - benchmark-scanning

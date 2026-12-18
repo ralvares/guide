@@ -35,5 +35,8 @@ solution_layers:
     supports explicit telemetry opt-out via OLSConfig and cluster telemetry settings, and runs read-only in
     interactive mode with zero automated cluster mutations without human-approved ApprovalPolicy gates.
   products: >-
-    OpenShift Lightspeed for Red Hat Advanced Cluster Security (RHACS), in Technology Preview, lets operators query
-    cluster vulnerabilities, deployments, and security posture in plain English on top of live RHACS telemetry.
+    In Red Hat Advanced Cluster Security (RHACS) 5.0 (Technology Preview, self-managed only — not supported on
+    RHACS Cloud Service), OpenShift Lightspeed risk enrichment explains deployment risk scores inside the RHACS
+    portal (requiring Lightspeed on the same cluster as Central) and the read-only RHACS Model Context Protocol
+    (MCP) server lets AI assistants query cluster vulnerabilities, deployments, and security posture in plain
+    English.

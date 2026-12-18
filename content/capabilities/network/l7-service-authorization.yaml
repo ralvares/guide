@@ -25,8 +25,9 @@ tags:
   - zero-trust
   - networking
 not_demonstrable: >-
-  Requires installing the opt-in OpenShift Service Mesh operator, enrolling sample workloads with sidecar or
-  ambient data-plane proxies, and configuring mTLS identities before testing L7 allow/deny calls.
+  Requires installing the opt-in OpenShift Service Mesh operator, enrolling sample workloads with sidecar
+  proxies or ambient mode paired with L7 waypoint proxies (ztunnel alone enforces L4 only), and configuring
+  mTLS identities before testing L7 allow/deny calls.
 owner: ralvares
 status: draft
 delivery_mode: platform

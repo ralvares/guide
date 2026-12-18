@@ -21,7 +21,7 @@ steps:
     expect: All applications Healthy and Synced to Git commit SHA.
   - say: Show scheduled OADP backups protecting stateful persistent volumes outside the cluster.
     do: oc get schedules.velero.io,backups.velero.io -n openshift-adp
-    show: Recent completed backups stored on external object storage (configured with customer-enabled S3 Object Lock/WORM immutability).
+    show: Recent completed namespace and persistent-volume backups (via CSI snapshots or Kopia) stored on external object storage (note that OADP 1.4+ WORM immutability supports versioned AWS S3 Object Lock only — generic S3-compatible, Azure, and GCS immutability are not supported).
     expect: Backup phase Completed with recent timestamp.
   - say: Confirm restored images come only from approved registries and pass signature verification before starting, via OpenShift built-in allowedRegistries and ClusterImagePolicy paired with optional RHTAS signing and Conforma release policy gates.
     do: |

@@ -7,6 +7,7 @@ import addFormats from 'ajv-formats';
 import MiniSearch from 'minisearch';
 import { buildData } from './build-data.mjs';
 import { parseStrictYaml, walkYamlFiles } from './lib/yaml-loader.mjs';
+import { FORBIDDEN_CONTENT_PHRASES, lintShellCli } from './lib/audit-guards.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -246,6 +247,91 @@ function runCodeScan() {
   console.log(`PASS code scan (${forbidden.size} fixture tokens checked against site/src/).`);
 }
 
+function runGuardSelfTests(dataDir) {
+  // 1. Verify every forbidden content phrase guard actually catches a real bad string
+  const badSamples = {
+    no_ibm_sel_acronym: 'IBM SEL on IBM Z',
+    no_trustee_coco_conflation: 'Trustee Confidential Containers',
+    no_agentless_rhacs_vm: 'agentless RHACS VM scanning',
+    no_trusteeconfig_restrictive: 'TrusteeConfig Permissive and Restrictive',
+    no_lowercase_core_bpf: 'Collector core-bpf',
+    no_built_into_built_in: 'Built into built-in OpenShift',
+    no_zero_breaking_upgrades: 'Zero Breaking Upgrades guaranteed',
+    no_turnkey_supply_chain_proof: 'turnkey software supply-chain proof',
+    no_quay_sboms: 'Quay SBOMs generated on push',
+    no_sama_level_3_defined: 'Maturity Level 3 (Defined)',
+    no_dora_24h_from_detection: '24h from detection',
+    no_helm_enable_secret_rotation: 'enableSecretRotation=true',
+    no_100_percent_overclaim: '100% of production clusters enforcing',
+    no_rhacs_3yr_els: '3-year ELS lifecycle',
+    no_oadp_restic_active: 'OADP/Restic encryption',
+    no_quay_sla_reports: 'Quay periodic vulnerability assessment reports',
+    no_removed_rhacs_compliance_v1_pdf: 'Compliance (1.0) on-demand PDF compliance report',
+    no_fabricated_ogx_name: 'OpenShift Gen AI Experience (OGX)',
+    no_rhacs_runtime_scale_to_zero: 'killing the pod or scaling the deployment to zero',
+    no_fake_rhacs_secret_policies: 'AWS Access Key, Private Key, or Environment Variable Secret',
+    no_role_master_flag: 'oc adm node-logs --role=master --path=kube-apiserver/audit.log',
+    no_cluster_scoped_all_namespaces_cli: 'oc get clusterissuers,issuers -A',
+    no_prometheus_flow_exporter: 'Prometheus/Kafka exporters',
+    no_dil_ddil_typo: 'Disconnected, Intermittent, Low-bandwidth links',
+    no_unqualified_mintmaker_option: 'Mend Renovate or MintMaker automatically opens PRs',
+    no_unqualified_tufcli_hsm_kms: 'PQC-ready tufcli with HSM/KMS backends',
+    no_llama_stack_ahead_of_ga: 'evaluate unified Llama Stack agent workflows ahead of GA',
+  };
+  for (const rule of FORBIDDEN_CONTENT_PHRASES) {
+    const sample = badSamples[rule.id];
+    if (!sample) throw new Error(`Missing unit-test sample for audit guard "${rule.id}"`);
+    if (!rule.re.test(sample)) {
+      throw new Error(`Audit guard "${rule.id}" failed to catch negative sample: "${sample}"`);
+    }
+  }
+
+  // 2. Verify OpenShift 5.0 CLI/CRD linter catches bad commands and accepts split valid commands
+  const badCommands = [
+    'oc get clusterissuers,issuers -A',
+    'oc get clusteruserdefinednetworks -A',
+    'oc get secretstore,clustersecretstore -A',
+    'oc get adminnetworkpolicy,networkpolicy -A',
+    'oc adm node-logs --role=master --path=kube-apiserver/audit.log',
+    'oc get enterprisecontractpolicy,releaseplanadmission -A',
+    'oc run foo --image=ubi9 --limits=cpu=100m',
+    'oc auth can-i get pods/log',
+    'oc exec deploy/app -- whoami',
+  ];
+  for (const cmd of badCommands) {
+    if (lintShellCli(cmd).length === 0) {
+      throw new Error(`CLI linter failed to reject invalid command: "${cmd}"`);
+    }
+  }
+  const goodCommands = [
+    'oc get adminnetworkpolicy\noc get networkpolicy -A',
+    'oc get clusterissuers || true\noc get issuers -A || true',
+    'oc adm node-logs --role=control-plane --path=kube-apiserver/audit.log',
+  ];
+  for (const cmd of goodCommands) {
+    const errs = lintShellCli(cmd);
+    if (errs.length > 0) {
+      throw new Error(`CLI linter false-positived on valid command "${cmd}": ${errs.join('; ')}`);
+    }
+  }
+
+  // 3. Verify compiled regulation blueprint feature objects expose product_id (not dead product)
+  const euReg = JSON.parse(fs.readFileSync(path.join(dataDir, 'regulations', 'eu.json'), 'utf8'));
+  const aiAct = (euReg.regulations ?? []).find((r) => r.id === 'eu/eu-ai-act');
+  const aiProducts = new Set();
+  for (const hd of aiAct?.hub_details ?? []) {
+    const bp = hd.compliance_blueprint ?? {};
+    for (const cap of [...(bp.platform_capabilities ?? []), ...(bp.addon_capabilities ?? [])]) {
+      for (const f of cap.features ?? []) aiProducts.add(f.product_id);
+    }
+  }
+  if (!aiProducts.has('openshift-ai') || !aiProducts.has('connectivity-link')) {
+    throw new Error(`Compiled eu/eu-ai-act blueprint missing expected product_id fields (found: ${[...aiProducts].join(', ')})`);
+  }
+
+  console.log(`PASS guard self-tests (${FORBIDDEN_CONTENT_PHRASES.length} phrase guards + ${badCommands.length} CLI negatives + ${goodCommands.length} CLI positives + regulation product_id check).`);
+}
+
 function main() {
   // 1. Build primary data & validate every output JSON against schemas/built/
   const dataDir = path.join(ROOT, 'site', 'public', 'data');
@@ -261,6 +347,9 @@ function main() {
 
   // 4. Code scan
   runCodeScan();
+
+  // 5. Audit guard & CLI linter self-tests
+  runGuardSelfTests(dataDir);
 }
 
 main();

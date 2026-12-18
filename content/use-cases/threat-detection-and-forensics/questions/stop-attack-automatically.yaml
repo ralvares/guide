@@ -2,9 +2,10 @@
 text: Can it stop an active container attack automatically?
 answer: >-
   Yes, for rapid containment — optional Red Hat Advanced Cluster Security (RHACS) runtime enforcement uses
-  **asynchronous detect-and-terminate** (eBPF detection triggers pod deletion or
-  deployment scale-down, not synchronous pre-execution kernel syscall blocking,
-  so a fast payload can briefly execute before termination), breaking the
+  **asynchronous detect-and-terminate** (eBPF detection triggers pod deletion via
+  Kill Pod enforcement — scale-to-zero is a deploy-stage action — rather than
+  synchronous pre-execution kernel syscall blocking, so a fast payload can briefly
+  execute before termination), breaking the
   attacker's shell while Kubernetes restarts a fresh clean pod from the
   immutable image. Honest limit: if the attacker exploited a vulnerability
   inside a valid, signed application image, killing the pod breaks the active

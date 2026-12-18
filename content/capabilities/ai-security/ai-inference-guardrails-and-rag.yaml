@@ -14,13 +14,14 @@ solution_layers:
     Enforce document-level authorization in RAG pipelines and place guardrails
     inline between users, models and downstream tool APIs.
   platform: >-
-    OpenShift issues short-lived bound service account tokens by default and restricts network paths around
-    inference services and RAG pipelines.
+    OpenShift issues short-lived bound service account tokens by default for inference and RAG workloads (pair
+    with opt-in NetworkPolicies, AdminNetworkPolicies, and EgressFirewalls from the Segmentation & Isolation
+    track to restrict network paths).
   products: >-
     OpenShift AI 3.6 TrustyAI Operator with NVIDIA NeMo Guardrails (GA since 3.4, with MaaS bidirectional
     gateway enforcement GA in 3.6; monitor Red Hat Connectivity Link (RHCL) MissingDependency status conditions because missing gateway
     dependencies can fail open; FMS Guardrails Orchestrator, Kubeflow Training Operator, and Llama Stack
-    Operator are removed in 3.6, replaced by Kubeflow Trainer and GA OpenShift Gen AI Experience (OGX)) detects PII, toxicity, and policy
+    Operator are removed in 3.6, replaced by Kubeflow Trainer and GA Open GenAI Stack (OGX)) detects PII, toxicity, and policy
     violations in prompts and responses.
   partners: Specialized AI firewall and red-teaming partners add deeper
     adversarial prompt-injection defenses.
@@ -39,8 +40,8 @@ outcomes:
   risk: Reduces the chance of an AI assistant leaking confidential PII or
     executing unauthorized tool actions.
   metric: >-
-    Inline PII/toxicity guardrails active on 100% of external inference
-    endpoints with least-privilege service account tokens.
+    Percentage of external inference endpoints covered by inline PII/toxicity guardrails with least-privilege
+    service account tokens.
   effort: Requires close collaboration between AI engineers, security architects
     and data owners.
   money: Uses built-in OpenShift service account tokens and optional Red Hat OpenShift AI, reducing separate guardrail proxy sprawl.

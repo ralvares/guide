@@ -15,9 +15,13 @@ auditor_guidance:
   scope_and_isolation: >-
     ISO/IEC 27001:2022 certifies an organization's Information Security Management System (ISMS) across
     Clauses 4 to 10 and the Statement of Applicability (SoA) covering all 93 Annex A controls, never a
-    software product. OpenShift supplies technical controls only for the containerized slice inside
-    the ISMS boundary; enterprise IT, corporate networks, endpoints, physical facilities, HR, legal
-    contracts, and dedicated dev/test/prod separation (A.8.31) remain customer-owned.
+    software product — formal certification is granted only by an accredited external certification body
+    (registrar) following Stage 1 and Stage 2 ISMS audits. OpenShift supplies technical controls only for the
+    containerized slice inside the ISMS boundary, and OpenShift Compliance Operator does not ship a native
+    ISO/IEC 27001 profile (teams map CIS or NIST profiles such as ocp4-cis or ocp4-moderate via crosswalks or
+    author custom TailoredProfile/CustomRule resources); enterprise IT, corporate networks, endpoints,
+    physical facilities, HR, legal contracts, and dedicated dev/test/prod separation (A.8.31) remain
+    customer-owned.
   what_auditors_ask:
     - Show me your ISMS scope statement, risk assessment methodology, and Statement of Applicability mapping each Annex A control to documented policies and operational owners.
     - Show me how development, test, and production environments are strictly separated (A.8.31) and how privileged access across Active Directory, cloud IAM, databases, and OpenShift is approved and recertified (A.8.2).
@@ -26,9 +30,10 @@ auditor_guidance:
     - Do not say OpenShift is ISO 27001 certified or that deploying OpenShift covers all 93 Annex A controls (this kit catalogues 30 technical/cloud-relevant controls only).
     - Do not claim namespaces inside a single shared cluster satisfy A.8.31 production-to-development separation without dedicated clusters, separate databases, and formal promotion gates.
     - Do not claim OpenShift logging, cryptography, or vulnerability scanning satisfies A.8.15, A.8.24, or A.8.8 across non-OpenShift servers, endpoints, corporate networks, and SaaS.
+    - Do not claim OpenShift Compliance Operator includes an official ISO/IEC 27001 profile (no native ISO 27001 profile ships; map CIS or NIST profiles such as ocp4-cis or ocp4-moderate via crosswalks or build a custom TailoredProfile).
   evidence_artifacts:
     - Signed ISMS Statement of Applicability (SoA), risk treatment plan, internal audit reports, and management review minutes (Clauses 4-10).
-    - Timestamped Compliance Operator, Red Hat Advanced Cluster Security (RHACS), and GitOps drift/change-approval exports mapped to A.8.8, A.8.9, and A.8.32, paired with ITSM/CAB tickets.
+    - Timestamped Compliance Operator exports (from CIS or NIST profiles such as ocp4-cis or ocp4-moderate crosswalked to Annex A, or custom TailoredProfiles), Red Hat Advanced Cluster Security (RHACS) vulnerability/posture exports, and GitOps drift/change-approval records mapped to A.8.8, A.8.9, and A.8.32, paired with ITSM/CAB tickets.
     - Immutable SIEM log-retention and SOC review records (A.8.15/A.8.16), signed periodic IAM/RBAC recertification sheets (A.5.15/A.8.2), and dated OpenShift API for Data Protection (OADP) and etcd backup restore drill reports (A.8.13).
 owner: ralvares
 status: draft

@@ -32,7 +32,8 @@ audiences:
   ciso: >-
     Autonomous AI agents need OS-level containment, not prompt filters alone. OpenShift's built-in non-root
     guardrails, network policies, and included Sandboxed Containers 1.14 (with Agent Sandbox 1.0 GA) are generally
-    available today to limit blast radius, while OpenShell adds kernel-level tool-call and outbound-proxy
-    containment in Technology Preview as a standalone Helm deployment with optional OpenShift AI 3.6.
+    available today to limit blast radius, while OpenShell adds kernel-level filesystem, syscall, and
+    outbound-proxy containment in Technology Preview as a standalone Helm deployment with optional OpenShift AI
+    3.6.
 owner: ralvares
 status: draft

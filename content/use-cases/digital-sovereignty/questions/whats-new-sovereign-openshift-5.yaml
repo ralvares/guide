@@ -8,8 +8,9 @@ answer: >-
   superuser group sync (noting the one-way 3.x to 5.0 OperatorHub upgrade path); (3) **OpenShift Sandboxed
   Containers 1.14** delivers GA disconnected Azure and Azure Red Hat OpenShift (ARO) Confidential Containers support, pre-built IBM Secure
   Execution images for IBM Z and LinuxONE, Hosted Control Planes support, and mixed-node clusters paired with
-  **Trustee 1.1** (hosted in your separate trusted zone; verify target CPU TEE matrix; see the AI & Model
-  Security track for GA Agent Sandbox 1.0); and (4) **Red Hat Advanced Cluster Security (RHACS) 5.0** removes legacy Scanner V2 (Scanner V4 mandatory) with
+  the matching **Red Hat build of Trustee** operator release (strictly version-paired with OSC — Trustee 1.3
+  with OSC 1.14; Trustee 1.1 reached GA alongside OSC 1.12, hosted in your separate trusted zone; verify target
+  CPU TEE matrix; see the AI & Model Security track for GA Agent Sandbox 1.0); and (4) **Red Hat Advanced Cluster Security (RHACS) 5.0** removes legacy Scanner V2 (Scanner V4 mandatory) with
   install-time offline mode (`connectivityPolicy: Offline`) — see the Multi-cluster Governance track for Red Hat Advanced Cluster Management (RHACM)
   5.0 fleet governance inside the OpenShift 5.0 console.
 capabilities:

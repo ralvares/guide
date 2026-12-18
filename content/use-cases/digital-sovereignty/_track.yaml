@@ -86,8 +86,8 @@ story:
     turned off (see Compliance & Audit for local benchmark scanning). Optional self-hosted add-ons layer on
     independently when needed: Red Hat Quay for a private registry, Red Hat Advanced Cluster Security (RHACS) for
     offline vulnerability and runtime security, Red Hat Trusted Artifact Signer (RHTAS) for private artifact
-    signing, Red Hat build of Keycloak for local SSO, and Red Hat Advanced Cluster Management (RHACM) for
-    in-country fleet governance.
+    signing, and Red Hat build of Keycloak for local SSO (see the Multi-cluster Governance track for in-country
+    fleet governance with Red Hat Advanced Cluster Management (RHACM)).
 discovery:
   - ask: When your board or regulator asks for "digital sovereignty," which pillar
       is driving the urgency — data residency, operational control, exit

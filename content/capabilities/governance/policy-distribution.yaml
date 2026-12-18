@@ -2,7 +2,7 @@
 name: Multi-cluster policy distribution and drift detection
 concept: >-
   Define security and configuration policies once on a central hub, distribute them declaratively across
-  clusters, detect drift in inform mode, and enforce remediation automatically.
+  clusters, detect drift in inform mode by default, and opt in to automated enforce-mode remediation.
 features:
   - gitops/declarative-cluster-rebuild
   - acm/governance-policy-distribution
@@ -40,7 +40,7 @@ solution_layers:
     governance is needed.
   products: >-
     Optional Red Hat Advanced Cluster Management (RHACM) adds centralized multi-cluster PolicySets from a single hub across large hybrid cloud and
-    edge fleets, reporting compliance drift and enforcing remediation automatically.
+    edge fleets, reporting compliance drift in inform mode by default and supporting opt-in enforce mode for automated remediation.
   partners: >-
     CSPM tools complement Red Hat Advanced Cluster Management (RHACM) by governing cloud-provider account configurations (IAM, buckets, VPCs) outside
     the Kubernetes fleet.

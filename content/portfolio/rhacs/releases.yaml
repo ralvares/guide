@@ -5,13 +5,14 @@ releases:
   - version: "5.0"
     status: current
     released: "2026"
-    headline: "Unified container + Red Hat Enterprise Linux (RHEL) VM vulnerability management, CISA KEV prioritization, authoritative Red Hat VEX matching, and 3-year ELS lifecycle."
+    headline: "Unified container + Red Hat Enterprise Linux (RHEL) VM vulnerability management, CISA KEV prioritization, authoritative Red Hat VEX matching, and extended 5-year ELC lifecycle."
     summary: >
       Red Hat Advanced Cluster Security (RHACS) 5.0 expands beyond container workloads to bring
       Red Hat Enterprise Linux (RHEL) virtual machines running on OpenShift Virtualization into the same vulnerability and
       policy console. It dramatically cuts alert fatigue by pairing CISA Known Exploited
       Vulnerabilities (KEV) prioritization with official Red Hat VEX security feeds, while aligning
-      support lifecycles closer to OpenShift with up to 3 years of Extended Lifecycle Support (ELS).
+      support lifecycles closer to OpenShift with 24 months of standard support plus an optional
+      36-month Extended Life Cycle (ELC) add-on (up to 5 years total on designated releases).
     highlights:
       - title: "Red Hat Enterprise Linux (RHEL) Virtual Machine Vulnerability Management"
         kind: new
@@ -44,12 +45,13 @@ releases:
           Eliminates false-positive arguments with auditors and application teams when Red Hat has
           backported a fix or confirmed a Red Hat image is not affected by an upstream CVE.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/whats_new-new_features_and_enhancements
-      - title: "Aligned OpenShift Support Lifecycle (Up to 3-Year ELS)"
+      - title: "Aligned OpenShift Support Lifecycle (24-Month Base + Optional 36-Month ELC Add-On)"
         kind: enhanced
         what_changed: >
-          RHACS 5.0 aligns its major version numbering and support cadence with OpenShift 5.0 and
-          offers Extended Lifecycle Support (ELS) options stretching up to 3 years for regulated
-          production clusters.
+          RHACS 5.0 aligns its major version numbering and support cadence with OpenShift 5.0,
+          providing 24 months of standard support (12 months Full Support plus 12 months Maintenance
+          Support) and an optional 36-month Extended Life Cycle (ELC) add-on on designated releases
+          for up to 60 months (5 years) of total coverage.
         why_it_matters: >
           Banks, public sector agencies, and telcos with strict change-freeze windows can plan
           security upgrades on the same multi-year schedule as their OpenShift platform.

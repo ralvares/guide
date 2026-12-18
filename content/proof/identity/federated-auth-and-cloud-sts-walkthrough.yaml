@@ -23,8 +23,9 @@ steps:
       oc get oauth cluster -o jsonpath='{.spec.identityProviders[*].name}'; echo ""
       oc get oauth cluster -o jsonpath='{.spec.identityProviders[*].type}'; echo ""
       oc get secret kubeadmin -n kube-system || echo "kubeadmin secret removed as recommended"
-    show: Configured enterprise IdP (OIDC or LDAP; SAML 2.0 is brokered via OIDC such as Red Hat build of Keycloak) and absence of the temporary bootstrap kubeadmin account.
-    expect: Enterprise identity provider name and type printed, and kubeadmin secret reported NotFound.
+      oc get keycloaks.k8s.keycloak.org -A || true
+    show: Configured enterprise IdP (OIDC or LDAP; SAML 2.0 is brokered via OIDC such as Red Hat build of Keycloak), optional on-premises Red Hat build of Keycloak instances (backed by a customer-managed HA external relational database), and absence of the temporary bootstrap kubeadmin account.
+    expect: Enterprise identity provider name and type printed, optional Keycloak CR status (when deployed for sovereign SSO/SAML brokering), and kubeadmin secret reported NotFound.
   - say: >-
       Next, verify how OpenShift authenticates to underlying cloud provider APIs using the Cloud Credential Operator
       (CCO) mode - confirming whether short-lived STS or Workload Identity Federation replaces long-lived cloud keys.
@@ -43,6 +44,7 @@ proof: >-
 if_it_fails:
   - "spec.identityProviders is empty on a fresh lab cluster: explain how adding an OIDC provider (or Keycloak brokering SAML 2.0) is a declarative OAuth CR update followed by deleting kubeadmin once a cluster-admin group is verified."
   - "credentialsMode is empty or Mint on a lab or bare-metal cluster: explain that Manual STS / Workload Identity mode is selected at cloud install time via ccoctl so root cloud credentials never enter the cluster."
+  - "Keycloak resource type missing: explain that Red Hat build of Keycloak is an optional add-on operator (requiring a customer-managed HA external relational database) used when sovereign on-premises IdP brokering or SAML 2.0 federation is needed."
 evidence: OAuth identityProviders configuration, kubeadmin removal check, CloudCredential mode output, and scoped CredentialsRequest listing.
 sources:
   - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication

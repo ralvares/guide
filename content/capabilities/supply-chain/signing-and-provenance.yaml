@@ -21,7 +21,10 @@ outcomes:
     laptops.
   metric: Share of production images signed with verified build provenance.
   effort: Keyless OIDC signing integrated into CI pipelines.
-  money: Eliminates manual per-developer and per-pipeline signing key rotation overhead via short-lived OIDC certificates while centralizing CA and TUF root key custody in enterprise KMS/HSM backends.
+  money: >-
+    Eliminates manual per-developer and per-pipeline signing key rotation overhead via short-lived OIDC
+    certificates while centralizing CA and TUF root key custody in enterprise KMS backends (PKCS#11 HSM signing
+    for Fulcio and CTLog is Technology Preview in RHTAS 1.5).
 mitigates:
   - T1525
 labs:
@@ -36,8 +39,9 @@ solution_layers:
     Mandate that production artifacts can only be built by hardened CI pipelines — never from a developer
     laptop.
   platform: >-
-    Once installed and configured with Tekton Chains and signing keys or Sigstore and Red Hat Trusted Artifact Signer (RHTAS), opt-in included
-    OpenShift Pipelines generates SLSA provenance attestations during CI builds.
+    Once installed and configured with Tekton Chains and signing keys or Sigstore via optional Red Hat Trusted
+    Artifact Signer (RHTAS), opt-in included OpenShift Pipelines generates SLSA provenance attestations during CI
+    builds.
   products: >-
     Red Hat Trusted Artifact Signer (RHTAS / Sigstore) signs artifacts keylessly with short-lived OIDC
     identities and logs them in a private, enterprise-hosted Rekor transparency log for connected or air-gapped

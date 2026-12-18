@@ -21,8 +21,9 @@ releases:
           database freshness, and continuous scanning across container images and OCI artifacts stored
           in private registries.
         why_it_matters: >
-          Reduces scanning noise and surfaces newly disclosed CVEs in stored images and AI ModelCar
-          artifacts before workloads are promoted to production clusters.
+          Reduces scanning noise and surfaces newly disclosed OS and supported language-package CVEs in
+          stored container images (including ModelCar base image layers, though not raw LLM weight files
+          themselves) before workloads are promoted to production clusters.
         source: https://docs.redhat.com/en/documentation/red_hat_quay/5.0/whats_new-red_hat_quay_release_notes
       - title: "GA OIDC Superuser Group Sync & Default Operator NetworkPolicies"
         kind: security
@@ -90,8 +91,10 @@ releases:
           manual FEATURE_UI_MODELCARD configuration), making OCI ModelCar artifacts first-class
           citizens alongside container images.
         why_it_matters: >
-          Sovereign AI teams can store, sign, scan, and govern approved LLM weights in the exact
-          same private air-gapped registry they already trust for production containers.
+          Sovereign AI teams can store, host Cosign/RHTAS signatures for, scan container base layers of,
+          and govern approved ModelCar OCI artifacts in the same private air-gapped registry they already
+          trust for production containers (Clair scans OS and supported language packages, not raw LLM
+          model weights).
         source: https://docs.redhat.com/en/documentation/red_hat_quay/3.16/html/red_hat_quay_release_notes/index
       - title: "Clair 4.8 Continuous Vulnerability Scanning"
         kind: security

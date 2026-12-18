@@ -1,9 +1,10 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: OpenShell kernel-level AI agent sandboxing
 summary: >-
-  Runs autonomous AI agents inside an OS-enforced sandbox that restricts filesystem access, system calls,
-  and outbound network traffic—paired with OpenShift Sandboxed Containers (Kata) so prompt injection
-  attacks cannot steal credentials or escape to the host.
+  Runs autonomous AI agents inside an OS-enforced sandbox that restricts filesystem access, system calls, and
+  outbound network traffic — paired with OpenShift Sandboxed Containers (Kata) to contain blast radius against
+  unauthorized file access, unapproved egress, and host escape (pair with least-privilege tokens and human
+  approvals for authorized tools).
 stages:
   - runtime
 maturity: tech-preview

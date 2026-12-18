@@ -29,7 +29,7 @@ hubs:
       immutable WORM log retention, and SOC correlation/alerting.
 outcomes:
   risk: Eliminates blind spots on who changed cluster permissions, secrets or workloads.
-  metric: 100% of control-plane API events captured with tamper-resistant forwarding to the SOC SIEM.
+  metric: Structured control-plane API audit events captured per configured audit profile and forwarded over mTLS to an external WORM SOC SIEM.
   effort: API audit logging is enabled out of the box; off-cluster forwarding requires installing and configuring the included OpenShift Logging operator (ClusterLogForwarder).
   money: Included with OpenShift - no separate host-agent license needed for Kubernetes API audit trails.
 mitigates:

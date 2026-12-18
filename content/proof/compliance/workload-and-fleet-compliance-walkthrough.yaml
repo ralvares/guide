@@ -23,8 +23,8 @@ steps:
   - say: >-
       Layer workload-level security compliance across clusters in RHACS to inspect deployment misconfigurations,
       privilege escalation risks, and standard coverage mapped to frameworks such as PCI DSS, NIST, and CIS.
-    do: RHACS console -> Compliance -> Coverage -> select Compliance Standard and inspect Cluster and Deployment pass rates
-    show: Per-cluster and per-deployment compliance percentages alongside exportable CSV and PDF compliance reports.
+    do: RHACS console -> Compliance -> OpenShift Coverage (for scheduled and on-demand Compliance Operator CSV reports) and Violations / Policy Management (for workload security policy compliance across OpenShift and non-OpenShift clusters)
+    show: Aggregated OpenShift Infrastructure Compliance profile coverage with scheduled/on-demand CSV reporting alongside workload security policy violation views across clusters (legacy Compliance V1 and PDF dashboard exports were removed in RHACS 4.11/5.0).
     expect: Compliance dashboard breaking down passing and failing checks by cluster, namespace, and standard.
   - say: >-
       Roll up compliance across the entire fleet on the RHACM hub using Governance PolicySets annotated by standard
@@ -38,7 +38,7 @@ proof: >-
 if_it_fails:
   - "No ComplianceSuites appear: confirm the opt-in included Compliance Operator is installed in openshift-compliance and a ScanSettingBinding has been applied."
   - "No PolicySets appear: run the third command on the RHACM hub cluster where Governance policies are hosted."
-evidence: ComplianceSuite status output, RHACS Compliance CSV/PDF report export, and RHACM PolicySet fleet compliance summary.
+evidence: ComplianceSuite status output, RHACS Compliance CSV report export and workload policy findings, and RHACM PolicySet fleet compliance summary.
 sources:
   - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-scan_and_remediate_compliance_issues_by_using_the_compliance_operator_con
   - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/

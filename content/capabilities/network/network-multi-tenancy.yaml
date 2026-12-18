@@ -17,7 +17,7 @@ hubs:
 outcomes:
   risk: Isolates sensitive tenants and migrated VMs cleanly on shared infrastructure.
   metric: Unified L2/L3 network isolation policy across VMs and containers via UDN and OpenShift Virtualization.
-  effort: Native OVN-Kubernetes UDN and OpenShift Virtualization isolation (optionally paired with CIS VM extension profile for platform/node posture, not inside guest VM OSes).
+  effort: Native OVN-Kubernetes UDN (and cluster-scoped CUDN for Localnet/VLAN attachments) paired with opt-in included OpenShift Virtualization isolation (optionally paired with CIS VM extension profile for platform/node posture, not inside guest VM OSes).
   money: Avoids running parallel networking stacks for VMs and containers.
 gaps:
   - perimeter-waf-ids

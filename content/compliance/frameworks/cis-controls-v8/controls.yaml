@@ -1,10 +1,10 @@
 # yaml-language-server: $schema=../../../../schemas/controls.schema.json
 - key: "1.1"
-  title: Maintain a complete catalog of enterprise hardware assets
+  title: Maintain a complete catalog of enterprise physical, virtual, and cloud assets
   hub: asset-inventory
   relation: intersects
   resolution: process
-  resolution_note: Enterprise-wide hardware CMDB and asset lifecycle governance across laptops, servers, and network devices; outside OpenShift platform scope.
+  resolution_note: Enterprise-wide CMDB and asset lifecycle governance across laptops, physical and virtual servers, cloud hosts, IoT, and network devices; outside OpenShift platform scope.
 - key: "1.2"
   title: Detect and remediate unauthorized devices on enterprise networks
   hub: asset-inventory
@@ -18,7 +18,7 @@
   resolution: process
   resolution_note: Enterprise active network discovery tooling across corporate subnets; outside OpenShift cluster scope.
 - key: "1.4"
-  title: Feed DHCP address lease logs into hardware asset tracking
+  title: Feed DHCP address lease logs into enterprise asset tracking
   hub: asset-inventory
   relation: intersects
   resolution: process
@@ -130,7 +130,7 @@
   hub: secrets-and-cryptography
   relation: intersects
   resolution: via-product
-  resolution_note: "OpenShift TLS profiles and opt-in Service Mesh mTLS or OVN-Kubernetes IPsec encrypt cluster traffic only; corporate WAN, non-OpenShift server, database, and endpoint network encryption remain customer-owned."
+  resolution_note: "OpenShift TLS profiles, opt-in Service Mesh mTLS (same-node and inter-node), and opt-in OVN-Kubernetes IPsec (inter-node overlay traffic only, not same-node pod-to-pod) encrypt cluster traffic only; corporate WAN, non-OpenShift server, database, and endpoint network encryption remain customer-owned."
 - key: "3.11"
   title: Protect stored sensitive data using strong encryption at rest
   hub: secrets-and-cryptography
@@ -334,7 +334,7 @@
   hub: vulnerability-management
   relation: intersects
   resolution: process
-  resolution_note: "Patching third-party desktop, server, and database applications across the enterprise is customer IT/AppSec ops; included opt-in OpenShift Pipelines and optional Quay, Lightwell, and Mend Renovate cover containerized workloads only."
+  resolution_note: "Patching third-party desktop, server, and database applications across the enterprise is customer IT/AppSec ops; included opt-in OpenShift Pipelines, optional Red Hat Lightwell (for supported pinned Java and Python open-source dependencies), and third-party open-source Mend Renovate automate rebuilds and dependency update PRs for containerized and supported open-source application workloads only."
 - key: "7.5"
   title: Run scheduled automated vulnerability scans across internal systems
   hub: vulnerability-management
@@ -526,7 +526,7 @@
   hub: resilience-and-recovery
   relation: intersects
   resolution: process
-  resolution_note: "Backup repository encryption, KMS/HSM key custody, access isolation, and off-site vault hardening across enterprise backups are customer infrastructure responsibilities alongside OpenShift API for Data Protection (OADP) backup encryption."
+  resolution_note: "Backup repository encryption, KMS/HSM key custody, access isolation, and off-site vault hardening across enterprise backups are customer infrastructure responsibilities alongside OpenShift API for Data Protection (OADP) Kopia repository encryption or storage-level encryption."
 - key: "11.4"
   title: Maintain an offline or immutable isolated copy of recovery backups
   hub: resilience-and-recovery
@@ -622,7 +622,7 @@
   hub: network-segmentation
   relation: intersects
   resolution: via-product
-  resolution_note: "Included opt-in Network Observability captures eBPF/IPFIX flow telemetry inside OpenShift clusters only; enterprise NetFlow/sFlow collection across corporate switches, routers, firewalls, and cloud VPCs remains customer-owned."
+  resolution_note: "Included opt-in Network Observability captures eBPF flow telemetry inside OpenShift clusters (with Loki flow storage, Prometheus metrics, or Kafka/IPFIX/OpenTelemetry flow exporters) only; enterprise NetFlow/sFlow collection across corporate switches, routers, firewalls, and cloud VPCs remains customer-owned."
 - key: "13.7"
   title: Enforce host and runtime intrusion prevention controls on workloads
   hub: runtime-threat-detection
@@ -772,7 +772,7 @@
   hub: supply-chain-integrity
   relation: subset
   resolution: via-product
-  resolution_note: "Included opt-in OpenShift Pipelines generates SBOMs, optional Conforma verifies build attestations and release policies, and optional Red Hat Trusted Profile Analyzer (RHTPA) stores and tracks SBOMs for pipeline-built container workloads only; SBOM inventories for non-containerized enterprise apps and commercial software remain customer-owned."
+  resolution_note: "Included opt-in OpenShift Pipelines can run customer-configured SBOM-generation tasks (such as Syft), while optional Red Hat Advanced Developer Suite - Software Supply Chain (RHADS-SSC) and Red Hat Advanced Cluster Security (RHACS) generate container SBOMs, optional Conforma verifies build attestations and release policies, and optional Red Hat Trusted Profile Analyzer (RHTPA) stores and tracks SBOMs for container workloads only; SBOM inventories for non-containerized enterprise apps and commercial software remain customer-owned."
 - key: "16.5"
   title: Source maintained, verified third-party packages and base images
   hub: supply-chain-integrity

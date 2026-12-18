@@ -11,7 +11,7 @@ Use the single unified skill at **`skills/security-prep-kit/SKILL.md`** for ever
 
 ## Non-Negotiable Rules
 1. **Read `skills/security-prep-kit/SKILL.md` and `docs/yaml-reference.md`** before creating or editing YAML files.
-2. **Zero YAML duplication**: run `npm run find -- "<words>"` first; extend existing nodes and link upward only.
+2. **Zero YAML & prose duplication (Write Technical Truth ONCE)**: run `npm run find -- "<words>"` first; extend existing nodes and link upward only. Verify exact facts live against official `docs.redhat.com`/statutory sources BEFORE writing YAML, store detailed version/support/hardware/WORM matrices ONCE in `content/portfolio/<product>/` or `content/compliance/`, and link capabilities/features instead of copy-pasting multi-clause caveats across 10 files. Whenever a fact changes, grep the full blast radius across `content/`, `imported/`, `skills/`, and `docs/`, codify the defect class permanently into `scripts/audit-strict.mjs`, and sync `skills/security-prep-kit/SKILL.md` Gate 3 in the same change.
 3. **4-Layer Use-Case-First Model**: always evaluate Process → Architecture → Built-in OpenShift / Included Operators → Add-on Products / Partners before recommending a SKU.
 4. **Verbose, plain-English "What's new"**: write full `what_changed`, `why_it_matters`, and `deprecations` in `content/portfolio/<product>/releases.yaml` — never just raw doc links.
 5. **Official Red Hat sources first**: prefer `docs.redhat.com`, Red Hat Security Blog, and CSAF VEX. For non-Red Hat sources, **ask clarifying context questions before writing YAML**.

@@ -14,8 +14,10 @@ why_they_ask: >-
   Security operations teams refuse to monitor yet another standalone console; container alerts only get
   investigated fast when they flow into the existing SIEM with familiar threat context.
 say_it_like_this: >-
-  Your SOC keeps its existing SIEM instead of watching another console. Cluster audit logs, network
-  flow events, and MITRE ATT&CK-mapped runtime alerts all stream straight into your current dashboard.
+  Your SOC keeps its existing SIEM instead of watching another console: once configured, opt-in
+  included OpenShift Logging and Network Observability operators forward cluster audit logs and
+  network flows, while optional Red Hat Advanced Cluster Security (RHACS) streams MITRE ATT&CK-mapped
+  runtime alerts straight into your current dashboard.
 variants:
   - send acs alerts to splunk siem
   - mitre attack containers mapping

@@ -59,7 +59,7 @@ releases:
         replacement: "NVIDIA NeMo Guardrails managed via the TrustyAI Operator (GA)"
       - item: "Llama Stack Operator"
         impact: "Removed from DataScienceCluster v3 in OpenShift AI 3.6."
-        replacement: "OpenShift Gen AI Experience (OGX, GA)"
+        replacement: "Open GenAI Stack (OGX, GA)"
       - item: "Kubeflow Training Operator"
         impact: "Removed in OpenShift AI 3.6."
         replacement: "Kubeflow Trainer"
@@ -129,8 +129,9 @@ releases:
           OIDC authentication, rate limiting, and egress control, and introduces Technology Preview Llama Stack
           integration alongside TrustyAI-managed NeMo Guardrails.
         why_it_matters: >
-          Prevents unauthenticated AI tool exposure ("NeighborJack"-style MCP risks) while letting teams
-          evaluate unified Llama Stack agent and guardrails workflows ahead of GA.
+          Prevents unauthenticated AI tool exposure ("NeighborJack"-style MCP risks) ahead of Connectivity Link
+          1.5 MCP Gateway 1.0 GA, while letting 3.5 teams evaluate Llama Stack workflows (subsequently removed
+          from DataScienceCluster v3 in 3.6 and superseded by GA Open GenAI Stack (OGX)).
         source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.5/html/release_notes/index
       - title: "OCI ModelCar Distribution for Sovereign & Disconnected AI"
         kind: enhanced

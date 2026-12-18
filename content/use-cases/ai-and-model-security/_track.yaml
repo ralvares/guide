@@ -72,11 +72,12 @@ story:
     model introduces a backdoor, or an over-privileged AI agent accesses
     restricted internal systems.
   after: >-
-    OpenShift's built-in non-root defaults, egress controls, native
-    ClusterImagePolicy signature checks, and included operators (OpenShift
-    Sandboxed Containers (OSC), Trustee, and Zero Trust Workload Identity
-    Manager) keep AI workloads isolated inside your sovereign boundary with no
-    extra license. Optional add-ons then layer on independently where needed:
+    OpenShift's built-in non-root defaults alongside opt-in egress controls,
+    opt-in workload ClusterImagePolicy signature checks (extending the default
+    OpenShift release payload policy to your ModelCars), and opt-in included
+    operators once installed and configured (OpenShift Sandboxed Containers
+    (OSC), Trustee, and Zero Trust Workload Identity Manager) keep AI workloads
+    isolated inside your sovereign boundary with no extra license. Optional add-ons then layer on independently where needed:
     Red Hat OpenShift AI 3.6 for private ModelCar serving, inline NVIDIA NeMo
     Guardrails (managed via the TrustyAI Operator, with bidirectional MaaS
     gateway enforcement GA in 3.6; monitor Red Hat Connectivity Link (RHCL)

@@ -32,23 +32,27 @@ steps:
       policy gates before promotion to production.
     do: |
       # RHDH Console -> Create -> select hardened Golden Path Software Template
-      oc get enterprisecontractpolicy,releaseplanadmission -A || true
+      oc get enterprisecontractpolicy -A || true
+      (oc get pipelinerun -A || true) | head -n 10
     show: Pre-vetted developer golden path templates paired with centralized Conforma 0.7 policy-as-code checks validating signatures, SLSA provenance, and in-toto SBOM attestations before release promotion.
-    expect: Active Conforma policy and release admission resources (or RHDH template catalog) demonstrating automated promotion gating.
+    expect: Active Conforma policy resources and recent build/verification PipelineRuns (or RHDH template catalog) demonstrating automated promotion gating.
   - say: >-
       Close the loop on open-source dependencies: inspect RHTPA SBOM and VEX context alongside Red Hat Dependency
       Analytics (IDE/CI), Red Hat Trusted Libraries (Tech Preview SLSA L3 curated packages), and Lightwell Renovate
       automation so developers consume vetted dependencies from day one.
-    do: RHTPA Console -> SBOMs -> select application SBOM -> inspect package VEX advisories and remediation guidance
-    show: Curated dependency provenance, VEX exploitability status, and automated dependency update guidance across open-source packages.
-    expect: Searchable package dependency tree with VEX verdicts distinguishing actionable vulnerabilities from unaffected components.
+    do: >-
+      RHTPA Console -> SBOMs -> select application SBOM -> inspect package VEX advisories, then open an automated
+      Mend Renovate dependency-update PR in your Git repository (configured with Lightwell or RHADS-SSC presets)
+    show: Curated dependency provenance, VEX exploitability status, and an automated Git pull request bumping vulnerable dependencies to vetted releases without manual ticket triage.
+    expect: Searchable package dependency tree with VEX verdicts alongside an open Mend Renovate pull request updating a vulnerable dependency with CI checks attached.
 proof: >-
   Teams build from vetted golden paths and trusted dependencies, pass automated Conforma promotion gates, and run
   images pulled strictly from approved registries.
 if_it_fails:
   - "registrySources is empty on a connected lab cluster: walk through how blockedRegistries or allowedRegistries (including quay.io and registry.redhat.io on connected clusters) restricts pulls at the node runtime."
   - "EnterpriseContractPolicy resource type missing: explain that Conforma ships inside RHADS-SSC 1.9 (optional add-on; confirm non-FIPS and connected topology requirements before deployment)."
-evidence: Cluster registrySources configuration, RHDH golden path template catalog, Conforma release policy gate status, and RHTPA SBOM/VEX dependency report.
+  - "PipelineRun resource type missing: explain that OpenShift Pipelines (Tekton) is an opt-in included operator installed via OperatorHub or as part of RHADS-SSC."
+evidence: Cluster registrySources configuration, RHDH golden path template catalog, Conforma release policy gate status, RHTPA SBOM/VEX dependency report, and Mend Renovate dependency-update PR.
 sources:
   - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
   - https://docs.redhat.com/en/documentation/red_hat_developer_hub/

@@ -42,8 +42,9 @@ they_will_ask:
       Optional self-hosted OpenShift AI, private Red Hat Trusted Artifact Signer (RHTAS), and offline Red Hat
       Advanced Cluster Security (RHACS) run in the same air-gapped enclave (noting honestly that optional Red Hat
       Advanced Developer Suite - Software Supply Chain (RHADS-SSC) 1.9 does not support air-gapped environments, and
-      Confidential Containers with Trustee require supported Intel TDX or AMD SEV-SNP hardware with Trustee hosted
-      in a separate customer-controlled sovereign zone).
+      Confidential Containers with Trustee require supported CPU TEE hardware (Intel TDX, AMD SEV-SNP, or IBM
+      Secure Execution for IBM Z and LinuxONE) with Trustee hosted in a separate customer-controlled sovereign
+      zone).
 answer_with:
   questions:
     - digital-sovereignty/what-is-digital-sovereignty-actually
@@ -67,8 +68,9 @@ audiences:
     about what Process, Architecture, OpenShift and Partners each solve.
   security-architect: >-
     Focus on eliminating silent SaaS leaks (logs, telemetry, IdP, registries), integrating local HSM/HYOK and
-    Confidential Containers with Trustee (on supported Intel TDX or AMD SEV-SNP CPU TEE hardware matrices, with
-    Trustee hosted in a separate customer-controlled trusted/sovereign zone), and testing GitOps exit
+    Confidential Containers with Trustee (on supported Intel TDX, AMD SEV-SNP, or IBM Secure Execution for IBM Z
+    and LinuxONE CPU TEE hardware matrices, with Trustee hosted in a separate customer-controlled trusted/sovereign
+    zone), and testing GitOps exit
     portability.
 sources:
   - https://www.redhat.com/en/topics/security

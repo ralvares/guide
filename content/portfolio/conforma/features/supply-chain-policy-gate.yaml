@@ -6,6 +6,12 @@ stages:
   - build
   - deploy
 maturity: ga
+support: >-
+  Evaluates policies at CI/CD build and release-promotion stages (CLI / Tekton task), not as a Kubernetes
+  cluster admission controller — pair with built-in OpenShift ClusterImagePolicy or optional RHACS Admission
+  Controller for cluster-side enforcement. In RHADS-SSC 1.9, Conforma 0.7 defaults to non-blocking build
+  violations (configure blocking explicitly for hard gates), and RHADS-SSC 1.9 does not support air-gapped
+  environments or OpenShift FIPS mode.
 docs: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.9/html/managing_compliance/index
 owner: ralvares
 status: draft

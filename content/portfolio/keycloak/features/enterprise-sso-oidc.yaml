@@ -8,7 +8,7 @@ stages:
   - platform
   - runtime
 maturity: ga
-since: '24.0'
+since: '22.0'
 support: >-
   Production deployments require a customer-managed, highly available external relational database (such as
   PostgreSQL) plus HA/DR backups; the Keycloak Operator does not manage production databases.

@@ -25,7 +25,7 @@ auditor_guidance:
     - Do not claim default-deny NetworkPolicies or kubeadmin removal happen automatically on OpenShift without explicit Day-2 customer configuration.
   evidence_artifacts:
     - Enterprise CIS v8.1 IG1/IG2/IG3 gap assessment mapping corporate CMDB, MDM, EDR, SIEM, and IdP controls alongside OpenShift cluster controls.
-    - Timestamped Red Hat Advanced Cluster Security (RHACS) and Quay vulnerability reports and Red Hat Enterprise Linux CoreOS (RHCOS) update histories paired with enterprise Tenable/Qualys/patch-management SLA dashboards (Safeguards 7.3-7.7).
+    - Timestamped Red Hat Advanced Cluster Security (RHACS) CSV vulnerability reports, Quay Clair image-scan findings, and Red Hat Enterprise Linux CoreOS (RHCOS) update histories paired with enterprise Tenable/Qualys/patch-management SLA dashboards (Safeguards 7.3-7.7).
     - Immutable SIEM log-aggregation proof (8.9), dated OpenShift API for Data Protection (OADP) and etcd plus off-site WORM backup restore drill records (11.2-11.5), and cluster kubeadmin-deletion and RBAC export logs (4.7/6.8).
 owner: ralvares
 status: draft

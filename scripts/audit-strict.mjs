@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import MiniSearch from 'minisearch';
 import { walkYamlFiles } from './lib/yaml-loader.mjs';
+import { FORBIDDEN_CONTENT_PHRASES, lintShellCli } from './lib/audit-guards.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -632,35 +633,8 @@ function checkShellBlock(id, cmd) {
   } catch (err) {
     check('Pillar 6: bash -n', id, false, `Shell syntax error: ${err.stderr?.toString().trim() || err.message}`);
   }
-  if (/oc\s+run\b[^\n]*--(requests|limits)\b/.test(cmd)) {
-    check('Pillar 6: CLI', id, false, 'Uses removed oc run --requests/--limits flag (removed in K8s 1.24)');
-  }
-  if (/oc\s+auth\s+can-i\b[^\n]*\bpods\/log\b/.test(cmd)) {
-    check('Pillar 6: CLI', id, false, 'Uses pods/log instead of pods --subresource=log');
-  }
-  if (/oc\s+set\s+volume\b[^\n]*--secret-name/.test(cmd) && !/--type=secret/.test(cmd)) {
-    check('Pillar 6: CLI', id, false, 'oc set volume --secret-name is missing --type=secret');
-  }
-  if (/oc\s+(run|exec)\b[^\n]*--\s*whoami\b/.test(cmd)) {
-    check('Pillar 6: CLI', id, false, 'Runs whoami inside container (fails under restricted-v2 arbitrary UID; use id)');
-  }
-  if (/oc\s+get\s+etcd\s+cluster\b[^\n]*@\.type=="Available"/.test(cmd)) {
-    check('Pillar 6: CLI', id, false, 'etcd/cluster has no bare Available condition; use EtcdMembersAvailable or StaticPodsAvailable');
-  }
-  if (/node-role\.kubernetes\.io\/master\b/.test(cmd)) {
-    check('Pillar 6: CLI', id, false, 'Uses deprecated node-role.kubernetes.io/master label (use node-role.kubernetes.io/control-plane)');
-  }
-  if (/oc\s+get\s+nodes\b[^\n]*-o\s+name\b[\s\S]*oc\s+adm\s+node-logs\b/.test(cmd)) {
-    check('Pillar 6: CLI', id, false, 'Passes node/<name> from -o name into oc adm node-logs (use -o jsonpath bare node names)');
-  }
-  if (/oc\s+get\s+(?:image(?:digest|tag)mirrorset|clusterextension)\b[^\n]*\s(?:-A|--all-namespaces)\b/.test(cmd)) {
-    check('Pillar 6: CLI', id, false, 'Passes -A/--all-namespaces to cluster-scoped ImageDigestMirrorSet/ImageTagMirrorSet/ClusterExtension');
-  }
-  if (/openssl\s+s_client\b/.test(cmd) && !/-servername\b/.test(cmd)) {
-    check('Pillar 6: CLI', id, false, 'openssl s_client omits -servername SNI flag');
-  }
-  if (/(?<!['"])custom-columns=[^\s'"]*\[\*\]/.test(cmd)) {
-    check('Pillar 6: CLI', id, false, 'Unquoted [*] glob in custom-columns breaks in zsh (quote the custom-columns value)');
+  for (const err of lintShellCli(cmd)) {
+    check('Pillar 6: CLI', id, false, err);
   }
 }
 
@@ -925,20 +899,7 @@ for (const prod of portfolio.products) {
   }
 }
 
-// Permanent regression guards for defect classes fixed during the 54-entity 1-by-1 sweep
-const FORBIDDEN_CONTENT_PHRASES = [
-  { id: 'no_ibm_sel_acronym', re: /\bIBM SEL\b/, msg: 'Use full name "IBM Secure Execution for IBM Z and LinuxONE" instead of opaque "IBM SEL"' },
-  { id: 'no_trustee_coco_conflation', re: /\bTrustee Confidential Containers\b/i, msg: 'Use "OpenShift Sandboxed Containers (Confidential Containers)" paired with "Red Hat build of Trustee"' },
-  { id: 'no_agentless_rhacs_vm', re: /\bagentless RHACS VM\b/i, msg: 'RHACS 5.0 RHEL VM scanning uses the roxagent guest VM agent over vsock, not agentless scanning' },
-  { id: 'no_trusteeconfig_restrictive', re: /TrusteeConfig Permissive and Restrictive\b/, msg: 'TrusteeConfig spec.profileType enum is Permissive and Restricted (not Restrictive)' },
-  { id: 'no_lowercase_core_bpf', re: /`core-bpf`/, msg: 'RHACS Collector eBPF enum is uppercase CORE_BPF, not core-bpf' },
-  { id: 'no_built_into_built_in', re: /\bBuilt into built-in\b/i, msg: 'Garbled duplicated wording "Built into built-in"' },
-  { id: 'no_zero_breaking_upgrades', re: /\bZero Breaking Upgrades\b/i, msg: 'Banned absolute claim "Zero Breaking Upgrades"' },
-  { id: 'no_turnkey_supply_chain_proof', re: /\bturnkey software supply-chain proof\b/i, msg: 'Banned compliance overclaim "turnkey software supply-chain proof"' },
-  { id: 'no_quay_sboms', re: /\bQuay SBOMs\b/, msg: 'Red Hat Quay does not generate SBOMs (CI/RHACS generate SBOMs; RHTPA analyzes them)' },
-  { id: 'no_sama_level_3_defined', re: /Maturity Level 3 \(Defined\)/, msg: 'Official SAMA CSF Maturity Level 3 label is "Structured and formalized", not "Defined"' },
-  { id: 'no_dora_24h_from_detection', re: /24h[- ]from[- ]detection/i, msg: 'Reg. (EU) 2025/301 Art. 5 uses "24h from becoming aware", not "from detection"' },
-];
+// Permanent regression guards imported from scripts/lib/audit-guards.mjs (unit-tested in scripts/test.mjs)
 for (const cf of walkYamlFiles(CONTENT_DIR)) {
   const rel = path.relative(ROOT, cf);
   const raw = fs.readFileSync(cf, 'utf8');
@@ -973,7 +934,8 @@ for (const region of [...new Set(catalog.regulations.map((r) => r.region))]) {
       const bp = hd.compliance_blueprint ?? {};
       for (const cap of [...(bp.platform_capabilities ?? []), ...(bp.addon_capabilities ?? [])]) {
         for (const f of cap.features ?? []) {
-          if (f.product === 'openshift-ai' || f.product === 'connectivity-link') {
+          const pid = f.product_id ?? f.product;
+          if (pid === 'openshift-ai' || pid === 'connectivity-link') {
             aiFeats.push(`${hd.id}:${f.id}`);
           }
         }
@@ -988,7 +950,7 @@ for (const region of [...new Set(catalog.regulations.map((r) => r.region))]) {
   }
 }
 
-// Compliance Operator ocp4-moderate -> ocp4-high inheritance check
+// Compliance Operator ocp4-moderate -> ocp4-high inheritance & CIS 5.2.8 allowed-capabilities check
 const coRulesAll = readYaml('imported/compliance-operator/rules.yaml');
 for (const r of coRulesAll) {
   if (Array.isArray(r.profiles) && r.profiles.includes('ocp4-moderate')) {
@@ -1000,6 +962,14 @@ for (const r of coRulesAll) {
     );
   }
 }
+const dropCapRule = coRulesAll.find((r) => r.name === 'ocp4-scc-drop-container-capabilities');
+const allowCapRule = coRulesAll.find((r) => r.name === 'ocp4-scc-limit-container-allowed-capabilities');
+check(
+  'Pillar 7: Compliance Operator Rules',
+  'rule:cis_5_2_8_allowed_capabilities_mapping',
+  Boolean(allowCapRule?.controls?.['CIS-OCP']?.includes('5.2.8')) && !(dropCapRule?.controls?.['CIS-OCP'] ?? []).includes('5.2.8'),
+  'CIS-OCP 5.2.8 must map to ocp4-scc-limit-container-allowed-capabilities, not ocp4-scc-drop-container-capabilities',
+);
 
 // Releases.yaml: single status: current at index 0 & zero banned absolute "guarantees"
 for (const rf of walkYamlFiles(path.join(CONTENT_DIR, 'portfolio')).filter((f) => f.endsWith('releases.yaml'))) {

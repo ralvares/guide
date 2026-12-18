@@ -37,7 +37,7 @@ auditor_guidance:
     - Do not claim Kubernetes software controls cover physical datacenter security, local entity governance, or sector-specific approvals (CBUAE/ADHICS/DESC).
   evidence_artifacts:
     - Formal UAE IA v2.1 Statement of Applicability, risk assessment, and UAE sovereign hosting/data-residency architecture diagrams (including SIEM, backups, and KMS locations).
-    - Timestamped Compliance Operator configuration-posture reports, Red Hat Advanced Cluster Security (RHACS) and Quay vulnerability SLA reports, and immutable UAE-hosted SIEM audit logs with access-review sign-offs.
+    - Timestamped Compliance Operator configuration-posture reports, Red Hat Advanced Cluster Security (RHACS) CSV vulnerability reports and Quay Clair image-scan findings paired with customer remediation SLA-tracking records, and immutable UAE-hosted SIEM audit logs with access-review sign-offs.
     - Independent penetration test reports, disaster-recovery drill records, and documented UAE CSC / sector-regulator incident notification playbooks.
 segments:
   - fsi

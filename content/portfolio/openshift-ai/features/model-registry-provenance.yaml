@@ -1,14 +1,19 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Model Registry & ModelCar OCI packaging
 summary: >-
-  Tracks approved AI model versions, datasets, owners and OCI ModelCar artifacts so unvetted open-weight
-  models cannot silently enter production.
+  Catalogs approved AI model versions, datasets, owners, and OCI ModelCar artifact URIs so teams maintain
+  auditable model lineage alongside CI signing and cluster pull-time enforcement.
 stages:
   - source
   - at-rest
   - deploy
 maturity: ga
 since: '2.25'
+support: >-
+  Model Registry is a metadata catalog and does not automatically sign models or block unvetted pulls on its
+  own; pair it with CI cryptographic signing (such as Red Hat Trusted Artifact Signer / Sigstore) and OpenShift
+  allowedRegistries plus opt-in ClusterImagePolicy enforcement to block unsigned or unapproved ModelCar
+  artifacts.
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/
 owner: ralvares
 status: draft

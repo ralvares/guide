@@ -5,6 +5,11 @@ summary: Automatically scans every image pushed to the registry and reports stor
 stages:
   - at-rest
 maturity: ga
+support: >-
+  Clair v4 (Clair 4.9 in Red Hat Quay 5.0) scans OS packages and supported language packages in stored container
+  images at rest only — it does not provide runtime workload monitoring, Kubernetes admission blocking,
+  source-code SAST, or raw AI model weight scanning. Disconnected deployments require a separate offline
+  vulnerability-database refresh pipeline to stay current.
 docs: https://docs.redhat.com/en/documentation/red_hat_quay/
 owner: ralvares
 status: draft

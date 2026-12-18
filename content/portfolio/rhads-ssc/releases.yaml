@@ -52,7 +52,7 @@ releases:
 
   - version: "1.8"
     status: previous
-    released: "2026"
+    released: "2025"
     headline: Konflux-powered trusted software factory with Conforma policy gates and unified SBOM/signing guardrails via Red Hat Trusted Profile Analyzer (RHTPA) and Red Hat Trusted Artifact Signer (RHTAS)
     summary: >-
       Red Hat Advanced Developer Suite — Software Supply Chain (evolving Red Hat Trusted Application Pipeline

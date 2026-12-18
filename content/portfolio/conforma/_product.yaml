@@ -11,6 +11,9 @@ docs: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_
 sku:
   offerings:
     - Red Hat Advanced Developer Suite
+  notes: >-
+    Not sold as a standalone commercial SKU; packaged and entitled within Red Hat Advanced Developer Suite —
+    Software Supply Chain (standalone Conforma CLI/Tekton task images are also usable in OpenShift Pipelines).
 owner: ralvares
 status: draft
 tier: add-on-product

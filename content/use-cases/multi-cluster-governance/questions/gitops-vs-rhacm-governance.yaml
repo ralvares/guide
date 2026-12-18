@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: When is included OpenShift GitOps enough versus adding Red Hat Advanced Cluster Management (RHACM)?
 answer: >-
-  Start with the **included OpenShift GitOps Operator** (Argo CD, no extra SKU once installed and configured) when
+  Start with the **included OpenShift GitOps Operator** (Argo CD; no extra SKU, opt-in once installed and configured) when
   you manage a small number of clusters and want declarative Git-driven reconciliation of RBAC, NetworkPolicies,
   and cluster configs (basic cluster lifecycle and Hosted Control Planes are also included with OpenShift Container
   Platform at no extra cost via the **multicluster engine for Kubernetes [MCE]** operator). Layer optional **Red Hat

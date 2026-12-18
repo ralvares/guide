@@ -8,6 +8,13 @@ stages:
   - deploy
 maturity: ga
 since: '3.6'
+support: >-
+  Repository mirroring and geo-replication are GA since Quay 3.x (opt-in immutable tags via
+  FEATURE_IMMUTABLE_TAGS require Quay 3.13+). Production HA and geo-replication require an external shared
+  PostgreSQL database, shared Redis, and mutually reachable S3-compatible or cloud object storage per region
+  (not local disk or NFS), plus external load-balancer health failover. True air-gapped transfers use OpenShift
+  oc-mirror v2 (disk-to-mirror) into Quay, because Quay's built-in repository mirroring requires network
+  reachability to upstream registries.
 docs: https://docs.redhat.com/en/documentation/red_hat_quay/
 owner: ralvares
 status: draft

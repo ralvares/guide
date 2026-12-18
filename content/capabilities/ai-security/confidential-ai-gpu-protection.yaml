@@ -44,8 +44,7 @@ outcomes:
     insider or co-tenant memory scraping.
   metric: Composite CPU + GPU remote attestation verified prior to model weight
     decryption.
-  effort: Scoped to high-value AI inference clusters with supported confidential
-    GPU hardware.
+  effort: Technology Preview (pilots only, not production SLAs); scoped to high-value AI inference clusters with supported CPU TEE and NVIDIA Confidential GPU hardware plus customer-hosted Trustee.
   money: Unlocks sovereign AI adoption on shared or partner infrastructure without
     sacrificing IP privacy.
 tags:

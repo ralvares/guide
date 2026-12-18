@@ -75,7 +75,7 @@
   title: Verify digital signatures on platform patches and OS updates
   hub: supply-chain-integrity
   relation: subset
-  resolution_note: "OpenShift Cluster Version Operator verifies signed release payload images via Red Hat release signatures; disconnected mirrors must preserve signature configmaps or Sigstore attestations via oc-mirror v2."
+  resolution_note: "OpenShift verifies signed release payload images via the Cluster Version Operator and (in OpenShift 4.21+) the default openshift ClusterImagePolicy for automatic CRI-O Sigstore signature verification; disconnected mirrors must preserve signature configmaps and Sigstore signatures via oc-mirror v2."
 - key: "CNTR-OS-000760"
   title: Restrict API and OAuth token maximum lifetime
   hub: identity-and-access-control

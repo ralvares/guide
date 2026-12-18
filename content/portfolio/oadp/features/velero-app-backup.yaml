@@ -1,10 +1,18 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: OADP namespace and persistent volume backup/restore
-summary: Automates scheduled backups and restores of Kubernetes resources and persistent volumes to object storage.
+summary: >-
+  Opt-in DataProtectionApplication controller that automates scheduled backups and restores of application
+  namespaces, Kubernetes resources, and persistent volumes via CSI snapshots or Kopia to external object storage
+  (supporting versioned AWS S3 Object Lock in OADP 1.4+), separate from native etcd snapshots.
 stages:
   - platform
   - evidence
 maturity: ga
+support: >-
+  File-system and Data Mover backups use Kopia (Restic uploader is deprecated in OADP 1.5 and removed for new
+  backups in OADP 1.6, remaining restore-only for legacy backups). Bucket versioning/immutability is supported
+  for AWS S3 Object Lock in OADP 1.4+ (older object versions remain locked after backup deletion); generic
+  S3-compatible WORM, Azure container-level immutability, and GCS bucket-level immutability are not supported.
 owner: ralvares
 status: draft
 docs_ref: ocp-5.0:backup_and_restore/application_backup_and_restore/backing_up_and_restoring/backing-up-applications

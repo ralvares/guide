@@ -2,7 +2,7 @@
 
 > **Zero-Memory-Reliance Tracking Spec:** Auto-generated from live compiled repo state by `npm run audit:checklist` (`scripts/audit-matrix.mjs --write-checklist`) and enforced deterministically by `npm run audit:strict` (`scripts/audit-strict.mjs`). Never check off an item from memory — re-run `npm run audit:strict && npm run audit:checklist` after every change.
 
-- **Last synced:** `2026-12-17T16:45:20.348Z` (`schema_version: 1.0`)
+- **Last synced:** `2026-12-18T06:46:59.305Z` (`schema_version: 1.0`)
 - **Total compiled nodes:** 14 tracks · 143 Q&As · 34 OpenShift-ecosystem products · 91 capabilities · 7 frameworks (547 controls) · 13 regulations · 41 hands-on labs · 32 walkthroughs · 11 Pulse briefings · 4 CVEs · 399 flashcards · 69 glossary terms
 
 ---
@@ -36,7 +36,7 @@ Run the full deterministic verification suite after every change (this script in
 | [x] | `disa-stig-ocp` — DISA STIG for Red Hat OpenShift | V2R6 | 21 | 1 | 16 | 4 | 6 | 4 | Yes |
 | [x] | `iso-27001-2022` — ISO/IEC 27001:2022 Annex A | 2022 | 30 | 0 | 9 | 21 | 0 | 0 | Yes |
 | [x] | `nerc-cip` — NERC CIP Reliability Standards | 2026 | 13 | 0 | 4 | 9 | 9 | 3 | Yes |
-| [x] | `nist-800-53-r5` — NIST SP 800-53 Rev 5 | 5.2.0 | 183 | 0 | 41 | 142 | 15 | 6 | Yes |
+| [x] | `nist-800-53-r5` — NIST SP 800-53 Rev 5 | 5.2.0 | 183 | 0 | 41 | 142 | 16 | 6 | Yes |
 | [x] | `pci-dss-4` — PCI DSS v4.0.1 | 4.0.1 | 32 | 0 | 10 | 22 | 10 | 2 | Yes |
 
 ### Regulations (13 / 13)
@@ -94,7 +94,7 @@ Run the full deterministic verification suite after every change (this script in
 | [x] | `sandboxed-containers` (Sandboxed Containers) — OpenShift Sandboxed Containers | included-operator | 3 | 5 | 12 | 1 | 1.14 |
 | [x] | `trustee` (Trustee) — Red Hat build of Trustee | included-operator | 1 | 3 | 11 | 0 | - |
 | [x] | `gitops` (OpenShift GitOps) — Red Hat OpenShift GitOps | included-operator | 1 | 4 | 16 | 0 | - |
-| [x] | `openshift-logging` (OpenShift Logging) — Red Hat OpenShift Logging | included-operator | 1 | 4 | 13 | 0 | - |
+| [x] | `openshift-logging` (OpenShift Logging) — Red Hat OpenShift Logging | included-operator | 1 | 4 | 14 | 0 | - |
 | [x] | `openshift-pipelines` (OpenShift Pipelines) — Red Hat OpenShift Pipelines | included-operator | 1 | 2 | 4 | 0 | - |
 | [x] | `service-mesh` (Service Mesh) — Red Hat OpenShift Service Mesh | included-operator | 2 | 2 | 4 | 0 | - |
 | [x] | `openshift-virtualization` (OpenShift Virt) — Red Hat OpenShift Virtualization | included-operator | 1 | 1 | 3 | 0 | - |

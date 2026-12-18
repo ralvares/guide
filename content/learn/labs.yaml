@@ -287,15 +287,15 @@
       expect: Outputs the configured audit profile (empty = Default; or WriteRequestBodies / AllRequestBodies when customized).
     - title: Inspect recent audit entries on control-plane nodes
       why: Verify every API call records username, source IP, timestamp and HTTP status (requires `cluster-admin` to run `oc adm node-logs`).
-      command: oc adm node-logs --role=master --path=kube-apiserver/audit.log | tail -n 5
+      command: oc adm node-logs --role=control-plane --path=kube-apiserver/audit.log | tail -n 5
       expect: >-
-        Structured JSON audit events showing user, verb, resource and response code (note: `--role=master`
-        prefixes lines with `<node-name>` across multi-master nodes — use the per-node loop in
+        Structured JSON audit events showing user, verb, resource and response code (note: `--role=control-plane`
+        prefixes lines with `<node-name>` across multi-node control planes — use the per-node loop in
         `advanced-audit-logs-threat-detection` for `jq` parsing).
     - title: Forward logs to a central SIEM via OpenShift Logging
       why: Off-cluster forwarding ensures an attacker cannot erase local tracks (requires the opt-in included Red Hat OpenShift Logging Operator).
-      command: oc get clusterlogforwarder -A
-      expect: Shows active mTLS log forwarding to your SIEM (or `No resources found` if OpenShift Logging is not installed or configured yet).
+      command: oc get clusterlogforwarder -A || echo "Install the included OpenShift Logging Operator via OperatorHub first"
+      expect: Shows active mTLS log forwarding to your SIEM (or `No resources found` when OpenShift Logging is installed without a forwarder CR, or prints the install hint if the operator is not yet installed).
 - key: security-compliance-addons-layered-defense
   title: Security & Compliance Add-Ons – Building the Layered Defense
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
@@ -631,10 +631,12 @@
   goal: Verify physical network separation for OT, telco or strict banking zones.
   analogy: Giving armored trucks their own dedicated highway lane completely separate from regular commuter traffic.
   steps:
-    - title: Inspect NetworkAttachmentDefinitions or UserDefinedNetworks
-      why: Defines secondary isolated L2/L3 networks attached cleanly to workloads.
-      command: oc get network-attachment-definitions,userdefinednetworks -A
-      expect: Displays isolated VLAN/UDN definitions.
+    - title: Inspect NetworkAttachmentDefinitions, UserDefinedNetworks, and ClusterUserDefinedNetworks
+      why: Defines secondary isolated L2/L3 or Localnet/VLAN networks attached cleanly to workloads.
+      command: |
+        oc get network-attachment-definitions,userdefinednetworks -A
+        oc get clusteruserdefinednetworks
+      expect: Displays namespace-scoped Multus NetworkAttachmentDefinitions and UserDefinedNetworks alongside cluster-scoped ClusterUserDefinedNetworks (required for Localnet/VLAN underlay attachments).
     - title: Pin regulated workloads to dedicated nodes
       why: >-
         Ensures sensitive VLAN interfaces exist only on approved hardware (`node-role.kubernetes.io/regulated=`
@@ -742,7 +744,9 @@
       expect: Operator pods in `external-secrets-operator` and operand pods in `external-secrets` are `Running`.
     - title: Check SecretStore connection health
       why: Confirms authenticated connectivity to your external vault.
-      command: oc get secretstore,clustersecretstore -A
+      command: |-
+        oc get secretstore -A
+        oc get clustersecretstore
       expect: 'Status shows `Valid` and `Ready: True`.'
     - title: Verify ExternalSecret sync status
       why: Tracks automated rotation and last sync timestamp.
@@ -1009,7 +1013,9 @@
       expect: Displays active IPsec mode (or empty if opt-in OVN-Kubernetes IPsec has not been enabled on this cluster).
     - title: Show 3-tier AdminNetworkPolicy + NetworkPolicy enforcement
       why: Demonstrates non-bypassable security guardrails with developer self-service.
-      command: oc get adminnetworkpolicy,networkpolicy -A
+      command: |-
+        oc get adminnetworkpolicy
+        oc get networkpolicy -A
       expect: Clear separation between admin guardrails and app rules.
     - title: Open Network Observability Operator (NetObserv) in the OpenShift Console
       why: >-
@@ -1457,11 +1463,13 @@
     to get locked out at the lobby turnstile.
   steps:
     - title: Verify the cert-manager Operator and existing issuers
-      why: The included cert-manager Operator runs in `cert-manager` and connects workloads to ACME, Vault, or enterprise PKI issuers.
+      why: The included cert-manager Operator runs in `cert-manager-operator`, deploys its controller/webhook/cainjector operands in `cert-manager`, and connects workloads to ACME, Vault, or enterprise PKI issuers.
       command: |-
+        oc get pods -n cert-manager-operator
         oc get pods -n cert-manager
-        oc get clusterissuers,issuers -A || true
-      expect: Running cert-manager controller/webhook pods and any configured ClusterIssuer or Issuer resources.
+        oc get clusterissuers || true
+        oc get issuers -A || true
+      expect: Running cert-manager operator pod in `cert-manager-operator`, controller/webhook/cainjector operand pods in `cert-manager`, and any configured ClusterIssuer or Issuer resources.
     - title: Issue a test self-signed Issuer and Certificate in a disposable namespace
       why: Declarative `Certificate` CRs keep TLS keys in Kubernetes Secrets and rotate them automatically before expiry.
       command: |-

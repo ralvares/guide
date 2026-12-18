@@ -31,7 +31,9 @@ steps:
       Next, inspect tenant-isolated User-Defined Networks / Multus VLAN attachments and dedicated worker node pools
       that pin regulated workloads to isolated compute hardware.
     do: |
-      oc get userdefinednetworks,clusteruserdefinednetworks,network-attachment-definitions -A || true
+      oc get userdefinednetworks -A || true
+      oc get clusteruserdefinednetworks || true
+      oc get network-attachment-definitions -A || true
       oc get machineconfigpool
     show: Isolated L2/L3 tenant network definitions (UDN/Multus) and dedicated MachineConfigPools separating regulated worker nodes (note that hard audit-scope boundaries such as PCI CDE still require Hosted Control Planes or dedicated clusters because shared clusters share etcd and control-plane components).
     expect: Tenant network definitions (where configured) and MachineConfigPools separating worker node roles.

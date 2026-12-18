@@ -10,9 +10,10 @@ stages:
 maturity: ga
 since: '4.18'
 support: >-
-  Core OpenShift Virtualization VM isolation has been GA since OpenShift 4.x, while User-Defined
-  Networks (UserDefinedNetwork and ClusterUserDefinedNetwork) reached GA in OpenShift 4.18
-  (Localnet topology GA in 4.19).
+  Core OpenShift Virtualization VM isolation has been GA since OpenShift 4.x, while User-Defined Networks
+  (UserDefinedNetwork and ClusterUserDefinedNetwork) reached GA in OpenShift 4.18, and
+  ClusterUserDefinedNetwork Localnet topology (Secondary role only; unsupported on namespace-scoped
+  UserDefinedNetwork) reached GA in OpenShift 4.19.
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/install-virt_planning_bare_metal_cluster_for_ocp_virt_prepare_to_install_on_bare_metal
 owner: ralvares
 status: draft

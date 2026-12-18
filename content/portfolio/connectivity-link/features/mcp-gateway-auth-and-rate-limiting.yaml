@@ -10,10 +10,13 @@ stages:
 maturity: ga
 since: "1.5"
 support: >-
-  MCP gateway 1.0 reached GA in Red Hat Connectivity Link 1.5 with NeMo Guardrails tool-call inspection,
-  blocking, and masking, audit trails, and OAuth 2.0 client credentials in 1.5.1. OpenShift AI
-  spec.gateway and AI Hub MCP Catalog integration remains Technology Preview, and the OpenShift web
-  console UI is Developer Preview.
+  Separate add-on subscription (not included in base OpenShift) requiring a Kubernetes Gateway API / Istio
+  (OpenShift Service Mesh) Envoy data-plane provider alongside bundled Kuadrant Authorino (auth) and Limitador
+  (rate-limiting) controllers. MCP gateway 1.0 reached GA in Red Hat Connectivity Link 1.5 with NeMo Guardrails
+  tool-call inspection, blocking, and masking, audit trails, and OAuth 2.0 client credentials in 1.5.1 (monitor
+  MissingDependency policy status conditions to prevent fail-open gaps). Egress Gateway management and OpenShift
+  AI spec.gateway / AI Hub MCP Catalog integration remain Technology Preview, and the OpenShift web console UI is
+  Developer Preview.
 docs: https://docs.redhat.com/en/documentation/red_hat_connectivity_link/
 owner: ralvares
 status: draft

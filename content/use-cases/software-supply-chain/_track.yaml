@@ -58,8 +58,10 @@ story:
     (RHTPA) for SBOM and VEX tracking, Red Hat Hardened Images for ultra-lean
     bases (subject to catalog coverage), Red Hat Lightwell for pinned library
     backports, Red Hat Advanced Developer Suite — Software Supply Chain
-    (RHADS-SSC) for hermetic builds and Renovate PRs, and Red Hat Developer Hub
-    for golden templates.
+    (RHADS-SSC 1.9, not supported in air-gapped or OpenShift FIPS environments)
+    for hermetic builds (paired with third-party open-source Mend Renovate
+    presets for automated dependency PRs — verify downstream MintMaker/Renovate
+    support with Red Hat), and Red Hat Developer Hub for golden templates.
 discovery:
   - ask: Today, what physically stops someone from deploying an unsigned container
       image pulled straight from a random public internet registry?

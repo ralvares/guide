@@ -32,7 +32,7 @@ auditor_guidance:
     - Do not claim OpenShift technical features satisfy NCA governance, Saudization/staffing rules, physical security, or formal Haseen compliance attestation.
   evidence_artifacts:
     - Signed NCA ECC-2:2024 (and CCC/CSCC where applicable) compliance matrix, Haseen submission records, and in-Kingdom hosting/data-residency diagrams (including disconnected Quay, SIEM, and HSM).
-    - Timestamped Compliance Operator configuration-posture reports, Red Hat Advanced Cluster Security (RHACS) and Quay periodic vulnerability assessment reports, independent penetration test closures, and approved cryptographic/TLS configuration exports.
+    - Timestamped Compliance Operator configuration-posture reports, Red Hat Advanced Cluster Security (RHACS) CSV vulnerability reports and Quay Clair image-scan findings paired with customer periodic vulnerability-assessment tracking records, independent penetration test closures, and approved cryptographic/TLS configuration exports.
     - Immutable in-Kingdom SIEM logs, signed privileged-access recertification records, and dated OpenShift API for Data Protection (OADP) and OpenShift GitOps backup restoration and incident-response drill reports.
 segments:
   - public-sector

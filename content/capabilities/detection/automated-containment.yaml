@@ -1,17 +1,18 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Automated runtime containment
 concept: >-
-  Asynchronously terminate compromised pods or scale deployments to zero when high-confidence runtime policies
-  trigger, paired with separate patching or admission workflows to prevent repeated exploitation.
+  Asynchronously terminate compromised pods when high-confidence runtime policies trigger, paired with separate
+  patching, manual or SOAR deployment scale-down, or deploy-stage admission workflows to prevent repeated
+  exploitation.
 features:
   - rhacs/runtime-policies
 hubs:
   - hub: runtime-threat-detection
     coverage: partial
     coverage_note: >-
-      Covered: automated pod termination or deployment scaling on high-confidence runtime policy violations.
-      Still needed: broad runtime behavioral detection, host integrity monitoring, vulnerability patching to
-      prevent RCE recurrence, and SOC incident response playbooks.
+      Covered: automated asynchronous pod termination on high-confidence runtime process policy violations.
+      Still needed: broad runtime behavioral detection, host integrity monitoring, vulnerability patching or
+      manual/SOAR deployment scale-down to prevent RCE recurrence, and SOC incident response playbooks.
 outcomes:
   risk: >-
     Contains active container intrusions automatically in seconds while Kubernetes replaces the pod cleanly,
@@ -41,6 +42,7 @@ solution_layers:
     Built-in OpenShift restricted-v2 non-root SCCs, opt-in readOnlyRootFilesystem containers, and configured
     default-deny NetworkPolicies contain runtime blast radius natively before adding automated pod termination.
   products: >-
-    Red Hat Advanced Cluster Security (RHACS) runtime policies detect anomalous process execution and can alert or perform asynchronous
-    detect-and-terminate (kill pod or scale deployment to zero; network quarantine is applied separately via
-    GitOps/SOAR NetworkPolicies), paired with admission/patch workflows to stop RCE recurrence.
+    Red Hat Advanced Cluster Security (RHACS) runtime policies detect anomalous process execution and can alert
+    or perform asynchronous detect-and-terminate (kill pod on runtime violations; scale-to-zero is a
+    deploy-stage action, and network quarantine or scale-down on runtime incidents is applied separately via
+    GitOps/SOAR), paired with admission/patch workflows to stop RCE recurrence.

@@ -5,14 +5,16 @@ releases:
   - version: "5.0"
     status: current
     released: "2026"
-    headline: "Kubernetes 1.36 & CRI-O 1.36 baseline, zero-trust & PQC confidential computing readiness, mandatory shift from runc to crun, and OLM v1 declarative ClusterExtension GA."
+    headline: "Kubernetes 1.36 & CRI-O 1.36 baseline, zero-trust, hybrid PQC TLS 1.3 (non-FIPS) & confidential computing readiness, mandatory shift from runc to crun, and OLM v1 declarative ClusterExtension GA."
     summary: >
       Red Hat OpenShift Container Platform 5.0 establishes the next-generation enterprise Kubernetes
-      baseline (Kubernetes 1.36 and CRI-O 1.36) with stronger zero-trust defaults, post-quantum
-      readiness for confidential computing, and OLM v1 GA for declarative ClusterExtension management
-      (governed via RBAC and ValidatingAdmissionPolicies). Platform teams planning upgrades must
-      verify clusters have transitioned from legacy runc to crun and migrated away from deprecated
-      SQLite operator catalogs and DeploymentConfigs.
+      baseline (Kubernetes 1.36 and CRI-O 1.36) with stronger zero-trust defaults, hybrid post-quantum
+      TLS 1.3 key exchange (non-FIPS), confidential computing readiness, and OLM v1 GA for declarative
+      ClusterExtension management (governed via RBAC and ValidatingAdmissionPolicies). Platform teams
+      planning upgrades must switch any clusters still using legacy runc to crun so RHCOS node updates
+      are not blocked, and separately plan migrations off already-deprecated SQLite operator catalogs
+      (deprecated since 4.11) and DeploymentConfigs (deprecated since 4.14, which remain supported for
+      backward compatibility and do not block 5.0 upgrades).
     highlights:
       - title: "Kubernetes 1.36 & CRI-O 1.36 Security Baseline"
         kind: new
@@ -24,7 +26,7 @@ releases:
           Gives customers built-in API guardrails and hardened container execution with zero extra
           add-on licenses required.
         source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/whats_new-rn_ocp_about_this_release
-      - title: "Zero-Trust Controls & Post-Quantum Confidential Computing Readiness"
+      - title: "Zero-Trust Controls, Hybrid PQC TLS 1.3 & Confidential Computing Readiness"
         kind: security
         what_changed: >
           Expands zero-trust identity isolation controls and carries forward default hybrid
@@ -143,52 +145,68 @@ releases:
   - version: "4.21"
     status: previous
     released: "2026"
-    headline: "Kubernetes 1.34 & CRI-O 1.34 standard-support release stepping between 4.20 EUS and 4.22."
+    headline: "Kubernetes 1.34 & CRI-O 1.34 standard-support release with default openshift ClusterImagePolicy Sigstore verification, disconnected pre-upgrade signature checks, and Bare Metal Operator read-only root filesystems."
     summary: >
       OpenShift 4.21 is the odd-numbered standard-support release (Kubernetes 1.34 and CRI-O 1.34)
-      bridging the 4.20 Extended Update Support baseline and OpenShift 4.22, continuing iterative
-      hardening across core platform operators, container runtime defaults, and image signature
-      verification workflows.
+      bridging the 4.20 Extended Update Support baseline and OpenShift 4.22, activating the default
+      openshift ClusterImagePolicy for automatic CRI-O Sigstore verification of release payloads
+      (with disconnected pre-upgrade AdminAckRequired checks when mirrored signatures are absent) and
+      hardening the Bare Metal Operator with readOnlyRootFilesystem enabled by default.
     highlights:
-      - title: "Kubernetes 1.34 & CRI-O 1.34 Platform Security Updates"
-        kind: enhanced
+      - title: "Default openshift ClusterImagePolicy & Disconnected Sigstore Pre-Upgrade Verification"
+        kind: security
         what_changed: >
-          Advances the cluster control plane and node runtime to Kubernetes 1.34 and CRI-O 1.34,
-          carrying forward native `ClusterImagePolicy` image signature verification, tightened
-          platform operator permissions, and Red Hat Enterprise Linux CoreOS (RHCOS) security maintenance updates.
+          Activated the default openshift ClusterImagePolicy so CRI-O verifies Sigstore cryptographic
+          signatures on OpenShift release payloads automatically, and added pre-upgrade
+          AdminAckRequired checks for disconnected clusters to confirm required signatures are
+          mirrored before upgrading from 4.20 to 4.21.
         why_it_matters: >
-          Gives teams tracking current minor releases continuous Kubernetes CVE remediation and an
-          incremental upgrade path from 4.20 EUS toward 4.22 and 5.0.
+          Enforces continuous node-level release signature verification and prevents air-gapped
+          defense, banking, and telco clusters from hitting broken signature trust chains
+          mid-maintenance window.
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/whats_new-rn_ocp_about_this_release
+      - title: "Bare Metal Operator Read-Only Root Filesystem Default"
+        kind: security
+        what_changed: >
+          Enabled readOnlyRootFilesystem by default on the Bare Metal Operator alongside Kubernetes
+          1.34 and CRI-O 1.34 security updates so bare-metal infrastructure control pods cannot have
+          binaries modified at runtime.
+        why_it_matters: >
+          Reinforces immutable-infrastructure posture on sovereign on-premises bare-metal clusters
+          while advancing Kubernetes CVE remediation between 4.20 EUS and 4.22.
         source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/whats_new-rn_ocp_about_this_release
     release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/whats_new-rn_ocp_about_this_release
 
   - version: "4.20"
     status: eus
     released: "2025"
-    headline: "24-month EUS baseline with Bare Metal Operator read-only root filesystems by default and disconnected Sigstore pre-upgrade checks."
+    headline: "24-month EUS baseline on Kubernetes 1.33 / CRI-O 1.33 with native ClusterImagePolicy GA, User Namespaces, and OCI Image Volume Source GA."
     summary: >
       OpenShift 4.20 is the even-numbered Extended Update Support (EUS) release providing a 24-month
-      lifecycle baseline on Kubernetes 1.33, delivering hardened Bare Metal Operator defaults
-      (`readOnlyRootFilesystem: true`), native `ClusterImagePolicy` GA, and proactive Sigstore
-      signature checks for air-gapped / disconnected mirror registries before upgrades run.
+      lifecycle baseline on Kubernetes 1.33 and CRI-O 1.33, delivering native ClusterImagePolicy /
+      ImagePolicy (config.openshift.io/v1) GA for opt-in CRI-O image signature verification, Go 1.24
+      control-plane hybrid PQC foundations (X25519MLKEM768), bolstered container User Namespaces
+      isolation, and OCI Image Volume Source GA.
     highlights:
-      - title: "Disconnected Sigstore Signature Pre-Upgrade Verification"
+      - title: "Native ClusterImagePolicy & ImagePolicy GA (config.openshift.io/v1)"
         kind: security
         what_changed: >
-          Added pre-upgrade checks and warnings for disconnected clusters to verify that required
-          Sigstore cryptographic signatures exist on internal OCI mirror registries before starting
-          an upgrade.
+          Graduated ClusterImagePolicy and ImagePolicy (config.openshift.io/v1) to General
+          Availability so administrators can enforce opt-in CRI-O Sigstore and public-key image
+          signature verification directly on worker nodes for application registry scopes with zero
+          extra add-on subscriptions.
         why_it_matters: >
-          Prevents air-gapped European defense, banking, and telco clusters from hitting broken
-          signature trust chains mid-maintenance window.
+          Gives regulated environments native, zero-add-on pull-time signature enforcement for
+          application container images and ModelCar artifacts on a 24-month EUS baseline.
         source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/release_notes/index
-      - title: "Bare Metal Operator Read-Only Root Filesystem Default"
+      - title: "Kubernetes 1.33 / CRI-O 1.33 Baseline, User Namespaces & Control-Plane PQC Foundations"
         kind: security
         what_changed: >
-          Enabled `readOnlyRootFilesystem` by default on the Bare Metal Operator so infrastructure
-          control pods cannot have binaries modified at runtime.
+          Shipped Kubernetes 1.33 and CRI-O 1.33 with expanded container User Namespaces isolation,
+          OCI Image Volume Source GA, and Go 1.24 control-plane hybrid post-quantum TLS 1.3
+          foundations (X25519MLKEM768 on non-FIPS clusters).
         why_it_matters: >
-          Reinforces immutable-infrastructure posture even on sovereign on-premises bare-metal
-          clusters.
+          Strengthens kernel-level multi-tenant container isolation and establishes the 24-month EUS
+          upgrade stepping stone toward OpenShift 4.22 and 5.0.
         source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/release_notes/index
     release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/release_notes/index

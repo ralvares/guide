@@ -1,13 +1,19 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: ClusterLogForwarder to sovereign SIEMs
 summary: >-
-  Routes API audit, security and application logs via mTLS to local SIEMs and in-country tamper-resistant
+  Opt-in Vector-based ClusterLogForwarder pipeline (configured with collector RBAC and TLS/mTLS) that routes
+  official audit, infrastructure, and application log inputs off-cluster to external in-country WORM SIEMs and
   archives without streaming regulated logs to external SaaS.
 stages:
   - platform
   - evidence
 maturity: ga
-since: '5.0'
+since: '6.0'
+support: >-
+  ClusterLogForwarder existed in Logging 5.x (with Vector GA in 5.5), while Logging 6.0+ uses the
+  observability.openshift.io/v1 ClusterLogForwarder API with Vector only (Fluentd and ClusterLogging removed)
+  and explicit collector ServiceAccount RBAC (collect-audit-logs, collect-infrastructure-logs,
+  collect-application-logs).
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_logging/
 owner: ralvares
 status: draft

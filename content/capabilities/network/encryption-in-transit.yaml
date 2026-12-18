@@ -19,8 +19,7 @@ hubs:
       mTLS). Still needed: firewall rules deciding which pods are allowed to
       talk (NetworkPolicies / AdminNetworkPolicies)."
 outcomes:
-  risk: Protects east-west and north-south data in transit against sniffing and
-    spoofing.
+  risk: Protects east-west cluster data in transit (inter-node overlay and service-to-service flows) against sniffing and spoofing.
   metric: Percentage of service-to-service and node-to-node flows encrypted and
     verified.
   effort: Cluster-wide IPsec and declarative Service Mesh mTLS policies.

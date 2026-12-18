@@ -12,7 +12,8 @@ solution_layers:
     deployments with application owners on a defined remediation cadence.
   products: >-
     Red Hat Advanced Cluster Security (RHACS) continuously evaluates running deployments, images, and cluster
-    configurations against built-in and custom compliance policies and exports PDF/CSV audit evidence.
+    configurations against built-in and custom security policies and exports CSV compliance and violation
+    evidence (via OpenShift Compliance Operator integration and RHACS APIs/notifiers).
 hubs:
   - hub: platform-compliance
     coverage: partial
@@ -23,7 +24,7 @@ hubs:
 outcomes:
   risk: Catches non-compliant application deployments continuously instead of discovering drift during annual audits.
   metric: Percentage of production workloads passing mapped compliance standards with exportable evidence.
-  effort: Built-in Red Hat Advanced Cluster Security (RHACS) compliance dashboards and scheduled evidence exports once deployed.
+  effort: Out-of-the-box security policy views and scheduled or on-demand CSV compliance evidence exports in optional Red Hat Advanced Cluster Security (RHACS) once deployed.
   money: Cuts manual spreadsheet collection across application teams during recurring audits.
 owner: ralvares
 status: draft

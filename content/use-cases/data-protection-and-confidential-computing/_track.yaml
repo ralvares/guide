@@ -119,9 +119,10 @@ objections:
       Selective protection is the key: only enable Confidential Containers
       (via included OpenShift Sandboxed Containers + Red Hat build of Trustee)
       on the specific sensitive pods that truly need in-memory isolation. It
-      requires supported Intel TDX or AMD SEV-SNP CPUs (confirm your target
-      cloud or bare-metal TEE support matrix), hosting Trustee on a separate
-      customer-controlled trusted/sovereign cluster paired with your HSM, and
+      requires supported hardware TEEs — Intel TDX, AMD SEV-SNP, or IBM Secure
+      Execution for IBM Z and LinuxONE (confirm your target cloud or bare-metal
+      TEE support matrix) — hosting Trustee on a separate customer-controlled
+      trusted/sovereign cluster paired with your HSM, and
       carries performance and encrypted-storage trade-offs (for Confidential
       GPUs in optional OpenShift AI — Technology Preview — see the AI & Model
       Security track).

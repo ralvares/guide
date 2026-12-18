@@ -12,17 +12,20 @@ audiences:
   - ciso
 minutes: 5
 environment:
-  needs: OpenShift 4.22+ / 5.0 cluster with local Quay mirror and Red Hat Advanced Cluster Security (RHACS)
+  needs: OpenShift 4.22+ / 5.0 cluster with local Quay mirror, Red Hat Advanced Cluster Security (RHACS), and optional private Red Hat Trusted Artifact Signer (RHTAS)
 proof: >-
-  Proves the cluster pulls images strictly from the in-jurisdiction registry with zero unapproved public pulls
-  and external telemetry disabled.
+  Proves the cluster pulls images strictly from the in-jurisdiction registry with zero unapproved public pulls,
+  external telemetry disabled, offline security scanning active, and private in-enclave RHTAS signing ready.
 steps:
   - say: >-
       First, let us check that the cluster is locked to our approved local mirror rather than pulling from
       public internet registries.
-    do: oc get image.config.openshift.io/cluster -o jsonpath='{.spec.registrySources}'; echo ""
-    show: Any pod attempting to pull directly from public Docker Hub or external registries is blocked at the platform level.
-    expect: JSON showing allowedRegistries restricted to the local sovereign Quay hostname only.
+    do: |
+      oc get image.config.openshift.io/cluster -o jsonpath='{.spec.registrySources}'; echo ""
+      oc get imagedigestmirrorset || true
+      oc get operatorhub cluster -o jsonpath='{.spec.disableAllDefaultSources}'; echo ""
+    show: Any pod attempting to pull directly from public registries is blocked, while oc-mirror v2 ImageDigestMirrorSet rules redirect release and operator images to the local mirror and default online OperatorHub catalogs are disabled.
+    expect: JSON showing allowedRegistries restricted to the local sovereign Quay hostname, active ImageDigestMirrorSet mirror entries, and OperatorHub disableAllDefaultSources set to true.
   - say: >-
       Second, let us verify that external telemetry is disabled and API audit logs forward only to our local
       SIEM.
@@ -37,13 +40,19 @@ steps:
       # RHACS Central UI: Platform Configuration → System Health → Vulnerability Definitions
     show: Full vulnerability and runtime policy enforcement works with zero outbound internet connectivity.
     expect: Central CR reports Offline connectivity policy, and RHACS System Health displays the timestamp of the latest locally imported Scanner vulnerability definitions bundle.
+  - say: Fourth, confirm private Red Hat Trusted Artifact Signer (RHTAS) runs Fulcio, Rekor, Timestamp Authority, and TUF inside the enclave with zero calls to public Sigstore.
+    do: oc get securesign -A
+    show: Private Fulcio CA, Rekor transparency log, TSA, and TUF endpoints resolve strictly to internal enclave hostnames.
+    expect: Securesign CR reports Ready across Fulcio, Rekor, TSA, and TUF components with internal enclave URLs.
 if_it_fails:
   - "registrySources is empty on a connected lab cluster: walk through the Image cluster config YAML to show how allowedRegistries locks pulls to the local mirror."
   - "ClusterLogForwarder not found: verify the Red Hat OpenShift Logging Operator is installed and configured."
   - "Central connectivityPolicy is Online or blank on a connected lab cluster: explain that RHACS offline mode is configured at installation via spec.egress.connectivityPolicy set to Offline on the Central CR."
-evidence: Image registrySources configuration, Insights Disabled condition, ClusterLogForwarder outputs, and RHACS Central Offline connectivity policy plus System Health vulnerability bundle timestamp.
+  - "No Securesign resource found: verify the optional Red Hat Trusted Artifact Signer (RHTAS) Operator and Securesign CR are deployed inside the enclave."
+evidence: Image registrySources configuration, ImageDigestMirrorSet mappings, OperatorHub disableAllDefaultSources status, Insights Disabled condition, ClusterLogForwarder outputs, RHACS Central Offline connectivity policy plus System Health vulnerability bundle timestamp, and private RHTAS Securesign status.
 sources:
   - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/install-installation_about_restricted_networks_install_on_bare_metal_in_a_disconnected_environment_upi
   - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/configure-enable_offline_mode_for_air_gapped_deployments
+  - https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/
 owner: ralvares
 status: draft

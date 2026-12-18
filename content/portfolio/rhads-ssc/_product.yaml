@@ -3,14 +3,13 @@ name: Red Hat Advanced Developer Suite — Software Supply Chain (Konflux)
 short: RHADS-SSC
 summary: >-
   Enterprise OpenShift software factory powered downstream by Konflux (evolving Red Hat Trusted Application
-  Pipeline 1.6+), delivering hermetic SLSA Level 3 builds, automated SBOMs, cryptographic signing, Conforma
-  policy gates, and Renovate dependency automation.
+  Pipeline 1.6+), delivering hermetic SLSA Level 3 builds, automated SBOMs, cryptographic signing, and Conforma
+  policy gates, with optional third-party Mend Renovate CI/CD dependency-update integration.
 upstream:
   - Konflux
   - Tekton
   - Sigstore
   - Conforma
-  - Renovate
 docs: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/
 sku:
   offerings:

@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schemas/gap.schema.json
 name: Immutable or air-gapped backup storage target
 statement: Immutable object-lock or air-gapped backup storage is provided by the backup storage target rather than OpenShift API for Data Protection (OADP) itself.
-mitigation: Configure OpenShift API for Data Protection (OADP) to write backups to Write-Once-Read-Many (WORM) / Object-Lock enabled storage with separate credentials.
+mitigation: Configure OpenShift API for Data Protection (OADP) with separate credentials to write backups (via CSI snapshots or Kopia) to versioned AWS S3 Object Lock storage (OADP 1.4+; generic S3-compatible WORM, Azure container-level, and GCS bucket-level immutability are not supported by OADP — use enterprise backup partners or off-site replication where non-AWS WORM is required).
 who_does_it: Enterprise storage or backup vendor.
 owner: ralvares
 status: draft

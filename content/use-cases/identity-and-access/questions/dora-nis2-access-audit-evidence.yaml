@@ -7,8 +7,8 @@ answer: >-
   SIEM via the opt-in included OpenShift Logging Operator) and the included
   Compliance Operator (once configured with a cluster-admin allow-list) checks
   privileged role bindings automatically, while optional Red Hat Advanced
-  Cluster Security (RHACS) adds exportable cross-cluster RBAC reviews and
-  real-time secret/exec alerts. Quarterly human review sign-off and HR
+  Cluster Security (RHACS) adds cross-cluster RBAC visibility (inspectable in
+  the console and queryable via Central API) and real-time secret/exec alerts. Quarterly human review sign-off and HR
   offboarding stay with your organization's governance process.
 capabilities:
   - privilege-review
@@ -34,6 +34,6 @@ audiences:
     Art. 21(2)(i), ISO 27001 A.5.15 / A.8.2, and PCI DSS 4.0.1 Req. 7–8 — lead
     with built-in OpenShift API audit logs shipped via opt-in included OpenShift
     Logging and included Compliance Operator scan evidence, with optional Red Hat Advanced Cluster Security
-    (RHACS) adding exportable cross-cluster RBAC reports.
+    (RHACS) adding cross-cluster RBAC visibility (via console and Central API) and real-time secret/exec alerts.
 owner: ralvares
 status: draft

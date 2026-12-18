@@ -3,11 +3,12 @@ name: Red Hat OpenShift Logging
 short: OpenShift Logging
 tier: included-operator
 summary: >-
-  Collects, filters and forwards OpenShift API audit, infrastructure and application logs reliably to
-  in-jurisdiction SIEMs and local log stores.
+  Opt-in included operator using Vector-based ClusterLogForwarder pipelines to collect, filter, and forward
+  OpenShift API audit, infrastructure, and application logs over TLS/mTLS to external in-jurisdiction WORM SIEMs
+  (optional in-cluster log storage requires the separate Loki Operator / LokiStack and is not tamper-proof to a
+  cluster-admin).
 upstream:
   - Vector
-  - Loki
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_logging/
 vex_match:
   - "cpe:/a:redhat:logging:"

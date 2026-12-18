@@ -1,8 +1,8 @@
 # source: https://github.com/ComplianceAsCode/content
 # source_version: Compliance Operator (OCP 4.20-5.0)
-# imported: 2026-12-17
+# imported: 2026-12-18
 # license: BSD-3-Clause (ComplianceAsCode)
-# checksum: sha256:e21302e3b42fa4e2019a1b2f9b484b80bb712cc72700d8d5477a294b6d886130
+# checksum: sha256:94c144ef41dbf0a077f6dedd9658e28b37843dd4c1520228b70f3f0ff0059f38
 - name: ocp4-api-server-api-priority-gate-enabled
   title: Enable API priority and fairness gate on the API server
   severity: medium
@@ -115,12 +115,30 @@
   controls:
     CIS-OCP:
       - "5.2.7"
-      - "5.2.8"
       - "5.2.9"
     NIST-800-53:
       - CM-6
   instructions: Review custom SCCs and RBAC bindings using oc get scc and verify workloads use restricted-v2 to drop
     unnecessary Linux capabilities.
+- name: ocp4-scc-limit-container-allowed-capabilities
+  title: Ensure containers do not add unnecessary Linux capabilities
+  severity: high
+  description: Verifies Security Context Constraints restrict added Linux capabilities (allowedCapabilities and
+    defaultAddCapabilities) for standard workloads.
+  rationale: Prevents containers from gaining elevated Linux kernel capabilities that expand container breakout blast radius.
+  manual: true
+  remediation: false
+  profiles:
+    - ocp4-cis
+    - ocp4-moderate
+    - ocp4-high
+  controls:
+    CIS-OCP:
+      - "5.2.8"
+    NIST-800-53:
+      - CM-6
+  instructions: Review custom SCC allowedCapabilities and defaultAddCapabilities via oc get scc and verify workloads use
+    restricted-v2 (allowing only NET_BIND_SERVICE when explicitly requested).
 - name: ocp4-scc-limit-privileged-containers
   title: Ensure privileged containers are limited via Security Context Constraints
   severity: high

@@ -33,8 +33,9 @@ they_will_ask:
       Built-in OpenShift writes Kubernetes API audit logs locally (and included OpenShift Logging forwards them to
       your SIEM via ClusterLogForwarder), while optional Red Hat Advanced Cluster Security (RHACS) monitors container
       runtime activity against locked process baselines and behavioral policies. When an unexpected process or
-      privilege-escalation pattern appears, optional RHACS alerts immediately and can trigger asynchronous
-      enforcement (killing the pod or scaling the deployment to zero, not synchronous kernel syscall blocking).
+      privilege-escalation pattern appears, optional RHACS alerts immediately and can trigger asynchronous runtime
+      enforcement (Kill Pod — scale-to-zero is a separate deploy-stage action, and RHACS does not perform
+      synchronous kernel syscall blocking).
 answer_with:
   questions:
     - platform-hardening/stop-containers-running-as-root

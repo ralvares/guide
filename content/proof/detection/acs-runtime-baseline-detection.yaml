@@ -25,9 +25,9 @@ steps:
     show: RHACS detects both the Kubernetes exec event and the unexpected shell process.
     expect: Runtime violation appears within seconds with process arguments and ancestor tree.
   - say: Show the full forensic timeline and inspect the policy's asynchronous runtime Enforcement action ready for the SOC.
-    do: RHACS console -> Violations -> click the new violation -> Process details -> open linked Policy -> Policy Behavior -> Enforcement (Kill Pod / Scale Deployment to Zero)
-    show: User attribution, pod, container image, command line, parent process, and the policy's asynchronous runtime enforcement action (Kill Pod or Scale Deployment to Zero).
-    expect: Actionable alert ready to forward to Splunk/SOAR, plus visible runtime enforcement settings showing how RHACS asynchronously terminates offending pods or scales deployments to zero.
+    do: "RHACS console -> Violations -> click the new violation -> Process details -> open linked Policy -> Policy Behavior -> Enforcement (Runtime: Kill Pod)"
+    show: User attribution, pod, container image, command line, parent process, and the policy's asynchronous runtime enforcement action (Kill Pod).
+    expect: Actionable alert ready to forward to Splunk/SOAR, plus visible runtime enforcement settings showing how RHACS asynchronously terminates offending pods (scale-to-zero is a separate deploy-stage action).
   - say: Correlate the runtime violation with Kubernetes API audit logs, opt-in OpenShift Logging SIEM forwarding, Network Observability flows, and RHACS SIEM notifier integrations for a complete forensic investigation trail.
     do: |
       for node in $(oc get nodes -l node-role.kubernetes.io/control-plane -o jsonpath='{.items[*].metadata.name}'); do
@@ -40,7 +40,7 @@ steps:
 proof: Unexpected shells, miners or privilege escalations inside containers trigger immediate, high-fidelity runtime
   alerts correlated with API audit logs, network flows, and SIEM forwarding with optional asynchronous containment.
 if_it_fails:
-  - "No runtime violation appears after oc exec: confirm Collector eBPF/core-bpf runtime collection is healthy on the node and the process baseline is set to Locked."
+  - "No runtime violation appears after oc exec: confirm Collector eBPF/CORE_BPF runtime collection is healthy on the node and the process baseline is set to Locked."
   - "Deployment missing: create a quick sample web deployment (oc create deployment sample-app --image=registry.access.redhat.com/ubi9/httpd-24 -n \"<demo-ns>\") before locking its baseline."
   - "ClusterLogForwarder or FlowCollector not found: explain that OpenShift Logging and Network Observability are opt-in included operators installed via OperatorHub."
 cleanup:

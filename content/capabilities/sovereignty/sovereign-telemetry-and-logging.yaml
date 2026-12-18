@@ -25,9 +25,9 @@ hubs:
     coverage: partial
     coverage_note: >-
       Covered: disabling external OpenShift Insights/Telemetry, constraining outbound egress, and forwarding
-      structured Kubernetes API audit logs via opt-in OpenShift Logging to immutable in-jurisdiction SIEM
-      storage. Still needed: air-gapped registry mirroring, customer-held HSM/HYOK keys, local SSO/backup
-      targets, and legal jurisdiction governance.
+      structured Kubernetes API audit logs via opt-in OpenShift Logging to an in-jurisdiction SIEM. Still needed:
+      immutable WORM SIEM storage/retention, air-gapped registry mirroring, customer-held HSM/HYOK keys, local
+      SSO/backup targets, and legal jurisdiction governance.
   - hub: audit-and-logging
     coverage: partial
     coverage_note: >-

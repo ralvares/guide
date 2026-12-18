@@ -26,8 +26,9 @@ they_will_ask:
   - ask: "How does Mend Renovate fit alongside Red Hat Dependency Analytics (RHDA) and Konflux-powered pipelines on OpenShift?"
     answer: >-
       They work modularly across the build lifecycle: optional Red Hat Dependency Analytics (RHDA) flags vulnerable
-      packages in the developer's IDE before commit, while open-source Mend Renovate (third-party) or MintMaker
-      automatically opens pull requests when Lightwell backports or base image updates land. Those pull requests flow
+      packages in the developer's IDE before commit, while open-source Mend Renovate (third-party; note MintMaker
+      is an upstream Konflux service, not a verified GA downstream RHADS-SSC component) automatically opens pull
+      requests when Lightwell backports or base image updates land. Those pull requests flow
       through included OpenShift Pipelines or optional Konflux-powered Red Hat Advanced Developer Suite - Software
       Supply Chain (RHADS-SSC 1.9, noting honestly that RHADS-SSC 1.9 does not support air-gapped environments or
       OpenShift FIPS mode) for signed, Conforma-gated builds.

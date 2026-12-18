@@ -8,9 +8,10 @@ features:
 hubs:
   - hub: network-segmentation
     coverage: partial
-    coverage_note: "Covered: auto-generating least-privilege pod NetworkPolicies from
-      observed traffic. Still needed: cluster-wide AdminNetworkPolicies, egress
-      IP controls, and perimeter firewalls."
+    coverage_note: "Covered: generating and simulating draft least-privilege pod NetworkPolicy YAML from
+      observed traffic for operator review (not automatic live enforcement). Still needed: operator review and
+      GitOps rollout of generated policies, cluster-wide AdminNetworkPolicies, egress IP controls, and perimeter
+      firewalls."
 outcomes:
   risk: Accelerates rollout of least-privilege network policies without breaking
     live application flows.

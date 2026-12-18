@@ -18,7 +18,7 @@ gaps:
   - cloud-account-cspm
 outcomes:
   risk: Enforces uniform admission guardrails across every cluster in the fleet.
-  metric: 100% of production clusters enforcing central admission constraints.
+  metric: Percentage of production clusters enforcing central admission constraints with tracked policy exceptions.
   effort: Managed centrally from Red Hat Advanced Cluster Management (RHACM) hub and Red Hat Advanced Cluster Security (RHACS) Central.
   money: Eliminates per-cluster admission policy drift.
 labs:

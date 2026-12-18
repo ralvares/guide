@@ -33,9 +33,11 @@ hubs:
       deployment. Still needed: runtime inference safety guardrails, bias/drift monitoring, and organizational
       AI risk classification.
 outcomes:
-  risk: Stops poisoned, backdoored or legally non-compliant AI models from reaching production.
+  risk: >-
+    Blocks unsigned, tampered, or unapproved AI model artifacts from reaching production while requiring human
+    model vetting, red-teaming, and legal review for training-data safety and licensing.
   metric: >-
-    100% of deployed AI models traced to an approved Model Registry entry with verified cryptographic
+    Percentage of deployed AI models traced to an approved Model Registry entry with verified cryptographic
     signatures.
   effort: Reuses the exact same Sigstore/OCI signing workflow your DevSecOps team already runs for containers.
   money: Avoids buying a disconnected point tool by unifying container and AI model supply-chain security.

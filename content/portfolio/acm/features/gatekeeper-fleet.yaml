@@ -4,6 +4,10 @@ summary: Deploys and enforces OPA Gatekeeper admission constraints consistently 
 stages:
   - deploy
 maturity: ga
+support: >-
+  Requires installing the opt-in Gatekeeper Operator on managed clusters (via OperatorHub or an RHACM policy).
+  Red Hat supports the Gatekeeper Operator itself under an RHACM or OpenShift Platform Plus subscription;
+  custom user-written Gatekeeper ConstraintTemplates and Rego policies are not supported by Red Hat.
 owner: ralvares
 status: draft
 docs_ref: acm-5.0:governance/gatekeeper_operator/gk_operator_overview

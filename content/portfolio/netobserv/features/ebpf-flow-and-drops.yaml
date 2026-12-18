@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: eBPF flow visibility, drops and policy events
 summary: >-
-  Captures live pod flows, packet drops, IPsec status and exact NetworkPolicy allow/deny decisions for network
-  and audit evidence.
+  Opt-in FlowCollector telemetry that captures live pod flows, with opt-in PacketDrop and NetworkEvents
+  (requiring privileged eBPF agents) and IPsec status (when cluster IPsec is enabled) for network and audit
+  evidence via Loki flow storage, Prometheus metrics, or Kafka/IPFIX/OpenTelemetry flow exporters.
 stages:
   - runtime
   - evidence

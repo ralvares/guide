@@ -47,7 +47,7 @@
   title: etcd data directory owned by etcd user and group (root:root on OpenShift Red Hat Enterprise Linux CoreOS (RHCOS))
   hub: configuration-hardening
   relation: subset
-  resolution_note: "CIS OCP v1.8.0 retains the etcd:etcd POSIX user/group check, whereas Red Hat Enterprise Linux CoreOS (RHCOS) ships only root and core OS users and cluster-etcd-operator manages /var/lib/etcd as root:root (aligned in CIS OCP v1.9.0+/v2.0.0)."
+  resolution_note: "CIS OCP v1.8.0 retains the etcd:etcd POSIX user/group check, whereas Red Hat Enterprise Linux CoreOS (RHCOS) does not define an etcd POSIX user (root and core are the default interactive accounts alongside standard system daemon accounts) and cluster-etcd-operator manages /var/lib/etcd as root:root (aligned in CIS OCP v1.9.0+/v2.0.0)."
 - key: "1.1.13"
   title: Control-plane kubeconfig file permissions (0600 or stricter)
   hub: configuration-hardening
@@ -437,7 +437,7 @@
   title: Restrict containers from adding elevated Linux kernel capabilities
   hub: configuration-hardening
   relation: subset
-  resolution_note: "CIS Manual check (mapped to manual rule ocp4-scc-drop-container-capabilities); restricted-v2 permits only NET_BIND_SERVICE when explicitly requested, while custom SCCs require review."
+  resolution_note: "CIS Manual check (mapped to manual rule ocp4-scc-limit-container-allowed-capabilities); restricted-v2 permits only NET_BIND_SERVICE when explicitly requested, while custom SCCs require review."
 - key: "5.2.9"
   title: Drop unneeded default Linux capabilities from container workloads
   hub: configuration-hardening
@@ -472,7 +472,7 @@
   title: Restrict allowed container registries through image policy settings
   hub: supply-chain-integrity
   relation: subset
-  resolution_note: "CIS Manual/opt-in Day-2 check; OpenShift allows pulls from any reachable registry by default and requires configuring cluster Image allowedRegistries, ClusterImagePolicy, or Red Hat Advanced Cluster Security (RHACS)/admission policies."
+  resolution_note: "CIS Manual/opt-in Day-2 check; while OpenShift 4.21+ activates a default openshift ClusterImagePolicy verifying OpenShift release payload signatures, application workloads can pull from any reachable registry by default until you configure image.config.openshift.io/cluster allowedRegistries (or Red Hat Advanced Cluster Security (RHACS)/admission policies) to restrict registries, plus custom ClusterImagePolicy/ImagePolicy scopes for application signature verification."
 - key: "5.7.1"
   title: Separate tenant workloads using dedicated Kubernetes namespaces
   hub: configuration-hardening

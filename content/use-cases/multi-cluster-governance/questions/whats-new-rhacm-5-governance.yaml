@@ -1,8 +1,10 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: What is new for multi-cluster security governance in Red Hat Advanced Cluster Management (RHACM) 5.0 and OpenShift 5.0?
 answer: >-
-  On the platform layer, OpenShift 5.0 delivers GA native Kubernetes `ValidatingAdmissionPolicy` (CEL) guardrails
-  that can be distributed declaratively across clusters via included Red Hat OpenShift GitOps (Argo CD, replacing
+  On the platform layer, OpenShift 5.0 carries forward mature GA native Kubernetes `ValidatingAdmissionPolicy`
+  (CEL, GA since 4.17) guardrails (see the Platform Hardening track for new OpenShift 5.0 GA OLM v1
+  `ClusterExtension` governance) that can be distributed declaratively across clusters via included Red Hat
+  OpenShift GitOps (Argo CD, replacing
   legacy subscription workflows) or optional Red Hat Advanced Cluster Management (RHACM) without deploying
   external webhooks everywhere. Optional **RHACM 5.0** aligns directly with OpenShift 5.0 and multicluster engine for Kubernetes (MCE) 5.0 inside
   the OpenShift Fleet Management console plug-in, adding GA Red Hat build of Perses multicluster dashboards,
@@ -17,8 +19,8 @@ why_they_ask: >-
   Platform and security teams planning major fleet upgrades want to know how multi-cluster policy governance,
   access guardrails, and native admission rule distribution improve in the latest generation.
 say_it_like_this: >-
-  OpenShift 5.0 runs native admission rules without external webhooks (distributed across clusters via
-  included OpenShift GitOps or optional RHACM), while Red Hat Advanced Cluster Management (RHACM) 5.0
+  OpenShift 5.0 runs native admission rules without external webhooks — distributed across clusters via
+  included OpenShift GitOps or optional Red Hat Advanced Cluster Management (RHACM) — while RHACM 5.0
   unifies fleet policy governance in the console with tighter access guardrails.
 variants:
   - rhacm 5.0 new security governance features

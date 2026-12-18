@@ -7,7 +7,10 @@ stages:
   - platform
   - deploy
 maturity: ga
-since: '4.10'
+since: '4.11'
+support: >-
+  oc-mirror v1 reached GA in OpenShift 4.11 (after Technology Preview in 4.10); oc-mirror v2 reached GA in
+  OpenShift 4.18.
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/install-installation_about_restricted_networks_install_on_bare_metal_in_a_disconnected_environment_upi
 owner: ralvares
 status: draft

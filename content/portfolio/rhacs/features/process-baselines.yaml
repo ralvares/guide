@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Container behavioral process baselines
 summary: >-
-  Learns each container's normal process set and locks the baseline so unexpected shells, tools or miners raise
-  runtime violations.
+  Learns each container's normal process set during an initial observation window and lets operators lock the
+  baseline (manually or via opt-in auto-lock) so unexpected shells, tools or miners raise runtime violations.
 stages:
   - runtime
 maturity: ga

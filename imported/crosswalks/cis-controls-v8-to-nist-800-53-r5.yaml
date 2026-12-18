@@ -1,8 +1,8 @@
 # source: https://github.com/ralvares/openshift-security-framework/tree/main/data
 # source_version: CIS Controls v8.1 -> NIST SP 800-53 Rev 5
-# imported: 2026-12-17
+# imported: 2026-12-18
 # license: CIS Controls Mapping (Center for Internet Security)
-# checksum: sha256:58192e008d9400109ca1ecfc4d90b9e30cc4da1b06c6a08c8df926822d0773ff
+# checksum: sha256:4dcd962e39e0c23ff768a429b791f3ab2e693608e2abffd74b974219a6dcdde0
 - source: cis-controls-v8:1.1
   target: nist-800-53-r5:CM-8
   relation: subset
@@ -35,7 +35,7 @@
   relation: subset
 - source: cis-controls-v8:2.1
   target: nist-800-53-r5:MA-3
-  relation: superset
+  relation: intersects
 - source: cis-controls-v8:2.2
   target: nist-800-53-r5:SA-22
   relation: intersects
@@ -74,10 +74,10 @@
   relation: superset
 - source: cis-controls-v8:2.7
   target: nist-800-53-r5:SI-7
-  relation: superset
+  relation: subset
 - source: cis-controls-v8:2.7
   target: nist-800-53-r5:SI-7(1)
-  relation: superset
+  relation: subset
 - source: cis-controls-v8:3.1
   target: nist-800-53-r5:AU-11
   relation: superset
@@ -155,7 +155,7 @@
   relation: subset
 - source: cis-controls-v8:3.11
   target: nist-800-53-r5:IA-5(1)
-  relation: superset
+  relation: intersects
 - source: cis-controls-v8:3.11
   target: nist-800-53-r5:SC-28
   relation: intersects
@@ -203,13 +203,13 @@
   relation: intersects
 - source: cis-controls-v8:4.1
   target: nist-800-53-r5:SA-3
-  relation: superset
+  relation: intersects
 - source: cis-controls-v8:4.1
   target: nist-800-53-r5:SA-8
-  relation: superset
+  relation: intersects
 - source: cis-controls-v8:4.1
   target: nist-800-53-r5:SA-10
-  relation: superset
+  relation: intersects
 - source: cis-controls-v8:4.2
   target: nist-800-53-r5:AC-18
   relation: superset
@@ -221,10 +221,10 @@
   relation: superset
 - source: cis-controls-v8:4.2
   target: nist-800-53-r5:CM-2
-  relation: superset
+  relation: subset
 - source: cis-controls-v8:4.2
   target: nist-800-53-r5:CM-6
-  relation: superset
+  relation: subset
 - source: cis-controls-v8:4.2
   target: nist-800-53-r5:CM-7
   relation: subset
@@ -263,7 +263,7 @@
   relation: subset
 - source: cis-controls-v8:4.6
   target: nist-800-53-r5:MA-4
-  relation: superset
+  relation: intersects
 - source: cis-controls-v8:4.7
   target: nist-800-53-r5:IA-5
   relation: subset
@@ -395,10 +395,10 @@
   relation: superset
 - source: cis-controls-v8:7.1
   target: nist-800-53-r5:RA-5
-  relation: superset
+  relation: subset
 - source: cis-controls-v8:7.2
   target: nist-800-53-r5:RA-5
-  relation: superset
+  relation: subset
 - source: cis-controls-v8:7.3
   target: nist-800-53-r5:RA-5
   relation: subset
@@ -446,7 +446,7 @@
   relation: intersects
 - source: cis-controls-v8:8.1
   target: nist-800-53-r5:AU-2
-  relation: superset
+  relation: intersects
 - source: cis-controls-v8:8.2
   target: nist-800-53-r5:AU-2
   relation: intersects
@@ -509,7 +509,7 @@
   relation: subset
 - source: cis-controls-v8:9.2
   target: nist-800-53-r5:SI-8
-  relation: superset
+  relation: intersects
 - source: cis-controls-v8:9.3
   target: nist-800-53-r5:SC-7(3)
   relation: subset
@@ -614,16 +614,16 @@
   relation: subset
 - source: cis-controls-v8:12.2
   target: nist-800-53-r5:CM-7
-  relation: superset
+  relation: intersects
 - source: cis-controls-v8:12.2
   target: nist-800-53-r5:CP-6
-  relation: superset
+  relation: intersects
 - source: cis-controls-v8:12.2
   target: nist-800-53-r5:CP-7
-  relation: superset
+  relation: intersects
 - source: cis-controls-v8:12.2
   target: nist-800-53-r5:SC-7
-  relation: superset
+  relation: intersects
 - source: cis-controls-v8:12.3
   target: nist-800-53-r5:CM-6
   relation: subset
@@ -668,7 +668,7 @@
   relation: subset
 - source: cis-controls-v8:13.1
   target: nist-800-53-r5:IR-4(1)
-  relation: superset
+  relation: intersects
 - source: cis-controls-v8:13.1
   target: nist-800-53-r5:SI-4(2)
   relation: superset
@@ -767,7 +767,7 @@
   relation: superset
 - source: cis-controls-v8:15.2
   target: nist-800-53-r5:AC-21
-  relation: superset
+  relation: intersects
 - source: cis-controls-v8:15.2
   target: nist-800-53-r5:SA-9
   relation: subset
@@ -785,7 +785,7 @@
   relation: subset
 - source: cis-controls-v8:15.2
   target: nist-800-53-r5:SR-6
-  relation: superset
+  relation: intersects
 - source: cis-controls-v8:15.3
   target: nist-800-53-r5:AC-20(1)
   relation: subset
@@ -827,7 +827,7 @@
   relation: subset
 - source: cis-controls-v8:16.2
   target: nist-800-53-r5:CA-5
-  relation: superset
+  relation: subset
 - source: cis-controls-v8:16.2
   target: nist-800-53-r5:RA-1
   relation: subset
@@ -896,7 +896,7 @@
   relation: subset
 - source: cis-controls-v8:17.3
   target: nist-800-53-r5:IR-6(1)
-  relation: superset
+  relation: intersects
 - source: cis-controls-v8:17.3
   target: nist-800-53-r5:IR-8
   relation: subset
@@ -905,10 +905,10 @@
   relation: subset
 - source: cis-controls-v8:17.4
   target: nist-800-53-r5:IR-6(1)
-  relation: superset
+  relation: intersects
 - source: cis-controls-v8:17.4
   target: nist-800-53-r5:IR-6
-  relation: superset
+  relation: intersects
 - source: cis-controls-v8:17.4
   target: nist-800-53-r5:IR-8
   relation: subset
@@ -920,7 +920,7 @@
   relation: subset
 - source: cis-controls-v8:17.6
   target: nist-800-53-r5:CP-8
-  relation: superset
+  relation: intersects
 - source: cis-controls-v8:17.6
   target: nist-800-53-r5:IR-8
   relation: subset

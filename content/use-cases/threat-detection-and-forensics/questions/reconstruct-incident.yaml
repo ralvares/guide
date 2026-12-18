@@ -2,12 +2,12 @@
 text: We had an incident. Can we reconstruct what happened?
 answer: >-
   Incident forensics works in modular layers depending on what you enable:
-  built-in OpenShift API audit logs record every cluster user action, included
-  OpenShift Logging forwards logs off-cluster for tamper-resistant retention,
-  included Network Observability (once enabled) captures eBPF flow and
-  packet-drop logs, and optional Red Hat Advanced Cluster Security (RHACS) adds
-  deep container process trees and command arguments. Honest limit: full packet
-  capture (PCAP) and live memory forensics remain external tools.
+  built-in OpenShift API audit logs record every cluster user action locally, opt-in included
+  OpenShift Logging (once installed and configured) forwards logs off-cluster to external WORM/immutable SIEM
+  storage for tamper-resistant retention, opt-in included Network Observability (once installed and configured,
+  with privileged eBPF agents for `PacketDrop`) captures eBPF flow and packet-drop logs, and optional Red Hat
+  Advanced Cluster Security (RHACS) adds deep container process trees and command arguments. Honest limit: full
+  packet capture (PCAP) and live memory forensics remain external tools.
 capabilities:
   - investigation-trail
 intent: how-to-prove

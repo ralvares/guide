@@ -2,13 +2,17 @@
 name: SPIFFE/SPIRE attested workload identity
 summary: >-
   Opt-in included operator that issues short-lived, cryptographically attested SPIFFE/SPIRE identities to
-  SPIFFE-aware workloads (backed by Vault or cert-manager and Service Mesh mTLS) so services authenticate
-  without static service-to-service passwords or API keys (legacy databases and external SaaS APIs still need
-  external vaults via External Secrets Operator (ESO) or Secrets Store CSI).
+  SPIFFE-aware workloads (optionally chained to Vault or cert-manager UpstreamAuthority CAs and integrated with
+  Service Mesh mTLS) so services authenticate without static service-to-service passwords or API keys (legacy
+  databases and external SaaS APIs still need external vaults via External Secrets Operator (ESO) or Secrets Store
+  CSI).
 stages:
   - runtime
 maturity: ga
-since: '1.1'
+since: '1.0'
+support: >-
+  Zero Trust Workload Identity Manager 1.0 reached GA in December 2025 (SPIFFE/SPIRE workload attestation,
+  SPIRE Federation); version 1.1 adds SPIFFE Helper support and enhanced external CA / Service Mesh integrations.
 owner: ralvares
 status: draft
 docs_ref: ocp-5.0:security/zero_trust_workload_identity_manager/zero-trust-manager-components

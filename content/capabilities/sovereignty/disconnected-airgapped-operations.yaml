@@ -15,8 +15,9 @@ solution_layers:
     OpenShift installs and upgrades offline via oc-mirror and local OLM catalogs with external Insights
     telemetry disabled.
   products: >-
-    Red Hat Quay mirrors all images locally and Red Hat Advanced Cluster Security (RHACS) runs in offline mode using signed CVE bundles inside the
-    enclave.
+    Red Hat Quay hosts locally mirrored OCI images and AI ModelCar artifacts imported via oc-mirror v2 inside
+    the enclave (with Quay repository mirroring available between network-reachable internal registries), and Red
+    Hat Advanced Cluster Security (RHACS) runs in offline mode using signed CVE bundles.
   partners: >-
     Physical network diodes, local storage appliances and vetted national operators handle air-gapped transfer
     facilities.

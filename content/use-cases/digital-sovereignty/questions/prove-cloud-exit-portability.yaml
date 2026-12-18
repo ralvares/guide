@@ -4,8 +4,9 @@ answer: >-
   Because OpenShift runs the exact same Kubernetes APIs, GitOps manifests, security policies, and container
   images on bare metal, local sovereign clouds, and hyperscalers, you can redeploy workloads to a secondary
   sovereign environment without rewriting application code. To make exit truly real, avoid proprietary
-  hyperscaler PaaS lock-in, pair included OpenShift GitOps with stateful data migration or backup — such as
-  included OpenShift API for Data Protection (OADP) or portable databases — and rehearse exit drills periodically.
+  hyperscaler PaaS lock-in, pair opt-in included OpenShift GitOps (once installed and configured) with stateful
+  data migration or backup — such as opt-in included OpenShift API for Data Protection (OADP, once installed and
+  configured) or portable databases — and rehearse exit drills periodically.
 capabilities:
   - sovereign-governance-and-portability
   - gitops-cloud-exit

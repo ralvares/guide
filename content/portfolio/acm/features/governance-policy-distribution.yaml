@@ -2,7 +2,7 @@
 name: RHACM PolicySets and configuration governance
 summary: >-
   Defines security and configuration policies once on the hub and distributes them across cluster sets with
-  drift detection and enforce mode.
+  drift detection (inform mode by default) and opt-in enforce mode.
 stages:
   - platform
 maturity: ga

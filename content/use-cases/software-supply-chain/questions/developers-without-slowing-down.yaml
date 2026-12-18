@@ -1,8 +1,10 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do developers get all this without slowing down?
 answer: >-
-  Start with opt-in included OpenShift Pipelines (once installed and configured with Tekton Chains) to wire build
-  provenance, SBOM generation, and security checks into CI with no extra license. Optional Red Hat Developer Hub then wraps
+  Start with opt-in included OpenShift Pipelines (once installed and configured with Tekton Chains and signing
+  keys or optional Red Hat Trusted Artifact Signer (RHTAS)) to generate native SLSA build provenance and sign
+  artifacts in CI with no extra license, and add separate CI tasks (such as Syft/Trivy or scanner CLI tasks) for
+  SBOM generation and security checks. Optional Red Hat Developer Hub then wraps
   self-service golden-path templates around Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC)
   and Red Hat Trusted Artifact Signer (RHTAS) so the fastest path for developers is automatically the signed,
   compliant path (note RHADS-SSC 1.9 does not support air-gapped environments or OpenShift FIPS mode; use

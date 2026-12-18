@@ -26,7 +26,7 @@ outcomes:
   risk: Prevents regulated cardholder or classified workloads from sharing host
     kernels with general applications.
   metric: Percentage of regulated workloads isolated onto dedicated worker node pools or Hosted Control Planes (subject to QSA/auditor scope sign-off).
-  effort: Declarative MachineConfigPool and taint configuration, or Hosted Control Planes for control-plane separation.
+  effort: Declarative MachineSet, node taint/toleration, and optional custom MachineConfigPool configuration, or Hosted Control Planes for control-plane separation.
   money: Consolidates node management with declarative pools while preserving clear architectural boundaries for Hosted Control Planes or dedicated clusters when auditors require hard scope isolation.
 labs:
   - vlan-dedicated-nodes-multus

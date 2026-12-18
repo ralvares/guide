@@ -11,6 +11,13 @@
   note: >-
     OpenShift enforces the restricted-v2 SCC by default (requiring containers to drop ALL Linux capabilities);
     periodic review of custom SCCs and RBAC bindings via oc get scc remains customer governance.
+- rule: ocp4-scc-limit-container-allowed-capabilities
+  resolution: via-product
+  capability: workload-privilege-guardrails
+  note: >-
+    OpenShift enforces the restricted-v2 SCC by default (allowing only NET_BIND_SERVICE when explicitly
+    requested); periodic review of custom SCC allowedCapabilities and defaultAddCapabilities via oc get scc
+    remains customer governance.
 - rule: ocp4-scc-limit-privileged-containers
   resolution: via-product
   capability: workload-privilege-guardrails

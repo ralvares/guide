@@ -40,7 +40,7 @@
   hub: secrets-and-cryptography
   relation: subset
   resolution: via-product
-  resolution_note: "Automated Compliance Operator rules (ocp4-api-server-tls-cipher-suites and ocp4-ingress-controller-tls-cipher-suites) verify kube-apiserver and IngressController TLS cipher profiles only; in-cluster east-west PAN transit requires opt-in Service Mesh mTLS or OVN-Kubernetes IPsec, Req. 4.2.1.1 (mandatory March 31, 2025) requires maintaining an inventory of all trusted keys and certificates protecting PAN in transit, and external networks and end-user messaging (4.2.2) remain customer-owned."
+  resolution_note: "Automated Compliance Operator rules (ocp4-api-server-tls-cipher-suites and ocp4-ingress-controller-tls-cipher-suites) verify kube-apiserver and IngressController TLS cipher profiles only; PCI DSS v4.0.1 Req. 4.2.1 and 4.2.1.1 (mandatory March 31, 2025) govern strong cryptography and a trusted key/certificate inventory for PAN transmitted over open, public networks, while optional in-cluster east-west encryption requires opt-in Service Mesh STRICT mTLS (same-node and inter-node) or opt-in OVN-Kubernetes IPsec (inter-node overlay only, not same-node pod-to-pod), and external networks and end-user messaging (4.2.2) remain customer-owned."
 - key: "5.2"
   title: Malware and unauthorized runtime execution protection
   hub: runtime-threat-detection
@@ -100,7 +100,7 @@
   hub: identity-and-access-control
   relation: subset
   resolution: via-product
-  resolution_note: "All of Req. 8.6 became mandatory March 31, 2025: 8.6.1 exceptional, approved, attributed interactive use of system accounts; 8.6.2 prohibiting hard-coded passwords/passphrases in scripts, config files, or source code; and 8.6.3 Targeted Risk Analysis-governed periodic rotation and complexity of application/system passwords. OpenShift projected ServiceAccount JWTs, External Secrets Operator, and Zero Trust Workload Identity Manager (ZTWIM) assist with Kubernetes/vault credentials, while custom app DB/API secrets and TRA schedules remain customer AppSec/PAM processes."
+  resolution_note: "All of Req. 8.6 became mandatory March 31, 2025: 8.6.1 exceptional, approved, attributed interactive use of system accounts; 8.6.2 prohibiting hard-coded passwords/passphrases for application/system accounts that can be used for interactive login in scripts, config files, or bespoke/custom source code; and 8.6.3 Targeted Risk Analysis-governed periodic rotation and complexity of application/system passwords. OpenShift projected ServiceAccount JWTs, External Secrets Operator, and Zero Trust Workload Identity Manager (ZTWIM) assist with Kubernetes/vault credentials, while custom app DB/API secrets and TRA schedules remain customer AppSec/PAM processes."
 - key: "10.2"
   title: Security and API audit log generation
   hub: audit-and-logging

@@ -39,9 +39,12 @@ hubs:
       AI agents. Still needed: authenticated MCP tool gateways, EU AI Act risk classification, human-in-the-loop
       approval policies, and GA verification for Tech Preview OpenShell.
 outcomes:
-  risk: Stops indirect prompt injection from turning an autonomous AI agent into credential theft or host compromise.
-  metric: 100% of autonomous AI agents isolated with non-root/VM boundaries and default-deny egress controls.
-  effort: Enforced declaratively via OpenShift RuntimeClass, AdminNetworkPolicy, and OpenShell policies.
+  risk: >-
+    Contains blast radius when indirect prompt injection hijacks an autonomous AI agent by blocking host escape
+    and unauthorized filesystem or network access (pair with least-privilege credentials and human approvals for
+    authorized tools).
+  metric: Percentage of autonomous AI agents isolated with non-root/VM boundaries and default-deny egress controls.
+  effort: Enforced declaratively via GA OpenShift RuntimeClass (Kata / Agent Sandbox 1.0) and AdminNetworkPolicy, with optional OpenShell policies in Technology Preview (OpenShift AI 3.6 standalone Helm).
   money: Reduces AI agent breach blast radius with minimal runtime overhead compared to building custom isolation infrastructure.
 mitigates:
   - T1059

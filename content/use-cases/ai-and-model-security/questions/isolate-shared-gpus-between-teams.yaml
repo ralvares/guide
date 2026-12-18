@@ -2,7 +2,7 @@
 text: How do we safely share expensive GPU clusters across different business units or sensitivity tiers?
 answer: >-
   Start with built-in OpenShift compute isolation (GA, no extra SKU): separate business units and sensitivity tiers
-  into distinct OpenShift AI projects scheduled onto **dedicated GPU node pools** (using MachineSets, taints, and
+  into distinct OpenShift projects (or data science projects when using optional Red Hat OpenShift AI) scheduled onto **dedicated GPU node pools** (using MachineSets, taints, and
   tolerations), partition supported GPUs with **NVIDIA MIG** hardware slices, and use **Hosted Control Planes** or
   separate clusters for hard regulatory boundaries — note that software GPU time-slicing does not provide hardware
   memory isolation between tenants. Where hardware-enforced in-memory GPU confidentiality is mandatory, Confidential

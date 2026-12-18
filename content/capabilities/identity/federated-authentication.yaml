@@ -31,6 +31,6 @@ delivery_mode: platform
 solution_layers:
   process: Enforce MFA, disable shared admin logins and tie cluster roles to central HR-driven identity groups.
   platform: >-
-    OpenShift OAuth integrates natively with OIDC, LDAP, and Active Directory (and removes the bootstrap
-    kubeadmin user); SAML 2.0 is not a native OpenShift OAuth IdP and must be brokered via an OIDC identity
-    broker.
+    OpenShift OAuth integrates natively with OIDC, LDAP, and Active Directory (after verifying corporate IdP
+    admin login, administrators manually remove the bootstrap kubeadmin secret); SAML 2.0 is not a native
+    OpenShift OAuth IdP and must be brokered via an OIDC identity broker.

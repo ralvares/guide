@@ -5,7 +5,7 @@ releases:
   - version: "1.5"
     status: current
     released: "2026"
-    headline: "New visual Red Hat Trusted Artifact Signer (RHTAS) Console (GA), Go-based PQC-ready tufcli with HSM/KMS backends, and Cosign v3 bundle verification."
+    headline: "New visual Red Hat Trusted Artifact Signer (RHTAS) Console (GA), Go-based PQC-ready tufcli with KMS signing backends (PKCS#11 HSM signing for Fulcio/CTLog in Tech Preview), and Cosign v3 bundle verification."
     summary: >
       Red Hat Trusted Artifact Signer (RHTAS) 1.5 makes enterprise cryptographic signing far easier
       to operate and audit on OpenShift: a brand-new visual RHTAS Console replaces the legacy Rekor

@@ -32,9 +32,9 @@ solution_layers:
     Define objective release-readiness rules (signature present, SBOM attached, critical CVE threshold met)
     and enforce them consistently across every production promotion pipeline.
   platform: >-
-    Once installed and configured with Tekton Chains and signing keys or Red Hat Trusted Artifact Signer (RHTAS), opt-in included OpenShift
-    Pipelines captures signed SLSA build provenance attestations inside CI pipelines for downstream policy
-    evaluation.
+    Once installed and configured with Tekton Chains and signing keys or optional Red Hat Trusted Artifact Signer
+    (RHTAS), opt-in included OpenShift Pipelines captures signed SLSA build provenance attestations inside CI
+    pipelines for downstream policy evaluation.
   products: >-
     Red Hat Conforma 0.7 evaluates artifact signatures, Tekton Chains and in-toto SBOM attestations, and
     centralized OPA/Rego release policies automatically during CI/CD promotion.

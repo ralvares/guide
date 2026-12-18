@@ -18,7 +18,7 @@
   resolution: process
   resolution_note: "Organization-wide hardware, SaaS, and information asset inventory is owned by customer CMDB/ITAM; OpenShift, optional Red Hat Advanced Cluster Security (RHACS), and optional Red Hat Advanced Cluster Management (RHACM) inventory clusters and workloads only."
 - key: "A.5.15"
-  title: Role-based access control enforcement
+  title: Physical and logical access control rules
   hub: identity-and-access-control
   relation: intersects
   resolution: process

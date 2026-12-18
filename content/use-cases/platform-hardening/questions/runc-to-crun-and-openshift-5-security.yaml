@@ -23,9 +23,9 @@ why_they_ask: >-
   tightened security defaults late in the maintenance window. Platform and security leads want an early
   checklist of both the security gains and the breaking prerequisites before scheduling an upgrade.
 say_it_like_this: >-
-  OpenShift 5.0 strengthens TLS with post-quantum key exchange and tightens declarative operator
-  permissions. Before upgrading, migrate any legacy runc nodes to crun so updates are not blocked, and
-  plan off deprecated APIs.
+  OpenShift 5.0 carries forward hybrid post-quantum TLS 1.3 key exchange on non-FIPS clusters and
+  delivers GA OLM v1 ClusterExtensions governed via RBAC and admission policies. Before upgrading,
+  migrate legacy runc nodes to crun so node updates are not blocked, and plan off deprecated APIs.
 variants:
   - openshift 5.0 security changes deprecations
   - runc deprecated crun migration openshift 5
