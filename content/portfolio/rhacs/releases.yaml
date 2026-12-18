@@ -141,7 +141,7 @@ releases:
       - item: "Compliance Dashboard (Compliance 1.0) & PDF report export"
         impact: "Removed in RHACS 4.11 (NIST SP 800-190 and HIPAA benchmarks were only visible in the removed Compliance Dashboard; compliance support for non-OpenShift Kubernetes is deprecated)."
         replacement: "Compliance (2.0) backed by OpenShift Compliance Operator with CSV exports"
-      - item: "Direct Helm chart installations (central-services and secured-cluster-services) & ROX-PLAINTEXT_ENDPOINTS"
+      - item: "Direct Helm chart installations (central-services and secured-cluster-services) & ROX_PLAINTEXT_ENDPOINTS"
         impact: "Deprecated in RHACS 4.11."
         replacement: "RHACS Operator or Operator-based Helm chart with TLS-encrypted endpoints"
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/release_notes/index

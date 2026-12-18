@@ -4,6 +4,17 @@ Living record of implemented architecture, content, skills, and UX milestones.
 
 ---
 
+## 2026-12-18 (v3.1) — 28 Missing Official PDFs Acquired (`97` Locked Docs, `34/34` Tier-1 Products, `11/20` Tier-1 Compliance Standards, `445` Verbatim Quotes & Zero-Defect Full-Repo Blind Convergence)
+
+- **28 Newly Acquired & Locked Official PDFs (`docs/upstream-sources.yaml` & `docs/upstream-sources.lock.yaml`: `69` → `97` Cached Docs)**:
+  - **Portfolio (`34/34 = 100%` Tier-1 Source-Verified)**: Added standalone **Red Hat OpenShift Virtualization 5.0** official PDFs (`whats-new`, `secure`, `discover`, `plan`) and **Red Hat Trusted Profile Analyzer 3.2** full guides (`get-started`, `plan`, `secure`, `integrate` — covering official **Red Hat Dependency Analytics** VS Code & IntelliJ IDEA extensions), promoting both `openshift-virtualization` and `rhda` from Tier 2 (`draft`/`verify`) to **Tier 1 (`reviewed`/`ga`)**.
+  - **Compliance (`4/20` → `11/20` Tier-1 Source-Verified)**: Added all **13/13 official NERC CIP Reliability Standard PDFs** (`CIP-002-5.1a` through `CIP-015-1` from `nerc.com`), **BSI IT-Grundschutz Compendium Edition 2023 (DE) & Edition 2022 (EN)** (`bsi.bund.de`), and all **5 Official Journal EU PDFs** (**DORA**, **NIS2**, **CRA**, **EU AI Act**, **GDPR**) directly via the official EU Publications Office Cellar API (`publications.europa.eu`), promoting all 7 standards to **Tier 1 (`reviewed`)**.
+- **Clean-Room Blind Extraction, Claim Binding & Concrete Objective Fixes (`docs/evidence-map.yaml`: `390` → `445` Atomic Claims & Verbatim Page Quotes)**:
+  - Fixed two concrete legal citation defects caught directly from the newly cached official PDFs: **EU DORA** physically/logically segregated backup restoration systems (`Art. 12(5)` → **`Art. 12(3)`**) and **NERC CIP-008-6** 1-hour / next-calendar-day initial reporting timeline (`R4.1` → **`R4.2`** to E-ISAC and NCCIC/CISA, plus `R4.3` 7-day updates and exact `CIP-007-6` R4.3/R4.4 scope).
+  - Fixed 4 concrete defects caught during full-repository blind hostile convergence (Auditors B & C): separated GA vs. Tech Preview features in `rhacs@4.11` evidence claim, corrected `ROX-PLAINTEXT_ENDPOINTS` → `ROX_PLAINTEXT_ENDPOINTS`, replaced two legacy `/5.0/html/` links (`openshift-virtualization/vm-security-isolation` and `ocp/etcd-backup-restore`) with live Red Hat Docs 2.0 flat `5.0` slugs, and stripped inline Markdown wrappers (`**bold**`, `` `code` ``) when projecting `.docs-cache/` quotes into plain-text UI JSON in [build-data.mjs](scripts/build-data.mjs).
+- **Permanent Guards & Full Verification (`0 OBJECTIVE DEFECTS FOUND` Across Independent Blind Convergence)**:
+  - Expanded [audit-guards.mjs](scripts/lib/audit-guards.mjs) to **60 unit-tested phrase guards** + 3 Pillar-8 anti-duplication rules + Docs 2.0 `/5.0/html/` & plain-text compiled `evidence[].quote` enforcement in [audit-strict.mjs](scripts/audit-strict.mjs) (**`52,897` deterministic checks across all 8 pillars: `0` violations**), verified **`42` Playwright + WCAG 2.1 AA routes** (`npm run page-check`), and converged to **`0 OBJECTIVE DEFECTS FOUND`** across a fresh post-fix independent blind pass.
+
 ## 2026-12-18 (v3.0) — Structural Single-Owner Truth Architecture (Pillar 8 Anti-Duplication Gate + Live Portfolio Scope & Maturity Rendering Across All Q&A, Track, and Capability Pages)
 
 - **Live Single-Owner Rendering in the UI (`ProductBreakdown.tsx` & `FeaturesTable.tsx`)**:

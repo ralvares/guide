@@ -735,14 +735,38 @@ features:
       doc: portfolio/openshift-pipelines/1.24/whats-new.md
       quote: 'Set `storage.oci.encoding-format: sigstore-bundle` in the `chains-config` ConfigMap to store signatures and attestations as Sigstore protobuf bundles (v0.3) with `artifactType: application/vnd.dev.sigstore.bundle.v0.3+json`, discoverable via `oras discover` or `cosign download`.'
   openshift-virtualization/vm-security-isolation:
-    - claim: In the cached OCP 5.0 networking docs (hosted control planes context only), VM-based isolation on OpenShift Virtualization adds a hypervisor boundary by pinning each hosted control plane to dedicated VMs in a shared-nothing layout so control planes do not share kernel space.
+    - claim: OpenShift Virtualization VM workloads do not run with root privileges by default, adhere to Kubernetes restricted Pod Security Standards, and no supported OpenShift Virtualization features require root privileges.
+      doc: portfolio/openshift-virtualization/5.0/secure.md
+      page: 3
+      quote: By default, virtual machine (VM) workloads do not run with root privileges in OpenShift Virtualization, and there are no supported OpenShift Virtualization features that require root privileges.
+    - claim: The kubevirt-controller SCC forbids privileged virt-launcher containers (AllowPrivilegedContainer = false) and limits allowed Linux capabilities to SYS_NICE and NET_BIND_SERVICE.
+      doc: portfolio/openshift-virtualization/5.0/secure.md
+      page: 17
+      quote: 'This ensures the virt-launcher pod is not run as a privileged container. scc.AllowedCapabilities = []corev1.Capability{"SYS_NICE", "NET_BIND_SERVICE"}'
+    - claim: OpenShift Virtualization automatically renews TLS certificates without disrupting migrations, uploads, or console sessions (KubeVirt daily, CDI every 15 days, MAC pool yearly).
+      doc: portfolio/openshift-virtualization/5.0/secure.md
+      page: 4
+      quote: 'KubeVirt certificates are renewed daily. • Containerized Data Importer controller (CDI) certificates are renewed every 15 days. • MAC pool certificates are renewed every year.'
+    - claim: Cluster administrators can opt out of automatic virtualization RBAC role aggregation (Tech Preview) by setting spec.virtualization.roleAggregationStrategy to Manual in the HyperConverged CR.
+      doc: portfolio/openshift-virtualization/5.0/secure.md
+      page: 6
+      quote: In clusters that require stricter authorization boundaries, you can disable this automatic aggregation by setting spec.virtualization.roleAggregationStrategy to Manual in the HyperConverged custom resource (CR).
+    - claim: OpenShift Virtualization 5.0 supports confidential computing workloads on IBM Z and IBM LinuxONE using CCRV and simplified IBM Z Secure Execution (auto-enabling launchSecurity).
+      doc: portfolio/openshift-virtualization/5.0/whats-new.md
+      page: 6
+      quote: You can deploy confidential computing workloads by using IBM® Confidential Computing Container Runtime for Red Hat Virtualization Solutions (CCRV).
+    - claim: OpenShift Virtualization 5.0 injects short-lived Kubernetes service account tokens into VM guests on ROSA clusters for AWS IRSA without static credentials, and exposes KubeVirt Redfish (GA) with bcrypt hashed passwords.
+      doc: portfolio/openshift-virtualization/5.0/whats-new.md
+      page: 7
+      quote: You can inject Kubernetes service account tokens into a virtual machine (VM) guest on Red Hat OpenShift Service on AWS (ROSA) clusters.
+    - claim: OpenShift Virtualization clusters can be scanned for compliance using the Compliance Operator with ocp4-moderate and ocp4-moderate-node profiles, require no extra FIPS setup on x86_64 FIPS clusters, and support primary UserDefinedNetwork tenant isolation.
+      doc: portfolio/openshift-virtualization/5.0/discover.md
+      page: 4
+      quote: You can check your OpenShift Virtualization cluster for compliance issues by installing the Compliance Operator and running a scan with the ocp4-moderate and ocp4-moderate-node profiles.
+    - claim: In OpenShift 5.0 hosted control planes, VM-based isolation on OpenShift Virtualization adds a hypervisor boundary by pinning each hosted control plane to dedicated VMs in a shared-nothing layout, while KubeVirt CSI isolates hosted cluster storage.
       doc: portfolio/ocp/5.0/networking.md
       page: 228
       quote: You add a hypervisor boundary between hosted clusters that share a management cluster. Control plane pods are pinned to dedicated VMs.
-    - claim: In the cached OCP 5.0 administration docs (hosted control planes context only), KubeVirt CSI isolates hosted cluster storage so compute nodes lack direct infrastructure cluster API access and RBAC restricts the KubeVirt CSI cluster controller to the hosted control plane namespace.
-      doc: portfolio/ocp/5.0/administer.md
-      page: 491
-      quote: Compute nodes in a hosted cluster do not have a direct API access to the infrastructure cluster. The hosted cluster can provision storage on the infrastructure cluster only through the controlled KubeVirt CSI interface.
   quay/clair-registry-scanning:
     - claim: Red Hat Quay 5.0 bundles Clair 4.9 (Quay 3.16 bundles Clair 4.8), supports Clair Disconnected on IBM Power, IBM Z, and IBM LinuxONE, and supports enabling FIPS compliance for Quay and Clair.
       doc: portfolio/quay/5.0/whats-new.md
@@ -975,7 +999,19 @@ features:
       page: 12
       quote: For Entrust nShield 5c devices, post-quantum cryptographic mechanisms are only available for firmware versions 13.8 and later
   rhda/ide-and-ci-dependency-analysis:
-    - claim: 'Only one brief reference exists in cached TPA 3.2 docs: Exhort is the TPA backend endpoint used by the Red Hat Dependency Analytics (RHDA) IDE plugin to generate vulnerability reports in IDEs.'
+    - claim: Red Hat Dependency Analytics provides official Visual Studio Code and IntelliJ IDEA extensions that connect to Red Hat Trusted Profile Analyzer (Exhort/Trustify backend) to scan application dependencies for open-source vulnerabilities inside the IDE.
+      doc: portfolio/tpa/3.2/integrate.md
+      page: 6
+      quote: Configure the Dependency Analytics plugin for IntelliJ IDEA to access Red Hat Trusted Profile Analyzer and scan your application dependencies for open source vulnerability information.
+    - claim: Red Hat Dependency Analytics supports Dockerfiles (requiring syft) and Maven, Gradle (Groovy and Kotlin DSL), NPM, PNPM, Yarn (Berry and Classic), Python PIP, and Go mod manifests.
+      doc: portfolio/tpa/3.2/integrate.md
+      page: 7
+      quote: 'Dependency Analytics supports the analysis of Dockerfiles, and the following package managers: • Maven • Gradle Groovy DSL Kotlin DSL • NPM • PNPM • Yarn Berry Classic • Python PIP • Go mod'
+    - claim: Red Hat Dependency Analytics is a Red Hat-maintained online service that accesses only manifest files (not full source code) to analyze dependencies, and developers can exclude specific packages using language-specific exhortignore comment tags.
+      doc: portfolio/tpa/3.2/integrate.md
+      page: 4
+      quote: The Dependency Analytics extension is an online service maintained by Red Hat. Dependency Analytics only accesses your manifest files to analyze your application dependencies
+    - claim: Exhort is the Red Hat Trusted Profile Analyzer backend endpoint receiving API requests from the Red Hat Dependency Analytics IDE plugin to generate vulnerability reports.
       doc: portfolio/tpa/3.2/discover.md
       page: 3
       quote: Exhort is the Trusted Profile Analyzer backend endpoint. It receives API requests to retrieve analysis data, including package dependencies and vulnerabilities. The Red Hat Dependency Analytics (RHDA) integrated development environment (IDE) plugin uses this endpoint to generate vulnerability reports within the IDE framework.
@@ -1395,11 +1431,11 @@ releases:
       doc: portfolio/rhacs/4.11/release-notes.md
       page: 11
       quote: The RHACS vulnerability management integration with the Red Hat OpenShift console plugin is now generally available.
-    - claim: RHACS 4.11 removes the Compliance Dashboard and PDF report export, deprecates direct Helm chart installations and ROX-PLAINTEXT_ENDPOINTS, and has a known issue (as of July 15, 2026) dropping Project Hummingbird hardened image vulnerability reporting due to a Red Hat VEX data gap.
+    - claim: RHACS 4.11 removes the Compliance Dashboard and PDF report export, deprecates direct Helm chart installations and ROX_PLAINTEXT_ENDPOINTS, and has a known issue (as of July 15, 2026) dropping Project Hummingbird hardened image vulnerability reporting due to a Red Hat VEX data gap.
       doc: portfolio/rhacs/4.11/release-notes.md
       page: 8
       quote: Due to a recently identified data gap in the Red Hat VEX security data feed, RHACS version 4.11 no longer supports vulnerability reporting for Red Hat hardened images (Project Hummingbird).
-    - claim: RHACS 4.11 introduces Technology Preview init container vulnerability scanning (disabled by default via ROX_INIT_CONTAINER_SUPPORT), pod attach / oc debug enforcement, Compliance Operator tailored profile scheduling, and Operator-based deployment consolidation.
+    - claim: RHACS 4.11 introduces Technology Preview init container vulnerability scanning (disabled by default via ROX_INIT_CONTAINER_SUPPORT), alongside GA pod attach / oc debug enforcement, GA Compliance Operator tailored profile scheduling, and Operator-based deployment consolidation.
       doc: portfolio/rhacs/4.11/release-notes.md
       page: 10
       quote: This feature is available as a Technology Preview and is disabled by default. To enable init container scanning, set the ROX_INIT_CONTAINER_SUPPORT feature flag to true.
@@ -1531,6 +1567,52 @@ releases:
       page: 3
       quote: Our packages follow the manylinux standard, ensuring they work across various Linux distributions without requiring local compilers or specific system dependencies.
 compliance:
+  de-bsi-grundschutz:
+    - claim: BSI IT-Grundschutz-Kompendium Edition 2023 contains 111 IT-Grundschutz modules (Bausteine) published by the German Federal Office for Information Security (BSI).
+      doc: compliance/de-bsi-grundschutz/2023/compendium-2023-de.md
+      page: 13
+      quote: Die Edition 2023 des IT-Grundschutz-Kompendiums enthält insgesamt 111 IT-Grundschutz-Bausteine.
+    - claim: BSI IT-Grundschutz module requirements are structured into three tiers (Basic Requirements, Standard Requirements, and Requirements in Case of Increased Protection Needs).
+      doc: compliance/de-bsi-grundschutz/2022/compendium-2022-en.md
+      page: 15
+      quote: They are divided into Basic Requirements, Standard Requirements and Requirements in Case of Increased Protection Needs.
+    - claim: ISO 27001 certification on the basis of BSI IT-Grundschutz requires fulfilling both Basic Requirements and Standard Requirements for the selected scope.
+      doc: compliance/de-bsi-grundschutz/2022/compendium-2022-en.md
+      page: 15
+      quote: For certification according to ISO 27001 based on IT-Grundschutz, the Basic Requirements and Standard Requirements must be fulfilled for the selected scope of application.
+    - claim: BSI IT-Grundschutz Edition 2023 mandates that module APP.4.4 Kubernetes always be applied together with module SYS.1.6 Containerisierung.
+      doc: compliance/de-bsi-grundschutz/2023/compendium-2023-de.md
+      page: 434
+      quote: Der Baustein APP.4.4 Kubernetes ist immer zusammen mit dem Baustein SYS.1.6 Containerisierung anzuwenden.
+    - claim: APP.4.4.A15 (Increased Protection Needs) recommends dedicated Kubernetes clusters or dedicated nodes for applications with very high protection needs.
+      doc: compliance/de-bsi-grundschutz/2022/compendium-2022-en.md
+      page: 481
+      quote: Applications with very high protection needs SHOULD each use their own Kubernetes clusters or dedicated nodes that are not available for other applications.
+    - claim: SYS.1.6.A6 (Basic Requirement) mandates that all container images originate from trusted sources with a clearly identifiable creator.
+      doc: compliance/de-bsi-grundschutz/2022/compendium-2022-en.md
+      page: 562
+      quote: It MUST be ensured that all images used originate from trusted sources. The creator of each image MUST be clearly identifiable.
+  eu-ai-act:
+    - claim: Regulation (EU) 2024/1689 (EU AI Act) Art. 113 sets phased application starting 2 February 2025 for Chapters I and II (AI literacy and prohibited practices), 2 August 2025 for GPAI, and 2 August 2026 general application (with high-risk timelines subsequently extended by Regulation (EU) 2026/1744).
+      doc: compliance/eu-ai-act/2024-1689/regulation-2024-1689.md
+      page: 123
+      quote: 'It shall apply from 2 August 2026. However: (a) Chapters I and II shall apply from 2 February 2025;'
+    - claim: EU AI Act Art. 5(1)(e) prohibits creating or expanding facial recognition databases through untargeted scraping of facial images from the internet or CCTV footage.
+      doc: compliance/eu-ai-act/2024-1689/regulation-2024-1689.md
+      page: 51
+      quote: (e) the placing on the market, the putting into service for this specific purpose, or the use of AI systems that create or expand facial recognition databases through the untargeted scraping of facial images from the internet or CCTV footage;
+    - claim: EU AI Act Art. 15 requires high-risk AI systems to be designed and developed to achieve an appropriate level of accuracy, robustness, and cybersecurity throughout their lifecycle.
+      doc: compliance/eu-ai-act/2024-1689/regulation-2024-1689.md
+      page: 61
+      quote: High-risk AI systems shall be designed and developed in such a way that they achieve an appropriate level of accuracy, robustness, and cybersecurity
+    - claim: EU AI Act Art. 55(1)(a) requires providers of general-purpose AI models with systemic risk to conduct and document adversarial testing to identify and mitigate systemic risks.
+      doc: compliance/eu-ai-act/2024-1689/regulation-2024-1689.md
+      page: 86
+      quote: (a) perform model evaluation in accordance with standardised protocols and tools reflecting the state of the art, including conducting and documenting adversarial testing of the model with a view to identifying and mitigating systemic risks;
+    - claim: EU AI Act Art. 99(3) sets maximum administrative fines up to EUR 35 million or 7% of total worldwide annual turnover for non-compliance with Art. 5 prohibited practices.
+      doc: compliance/eu-ai-act/2024-1689/regulation-2024-1689.md
+      page: 115
+      quote: Non-compliance with the prohibition of the AI practices referred to in Article 5 shall be subject to administrative fines of up to EUR 35 000 000 or, if the offender is an undertaking, up to 7 %
   eu-cloud-sovereignty:
     - claim: 'European Commission DG DIGIT Cloud Sovereignty Framework (Version 1.2.1 – Oct. 2025) establishes a twofold procurement assessment: mandatory minimum Sovereignty Effectiveness Assurance Levels (SEAL) per objective (non-compliant tenders are rejected) plus a weighted Sovereignty Score serving as an Award Criterion.'
       doc: compliance/eu-cloud-sovereignty/2025/cloud-sovereignty-framework.md
@@ -1556,6 +1638,94 @@ compliance:
       doc: compliance/eu-cloud-sovereignty/2025/cloud-sovereignty-framework.md
       page: 6
       quote: The Contracting Authority will compute a global Sovereignty Score complementary to the Sovereign Effective Assurance Levels, using the same questions involved in the assessment of the Sovereignty Objectives effectiveness.
+  eu-cra:
+    - claim: Regulation (EU) 2024/2847 (Cyber Resilience Act) Art. 71(2) applies generally from 11 December 2027, with Art. 14 vulnerability and incident reporting applying from 11 September 2026 and Chapter IV conformity assessment bodies from 11 June 2026.
+      doc: compliance/eu-cra/2024-2847/regulation-2024-2847.md
+      page: 67
+      quote: This Regulation shall apply from 11 December 2027. However, Article 14 shall apply from 11 September 2026 and Chapter IV (Articles 35 to 51) shall apply from 11 June 2026.
+    - claim: CRA Annex I Part I requires products with digital elements to be made available on the market without known exploitable vulnerabilities and with a secure-by-default configuration.
+      doc: compliance/eu-cra/2024-2847/regulation-2024-2847.md
+      page: 68
+      quote: (a) be made available on the market without known exploitable vulnerabilities; (b) be made available on the market with a secure by default configuration
+    - claim: CRA Annex I Part II requires manufacturers to draw up a software bill of materials (SBOM) in a commonly used and machine-readable format covering at least top-level dependencies.
+      doc: compliance/eu-cra/2024-2847/regulation-2024-2847.md
+      page: 68
+      quote: (1) identify and document vulnerabilities and components contained in products with digital elements, including by drawing up a software bill of materials in a commonly used and machine-readable format covering at the very least the top-level dependencies of the products;
+    - claim: CRA Art. 14(2)(a) requires manufacturers to submit an early warning notification of an actively exploited vulnerability within 24 hours of becoming aware of it.
+      doc: compliance/eu-cra/2024-2847/regulation-2024-2847.md
+      page: 38
+      quote: (a) an early warning notification of an actively exploited vulnerability, without undue delay and in any event within 24 hours of the manufacturer becoming aware of it
+    - claim: CRA Art. 64(2) sets administrative fines up to EUR 15 million or 2.5% of total worldwide annual turnover for non-compliance with Annex I essential requirements or Arts. 13 and 14.
+      doc: compliance/eu-cra/2024-2847/regulation-2024-2847.md
+      page: 64
+      quote: Articles 13 and 14 shall be subject to administrative fines of up to EUR 15 000 000 or, if the offender is an undertaking, up to 2,5 % of the its total worldwide annual turnover
+  eu-dora:
+    - claim: Regulation (EU) 2022/2554 (DORA) Art. 64 enters into force on the 20th day following OJ publication (16 January 2023) and applies from 17 January 2025.
+      doc: compliance/eu-dora/2022-2554/regulation-2022-2554.md
+      page: 79
+      quote: This Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union. It shall apply from 17 January 2025.
+    - claim: DORA Art. 6(1) requires financial entities to maintain a sound, comprehensive, and well-documented ICT risk management framework as part of their overall risk management system.
+      doc: compliance/eu-dora/2022-2554/regulation-2022-2554.md
+      page: 30
+      quote: Financial entities shall have a sound, comprehensive and well-documented ICT risk management framework as part of their overall risk management system
+    - claim: DORA Art. 12(3) mandates that when restoring backup data using own systems, financial entities must use ICT systems physically and logically segregated from the source ICT system.
+      doc: compliance/eu-dora/2022-2554/regulation-2022-2554.md
+      page: 35
+      quote: When restoring backup data using own systems, financial entities shall use ICT systems that are physically and logically segregated from the source ICT system.
+    - claim: DORA Art. 19(1) requires financial entities to report major ICT-related incidents to the relevant competent authority.
+      doc: compliance/eu-dora/2022-2554/regulation-2022-2554.md
+      page: 41
+      quote: Financial entities shall report major ICT-related incidents to the relevant competent authority as referred to in Article 46 in accordance with paragraph 4 of this Article.
+    - claim: DORA Art. 26(2) requires threat-led penetration testing (TLPT) covering critical or important functions on live production systems.
+      doc: compliance/eu-dora/2022-2554/regulation-2022-2554.md
+      page: 46
+      quote: Each threat-led penetration test shall cover several or all critical or important functions of a financial entity, and shall be performed on live production systems supporting such functions.
+    - claim: DORA Art. 35(8) authorizes the Lead Overseer to impose daily periodic penalty payments up to 1% of average daily worldwide turnover on non-compliant critical ICT third-party service providers.
+      doc: compliance/eu-dora/2022-2554/regulation-2022-2554.md
+      page: 59
+      quote: The amount of the periodic penalty payment, calculated from the date stipulated in the decision imposing the periodic penalty payment, shall be up to 1 % of the average daily worldwide turnover of the critical ICT third-party service provider in the preceding business year.
+  eu-gdpr:
+    - claim: Regulation (EU) 2016/679 (GDPR) Art. 99 enters into force on the 20th day following OJ publication and applies from 25 May 2018.
+      doc: compliance/eu-gdpr/2016-679/regulation-2016-679.md
+      page: 87
+      quote: This Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union. 2. It shall apply from 25 May 2018.
+    - claim: GDPR Art. 32(1)(b) requires appropriate technical and organisational measures ensuring ongoing confidentiality, integrity, availability, and resilience of processing systems and services.
+      doc: compliance/eu-gdpr/2016-679/regulation-2016-679.md
+      page: 52
+      quote: (b) the ability to ensure the ongoing confidentiality, integrity, availability and resilience of processing systems and services;
+    - claim: GDPR Art. 33(1) requires controllers to notify personal data breaches to the competent supervisory authority without undue delay and, where feasible, within 72 hours of becoming aware.
+      doc: compliance/eu-gdpr/2016-679/regulation-2016-679.md
+      page: 52
+      quote: In the case of a personal data breach, the controller shall without undue delay and, where feasible, not later than 72 hours after having become aware of it
+    - claim: GDPR Art. 35(1) mandates a data protection impact assessment (DPIA) prior to processing likely to result in high risk to the rights and freedoms of natural persons.
+      doc: compliance/eu-gdpr/2016-679/regulation-2016-679.md
+      page: 53
+      quote: Where a type of processing in particular using new technologies, and taking into account the nature, scope, context and purposes of the processing, is likely to result in a high risk to the rights and freedoms of natural persons, the controller shall, prior to the processing, carry out an assessment of the impact of the envisaged processing operations on the protection of personal data.
+    - claim: GDPR Art. 83(5) sets maximum administrative fines up to EUR 20 million or 4% of total worldwide annual turnover of the preceding financial year, whichever is higher.
+      doc: compliance/eu-gdpr/2016-679/regulation-2016-679.md
+      page: 83
+      quote: 'Infringements of the following provisions shall, in accordance with paragraph 2, be subject to administrative fines up to 20 000 000 EUR, or in the case of an undertaking, up to 4 % of the total worldwide annual turnover of the preceding financial year, whichever is higher:'
+  eu-nis2:
+    - claim: Directive (EU) 2022/2555 (NIS2) Art. 41(1) requires EU Member States to adopt and publish national transposition measures by 17 October 2024 (applying from 18 October 2024).
+      doc: compliance/eu-nis2/2022-2555/directive-2022-2555.md
+      page: 63
+      quote: By 17 October 2024, Member States shall adopt and publish the measures necessary to comply with this Directive.
+    - claim: NIS2 Art. 21(2) mandates an all-hazards cybersecurity risk-management approach protecting network and information systems and their physical environment across ten mandatory baseline areas.
+      doc: compliance/eu-nis2/2022-2555/directive-2022-2555.md
+      page: 48
+      quote: The measures referred to in paragraph 1 shall be based on an all-hazards approach that aims to protect network and information systems and the physical environment of those systems from incidents
+    - claim: NIS2 Art. 23(4)(a) requires submitting an early warning of a significant incident without undue delay and within 24 hours of becoming aware.
+      doc: compliance/eu-nis2/2022-2555/directive-2022-2555.md
+      page: 50
+      quote: (a) without undue delay and in any event within 24 hours of becoming aware of the significant incident, an early warning,
+    - claim: NIS2 Art. 23(4)(b) requires submitting an incident notification within 72 hours of becoming aware of a significant incident (followed by a final report within 1 month).
+      doc: compliance/eu-nis2/2022-2555/directive-2022-2555.md
+      page: 50
+      quote: (b) without undue delay and in any event within 72 hours of becoming aware of the significant incident, an incident notification
+    - claim: NIS2 Art. 34(4) sets maximum administrative fines of at least EUR 10 million or at least 2% of total worldwide annual turnover for essential entities.
+      doc: compliance/eu-nis2/2022-2555/directive-2022-2555.md
+      page: 60
+      quote: Member States shall ensure that where they infringe Article 21 or 23, essential entities are subject, in accordance with paragraphs 2 and 3 of this Article, to administrative fines of a maximum of at least EUR 10 000 000 or of a maximum of at least 2 % of the total worldwide annual turnover in the preceding financial year
   gb-ncsc-caf:
     - claim: UK NCSC Cyber Assessment Framework (CAF) 4.0 is organized into 4 outcome-focused Objectives (A Managing security risk, B Protecting against cyber attack, C Detecting Cyber Security Events, D Minimising the impact of cyber security incidents) and 14 Principles backed by Indicators of Good Practice (IGPs) rather than a prescriptive checklist.
       doc: compliance/gb-ncsc-caf/4.0/caf-4-0.md
@@ -1581,6 +1751,63 @@ compliance:
       doc: compliance/gb-ncsc-caf/4.0/caf-4-0.md
       page: 62
       quote: The organisation proactively seeks to detect, within networks and information systems, adverse activity affecting, or with the potential to affect, the operation of essential functions even when the activity evades standard security prevent / detect solutions (or when standard solutions are not deployable).
+  nerc-cip:
+    - claim: NERC CIP-002-5.1a defines the 15-minute real-time scoping horizon for BES Cyber Assets and requires identifying High-, Medium-, and Low-Impact BES Cyber Systems under Attachment 1.
+      doc: compliance/nerc-cip/5.1a/cip-002-5.1a.md
+      page: 5
+      quote: BES Cyber Assets are those Cyber Assets that, if rendered unavailable, degraded, or misused, would adversely impact the reliable operation of the BES within 15 minutes
+    - claim: NERC CIP-003-9 Attachment 1 Section 6 requires a risk-mitigation process (determining, disabling, and detecting malicious communications) for Low-Impact BES assets where vendor electronic remote access is established.
+      doc: compliance/nerc-cip/9/cip-003-9.md
+      page: 23
+      quote: For assets containing low impact BES Cyber System(s) identified pursuant to CIP‐002, that allow vendor electronic remote access, the Responsible Entity shall implement a process to mitigate risks associated with vendor electronic remote access, where such access has been established under Section 3.1.
+    - claim: NERC CIP-004-7 R5.1 requires initiating removal of unescorted physical access and Interactive Remote Access upon termination and completing removals within 24 hours.
+      doc: compliance/nerc-cip/7/cip-004-7.md
+      page: 13
+      quote: A process to initiate removal of an individual’s ability for unescorted physical access and Interactive Remote Access upon a termination action, and complete the removals within 24 hours of the termination action
+    - claim: NERC CIP-005-7 R2.1 mandates an Intermediate System for all Interactive Remote Access so initiating assets never directly access applicable Cyber Assets (alongside MFA and vendor remote-access determination/termination in R2.3–R2.5).
+      doc: compliance/nerc-cip/7/cip-005-7.md
+      page: 8
+      quote: For all Interactive Remote Access, utilize an Intermediate System such that the Cyber Asset initiating Interactive Remote Access does not directly access an applicable Cyber Asset.
+    - claim: NERC CIP-006-6 R1.9 mandates retaining authorized unescorted physical access entry logs into each Physical Security Perimeter for at least 90 calendar days.
+      doc: compliance/nerc-cip/6/cip-006-6.md
+      page: 9
+      quote: Retain physical access logs of entry of individuals with authorized unescorted physical access into each Physical Security Perimeter for at least ninety calendar days.
+    - claim: NERC CIP-007-6 R2.2 requires evaluating released security patches for applicability at least once every 35 calendar days (followed by apply/mitigation plans within 35 days under R2.3).
+      doc: compliance/nerc-cip/6/cip-007-6.md
+      page: 10
+      quote: At least once every 35 calendar days, evaluate security patches for applicability that have been released since the last evaluation from the source or sources identified in Part 2.1.
+    - claim: NERC CIP-007-6 R4.3 requires retaining security event logs for at least 90 consecutive calendar days (High and Medium at Control Centers, where technically feasible) and R4.4 requires reviewing logged events at least every 15 calendar days for High-Impact BES.
+      doc: compliance/nerc-cip/6/cip-007-6.md
+      page: 17
+      quote: Where technically feasible, retain applicable event logs identified in Part 4.1 for at least the last 90 consecutive calendar days except under CIP Exceptional Circumstances.
+    - claim: NERC CIP-008-6 R4 requires notifying E-ISAC and, if subject to U.S. jurisdiction, NCCIC (or their successors, i.e., CISA) within 1 hour for Reportable Cyber Security Incidents and by end of next calendar day for attempted compromises (R4.2).
+      doc: compliance/nerc-cip/6/cip-008-6.md
+      page: 11
+      quote: Electricity Information Sharing and Analysis Center (E-ISAC) and, if subject to the jurisdiction of the United States, the United States National Cybersecurity and Communications Integration Center
+    - claim: NERC CIP-009-6 R2.3 mandates operational exercise testing of High-Impact BES Cyber System recovery plans at least once every 36 calendar months.
+      doc: compliance/nerc-cip/6/cip-009-6.md
+      page: 8
+      quote: Test each of the recovery plans referenced in Requirement R1 at least once every 36 calendar months through an operational exercise of the recovery plans
+    - claim: NERC CIP-010-4 R1.3 requires updating the five-element baseline configuration within 30 calendar days of completing a baseline-deviating change, and R2.1 mandates monitoring High-Impact BES every 35 calendar days for unauthorized changes.
+      doc: compliance/nerc-cip/4/cip-010-4.md
+      page: 10
+      quote: Monitor at least once every 35 calendar days for changes to the baseline configuration (as described in Requirement R1, Part 1.1). Document and investigate detected unauthorized changes.
+    - claim: NERC CIP-011-3 R1.2 requires methods to protect and securely handle BES Cyber System Information (BCSI) to mitigate confidentiality risks, plus R2 media reuse and disposal protections.
+      doc: compliance/nerc-cip/3/cip-011-3.md
+      page: 6
+      quote: Method(s) to protect and securely handle BCSI to mitigate risks of compromising confidentiality.
+    - claim: NERC CIP-012-2 R1.2 requires identifying methods to mitigate risks from losing the ability to communicate Real-time Assessment and Real-time monitoring data between Control Centers.
+      doc: compliance/nerc-cip/2/cip-012-2.md
+      page: 2
+      quote: Identification of method(s) used to mitigate the risk(s) posed by the loss of the ability to communicate Real-time Assessment and Real-time monitoring data between Control Centers;
+    - claim: NERC CIP-013-2 R1.2.5 requires supply chain procurement processes to address verification of software integrity and authenticity of vendor software and patches for BES Cyber Systems, EACMS, and PACS.
+      doc: compliance/nerc-cip/2/cip-013-2.md
+      page: 4
+      quote: Verification of software integrity and authenticity of all software and patches provided by the vendor for use in the BES Cyber System and their associated EACMS and PACS; and
+    - claim: NERC CIP-015-1 R1.1 requires risk-based internal network security monitoring data feeds for High-Impact and Medium-Impact-with-ERC ESPs, with R2 anomalous-data retention until evaluation completes and R3 tamper protection.
+      doc: compliance/nerc-cip/1/cip-015-1.md
+      page: 4
+      quote: Implement, using a risk-based rationale, network data feed(s) to monitor network activity; including connections, devices, and network communications.
   nist-800-53-r5:
     - claim: NIST SP 800-53 Rev. 5 (September 2020, updated 12-10-2020) organizes security and privacy controls into 20 families (AC, AT, AU, CA, CM, CP, IA, IR, MA, MP, PE, PL, PM, PS, PT, RA, SA, SC, SI, SR) containing base controls and control enhancements.
       doc: compliance/nist-800-53-r5/r5/sp-800-53-r5.md

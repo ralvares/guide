@@ -81,8 +81,27 @@ portfolio:
     notes: Documented inside OpenShift Container Platform 5.0 Administer & What's new PDFs.
   - id: openshift-virtualization
     name: Red Hat OpenShift Virtualization
-    inherits_from: ocp
-    notes: Documented inside OpenShift Container Platform 5.0 Secure, Administer & What's new PDFs.
+    guides:
+      - guide: whats-new
+        version: "5.0"
+        title: "Red Hat OpenShift Virtualization 5.0 — What's new"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_openshift_virtualization/5.0/pdfs/virt-whats-new-5-0-pdf.pdf
+      - guide: secure
+        version: "5.0"
+        title: "Red Hat OpenShift Virtualization 5.0 — Secure"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_openshift_virtualization/5.0/pdfs/virt-secure-5-0-pdf.pdf
+      - guide: discover
+        version: "5.0"
+        title: "Red Hat OpenShift Virtualization 5.0 — Discover"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_openshift_virtualization/5.0/pdfs/virt-discover-5-0-pdf.pdf
+      - guide: plan
+        version: "5.0"
+        title: "Red Hat OpenShift Virtualization 5.0 — Plan"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_openshift_virtualization/5.0/pdfs/virt-plan-5-0-pdf.pdf
   - id: secrets-store-csi
     name: Secrets Store CSI Driver Operator
     inherits_from: ocp
@@ -324,6 +343,26 @@ portfolio:
         title: "Red Hat Trusted Profile Analyzer 3.2 — Discover"
         format: pdf
         url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_trusted_profile_analyzer/3.2/pdfs/tpa-discover-3-2-pdf.pdf
+      - guide: get-started
+        version: "3.2"
+        title: "Red Hat Trusted Profile Analyzer 3.2 — Get started"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_trusted_profile_analyzer/3.2/pdfs/tpa-get-started-3-2-pdf.pdf
+      - guide: plan
+        version: "3.2"
+        title: "Red Hat Trusted Profile Analyzer 3.2 — Plan"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_trusted_profile_analyzer/3.2/pdfs/tpa-plan-3-2-pdf.pdf
+      - guide: secure
+        version: "3.2"
+        title: "Red Hat Trusted Profile Analyzer 3.2 — Secure"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_trusted_profile_analyzer/3.2/pdfs/tpa-secure-3-2-pdf.pdf
+      - guide: integrate
+        version: "3.2"
+        title: "Red Hat Trusted Profile Analyzer 3.2 — Integrate (including Red Hat Dependency Analytics)"
+        format: pdf
+        url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_trusted_profile_analyzer/3.2/pdfs/tpa-integrate-3-2-pdf.pdf
 
   - id: rhda
     name: Red Hat Dependency Analytics
@@ -533,9 +572,137 @@ compliance:
     guides:
       - guide: ecc-en
         version: "1-2018"
-        title: "Saudi NCA Essential Cybersecurity Controls (ECC-1:2018 PDF; ECC-2:2024 updated 4-domain structure on NCA portal)"
+        title: "Saudi NCA Essential Cybersecurity Controls (ECC-1:2018 cached PDF; ECC-2:2024 CDN intermittently rate-limits automated CLI fetches — drop ECC-2:2024 PDF into sources/pdfs/ to upgrade)"
         format: pdf
         url: https://nca.gov.sa/ecc-en.pdf
+
+  - id: nerc-cip
+    name: NERC CIP Reliability Standards
+    guides:
+      - guide: cip-002-5.1a
+        version: "5.1a"
+        title: "NERC CIP-002-5.1a — BES Cyber System Categorization"
+        format: pdf
+        url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-002-5.1a.pdf
+      - guide: cip-003-9
+        version: "9"
+        title: "NERC CIP-003-9 — Security Management Controls"
+        format: pdf
+        url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-003-9.pdf
+      - guide: cip-004-7
+        version: "7"
+        title: "NERC CIP-004-7 — Personnel & Training"
+        format: pdf
+        url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-004-7.pdf
+      - guide: cip-005-7
+        version: "7"
+        title: "NERC CIP-005-7 — Electronic Security Perimeter(s)"
+        format: pdf
+        url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-005-7.pdf
+      - guide: cip-006-6
+        version: "6"
+        title: "NERC CIP-006-6 — Physical Security of BES Cyber Systems"
+        format: pdf
+        url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-006-6.pdf
+      - guide: cip-007-6
+        version: "6"
+        title: "NERC CIP-007-6 — System Security Management"
+        format: pdf
+        url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-007-6.pdf
+      - guide: cip-008-6
+        version: "6"
+        title: "NERC CIP-008-6 — Incident Reporting and Response Planning"
+        format: pdf
+        url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-008-6.pdf
+      - guide: cip-009-6
+        version: "6"
+        title: "NERC CIP-009-6 — Recovery Plans for BES Cyber Systems"
+        format: pdf
+        url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-009-6.pdf
+      - guide: cip-010-4
+        version: "4"
+        title: "NERC CIP-010-4 — Configuration Change Management and Vulnerability Assessments"
+        format: pdf
+        url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-010-4.pdf
+      - guide: cip-011-3
+        version: "3"
+        title: "NERC CIP-011-3 — Information Protection"
+        format: pdf
+        url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-011-3.pdf
+      - guide: cip-012-2
+        version: "2"
+        title: "NERC CIP-012-2 — Communications between Control Centers"
+        format: pdf
+        url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-012-2.pdf
+      - guide: cip-013-2
+        version: "2"
+        title: "NERC CIP-013-2 — Supply Chain Risk Management"
+        format: pdf
+        url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-013-2.pdf
+      - guide: cip-015-1
+        version: "1"
+        title: "NERC CIP-015-1 — Internal Network Security Monitoring"
+        format: pdf
+        url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-015-1.pdf
+
+  - id: de-bsi-grundschutz
+    name: BSI IT-Grundschutz Compendium
+    guides:
+      - guide: compendium-2023-de
+        version: "2023"
+        title: "BSI IT-Grundschutz-Kompendium Edition 2023 (DE)"
+        format: pdf
+        url: https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/IT_Grundschutz_Kompendium_Edition2023.pdf?__blob=publicationFile&v=4
+      - guide: compendium-2022-en
+        version: "2022"
+        title: "BSI IT-Grundschutz Compendium Edition 2022 (EN)"
+        format: pdf
+        url: https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Grundschutz/International/bsi_it_gs_comp_2022.pdf?__blob=publicationFile&v=2
+
+  - id: eu-dora
+    name: EU Digital Operational Resilience Act (DORA)
+    guides:
+      - guide: regulation-2022-2554
+        version: "2022-2554"
+        title: "Regulation (EU) 2022/2554 (DORA) — Official Journal of the European Union"
+        format: pdf
+        url: https://publications.europa.eu/resource/cellar/0caf473a-85bd-11ed-9887-01aa75ed71a1.0006.01/DOC_1
+
+  - id: eu-nis2
+    name: EU NIS2 Directive
+    guides:
+      - guide: directive-2022-2555
+        version: "2022-2555"
+        title: "Directive (EU) 2022/2555 (NIS2) — Official Journal of the European Union"
+        format: pdf
+        url: https://publications.europa.eu/resource/cellar/9b84d482-85bd-11ed-9887-01aa75ed71a1.0006.01/DOC_1
+
+  - id: eu-cra
+    name: EU Cyber Resilience Act (CRA)
+    guides:
+      - guide: regulation-2024-2847
+        version: "2024-2847"
+        title: "Regulation (EU) 2024/2847 (CRA) — Official Journal of the European Union"
+        format: pdf
+        url: https://publications.europa.eu/resource/cellar/21b7d4eb-a6e2-11ef-85f0-01aa75ed71a1.0006.01/DOC_1
+
+  - id: eu-ai-act
+    name: EU Artificial Intelligence Act (AI Act)
+    guides:
+      - guide: regulation-2024-1689
+        version: "2024-1689"
+        title: "Regulation (EU) 2024/1689 (EU AI Act) — Official Journal of the European Union"
+        format: pdf
+        url: https://publications.europa.eu/resource/cellar/dc8116a1-3fe6-11ef-865a-01aa75ed71a1.0006.01/DOC_1
+
+  - id: eu-gdpr
+    name: EU General Data Protection Regulation (GDPR)
+    guides:
+      - guide: regulation-2016-679
+        version: "2016-679"
+        title: "Regulation (EU) 2016/679 (GDPR) — Official Journal of the European Union"
+        format: pdf
+        url: https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0006.01/DOC_1
 
   - id: cis-controls-v8
     name: CIS Controls v8 / CIS OpenShift Benchmark
@@ -552,7 +719,12 @@ compliance:
     access: restricted
     reason: PCI Security Standards Council document library requires click-through license agreement; verify manually against official PCI SSC PDF.
 
-  - id: eur-lex-regulations
-    name: EU DORA, NIS2, CRA, AI Act, GDPR (EUR-Lex)
+  - id: disa-stig-ocp
+    name: DISA STIG for Red Hat OpenShift Container Platform
     access: restricted
-    reason: eur-lex.europa.eu enforces AWS WAF JS challenge against automated CLI fetchers; download official EUR-Lex PDFs manually into sources/pdfs/ if local offline text is desired.
+    reason: Published via DoD Cyber Exchange as STIG ZIP/XCCDF bundle rather than an open standalone PDF; technical rules are verified via Compliance Operator ocp4-stig profiles in imported/compliance-operator/rules.yaml. Drop official PDF into sources/pdfs/ if desired.
+
+  - id: regional-portal-standards
+    name: UAE IA v2/v2.1 (CSC), Qatar NIAS v2.1 (NCSA), SAMA CSF (SAMA Rulebook)
+    access: restricted
+    reason: Official national portals (csc.gov.ae, ncsa.gov.qa, rulebook.sama.gov.sa) do not expose stable unauthenticated direct PDF URLs; drop official PDFs manually into sources/pdfs/ to promote to Tier 1.

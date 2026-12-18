@@ -59,6 +59,9 @@ export const FORBIDDEN_CONTENT_PHRASES = [
   { id: 'no_volsync_unverified', re: /\bVolSync\b/i, msg: 'VolSync is not a verified portfolio resilience feature (OADP 1.3+ uses built-in Kopia Data Mover)' },
   { id: 'no_pci_dss_4_0_1_co_profile', re: /\bPCI DSS 4\.0\/4\.0\.1\b/, msg: 'Compliance Operator ships PCI DSS 4.0 profiles (ocp4-pci-dss-4-0 / rhcos4-pci-dss-4-0), not 4.0.1' },
   { id: 'no_mend_renovate_branding', re: /\bMend Renovate\b/i, msg: 'Cached Lightwell docs refer to Renovate (third-party), not Mend Renovate' },
+  { id: 'no_dora_art_12_5_backup_segregation', re: /DORA\s+Art\.\s*12\(5\)[^\n.]{0,80}(?:backup|segregated)/i, msg: 'DORA physically and logically segregated backup restoration systems are mandated in Art. 12(3) (Art. 12(5) covers CSD secondary processing sites)' },
+  { id: 'no_cip_008_r4_1_1hour_timeline', re: /R4\.1\s+reporting[^\n.]{0,80}1\s+hour/i, msg: 'NERC CIP-008-6 1-hour / next-calendar-day initial reporting timelines are in Requirement R4.2 (R4.1 defines minimum report attributes)' },
+  { id: 'no_rox_plaintext_hyphen_typo', re: /\bROX-PLAINTEXT_ENDPOINTS\b/, msg: 'RHACS Central environment variable uses underscore ROX_PLAINTEXT_ENDPOINTS (not hyphen ROX-PLAINTEXT_ENDPOINTS)' },
 ];
 
 export function lintShellCli(cmd) {

@@ -901,6 +901,22 @@ for (const prod of portfolio.products) {
       `Product "${prod.id}" summary must surface Technology Preview scope explicitly`,
     );
   }
+  check(
+    'Pillar 7: Portfolio',
+    `product:${prod.id}:no_legacy_5_0_html_url`,
+    !/\/5\.0\/html\//.test(pPage.docs ?? '') && (pPage.features ?? []).every((f) => !/\/5\.0\/html\//.test(f.docs_url ?? '')),
+    `Product "${prod.id}" or one of its features uses a legacy /5.0/html/ URL instead of Red Hat Docs 2.0`,
+  );
+  for (let ei = 0; ei < (pPage.evidence ?? []).length; ei++) {
+    const ev = pPage.evidence[ei];
+    const hasMd = /\*\*[^*\n]+\*\*|`[^`\n]+`/.test(`${ev.claim ?? ''} ${ev.quote ?? ''}`);
+    check(
+      'Pillar 7: Evidence Grounding',
+      `product:${prod.id}:evidence[${ei}]:plain_text`,
+      !hasMd,
+      `Compiled evidence entry ${ei} on product "${prod.id}" leaks raw Markdown (**bold** or \`code\`) into plain-text UI`,
+    );
+  }
 }
 
 // Permanent regression guards imported from scripts/lib/audit-guards.mjs (unit-tested in scripts/test.mjs)

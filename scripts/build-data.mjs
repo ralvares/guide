@@ -232,7 +232,7 @@ export function buildData({
         return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/networking-understand_ovn_kubernetes_network_plugin_con`;
       }
       if (rel.startsWith('backup_and_restore/control_plane_backup_and_restore')) {
-        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/html/backup_and_restore/index`;
+        return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/administer-backup_and_restore_etcd_data_con`;
       }
       if (rel.startsWith('backup_and_restore/')) {
         return `https://docs.redhat.com/en/documentation/openshift_container_platform/${ver}/administer-oadp_intro`;
@@ -1185,21 +1185,31 @@ export function buildData({
       evidenceMap = parseStrictYaml(evPath).data;
     }
   }
+  const stripInlineMd = (s) =>
+    String(s ?? '')
+      .replace(/\*\*([^*\n]+)\*\*/g, '$1')
+      .replace(/`([^`\n]+)`/g, '$1');
   const mapEvidenceList = (subject, entries) =>
     (entries ?? [])
       .filter((e) => e && e.claim && e.doc && e.quote)
       .map((e) => ({
         subject,
-        claim: e.claim,
+        claim: stripInlineMd(e.claim),
         doc: e.doc,
         ...(typeof e.page === 'number' ? { page: e.page } : {}),
-        quote: e.quote,
+        quote: stripInlineMd(e.quote),
       }));
-  const PARTIAL_CACHE_PRODUCTS = new Set(['rhda', 'openshift-virtualization']);
+  const PARTIAL_CACHE_PRODUCTS = new Set();
   const REG_TO_EVIDENCE_KEY = {
+    'de/bsi-grundschutz': { key: 'de-bsi-grundschutz', tier1: true },
+    'eu/cra': { key: 'eu-cra', tier1: true },
+    'eu/dora': { key: 'eu-dora', tier1: true },
+    'eu/eu-ai-act': { key: 'eu-ai-act', tier1: true },
     'eu/eu-cloud-sovereignty': { key: 'eu-cloud-sovereignty', tier1: true },
-    'us/hipaa': { key: 'us-hipaa', tier1: true },
+    'eu/gdpr': { key: 'eu-gdpr', tier1: true },
+    'eu/nis2': { key: 'eu-nis2', tier1: true },
     'gb/ncsc-caf': { key: 'gb-ncsc-caf', tier1: true },
+    'us/hipaa': { key: 'us-hipaa', tier1: true },
     'sa/nca-ecc': {
       key: 'sa-nca-ecc',
       tier1: false,

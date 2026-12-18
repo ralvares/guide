@@ -4,12 +4,13 @@ short: OpenShift Virt
 tier: included-operator
 summary: >-
   Opt-in included KubeVirt-based operator that runs virtual machines alongside containers on OpenShift
-  (adding a hypervisor VM boundary and controlled KubeVirt CSI storage isolation for Hosted Control Planes,
-  OADP VM backups, and Compliance Operator 1.10 VM extension profiles; verify standalone OpenShift
-  Virtualization security internals against official OpenShift Virtualization documentation).
+  without requiring root privileges, adding a hypervisor VM boundary, non-root virt-launcher pods under
+  restricted Pod Security Standards, automatic KubeVirt/CDI/MAC-pool TLS certificate rotation, primary
+  UserDefinedNetwork tenant isolation, IBM Z Secure Execution and CCRV confidential VMs, ROSA short-lived
+  AWS IRSA token injection, and Compliance Operator VM compliance profiles.
 upstream:
   - KubeVirt
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/install-virt_planning_bare_metal_cluster_for_ocp_virt_prepare_to_install_on_bare_metal
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_virtualization/5.0
 vex_match:
   - "cpe:/a:redhat:container_native_virtualization:"
   - OpenShift Virtualization
@@ -17,4 +18,5 @@ sku:
   offerings:
     - Included with Red Hat OpenShift Container Platform
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

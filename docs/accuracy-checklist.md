@@ -2,7 +2,7 @@
 
 > **Zero-Memory-Reliance Tracking Spec:** Auto-generated from live compiled repo state by `npm run audit:checklist` (`scripts/audit-matrix.mjs --write-checklist`) and enforced deterministically by `npm run audit:strict` (`scripts/audit-strict.mjs`). Never check off an item from memory — re-run `npm run audit:strict && npm run audit:checklist` after every change.
 
-- **Last synced:** `2026-12-18T11:40:13.007Z` (`schema_version: 1.0`)
+- **Last synced:** `2026-12-18T12:19:32.005Z` (`schema_version: 1.0`)
 - **Total compiled nodes:** 14 tracks · 143 Q&As · 34 OpenShift-ecosystem products · 91 capabilities · 7 frameworks (544 controls) · 13 regulations · 41 hands-on labs · 32 walkthroughs · 11 Pulse briefings · 4 CVEs · 399 flashcards · 69 glossary terms
 
 ---
@@ -310,18 +310,18 @@ Run the full deterministic verification suite after every change (this script in
 
 ## 8. Upstream Evidence Grounding & `reviewed` Promotion Status
 
-- Cached upstream docs locked (`docs/upstream-sources.lock.yaml`): **69** official PDFs/guides
-- Verbatim upstream evidence bindings (`docs/evidence-map.yaml`): **97** features, **28** releases, **5** open compliance sources
-- Content promotion status: **542** `reviewed` / **52** `draft` (594 status-tracked YAML files)
+- Cached upstream docs locked (`docs/upstream-sources.lock.yaml`): **97** official PDFs/guides
+- Verbatim upstream evidence bindings (`docs/evidence-map.yaml`): **97** features, **28** releases, **12** open compliance sources
+- Content promotion status: **553** `reviewed` / **41** `draft` (594 status-tracked YAML files)
 
 | Content Layer | `reviewed` | `draft` |
 | --- | ---: | ---: |
 | `content/capabilities/` | 91 | 0 |
-| `content/compliance/` | 18 | 16 |
+| `content/compliance/` | 25 | 9 |
 | `content/gaps/` | 18 | 0 |
 | `content/library/` | 101 | 0 |
 | `content/people/` | 15 | 0 |
-| `content/portfolio/` | 127 | 4 |
+| `content/portfolio/` | 131 | 0 |
 | `content/proof/` | 0 | 32 |
 | `content/pulse/` | 15 | 0 |
 | `content/use-cases/` | 157 | 0 |

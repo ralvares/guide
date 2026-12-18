@@ -37,4 +37,5 @@ auditor_guidance:
     - Timestamped 35-day CIP-007-6 R2 patch assessment and mitigation-plan ledger backed by Red Hat VEX/errata and Red Hat Advanced Cluster Security (RHACS) and Quay CVE exports, paired with immutable 90-day SIEM log archives and signed 15-day review sheets (R4).
     - Immutable GitOps/MachineConfig baseline snapshots with 30-day change records (CIP-010-4 R1), Compliance Operator ARF reports, File Integrity Operator AIDE scan logs, and formal R3/R4 TCA procedures.
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

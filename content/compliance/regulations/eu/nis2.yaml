@@ -54,4 +54,5 @@ links:
     title: Red Hat Security & European Compliance Blog (NIS2, DORA, CRA)
     url: https://www.redhat.com/en/blog/channel/security
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

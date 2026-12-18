@@ -50,4 +50,5 @@ resolution: process
 in_force: '2026-08-02'
 url: https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32024R1689
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

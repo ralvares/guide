@@ -1,19 +1,26 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Virtual machine hypervisor boundary, KubeVirt CSI & UDN isolation
+name: Virtual machine hypervisor isolation, non-root pods, RBAC & automatic TLS rotation
 summary: >-
-  Opt-in included KubeVirt-based operator providing hypervisor VM boundaries (including pinning Hosted
-  Control Planes to dedicated VMs with controlled KubeVirt CSI storage isolation), User-Defined Networks
-  (CUDN Localnet GA since 4.19), OADP VM backups, and Compliance Operator 1.10 VM extension profiles.
+  Opt-in included KubeVirt-based operator running VM workloads without root privileges under Kubernetes
+  restricted Pod Security Standards and the non-privileged kubevirt-controller SCC, adding automatic TLS
+  certificate rotation (KubeVirt daily, CDI every 15 days, MAC pool yearly), primary UserDefinedNetwork
+  tenant isolation, hosted control plane VM pinning and KubeVirt CSI storage isolation, IBM Z Secure
+  Execution and CCRV confidential VMs, ROSA short-lived AWS IRSA credential injection, and Compliance
+  Operator scanning.
 stages:
   - platform
   - runtime
-maturity: verify
+maturity: ga
 support: >-
-  Cached OpenShift 5.0 docs verify Hosted Control Planes VM hypervisor pinning, KubeVirt CSI storage
-  isolation, CUDN Localnet (GA since OCP 4.19, Secondary role only), OADP VM backup, and Compliance
-  Operator VM extension profiles. Standalone OpenShift Virtualization VM security internals (sVirt, vTPM,
-  live-migration TLS) are not yet locally verified and should be checked against official OpenShift
-  Virtualization documentation.
-docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/install-virt_planning_bare_metal_cluster_for_ocp_virt_prepare_to_install_on_bare_metal
+  Verified against OpenShift Virtualization 5.0 official guides (Discover, Plan, Secure, What's new) and
+  OpenShift 5.0 platform docs: non-root VM execution by default (kubevirt-controller SCC forbids privileged
+  containers and limits capabilities to SYS_NICE and NET_BIND_SERVICE); automatic TLS renewal; KubeVirt
+  Redfish API GA with bcrypt passwords; optional vTPM and AMD SEV (memory overhead documented); IBM Z
+  Secure Execution and CCRV; FIPS requires no extra setup on x86_64 (unavailable on s390x); ARM64 bare
+  metal supports Linux guests only without live migration or hotplug; Single-Node OpenShift lacks HA and
+  live migration; RHCOS workers required (RHEL workers unsupported). Opting out of default virtualization
+  RBAC role aggregation (roleAggregationStrategy: Manual) is Technology Preview.
+docs: https://docs.redhat.com/en/documentation/red_hat_openshift_virtualization/5.0/secure-virt_secure_the_virtualization_environment
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

@@ -321,6 +321,9 @@ function runGuardSelfTests(dataDir) {
     no_volsync_unverified: 'Use VolSync cross-site replication with OADP',
     no_pci_dss_4_0_1_co_profile: 'Compliance Operator profiles cover PCI DSS 4.0/4.0.1',
     no_mend_renovate_branding: 'Use Mend Renovate presets for Lightwell updates',
+    no_dora_art_12_5_backup_segregation: 'DORA Art. 12(5) requires backup restoration systems physically and logically segregated',
+    no_cip_008_r4_1_1hour_timeline: 'Mandatory R4.1 reporting of Reportable Cyber Security Incidents within 1 hour',
+    no_rox_plaintext_hyphen_typo: 'Deprecated ROX-PLAINTEXT_ENDPOINTS in RHACS 4.11',
   };
   for (const rule of FORBIDDEN_CONTENT_PHRASES) {
     const sample = badSamples[rule.id];

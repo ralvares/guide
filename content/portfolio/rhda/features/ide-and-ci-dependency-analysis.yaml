@@ -1,19 +1,24 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: IDE dependency analysis via Trusted Profile Analyzer Exhort endpoint
 summary: >-
-  IDE plugin that sends dependency analysis requests to the Red Hat Trusted Profile Analyzer Exhort
-  backend endpoint to generate package dependency and vulnerability reports within the IDE framework.
+  Visual Studio Code and IntelliJ IDEA extensions querying the Red Hat Trusted Profile Analyzer
+  (Exhort/Trustify) backend to surface inline open-source vulnerability alerts and detailed reports for
+  Dockerfiles and package manifests before commit, with per-dependency exhortignore exclusions.
 stages:
   - source
-maturity: verify
+maturity: ga
 support: >-
-  Verified only from the Exhort backend reference in Red Hat Trusted Profile Analyzer 3.2 documentation;
-  standalone RHDA IDE/CI support matrices are not cached locally and must be verified against official
-  RHDA product documentation.
-docs: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/
+  Verified against Red Hat Trusted Profile Analyzer 3.2 Integrate and Discover guides: supports Visual
+  Studio Code and IntelliJ IDEA analyzing Dockerfiles (requires syft in PATH), Maven (pom.xml), Gradle
+  (Groovy and Kotlin DSL), NPM (package.json), PNPM, Yarn (Berry and Classic), Python PIP
+  (requirements.txt), and Go mod (go.mod) with corresponding local toolchain binaries. Default extension
+  uses a Red Hat-maintained online service that accesses only manifest files (not full source code);
+  air-gapped or private environments require self-hosted Red Hat Trusted Profile Analyzer.
+docs: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2
 links:
   - type: blog
     title: Red Hat Developer — Security Topics
     url: https://developers.redhat.com/topics/security
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

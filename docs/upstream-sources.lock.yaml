@@ -4,8 +4,44 @@
 schema_version: 1
 generated_by: scripts/sync-docs-cache.mjs
 manifest: docs/upstream-sources.yaml
-count: 69
+count: 97
 documents:
+  - local_path: .docs-cache/compliance/de-bsi-grundschutz/2022/compendium-2022-en.md
+    category: compliance
+    id: de-bsi-grundschutz
+    version: "2022"
+    guide: compendium-2022-en
+    format: pdf
+    source_url: https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Grundschutz/International/bsi_it_gs_comp_2022.pdf?__blob=publicationFile&v=2
+    sha256: bdf26118264bc48e2fddc285ac794dfdfbb70d1ecaded52d9a161839ca713fb3
+    pages: 960
+    source_bytes: 5195767
+    md_chars: 2129282
+    fetched_at: 2026-12-18T11:51:19.688Z
+  - local_path: .docs-cache/compliance/de-bsi-grundschutz/2023/compendium-2023-de.md
+    category: compliance
+    id: de-bsi-grundschutz
+    version: "2023"
+    guide: compendium-2023-de
+    format: pdf
+    source_url: https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium/IT_Grundschutz_Kompendium_Edition2023.pdf?__blob=publicationFile&v=4
+    sha256: bf710b4e3cccf5792f71782b10ff014a39a49a04a6bcfa559e8210815e9a1050
+    pages: 858
+    source_bytes: 5682286
+    md_chars: 2509154
+    fetched_at: 2026-12-18T11:51:16.888Z
+  - local_path: .docs-cache/compliance/eu-ai-act/2024-1689/regulation-2024-1689.md
+    category: compliance
+    id: eu-ai-act
+    version: 2024-1689
+    guide: regulation-2024-1689
+    format: pdf
+    source_url: https://publications.europa.eu/resource/cellar/dc8116a1-3fe6-11ef-865a-01aa75ed71a1.0006.01/DOC_1
+    sha256: bba630444b3278e881066774002a1d7824308934f49ccfa203e65be43692f55e
+    pages: 144
+    source_bytes: 2583319
+    md_chars: 600940
+    fetched_at: 2026-12-18T11:51:20.835Z
   - local_path: .docs-cache/compliance/eu-cloud-sovereignty/2025/cloud-sovereignty-framework.md
     category: compliance
     id: eu-cloud-sovereignty
@@ -18,6 +54,54 @@ documents:
     source_bytes: null
     md_chars: 14298
     fetched_at: 2026-12-18T07:04:02.380Z
+  - local_path: .docs-cache/compliance/eu-cra/2024-2847/regulation-2024-2847.md
+    category: compliance
+    id: eu-cra
+    version: 2024-2847
+    guide: regulation-2024-2847
+    format: pdf
+    source_url: https://publications.europa.eu/resource/cellar/21b7d4eb-a6e2-11ef-85f0-01aa75ed71a1.0006.01/DOC_1
+    sha256: e3ecaabddf6e321fa04097d15dfcccc7309d0fe5896240ab7625a27d74ab1b0a
+    pages: 81
+    source_bytes: 1782351
+    md_chars: 357130
+    fetched_at: 2026-12-18T11:51:19.497Z
+  - local_path: .docs-cache/compliance/eu-dora/2022-2554/regulation-2022-2554.md
+    category: compliance
+    id: eu-dora
+    version: 2022-2554
+    guide: regulation-2022-2554
+    format: pdf
+    source_url: https://publications.europa.eu/resource/cellar/0caf473a-85bd-11ed-9887-01aa75ed71a1.0006.01/DOC_1
+    sha256: 85307f9e2a0409826dd0f54489645935816d16e929f0db4db3ef15badd11d38c
+    pages: 79
+    source_bytes: 1493241
+    md_chars: 311520
+    fetched_at: 2026-12-18T11:51:19.271Z
+  - local_path: .docs-cache/compliance/eu-gdpr/2016-679/regulation-2016-679.md
+    category: compliance
+    id: eu-gdpr
+    version: 2016-679
+    guide: regulation-2016-679
+    format: pdf
+    source_url: https://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0006.01/DOC_1
+    sha256: bd84e63f5b622b739a83389afc3b30d240f792bb88d8eb03a816c9a82b0c2499
+    pages: 88
+    source_bytes: 982296
+    md_chars: 359363
+    fetched_at: 2026-12-18T11:51:20.698Z
+  - local_path: .docs-cache/compliance/eu-nis2/2022-2555/directive-2022-2555.md
+    category: compliance
+    id: eu-nis2
+    version: 2022-2555
+    guide: directive-2022-2555
+    format: pdf
+    source_url: https://publications.europa.eu/resource/cellar/9b84d482-85bd-11ed-9887-01aa75ed71a1.0006.01/DOC_1
+    sha256: 20d29e9c5300ae1095530996f04731311bf82bb7d4d6a7a0102cd0f075755cf3
+    pages: 73
+    source_bytes: 1326245
+    md_chars: 282888
+    fetched_at: 2026-12-18T11:51:19.396Z
   - local_path: .docs-cache/compliance/gb-ncsc-caf/4.0/caf-4-0.md
     category: compliance
     id: gb-ncsc-caf
@@ -30,6 +114,162 @@ documents:
     source_bytes: 645929
     md_chars: 117214
     fetched_at: 2026-12-18T08:46:46.991Z
+  - local_path: .docs-cache/compliance/nerc-cip/1/cip-015-1.md
+    category: compliance
+    id: nerc-cip
+    version: "1"
+    guide: cip-015-1
+    format: pdf
+    source_url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-015-1.pdf
+    sha256: 52cb4f4d90ba980830a48fc5125900e87d14f25ed71f8c84cc4bc3800995ef51
+    pages: 9
+    source_bytes: 238343
+    md_chars: 13216
+    fetched_at: 2026-12-18T11:51:15.941Z
+  - local_path: .docs-cache/compliance/nerc-cip/2/cip-012-2.md
+    category: compliance
+    id: nerc-cip
+    version: "2"
+    guide: cip-012-2
+    format: pdf
+    source_url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-012-2.pdf
+    sha256: 045934201de7074f9e0724c1af329047271c8ff6fa4def6779e2f51085196410
+    pages: 6
+    source_bytes: 231262
+    md_chars: 8690
+    fetched_at: 2026-12-18T11:51:15.853Z
+  - local_path: .docs-cache/compliance/nerc-cip/2/cip-013-2.md
+    category: compliance
+    id: nerc-cip
+    version: "2"
+    guide: cip-013-2
+    format: pdf
+    source_url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-013-2.pdf
+    sha256: ffb4a30e2ec9e72d28c495c1cc543c25d7d4feed9f539d00c9f510125d16f6fe
+    pages: 10
+    source_bytes: 256856
+    md_chars: 17218
+    fetched_at: 2026-12-18T11:51:15.975Z
+  - local_path: .docs-cache/compliance/nerc-cip/3/cip-011-3.md
+    category: compliance
+    id: nerc-cip
+    version: "3"
+    guide: cip-011-3
+    format: pdf
+    source_url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-011-3.pdf
+    sha256: 7eb7264737015d7330d145346ab13351331b03811fbc34829a0f6ad9fda92f8c
+    pages: 14
+    source_bytes: 267964
+    md_chars: 20721
+    fetched_at: 2026-12-18T11:51:15.114Z
+  - local_path: .docs-cache/compliance/nerc-cip/4/cip-010-4.md
+    category: compliance
+    id: nerc-cip
+    version: "4"
+    guide: cip-010-4
+    format: pdf
+    source_url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-010-4.pdf
+    sha256: 2d2be70f97323738d2fcee7b481e26eb09dcb35a9a63bf24cea204e4f2309c33
+    pages: 29
+    source_bytes: 354051
+    md_chars: 49974
+    fetched_at: 2026-12-18T11:51:14.765Z
+  - local_path: .docs-cache/compliance/nerc-cip/5.1a/cip-002-5.1a.md
+    category: compliance
+    id: nerc-cip
+    version: 5.1a
+    guide: cip-002-5.1a
+    format: pdf
+    source_url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-002-5.1a.pdf
+    sha256: 747e1ac250b975a2adfcff032fa09614c60eb625d834df2baa4cb6b01fcbe571
+    pages: 37
+    source_bytes: 798314
+    md_chars: 80797
+    fetched_at: 2026-12-18T11:50:39.923Z
+  - local_path: .docs-cache/compliance/nerc-cip/6/cip-006-6.md
+    category: compliance
+    id: nerc-cip
+    version: "6"
+    guide: cip-006-6
+    format: pdf
+    source_url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-006-6.pdf
+    sha256: 5515b5e7e5176a1d75060f1737ef166690526c38dc2840e31af5be65ca670716
+    pages: 27
+    source_bytes: 336751
+    md_chars: 47470
+    fetched_at: 2026-12-18T11:51:13.562Z
+  - local_path: .docs-cache/compliance/nerc-cip/6/cip-007-6.md
+    category: compliance
+    id: nerc-cip
+    version: "6"
+    guide: cip-007-6
+    format: pdf
+    source_url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-007-6.pdf
+    sha256: 5b7820e758467bbdd401ef806def3b91dfd7e5d98145146c36bf8c45a566a8bd
+    pages: 51
+    source_bytes: 637644
+    md_chars: 83257
+    fetched_at: 2026-12-18T11:51:13.871Z
+  - local_path: .docs-cache/compliance/nerc-cip/6/cip-008-6.md
+    category: compliance
+    id: nerc-cip
+    version: "6"
+    guide: cip-008-6
+    format: pdf
+    source_url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-008-6.pdf
+    sha256: 74642c2e4ceb905a719e81f59913aefc7a77a9c33b0022e9cf21bdfa0ac63365
+    pages: 20
+    source_bytes: 326431
+    md_chars: 34893
+    fetched_at: 2026-12-18T11:51:15.051Z
+  - local_path: .docs-cache/compliance/nerc-cip/6/cip-009-6.md
+    category: compliance
+    id: nerc-cip
+    version: "6"
+    guide: cip-009-6
+    format: pdf
+    source_url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-009-6.pdf
+    sha256: 0661279b897af87ae99c0f5b4d71f0b7d4648143fce46f779521bdd5c1a7f0f7
+    pages: 20
+    source_bytes: 348613
+    md_chars: 42083
+    fetched_at: 2026-12-18T11:51:14.827Z
+  - local_path: .docs-cache/compliance/nerc-cip/7/cip-004-7.md
+    category: compliance
+    id: nerc-cip
+    version: "7"
+    guide: cip-004-7
+    format: pdf
+    source_url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-004-7.pdf
+    sha256: aee6d5262bd4ecd1e98fe8c1a87cb61e931537ace4c754d556f71d702aed89fb
+    pages: 31
+    source_bytes: 374173
+    md_chars: 55706
+    fetched_at: 2026-12-18T11:51:13.479Z
+  - local_path: .docs-cache/compliance/nerc-cip/7/cip-005-7.md
+    category: compliance
+    id: nerc-cip
+    version: "7"
+    guide: cip-005-7
+    format: pdf
+    source_url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-005-7.pdf
+    sha256: 7c2ff0092259d76717bf720b64f0cd38f123e55967ffa0e0560bf033f1452425
+    pages: 17
+    source_bytes: 325620
+    md_chars: 28782
+    fetched_at: 2026-12-18T11:51:13.609Z
+  - local_path: .docs-cache/compliance/nerc-cip/9/cip-003-9.md
+    category: compliance
+    id: nerc-cip
+    version: "9"
+    guide: cip-003-9
+    format: pdf
+    source_url: https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-003-9.pdf
+    sha256: b10f255cf8bf3324b81f0bde686abad4dc7d51b7e2ad6e0291e58007a59b84cb
+    pages: 27
+    source_bytes: 325291
+    md_chars: 46254
+    fetched_at: 2026-12-18T11:50:39.573Z
   - local_path: .docs-cache/compliance/nist-800-53-r5/r5/sp-800-53-r5.md
     category: compliance
     id: nist-800-53-r5
@@ -438,6 +678,54 @@ documents:
     source_bytes: null
     md_chars: 20560
     fetched_at: 2026-12-18T07:05:34.977Z
+  - local_path: .docs-cache/portfolio/openshift-virtualization/5.0/discover.md
+    category: portfolio
+    id: openshift-virtualization
+    version: "5.0"
+    guide: discover
+    format: pdf
+    source_url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_openshift_virtualization/5.0/pdfs/virt-discover-5-0-pdf.pdf
+    sha256: 6b92e6b270f0343bb303fc7d87c7f53b867516af3819f13d03cda4048f8f2553
+    pages: 14
+    source_bytes: 914515
+    md_chars: 15694
+    fetched_at: 2026-12-18T11:50:37.253Z
+  - local_path: .docs-cache/portfolio/openshift-virtualization/5.0/plan.md
+    category: portfolio
+    id: openshift-virtualization
+    version: "5.0"
+    guide: plan
+    format: pdf
+    source_url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_openshift_virtualization/5.0/pdfs/virt-plan-5-0-pdf.pdf
+    sha256: da417dccb9de6f64f0e4b6bde0a14636213c9a5f9a2f6ce25df58348688ec264
+    pages: 30
+    source_bytes: 1351306
+    md_chars: 47487
+    fetched_at: 2026-12-18T11:50:37.285Z
+  - local_path: .docs-cache/portfolio/openshift-virtualization/5.0/secure.md
+    category: portfolio
+    id: openshift-virtualization
+    version: "5.0"
+    guide: secure
+    format: pdf
+    source_url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_openshift_virtualization/5.0/pdfs/virt-secure-5-0-pdf.pdf
+    sha256: 20ae95ff8a5d7b0664ecec8b8778c1586b7078b4e48ceef6cd4c0f0e913e3fbb
+    pages: 17
+    source_bytes: 1157679
+    md_chars: 21836
+    fetched_at: 2026-12-18T11:50:37.725Z
+  - local_path: .docs-cache/portfolio/openshift-virtualization/5.0/whats-new.md
+    category: portfolio
+    id: openshift-virtualization
+    version: "5.0"
+    guide: whats-new
+    format: pdf
+    source_url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_openshift_virtualization/5.0/pdfs/virt-whats-new-5-0-pdf.pdf
+    sha256: eeecbd666d7de0a3c9fb56df2eff6df7ebbdac8e1a7f6152e2fedb759c7377ce
+    pages: 13
+    source_bytes: 598752
+    md_chars: 26243
+    fetched_at: 2026-12-18T11:50:37.027Z
   - local_path: .docs-cache/portfolio/quay/3.16/release-notes.md
     category: portfolio
     id: quay
@@ -798,6 +1086,54 @@ documents:
     source_bytes: null
     md_chars: 7442
     fetched_at: 2026-12-18T07:03:51.067Z
+  - local_path: .docs-cache/portfolio/tpa/3.2/get-started.md
+    category: portfolio
+    id: tpa
+    version: "3.2"
+    guide: get-started
+    format: pdf
+    source_url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_trusted_profile_analyzer/3.2/pdfs/tpa-get-started-3-2-pdf.pdf
+    sha256: 54e3d5cd79b5baf79ebbd1d0b26c6c6953e486df5fc752dbbe54bfa443370368
+    pages: 4
+    source_bytes: 178000
+    md_chars: 3985
+    fetched_at: 2026-12-18T11:50:37.812Z
+  - local_path: .docs-cache/portfolio/tpa/3.2/integrate.md
+    category: portfolio
+    id: tpa
+    version: "3.2"
+    guide: integrate
+    format: pdf
+    source_url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_trusted_profile_analyzer/3.2/pdfs/tpa-integrate-3-2-pdf.pdf
+    sha256: cb1b1ccc2eab5f64e26eaf24c9fe7bf4e2abb63542d4a2e2f985a53e98e26560
+    pages: 14
+    source_bytes: 517712
+    md_chars: 14270
+    fetched_at: 2026-12-18T11:50:37.965Z
+  - local_path: .docs-cache/portfolio/tpa/3.2/plan.md
+    category: portfolio
+    id: tpa
+    version: "3.2"
+    guide: plan
+    format: pdf
+    source_url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_trusted_profile_analyzer/3.2/pdfs/tpa-plan-3-2-pdf.pdf
+    sha256: 061d3e378e51fe1763ece3ce160c53b3dd1d0cd4ba4bc84e70efe9de342ea1c0
+    pages: 3
+    source_bytes: 112073
+    md_chars: 1919
+    fetched_at: 2026-12-18T11:50:37.840Z
+  - local_path: .docs-cache/portfolio/tpa/3.2/secure.md
+    category: portfolio
+    id: tpa
+    version: "3.2"
+    guide: secure
+    format: pdf
+    source_url: https://d2b7uw8yp7hpzk.cloudfront.net/en/documentation/red_hat_trusted_profile_analyzer/3.2/pdfs/tpa-secure-3-2-pdf.pdf
+    sha256: b664610ea9f530a16b8d33a6964cad14d4db26712fa369d34a64a90ad9d745a4
+    pages: 16
+    source_bytes: 563528
+    md_chars: 19513
+    fetched_at: 2026-12-18T11:50:37.930Z
   - local_path: .docs-cache/portfolio/tpa/3.2/whats-new.md
     category: portfolio
     id: tpa

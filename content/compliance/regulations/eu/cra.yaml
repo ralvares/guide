@@ -52,4 +52,5 @@ links:
     title: Red Hat Open Source Security Signals & CRA Supply Chain Guidance
     url: https://www.redhat.com/en/blog/open-source-security-signals-q3-2026
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

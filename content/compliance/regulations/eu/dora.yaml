@@ -25,7 +25,7 @@ auditor_guidance:
   dont_say_this:
     - Do not claim OpenShift makes a bank DORA-compliant or satisfies Art. 28-30 ICT third-party contractual clauses, audit rights, or exit-strategy testing.
     - Do not confuse DORA major ICT incident timelines (4h from classification / max 24h from becoming aware) with NIS2 (24h) or GDPR (72h).
-    - Do not claim OpenShift multi-AZ scheduling alone satisfies Art. 12 backup and recovery (DORA Art. 12(5) requires backup restoration systems physically and logically segregated from source ICT systems, protected against unauthorized access or ICT corruption such as via immutable off-site copies, and periodically tested).
+    - Do not claim OpenShift multi-AZ scheduling alone satisfies Art. 12 backup and recovery (DORA Art. 12(3) requires backup restoration systems physically and logically segregated from source ICT systems, protected against unauthorized access or ICT corruption such as via immutable off-site copies, and periodically tested).
   evidence_artifacts:
     - Current DORA Register of Information (RoI) in ESA-mandated reporting format, Art. 30 contractual addenda, and dated exit-strategy test reports demonstrating portable cluster/workload rebuilds via GitOps.
     - Dated ICT recovery and failover drill reports proving RPO/RTO achievement from immutable off-site OpenShift API for Data Protection (OADP) and etcd backups, plus independent annual vulnerability/pen-test and TLPT reports (Art. 24-26).
@@ -48,4 +48,5 @@ links:
     title: Red Hat Security & European Compliance Blog (DORA, NIS2, CRA)
     url: https://www.redhat.com/en/blog/channel/security
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

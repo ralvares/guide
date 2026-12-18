@@ -48,4 +48,5 @@ resolution: process
 in_force: '2018-05-25'
 url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'

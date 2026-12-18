@@ -2,20 +2,22 @@
 name: Red Hat Dependency Analytics
 short: RHDA
 summary: >-
-  Integrated development environment (IDE) plugin that queries the Red Hat Trusted Profile Analyzer Exhort
-  backend endpoint to generate dependency and vulnerability reports inside the IDE. Standalone RHDA
-  documentation is not cached locally in this repository.
+  Official Visual Studio Code extension and IntelliJ IDEA plugin that connect to Red Hat Trusted Profile
+  Analyzer (Exhort/Trustify backend) to scan application manifest files and Dockerfiles for open-source
+  dependency vulnerabilities directly inside the developer IDE before code is committed.
 upstream:
   - Exhort
-docs: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/
+  - Trustify
+docs: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/3.2
 sku:
   offerings:
     - Red Hat Advanced Developer Suite
-  notes: Connects to the Exhort backend endpoint in Red Hat Trusted Profile Analyzer; standalone RHDA SKU and IDE support matrices require verifying official RHDA documentation directly.
+  notes: Official IDE extension for Visual Studio Code and IntelliJ IDEA documented in Red Hat Trusted Profile Analyzer 3.2 Integrate guide; uses a Red Hat-maintained online service accessing only manifest files (deploy self-hosted Red Hat Trusted Profile Analyzer for private or disconnected environments).
 links:
   - type: blog
     title: Red Hat Developer — Security & Dependency Analytics
     url: https://developers.redhat.com/topics/security
 owner: ralvares
-status: draft
+status: reviewed
+reviewed: '2026-12-18'
 tier: add-on-product
