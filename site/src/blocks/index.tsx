@@ -16,9 +16,10 @@ import { useNavigate } from 'react-router';
 import { useApp } from '../lib/context';
 import { strings } from '../strings';
 
-type BlockRenderer = (value: unknown) => JSX.Element | null;
+type BlockHeadingLevel = 'h2' | 'h3';
+type BlockRenderer = (value: unknown, headingLevel: BlockHeadingLevel) => JSX.Element | null;
 
-function TagsBlock({ value }: { value: unknown }) {
+function TagsBlock({ value, headingLevel }: { value: unknown; headingLevel: BlockHeadingLevel }) {
   const { catalog, buildHref } = useApp();
   const navigate = useNavigate();
   if (!Array.isArray(value) || value.length === 0) return null;
@@ -26,7 +27,7 @@ function TagsBlock({ value }: { value: unknown }) {
 
   return (
     <div>
-      <Title headingLevel="h3" size="md">
+      <Title headingLevel={headingLevel} size="md">
         {strings.blocks.tags}
       </Title>
       <LabelGroup>
@@ -48,14 +49,14 @@ function TagsBlock({ value }: { value: unknown }) {
   );
 }
 
-function LinksBlock({ value }: { value: unknown }) {
+function LinksBlock({ value, headingLevel }: { value: unknown; headingLevel: BlockHeadingLevel }) {
   const { catalog } = useApp();
   if (!Array.isArray(value) || value.length === 0) return null;
   const typeMap = new Map((catalog?.vocab.link_types ?? []).map((t) => [t.key, t.label]));
 
   return (
     <div>
-      <Title headingLevel="h3" size="md">
+      <Title headingLevel={headingLevel} size="md">
         {strings.blocks.links}
       </Title>
       <List>
@@ -77,13 +78,13 @@ function LinksBlock({ value }: { value: unknown }) {
   );
 }
 
-function SkuBlock({ value }: { value: unknown }) {
+function SkuBlock({ value, headingLevel }: { value: unknown; headingLevel: BlockHeadingLevel }) {
   if (!value || typeof value !== 'object') return null;
   const sku = value as { offerings?: string[]; sku_ids?: string[]; notes?: string };
   if (!sku.offerings?.length && !sku.sku_ids?.length && !sku.notes) return null;
   return (
     <div>
-      <Title headingLevel="h3" size="md">
+      <Title headingLevel={headingLevel} size="md">
         {strings.blocks.sku}
       </Title>
       <DescriptionList isCompact orientation={{ md: 'horizontal' }}>
@@ -110,13 +111,13 @@ function SkuBlock({ value }: { value: unknown }) {
   );
 }
 
-function VersionsBlock({ value }: { value: unknown }) {
+function VersionsBlock({ value, headingLevel }: { value: unknown; headingLevel: BlockHeadingLevel }) {
   if (!value || typeof value !== 'object') return null;
   const v = value as { ga_in?: string; deprecated_in?: string; removed_in?: string };
   if (!v.ga_in && !v.deprecated_in && !v.removed_in) return null;
   return (
     <div>
-      <Title headingLevel="h3" size="md">
+      <Title headingLevel={headingLevel} size="md">
         {strings.blocks.versions}
       </Title>
       <DescriptionList isCompact orientation={{ md: 'horizontal' }}>
@@ -143,11 +144,11 @@ function VersionsBlock({ value }: { value: unknown }) {
   );
 }
 
-function PartnersBlock({ value }: { value: unknown }) {
+function PartnersBlock({ value, headingLevel }: { value: unknown; headingLevel: BlockHeadingLevel }) {
   if (!Array.isArray(value) || value.length === 0) return null;
   return (
     <div>
-      <Title headingLevel="h3" size="md">
+      <Title headingLevel={headingLevel} size="md">
         {strings.blocks.partners}
       </Title>
       <List>
@@ -169,11 +170,11 @@ function PartnersBlock({ value }: { value: unknown }) {
   );
 }
 
-function XFieldsBlock({ entries }: { entries: [string, unknown][] }) {
+function XFieldsBlock({ entries, headingLevel }: { entries: [string, unknown][]; headingLevel: BlockHeadingLevel }) {
   if (entries.length === 0) return null;
   return (
     <div>
-      <Title headingLevel="h3" size="md">
+      <Title headingLevel={headingLevel} size="md">
         {strings.blocks.extraFields}
       </Title>
       <DescriptionList isCompact orientation={{ md: 'horizontal' }}>
@@ -191,23 +192,29 @@ function XFieldsBlock({ entries }: { entries: [string, unknown][] }) {
 }
 
 const blockRegistry: Record<string, BlockRenderer> = {
-  tags: (v) => <TagsBlock value={v} />,
-  links: (v) => <LinksBlock value={v} />,
-  sku: (v) => <SkuBlock value={v} />,
-  versions: (v) => <VersionsBlock value={v} />,
-  partners: (v) => <PartnersBlock value={v} />,
+  tags: (v, h) => <TagsBlock value={v} headingLevel={h} />,
+  links: (v, h) => <LinksBlock value={v} headingLevel={h} />,
+  sku: (v, h) => <SkuBlock value={v} headingLevel={h} />,
+  versions: (v, h) => <VersionsBlock value={v} headingLevel={h} />,
+  partners: (v, h) => <PartnersBlock value={v} headingLevel={h} />,
 };
 
 /**
  * Renders every present optional block registered by field name, plus any x-* fields.
  * Absent blocks render nothing.
  */
-export function OptionalBlocks({ node }: { node: Record<string, unknown> }) {
+export function OptionalBlocks({
+  node,
+  headingLevel = 'h3',
+}: {
+  node: Record<string, unknown>;
+  headingLevel?: BlockHeadingLevel;
+}) {
   const rendered: JSX.Element[] = [];
 
   for (const [field, renderer] of Object.entries(blockRegistry)) {
     if (node[field] !== undefined && node[field] !== null) {
-      const el = renderer(node[field]);
+      const el = renderer(node[field], headingLevel);
       if (el) rendered.push(<StackItem key={field}>{el}</StackItem>);
     }
   }
@@ -218,7 +225,7 @@ export function OptionalBlocks({ node }: { node: Record<string, unknown> }) {
   if (xEntries.length > 0) {
     rendered.push(
       <StackItem key="x-fields">
-        <XFieldsBlock entries={xEntries} />
+        <XFieldsBlock entries={xEntries} headingLevel={headingLevel} />
       </StackItem>,
     );
   }

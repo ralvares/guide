@@ -5,16 +5,16 @@ releases:
   - version: "3.6"
     status: current
     released: "2026"
-    headline: "Runtime-reconciled operand NetworkPolicies, central OCP TLS profile inheritance, GA MaaS bidirectional NeMo Guardrails, GA DataScienceCluster v3 API, OpenShell graduated to Tech Preview, and removal of FMS Guardrails Orchestrator and Llama Stack Operator."
+    headline: "Runtime-reconciled operand NetworkPolicies, central OpenShift TLS profile inheritance, GA MaaS bidirectional NeMo Guardrails, GA DataScienceCluster v3 API, OpenShell graduated to Tech Preview, and removal of FMS Guardrails Orchestrator and Llama Stack Operator."
     summary: >
       Red Hat OpenShift AI 3.6 hardens enterprise AI infrastructure by default and consolidates runtime
       safety onto GA NVIDIA NeMo Guardrails. It adds runtime-reconciled least-privilege NetworkPolicies
-      across all RHOAI operands, fail-closed central OpenShift TLS profile inheritance with ML-KEM PQC
+      across all OpenShift AI operands, fail-closed central OpenShift TLS profile inheritance with ML-KEM PQC
       readiness, KServe structured JSON client audit logging, GA Models-as-a-Service (MaaS) bidirectional
       guardrails enforcement, GA DataScienceCluster v3 API, and graduates OpenShell agent sandboxes to
       Technology Preview while removing FMS Guardrails Orchestrator, Llama Stack Operator, and Training Operator.
     highlights:
-      - title: "Operand NetworkPolicies, Central OCP TLS Inheritance (PQC-Ready) & KServe Audit Logging"
+      - title: "Operand NetworkPolicies, Central OpenShift TLS Inheritance (PQC-Ready) & KServe Audit Logging"
         kind: security
         what_changed: >
           Enforces runtime-reconciled least-privilege NetworkPolicies across all OpenShift AI operands
@@ -26,7 +26,7 @@ releases:
           traffic automatically, honoring cluster-wide cryptography policies without manual drift, and
           providing structured inference request logs for forensic review.
         source: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/whats_new-red_hat_openshift_ai_3_6_release_notes
-      - title: "GA MaaS Bidirectional NeMo Guardrails, ExternalModel Egress, Gen AI Studio, DSC v3 & MCP Lifecycle Operator"
+      - title: "GA MaaS Bidirectional NeMo Guardrails, ExternalModel Egress, Gen AI Studio, DataScienceCluster v3 & MCP Lifecycle Operator"
         kind: new
         what_changed: >
           Graduates Models-as-a-Service (MaaS) bidirectional guardrails enforcement via GA

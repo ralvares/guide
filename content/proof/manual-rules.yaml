@@ -3,7 +3,7 @@
   resolution: via-product
   capability: privilege-review
   note: >-
-    Covered continuously via RHACS effective RBAC analysis and a Compliance Operator CEL CustomRule allow-list
+    Covered continuously via Red Hat Advanced Cluster Security (RHACS) effective RBAC analysis and a Compliance Operator CEL CustomRule allow-list
     for cluster-admin; periodic human approval and recertification of the allow-list remain customer IAM governance.
 - rule: ocp4-scc-drop-container-capabilities
   resolution: via-product

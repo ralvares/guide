@@ -116,7 +116,7 @@ export function TodayPage() {
   if (error || !today || !catalog) {
     return (
       <PageSection>
-        <Alert isInline variant="danger" title={strings.errorTitle}>
+        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
           {error ?? strings.notFound}
         </Alert>
       </PageSection>
@@ -250,7 +250,7 @@ export function TodayPage() {
 
                 {hotNewsEntries.length === 0 ? (
                   <StackItem>
-                    <Alert isInline variant="info" title={strings.today.noCurrentNews} />
+                    <Alert component="div" isInline variant="info" title={strings.today.noCurrentNews} />
                   </StackItem>
                 ) : (
                   <>

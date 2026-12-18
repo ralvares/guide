@@ -82,7 +82,7 @@ export function NewsPage() {
   if (error || !news) {
     return (
       <PageSection>
-        <Alert isInline variant="danger" title={strings.errorTitle}>
+        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
           {error ?? strings.notFound}
         </Alert>
       </PageSection>
@@ -228,7 +228,7 @@ export function NewsPage() {
             <Stack hasGutter>
               {news.cve_cards.map((cve) => (
                 <StackItem key={cve.id}>
-                  <CveCard cve={cve} />
+                  <CveCard cve={cve} headingLevel="h2" />
                 </StackItem>
               ))}
             </Stack>
@@ -326,7 +326,7 @@ export function NewsPage() {
           <StackItem>
             <Card>
               <CardBody>
-                <ProductBreakdown features={newsFeatures} />
+                <ProductBreakdown features={newsFeatures} headingLevel="h2" />
               </CardBody>
             </Card>
           </StackItem>
@@ -432,7 +432,7 @@ export function CvePage() {
   if (error || !cve) {
     return (
       <PageSection>
-        <Alert isInline variant="danger" title={strings.errorTitle}>
+        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
           {error ?? strings.notFound}
         </Alert>
       </PageSection>
@@ -460,7 +460,7 @@ export function CvePage() {
         <div className="spk-container">
           <Stack hasGutter>
         <StackItem>
-          <Alert isInline isPlain variant="info" title={strings.today.areWeAffectedScopeTitle}>
+          <Alert component="div" isInline isPlain variant="info" title={strings.today.areWeAffectedScopeTitle}>
             {strings.today.areWeAffectedScopeBody}{' '}
             <a
               href={strings.today.areWeAffectedCveDbUrl}
@@ -473,7 +473,7 @@ export function CvePage() {
           </Alert>
         </StackItem>
         <StackItem>
-          <CveCard cve={cve} showMeta />
+          <CveCard cve={cve} showMeta headingLevel="h2" />
         </StackItem>
         {cve.news.length > 0 && (
           <StackItem>
@@ -537,7 +537,7 @@ export function TopicPage() {
   if (error || !topic) {
     return (
       <PageSection>
-        <Alert isInline variant="danger" title={strings.errorTitle}>
+        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
           {error ?? strings.notFound}
         </Alert>
       </PageSection>
@@ -661,7 +661,7 @@ export function TopicPage() {
         )}
 
         <StackItem>
-          <OptionalBlocks node={topic as unknown as Record<string, unknown>} />
+          <OptionalBlocks node={topic as unknown as Record<string, unknown>} headingLevel="h2" />
         </StackItem>
       </Stack>
         </div>

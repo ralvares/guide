@@ -778,7 +778,7 @@
   hub: supply-chain-integrity
   relation: subset
   resolution: via-product
-  resolution_note: "Free Red Hat UBI and optional Hardened Images, Quay, Trusted Libraries (Technology Preview), and Lightwell cover container base images and curated packages only; sourcing governance for non-container software and vendor binaries remains customer-owned."
+  resolution_note: "Free Red Hat Universal Base Image (UBI) and optional Hardened Images, Quay, Trusted Libraries (Technology Preview), and Lightwell cover container base images and curated packages only; sourcing governance for non-container software and vendor binaries remains customer-owned."
 - key: "16.6"
   title: Apply a standardized severity scoring model for application flaws
   hub: vulnerability-management

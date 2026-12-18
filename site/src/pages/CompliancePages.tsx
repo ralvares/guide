@@ -71,7 +71,7 @@ function AuditorLensSection({ guidance }: { guidance: AuditorGuidance }) {
             </StackItem>
             {guidance.dont_say_this.length > 0 && (
               <StackItem>
-                <Alert isInline variant="warning" title={auditorLens.dontSayLabel}>
+                <Alert component="div" isInline variant="warning" title={auditorLens.dontSayLabel}>
                   <List>
                     {guidance.dont_say_this.map((item, i) => (
                       <ListItem key={i}>{item}</ListItem>
@@ -378,7 +378,7 @@ export function FrameworksPage() {
                 </StackItem>
                 <StackItem>
                   {filteredFrameworks.length === 0 ? (
-                    <Alert isInline variant="info" title={strings.frameworksPage.noMatches} />
+                    <Alert component="div" isInline variant="info" title={strings.frameworksPage.noMatches} />
                   ) : (
                     <Gallery hasGutter minWidths={{ default: '100%', sm: '340px' }}>
                       {filteredFrameworks.map((fw) => (
@@ -450,7 +450,7 @@ export function FrameworksPage() {
                 </StackItem>
                 <StackItem>
                   {filteredRegulations.length === 0 ? (
-                    <Alert isInline variant="info" title={strings.frameworksPage.noMatches} />
+                    <Alert component="div" isInline variant="info" title={strings.frameworksPage.noMatches} />
                   ) : (
                     <Gallery hasGutter minWidths={{ default: '100%', sm: '340px' }}>
                       {filteredRegulations.map((reg) => (
@@ -539,11 +539,11 @@ export function FrameworksPage() {
                       {loadingAll ? (
                         <Spinner aria-label={strings.loading} />
                       ) : loadError ? (
-                        <Alert isInline variant="danger" title={strings.errorTitle}>
+                        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
                           {loadError}
                         </Alert>
                       ) : filteredHubRows.length === 0 ? (
-                        <Alert isInline variant="info" title={strings.frameworksPage.noMatches} />
+                        <Alert component="div" isInline variant="info" title={strings.frameworksPage.noMatches} />
                       ) : (
                         <div style={{ overflowX: 'auto' }}>
                           <Table variant="compact" aria-label={strings.frameworksPage.overlapTab}>
@@ -657,11 +657,11 @@ export function FrameworksPage() {
                       {loadingAll ? (
                         <Spinner aria-label={strings.loading} />
                       ) : loadError ? (
-                        <Alert isInline variant="danger" title={strings.errorTitle}>
+                        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
                           {loadError}
                         </Alert>
                       ) : filteredControls.length === 0 ? (
-                        <Alert isInline variant="info" title={strings.frameworksPage.noMatches} />
+                        <Alert component="div" isInline variant="info" title={strings.frameworksPage.noMatches} />
                       ) : (
                         <Table variant="compact" aria-label={strings.frameworksPage.allControlsTab}>
                           <Thead>
@@ -748,7 +748,7 @@ export function FrameworkDetailPage() {
   if (error || !fw) {
     return (
       <PageSection>
-        <Alert isInline variant="danger" title={strings.errorTitle}>
+        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
           {error ?? strings.notFound}
         </Alert>
       </PageSection>
@@ -886,7 +886,7 @@ export function FrameworkDetailPage() {
 
             <StackItem>
               {hubEntries.length === 0 ? (
-                <Alert isInline variant="info" title={strings.frameworksPage.noMatches} />
+                <Alert component="div" isInline variant="info" title={strings.frameworksPage.noMatches} />
               ) : (
                 <Accordion asDefinitionList={false} isBordered displaySize="lg">
                   {hubEntries.map(([hubId, group]) => {
@@ -1049,7 +1049,7 @@ export function ControlDetailPage() {
   if (error || !fw || !control) {
     return (
       <PageSection>
-        <Alert isInline variant="danger" title={strings.errorTitle}>
+        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
           {error ?? strings.notFound}
         </Alert>
       </PageSection>
@@ -1098,7 +1098,7 @@ export function ControlDetailPage() {
               </div>
               {control.stub && (
                 <div style={{ marginTop: 'var(--pf-t--global--spacer--sm)' }}>
-                  <Alert isInline variant="warning" title={strings.frameworksPage.stubNotice} />
+                  <Alert component="div" isInline variant="warning" title={strings.frameworksPage.stubNotice} />
                 </div>
               )}
             </StackItem>
@@ -1111,7 +1111,7 @@ export function ControlDetailPage() {
           <Stack hasGutter>
             {control.resolution === 'process' && (
               <StackItem>
-                <Alert isInline variant="warning" title={strings.frameworksPage.processControlTitle}>
+                <Alert component="div" isInline variant="warning" title={strings.frameworksPage.processControlTitle}>
                   {control.resolution_note ?? strings.frameworksPage.processControlBody}
                 </Alert>
               </StackItem>
@@ -1306,7 +1306,7 @@ export function RegulationDetailPage() {
   if (error || !reg) {
     return (
       <PageSection>
-        <Alert isInline variant="danger" title={strings.errorTitle}>
+        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
           {error ?? strings.notFound}
         </Alert>
       </PageSection>

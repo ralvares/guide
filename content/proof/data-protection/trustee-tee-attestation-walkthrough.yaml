@@ -9,7 +9,7 @@ audiences:
   - platform-engineer
 minutes: 5
 environment:
-  needs: OpenShift cluster with OpenShift Sandboxed Containers (Confidential Containers on supported SEV-SNP / TDX nodes - verify the current cloud/bare-metal TEE platform matrix and feature maturity) and Red Hat build of Trustee deployed. In production, Trustee KBS must run on a separate customer-controlled trusted/sovereign cluster/zone (single-cluster deployment is lab-only).
+  needs: OpenShift cluster with OpenShift Sandboxed Containers (Confidential Containers on supported SEV-SNP / TDX nodes - verify the current cloud/bare-metal TEE platform matrix and feature maturity) and Red Hat build of Trustee deployed. In production, Trustee Key Broker Service (KBS) must run on a separate customer-controlled trusted/sovereign cluster/zone (single-cluster deployment is lab-only).
 steps:
   - say: Before a sensitive workload or AI model receives decryption keys, Red Hat build of Trustee verifies cryptographic proof directly from the CPU hardware that the enclave is genuine and untampered - running in a separate customer-controlled trusted zone in production so the host cloud never holds the keys.
     do: oc get pods -n trustee-operator-system && oc get kbsconfig -n trustee-operator-system

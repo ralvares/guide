@@ -24,7 +24,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { useApp } from '../lib/context';
 import { loadPortfolio } from '../lib/data';
-import { formatVersionLabel } from '../lib/resolution';
+import { formatVersionLabel, shouldShowShort } from '../lib/resolution';
 import { strings } from '../strings';
 import type { BuiltPortfolio } from '../types/generated';
 
@@ -90,7 +90,7 @@ export function PortfolioPage() {
   if (error || !data) {
     return (
       <PageSection>
-        <Alert isInline variant="danger" title={strings.errorTitle}>
+        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
           {error ?? strings.notFound}
         </Alert>
       </PageSection>
@@ -159,7 +159,7 @@ export function PortfolioPage() {
           <Stack hasGutter>
             {filteredProducts.length === 0 ? (
               <StackItem>
-                <Alert isInline variant="info" title={strings.common.noItems} />
+                <Alert component="div" isInline variant="info" title={strings.common.noItems} />
               </StackItem>
             ) : (
               TIER_ORDER.map((tier) => {
@@ -189,7 +189,7 @@ export function PortfolioPage() {
                               <Card isFullHeight>
                                 <CardTitle>
                                   <Link to={buildHref(`/product/${p.id}`)}>{p.name}</Link>
-                                  {p.short && p.short !== p.name && (
+                                  {shouldShowShort(p.name, p.short) && (
                                     <span style={{ marginInlineStart: '6px', fontSize: 'var(--pf-t--global--font--size--sm)', fontWeight: 'normal', color: 'var(--pf-t--global--text--color--subtle)' }}>
                                       ({p.short})
                                     </span>

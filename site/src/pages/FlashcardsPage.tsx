@@ -166,7 +166,7 @@ export function FlashcardsPage() {
   if (error || !data) {
     return (
       <PageSection>
-        <Alert isInline variant="danger" title={strings.errorTitle}>
+        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
           {error ?? strings.notFound}
         </Alert>
       </PageSection>

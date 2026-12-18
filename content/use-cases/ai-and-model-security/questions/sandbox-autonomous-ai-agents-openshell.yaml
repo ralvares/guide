@@ -7,7 +7,7 @@ answer: >-
   OpenShift Sandboxed Containers 1.14 (included operator delivering Kata VM isolation and Red Hat build of Agent
   Sandbox 1.0 GA), and wrap the agent process with OpenShell (Technology Preview standalone Helm deployment in
   optional OpenShift AI 3.6 requiring Agent Sandbox 1.0 GA, customer-managed OIDC, and PostgreSQL, not managed by
-  the RHOAI Operator - enforcing Linux Landlock LSM, seccomp, and default-deny outbound proxies). Because Kata
+  the OpenShift AI Operator - enforcing Linux Landlock LSM, seccomp, and default-deny outbound proxies). Because Kata
   micro-VMs use fast virtio/vhost data paths and OpenShell enforces Landlock, seccomp, and proxy rules directly
   in the kernel/OS layer with no extra LLM round-trip, the two layers work together with minimal runtime latency
   overhead compared to multi-second LLM inference and external tool-call latency.

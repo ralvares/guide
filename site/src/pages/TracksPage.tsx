@@ -237,6 +237,7 @@ export function TracksPage() {
             {filteredTracks.length === 0 ? (
               <StackItem>
                 <Alert
+                  component="div"
                   isInline
                   variant="info"
                   title={strings.tracks.noMatchingTracks}

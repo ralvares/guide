@@ -5,13 +5,13 @@ releases:
   - version: "1.9"
     status: current
     released: "2026"
-    headline: "Conforma 0.7 centralized policies, in-toto SBOM attestations replacing Cosign attachments, PAT-free GitHub App setup, optional deployment without Red Hat Developer Hub (RHDH), and TSSC MCP Server topology tool."
+    headline: "Conforma 0.7 centralized policies, in-toto SBOM attestations replacing Cosign attachments, PAT-free GitHub App setup, optional deployment without Red Hat Developer Hub (RHDH), and Trusted Software Supply Chain (TSSC) MCP Server topology tool."
     summary: >-
       Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC) 1.9 streamlines secure
       software factory governance with Conforma 0.7 centralized policies (defaulting to non-blocking
       build violations), migrates SBOM storage to signed in-toto attestations, removes static GitHub
       Personal Access Tokens via GitHub App setup, supports optional installation without Red Hat
-      Developer Hub, and introduces the TSSC MCP Server topology tool alongside standardized CI
+      Developer Hub, and introduces the Trusted Software Supply Chain (TSSC) MCP Server topology tool alongside standardized CI
       variables and runners. Teams planning regulated deployments should note that RHADS-SSC 1.9 does
       not support air-gapped environments or OpenShift FIPS mode.
     release_notes_url: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.9/html/release_notes_for_red_hat_advanced_developer_suite_-_software_supply_chain_1.9/index
@@ -28,12 +28,12 @@ releases:
           without breaking developer velocity on day one, while aligning SBOM provenance with modern
           Sigstore attestation standards.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-_software_supply_chain/1.9/html/release_notes_for_red_hat_advanced_developer_suite_-_software_supply_chain_1.9/index
-      - title: "PAT-Free GitHub App Setup, Optional RHDH-Free Deployment & TSSC MCP Server Topology Tool"
+      - title: "PAT-Free GitHub App Setup, Optional Deployment Without Red Hat Developer Hub (RHDH) & Trusted Software Supply Chain (TSSC) MCP Server Topology Tool"
         kind: new
         what_changed: >-
           Eliminates long-lived GitHub Personal Access Tokens (PATs) by configuring repository access
           through a GitHub App, allows deploying RHADS-SSC optionally without Red Hat Developer Hub
-          (RHDH), adds a TSSC MCP Server topology tool for inspecting supply-chain resources, and
+          (RHDH), adds a Trusted Software Supply Chain (TSSC) MCP Server topology tool for inspecting supply-chain resources, and
           standardizes CI variables and pipeline runners.
         why_it_matters: >-
           Cuts static credential risk in CI/CD integrations and lowers infrastructure footprint for

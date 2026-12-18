@@ -99,6 +99,7 @@ export function TrackPage() {
     setShowDemosByQ({});
     setShowComplianceByQ({});
     setShowExcludedQuestions(false);
+    setShowAllRoles(false);
     setMainTab(searchParams.get('q') ? 2 : 0);
     loadTrackPage(trackId)
       .then((data) => {
@@ -135,7 +136,7 @@ export function TrackPage() {
   if (error || !track || !catalog) {
     return (
       <PageSection>
-        <Alert isInline variant="danger" title={strings.errorTitle}>
+        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
           {error ?? strings.notFound}
         </Alert>
       </PageSection>
@@ -506,6 +507,7 @@ export function TrackPage() {
                                   features={allTrackFeatures}
                                   excludedProducts={excludedProducts}
                                   heading={strings.trackPage.focusStackHeading}
+                                  headingLevel="h2"
                                   compactOverview
                                 />
                               </StackItem>
@@ -837,9 +839,9 @@ export function TrackPage() {
 
                     <StackItem>
                       {matchingStackQuestions.length === 0 ? (
-                        <Alert isInline variant="info" title={strings.trackPage.noQuestions} />
+                        <Alert component="div" isInline variant="info" title={strings.trackPage.noQuestions} />
                       ) : (
-                        <Accordion asDefinitionList={false} isBordered displaySize="lg">
+                        <Accordion asDefinitionList={false} headingLevel="h2" isBordered displaySize="lg">
                           {matchingStackQuestions.map((q) => {
                             const isExpanded = expandedSlug === q.slug;
                             const audienceBlocks = resolveAudienceBlocks(q, filters.audiences, audienceMap);
@@ -1021,6 +1023,7 @@ export function TrackPage() {
                                           <ProductBreakdown
                                             features={q.features as ModularFeature[]}
                                             excludedProducts={excludedProducts}
+                                            headingLevel="h3"
                                           />
                                         </StackItem>
                                       )}

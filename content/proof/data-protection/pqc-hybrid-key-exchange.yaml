@@ -5,7 +5,7 @@ lab: pqc-tls-and-fips-verification
 minutes: 5
 audiences: [ciso, security-architect, platform-engineer]
 environment:
-  needs: Non-FIPS OpenShift 4.22+ or 5.0 cluster (hybrid PQC key exchange is unavailable when strict FIPS mode is enabled); a laptop with OpenSSL 3.5 or later (RHEL 10.1+ or Fedora). Verify output wording on your OpenSSL version.
+  needs: Non-FIPS OpenShift 4.22+ or 5.0 cluster (hybrid PQC key exchange is unavailable when strict FIPS mode is enabled); a laptop with OpenSSL 3.5 or later on Red Hat Enterprise Linux (RHEL) 10.1+ or Fedora. Verify output wording on your OpenSSL version.
 steps:
   - say: The headlines asked whether encryption is broken. Let's look at what this cluster negotiates today.
     do: openssl s_client -connect "api.<cluster-domain>:6443" -servername "api.<cluster-domain>" -groups X25519MLKEM768 </dev/null 2>&1 | grep -i -E 'protocol|group'

@@ -6,7 +6,7 @@ answer: >-
   1.3 on non-FIPS clusters, and GA OLM v1 `ClusterExtension` management; (2) **Red Hat Quay 5.0** delivers GA
   `spec.readOnly: true` disaster/air-gap resilience, GA default Operator `NetworkPolicy`, Clair 4.9, and GA OIDC
   superuser group sync (noting the one-way 3.x to 5.0 OperatorHub upgrade path); (3) **OpenShift Sandboxed
-  Containers 1.14** delivers GA disconnected Azure/ARO Confidential Containers support, pre-built IBM Secure
+  Containers 1.14** delivers GA disconnected Azure and Azure Red Hat OpenShift (ARO) Confidential Containers support, pre-built IBM Secure
   Execution images for IBM Z and LinuxONE, Hosted Control Planes support, and mixed-node clusters paired with
   **Trustee 1.1** (hosted in your separate trusted zone; verify target CPU TEE matrix; see the AI & Model
   Security track for GA Agent Sandbox 1.0); and (4) **Red Hat Advanced Cluster Security (RHACS) 5.0** removes legacy Scanner V2 (Scanner V4 mandatory) with

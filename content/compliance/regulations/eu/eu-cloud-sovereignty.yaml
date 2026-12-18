@@ -29,7 +29,7 @@ auditor_guidance:
   dont_say_this:
     - Do not refer to SEAL as an EU law or claim OpenShift is SEAL-4 certified.
     - Do not claim running OpenShift on a non-EU hyperscaler achieves legal/jurisdictional sovereignty (SOV-1/SOV-2) against extraterritorial access laws purely through software encryption.
-    - Do not overlook OpenShift Telemetry/Insights opt-out, disconnected registry mirroring, and hosting Trustee KBS inside the customer's sovereign trust zone.
+    - Do not overlook OpenShift Telemetry/Insights opt-out, disconnected registry mirroring, and hosting Red Hat build of Trustee Key Broker Service (KBS) inside the customer's sovereign trust zone.
   evidence_artifacts:
     - Sovereign architecture assessment mapped across SOV-1 to SOV-8 documenting legal entity ownership, EU datacenter locations, operator citizenship, and contractual jurisdiction clauses.
     - Verified disconnected/air-gapped OpenShift configuration showing Telemetry disabled, mirrored local Quay registry, EU-hosted HSM/KMS HYOK integration, and in-jurisdiction SIEM/IdP/backup targets.

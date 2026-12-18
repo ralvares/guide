@@ -53,7 +53,7 @@ import {
   loadProductPage,
   loadResources,
 } from '../lib/data';
-import { formatVersionLabel } from '../lib/resolution';
+import { formatVersionLabel, shouldShowShort } from '../lib/resolution';
 import { strings } from '../strings';
 import type {
   BuiltCapabilityPage,
@@ -102,7 +102,7 @@ export function CapabilityDetailPage() {
   if (error || !cap) {
     return (
       <PageSection>
-        <Alert isInline variant="danger" title={strings.errorTitle}>
+        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
           {error ?? strings.notFound}
         </Alert>
       </PageSection>
@@ -197,7 +197,7 @@ export function CapabilityDetailPage() {
                 <Stack hasGutter>
                   {cap.hub_details.map((h) => (
                     <StackItem key={h.id}>
-                      <Title headingLevel="h3" size="md">
+                      <Title headingLevel="h2" size="md">
                         {h.name}
                       </Title>
                       {h.coverage_note && (
@@ -422,7 +422,7 @@ export function ProductDetailPage() {
   if (error || !prod) {
     return (
       <PageSection>
-        <Alert isInline variant="danger" title={strings.errorTitle}>
+        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
           {error ?? strings.notFound}
         </Alert>
       </PageSection>
@@ -470,7 +470,8 @@ export function ProductDetailPage() {
               <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
                 <FlexItem>
                   <Title headingLevel="h1" size="2xl">
-                    {prod.name} ({prod.short})
+                    {prod.name}
+                    {shouldShowShort(prod.name, prod.short) ? ` (${prod.short})` : ''}
                   </Title>
                 </FlexItem>
                 {prod.tier && (
@@ -595,7 +596,7 @@ export function ProductDetailPage() {
                     )}
                   </Flex>
                   {filteredProdQuestions.length === 0 ? (
-                    <Alert isInline variant="info" title={strings.common.noItems} />
+                    <Alert component="div" isInline variant="info" title={strings.common.noItems} />
                   ) : (
                     <Accordion asDefinitionList={false} isBordered displaySize="lg">
                       {filteredProdQuestions.map((q) => {
@@ -705,7 +706,7 @@ export function ProductDetailPage() {
                   <FeaturesTable features={prod.features} />
                 </StackItem>
                 <StackItem>
-                  <OptionalBlocks node={prod as unknown as Record<string, unknown>} />
+                  <OptionalBlocks node={prod as unknown as Record<string, unknown>} headingLevel="h2" />
                 </StackItem>
               </Stack>
             )}
@@ -720,7 +721,7 @@ export function ProductDetailPage() {
                       <Card isCompact isFullHeight>
                         <CardTitle>
                           <Link to={buildHref(`/product/${op.id}`)}>{op.name}</Link>
-                          {op.short && op.short !== op.name && (
+                          {shouldShowShort(op.name, op.short) && (
                             <span style={{ marginInlineStart: '6px', fontSize: 'var(--pf-t--global--font--size--sm)', fontWeight: 'normal', color: 'var(--pf-t--global--text--color--subtle)' }}>
                               ({op.short})
                             </span>
@@ -862,7 +863,7 @@ export function ProductDetailPage() {
 
                   {activeRelease.deprecations && activeRelease.deprecations.length > 0 && (
                     <StackItem>
-                      <Alert isInline variant="warning" title={strings.portfolioPage.deprecationsHeading}>
+                      <Alert component="div" isInline variant="warning" title={strings.portfolioPage.deprecationsHeading}>
                         <Table variant="compact" aria-label={strings.portfolioPage.deprecationsHeading}>
                           <Thead>
                             <Tr>
@@ -935,7 +936,7 @@ export function FeatureDetailPage() {
   if (error || !prod || !feat) {
     return (
       <PageSection>
-        <Alert isInline variant="danger" title={strings.errorTitle}>
+        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
           {error ?? strings.notFound}
         </Alert>
       </PageSection>
@@ -1014,7 +1015,7 @@ export function FeatureDetailPage() {
         )}
 
         <StackItem>
-          <OptionalBlocks node={feat as unknown as Record<string, unknown>} />
+          <OptionalBlocks node={feat as unknown as Record<string, unknown>} headingLevel="h2" />
         </StackItem>
         </Stack>
       </div>
@@ -1061,7 +1062,7 @@ export function DemoDetailPage() {
   if (error || !demo) {
     return (
       <PageSection>
-        <Alert isInline variant="danger" title={strings.errorTitle}>
+        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
           {error ?? strings.notFound}
         </Alert>
       </PageSection>
@@ -1091,7 +1092,7 @@ export function DemoDetailPage() {
               <DemoViewer demo={demo} defaultRehearse showFullScreenLink={false} hideTitle />
             </StackItem>
             <StackItem>
-              <OptionalBlocks node={demo as unknown as Record<string, unknown>} />
+              <OptionalBlocks node={demo as unknown as Record<string, unknown>} headingLevel="h2" />
             </StackItem>
           </Stack>
         </div>
@@ -1218,7 +1219,7 @@ export function GlossaryPage() {
           <Stack hasGutter>
             {filteredTerms.length === 0 ? (
               <StackItem>
-                <Alert isInline variant="info" title={strings.glossaryPage.noMatches} />
+                <Alert component="div" isInline variant="info" title={strings.glossaryPage.noMatches} />
               </StackItem>
             ) : (
               <StackItem>
@@ -1322,7 +1323,7 @@ export function ResourcesPage() {
   if (error || !data) {
     return (
       <PageSection>
-        <Alert isInline variant="danger" title={strings.errorTitle}>
+        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
           {error ?? strings.notFound}
         </Alert>
       </PageSection>
@@ -1421,7 +1422,7 @@ export function MarkdownPage({ page }: { page: 'contribute' | 'journey' }) {
   if (error || !doc) {
     return (
       <PageSection>
-        <Alert isInline variant="danger" title={strings.errorTitle}>
+        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
           {error ?? strings.notFound}
         </Alert>
       </PageSection>

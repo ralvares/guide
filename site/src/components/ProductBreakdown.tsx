@@ -3,6 +3,7 @@ import { ExternalLinkAltIcon } from '@patternfly/react-icons';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useApp } from '../lib/context';
+import { shouldShowShort } from '../lib/resolution';
 import { strings } from '../strings';
 import { MaturityLabel } from './MaturityLabel';
 
@@ -36,7 +37,7 @@ export function ProductBreakdown({
   features: ModularFeature[];
   excludedProducts?: Set<string>;
   heading?: string;
-  headingLevel?: 'h3' | 'h4' | 'h5';
+  headingLevel?: 'h2' | 'h3' | 'h4' | 'h5';
   compactOverview?: boolean;
 }) {
   const { buildHref } = useApp();
@@ -90,7 +91,7 @@ export function ProductBreakdown({
             <Link to={buildHref(`/product/${grp.id}`)}>
               <strong>{grp.name}</strong>
             </Link>
-            {grp.short && grp.short !== grp.name && (
+            {shouldShowShort(grp.name, grp.short) && (
               <span
                 style={{
                   color: 'var(--pf-t--global--text--color--subtle)',
@@ -146,12 +147,15 @@ export function ProductBreakdown({
 
       {activeGroups.length === 0 ? (
         <StackItem>
-          <Alert isInline variant="warning" title={cs.allExcludedTitle}>
+          <Alert component="div" isInline variant="warning" title={cs.allExcludedTitle}>
             <p>{cs.allExcludedBody}</p>
             <List isPlain>
               {excludedGroups.map((g) => (
                 <ListItem key={g.id}>
-                  <strong>{g.name} ({g.short})</strong>
+                  <strong>
+                    {g.name}
+                    {shouldShowShort(g.name, g.short) ? ` (${g.short})` : ''}
+                  </strong>
                 </ListItem>
               ))}
             </List>
@@ -187,6 +191,7 @@ export function ProductBreakdown({
       {excludedGroups.length > 0 && activeGroups.length > 0 && (
         <StackItem>
           <Alert
+            component="div"
             isInline
             variant="warning"
             title={`${cs.partialStackTitle} (${activeGroups.length} ${cs.ofLabel} ${allGroups.length})`}
@@ -195,7 +200,11 @@ export function ProductBreakdown({
             <List isPlain>
               {excludedGroups.map((g) => (
                 <ListItem key={g.id}>
-                  <strong>{g.name} ({g.short}):</strong> {g.features.map((f) => f.name).join('; ')}
+                  <strong>
+                    {g.name}
+                    {shouldShowShort(g.name, g.short) ? ` (${g.short})` : ''}:
+                  </strong>{' '}
+                  {g.features.map((f) => f.name).join('; ')}
                 </ListItem>
               ))}
             </List>

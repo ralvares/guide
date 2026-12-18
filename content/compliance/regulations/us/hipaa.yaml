@@ -28,7 +28,7 @@ auditor_guidance:
     - Show me signed Business Associate Agreements (BAAs) for every cloud provider, managed service, SIEM, or backup vendor that receives, maintains, or transmits ePHI.
     - Show me ePHI encryption in transit and at rest (including application databases and PVs, not just etcd), unique user IDs/MFA, immutable audit logs with regular review (164.312(b)), and your 60-day HIPAA Breach Notification procedures.
   dont_say_this:
-    - Do not ever say OpenShift is HIPAA-certified or promise that Red Hat will sign a HIPAA BAA for self-managed OpenShift Container Platform subscriptions (on-prem or self-managed in a public cloud); Red Hat BAAs apply only to HIPAA-qualified managed cloud services such as ROSA or OpenShift Dedicated Customer Cloud Subscriptions.
+    - Do not ever say OpenShift is HIPAA-certified or promise that Red Hat will sign a HIPAA BAA for self-managed OpenShift Container Platform subscriptions (on-prem or self-managed in a public cloud); Red Hat BAAs apply only to HIPAA-qualified managed cloud services such as Red Hat OpenShift Service on AWS (ROSA) or OpenShift Dedicated Customer Cloud Subscriptions.
     - Do not claim Kubernetes etcd encryption protects ePHI stored inside EHR databases, persistent volumes, or object buckets (etcd encryption covers Kubernetes Secrets, ConfigMaps, Routes, and OAuth tokens only).
     - Do not ignore the Security Risk Analysis (lack of a thorough, updated enterprise Risk Analysis is the number-one HHS OCR enforcement finding and fine driver).
   evidence_artifacts:

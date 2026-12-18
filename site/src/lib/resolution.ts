@@ -13,6 +13,10 @@ export function formatVersionLabel(version: string): string {
   return /^(v|\d{4}\b)/i.test(version) ? version : `v${version}`;
 }
 
+export function shouldShowShort(name: string, short?: string): boolean {
+  return Boolean(short && !name.toLowerCase().includes(short.toLowerCase()) && !name.includes('('));
+}
+
 export function filterQuestionsForSegment(questions: QuestionJoined[], segment: string): QuestionJoined[] {
   if (!isEffectiveSegment(segment)) return questions;
   return questions.filter((q) => !q.segments || q.segments.length === 0 || q.segments.includes(segment));

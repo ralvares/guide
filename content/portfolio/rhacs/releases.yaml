@@ -5,15 +5,15 @@ releases:
   - version: "5.0"
     status: current
     released: "2026"
-    headline: "Unified container + RHEL VM vulnerability management, CISA KEV prioritization, authoritative Red Hat VEX matching, and 3-year ELS lifecycle."
+    headline: "Unified container + Red Hat Enterprise Linux (RHEL) VM vulnerability management, CISA KEV prioritization, authoritative Red Hat VEX matching, and 3-year ELS lifecycle."
     summary: >
       Red Hat Advanced Cluster Security (RHACS) 5.0 expands beyond container workloads to bring
-      RHEL virtual machines running on OpenShift Virtualization into the same vulnerability and
+      Red Hat Enterprise Linux (RHEL) virtual machines running on OpenShift Virtualization into the same vulnerability and
       policy console. It dramatically cuts alert fatigue by pairing CISA Known Exploited
       Vulnerabilities (KEV) prioritization with official Red Hat VEX security feeds, while aligning
       support lifecycles closer to OpenShift with up to 3 years of Extended Lifecycle Support (ELS).
     highlights:
-      - title: "RHEL Virtual Machine Vulnerability Management"
+      - title: "Red Hat Enterprise Linux (RHEL) Virtual Machine Vulnerability Management"
         kind: new
         what_changed: >
           RHACS 5.0 scans and tracks known CVEs inside Red Hat Enterprise Linux (RHEL) virtual
@@ -74,10 +74,10 @@ releases:
   - version: "4.11"
     status: previous
     released: "2026"
-    headline: "UBI 9 Minimal base images, oc debug and pods attach policy enforcement, dynamic label-based policy scoping, and CRS/admission hardening."
+    headline: "Red Hat Universal Base Image (UBI) 9 Minimal base images, oc debug and pods attach policy enforcement, dynamic label-based policy scoping, and CRS/admission hardening."
     summary: >
       Red Hat Advanced Cluster Security (RHACS) 4.11 focused on day-2 operational precision and reduced platform attack surface for large
-      multi-tenant OpenShift estates: migrating all RHACS Operator and operand images to UBI 9 Minimal,
+      multi-tenant OpenShift estates: migrating all RHACS Operator and operand images to Red Hat Universal Base Image (UBI) 9 Minimal,
       adding policy-based detection and enforcement for `oc debug` and `pods attach`, introducing dynamic
       cluster and namespace label policy scoping, adding Cluster Registration Secret (CRS) expiration and
       limit controls, and improving admission controller caching and memory (`1 Gi`) efficiency. Note that
@@ -94,10 +94,10 @@ releases:
           When a new regulated namespace or cluster is spun up via GitOps with the right labels,
           strict enforcement automatically attaches on day one without manual ticket handoffs.
         source: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/4.11/html/release_notes/index
-      - title: "UBI 9 Minimal Base Images, oc debug / pods attach Enforcement & CRS/Admission Hardening"
+      - title: "Red Hat Universal Base Image (UBI) 9 Minimal Base Images, oc debug / pods attach Enforcement & CRS/Admission Hardening"
         kind: security
         what_changed: >
-          Migrated all RHACS Operator and operand images to UBI 9 Minimal base images, added policy-based
+          Migrated all RHACS Operator and operand images to Red Hat Universal Base Image (UBI) 9 Minimal base images, added policy-based
           detection and enforcement for `oc debug` and `pods attach` events, introduced Cluster
           Registration Secret (CRS) expiration and usage-limit controls, and improved admission controller
           caching and memory (`1 Gi`) behavior.

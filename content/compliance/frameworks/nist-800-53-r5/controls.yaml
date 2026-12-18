@@ -388,7 +388,7 @@
   hub: configuration-hardening
   relation: subset
   resolution: via-product
-  resolution_note: "Red Hat Enterprise Linux CoreOS (RHCOS) immutability, minimal UBI base images, and restricted-v2 SCCs limit functionality inside OpenShift nodes and containers only; non-OpenShift servers, network devices, and endpoints remain customer-owned."
+  resolution_note: "Red Hat Enterprise Linux CoreOS (RHCOS) immutability, minimal Red Hat Universal Base Image (UBI) bases, and restricted-v2 SCCs limit functionality inside OpenShift nodes and containers only; non-OpenShift servers, network devices, and endpoints remain customer-owned."
 - key: "CM-7(1)"
   title: "Least Functionality | Periodic Review"
   hub: configuration-hardening

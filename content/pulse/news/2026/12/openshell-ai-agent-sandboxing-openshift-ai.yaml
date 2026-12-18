@@ -15,7 +15,7 @@ what_happened: >-
   OpenShell (created with NVIDIA as part of the Open Agent Safety Platform) graduated from Developer Preview in
   3.5 to Technology Preview in Red Hat OpenShift AI 3.6 as a standalone Helm deployment requiring Red Hat build
   of Agent Sandbox 1.0 GA (included in OpenShift Sandboxed Containers 1.14), customer-managed OIDC, and PostgreSQL
-  (not managed by the RHOAI Operator). OpenShell wraps autonomous AI coding and tool-calling agents in
+  (not managed by the OpenShift AI Operator). OpenShell wraps autonomous AI coding and tool-calling agents in
   kernel-enforced boundaries (Linux Landlock LSM, seccomp, network namespaces, and default-deny proxies), layered
   with OpenShift Sandboxed Containers (Kata VM isolation) and Red Hat Connectivity Link 1.5 MCP gateway 1.0 (GA,
   supporting NeMo Guardrails tool-call inspection/blocking/masking, audit trails, and OAuth 2.0 client credentials
@@ -37,7 +37,7 @@ they_will_ask:
       Agent Sandbox 1.0 GA) runs each untrusted agent pod inside a lightweight micro-VM kernel using fast
       virtio/vhost data paths. Inside that boundary, OpenShell (Technology Preview standalone Helm deployment in
       optional OpenShift AI 3.6 requiring Agent Sandbox 1.0 GA, customer-managed OIDC, and PostgreSQL, not managed by
-      the RHOAI Operator) enforces Linux Landlock LSM, seccomp, and default-deny proxy rules directly in the
+      the OpenShift AI Operator) enforces Linux Landlock LSM, seccomp, and default-deny proxy rules directly in the
       kernel/OS layer with no extra LLM round-trip - keeping runtime overhead small compared to multi-second LLM
       inference and external tool-call latency.
   - ask: "How do we lock down Model Context Protocol (MCP) servers so agents cannot call unauthorized tools?"

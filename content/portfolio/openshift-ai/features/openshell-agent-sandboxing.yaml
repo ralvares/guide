@@ -10,7 +10,7 @@ maturity: tech-preview
 since: "3.6"
 support: >-
   Graduated from Developer Preview in 3.5 to Technology Preview in Red Hat OpenShift AI 3.6; standalone
-  Helm deployment (not managed by the RHOAI Operator) requiring Red Hat build of Agent Sandbox 1.0 (GA in
+  Helm deployment (not managed by the OpenShift AI Operator) requiring Red Hat build of Agent Sandbox 1.0 (GA in
   OpenShift Sandboxed Containers 1.14), customer-managed OIDC, and PostgreSQL. Pair with OpenShift Sandboxed
   Containers (Kata) and strict NetworkPolicies for defense-in-depth.
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/

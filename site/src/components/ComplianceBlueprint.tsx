@@ -2,6 +2,7 @@ import { Stack, StackItem, Title } from '@patternfly/react-core';
 import { ExternalLinkAltIcon } from '@patternfly/react-icons';
 import { Link } from 'react-router';
 import { useApp } from '../lib/context';
+import { shouldShowShort } from '../lib/resolution';
 import { strings } from '../strings';
 import { MaturityLabel } from './MaturityLabel';
 
@@ -119,7 +120,7 @@ export function ComplianceBlueprint({
             <Link to={buildHref(`/product/${prod.id}`)}>
               <strong>{prod.name}</strong>
             </Link>
-            {prod.short && prod.short !== prod.name && (
+            {shouldShowShort(prod.name, prod.short) && (
               <span style={{ color: 'var(--pf-t--global--text--color--subtle)', marginInlineStart: '6px', fontSize: 'var(--pf-t--global--font--size--sm)' }}>
                 ({prod.short})
               </span>
@@ -165,7 +166,7 @@ export function ComplianceBlueprint({
     <Stack hasGutter>
       {!hideHeader && (
         <StackItem>
-          <Title headingLevel="h4" size="md">
+          <Title headingLevel="h3" size="md">
             {mode === 'companions' ? bp.companionsHeading : bp.heading}
           </Title>
           <p className="spk-prose" style={{ marginTop: '4px', marginBottom: 0, color: 'var(--pf-t--global--text--color--subtle)', fontSize: 'var(--pf-t--global--font--size--sm)' }}>

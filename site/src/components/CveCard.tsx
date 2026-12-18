@@ -38,7 +38,15 @@ function severityColor(sev?: string): LabelProps['color'] {
   return 'grey';
 }
 
-export function CveCard({ cve, showMeta = false }: { cve: BuiltCvePage; showMeta?: boolean }) {
+export function CveCard({
+  cve,
+  showMeta = false,
+  headingLevel = 'h3',
+}: {
+  cve: BuiltCvePage;
+  showMeta?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}) {
   const { buildHref } = useApp();
   const [showOther, setShowOther] = useState(false);
 
@@ -108,7 +116,7 @@ export function CveCard({ cve, showMeta = false }: { cve: BuiltCvePage; showMeta
           <StackItem>
             <Flex justifyContent={{ default: 'justifyContentSpaceBetween' }} alignItems={{ default: 'alignItemsCenter' }} flexWrap={{ default: 'wrap' }}>
               <FlexItem>
-                <Title headingLevel="h3" size="md">
+                <Title headingLevel={headingLevel} size="md">
                   {strings.today.redHatSoftwareHeading}
                 </Title>
               </FlexItem>
@@ -181,7 +189,7 @@ export function CveCard({ cve, showMeta = false }: { cve: BuiltCvePage; showMeta
 
           {cve.demos.length > 0 && (
             <StackItem>
-              <Title headingLevel="h3" size="md">
+              <Title headingLevel={headingLevel} size="md">
                 {strings.today.yourWorkloadsHeading}
               </Title>
               <Flex spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>

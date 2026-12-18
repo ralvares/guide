@@ -257,7 +257,7 @@ export function SearchPage() {
 
         {error && (
           <StackItem>
-            <Alert isInline variant="danger" title={strings.errorTitle}>
+            <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
               {error}
             </Alert>
           </StackItem>

@@ -20,7 +20,7 @@ solution_layers:
     OpenShift AI 3.6 TrustyAI Operator with NVIDIA NeMo Guardrails (GA since 3.4, with MaaS bidirectional
     gateway enforcement GA in 3.6; monitor Red Hat Connectivity Link (RHCL) MissingDependency status conditions because missing gateway
     dependencies can fail open; FMS Guardrails Orchestrator, Kubeflow Training Operator, and Llama Stack
-    Operator are removed in 3.6, replaced by Kubeflow Trainer and GA OGX) detects PII, toxicity, and policy
+    Operator are removed in 3.6, replaced by Kubeflow Trainer and GA OpenShift Gen AI Experience (OGX)) detects PII, toxicity, and policy
     violations in prompts and responses.
   partners: Specialized AI firewall and red-teaming partners add deeper
     adversarial prompt-injection defenses.

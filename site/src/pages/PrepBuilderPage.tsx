@@ -361,7 +361,7 @@ export function PrepBuilderPage() {
           <Stack hasGutter>
             {loadError && (
               <StackItem>
-                <Alert isInline variant="danger" title={strings.errorTitle}>
+                <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
                   {loadError}
                 </Alert>
               </StackItem>
@@ -408,6 +408,7 @@ export function PrepBuilderPage() {
                       {loadedTracks.length > 0 && (
                         <StackItem>
                           <Alert
+                            component="div"
                             isInline
                             variant="success"
                             title={`Battlecard ready below for ${loadedTracks.map((lt) => lt.name).join(', ')}`}
@@ -560,7 +561,7 @@ export function PrepBuilderPage() {
 
             {selectedTracks.length === 0 && (
               <StackItem>
-                <Alert isInline variant="info" title={strings.prepBuilder.emptyTracksNote} />
+                <Alert component="div" isInline variant="info" title={strings.prepBuilder.emptyTracksNote} />
               </StackItem>
             )}
 
@@ -962,7 +963,7 @@ export function PrepBuilderPage() {
                         {/* 11. Honest Boundaries & Gaps */}
                         {brief.gaps.length > 0 && (
                           <StackItem>
-                            <Alert isInline variant="warning" title={strings.prepSheet.sayItHonestlyHeading}>
+                            <Alert component="div" isInline variant="warning" title={strings.prepSheet.sayItHonestlyHeading}>
                               <List>
                                 {brief.gaps.map((g) => (
                                   <ListItem key={g.id}>

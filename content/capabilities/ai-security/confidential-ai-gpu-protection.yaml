@@ -32,7 +32,7 @@ hubs:
     coverage_note: >-
       Covered: hardware-encrypted CPU and GPU memory with remote attestation for AI weights and prompts in use
       (Confidential GPUs remain Technology Preview). Still needed: supported TEE CPU/GPU hardware, customer-hosted
-      Trustee KBS, model provenance, runtime guardrails, EU AI Act risk classification, and GA validation before
+      Red Hat build of Trustee Key Broker Service (KBS), model provenance, runtime guardrails, EU AI Act risk classification, and GA validation before
       production SLAs.
 gaps:
   - confidential-tee-hardware-limits

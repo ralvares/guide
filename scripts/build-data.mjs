@@ -1700,13 +1700,17 @@ export function buildData({
         ...(strippedShort ? [strippedShort] : []),
         ...(prod.data.upstream ?? []),
       ];
+      const prodTitle =
+        prod.data.name.toLowerCase().includes(prod.data.short.toLowerCase()) || prod.data.name.includes('(')
+          ? prod.data.name
+          : `${prod.data.name} (${prod.data.short})`;
       searchDocs.push({
         id: `product:${prod.id}`,
         type: 'product',
-        title: `${prod.data.name} (${prod.data.short})`,
+        title: prodTitle,
         text: `${prod.data.summary} ${(prod.data.upstream ?? []).join(' ')}`,
         aliases: aliasParts.join(' | '),
-        tags: (prod.data.tags ?? []).join(' '),
+        tags: [...(prod.data.tags ?? []), prod.id].join(' '),
         route: `/product/${prod.id}`,
         official_url: prod.data.docs,
         segments: '',

@@ -1,10 +1,11 @@
 # yaml-language-server: $schema=../../../../schemas/term.schema.json
-term: Immutable Operating System (RHEL CoreOS)
-definition: A host operating system managed as an image-based, atomic unit where
-  the core OS filesystem (/usr) is read-only (while /etc and /var remain writable
-  and declaratively managed by the Machine Config Operator) so admins do not SSH
-  in to manually edit packages; pair with opt-in File Integrity Operator (AIDE)
-  for scheduled host tamper detection.
+term: Immutable Operating System (Red Hat Enterprise Linux CoreOS)
+definition: A host operating system — such as Red Hat Enterprise Linux CoreOS
+  (RHCOS) on OpenShift — managed as an image-based, atomic unit where the core
+  OS filesystem (/usr) is read-only (while /etc and /var remain writable and
+  declaratively managed by the Machine Config Operator) so admins do not SSH in
+  to manually edit packages; pair with opt-in File Integrity Operator (AIDE) for
+  scheduled host tamper detection.
 analogy: Instead of hand-painting every brick on a building site, you snap in
   factory-inspected modular wall panels so every floor stays consistent and
   updates cleanly with atomic rollback.

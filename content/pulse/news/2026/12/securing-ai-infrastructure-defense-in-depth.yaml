@@ -40,7 +40,7 @@ they_will_ask:
       inference path, optional OpenShift AI 3.6 enforces OIDC-authenticated Models-as-a-Service (MaaS) gateways with
       GA bidirectional NVIDIA NeMo Guardrails via the TrustyAI Operator (monitor Red Hat Connectivity Link (RHCL)
       MissingDependency status conditions because missing gateway dependencies can fail open; legacy FMS Guardrails
-      Orchestrator and DSC v3 Llama Stack Operator are removed in 3.6).
+      Orchestrator and DataScienceCluster v3 Llama Stack Operator are removed in 3.6).
   - ask: "How do OpenShift AI, TrustyAI, Red Hat Trusted Artifact Signer (RHTAS), and Red Hat Advanced Cluster Security (RHACS) work together for EU AI Act readiness?"
     answer: >-
       Each product covers a distinct technical control slice while legal risk classification, human oversight, and

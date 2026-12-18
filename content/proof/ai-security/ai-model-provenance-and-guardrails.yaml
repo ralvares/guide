@@ -15,7 +15,7 @@ environment:
     Guardrails managed via the TrustyAI Operator (GA since 3.4, with bidirectional MaaS gateway enforcement GA in
     3.6 and preconfigured disconnected safety profiles — monitor Red Hat Connectivity Link (RHCL) MissingDependency status conditions to avoid
     fail-open gaps; now the sole supported guardrails framework after FMS Guardrails Orchestrator removal in 3.6;
-    Llama Stack Operator is also removed from DSC v3 in 3.6 and replaced by GA OGX).
+    Llama Stack Operator is also removed from DataScienceCluster v3 in 3.6 and replaced by GA OpenShift Gen AI Experience (OGX)).
 proof: >-
   Shows an unsigned AI ModelCar blocked at deploy time while an approved signed ModelCar serves prompts protected by
   live NeMo Guardrails PII filtering.

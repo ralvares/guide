@@ -238,7 +238,7 @@
   minutes: 20
   lab_status: ready
   summary: Lock OpenShift so clusters can only pull container images from your approved private registries.
-  goal: Inspect and configure cluster registry policies (such as `blockedRegistries` or `allowedRegistries`) so unapproved public images are blocked at the node level.
+  goal: Inspect and configure cluster image registry policies so unapproved public images are blocked at the node level.
   analogy: >-
     Like a restaurant that only accepts deliveries from vetted suppliers — unknown trucks are turned away at
     the loading dock.
@@ -335,14 +335,14 @@
   minutes: 25
   lab_status: ready
   summary: >-
-    Shrink container attack surface and fix root-permission issues by switching to free minimal UBI or optional
+    Shrink container attack surface and fix root-permission issues by switching to free minimal Red Hat Universal Base Image (UBI) or optional
     Red Hat Hardened Images.
   goal: Rebuild a bloated root container into a clean, non-root minimal image with far fewer CVEs.
   analogy: >-
     Packing a carry-on bag with only the clothes you need instead of dragging three heavy trunks through
     airport security.
   steps:
-    - title: Switch the base image to Red Hat UBI Minimal or Hardened Images
+    - title: Switch the base image to Red Hat Universal Base Image (UBI) Minimal or Hardened Images
       why: Removing unused shells and OS packages immediately eliminates hundreds of irrelevant CVEs.
       command: grep "^FROM" "<path/to/Containerfile>"
       expect: Base image references `registry.access.redhat.com/ubi9/ubi-minimal` or a Red Hat Hardened Image (verify catalog availability for your stack).
@@ -494,7 +494,7 @@
   summary: >-
     Assign deterministic outbound source IPs to specific namespaces so external firewalls can enforce strict
     allow-lists.
-  goal: Inspect and verify a dedicated EgressIP bound to a regulated namespace so outbound connections use that exact IP.
+  goal: Inspect and verify a dedicated static outbound IP bound to a regulated namespace so external connections use that exact source address.
   analogy: >-
     Giving the finance department its own dedicated outbound phone number so partner banks immediately
     recognize and allow only authorized calls.
@@ -862,7 +862,7 @@
   summary: >-
     Isolate untrusted or high-sensitivity pods inside lightweight micro-VMs using OpenShift Sandboxed
     Containers (Kata).
-  goal: 'Deploy a pod with runtimeClassName: kata and verify it runs its own dedicated Linux kernel.'
+  goal: Deploy a pod inside a lightweight micro-VM sandbox and verify it runs its own dedicated Linux kernel.
   analogy: >-
     Instead of sharing one apartment kitchen with a stranger, you put them in a separate locked guest cottage
     with their own plumbing.

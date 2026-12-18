@@ -25,7 +25,7 @@ auditor_guidance:
     - Show me your Art. 14 workflow proving you can report actively exploited vulnerabilities and severe incidents to the designated CSIRT and ENISA single reporting platform within 24 hours (early warning), 72 hours (notification), and the final report deadline (14 days after a corrective or mitigating measure is available for vulnerabilities, or 1 month after notification for severe incidents).
     - Show me your Annex I cybersecurity risk assessment, machine-readable SBOMs (SPDX/CycloneDX), coordinated vulnerability disclosure policy, and security update plan covering the full declared support period (minimum 5 years unless expected lifetime is shorter).
   dont_say_this:
-    - Do not tell a customer that building their product on OpenShift or using Red Hat UBI and Red Hat Trusted Profile Analyzer (RHTPA) transfers their legal CRA manufacturer or CE-marking liability to Red Hat.
+    - Do not tell a customer that building their product on OpenShift or using Red Hat Universal Base Image (UBI) and Red Hat Trusted Profile Analyzer (RHTPA) transfers their legal CRA manufacturer or CE-marking liability to Red Hat.
     - Do not confuse internal enterprise IT use of OpenShift (not placed on the EU market as a PDE) with commercial products placed on the EU market.
     - Do not claim SBOM generation alone satisfies CRA Annex I (manufacturers must also prove secure-by-default design, vulnerability handling, timely free security updates, technical documentation, and Art. 14 24h/72h/final reporting).
   evidence_artifacts:

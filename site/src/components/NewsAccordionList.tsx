@@ -30,16 +30,19 @@ export function NewsAccordionList({
   expandedNews,
   onToggle,
   topicMap,
+  headingLevel = 'h3',
 }: {
   entries: NewsAccordionEntry[];
   expandedNews: string;
   onToggle: (id: string) => void;
   topicMap: Map<string, string>;
+  headingLevel?: 'h2' | 'h3';
 }) {
   const { filters, buildHref } = useApp();
+  const innerHeadingLevel = headingLevel === 'h2' ? 'h3' : 'h4';
 
   return (
-    <Accordion asDefinitionList={false} isBordered displaySize="lg">
+    <Accordion asDefinitionList={false} headingLevel={headingLevel} isBordered displaySize="lg">
       {entries.map(({ item, archived }) => {
         const isOpen = expandedNews === item.id;
         const firstAud = filters.audiences.find((a) => item.audiences?.[a]);
@@ -95,7 +98,7 @@ export function NewsAccordionList({
                     </div>
                   </StackItem>
                   <StackItem>
-                    <Title headingLevel="h3" size="md">
+                    <Title headingLevel={innerHeadingLevel} size="md">
                       {strings.today.theyWillAsk}
                     </Title>
                     <List isPlain>
@@ -133,7 +136,7 @@ export function NewsAccordionList({
                   {((item.tracks && item.tracks.length > 0) ||
                     (item.quick_questions && item.quick_questions.length > 0)) && (
                     <StackItem>
-                      <Title headingLevel="h3" size="md" style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
+                      <Title headingLevel={innerHeadingLevel} size="md" style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
                         {strings.today.relatedTracksAndQa}
                       </Title>
                       {item.tracks && item.tracks.length > 0 && (

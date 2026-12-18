@@ -122,7 +122,7 @@ objections:
       - ciso
       - devsecops-engineer
     reply: Honestly, no — keep your dedicated SAST/DAST and Git secret-scanning
-      tools. Built-in OpenShift secures UBI base images and cluster admission,
+      tools. Built-in OpenShift secures Red Hat Universal Base Image (UBI) bases and cluster admission,
       while modular optional add-ons cover curated pinned open-source libraries
       via Red Hat Lightwell, build provenance and release gates via Red Hat
       Trusted Artifact Signer (RHTAS) and Red Hat Conforma, and SBOM/VEX

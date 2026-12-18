@@ -5,18 +5,18 @@ releases:
   - version: "2.0"
     status: current
     released: "2026"
-    headline: "Unified Operator with FIPS-compatible assistant on OCP 4.16+, Autonomous OpenShift Lightspeed (Tech Preview on OCP 5.0), and prompt-injection tool inspection."
+    headline: "Unified Operator with FIPS-compatible assistant on OpenShift 4.16+, Autonomous OpenShift Lightspeed (Tech Preview on OpenShift 5.0), and prompt-injection tool inspection."
     summary: >
       Red Hat OpenShift Lightspeed 2.0 (including 2.0.1 and 2.0.2) consolidates the interactive OpenShift console
-      assistant (GA on OCP 4.16+ with FIPS-mode support on x86_64, ppc64le, and s390x) and Autonomous OpenShift
-      Lightspeed (Technology Preview requiring OCP 5.0) into a single Operator. It adds human-in-the-loop
+      assistant (GA on OpenShift 4.16+ with FIPS-mode support on x86_64, ppc64le, and s390x) and Autonomous OpenShift
+      Lightspeed (Technology Preview requiring OpenShift 5.0) into a single Operator. It adds human-in-the-loop
       ApprovalPolicy CRs, active prompt-injection tool-result inspection, and customer-managed LiteLLM proxy
       support while Red Hat Advanced Cluster Security (RHACS) Lightspeed risk enrichment remains Technology Preview in RHACS 5.0.
     highlights:
       - title: "FIPS-mode support and interactive assistant hardening (GA)"
         kind: security
         what_changed: >
-          Supports FIPS-enabled OpenShift clusters across x86_64, ppc64le, and s390x architectures on OCP 4.16+,
+          Supports FIPS-enabled OpenShift clusters across x86_64, ppc64le, and s390x architectures on OpenShift 4.16+,
           enforces Kubernetes RBAC on every user query, resolves tool-result inspection issues for model tool calls,
           and fixes OpenAI temperature parameter handling.
         why_it_matters: >
@@ -28,7 +28,7 @@ releases:
         what_changed: >
           Introduces declarative LLMProvider, Agent, and ApprovalPolicy custom resources
           (agentic.openshift.io/v1alpha1) on OpenShift 5.0 with human-in-the-loop approval workflows, structured
-          audit logging and tracing, active prompt-injection inspection of tool results, write-capable OCP MCP tools
+          audit logging and tracing, active prompt-injection inspection of tool results, write-capable OpenShift MCP tools
           (2.0.1), and customer-managed LiteLLM proxy integration (2.0.2).
         why_it_matters: >
           Demonstrates auditable, human-approved agentic cluster operations with built-in prompt-injection screening

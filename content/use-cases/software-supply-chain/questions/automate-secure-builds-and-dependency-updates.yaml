@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we catch bad libraries in the IDE and automate trusted builds and dependency updates?
 answer: >-
-  Start with opt-in included OpenShift Pipelines (once installed and configured with Tekton Chains) for automated build provenance and free minimal Red Hat
-  UBI bases (no extra SKU). Then layer modular optional Red Hat add-ons depending on what you need: Red Hat
+  Start with opt-in included OpenShift Pipelines (once installed and configured with Tekton Chains) for automated build provenance and free minimal Red Hat Universal Base Image (UBI)
+  bases (no extra SKU). Then layer modular optional Red Hat add-ons depending on what you need: Red Hat
   Dependency Analytics (RHDA) flags vulnerable libraries directly inside VS Code, IntelliJ, or OpenShift Dev
   Spaces backed by Red Hat Trusted Profile Analyzer (RHTPA) and Red Hat VEX; Red Hat Advanced Developer Suite — Software
   Supply Chain (RHADS-SSC 1.9, powered downstream by Konflux) runs hermetic SLSA Level 3 builds with Conforma

@@ -4,7 +4,7 @@ answer: >-
   On the platform layer, OpenShift 5.0 delivers GA native Kubernetes `ValidatingAdmissionPolicy` (CEL) guardrails
   that can be distributed declaratively across clusters via included Red Hat OpenShift GitOps (Argo CD, replacing
   legacy subscription workflows) or optional Red Hat Advanced Cluster Management (RHACM) without deploying
-  external webhooks everywhere. Optional **RHACM 5.0** aligns directly with OpenShift 5.0 and MCE 5.0 inside
+  external webhooks everywhere. Optional **RHACM 5.0** aligns directly with OpenShift 5.0 and multicluster engine for Kubernetes (MCE) 5.0 inside
   the OpenShift Fleet Management console plug-in, adding GA Red Hat build of Perses multicluster dashboards,
   console deletion safety flags (`preserveOnDelete` / `preserveResourcesOnDeletion`), unsupported upgrade
   warnings, Technology Preview Search MCP Server, and FIPS-ready PolicySet and RBAC placement governance across
