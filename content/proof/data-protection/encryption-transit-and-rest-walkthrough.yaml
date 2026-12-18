@@ -17,7 +17,7 @@ environment:
 steps:
   - say: Let's verify that sensitive Kubernetes resources stored in etcd - Secrets, ConfigMaps, Routes, and OAuth tokens - are encrypted at rest (full etcd disk encryption comes from RHCOS LUKS or encrypted cloud node volumes in Step 3).
     do: oc get apiserver cluster -o jsonpath='{.spec.encryption.type}'; echo ""
-    show: Output displays aesgcm or aescbc (standalone OpenShift etcd encryption uses cluster-managed keys; external KMS is supported in models such as Hosted Control Planes, alongside cloud-encrypted volumes or External Secrets Operator / Secrets Store CSI).
+    show: Output displays aesgcm or aescbc (built-in OpenShift etcd encryption uses cluster-managed keys; Kubernetes KMS v2 etcd encryption with externally hosted HashiCorp Vault Enterprise is Technology Preview only in OpenShift 5.0 — pair with cloud/storage-encrypted volumes or External Secrets Operator / Secrets Store CSI for external vault custody).
     expect: Encryption type returned immediately (non-empty when etcd encryption is enabled).
   - say: Next, check cluster-wide TLS policies protecting the API server and ingress routes (kubelet TLS is configured separately via KubeletConfig).
     do: |
@@ -34,7 +34,7 @@ steps:
     expect: IPsec mode, Service Mesh mTLS PeerAuthentication policies (if OpenShift Service Mesh is installed), and LUKS MachineConfig entries displayed.
 proof: OpenShift verifies encryption both at rest (etcd + RHCOS LUKS) and in transit (TLS profiles, OVN-Kubernetes IPsec, Service Mesh mTLS) with auditable cluster API state.
 if_it_fails:
-  - If spec.encryption.type is blank on a lab cluster, explain how enabling aesgcm or aescbc encryption is a single declarative APIServer configuration change with zero application code impact (standalone OpenShift etcd encryption uses cluster-managed keys; external KMS is supported in models such as Hosted Control Planes, alongside cloud-encrypted volumes or External Secrets Operator / Secrets Store CSI).
+  - If spec.encryption.type is blank on a lab cluster, explain how enabling aesgcm or aescbc encryption is a single declarative APIServer configuration change with zero application code impact (built-in OpenShift etcd encryption uses cluster-managed keys; Kubernetes KMS v2 etcd encryption with externally hosted HashiCorp Vault Enterprise is Technology Preview only in OpenShift 5.0 — pair with cloud/storage-encrypted volumes or External Secrets Operator / Secrets Store CSI for external vault custody).
   - If spec.tlsSecurityProfile.type prints blank, clarify that OpenShift enforces the Intermediate TLS profile (TLS 1.2+) by default when no custom override is set, and note that kubelet TLS profiles are configured via KubeletConfig.
   - If PeerAuthentication returns "the server doesn't have a resource type", explain that OpenShift Service Mesh is an opt-in included operator that enforces STRICT pod-to-pod mTLS (including same-node traffic) when installed.
   - If no LUKS MachineConfig appears on a cloud lab cluster, explain that RHCOS LUKS/NBDE is configured at install time via MachineConfig or backed by cloud KMS-encrypted node volumes.

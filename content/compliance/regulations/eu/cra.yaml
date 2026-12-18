@@ -30,7 +30,7 @@ auditor_guidance:
     - Do not claim SBOM generation alone satisfies CRA Annex I (manufacturers must also prove secure-by-default design, vulnerability handling, timely free security updates, technical documentation, and Art. 14 24h/72h/final reporting).
   evidence_artifacts:
     - EU Declaration of Conformity, Annex VII technical documentation file, CRA product risk assessment, and conformity-assessment certificates (including Notified Body files for Important/Critical classes).
-    - Machine-readable SPDX/CycloneDX SBOMs generated in CI/CD builds (e.g., OpenShift Pipelines, Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC), or Red Hat Advanced Cluster Security (RHACS)), verified against release policies via Conforma, and archived alongside vendor and manufacturer-authored CSAF/VEX advisories in Red Hat Trusted Profile Analyzer (RHTPA) for every released PDE version.
+    - Machine-readable SPDX/CycloneDX SBOMs generated in CI/CD builds (e.g., customer-configured OpenShift Pipelines tasks or Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC)), verified against release policies via Conforma, and archived alongside vendor and manufacturer-authored CSAF/VEX advisories in Red Hat Trusted Profile Analyzer (RHTPA) for every released PDE version.
     - Documented Coordinated Vulnerability Disclosure (CVD) policy, Art. 14 CSIRT/ENISA 24h/72h/final vulnerability- and incident-reporting playbook with drill logs, and signed release provenance records via Red Hat Trusted Artifact Signer (RHTAS).
 segments:
   - fsi

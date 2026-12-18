@@ -907,6 +907,14 @@ for (const prod of portfolio.products) {
     !/\/5\.0\/html\//.test(pPage.docs ?? '') && (pPage.features ?? []).every((f) => !/\/5\.0\/html\//.test(f.docs_url ?? '')),
     `Product "${prod.id}" or one of its features uses a legacy /5.0/html/ URL instead of Red Hat Docs 2.0`,
   );
+  for (const feat of pPage.features ?? []) {
+    check(
+      'Pillar 7: Portfolio',
+      `feature:${feat.id}:no_duplicate_preview_in_name`,
+      !/\((?:Technology|Tech|Developer|Dev)\s+Preview\)/i.test(feat.name ?? ''),
+      `Feature "${feat.id}" hardcodes Preview label in name "${feat.name}" (UI already renders MaturityLabel from maturity)`,
+    );
+  }
   for (let ei = 0; ei < (pPage.evidence ?? []).length; ei++) {
     const ev = pPage.evidence[ei];
     const hasMd = /\*\*[^*\n]+\*\*|`[^`\n]+`/.test(`${ev.claim ?? ''} ${ev.quote ?? ''}`);
@@ -1125,14 +1133,91 @@ for (const uiFile of walkTsFiles(path.join(ROOT, 'site', 'src'))) {
 const rawIdx = readJson('search-index.json');
 const searchIdx = MiniSearch.loadJSON(JSON.stringify(rawIdx), {
   fields: ['title', 'aliases', 'tags', 'text'],
-  storeFields: ['title', 'type', 'route', 'official_url', 'segments', 'text'],
+  storeFields: ['title', 'type', 'route', 'official_url', 'segments', 'text', 'exact_aliases', 'tier'],
   tokenize: (text) =>
     text
       .toLowerCase()
       .split(/[^a-z0-9.]+|(?<!\d)\.(?!\d)/)
       .filter(Boolean),
 });
-const searchOpts = { prefix: true, fuzzy: 0.2, boost: { title: 4, aliases: 5, tags: 2, text: 1 } };
+const isExactProductMatch = (id, title, qNorm, exactAliases) => {
+  if (!qNorm || !id.startsWith('product:')) return false;
+  const prodId = id.slice('product:'.length).toLowerCase();
+  if (qNorm === prodId) return true;
+  if (title.toLowerCase() === qNorm) return true;
+  const strippedTitle = title.replace(/\s*\([^)]+\)\s*$/, '').trim().toLowerCase();
+  if (strippedTitle && strippedTitle === qNorm) return true;
+  if (exactAliases && String(exactAliases).split('|').some((a) => a.trim().toLowerCase() === qNorm)) return true;
+  const shortMatch = /\(([^)]+)\)\s*$/.exec(title);
+  if (!shortMatch) return false;
+  const prodShort = shortMatch[1].trim().toLowerCase();
+  if (qNorm === prodShort) return true;
+  if (/^rh[a-z]{2,}$/.test(prodShort) && qNorm === prodShort.slice(2)) return true;
+  return false;
+};
+const SEARCH_STOP_WORDS = new Set([
+  'how', 'do', 'does', 'did', 'we', 'i', 'you', 'our', 'can', 'could', 'should', 'would',
+  'is', 'are', 'was', 'were', 'be', 'to', 'in', 'on', 'for', 'of', 'the', 'a', 'an',
+  'with', 'by', 'from', 'at', 'about', 'that', 'this', 'it', 'my', 'what', 'why', 'when',
+  'where', 'who', 'if', 'and', 'or', 'include', 'includes', 'have', 'has', 'get',
+]);
+const runSearch = (query) => {
+  const rawTokens = query.trim().split(/\s+/).filter(Boolean);
+  const cleanedTokens =
+    rawTokens.length >= 2
+      ? rawTokens.filter((t) => !SEARCH_STOP_WORDS.has(t.toLowerCase().replace(/[^a-z0-9]/g, '')))
+      : rawTokens;
+  const effectiveQuery = cleanedTokens.length > 0 ? cleanedTokens.join(' ') : query.trim();
+  const qNorm = query.trim().toLowerCase();
+  const wantsLab = /\b(lab|labs|workshop|exercise)\b/i.test(qNorm);
+  const wantsDemo = /\b(demo|demos|walkthrough)\b/i.test(qNorm);
+  const wantsRelease = /\b(new|release|upgrade|whats|what's)\b|\d+\.\d+|\b[2345]\b/i.test(qNorm);
+  const hasControlIntent =
+    /\b(cis|nist|pci|iso|stig|nerc|cip|cntr-os|control|benchmark|compliance|audit|framework)\b|\b[a-z]{1,4}-\d+(\.\d+)?\b|\b\d+\.\d+\.\d+\b|\ba\.\d+\.\d+\b/i.test(
+      qNorm,
+    );
+  const boostDocument = (id, _term, stored) => {
+    const strId = String(id);
+    if (strId.startsWith('release:') && !wantsRelease) return 0.55;
+    if (stored?.type === 'lab') return wantsLab ? 2.5 : 0.7;
+    if (stored?.type === 'demo' && wantsDemo) return 2.5;
+    if (stored?.type === 'control' && hasControlIntent && strId.startsWith('control:')) {
+      const ctrlKey = strId.slice(strId.lastIndexOf(':') + 1).toLowerCase();
+      if (qNorm === ctrlKey || qNorm.endsWith(` ${ctrlKey}`)) return 2.0;
+    }
+    if (stored?.type === 'product' && strId.startsWith('product:')) {
+      if (isExactProductMatch(strId, String(stored.title ?? ''), qNorm, stored.exact_aliases)) return 4.0;
+      return 1.5;
+    }
+    if (stored?.type === 'feature') {
+      if (stored.tier === 'core-platform') return 1.65;
+      if (stored.tier === 'included-operator') return 1.3;
+      if (stored.tier === 'add-on-product' || stored.tier === 'partner-ecosystem') return 0.8;
+    }
+    if (stored?.type === 'framework') {
+      if (
+        stored.exact_aliases &&
+        String(stored.exact_aliases)
+          .split('|')
+          .some((a) => a.trim().toLowerCase() === qNorm)
+      ) {
+        return 3.5;
+      }
+      return 1.8;
+    }
+    if (stored?.type === 'regulation' || stored?.type === 'track') return 1.15;
+    return 1;
+  };
+  const opts = {
+    boost: { title: 4, aliases: 5, tags: 2, text: 1 },
+    prefix: (term) => term.length >= 4,
+    fuzzy: (term) => (term.length < 7 ? false : 0.15),
+    combineWith: 'AND',
+    boostDocument,
+  };
+  const hits = searchIdx.search(effectiveQuery, opts);
+  return hits.length > 0 ? hits : searchIdx.search(effectiveQuery, { ...opts, combineWith: 'OR' });
+};
 
 // Verify zero raw Markdown in stored search snippets
 for (const doc of Object.values(rawIdx.storedFields ?? {})) {
@@ -1144,6 +1229,19 @@ for (const doc of Object.values(rawIdx.storedFields ?? {})) {
 const searchAssertions = [
   { q: 'pci 6.3', expectTop1: 'control:pci-dss-4:6.3', forbidTop3: 'control:pci-dss-4:3.6' },
   { q: 'nerc cip 007', expectTop1: 'control:nerc-cip:CIP-007-6' },
+  { q: 'pci', expectInTop3: 'framework:pci-dss-4' },
+  { q: 'cis', expectInTop3: 'framework:cis-ocp' },
+  { q: 'nist', expectInTop3: 'framework:nist-800-53-r5' },
+  { q: 'nerc cip', expectInTop3: 'framework:nerc-cip' },
+  { q: 'iso 27001', expectInTop3: 'framework:iso-27001-2022' },
+  { q: 'openshift', expectTop1: 'product:ocp' },
+  { q: 'ocp', expectTop1: 'product:ocp' },
+  { q: 'rhcl', expectTop1: 'product:connectivity-link' },
+  { q: 'rhbk', expectTop1: 'product:keycloak' },
+  { q: 'rhoai', expectTop1: 'product:openshift-ai' },
+  { q: 'Red Hat Dependency Analytics', expectTop1: 'product:rhda' },
+  { q: 'rhacs', expectTop1: 'product:rhacs', forbidTop5: ['product:rhcs', 'product:rhads-ssc', 'product:acm'] },
+  { q: 'rhacm', expectTop1: 'product:acm', forbidTop5: ['product:rhacs'] },
   { q: 'openshell', expectInTop3: 'feature:openshift-ai/openshell-agent-sandboxing' },
   { q: 'minimal latency overhead', expectTop1: 'question:ai-and-model-security/sandbox-autonomous-ai-agents-openshell' },
   { q: 'spire', expectTop1: 'product:ztwim' },
@@ -1151,10 +1249,217 @@ const searchAssertions = [
   { q: 'trusted libraries', expectTop1: 'product:trusted-libraries' },
   { q: 'vm vulnerability', expectTop1: 'feature:rhacs/vm-vulnerability-management' },
   { q: 'kata', expectInTop5: 'product:sandboxed-containers' },
+  { q: 'rbac', expectInTop5: 'feature:ocp/rbac-access-control' },
+  { q: 'networkpolicy', expectInTop5: 'feature:ocp/admin-network-policy' },
+  { q: 'service account', expectInTop5: 'feature:ocp/bound-sa-tokens' },
+  { q: 'selinux', expectFeatureInTop3: 'feature:ocp/rhcos-immutable-os' },
+  { q: 'service-ca', expectInTop5: 'feature:ocp/service-ca-certificates' },
+  { q: 'siem', expectFeatureInTop3: 'feature:openshift-logging/log-forwarding', expectHigherThan: ['feature:openshift-logging/log-forwarding', 'feature:rhacs/siem-notifiers'] },
+  { q: 'sso', expectFeatureInTop3: 'feature:ocp/federated-oauth' },
+  { q: 'patching', expectFeatureInTop3: 'feature:ocp/update-channels', forbidTop5: ['control:nist-800-53-r5:SC-21'] },
+  { q: 'cluster-admin', expectFeatureInTop3: 'feature:ocp/rbac-access-control', expectHigherThan: ['feature:ocp/rbac-access-control', 'feature:ocp/admin-network-policy'] },
+  { q: 'network policy', expectHigherThan: ['feature:ocp/admin-network-policy', 'feature:rhacs/network-graph'] },
+  { q: 'airgap', expectInTop5: 'feature:ocp/disconnected-oc-mirror', expectHigherThan: ['feature:ocp/disconnected-oc-mirror', 'feature:quay/disconnected-mirroring'] },
+  { q: 'air-gap', expectInTop5: 'feature:ocp/disconnected-oc-mirror', expectHigherThan: ['feature:ocp/disconnected-oc-mirror', 'feature:quay/disconnected-mirroring'] },
+  { q: 'fedramp', expectTop1: 'framework:nist-800-53-r5' },
+  { q: 'vm', expectTop1: 'product:openshift-virtualization' },
+  { q: 'virtual machine', expectTop1: 'product:openshift-virtualization', expectHigherThan: ['feature:openshift-virtualization/vm-security-isolation', 'feature:rhacs/vm-vulnerability-management'] },
+  { q: 'offline', expectHigherThan: ['feature:ocp/disconnected-oc-mirror', 'feature:rhacs/offline-mode'] },
+  { q: 'kms', expectInTop5: 'feature:ocp/etcd-encryption' },
+  { q: 'malware', expectTop1: 'question:threat-detection-and-forensics/what-is-container-runtime-security' },
+  { q: 'soc', forbidTop5: ['control:cis-controls-v8:14.2', 'control:nist-800-53-r5:AT-2(3)'] },
+  { q: 'ingress', expectHigherThan: ['feature:ocp/tls-security-profiles', 'product:connectivity-link'], forbidTop3: ['news:pqc-lattice-papers-and-rsa-rumor', 'feature:sandboxed-containers/agent-sandbox'] },
+  { q: 'trustify', expectTop1: 'product:tpa' },
+  { q: 'osc', expectTop1: 'product:sandboxed-containers' },
+  { q: 'ossm', expectTop1: 'product:service-mesh' },
+  { q: 'argocd', expectTop1: 'product:gitops' },
+  { q: 'fio', expectTop1: 'product:file-integrity-operator' },
+  { q: 'cnv', expectTop1: 'product:openshift-virtualization' },
+  { q: 'enterprise contract', expectTop1: 'product:conforma' },
+  { q: 'pqc', expectFeatureInTop3: 'feature:ocp/pqc-hybrid-tls', expectHigherThan: ['feature:ocp/pqc-hybrid-tls', 'feature:rhcs/pqc-ca-signing'] },
+  { q: 'signature verification', expectHigherThan: ['feature:ocp/cluster-image-policy', 'feature:rhacs/signature-verification'] },
+  { q: 'mirroring', expectInTop3: 'feature:ocp/disconnected-oc-mirror', expectHigherThan: ['feature:ocp/disconnected-oc-mirror', 'feature:quay/disconnected-mirroring'] },
+  { q: 'mirror registry', expectInTop3: 'feature:ocp/disconnected-oc-mirror', expectHigherThan: ['feature:ocp/disconnected-oc-mirror', 'feature:quay/disconnected-mirroring'] },
+  { q: 'admission controller', expectHigherThan: ['feature:ocp/validating-admission-policy', 'feature:rhacs/admission-controller'] },
+  { q: 'anp', expectInTop3: 'feature:ocp/admin-network-policy' },
+  { q: 'soc2', expectTop1: 'term:soc-2-and-iso-27001' },
+  { q: 'openshift 5', expectInTop3: 'release:ocp:5.0' },
+  { q: 'rhacs 5', expectTop1: 'release:rhacs:5.0' },
+  { q: 'rhacm 5', expectInTop3: 'release:acm:5.0' },
+  { q: 'peer pods', expectInTop3: 'product:sandboxed-containers' },
+  { q: 'openshift virtualization 5.0', expectTop1: 'product:openshift-virtualization' },
+  { q: 'vector', forbidTop5: ['regulation:gb/ncsc-caf'] },
+  { q: 'how do we secure vms', expectInTop5: 'feature:openshift-virtualization/vm-security-isolation' },
+  { q: 'how do we connect to siem', expectTop1: 'question:threat-detection-and-forensics/alerts-to-soc-siem' },
+  { q: 'how do we patch nodes', expectTop1: 'question:vulnerability-management/nodes-and-os-under-cluster' },
+  { q: 'how does openshift do rbac', expectInTop5: 'feature:ocp/rbac-access-control' },
+  { q: 'audit logs', expectTop1: 'feature:ocp/api-audit-logs' },
+  { q: 'how does openshift secure containers', expectTop1: 'question:platform-hardening/stop-containers-running-as-root' },
+  { q: 'vms', expectTop1: 'product:openshift-virtualization' },
+  { q: 'does openshift include a registry', expectInTop5: 'product:quay' },
+  { q: 'private registry', expectInTop5: 'product:quay' },
+  { q: 'security context', expectTop1: 'term:scc', expectInTop3: 'feature:ocp/scc-restricted', expectHigherThan: ['feature:ocp/scc-restricted', 'question:ai-and-model-security/secure-mcp-servers-and-gateways'] },
+  { q: 'how do we isolate namespaces', expectTop1: 'question:segmentation-and-isolation/what-is-kubernetes-segmentation-layers' },
+  { q: 'does openshift include vulnerability scanning', expectInTop3: 'question:vulnerability-management/vulnerabilities-right-now' },
+  { q: 'where are secrets stored', expectTop1: 'question:secrets-and-certificates/are-secrets-actually-encrypted' },
+  { q: 'how do we secure ai agents', expectTop1: 'question:ai-and-model-security/sandbox-autonomous-ai-agents-openshell' },
+  { q: 'how to monitor network traffic', expectTop1: 'question:visibility-and-inventory/what-talks-to-what' },
+  { q: 'does openshift replace splunk', expectTop1: 'question:threat-detection-and-forensics/alerts-to-soc-siem' },
+  { q: 'CNTR-OS', expectTop1: 'framework:disa-stig-ocp' },
+  { q: 'BES', expectTop1: 'framework:nerc-cip' },
+  { q: 'how do we isolate tenants', expectTop1: 'question:segmentation-and-isolation/hard-network-separation-tenants' },
+  { q: 'how do we sign images', expectTop1: 'question:software-supply-chain/prove-image-not-tampered' },
+  { q: 'rbac lab', expectTop1: 'lab:rbac-built-in-roles' },
+  { q: 'secrets lab', expectInTop3: 'lab:managing-secrets-right-way' },
+  { q: 'networkpolicy lab', expectInTop3: 'lab:network-policies-pod-segmentation' },
+  { q: 'ai demo', expectInTop3: 'demo:ai-agent-sandbox-and-mcp-walkthrough' },
+  { q: 'rbac demo', expectTop1: 'demo:rbac-default-roles' },
+  { q: 'scc demo', expectTop1: 'demo:scc-non-root' },
+  { q: 'sigstore demo', expectTop1: 'demo:sigstore-sign-and-verify-admission' },
+  { q: 'A.8.9', expectTop1: 'control:iso-27001-2022:A.8.9' },
+  { q: 'IA-2', expectTop1: 'control:nist-800-53-r5:IA-2' },
+  { q: 'SI-2', expectTop1: 'control:nist-800-53-r5:SI-2' },
+  { q: 'SI-4', expectTop1: 'control:nist-800-53-r5:SI-4' },
+  { q: 'CIP-015-1', expectTop1: 'control:nerc-cip:CIP-015-1' },
+  { q: 'NERC CIP-015-1', expectTop1: 'control:nerc-cip:CIP-015-1' },
+  { q: 'NERC CIP-002-5.1a', expectTop1: 'control:nerc-cip:CIP-002-5.1a' },
+  { q: 'CIS v8 8.1', expectTop1: 'control:cis-controls-v8:8.1' },
+  { q: 'networkpolicy demo', expectTop1: 'demo:acs-network-policy-generation' },
 ];
 
+// Verify per-Q&A labs are never flooded with unrelated track-level or multi-cap demo labs,
+// and every track's regulations intersect that track's mapped hubs
+for (const tr of catalog.tracks) {
+  const tData = readJson(`tracks/${tr.id}.json`);
+  const trackHubs = new Set();
+  for (const q of tData.questions ?? []) {
+    for (const cd of q.capability_details ?? []) {
+      for (const h of cd.hubs ?? []) trackHubs.add(h.hub);
+    }
+    const allowedLabs = new Set();
+    for (const c of q.capability_details ?? []) for (const k of c.labs ?? []) allowedLabs.add(k);
+    for (const d of q.demos ?? []) if (d.lab && (d.capabilities?.length ?? 0) <= 1) allowedLabs.add(d.lab);
+    const leaked = (q.labs ?? []).map((l) => l.key).filter((k) => !allowedLabs.has(k));
+    check(
+      'Pillar 7: Q&A Relevance',
+      `q:${q.id}:no_unrelated_track_lab_flood`,
+      leaked.length === 0,
+      `Question "${q.id}" leaked unrelated track/multi-cap demo labs not tied to its capabilities: [${leaked.join(', ')}]`,
+    );
+  }
+  const unmappedRegs = (tData.regulations ?? [])
+    .filter((r) => !(r.hubs ?? []).some((h) => trackHubs.has(h)))
+    .map((r) => r.id);
+  check(
+    'Pillar 7: Track Regulations',
+    `track:${tr.id}:regulations_match_track_hubs`,
+    unmappedRegs.length === 0,
+    `Track "${tr.id}" attached regulations unrelated to its hubs: [${unmappedRegs.join(', ')}]`,
+  );
+}
+
+// Verify Flashcards formatting & multi-layer hub add-on coverage
+const compiledFlashcards = readJson('flashcards.json');
+for (const card of compiledFlashcards.cards ?? []) {
+  if (card.id.startsWith('comp:fw:')) {
+    check(
+      'Pillar 7: Flashcards',
+      `card:${card.id}:clean_version_prompt`,
+      !/\(vr\d/i.test(card.prompt) && !/\([^)]*\([^)]*\)/.test(card.prompt),
+      `Flashcard "${card.id}" has malformed version string in prompt: "${card.prompt}"`,
+    );
+  }
+}
+const aiHubCard = (compiledFlashcards.cards ?? []).find((c) => c.id === 'comp:hub:ai-governance');
+check(
+  'Pillar 7: Flashcards',
+  'card:comp:hub:ai-governance:includes_addons',
+  Boolean(aiHubCard && /OpenShift AI/i.test(aiHubCard.answer)),
+  `Flashcard comp:hub:ai-governance dropped optional add-on products from multi-layer capabilities`,
+);
+// Verify NO comp:hub:* flashcard silently truncates flagship mapped products
+const supplyHubCard = (compiledFlashcards.cards ?? []).find((c) => c.id === 'comp:hub:supply-chain-integrity');
+check(
+  'Pillar 7: Flashcards',
+  'card:comp:hub:supply-chain-integrity:no_product_truncation',
+  Boolean(supplyHubCard && /Trusted Artifact Signer/i.test(supplyHubCard.answer) && /Trusted Profile Analyzer/i.test(supplyHubCard.answer) && /Advanced Cluster Security/i.test(supplyHubCard.answer)),
+  `Flashcard comp:hub:supply-chain-integrity silently truncated flagship mapped products`,
+);
+const secretsHubCard = (compiledFlashcards.cards ?? []).find((c) => c.id === 'comp:hub:secrets-and-cryptography');
+check(
+  'Pillar 7: Flashcards',
+  'card:comp:hub:secrets-and-cryptography:no_product_truncation',
+  Boolean(secretsHubCard && /Secrets Store CSI/i.test(secretsHubCard.answer) && /Zero Trust Workload Identity Manager/i.test(secretsHubCard.answer)),
+  `Flashcard comp:hub:secrets-and-cryptography silently truncated included operators`,
+);
+
+// Verify executive capability outcomes stay plain-English (zero raw CRD/CLI/unexplained internal acronyms)
+const RAW_EXEC_OUTCOME_JARGON = /\b(RuntimeClass|ValidatingAdmissionPolicy|oc-mirror|roxctl|ScanSettingBinding|MachineConfigPool|MachineConfig|MachineSet|EgressFirewall|EgressIPs?|ClusterCSIDriver|ClusterImagePolicy|ClusterLogForwarder|FlowCollector|TailoredProfile|CustomRule|ClusterExtension|PolicySets?|AuthorizationPolicy|ExternalSecret|ApplicationSets?|RoleBindings?|NetworkPolicies|APIServer|IngressController|KubeletConfig|ResourceQuotas?|LimitRanges?|UID 0|SCCs?|CRs?|ANP|UDN|CUDN|VPA)\b/;
+for (const capFile of walkYamlFiles(path.join(CONTENT_DIR, 'capabilities'))) {
+  const rel = path.relative(ROOT, capFile);
+  const parsed = readYaml(rel);
+  if (parsed?.delivery_mode && Array.isArray(parsed.features) && parsed.features.length > 0) {
+    const tiers = new Set(parsed.features.map((fid) => prodTierById.get(String(fid).split('/')[0])).filter(Boolean));
+    const hasPlatform = tiers.has('core-platform') || tiers.has('included-operator');
+    const hasAddon = tiers.has('add-on-product');
+    if (hasPlatform && hasAddon) {
+      check(
+        'Pillar 7: Capability Delivery Mode',
+        `${rel}:mixed_features_require_hybrid`,
+        parsed.delivery_mode === 'hybrid',
+        `Capability mixes built-in/included and add-on features but has delivery_mode "${parsed.delivery_mode}" (expected "hybrid")`,
+      );
+    }
+  }
+  if (!parsed?.outcomes) continue;
+  const outText = [parsed.outcomes.risk, parsed.outcomes.metric, parsed.outcomes.effort, parsed.outcomes.money]
+    .filter(Boolean)
+    .join(' ');
+  const m = RAW_EXEC_OUTCOME_JARGON.exec(outText);
+  check(
+    'Pillar 7: Executive Outcomes Clarity',
+    `${rel}:plain_english_outcomes`,
+    !m,
+    `Executive outcome field contains raw CRD/CLI/internal acronym "${m?.[0]}" — translate to plain English for CISO/salesperson framing`,
+  );
+}
+
+// Verify zero internal repo cache jargon leaks into customer-facing content/ YAML prose
+const INTERNAL_CACHE_LEAK = /\b(not cached locally|locally cached|cached\s+[A-Z0-9\s.-]+\s+PDFs?|docs-cache)\b/i;
+for (const cf of walkYamlFiles(CONTENT_DIR)) {
+  const rel = path.relative(ROOT, cf);
+  const raw = fs.readFileSync(cf, 'utf8');
+  const m = INTERNAL_CACHE_LEAK.exec(raw);
+  check(
+    'Pillar 7: Customer-Facing Hygiene',
+    `${rel}:no_internal_cache_jargon`,
+    !m,
+    `Customer-facing YAML leaks internal repo cache wording "${m?.[0]}"`,
+  );
+}
+
+// Verify Compliance Blueprints never misclassify built-in OpenShift / included operators as optional add-ons
+for (const regFile of fs.readdirSync(path.join(DATA_DIR, 'regulations')).filter((f) => f.endsWith('.json'))) {
+  const rDoc = readJson(`regulations/${regFile}`);
+  for (const r of rDoc.regulations ?? []) {
+    for (const hd of r.hub_details ?? []) {
+      const bp = hd.compliance_blueprint;
+      if (!bp) continue;
+      const misclassifiedBuiltIn = (bp.addon_capabilities ?? [])
+        .flatMap((c) => c.features ?? [])
+        .filter((f) => f.product_tier === 'core-platform' || f.product_tier === 'included-operator');
+      check(
+        'Pillar 7: Blueprint Tier Integrity',
+        `reg:${r.id}:hub:${hd.id}:no_builtin_in_addons`,
+        misclassifiedBuiltIn.length === 0,
+        `Hub "${hd.id}" on "${r.id}" misclassified built-in/included features under addon_capabilities (${misclassifiedBuiltIn.map((f) => f.id).join(', ')})`,
+      );
+    }
+  }
+}
+
 for (const test of searchAssertions) {
-  const hits = searchIdx.search(test.q, searchOpts);
+  const hits = runSearch(test.q);
   const ids = hits.slice(0, 5).map((h) => h.id);
   if (test.expectTop1) {
     check('Pillar 7: Search', `query:${test.q}:top1`, ids[0] === test.expectTop1, `Expected #1 ${test.expectTop1}, got [${ids.slice(0, 3).join(', ')}]`);
@@ -1165,8 +1470,25 @@ for (const test of searchAssertions) {
   if (test.expectInTop5) {
     check('Pillar 7: Search', `query:${test.q}:top5`, ids.slice(0, 5).includes(test.expectInTop5), `Expected ${test.expectInTop5} in top 5, got [${ids.join(', ')}]`);
   }
+  if (test.expectFeatureInTop3) {
+    const featIds = hits.filter((h) => h.type === 'feature').slice(0, 3).map((h) => h.id);
+    check('Pillar 7: Search', `query:${test.q}:feature_top3`, featIds.includes(test.expectFeatureInTop3), `Expected ${test.expectFeatureInTop3} in top 3 features, got [${featIds.join(', ')}]`);
+  }
   if (test.forbidTop3) {
-    check('Pillar 7: Search', `query:${test.q}:forbid`, !ids.slice(0, 3).includes(test.forbidTop3), `Forbidden hit ${test.forbidTop3} appeared in top 3: [${ids.slice(0, 3).join(', ')}]`);
+    const list = Array.isArray(test.forbidTop3) ? test.forbidTop3 : [test.forbidTop3];
+    const bad = list.filter((f) => ids.slice(0, 3).includes(f));
+    check('Pillar 7: Search', `query:${test.q}:forbid`, bad.length === 0, `Forbidden hit(s) [${bad.join(', ')}] appeared in top 3: [${ids.slice(0, 3).join(', ')}]`);
+  }
+  if (test.forbidTop5) {
+    const bad = test.forbidTop5.filter((f) => ids.includes(f));
+    check('Pillar 7: Search', `query:${test.q}:forbid_top5`, bad.length === 0, `Forbidden hit(s) [${bad.join(', ')}] appeared in top 5: [${ids.join(', ')}]`);
+  }
+  if (test.expectHigherThan) {
+    const [a, b] = test.expectHigherThan;
+    const allIds = hits.map((h) => h.id);
+    const ia = allIds.indexOf(a);
+    const ib = allIds.indexOf(b);
+    check('Pillar 7: Search', `query:${test.q}:order`, ia !== -1 && (ib === -1 || ia < ib), `Expected ${a} (rank ${ia}) to rank above ${b} (rank ${ib})`);
   }
 }
 
@@ -1182,6 +1504,13 @@ const durableNarrativeFiles = [
   ...walkYamlFiles(path.join(CONTENT_DIR, 'use-cases')),
   ...walkYamlFiles(path.join(CONTENT_DIR, 'gaps')),
   ...walkYamlFiles(path.join(CONTENT_DIR, 'library', 'glossary')),
+  ...walkYamlFiles(path.join(CONTENT_DIR, 'library', 'topics')).filter(
+    (f) => path.basename(f) !== 'openshift-5-security-upgrade.yaml',
+  ),
+  ...walkYamlFiles(path.join(CONTENT_DIR, 'library', 'resources')).filter((f) => {
+    const parsedRes = readYaml(path.relative(ROOT, f));
+    return parsedRes?.url && !/\/\d+\.\d+(?:\/|$)/.test(String(parsedRes.url));
+  }),
 ];
 for (const nf of durableNarrativeFiles) {
   const rel = path.relative(ROOT, nf);

@@ -16,7 +16,7 @@ outcomes:
   risk: Protects AI inference workloads against model poisoning and unverified
     weights.
   metric: Percentage of deployed OCI AI models cryptographically signed and verified.
-  effort: Uses built-in OpenShift ClusterImagePolicy verification paired with Trusted Artifact Signer keyless signing.
+  effort: Uses built-in OpenShift image signature verification paired with Red Hat Trusted Artifact Signer (RHTAS) keyless signing.
   money: Reuses container supply-chain tooling for AI governance.
 labs:
   - ai-modelcar-provenance-signing

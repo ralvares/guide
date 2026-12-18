@@ -47,7 +47,10 @@ import type { BuiltFrameworkPage, BuiltRegulationRegionPage } from '../types/gen
 const regKindMap: Record<string, string> = strings.enums.regulationKind;
 
 function formatFwHeading(name: string, version: string): string {
-  return name.includes(version) ? name : `${name} (${version})`;
+  if (!version || name.includes(version)) return name;
+  const revMatch = /^r(\d+)\b/i.exec(version);
+  if (revMatch && new RegExp(`\\brev\\.?\\s*${revMatch[1]}\\b`, 'i').test(name)) return name;
+  return `${name} (${formatVersionLabel(version)})`;
 }
 
 type AuditorGuidance = NonNullable<BuiltFrameworkPage['auditor_guidance']>;
@@ -298,9 +301,11 @@ export function FrameworksPage() {
         reg.name.toLowerCase().includes(q) ||
         reg.region.toLowerCase().includes(q) ||
         (reg.aliases ?? []).some((a) => a.toLowerCase().includes(q)) ||
-        reg.segments.some((s) => s.toLowerCase().includes(q)),
+        reg.segments.some(
+          (s) => s.toLowerCase().includes(q) || (segLabels.get(s) ?? '').toLowerCase().includes(q),
+        ),
     );
-  }, [catalog, regFilter]);
+  }, [catalog, regFilter, segLabels]);
 
   if (!catalog) return null;
 

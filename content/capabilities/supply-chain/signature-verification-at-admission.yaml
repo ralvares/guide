@@ -15,7 +15,7 @@ hubs:
 outcomes:
   risk: Prevents unauthorized or tampered images from ever running in production clusters.
   metric: Zero unsigned images admitted to production namespaces.
-  effort: Native ClusterImagePolicy / ImagePolicy in OpenShift, optionally extended with Red Hat Advanced Cluster Security (RHACS) admission policies and roxctl.
+  effort: Built-in OpenShift admission signature policies, optionally extended with Red Hat Advanced Cluster Security (RHACS) deploy-time and CI/CD policy checks.
   money: Replaces manual image approval gates.
 mitigates:
   - T1610

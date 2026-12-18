@@ -4,6 +4,8 @@ short: RHTPA
 summary: >-
   Ingests, stores and analyzes CycloneDX (1.3–1.7) and SPDX (2.2–2.3) SBOMs, cross-referencing packages
   against CVEs, advisories and CSAF VEX statements.
+upstream:
+  - Trustify
 docs: https://docs.redhat.com/en/documentation/red_hat_trusted_profile_analyzer/
 vex_match:
   - "cpe:/a:redhat:trusted_profile_analyzer:"

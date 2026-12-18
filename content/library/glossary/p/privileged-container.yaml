@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../schemas/term.schema.json
 term: Privileged Container vs. Non-Root Container
-definition: "A privileged container runs with near-root access to the host kernel and devices (privileged: true), turning an app bug into a full host takeover. By contrast, an unprivileged container drops elevated host capabilities, a non-root container runs with a non-zero UID (enforced by default in OpenShift via restricted-v2 SCC), and a rootless container runs the container engine itself without host root using Linux user namespaces."
+definition: "A privileged container runs with near-root access to the host kernel and devices (privileged: true), turning an app bug into a full host takeover. By contrast, an unprivileged container drops elevated host capabilities, a non-root container runs with a non-zero UID (enforced by default in OpenShift via restricted non-root SCCs), and a rootless container runs the container engine itself without host root using Linux user namespaces."
 analogy: Giving a guest a standard hotel room key (non-root) versus handing them
   the building superintendent master ring that opens the boiler room and
   security office (privileged).

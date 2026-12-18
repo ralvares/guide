@@ -26,7 +26,7 @@ export const strings = {
     bestControlMatch: 'Best control match',
     officialDocs: 'Official documentation',
     groups: {
-      controls: 'Controls and regulations',
+      controls: 'Frameworks, controls and regulations',
       questions: 'Questions',
       capabilities: 'Capabilities and features',
       demos: 'Demos and walkthroughs',
@@ -35,6 +35,7 @@ export const strings = {
     },
     typeLabels: {
       product: 'Products',
+      framework: 'Compliance frameworks',
       control: 'Compliance controls',
       regulation: 'Regulations',
       question: 'Customer Q&As',
@@ -306,6 +307,9 @@ export const strings = {
     readMore: 'Read more',
     segmentRegulations: 'Applicable regulations',
     noQuestions: 'No questions match the current segment filter.',
+    noMatchingFilterQuestions: 'No questions match your current filters.',
+    resetFilters: 'Reset filters',
+    allQuestionsExcludedStack: 'All questions in this track require products currently excluded from your customer stack.',
     tabs: {
       frameworks: 'Frameworks',
     },
@@ -517,6 +521,13 @@ export const strings = {
       known_affected: 'Affected, fix not yet available',
       under_investigation: 'Under investigation by Red Hat Product Security',
       not_found: 'No Red Hat record for this CVE; check the Red Hat CVE page',
+    },
+    vexJustification: {
+      component_not_present: 'Component not present',
+      inline_mitigations_already_exist: 'Inline mitigations already exist',
+      vulnerable_code_cannot_be_controlled_by_adversary: 'Vulnerable code cannot be controlled by adversary',
+      vulnerable_code_not_in_execute_path: 'Vulnerable code not in execute path',
+      vulnerable_code_not_present: 'Vulnerable code not present',
     },
     relation: {
       equal: 'Equal',

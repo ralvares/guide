@@ -104,14 +104,16 @@ objections:
     reply: >-
       Attackers already record encrypted traffic today to decrypt later once
       quantum computers mature ("harvest now, decrypt later"). OpenShift
-      negotiates hybrid post-quantum ML-KEM key encapsulation (X25519MLKEM768)
-      by default across Go-based platform TLS servers using predefined TLS
-      profiles whenever peers support it (not TLS 1.2, and ignored under FIPS
-      mode), and optional Red Hat Trusted Profile Analyzer (RHTPA) assesses
-      quantum-vulnerable cryptography across ingested CycloneDX SBOMs containing
-      CBOMs (see the Visibility & Inventory track for SBOM inventory) -- while maintaining a
-      full cryptographic bill of materials (CBOM) across custom apps and
-      databases remains a customer architecture and GRC process.
+      negotiates hybrid post-quantum key exchange by default across Go-based
+      platform TLS 1.3 servers using predefined TLS profiles whenever peers
+      support it (not TLS 1.2, and ignored under FIPS mode — see linked TLS
+      feature card for exact algorithm scope), and optional Red Hat Trusted
+      Profile Analyzer (RHTPA) assesses quantum-vulnerable cryptography across
+      ingested CycloneDX Software Bills of Materials (SBOMs) containing
+      Cryptographic Bills of Materials (CBOMs; see the Visibility & Inventory
+      track for SBOM inventory) — while maintaining a full CBOM across custom
+      apps and databases remains a customer architecture and Governance, Risk,
+      and Compliance (GRC) process.
   - they_say: Confidential Computing sounds slow and only works on exotic hardware.
     audiences:
       - platform-engineer
@@ -124,21 +126,22 @@ objections:
       Execution for IBM Z and LinuxONE (confirm your target cloud or bare-metal
       TEE support matrix) — hosting Trustee on a separate customer-controlled
       trusted cluster (optionally backed by an external Vault such as IBM Vault
-      KV v1 instead of default LocalFs), and carries performance and encrypted-storage trade-offs (for Confidential
+      key-value secrets engine (KV v1) instead of default local filesystem storage (LocalFs)), and carries performance and encrypted-storage trade-offs (for Confidential
       GPUs in optional OpenShift AI, see the AI & Model Security track and verify feature maturity).
-  - they_say: Does Red Hat sell the physical HSM hardware where we keep our master keys?
+  - they_say: Does Red Hat sell the physical Hardware Security Module (HSM) hardware where we keep our master keys?
     audiences:
       - ciso
       - security-architect
     reply: >-
       No — you keep full control of your own Thales, Utimaco, Entrust, or cloud
-      KMS/HSM hardware. OpenShift external-secret operators (External Secrets
-      Operator and Secrets Store CSI Driver) integrate with external vaults and
-      cloud KMS, included Trustee supports an external IBM Vault (KV v1) secret
-      backend (which can be HSM-backed), and external KMS v2 etcd encryption
-      is subject to its current feature maturity and provider scope (see the
-      Secrets & Certificates track and linked feature cards for vault and etcd
-      encryption scope).
+      Key Management Service (KMS) / Hardware Security Module (HSM) hardware.
+      OpenShift external-secret operators (External Secrets Operator and Secrets
+      Store Container Storage Interface (CSI) Driver) integrate with external
+      vaults and cloud KMS, included Trustee supports an external IBM Vault
+      secret backend (which can be HSM-backed), and external KMS encryption for
+      cluster state (etcd) is subject to its current feature maturity and
+      provider scope (see the Secrets & Certificates track and linked feature
+      cards for vault and etcd encryption scope).
 owner: ralvares
 status: reviewed
 reviewed: '2026-12-18'

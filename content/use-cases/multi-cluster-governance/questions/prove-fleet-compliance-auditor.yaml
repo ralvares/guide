@@ -3,8 +3,8 @@ text: How do we prove to leadership or auditors that every cluster in the fleet 
 answer: >-
   Start with Git commit history and Argo CD sync status from included OpenShift GitOps to prove approved baseline
   configurations per cluster. For centralized fleet evidence, optional **Red Hat Advanced Cluster Management
-  (RHACM)** aggregates PolicySet compliance status and drift violations across all managed clusters by standard and
-  control, while optional **Red Hat Advanced Cluster Security (RHACS)** adds cross-platform Kubernetes vulnerability,
+  (RHACM)** aggregates PolicySet compliance status, fleet resource search, and drift violations across all managed clusters by standard and
+  control, while optional **Red Hat Advanced Cluster Security (RHACS)** adds cross-platform Kubernetes deployment/image inventory, vulnerability,
   configuration, and workload policy posture across OpenShift, EKS, AKS, and GKE (note formal GRC audit packages
   and cloud-account posture remain customer and CSPM duties).
 capabilities:

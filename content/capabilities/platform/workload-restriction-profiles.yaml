@@ -11,7 +11,7 @@ hubs:
     coverage: partial
     coverage_note: >-
       Covered: recorded, cluster-managed custom seccomp and SELinux workload profiles via Security Profiles
-      Operator alongside default restricted-v2 SCCs. Still needed: host OS hardening, CEL admission guardrails,
+      Operator alongside default restricted non-root SCCs. Still needed: host OS hardening, CEL admission guardrails,
       and scheduled benchmark scans.
 outcomes:
   risk: Shrinks kernel attack surface for high-assurance or exposed workloads.
@@ -35,4 +35,4 @@ solution_layers:
     staging, review generated profiles, and promote them into production via GitOps.
   platform: >-
     OpenShift Security Profiles Operator (included operator) records, validates, and distributes custom
-    seccomp and SELinux profiles alongside default built-in restricted-v2 SCCs.
+    seccomp and SELinux profiles alongside default built-in restricted non-root SCCs.

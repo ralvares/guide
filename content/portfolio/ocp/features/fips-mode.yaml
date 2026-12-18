@@ -12,8 +12,8 @@ maturity: ga
 support: >-
   Requires setting fips: true in install-config.yaml and running openshift-install-fips from a RHEL host
   operating in FIPS mode (applies to every node; cannot be toggled post-install). Documented OCP 5.0 limits
-  include incomplete TLS FIPS support (planned for future releases), lack of single-step hash-and-sign/
-  validate functions, and mandatory aescbc when etcd encryption is enabled.
+  include incomplete TLS FIPS support (planned for future releases), lack of single-step hash-and-sign/validate
+  functions, and mandatory aescbc when etcd encryption is enabled.
 docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
 owner: ralvares
 status: reviewed

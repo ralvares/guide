@@ -1,9 +1,10 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Disconnected & air-gapped platform operations (DDIL)
 concept: >-
-  Run your entire container platform, registry, vulnerability scanning and artifact signing completely offline
-  — with zero outbound internet access and full operational autonomy for local teams.
-delivery_mode: architecture
+  Run your container platform, private registry, and offline vulnerability scanning completely air-gapped —
+  with zero outbound internet access and full operational autonomy for local teams (pair with private
+  air-gapped artifact signing when offline Sigstore signing is required).
+delivery_mode: hybrid
 solution_layers:
   process: >-
     Define controlled media-transfer or one-way data-diode procedures for bringing verified OS updates,
@@ -51,7 +52,7 @@ outcomes:
   metric: >-
     Zero outbound internet connections required for cluster upgrades, image pulls, CVE scans or signature
     checks.
-  effort: Higher initial mirroring setup via oc-mirror, followed by repeatable scheduled sync bundles.
+  effort: Higher initial offline mirroring setup using Red Hat's supported mirroring tool, followed by repeatable scheduled sync bundles.
   money: Avoids building bespoke offline tooling from scratch by using Red Hat supported disconnected workflows.
 tags:
   - sovereignty

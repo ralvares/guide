@@ -5,6 +5,7 @@ concept: >-
   automountServiceAccountToken disabled where API access is unnecessary so compromised pods carry zero
   reusable static credentials.
 features:
+  - ocp/rbac-access-control
   - ocp/bound-sa-tokens
 hubs:
   - hub: identity-and-access-control
@@ -16,7 +17,7 @@ hubs:
 outcomes:
   risk: Limits API blast radius if an application container is compromised.
   metric: Percentage of workloads using dedicated service accounts with short-lived bound tokens and automount disabled where unneeded.
-  effort: Built-in projected tokens and namespace RoleBindings enforced declaratively per workload.
+  effort: Built-in short-lived projected tokens and namespace-scoped RBAC permissions enforced declaratively per workload.
   money: Prevents lateral Kubernetes API takeover without extra agents.
 mitigates:
   - T1552.007

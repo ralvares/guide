@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../schemas/framework.schema.json
 name: NERC CIP Reliability Standards
-version: "2026"
+version: "CIP-002-5.1a–CIP-015-1"
 publisher: North American Electric Reliability Corporation (NERC)
 url: https://www.nerc.com/pa/Stand/Pages/CIPStandards.aspx
 aliases:
@@ -18,14 +18,16 @@ co_annotation:
 license_note: Standard identifiers and concise summaries only; consult official NERC Reliability Standards for authoritative requirements and effective dates.
 auditor_guidance:
   scope_and_isolation: >-
-    NERC CIP regulates Bulk Electric System (BES) Cyber Systems, EACMS, PACS, and PCAs inside a
-    physical and firewall-enforced Electronic Security Perimeter (ESP) behind Electronic Access Points
-    (EAPs). High- and Medium-Impact BES workloads require dedicated OpenShift clusters and hardware
-    inside the ESP; co-tenanting BES and non-BES workloads on a shared cluster pulls the entire
-    cluster, hypervisor, and management plane into ESP and CIP scope because Kubernetes NetworkPolicy
-    is not an EAP.
+    NERC CIP regulates Bulk Electric System (BES) Cyber Systems, EACMS, PACS, and PCAs. Under CIP-005-7,
+    High- and Medium-Impact BES Cyber Systems and their associated PCAs must reside inside a logical,
+    firewall-enforced Electronic Security Perimeter (ESP) behind Electronic Access Points (EAPs), housed
+    within a CIP-006-6 Physical Security Perimeter (PSP); EACMS and PACS remain regulated under CIP scope
+    even when deployed outside the ESP. High- and Medium-Impact BES workloads require dedicated OpenShift
+    clusters and hardware inside the ESP; co-tenanting BES and non-BES workloads on a shared cluster pulls
+    the entire cluster, hypervisor, and management plane into ESP and CIP scope because Kubernetes
+    NetworkPolicy is not an EAP.
   what_auditors_ask:
-    - Show me your CIP-002 BES impact categorization, ESP network diagram, and proof that every node and management plane hosting BES or EACMS workloads sits on dedicated infrastructure behind an EAP.
+    - Show me your CIP-002 BES impact categorization, ESP/PSP boundary diagrams, and proof that every node and management plane hosting High/Medium-Impact BES or PCA workloads sits on dedicated infrastructure inside an ESP behind an EAP (with EACMS on dedicated CIP-scoped infrastructure).
     - Show me dated CIP-007-6 R2 35-day security patch evaluations and mitigation plans across Red Hat Enterprise Linux CoreOS (RHCOS), OpenShift, firmware, hypervisors, and container base layers, plus 90-day SIEM logs and 15-day human review records (R4).
     - Show me your CIP-010-4 R1 five-element baseline records updated within 30 days, R4 Transient Cyber Asset and removable-media controls, and your CIP-015-1 passive ESP TAP/NIDS architecture for OT protocols.
   dont_say_this:
@@ -35,7 +37,7 @@ auditor_guidance:
   evidence_artifacts:
     - Signed BES Cyber System inventory (CIP-002), ESP/EAP firewall ruleset exports, and dedicated-cluster topology diagrams with change-ticket history.
     - Timestamped 35-day CIP-007-6 R2 patch assessment and mitigation-plan ledger backed by Red Hat VEX/errata and Red Hat Advanced Cluster Security (RHACS) and Quay CVE exports, paired with immutable 90-day SIEM log archives and signed 15-day review sheets (R4).
-    - Immutable GitOps/MachineConfig baseline snapshots with 30-day change records (CIP-010-4 R1), Compliance Operator ARF reports, File Integrity Operator AIDE scan logs, and formal R3/R4 TCA procedures.
+    - Immutable GitOps/MachineConfig baseline snapshots with 30-day change records (CIP-010-4 R1), Compliance Operator ARF reports, File Integrity Operator AIDE scan logs, R3 vulnerability assessment records, and formal R4 TCA/Removable Media procedures.
 owner: ralvares
 status: reviewed
 reviewed: '2026-12-18'

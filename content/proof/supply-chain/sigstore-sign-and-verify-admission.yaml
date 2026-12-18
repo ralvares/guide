@@ -13,8 +13,9 @@ audiences:
 minutes: 5
 environment:
   needs: OpenShift 4.22+ or 5.0 cluster with built-in ClusterImagePolicy (or optional Red Hat Advanced Cluster Security (RHACS) admission controller) enforcing a signature verification policy and Red Hat Trusted
-    Artifact Signer (RHTAS; cosign initialized against your private RHTAS TUF root via cosign initialize with COSIGN_FULCIO_URL
-    and COSIGN_REKOR_URL configured).
+    Artifact Signer (RHTAS; Cosign v3 initialized against your private RHTAS TUF trust root and signing config via
+    cosign initialize --mirror "$TUF_URL" --root "$TUF_URL/1.root.json" --root-checksum "$ROOT_CHECKSUM" with
+    COSIGN_OIDC_CLIENT_ID="trusted-artifact-signer" configured).
 steps:
   - say: Watch what happens when an unsigned container image or OCI ModelCar tries to deploy into a protected namespace (start by checking built-in OpenShift ClusterImagePolicy alongside optional RHACS admission policies).
     do: |
@@ -38,7 +39,7 @@ steps:
     expect: deployment.apps/signed-app created and deployment "signed-app" successfully rolled out
 proof: Only cryptographically signed artifacts from trusted pipelines can run on your clusters.
 if_it_fails:
-  - "cosign sign/verify fails to reach Fulcio/Rekor: verify TUF initialization (cosign initialize) and COSIGN_FULCIO_URL / COSIGN_REKOR_URL point to your RHTAS endpoints."
+  - "cosign sign/verify fails to reach Fulcio/Rekor: verify Cosign v3 TUF signing-config initialization (cosign initialize --mirror \"$TUF_URL\" --root \"$TUF_URL/1.root.json\" --root-checksum \"$ROOT_CHECKSUM\") and COSIGN_OIDC_CLIENT_ID=\"trusted-artifact-signer\"."
   - "Unsigned image starts cleanly: verify your ClusterImagePolicy scope covers the target registry path and Machine Config pools finished syncing (oc get mcp), or if using optional RHACS, verify the image signature policy is in Enforce mode and scoped to the target namespace."
 cleanup:
   - 'oc delete deployment signed-app unsigned-app -n "<protected-ns>" --ignore-not-found'

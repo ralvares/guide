@@ -1,9 +1,10 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: AdminNetworkPolicy and BaselineAdminNetworkPolicy
+name: NetworkPolicy, AdminNetworkPolicy (ANP) and BaselineAdminNetworkPolicy (BANP)
 summary: >-
-  Opt-in OVN-Kubernetes L3/L4 cluster-scoped network guardrails (AdminNetworkPolicy, evaluated in tier 1
-  with Allow/Deny/Pass) that tenant NetworkPolicies cannot override, plus an optional singleton
-  BaselineAdminNetworkPolicy (must be named default, tier 3 floor).
+  Built-in OVN-Kubernetes three-tier L3/L4 network segmentation to isolate namespaces and pods: opt-in
+  cluster-scoped AdminNetworkPolicy (ANP, tier 1 Allow/Deny/Pass guardrails that tenant NetworkPolicies cannot
+  override), namespace-scoped Kubernetes NetworkPolicy (tier 2 pod ingress/egress isolation), and optional
+  singleton BaselineAdminNetworkPolicy (BANP, must be named default, tier 3 floor).
 stages:
   - deploy
   - runtime

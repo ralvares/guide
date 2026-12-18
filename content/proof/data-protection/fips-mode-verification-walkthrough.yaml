@@ -19,15 +19,15 @@ steps:
   - say: Verify directly on a cluster node that the Red Hat Enterprise Linux CoreOS (RHCOS) kernel and platform cryptographic policy are actively running in FIPS mode.
     do: |
       NODE=$(oc get nodes -o jsonpath='{.items[0].metadata.name}')
-      oc debug "node/$NODE" -- chroot /host fips-mode-setup --check
+      oc debug "node/$NODE" -- chroot /host update-crypto-policies --show
       oc debug "node/$NODE" -- chroot /host cat /proc/sys/crypto/fips_enabled
     show: Live RHCOS kernel and crypto-policy verification confirming active FIPS mode (noting third-party static binaries inside containers must be validated separately).
-    expect: FIPS mode is enabled and /proc/sys/crypto/fips_enabled returns 1.
+    expect: update-crypto-policies returns FIPS and /proc/sys/crypto/fips_enabled returns 1.
 proof: OpenShift verifies install-time FIPS-validated cryptographic modules across Red Hat Enterprise Linux CoreOS (RHCOS) nodes and supported Red Hat operators, while keeping third-party workload libraries and hybrid PQC exclusions transparent for auditors.
 if_it_fails:
   - "fips: true missing or fips_enabled returns 0: this lab cluster was not installed with fips true in install-config.yaml; explain that FIPS mode is install-time only and cannot be toggled on an existing cluster."
   - "oc debug node denied: cluster-admin privileges are required for host-level verification; show the cluster-config-v1 ConfigMap or Compliance Operator FIPS scan output instead."
-evidence: cluster-config-v1 install-config fips flag plus timestamped fips-mode-setup --check and /proc/sys/crypto/fips_enabled node verification output.
+evidence: cluster-config-v1 install-config fips flag plus timestamped update-crypto-policies --show and /proc/sys/crypto/fips_enabled node verification output.
 sources:
   - https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
 owner: ralvares

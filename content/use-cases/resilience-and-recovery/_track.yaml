@@ -41,34 +41,34 @@ story:
   if_nothing_changes: A ransomware event or datacenter outage causes prolonged
     downtime and regulatory penalties.
   after: >-
-    Built-in OpenShift controls (native etcd control-plane snapshots and opt-in
-    ClusterImagePolicy signature checks) paired with opt-in included operators
+    Built-in OpenShift controls (native control-plane etcd snapshots and opt-in
+    admission image signature checks) paired with opt-in included operators
     once installed and configured (OpenShift GitOps for clean cluster rebuilds
-    and OpenShift API for Data Protection [OADP] for application and PV backups)
-    deliver repeatable recovery with no extra license. Optional add-ons extend
-    this independently when needed: Red Hat Advanced Cluster Management (RHACM)
-    for multi-site failover, Red Hat Trusted Artifact Signer (RHTAS) for
-    keyless signing, and Red Hat Conforma for automated release policy
-    verification.
+    and OpenShift API for Data Protection (OADP) for application and persistent
+    volume backups) deliver repeatable recovery with no extra license. Optional
+    add-ons extend this independently when needed: Red Hat Advanced Cluster
+    Management (RHACM) for multi-site failover, Red Hat Trusted Artifact Signer
+    (RHTAS) for keyless signing, and Red Hat Conforma for automated release
+    policy verification.
 discovery:
   - ask: If ransomware wiped a primary cluster or data center tonight, how long
       would it take to rebuild clean clusters and verify every redeployed
       container image is untampered?
     listen_for: Untested backups, manual cluster rebuild wikis, no artifact
-      signature checks during DR
+      signature checks during disaster recovery (DR)
     leads_to:
       - resilience-and-recovery/how-fast-rebuild
       - resilience-and-recovery/know-redeployed-images-clean
   - ask: When did your team last run a real restore drill — and do you have
       auditable proof for DORA or NIS2 operational resilience testing?
     listen_for: Backups exist on paper but restores are rarely tested, no formal
-      RTO/RPO evidence
+      Recovery Time Objective (RTO) or Recovery Point Objective (RPO) evidence
     leads_to:
       - resilience-and-recovery/backup-restore-apps-data
       - resilience-and-recovery/prove-resilience-regulator
   - ask: Could one runaway app or traffic spike consume all cluster CPU and memory
       and knock critical payment or clinical apps offline?
-    listen_for: Missing ResourceQuotas/LimitRanges, manual sizing guesswork,
+    listen_for: Missing namespace CPU/memory quotas and pod limits, manual sizing guesswork,
       noisy-neighbor outages
     leads_to:
       - resilience-and-recovery/stop-noisy-neighbor-resource-starvation
@@ -101,17 +101,17 @@ objections:
       - ciso
       - risk-compliance
     reply: >-
-      Immutable WORM object-lock storage and air-gapped off-site backup vaults
-      belong to your storage and architecture layer — cluster software cannot
-      replace physical or WORM backup isolation. Included OpenShift controls —
-      built-in etcd snapshots, OpenShift API for Data Protection (OADP) writing
-      backups via CSI snapshots or Kopia into supported versioned AWS S3 Object
-      Lock storage (generic S3-compatible WORM, Azure container-level, and GCS
+      Immutable Write-Once-Read-Many (WORM) object-lock storage and air-gapped
+      off-site backup vaults belong to your storage and architecture layer —
+      cluster software cannot replace physical or immutable backup isolation.
+      Included OpenShift controls — built-in control-plane snapshots, OpenShift
+      API for Data Protection (OADP) writing backups via storage snapshots or
+      file-level backups into supported versioned AWS S3 Object Lock storage
+      (generic S3-compatible WORM, Azure Blob, and Google Cloud Storage
       bucket-level immutability are not supported by OADP), OpenShift GitOps,
-      and native ClusterImagePolicy signature checks — handle clean rebuilds,
-      while
-      optional Red Hat Trusted Artifact Signer (RHTAS), Red Hat Conforma, and
-      Red Hat Advanced Cluster Management (RHACM) extend signing, release
+      and built-in admission image signature checks — handle clean rebuilds,
+      while optional Red Hat Trusted Artifact Signer (RHTAS), Red Hat Conforma,
+      and Red Hat Advanced Cluster Management (RHACM) extend signing, release
       policy verification, and multi-site orchestration.
   - they_say: Availability feels like an operations topic — why is it in a security
       review?
@@ -120,11 +120,12 @@ objections:
       - ciso
     reply: >-
       Availability is one-third of the CIA triad and central to EU DORA and
-      NIS2. Built-in OpenShift ResourceQuotas and LimitRanges (configured per
-      namespace) plus the included Vertical Pod Autoscaler (VPA) Operator (once
-      installed) help contain CPU and memory noisy-neighbor exhaustion before it
-      disrupts critical apps — pair with dedicated node pools or storage/network
-      QoS where disk I/O or bandwidth isolation is needed.
+      NIS2. Built-in OpenShift namespace CPU/memory quotas and pod resource
+      limits plus the included Vertical Pod Autoscaler Operator (once installed)
+      help contain noisy-neighbor resource exhaustion before it disrupts
+      critical apps — pair with dedicated node pools or storage and network
+      Quality of Service (QoS) controls where disk I/O or bandwidth isolation is
+      needed.
 owner: ralvares
 status: reviewed
 reviewed: '2026-12-18'

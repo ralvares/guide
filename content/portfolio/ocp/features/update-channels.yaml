@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Managed OpenShift update channels
-summary: Delivers tested control plane and Red Hat Enterprise Linux CoreOS (RHCOS) security updates across curated release channels.
+name: Managed OpenShift update channels & cluster patching
+summary: Delivers tested control plane and Red Hat Enterprise Linux CoreOS (RHCOS) security patching and updates across curated release channels.
 stages:
   - platform
 maturity: ga

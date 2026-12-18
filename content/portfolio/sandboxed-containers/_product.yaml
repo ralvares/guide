@@ -2,8 +2,8 @@
 name: OpenShift Sandboxed Containers
 short: Sandboxed Containers
 summary: >-
-  Runs workloads inside lightweight VM-isolated Kata environments and confidential containers (CoCo) with
-  Trustee remote attestation.
+  Runs workloads inside lightweight VM-isolated Kata environments (including cloud peer pods) and
+  confidential containers (CoCo) with Trustee remote attestation.
 upstream:
   - Kata Containers
   - Confidential Containers

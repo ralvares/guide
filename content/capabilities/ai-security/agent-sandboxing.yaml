@@ -44,7 +44,7 @@ outcomes:
     and unauthorized filesystem or network access (pair with least-privilege credentials and human approvals for
     authorized tools).
   metric: Percentage of autonomous AI agents isolated with non-root/VM boundaries and default-deny egress controls.
-  effort: Enforced declaratively via OpenShift RuntimeClass (Kata / Agent Sandbox) and AdminNetworkPolicy, with optional OpenShell standalone Helm policies (see feature maturity and scope below).
+  effort: Enforced declaratively through OpenShift per-pod VM sandboxes and cluster-wide egress guardrails, optionally paired with standalone OpenShell agent sandboxing policies (see feature maturity and scope below).
   money: Reduces AI agent breach blast radius with minimal runtime overhead compared to building custom isolation infrastructure.
 mitigates:
   - T1059

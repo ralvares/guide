@@ -10,7 +10,7 @@ answer: >-
   for pods) and cluster-scoped `ClusterUserDefinedNetwork` (CUDN) Layer2 or secondary `Localnet`/VLAN attachments
   isolate both container and opt-in included OpenShift Virtualization VM networks (OpenShift
   Virtualization supports Layer2 and `Localnet` topologies only, not Layer3), with Hosted Control Planes (via
-  opt-in MCE/RHACM) or dedicated clusters available when hard control-plane separation is required.
+  opt-in multicluster engine for Kubernetes (MCE) / Red Hat Advanced Cluster Management (RHACM)) or dedicated clusters available when hard control-plane separation is required.
 capabilities:
   - cluster-wide-network-guardrails
   - egress-control
@@ -26,6 +26,7 @@ say_it_like_this: >-
 variants:
   - explain openshift network segmentation options simply
   - difference between networkpolicy adminnetworkpolicy egressfirewall udn
+  - How do we isolate namespaces on OpenShift?
 difficulty: basic
 owner: ralvares
 status: reviewed

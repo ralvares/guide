@@ -6,8 +6,8 @@ answer: >-
   RBAC, TLS, segmentation) and the opt-in included Compliance Operator (no extra SKU) produce continuous
   platform evidence once, while optional Red Hat Advanced Cluster Security (RHACS) and Red Hat Advanced Cluster Management (RHACM)
   extend coverage to container workloads and multi-cluster fleets. Legal governance, third-party ICT contracts,
-  and mandatory regulator incident reporting timelines (such as NIS2 24h/72h and DORA 4h-from-classification/72h
-  deadlines) remain with your GRC and legal teams.
+  and mandatory regulator incident reporting timelines (such as NIS2 24h/72h and DORA Art. 19(4)/Art. 20 ESA
+  RTS deadlines) remain with your GRC and legal teams.
 capabilities:
   - benchmark-scanning
   - api-audit-policy

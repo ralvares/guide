@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
-name: Workload privilege guardrails
+name: Workload privilege & Security Context guardrails (SCC)
 concept: >-
   Deny root execution and host privilege escalation by default via platform pod-security guardrails and
   restricted Pod Security Admission, recording any exception explicitly.
@@ -15,9 +15,9 @@ hubs:
       enforcement maturity). Still needed: custom seccomp/SELinux profiles, CEL admission guardrails, host OS
       hardening, and formal exception governance.
 outcomes:
-  risk: Blocks container breakout paths that rely on UID 0 or host capabilities.
-  metric: Percentage of workloads running under restricted non-root SCC.
-  effort: Restricted non-root SCCs enforced out of the box on every OpenShift cluster (Pod Security Admission warn/audit synced by default; see verified feature maturity below for enforcement mode).
+  risk: Blocks container breakout paths that rely on root privileges or host-level permissions.
+  metric: Percentage of workloads running under default non-root, least-privilege container guardrails.
+  effort: Enforced out of the box on every OpenShift cluster alongside built-in Kubernetes pod-security warnings (see verified feature maturity below for enforcement mode).
   money: Ships secure by default with zero add-on licensing.
 mitigates:
   - T1611

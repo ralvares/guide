@@ -1,9 +1,10 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: ClusterLogForwarder log forwarding & TLS adherence
+name: ClusterLogForwarder SIEM & off-cluster log forwarding
 summary: >-
   Opt-in observability.openshift.io/v1 ClusterLogForwarder pipeline (supporting multi-endpoint
   Elasticsearch failover in 6.7 and strict cluster TLS profile adherence) for forwarding audit,
-  infrastructure, and application logs off-cluster alongside deny-by-default LokiStack access roles.
+  infrastructure, and application logs off-cluster to external SIEMs and log stores alongside
+  deny-by-default LokiStack access roles.
 stages:
   - platform
   - evidence

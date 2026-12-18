@@ -18,7 +18,7 @@ capabilities:
 intent: limits
 why_they_ask: >-
   Incident responders and SOC architects need realistic expectations on forensic preservation, pod-kill behavior,
-  and where NDR or memory-capture partners are still required.
+  and where Network Detection and Response (NDR) or memory-capture partners are still required.
 say_it_like_this: >-
   Runtime enforcement stops threats asynchronously by terminating compromised pods rather than
   blocking syscalls inline, which wipes volatile memory without patching the bug. Keep external tools

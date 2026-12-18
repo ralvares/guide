@@ -16,8 +16,8 @@ gaps:
   - grc-audit-certification
 outcomes:
   risk: Continuously audits internal security standards alongside industry benchmarks without losing upgradeability.
-  metric: Custom organizational controls automated via CEL CustomRules.
-  effort: Declarative TailoredProfile and CustomRule YAML objects.
+  metric: Custom organizational controls automated alongside standard compliance benchmarks.
+  effort: Declarative tailored compliance profiles and custom check definitions managed in Git.
   money: Avoids custom compliance scripts that break across upgrades.
 labs:
   - compliance-operator-tailoring-profile

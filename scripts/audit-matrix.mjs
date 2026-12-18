@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Cross-Graph Visibility Matrix & Tracked Accuracy Checklist Generator (`npm run audit:matrix`).
- * Prints a live structural dashboard across ALL 7 pillars and optionally writes
+ * Prints a live structural dashboard across ALL 8 pillars and optionally writes
  * `docs/accuracy-checklist.md` (`--write-checklist`) so every single item in the
  * solution is tracked deterministically from actual compiled repo data (zero memory).
  */
@@ -176,9 +176,9 @@ if (WRITE_CHECKLIST) {
     '- `npm run validate` — Strict YAML 1.2 + JSON Schema + graph links + imported SHA-256 checksums (`0 errors`)',
     '- `npm run test` — Built JSON schemas + 6 golden snapshots + 50 swap fixtures + code token scan',
     '- `npm run build:data` — Compiled `site/public/data/` fresh and `< 30 MB`',
-    '- `npm run audit:strict` — All 7 Pillars deterministic invariants (typography, plain-text Markdown, compliance balance, CO rules vs resolution, `they_will_ask` `{ask, answer}`, track anti-contamination, 100% capability proof coverage, raw `bash -n` + banned OCP flags, zero orphan products/labs/topics, golden MiniSearch ranking)',
+    '- `npm run audit:strict` — All 8 Pillars deterministic invariants (typography, plain-text Markdown, compliance balance, CO rules vs resolution, `they_will_ask` `{ask, answer}`, track anti-contamination, 100% capability proof coverage, raw `bash -n` + banned OCP flags, zero orphan products/labs/topics, golden MiniSearch ranking, and Pillar 8 single-owner anti-duplication)',
     '- `npx tsc -p site && npx tsc -p site/tsconfig.node.json && npx vite build site && npm run build:offline` — Clean TypeScript, PWA bundle, and portable `file://` offline zip',
-    '- `npm run page-check` — Playwright 35-route verification + WCAG 2.1 AA + 375px mobile + `file://` offline + swap test',
+    '- `npm run page-check` — Playwright 42-route verification + WCAG 2.1 AA + 375px mobile + `file://` offline + swap test',
     '',
     '---',
     '',

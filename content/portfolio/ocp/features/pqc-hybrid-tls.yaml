@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Hybrid post-quantum TLS key exchange (X25519MLKEM768)
+name: Hybrid post-quantum (PQC) TLS key exchange (X25519MLKEM768)
 summary: >-
   Negotiates hybrid classical + post-quantum key encapsulation (X25519MLKEM768) by default in OpenShift
   5.0 across Go-based platform TLS servers using predefined Old, Intermediate, or Modern TLS security

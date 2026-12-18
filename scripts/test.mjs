@@ -324,6 +324,8 @@ function runGuardSelfTests(dataDir) {
     no_dora_art_12_5_backup_segregation: 'DORA Art. 12(5) requires backup restoration systems physically and logically segregated',
     no_cip_008_r4_1_1hour_timeline: 'Mandatory R4.1 reporting of Reportable Cyber Security Incidents within 1 hour',
     no_rox_plaintext_hyphen_typo: 'Deprecated ROX-PLAINTEXT_ENDPOINTS in RHACS 4.11',
+    no_fips_mode_setup_rhel10: 'Run oc debug node -- chroot /host fips-mode-setup --check on OCP 5.0',
+    no_cosign_v2_fulcio_rekor_env: 'Export COSIGN_FULCIO_URL and COSIGN_REKOR_URL for private RHTAS 1.5',
   };
   for (const rule of FORBIDDEN_CONTENT_PHRASES) {
     const sample = badSamples[rule.id];
@@ -331,6 +333,10 @@ function runGuardSelfTests(dataDir) {
     if (!rule.re.test(sample)) {
       throw new Error(`Audit guard "${rule.id}" failed to catch negative sample: "${sample}"`);
     }
+  }
+  const rhacsSbomRule = FORBIDDEN_CONTENT_PHRASES.find((r) => r.id === 'no_rhacs_sbom_generation');
+  if (!rhacsSbomRule?.re.test('SPDX SBOMs generated in CI/CD (e.g., OpenShift Pipelines or Red Hat Advanced Cluster Security (RHACS))')) {
+    throw new Error('Audit guard "no_rhacs_sbom_generation" failed to catch parenthetical CI/CD SBOM generation mention');
   }
 
   // 2. Verify OpenShift 5.0 CLI/CRD linter catches bad commands and accepts split valid commands

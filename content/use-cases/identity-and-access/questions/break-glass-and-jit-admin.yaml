@@ -27,7 +27,7 @@ audiences:
   ciso: >-
     OpenShift complements your existing PAM investment rather than replacing it: eliminate standing cluster-admin
     bindings, map a dedicated emergency group governed by Microsoft Entra PIM or CyberArk, capture local API
-    audit logs and forward them via the opt-in included OpenShift Logging Operator (ClusterLogForwarder) to
+    audit logs and forward them via the opt-in included OpenShift Logging Operator to
     your immutable SIEM for alerting, and optionally add Red Hat Advanced Cluster Security (RHACS) for real-time
     cluster alerts the moment emergency access is used.
 owner: ralvares

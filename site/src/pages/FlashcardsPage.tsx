@@ -94,14 +94,23 @@ export function FlashcardsPage() {
     };
   }, [data]);
 
+  const viewBaseCards = useMemo(
+    () =>
+      (data?.cards ?? []).filter((c) => {
+        if (deck !== 'all' && c.deck !== deck) return false;
+        if (trackFilter && c.track_id !== trackFilter) return false;
+        if (difficultyFilter && c.difficulty !== difficultyFilter) return false;
+        return true;
+      }),
+    [data, deck, trackFilter, difficultyFilter],
+  );
+  const reviewInViewCount = useMemo(
+    () => viewBaseCards.filter((c) => reviewCards.includes(c.id)).length,
+    [viewBaseCards, reviewCards],
+  );
+
   const filteredCards = useMemo(() => {
-    const base = (data?.cards ?? []).filter((c) => {
-      if (deck !== 'all' && c.deck !== deck) return false;
-      if (trackFilter && c.track_id !== trackFilter) return false;
-      if (difficultyFilter && c.difficulty !== difficultyFilter) return false;
-      if (reviewOnly && !reviewCards.includes(c.id)) return false;
-      return true;
-    });
+    const base = reviewOnly ? viewBaseCards.filter((c) => reviewCards.includes(c.id)) : viewBaseCards;
     if (shuffleSeed === 0) return base;
     const copy = base.slice();
     let seed = shuffleSeed * 9301 + 49297;
@@ -111,7 +120,7 @@ export function FlashcardsPage() {
       [copy[i], copy[j]] = [copy[j], copy[i]];
     }
     return copy;
-  }, [data, deck, trackFilter, difficultyFilter, reviewOnly, reviewCards, shuffleSeed]);
+  }, [viewBaseCards, reviewOnly, reviewCards, shuffleSeed]);
 
   useEffect(() => {
     setCardIdx(0);
@@ -136,20 +145,26 @@ export function FlashcardsPage() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
+      if (target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(target.tagName)) {
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        goNext();
+        return;
+      }
+      if (e.key === 'ArrowLeft') {
+        goPrev();
+        return;
+      }
       if (
         target &&
-        (['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON', 'A'].includes(target.tagName) ||
-          Boolean(target.closest?.('[role="button"]')))
+        (['BUTTON', 'A'].includes(target.tagName) || Boolean(target.closest?.('[role="button"]')))
       ) {
         return;
       }
       if (e.code === 'Space') {
         e.preventDefault();
         setFlipped((f) => !f);
-      } else if (e.key === 'ArrowRight') {
-        goNext();
-      } else if (e.key === 'ArrowLeft') {
-        goPrev();
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -291,7 +306,7 @@ export function FlashcardsPage() {
                 <FlexItem>
                   <Checkbox
                     id="practice-review-only"
-                    label={`${strings.practice.reviewOnly} (${reviewCards.length})`}
+                    label={`${strings.practice.reviewOnly} (${reviewInViewCount})`}
                     isChecked={reviewOnly}
                     onChange={(_e, checked) => setReviewOnly(checked)}
                   />

@@ -1,14 +1,14 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Some workloads run untrusted or highly sensitive code. Can we isolate them stronger than normal containers?
 answer: >-
-  Beyond baseline container hardening (non-root SCCs, SELinux, and seccomp — covered in the Platform Hardening
+  Beyond baseline container hardening (non-root Security Context Constraints (SCCs), SELinux, and seccomp — covered in the Platform Hardening
   track), step up to the included OpenShift Sandboxed Containers (Kata) to run sensitive or untrusted pods inside
   lightweight per-pod VM kernels (apply selectively due to modest memory/CPU overhead). Where hardware-encrypted
   memory is required, add Confidential Containers with included Red Hat build of Trustee remote attestation on
-  supported CPU TEE hardware (Intel TDX, AMD SEV-SNP, or IBM Secure Execution for IBM Z and LinuxONE — confirm
-  your target release support matrix), hosting Trustee on a separate customer-controlled trusted cluster using
-  the `TrusteeConfig` `Restricted` profile (HTTPS TLS and a persistent signing key), optionally backed by an
-  external secret store such as IBM Vault instead of default `LocalFs`.
+  supported Trusted Execution Environment (TEE) CPU hardware (Intel TDX, AMD SEV-SNP, or IBM Secure Execution for IBM Z and LinuxONE),
+  hosting Trustee on a separate customer-controlled trusted cluster hardened for production with TLS and an
+  external secret store (check the linked Trustee feature card below for verified deployment profiles and
+  supported secret backends).
 capabilities:
   - stronger-runtime-isolation
   - confidential-containers

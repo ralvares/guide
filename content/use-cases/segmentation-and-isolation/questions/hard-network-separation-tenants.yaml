@@ -6,7 +6,7 @@ answer: >-
   both containers and opt-in included OpenShift Virtualization VMs (note: OpenShift Virtualization supports
   Layer2 and `Localnet` topologies only, not Layer3; for platform and VM-extension compliance posture checks,
   see the Compliance & Audit track). Honest architectural limit: UDN isolates the **data plane**, so pair
-  it with Hosted Control Planes (via opt-in MCE/RHACM) or separate clusters when tenants also require
+  it with Hosted Control Planes (via opt-in multicluster engine for Kubernetes (MCE) / Red Hat Advanced Cluster Management (RHACM)) or separate clusters when tenants also require
   control-plane isolation.
 capabilities:
   - network-multi-tenancy
@@ -21,6 +21,7 @@ say_it_like_this: >-
 variants:
   - user defined networks multi tenancy
   - vm and container network isolation
+  - How do we isolate tenants on OpenShift?
 difficulty: intermediate
 owner: ralvares
 status: reviewed

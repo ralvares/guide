@@ -2,8 +2,8 @@
 name: OpenShell AI agent sandboxing
 summary: >-
   Provides isolated execution environments ("sandboxes") for AI agents using the Kubernetes compute driver
-  and Agent Sandbox with gateway-mediated access controls, credential management, workspace-based access
-  management, mTLS, and controlled network egress.
+  and Agent Sandbox with gateway-mediated access controls, credential management, and workspace-based access
+  management.
 stages:
   - runtime
 maturity: tech-preview

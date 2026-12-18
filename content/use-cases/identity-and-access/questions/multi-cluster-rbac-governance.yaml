@@ -5,12 +5,12 @@ answer: >-
   `kubeadmin` and setting short token lifetimes or External OIDC so offboarded
   users lose access promptly; see the OAuth vs External OIDC vs Keycloak
   question for sovereign identity brokering) and bind permissions strictly to
-  corporate IdP groups; (2) add optional Red Hat Advanced Cluster Management
-  (RHACM) using `MulticlusterRoleAssignment` and PolicySets or included OpenShift
-  GitOps for declarative fleet RBAC governance (see the Multi-cluster Governance
-  track for full fleet drift control); and (3) audit standing privileged bindings
-  continuously with included Compliance Operator or optional Red Hat Advanced
-  Cluster Security (RHACS).
+  corporate IdP groups; (2) use opt-in included OpenShift GitOps for declarative
+  Git-driven RBAC rollout across clusters, and optionally add Red Hat Advanced Cluster
+  Management (RHACM) Governance policies for centralized multi-cluster fleet enforcement
+  and drift reporting (see the Multi-cluster Governance track for full fleet drift control);
+  and (3) audit standing privileged bindings continuously with included Compliance Operator
+  or optional Red Hat Advanced Cluster Security (RHACS).
 capabilities:
   - federated-authentication
   - policy-distribution
@@ -18,8 +18,8 @@ capabilities:
   - privilege-review
 intent: how-to-roll-out
 why_they_ask: >-
-  As cluster fleets grow, ad-hoc RoleBindings and lingering accounts for departing employees quickly turn into
-  audit findings and insider-risk exposure. Platform and IAM leads want centralized, declarative access
+  As cluster fleets grow, ad-hoc role assignments and lingering accounts for departing employees quickly turn into
+  audit findings and insider-risk exposure. Platform and Identity and Access Management (IAM) leads want centralized, declarative access
   governance so offboarding takes effect consistently across every cluster.
 say_it_like_this: >-
   Tie cluster permissions to corporate directory groups with short-lived tokens and remove local admin

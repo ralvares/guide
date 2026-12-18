@@ -71,7 +71,7 @@ story:
     data, keys, operations and exit path.
   today: >-
     Organizations host workloads in a local public cloud region yet still rely
-    on foreign SaaS control planes, cloud-managed KMS keys and proprietary APIs
+    on foreign SaaS control planes, cloud-managed Key Management Service (KMS) keys and proprietary APIs
     they cannot exit.
   if_nothing_changes: >-
     A regulatory audit (DORA, UAE National Cloud Security Policy, SAMA) or EU
@@ -80,13 +80,13 @@ story:
     lock-in.
   after: >-
     OpenShift and its included security operators (OpenShift GitOps, OpenShift Logging, OpenShift API for Data
-    Protection (OADP), External Secrets Operator, Secrets Store CSI, OpenShift Sandboxed Containers, and Trustee)
+    Protection (OADP), External Secrets Operator, Secrets Store Container Storage Interface (CSI) Driver, OpenShift Sandboxed Containers, and Trustee)
     anchor a consistent open-source platform that runs identically on-premises, in a local sovereign cloud, or
-    completely air-gapped with any local container registry, customer-held keys (HYOK), and external telemetry
+    completely air-gapped with any local container registry, customer-held keys (Hold Your Own Key / HYOK), and external telemetry
     turned off (see Compliance & Audit for local benchmark scanning). Optional self-hosted add-ons layer on
     independently when needed: Red Hat Quay for a private registry, Red Hat Advanced Cluster Security (RHACS) for
     offline vulnerability and runtime security, Red Hat Trusted Artifact Signer (RHTAS) for private artifact
-    signing, and Red Hat build of Keycloak for local SSO (see the Multi-cluster Governance track for in-country
+    signing, and Red Hat build of Keycloak for local single sign-on (SSO; see the Multi-cluster Governance track for in-country
     fleet governance with Red Hat Advanced Cluster Management (RHACM)).
 discovery:
   - ask: When your board or regulator asks for "digital sovereignty," which pillar
@@ -99,14 +99,14 @@ discovery:
       - digital-sovereignty/hyperscaler-local-region-enough
   - ask: Have you audited whether logs, SSO logins, cluster telemetry, or container
       CVE feeds silently cross borders to a vendor SaaS control plane?
-    listen_for: SaaS security scanners, cloud IdPs, or default telemetry leaving
+    listen_for: SaaS security scanners, cloud identity providers (IdPs), or default telemetry leaving
       national borders
     leads_to:
       - digital-sovereignty/stop-silent-telemetry-log-leaks
   - ask: Under DORA or EU Cloud Sovereignty (SEAL), could you actually move a
       critical workload out of a hyperscaler onto an on-premises or local
       European cloud without rewriting it?
-    listen_for: Heavy lock-in to proprietary cloud PaaS APIs, untested exit plans
+    listen_for: Heavy lock-in to proprietary cloud Platform-as-a-Service (PaaS) APIs, untested exit plans
     leads_to:
       - digital-sovereignty/prove-cloud-exit-portability
       - digital-sovereignty/meet-eu-seal-and-gcc-sovereign-rules
@@ -117,9 +117,9 @@ discovery:
       (DDIL) clusters where SaaS security tools break completely
     leads_to:
       - digital-sovereignty/run-completely-air-gapped
-  - ask: Who holds your root HSM/HYOK encryption keys today, and how do you prove
+  - ask: Who holds your root Hardware Security Module (HSM) / Hold Your Own Key (HYOK) encryption keys today, and how do you prove
       that even your cloud or infrastructure provider cannot read sensitive data?
-    listen_for: Reliance on cloud-managed KMS or BYOK keys, foreign subpoena
+    listen_for: Reliance on cloud-managed Key Management Service (KMS) or Bring Your Own Key (BYOK), foreign subpoena
       exposure, insider cloud-admin access concerns
     leads_to:
       - digital-sovereignty/hold-our-own-encryption-keys-hyok
@@ -139,7 +139,7 @@ objections:
       - risk-compliance
       - ciso
     reply: "No software vendor provides legal sovereignty certification,
-      physical data centers, or sovereign HSM hardware. Red Hat provides the
+      physical data centers, or sovereign Hardware Security Module (HSM) hardware. Red Hat provides the
       open, inspectable, zero-lock-in platform that runs anywhere you choose and
       integrates with your sovereign hosting and HSM."
   - they_say: Running air-gapped means giving up modern security scanning, signing,
@@ -148,12 +148,14 @@ objections:
       - security-architect
       - platform-engineer
     reply: >-
-      Not with OpenShift: oc-mirror v2 mirrors the entire platform and
-      included operator catalog offline into any private OCI registry even
-      without extra add-ons — and optional self-hosted Red Hat Quay (for
-      containers and AI ModelCars), Red Hat Advanced Cluster Security (RHACS), Red Hat Trusted Artifact Signer (RHTAS), and Red Hat build of Keycloak
-      all run 100% self-hosted inside your disconnected perimeter (see Software
-      Supply Chain for offline SBOM and VEX workflows).
+      Not with OpenShift: OpenShift's built-in offline mirroring workflow mirrors
+      the entire platform and included operator catalog offline into any private
+      Open Container Initiative (OCI) registry even without extra add-ons — and
+      optional self-hosted Red Hat Quay (for containers and AI ModelCars), Red
+      Hat Advanced Cluster Security (RHACS), Red Hat Trusted Artifact Signer
+      (RHTAS), and Red Hat build of Keycloak all run 100% self-hosted inside your
+      disconnected perimeter (see Software Supply Chain for offline Software Bill
+      of Materials (SBOM) and Vulnerability Exploitability eXchange (VEX) workflows).
   - they_say: Does OpenShift phone home telemetry data outside our country?
     audiences:
       - risk-compliance

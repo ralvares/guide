@@ -30,7 +30,7 @@ hubs:
 outcomes:
   risk: Eliminates blind spots on who changed cluster permissions, secrets or workloads.
   metric: Structured control-plane API audit events captured per configured audit profile and forwarded over mTLS to an external WORM SOC SIEM.
-  effort: API audit logging is enabled out of the box; off-cluster forwarding requires installing and configuring the included OpenShift Logging operator (ClusterLogForwarder).
+  effort: API audit logging is enabled out of the box; off-cluster forwarding requires installing and configuring the included OpenShift Logging Operator.
   money: Included with OpenShift - no separate host-agent license needed for Kubernetes API audit trails.
 mitigates:
   - T1070

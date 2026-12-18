@@ -17,7 +17,7 @@ hubs:
 outcomes:
   risk: Stops developers or attackers from pulling arbitrary public images from untrusted internet registries.
   metric: Zero deployments pulling from unapproved registries.
-  effort: Cluster-wide Image configuration and native CEL ValidatingAdmissionPolicy enforced declaratively via GitOps.
+  effort: Cluster-wide registry allow-list configuration and built-in OpenShift admission rules enforced declaratively via GitOps.
   money: Enforced natively without third-party proxy appliances.
 mitigates:
   - T1204.003

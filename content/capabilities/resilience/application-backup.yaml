@@ -15,7 +15,7 @@ hubs:
 outcomes:
   risk: Protects stateful application data that cannot be reconstructed from Git alone.
   metric: Verified backup success rate and tested restore point objective (RPO).
-  effort: Declarative OpenShift API for Data Protection (OADP) Schedule and Backup CRs.
+  effort: Declarative backup schedules and restore policies managed by the included OpenShift API for Data Protection (OADP) Operator.
   money: Included with OpenShift.
 gaps:
   - air-gapped-backup-storage

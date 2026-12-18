@@ -25,7 +25,7 @@ outcomes:
   risk: Prevents re-infection during recovery by blocking unsigned or tampered
     images.
   metric: 100% of redeployed recovery workloads signature-verified.
-  effort: Enforced natively via OpenShift ClusterImagePolicy and allowed-registries, optionally extended with Red Hat Trusted Artifact Signer (RHTAS) signing and Conforma release policies.
+  effort: Enforced natively via OpenShift image signature and allowed-registry policies, optionally extended with Red Hat Trusted Artifact Signer (RHTAS) signing and Conforma release policies.
   money: Protects recovery investment from immediate re-compromise.
 owner: ralvares
 status: reviewed

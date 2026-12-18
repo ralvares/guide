@@ -13,7 +13,6 @@ primer: >-
   built from**, **what ingredients live inside it (SBOM)**, and **who is talking
   to whom on the network**.
 featured_for:
-  - fsi
   - public-sector
   - telco
 gaps:
@@ -48,8 +47,8 @@ discovery:
   - ask: If a critical zero-day hit a popular Java or Python library tonight, how
       many minutes would it take to list every affected app running across all
       your clusters?
-    listen_for: Hours or days of manual grep/spreadsheets, unknown shadow
-      deployments, missing SBOMs
+    listen_for: Hours or days of manual command-line searches and spreadsheets, unknown shadow
+      deployments, missing Software Bills of Materials (SBOMs)
     leads_to:
       - visibility-and-inventory/what-is-running-across-clusters
       - visibility-and-inventory/what-components-inside-apps
@@ -71,7 +70,7 @@ discovery:
     leads_to:
       - visibility-and-inventory/which-workloads-are-riskiest
 objections:
-  - they_say: We already have a CMDB and an APM tool — why do we need Kubernetes
+  - they_say: We already have a Configuration Management Database (CMDB) and an Application Performance Monitoring (APM) tool — why do we need Kubernetes
       security visibility?
     audiences:
       - it-director
@@ -80,14 +79,14 @@ objections:
       and disappear in seconds. OpenShift Network Observability (included)
       captures live pod flows, while optional Red Hat Advanced Cluster Security
       (RHACS) and Red Hat Trusted Profile Analyzer (RHTPA) continuously index
-      every running image, library SBOM, and risk factor in real time.
+      every running image, library Software Bill of Materials (SBOM), and risk factor in real time.
   - they_say: We already use a third-party container scanner — do we have to buy
       Red Hat Advanced Cluster Security (RHACS) just to see traffic?
     audiences:
       - security-architect
       - platform-engineer
     reply: No. Network Observability Operator is included with OpenShift at no extra
-      cost and gives you live eBPF pod flow visibility and policy drops even if
+      cost and gives you live kernel-level pod flow visibility and policy drops even if
       you keep your existing third-party scanner.
   - they_say: Auditors will not trust AI-generated security summaries from Lightspeed.
     audiences:

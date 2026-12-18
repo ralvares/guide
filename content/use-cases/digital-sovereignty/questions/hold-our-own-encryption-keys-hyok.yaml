@@ -2,16 +2,15 @@
 text: How do we make sure not even our cloud or infrastructure provider can read our data?
 answer: >-
   Combine customer-owned key hardware with OpenShift's built-in and included operators (no extra SKU): keep
-  root keys in your own in-country physical HSM — using HYOK (root keys stay exclusively in your external HSM
-  outside cloud-provider KMS reach, rather than BYOK where key material is imported into a cloud KMS; Red Hat
-  does not sell physical HSMs) — backing your
-  external Vault/KMS (connected via included External Secrets Operator or Secrets Store CSI), NBDE/Tang servers,
-  Red Hat build of Trustee + HSM, and encrypted storage arrays. On standalone OpenShift, opt-in built-in etcd
-  encryption uses cluster-managed keys (external KMS is supported in deployment models such as Hosted Control
-  Planes), paired with install-time NBDE with Tang node disk encryption; for in-memory confidentiality, run your
+  root keys in your own in-country physical Hardware Security Module (HSM) — using Hold Your Own Key (HYOK, where root keys stay exclusively in your external HSM
+  outside cloud-provider Key Management Service (KMS) reach, rather than Bring Your Own Key (BYOK) where key material is imported into a cloud KMS; Red Hat
+  does not sell physical HSMs) — backing your external Vault/KMS (connected via included External Secrets Operator or Secrets Store CSI) and encrypted storage arrays.
+  For node disks, install-time LUKS encryption uses TPM2 or customer-hosted Network-Bound Disk Encryption (NBDE) Tang servers (stateless network key exchange, not HSM key escrow).
+  On standalone OpenShift, opt-in built-in etcd encryption uses cluster-managed keys (check the linked etcd
+  encryption feature card below for external KMS v2 maturity and provider scope); for in-memory confidentiality, run your
   most sensitive pods inside Confidential Containers using included OpenShift Sandboxed Containers and Red Hat
-  build of Trustee hosted inside your own trusted sovereign zone so keys are released only after hardware
-  attestation succeeds (confirm the target TEE CPU and cloud/bare-metal support matrix).
+  build of Trustee hosted inside your own trusted sovereign zone (optionally backed by an HSM-backed external vault) so keys are released only after hardware
+  attestation succeeds (confirm the target Trusted Execution Environment (TEE) CPU and cloud/bare-metal support matrix).
 capabilities:
   - sovereign-key-and-data-control
   - external-secret-sync
@@ -21,7 +20,7 @@ why_they_ask: >-
   Regulators and CISOs worry about foreign subpoenas or insider cloud admins accessing sensitive citizen or
   financial records.
 say_it_like_this: >-
-  Keep your root keys in your own in-country HSM, enable cluster secret-store and node
+  Keep your root keys in your own in-country Hardware Security Module (HSM), enable cluster secret-store and node
   disk encryption, and use confidential CPU hardware attested from your sovereign zone for
   workloads that need in-memory secrecy.
 variants:

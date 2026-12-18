@@ -34,7 +34,7 @@ solution_layers:
     Allow each new application release to complete its learning period in staging or production, then lock
     baselines for critical services and triage deviations through your SOC workflow.
   platform: >-
-    Built-in OpenShift restricted-v2 non-root SCCs, opt-in readOnlyRootFilesystem containers, and the opt-in
+    Built-in OpenShift restricted non-root SCCs, opt-in readOnlyRootFilesystem containers, and the opt-in
     included Security Profiles Operator shrink the binaries and syscalls a container can execute before layering
     process baselines.
   products: >-

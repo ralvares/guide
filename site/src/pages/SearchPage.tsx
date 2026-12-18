@@ -49,11 +49,14 @@ interface SearchDoc {
   route: string;
   official_url: string;
   segments: string;
+  exact_aliases?: string;
+  tier?: string;
   score: number;
 }
 
 const ALL_TYPES = [
   'product',
+  'framework',
   'control',
   'regulation',
   'question',
@@ -69,10 +72,19 @@ const ALL_TYPES = [
   'resource',
 ] as const;
 
-function isExactProductMatch(id: string, title: string, qNorm: string): boolean {
+function isExactProductMatch(id: string, title: string, qNorm: string, exactAliases?: string): boolean {
   if (!qNorm || !id.startsWith('product:')) return false;
   const prodId = id.slice('product:'.length).toLowerCase();
   if (qNorm === prodId) return true;
+  if (title.toLowerCase() === qNorm) return true;
+  const strippedTitle = title.replace(/\s*\([^)]+\)\s*$/, '').trim().toLowerCase();
+  if (strippedTitle && strippedTitle === qNorm) return true;
+  if (exactAliases) {
+    const aliasHit = exactAliases
+      .split('|')
+      .some((a) => a.trim().toLowerCase() === qNorm);
+    if (aliasHit) return true;
+  }
   const shortMatch = /\(([^)]+)\)\s*$/.exec(title);
   if (!shortMatch) return false;
   const prodShort = shortMatch[1].trim().toLowerCase();
@@ -89,7 +101,7 @@ function getSearchIndex(): Promise<MiniSearch<SearchDoc>> {
       .then((raw) =>
         MiniSearch.loadJSON<SearchDoc>(JSON.stringify(raw), {
           fields: ['title', 'aliases', 'tags', 'text'],
-          storeFields: ['title', 'type', 'route', 'official_url', 'segments', 'text'],
+          storeFields: ['title', 'type', 'route', 'official_url', 'segments', 'text', 'exact_aliases', 'tier'],
           tokenize: (text) =>
             text
               .toLowerCase()
@@ -140,25 +152,73 @@ export function SearchPage() {
 
   const results = useMemo<SearchDoc[]>(() => {
     if (!index || !queryParam.trim()) return [];
+    const STOP_WORDS = new Set([
+      'how', 'do', 'does', 'did', 'we', 'i', 'you', 'our', 'can', 'could', 'should', 'would',
+      'is', 'are', 'was', 'were', 'be', 'to', 'in', 'on', 'for', 'of', 'the', 'a', 'an',
+      'with', 'by', 'from', 'at', 'about', 'that', 'this', 'it', 'my', 'what', 'why', 'when',
+      'where', 'who', 'if', 'and', 'or', 'include', 'includes', 'have', 'has', 'get',
+    ]);
+    const rawTokens = queryParam.trim().split(/\s+/).filter(Boolean);
+    const cleanedTokens =
+      rawTokens.length >= 2
+        ? rawTokens.filter((t) => !STOP_WORDS.has(t.toLowerCase().replace(/[^a-z0-9]/g, '')))
+        : rawTokens;
+    const effectiveQuery = cleanedTokens.length > 0 ? cleanedTokens.join(' ') : queryParam.trim();
+
     const effSeg = isEffectiveSegment(filters.segment) ? filters.segment : '';
     const qNorm = queryParam.trim().toLowerCase();
+    const wantsLab = /\b(lab|labs|workshop|exercise)\b/i.test(qNorm);
+    const wantsDemo = /\b(demo|demos|walkthrough)\b/i.test(qNorm);
+    const wantsRelease = /\b(new|release|upgrade|whats|what's)\b|\d+\.\d+|\b[2345]\b/i.test(qNorm);
+    const hasControlIntent =
+      /\b(cis|nist|pci|iso|stig|nerc|cip|cntr-os|control|benchmark|compliance|audit|framework)\b|\b[a-z]{1,4}-\d+(\.\d+)?\b|\b\d+\.\d+\.\d+\b|\ba\.\d+\.\d+\b/i.test(
+        qNorm,
+      );
     const boostDocument = (id: unknown, _term: string, stored?: Record<string, unknown>) => {
       const strId = String(id);
+      if (strId.startsWith('release:') && !wantsRelease) return 0.55;
+      if (stored?.type === 'lab') return wantsLab ? 2.5 : 0.7;
+      if (stored?.type === 'demo' && wantsDemo) return 2.5;
+      if (stored?.type === 'control' && hasControlIntent && strId.startsWith('control:')) {
+        const ctrlKey = strId.slice(strId.lastIndexOf(':') + 1).toLowerCase();
+        if (qNorm === ctrlKey || qNorm.endsWith(` ${ctrlKey}`)) return 2.0;
+      }
       if (stored?.type === 'product' && strId.startsWith('product:')) {
-        if (isExactProductMatch(strId, String(stored.title ?? ''), qNorm)) return 2.5;
-        return 1.25;
+        if (isExactProductMatch(strId, String(stored.title ?? ''), qNorm, String(stored.exact_aliases ?? ''))) return 4.0;
+        return 1.5;
+      }
+      if (stored?.type === 'feature') {
+        if (stored.tier === 'core-platform') return 1.65;
+        if (stored.tier === 'included-operator') return 1.3;
+        if (stored.tier === 'add-on-product' || stored.tier === 'partner-ecosystem') return 0.8;
+      }
+      if (stored?.type === 'framework') {
+        if (
+          stored.exact_aliases &&
+          String(stored.exact_aliases)
+            .split('|')
+            .some((a) => a.trim().toLowerCase() === qNorm)
+        ) {
+          return 3.5;
+        }
+        return 1.8;
+      }
+      const segs = String(stored?.segments ?? '').split(',').filter(Boolean);
+      if (effSeg) {
+        if (stored?.type === 'regulation') {
+          return segs.includes(effSeg) ? 1.8 : 0.45;
+        }
+        if (stored?.type === 'track' || stored?.type === 'question' || stored?.type === 'news') {
+          if (segs.includes(effSeg)) return 1.5;
+        }
       }
       if (stored?.type === 'regulation' || stored?.type === 'track') return 1.15;
-      if (effSeg && stored?.type === 'question') {
-        const segs = String(stored.segments ?? '').split(',').filter(Boolean);
-        if (segs.includes(effSeg)) return 1.5;
-      }
       return 1;
     };
-    const hits = index.search(queryParam.trim(), {
+    const hits = index.search(effectiveQuery, {
       boost: { title: 4, aliases: 5, tags: 2, text: 1 },
-      prefix: (term) => term.length >= 3,
-      fuzzy: (term) => (term.length <= 4 ? false : 0.2),
+      prefix: (term) => term.length >= 4,
+      fuzzy: (term) => (term.length < 7 ? false : 0.15),
       combineWith: 'AND',
       boostDocument,
     }) as unknown as SearchDoc[];
@@ -166,10 +226,10 @@ export function SearchPage() {
     const finalHits =
       hits.length > 0
         ? hits
-        : (index.search(queryParam.trim(), {
+        : (index.search(effectiveQuery, {
             boost: { title: 4, aliases: 5, tags: 2, text: 1 },
-            prefix: (term) => term.length >= 3,
-            fuzzy: (term) => (term.length <= 4 ? false : 0.2),
+            prefix: (term) => term.length >= 4,
+            fuzzy: (term) => (term.length < 7 ? false : 0.15),
             boostDocument,
           }) as unknown as SearchDoc[]);
     return finalHits.filter((h) => selectedTypes.has(h.type));
@@ -193,18 +253,26 @@ export function SearchPage() {
   };
 
   const productsGroup = results.filter((r) => r.type === 'product');
-  const controlsGroup = results.filter((r) => r.type === 'control' || r.type === 'regulation');
+  const controlsGroup = results.filter((r) => r.type === 'framework' || r.type === 'regulation' || r.type === 'control');
   const questionsGroup = results.filter((r) => r.type === 'question');
   const capsGroup = results.filter((r) => r.type === 'capability' || r.type === 'feature');
   const demosGroup = results.filter((r) => r.type === 'demo' || r.type === 'lab');
   const newsGroup = results.filter((r) => r.type === 'news' || r.type === 'cve');
   const otherGroup = results.filter((r) => ['track', 'topic', 'term', 'resource'].includes(r.type));
-  const topScore = results[0]?.score ?? 0;
   const qNorm = queryParam.trim().toLowerCase();
-  const hasExactProductMatch = productsGroup.some((p) => isExactProductMatch(p.id, p.title, qNorm));
+  const hasExactProductMatch = productsGroup.some((p) => isExactProductMatch(p.id, p.title, qNorm, p.exact_aliases));
+  const topControl = controlsGroup[0];
+  const hasExplicitControlIntent =
+    /\b(cis|nist|pci|iso|stig|nerc|cip|cntr-os|control|benchmark|compliance|audit|framework)\b|\b[a-z]{1,4}-\d+(\.\d+)?\b|\b\d+\.\d+\.\d+\b|\ba\.\d+\.\d+\b/i.test(
+      qNorm,
+    );
   const bestControl =
-    !hasExactProductMatch && controlsGroup[0] && controlsGroup[0].score >= topScore * 0.65
-      ? controlsGroup[0]
+    !hasExactProductMatch &&
+    topControl &&
+    topControl.id === results[0]?.id &&
+    topControl.score >= 15 &&
+    (topControl.type !== 'control' || hasExplicitControlIntent)
+      ? topControl
       : undefined;
 
   const snippet = (txt: string, max = 220) => (txt.length > max ? `${txt.slice(0, max).trim()}…` : txt);

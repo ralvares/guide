@@ -16,7 +16,6 @@ primer: >-
   let an app demand root master privileges silently.
 featured_for:
   - public-sector
-  - fsi
   - healthcare
   - energy-and-utilities
 gaps:
@@ -82,7 +81,7 @@ discovery:
   - ask: Are you planning a major OpenShift upgrade — and have you checked
       whether any older clusters still rely on the legacy runc container runtime
       or deprecated SQLite operator catalogs?
-    listen_for: Unaware of crun migration requirements or OLM v1 ClusterExtension RBAC governance
+    listen_for: Unaware of container-runtime migration requirements (legacy runc to crun) or Operator Lifecycle Manager (OLM) v1 role-based access governance
     leads_to:
       - platform-hardening/runc-to-crun-and-openshift-5-security
 objections:
@@ -92,19 +91,19 @@ objections:
       - it-director
       - platform-engineer
     reply: You can assemble upstream pieces yourself, but you own integrating,
-      testing, and maintaining SELinux, non-root SCCs, immutable OS updates,
-      FIPS validation, and over a dozen included security and platform operators
-      across every upgrade. OpenShift
-      ships all of it hardened, crash-tested, and supported as one platform.
-  - they_say: OpenShift non-root SCCs break third-party vendor containers that
+      testing, and maintaining SELinux, non-root Security Context Constraints
+      (SCCs), immutable OS updates, FIPS validation, and over a dozen included
+      security and platform operators across every upgrade. OpenShift ships all
+      of it hardened, crash-tested, and supported as one platform.
+  - they_say: OpenShift non-root Security Context Constraints (SCCs) break third-party vendor containers that
       expect root.
     audiences:
       - developer
       - platform-engineer
     reply: Blocking root by default is what stops container escapes — and when a
       legacy vendor app genuinely needs an exception, OpenShift lets you scope a
-      narrow custom SCC to just that single ServiceAccount instead of opening up
-      the whole cluster.
+      narrow custom Security Context Constraint (SCC) to just that single
+      workload service account instead of opening up the whole cluster.
   - they_say: We already use OPA Gatekeeper or Kyverno — do we have to throw them
       away for ValidatingAdmissionPolicy?
     audiences:
@@ -120,8 +119,8 @@ objections:
     audiences:
       - risk-compliance
       - platform-engineer
-    reply: No — the File Integrity Operator (AIDE-based) and Security Profiles
-      Operator are both included with OpenShift at no extra SKU.
+    reply: No — the File Integrity Operator (powered by Advanced Intrusion Detection Environment (AIDE)) and Security Profiles
+      Operator are both included with OpenShift at no extra license.
 owner: ralvares
 status: reviewed
 reviewed: '2026-12-18'

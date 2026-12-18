@@ -37,7 +37,7 @@ solution_layers:
     Tune default runtime policies in inform mode per environment, define severity-based SOC escalation paths,
     and review alert fidelity regularly with platform teams.
   platform: >-
-    Built-in OpenShift restricted-v2 non-root SCCs and opt-in readOnlyRootFilesystem containers reduce runtime
+    Built-in OpenShift restricted non-root SCCs and opt-in readOnlyRootFilesystem containers reduce runtime
     noise so true container anomalies stand out clearly.
   products: >-
     Red Hat Advanced Cluster Security (RHACS) monitors container processes and network activity continuously via eBPF against curated out-of-the-box

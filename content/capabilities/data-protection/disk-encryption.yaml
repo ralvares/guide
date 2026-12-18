@@ -25,8 +25,8 @@ reviewed: '2026-12-18'
 delivery_mode: platform
 solution_layers:
   process: >-
-    Define physical-host decommissioning, key-escrow, and Tang server availability procedures for datacenter
-    and edge sites.
+    Define physical-host decommissioning, Tang key-rotation, and Tang server availability procedures (OpenShift
+    NBDE uses stateless network-bound unlock, not key-escrow disk encryption) for datacenter and edge sites.
   architecture: >-
     Deploy redundant Tang key-binding servers on a protected management network segment so encrypted edge or
     bare-metal nodes unlock automatically only inside trusted sites.

@@ -35,9 +35,9 @@ outcomes:
   risk: Prevents resource-exhaustion denial of service and noisy-neighbor outages
     on shared multi-tenant clusters.
   metric: >-
-    100% of tenant namespaces protected by ResourceQuotas and LimitRanges with
-    VPA right-sizing recommendations.
-  effort: Automated via project templates and VPA custom resources in minutes.
+    100% of tenant namespaces protected by built-in CPU/memory quotas and pod
+    resource limits with automated right-sizing recommendations.
+  effort: Automated via project templates and the included Vertical Pod Autoscaler Operator in minutes.
   money: Included with OpenShift and lowers wasted cloud/compute spend by
     right-sizing over-provisioned pods.
 mitigates:

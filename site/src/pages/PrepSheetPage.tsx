@@ -23,19 +23,24 @@ import { MaturityLabel } from '../components/MaturityLabel';
 import { useApp } from '../lib/context';
 import { loadTrackPage } from '../lib/data';
 import {
+  computeExcludedProductSet,
   filterDemosForAudiences,
   filterLabsForAudiences,
   filterQuestionsForSegment,
   filterRegulations,
+  formatVersionLabel,
+  isAddonTier,
+  isDemoAllowedForStack,
   isEffectiveSegment,
-  resolveAudienceBlocks,
+  isLabAllowedForStack,
+  type StackProductMeta,
 } from '../lib/resolution';
 import { strings } from '../strings';
 import type { BuiltTrackPage } from '../types/generated';
 
 export function PrepSheetPage() {
   const { trackId = '' } = useParams();
-  const { meta, catalog, filters, buildHref } = useApp();
+  const { meta, catalog, filters, setStackAll, buildHref } = useApp();
   const [track, setTrack] = useState<BuiltTrackPage | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -103,26 +108,95 @@ export function PrepSheetPage() {
 
   const effSeg = isEffectiveSegment(filters.segment) ? filters.segment : '';
   const segObj = effSeg ? catalog.segments.find((s) => s.id === effSeg) : undefined;
-  const questions = filterQuestionsForSegment(track.questions, effSeg);
+  const segQuestions = filterQuestionsForSegment(track.questions, effSeg);
+
+  const trackProductsMap = new Map<string, StackProductMeta>();
+  const capProductsMap = new Map<string, string[]>();
+  const labProductsMap = new Map<string, string[]>();
+  for (const q of segQuestions) {
+    for (const f of q.features) {
+      if (!trackProductsMap.has(f.product)) {
+        trackProductsMap.set(f.product, {
+          id: f.product,
+          short: f.product_short,
+          name: f.product_name,
+          tier: f.product_tier ?? 'add-on-product',
+          docs: f.docs_url,
+        });
+      }
+    }
+    for (const cd of q.capability_details ?? []) {
+      const cProds = [...new Set((cd.features ?? []).map((fid) => fid.split('/')[0]))];
+      capProductsMap.set(cd.id, cProds);
+      for (const lk of cd.labs ?? []) {
+        const prev = labProductsMap.get(lk) ?? [];
+        labProductsMap.set(lk, [...new Set([...prev, ...cProds])]);
+      }
+    }
+  }
+  const trackProducts = [...trackProductsMap.values()];
+  const excludedProducts = computeExcludedProductSet(
+    trackProducts,
+    filters.stackMode,
+    filters.excludedProducts,
+  );
+  const isIncludedOnlyActive =
+    (filters.stackMode === 'included-only' &&
+      trackProducts.filter((p) => !isAddonTier(p.tier)).every((p) => !excludedProducts.has(p.id))) ||
+    (excludedProducts.size > 0 &&
+      trackProducts.some((p) => isAddonTier(p.tier)) &&
+      trackProducts.filter((p) => isAddonTier(p.tier)).every((p) => excludedProducts.has(p.id)) &&
+      trackProducts.filter((p) => !isAddonTier(p.tier)).every((p) => !excludedProducts.has(p.id)));
+  const excludedProductNames = trackProducts.filter((p) => excludedProducts.has(p.id)).map((p) => p.name);
+
+  const questions = segQuestions.filter(
+    (q) => q.features.length === 0 || q.features.some((f) => !excludedProducts.has(f.product)),
+  );
   const regulations = filterRegulations(track.regulations, effSeg, filters.region);
 
   // Oldest reviewed date among files shown
   const reviewedDates = [
     track.reviewed,
     ...questions.map((q) => q.reviewed),
-    ...questions.flatMap((q) => q.features.map((f) => f.reviewed)),
+    ...questions.flatMap((q) => q.features.filter((f) => !excludedProducts.has(f.product)).map((f) => f.reviewed)),
   ].filter((d): d is string => Boolean(d));
   const oldestReviewed = reviewedDates.sort()[0];
 
-  // Audience framing for the first question
-  const firstQ = questions[0];
-  const audienceBlocks = firstQ ? resolveAudienceBlocks(firstQ, filters.audiences, audienceMap) : [];
+  // Audience framing across all questions (never duplicate q.answer verbatim)
+  const audienceBlocks = filters.audiences
+    .map((aid) => {
+      const aud = audienceMap.get(aid);
+      if (!aud) return null;
+      const overrides = questions
+        .filter((q) => Boolean(q.audiences?.[aid]))
+        .map((q) => ({ questionId: q.id, questionText: q.text, text: q.audiences![aid] }));
+      const outcomeMap = new Map<
+        string,
+        { capabilityName: string; risk: string; metric: string; effort: string; money: string }
+      >();
+      if (aud.group === 'executive' || aud.group === 'manager') {
+        for (const q of questions) {
+          for (const cd of q.capability_details ?? []) {
+            if (cd.outcomes && !outcomeMap.has(cd.id)) {
+              outcomeMap.set(cd.id, { capabilityName: cd.name, ...cd.outcomes });
+            }
+          }
+        }
+      }
+      const outcomes = [...outcomeMap.values()];
+      if (overrides.length === 0 && outcomes.length === 0) return null;
+      return { audience: aud, overrides, outcomes };
+    })
+    .filter((b): b is NonNullable<typeof b> => b !== null);
+  const trackSegmentNote = effSeg ? track.segment_notes?.[effSeg] : undefined;
 
   // What to show: de-duplicated demos ordered by earliest stage, max 3
   const demoMap = new Map<string, BuiltTrackPage['questions'][number]['demos'][number]>();
   for (const q of questions) {
     for (const d of filterDemosForAudiences(q.demos, filters.audiences, audienceMap)) {
-      if (!demoMap.has(d.id)) demoMap.set(d.id, d);
+      if (!demoMap.has(d.id) && isDemoAllowedForStack(d, capProductsMap, excludedProducts, trackProducts)) {
+        demoMap.set(d.id, d);
+      }
     }
   }
   const whatToShow = [...demoMap.values()]
@@ -157,13 +231,17 @@ export function PrepSheetPage() {
   const nonGaMap = new Map<string, BuiltTrackPage['questions'][number]['features'][number]>();
   for (const q of questions) {
     for (const f of q.features) {
-      if (f.maturity !== 'ga' && !nonGaMap.has(f.id)) nonGaMap.set(f.id, f);
+      if (f.maturity !== 'ga' && !excludedProducts.has(f.product) && !nonGaMap.has(f.id)) {
+        nonGaMap.set(f.id, f);
+      }
     }
   }
   const nonGaFeatures = [...nonGaMap.values()];
 
-  // Labs: ONLY curated track labs (never dump unrelated transitive capability labs)
-  const labs = filterLabsForAudiences(track.labs, filters.audiences);
+  // Labs: ONLY curated track labs allowed for active customer stack
+  const labs = filterLabsForAudiences(track.labs, filters.audiences).filter((l) =>
+    isLabAllowedForStack(l, labProductsMap, excludedProducts, trackProducts),
+  );
 
   const builtDate = meta?.built.slice(0, 10) ?? '';
 
@@ -173,8 +251,16 @@ export function PrepSheetPage() {
       '',
       `- ${strings.common.built}: ${builtDate}`,
       ...(oldestReviewed ? [`- ${strings.prepSheet.oldestReview}: ${oldestReviewed}`] : []),
+      ...(isIncludedOnlyActive
+        ? [`- ${strings.trackPage.customerStack.label}: ${strings.trackPage.customerStack.includedOnly}`]
+        : excludedProductNames.length > 0
+          ? [`- ${strings.trackPage.customerStack.label} (excluded): ${excludedProductNames.join(', ')}`]
+          : []),
       '',
     ];
+    if (trackSegmentNote) {
+      lines.push(`**${segObj?.name ?? effSeg} focus:** ${trackSegmentNote}`, '');
+    }
     if (track.story) {
       lines.push(
         `## ${strings.prepSheet.storyHeading}`,
@@ -185,22 +271,27 @@ export function PrepSheetPage() {
         '',
       );
     }
-    lines.push(`## ${strings.prepSheet.questionsHeading}`);
-    for (const q of questions) {
-      lines.push(`### ${q.text}`);
-      if (q.why_they_ask) lines.push(`*${strings.trackPage.whyTheyAsk}:* ${q.why_they_ask}`);
-      lines.push(q.answer, '');
+    if (questions.length > 0) {
+      lines.push(`## ${strings.prepSheet.questionsHeading}`);
+      for (const q of questions) {
+        lines.push(`### ${q.text}`);
+        if (q.why_they_ask) lines.push(`*${strings.trackPage.whyTheyAsk}:* ${q.why_they_ask}`);
+        if (effSeg && q.segment_notes?.[effSeg]) {
+          lines.push(`*${segObj?.name ?? effSeg} note:* ${q.segment_notes[effSeg]}`);
+        }
+        lines.push(q.answer, '');
+      }
     }
     if (audienceBlocks.length > 0) {
       lines.push(`## ${strings.prepSheet.audienceFramingHeading}`);
       for (const blk of audienceBlocks) {
         lines.push(`### ${blk.audience.name}`);
-        if (blk.overrideText) lines.push(blk.overrideText);
-        else if (blk.outcomes) {
-          for (const o of blk.outcomes) {
-            lines.push(`- **${o.capabilityName}**: ${o.risk} | ${o.metric} | ${o.effort} | ${o.money}`);
-          }
-        } else if (blk.defaultAnswer) lines.push(blk.defaultAnswer);
+        for (const ov of blk.overrides) {
+          lines.push(`- **${ov.questionText}** — ${ov.text}`);
+        }
+        for (const o of blk.outcomes) {
+          lines.push(`- **${o.capabilityName}**: ${o.risk} | ${o.metric} | ${o.effort} | ${o.money}`);
+        }
         lines.push('');
       }
     }
@@ -232,7 +323,9 @@ export function PrepSheetPage() {
       for (const g of gaps) lines.push(`- ${g.statement}`);
       for (const f of nonGaFeatures) {
         const m = maturityMap.get(f.maturity);
-        lines.push(`- ${f.product_name} — ${f.name} (${m?.label ?? f.maturity}): ${m?.guidance ?? ''}`);
+        const sinceTxt = f.since ? ` (Since ${formatVersionLabel(f.since)})` : '';
+        const supportTxt = f.support ? ` — Verified scope & limits: ${f.support}` : '';
+        lines.push(`- ${f.product_name} — ${f.name}${sinceTxt} (${m?.label ?? f.maturity}): ${m?.guidance ?? ''}${supportTxt}`);
       }
       lines.push('');
     }
@@ -275,6 +368,15 @@ export function PrepSheetPage() {
                     {strings.prepSheet.oldestReview}: {oldestReviewed}
                   </span>
                 )}
+                {isIncludedOnlyActive ? (
+                  <span className="spk-meta-dot">
+                    {strings.trackPage.customerStack.label}: {strings.trackPage.customerStack.includedOnly}
+                  </span>
+                ) : excludedProductNames.length > 0 ? (
+                  <span className="spk-meta-dot">
+                    {strings.trackPage.customerStack.label} (excluded): {excludedProductNames.join(', ')}
+                  </span>
+                ) : null}
               </div>
             </FlexItem>
             <FlexItem className="spk-no-print">
@@ -307,6 +409,16 @@ export function PrepSheetPage() {
         <div className="spk-container">
           <Stack hasGutter>
 
+        {trackSegmentNote && (
+          <StackItem>
+            <Alert component="div" isInline variant="info" title={`${segObj?.name ?? effSeg} focus`}>
+              <div className="spk-prose">
+                <MarkdownText text={trackSegmentNote} />
+              </div>
+            </Alert>
+          </StackItem>
+        )}
+
         {track.story && (
           <StackItem>
             <Card>
@@ -335,25 +447,49 @@ export function PrepSheetPage() {
           <Title headingLevel="h2" size="xl">
             {strings.prepSheet.questionsHeading}
           </Title>
-          <Stack hasGutter>
-            {questions.map((q) => (
-              <StackItem key={q.id}>
-                <Card isCompact>
-                  <CardTitle>{q.text}</CardTitle>
-                  <CardBody>
-                    {q.why_they_ask && (
-                      <p className="spk-prose" style={{ marginTop: 0, marginBottom: 'var(--pf-t--global--spacer--xs)', fontSize: 'var(--pf-t--global--font--size--sm)', color: 'var(--pf-t--global--text--color--subtle)' }}>
-                        <strong>{strings.trackPage.qaPainLabel}:</strong> {q.why_they_ask}
-                      </p>
-                    )}
-                    <div className="spk-prose">
-                      <MarkdownText text={q.answer} />
-                    </div>
-                  </CardBody>
-                </Card>
-              </StackItem>
-            ))}
-          </Stack>
+          {questions.length === 0 ? (
+            <Alert
+              component="div"
+              isInline
+              variant="info"
+              title={
+                excludedProducts.size > 0
+                  ? strings.trackPage.allQuestionsExcludedStack
+                  : strings.trackPage.noQuestions
+              }
+            >
+              {excludedProducts.size > 0 && (
+                <Button variant="link" isInline onClick={setStackAll}>
+                  {strings.trackPage.customerStack.allStack}
+                </Button>
+              )}
+            </Alert>
+          ) : (
+            <Stack hasGutter>
+              {questions.map((q) => (
+                <StackItem key={q.id}>
+                  <Card isCompact>
+                    <CardTitle>{q.text}</CardTitle>
+                    <CardBody>
+                      {q.why_they_ask && (
+                        <p className="spk-prose" style={{ marginTop: 0, marginBottom: 'var(--pf-t--global--spacer--xs)', fontSize: 'var(--pf-t--global--font--size--sm)', color: 'var(--pf-t--global--text--color--subtle)' }}>
+                          <strong>{strings.trackPage.qaPainLabel}:</strong> {q.why_they_ask}
+                        </p>
+                      )}
+                      {effSeg && q.segment_notes?.[effSeg] && (
+                        <p className="spk-prose" style={{ marginTop: 0, marginBottom: 'var(--pf-t--global--spacer--xs)', fontSize: 'var(--pf-t--global--font--size--sm)' }}>
+                          <strong>{segObj?.name ?? effSeg} note:</strong> {q.segment_notes[effSeg]}
+                        </p>
+                      )}
+                      <div className="spk-prose">
+                        <MarkdownText text={q.answer} />
+                      </div>
+                    </CardBody>
+                  </Card>
+                </StackItem>
+              ))}
+            </Stack>
+          )}
         </StackItem>
 
         {audienceBlocks.length > 0 && (
@@ -367,8 +503,17 @@ export function PrepSheetPage() {
                   <Card isCompact>
                     <CardTitle>{blk.audience.name}</CardTitle>
                     <CardBody>
-                      {blk.overrideText && <MarkdownText text={blk.overrideText} />}
-                      {blk.outcomes && (
+                      {blk.overrides.length > 0 && (
+                        <List>
+                          {blk.overrides.map((ov) => (
+                            <ListItem key={ov.questionId}>
+                              <strong>{ov.questionText}:</strong>{' '}
+                              <MarkdownText text={ov.text} />
+                            </ListItem>
+                          ))}
+                        </List>
+                      )}
+                      {blk.outcomes.length > 0 && (
                         <List>
                           {blk.outcomes.map((o) => (
                             <ListItem key={o.capabilityName}>
@@ -377,7 +522,6 @@ export function PrepSheetPage() {
                           ))}
                         </List>
                       )}
-                      {blk.defaultAnswer && <MarkdownText text={blk.defaultAnswer} />}
                     </CardBody>
                   </Card>
                 </StackItem>
@@ -481,8 +625,24 @@ export function PrepSheetPage() {
                   <ListItem key={f.id}>
                     <strong>
                       {f.product_name} — {f.name}
-                    </strong>{' '}
-                    <MaturityLabel maturityKey={f.maturity} /> {m?.guidance}
+                    </strong>
+                    {f.since && (
+                      <span style={{ color: 'var(--pf-t--global--text--color--subtle)', marginInlineStart: '6px', fontSize: 'var(--pf-t--global--font--size--sm)' }}>
+                        (Since {formatVersionLabel(f.since)})
+                      </span>
+                    )}{' '}
+                    <MaturityLabel maturityKey={f.maturity} support={f.support} /> {m?.guidance}
+                    {f.support && (
+                      <div
+                        style={{
+                          marginTop: '3px',
+                          fontSize: 'var(--pf-t--global--font--size--sm)',
+                          color: 'var(--pf-t--global--text--color--subtle)',
+                        }}
+                      >
+                        <strong>Verified scope &amp; limits:</strong> {f.support}
+                      </div>
+                    )}
                   </ListItem>
                 );
               })}

@@ -4,22 +4,24 @@ concept: >-
   Inspect effective permissions for users, groups and service accounts across clusters and continuously verify
   cluster-admin grants against an approved allow-list.
 features:
+  - ocp/rbac-access-control
   - rhacs/privilege-view
 hubs:
   - hub: identity-and-access-control
     coverage: partial
     coverage_note: >-
-      Covered: surfacing cross-cluster Kubernetes RBAC context via Central APIs and integrated risk and policy
-      management workflows in optional Red Hat Advanced Cluster Security (RHACS) (note: the standalone
-      Configuration Management Dashboard and its sub-menus are deprecated). Still needed:
-      federated human SSO/MFA, Compliance Operator cluster-admin allow-list rules, workload identity controls,
-      and recurring human access-recertification workflows.
+      Covered: built-in OpenShift deny-by-default RBAC (ClusterRoles, local Roles, RoleBindings, default
+      roles, and oc auth can-i inspection) plus optional Red Hat Advanced Cluster Security (RHACS)
+      cross-cluster Kubernetes RBAC context via Central APIs and integrated risk and policy workflows
+      (note: the standalone Configuration Management Dashboard and its sub-menus are deprecated). Still
+      needed: federated human SSO/MFA, Compliance Operator cluster-admin allow-list rules, workload
+      identity controls, and recurring human access-recertification workflows.
 gaps:
   - human-pam
 outcomes:
   risk: Stops silent privilege creep and over-permissioned administrative bindings.
   metric: Number of unauthorized cluster-admin and over-privileged service-account bindings detected and removed.
-  effort: Continuous Red Hat Advanced Cluster Security (RHACS) RBAC visibility across deployed workloads and clusters.
+  effort: Built-in OpenShift RBAC inspection paired with optional Red Hat Advanced Cluster Security (RHACS) cross-cluster visibility.
   money: Cuts quarterly access-review audit effort dramatically.
 mitigates:
   - T1078
@@ -33,12 +35,15 @@ tags:
 owner: ralvares
 status: reviewed
 reviewed: '2026-12-18'
-delivery_mode: product
+delivery_mode: hybrid
 solution_layers:
   process: >-
     Tools only show who has access today; true least privilege depends on quarterly access recertification,
     separation of duties, break-glass elevation and fast offboarding.
+  platform: >-
+    Built-in OpenShift RBAC enforces deny-by-default authorization across cluster and project scopes via
+    default roles, group bindings, and oc auth can-i / binding inspection without extra add-ons.
   products: >-
-    Red Hat Advanced Cluster Security (RHACS) surfaces Kubernetes RBAC configuration context via Central APIs
-    and integrated risk and policy management workflows (the standalone Configuration Management Dashboard and
-    its sub-menus are deprecated).
+    Optional Red Hat Advanced Cluster Security (RHACS) surfaces cross-cluster Kubernetes RBAC configuration
+    context via Central APIs and integrated risk and policy management workflows (the standalone
+    Configuration Management Dashboard and its sub-menus are deprecated).

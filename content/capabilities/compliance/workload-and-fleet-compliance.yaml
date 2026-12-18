@@ -37,8 +37,8 @@ delivery_mode: hybrid
 solution_layers:
   process: >-
     Remember that DORA, NIS2, PCI DSS and SAMA include non-technical obligations (regulator incident reporting
-    timelines such as NIS2 24h/72h and DORA 4h-from-classification/72h, third-party ICT contracts, board
-    oversight) that tools cannot automate alone.
+    timelines such as NIS2 24h/72h and DORA Art. 19(4)/Art. 20 ESA RTS deadlines, third-party ICT contracts,
+    board oversight) that tools cannot automate alone.
   platform: Compliance Operator continuously checks host OS and OpenShift cluster benchmarks (CIS, NIST, PCI, STIG).
   products: >-
     Red Hat Advanced Cluster Security (RHACS) evaluates workload-level compliance across clusters while Red Hat Advanced Cluster Management (RHACM) aggregates fleet-wide policy

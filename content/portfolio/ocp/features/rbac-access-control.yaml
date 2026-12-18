@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Built-in RBAC (ClusterRoles, Roles, cluster-admin & default bindings)
+summary: >-
+  Built-in Kubernetes and OpenShift deny-by-default Role-Based Access Control (RBAC) using cluster-wide
+  ClusterRoles/ClusterRoleBindings and project-scoped Roles/RoleBindings, default roles (admin,
+  basic-user, cluster-admin, cluster-reader, cluster-status, edit, self-provisioner, view), group-based
+  access management, and per-workload ServiceAccount authorization.
+stages:
+  - deploy
+  - platform
+  - evidence
+maturity: ga
+support: >-
+  Built into OpenShift by default (no extra Operator or SKU). Do not modify default system cluster roles
+  directly (changes can break cluster operations or upgrades); manage human access via corporate IdP
+  groups rather than individual user bindings, and inspect effective permissions with oc auth can-i and
+  oc get clusterrolebindings/rolebindings.
+owner: ralvares
+status: reviewed
+reviewed: '2026-12-18'
+docs_ref: ocp-5.0:authentication/using-rbac

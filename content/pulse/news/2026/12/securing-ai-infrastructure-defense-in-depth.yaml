@@ -15,7 +15,8 @@ what_happened: >-
   Enterprise AI adoption in 2026 proved that AI security is not just prompt filtering: real-world advisories
   across AI serving layers — including Server-Side Request Forgery (SSRF) risks in detector services,
   Models-as-a-Service (MaaS) gateway isolation boundaries, and training job RBAC permissions (noting legacy
-  Kubeflow Training Operator is removed in OpenShift AI 3.6 and replaced by Kubeflow Trainer) — showed why AI
+  Kubeflow Training Operator is removed from DataScienceCluster v3 in OpenShift AI 3.6, remaining in DSC v2 for
+  compatibility while Kubeflow Trainer handles new jobs) — showed why AI
   platforms must sit on hardened Kubernetes isolation, strict NetworkPolicies, non-root SCCs, and signed OCI
   ModelCar supply chains.
 why_customers_care: >-
@@ -29,8 +30,8 @@ they_will_ask:
       defense-in-depth contains the blast radius if any component has a flaw: default non-root restricted-v2 SCCs,
       explicitly configured opt-in AdminNetworkPolicy and EgressFirewall rules (paired with an included Service Mesh
       egress gateway or L7 proxy for HTTP/URL SSRF filtering), short-lived Bound ServiceAccount Tokens, and dedicated
-      least-privilege RBAC (note Kubeflow Training Operator is removed in OpenShift AI 3.6 and replaced by Kubeflow
-      Trainer). For high-risk agent or untrusted code execution, opt-in included OpenShift Sandboxed Containers 1.14
+      least-privilege RBAC (note Kubeflow Training Operator is removed from DataScienceCluster v3 in OpenShift AI 3.6,
+      remaining in DSC v2 for compatibility while Kubeflow Trainer handles new jobs). For high-risk agent or untrusted code execution, opt-in included OpenShift Sandboxed Containers 1.14
       (Kata VMs and Agent Sandbox 1.0 GA) adds kernel-level VM separation.
   - ask: "How do we stop an AI workload from making unauthorized outbound calls or reading another tenant's prompts?"
     answer: >-

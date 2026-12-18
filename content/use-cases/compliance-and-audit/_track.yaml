@@ -33,11 +33,13 @@ segment_notes:
     IT-Grundschutz profiles.
   healthcare: >-
     Map platform hardening, access audit logs, and continuous benchmark evidence to HIPAA Security Rule
-    Technical Safeguards while keeping BAAs and enterprise Security Risk Analyses explicitly customer-owned.
+    Technical Safeguards while keeping Business Associate Agreements (BAAs) and enterprise Security Risk
+    Analyses explicitly customer-owned.
   energy-and-utilities: >-
-    Use the included Compliance Operator's ocp4-nerc-cip and rhcos4-nerc-cip profiles for cluster technical
-    slices while clearly documenting that external ESP/EAP firewalls, physical ports, and 35-day patch
-    mitigation governance remain customer-owned.
+    Use the included Compliance Operator's ocp4-nerc-cip, ocp4-nerc-cip-node, and rhcos4-nerc-cip profiles
+    for cluster and node technical slices while clearly documenting that external Electronic Security
+    Perimeter (ESP) / Electronic Access Point (EAP) firewalls, physical ports, and 35-day patch mitigation
+    governance remain customer-owned.
 story:
   headline: Move from annual screenshot scrambles to continuous, multi-framework audit readiness.
   today: >-
@@ -66,7 +68,7 @@ discovery:
       - compliance-and-audit/continuous-or-snapshot
       - compliance-and-audit/fix-failed-checks-automatically
   - ask: Do you have internal security rules beyond standard benchmarks, or an existing third-party scanner you need to keep?
-    listen_for: Custom company controls, exception tracking, existing vulnerability or CSPM tools already paid for
+    listen_for: Custom company controls, exception tracking, existing vulnerability or Cloud Security Posture Management (CSPM) tools already paid for
     leads_to:
       - compliance-and-audit/custom-benchmark-requirements
       - compliance-and-audit/continuous-or-snapshot
@@ -77,15 +79,15 @@ objections:
       - ciso
     reply: >-
       No tool certifies an organization on its own — Compliance Operator automates technical platform checks
-      and continuous evidence while your GRC team and auditor govern organizational policies and sign-off.
+      and continuous evidence while your Governance, Risk, and Compliance (GRC) team and auditor govern organizational policies and sign-off.
   - they_say: DORA and NIS2 aren't built-in CIS benchmarks — how does OpenShift help?
     audiences:
       - risk-compliance
       - security-architect
     reply: >-
       DORA, NIS2, and CRA map directly onto technical control hubs (vulnerability management, access control,
-      encryption, segmentation, ICT resilience). Start with built-in OpenShift audit logs and the included
-      Compliance Operator (no extra SKU) to produce continuous platform proof once, then optionally add Red Hat Advanced Cluster Security (RHACS) for
+      encryption, segmentation, and Information and Communication Technology (ICT) resilience). Start with built-in OpenShift audit logs and the included
+      Compliance Operator (no extra license) to produce continuous platform proof once, then optionally add Red Hat Advanced Cluster Security (RHACS) for
       workload/CVE evidence and Red Hat Advanced Cluster Management (RHACM) for multi-cluster governance while your GRC and legal teams handle
       contracts and regulator reporting.
   - they_say: Automated compliance remediation sounds risky — what if it breaks production apps?

@@ -26,7 +26,7 @@ why_they_ask: >-
   checklist of both the security gains and the breaking prerequisites before scheduling an upgrade.
 say_it_like_this: >-
   OpenShift 5.0 enables hybrid post-quantum TLS 1.3 key exchange by default on non-FIPS clusters using
-  predefined TLS profiles and updates OLM v1 ClusterExtensions to run under the Operator Controller governed
+  predefined TLS profiles and updates Operator Lifecycle Manager (OLM) v1 ClusterExtensions to run under the Operator Controller governed
   via RBAC and admission policies. Before upgrading, migrate legacy runc nodes (deprecated since 4.22) to
   crun so RHCOS 10.2 updates are not blocked, and plan off deprecated APIs.
 variants:

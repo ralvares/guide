@@ -13,8 +13,9 @@ hubs:
       AKS, and GKE via Red Hat Advanced Cluster Security (RHACS) paired with Red Hat Advanced Cluster Management (RHACM) fleet search (note: RHACS Compliance Operator integration targets OpenShift clusters; legacy Compliance V1 was removed and compliance support for non-OpenShift Kubernetes distributions is deprecated). Still needed: cloud-provider account/IAM posture
       (CSPM) and cluster lifecycle management."
 outcomes:
-  risk: Provides consistent vulnerability, policy and compliance visibility across
-    hybrid cloud Kubernetes fleets.
+  risk: Provides consistent vulnerability, policy, and runtime/inventory visibility
+    across hybrid-cloud Kubernetes fleets (with Compliance Operator compliance
+    visibility on OpenShift clusters).
   metric: Share of multi-cloud Kubernetes clusters governed under one security plane.
   effort: Standard Red Hat Advanced Cluster Security (RHACS) Secured Cluster deployment across supported distributions.
   money: Consolidates point tools across cloud providers.

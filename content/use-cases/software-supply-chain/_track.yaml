@@ -54,19 +54,19 @@ story:
     license. From there, you can adopt optional add-ons independently: Red Hat
     Trusted Artifact Signer for keyless signing, Red Hat Conforma for promotion
     gates, Red Hat Dependency Analytics (RHDA) and Red Hat Trusted Libraries
-    (curated Python 3.12.x manylinux wheels) for vetted dependencies, Red Hat Trusted Profile Analyzer
-    (RHTPA) for SBOM and VEX tracking, Red Hat Hardened Images for ultra-lean
+    for curated, source-built dependencies, Red Hat Trusted Profile Analyzer
+    (RHTPA) for Software Bill of Materials (SBOM) and exploitability (VEX) tracking, Red Hat Hardened Images for ultra-lean
     bases (subject to catalog coverage), Red Hat Lightwell for pinned library
-    backports (paired with Lightwell Renovate presets for schedule-based
-    automated dependency PRs), Red Hat Advanced Developer Suite — Software Supply
+    backports (paired with Lightwell Renovate presets for automated
+    dependency pull requests), Red Hat Advanced Developer Suite — Software Supply
     Chain (RHADS-SSC — check linked feature cards below for air-gap, FIPS, and
-    CPU architecture limits) for SLSA Build L3 Tekton / L2 external-CI pipelines,
+    CPU architecture limits) for Supply-chain Levels for Software Artifacts (SLSA) Build L3 Tekton / L2 external-CI pipelines,
     and Red Hat Developer Hub for golden templates.
 discovery:
   - ask: Today, what physically stops someone from deploying an unsigned container
       image pulled straight from a random public internet registry?
     listen_for: Honor system, "we trust developers", no admission signature checks
-      or allowedRegistries
+      or registry allow-lists
     leads_to:
       - software-supply-chain/block-unsigned-images
       - software-supply-chain/restrict-image-registries
@@ -108,8 +108,8 @@ objections:
       - devsecops-engineer
     reply: Scanning checks what was in the image during the build; cryptographic
       signing (optional Red Hat Trusted Artifact Signer) and built-in OpenShift
-      ClusterImagePolicy prove nobody swapped or tampered with the image between
-      CI and production.
+      admission image signature policies prove nobody swapped or tampered with
+      the image between CI and production.
   - they_say: We cannot upgrade legacy Java and Python dependencies without breaking
       certified production apps.
     audiences:
@@ -119,11 +119,11 @@ objections:
       signed, backported security patches for curated, eligible Java (Maven) and
       Python (PyPI) libraries at your pinned versions with CycloneDX SBOMs and
       VEX advisories, so you close CVEs without breaking APIs.
-  - they_say: Can Red Hat replace our Git secret scanner or source code SAST/DAST tools?
+  - they_say: Can Red Hat replace our Git secret scanner or source code Static/Dynamic Application Security Testing (SAST/DAST) tools?
     audiences:
       - ciso
       - devsecops-engineer
-    reply: Honestly, no — keep your dedicated SAST/DAST and Git secret-scanning
+    reply: Honestly, no — keep your dedicated Static and Dynamic Application Security Testing (SAST/DAST) and Git secret-scanning
       tools. Built-in OpenShift secures Red Hat Universal Base Image (UBI) bases and cluster admission,
       while modular optional add-ons cover curated pinned open-source libraries
       via Red Hat Lightwell, build provenance and release gates via Red Hat

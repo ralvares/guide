@@ -5,7 +5,7 @@ answer: >-
   assigning a random non-root UID, dropping Linux capabilities, and blocking host mounts unless an explicit,
   auditable SCC exception is granted — while built-in Pod Security Admission automatically sets warn/audit
   labels (check the linked feature cards below for current default SCC variants and Pod Security Admission
-  enforcement maturity; SCCs provide the GA enforcement layer).
+  enforcement maturity; SCCs provide the built-in enforcement layer).
 capabilities:
   - workload-privilege-guardrails
 intent: how-it-works
@@ -18,6 +18,10 @@ say_it_like_this: When a vendor image fails because it wants root, OpenShift is 
 variants:
   - non root containers scc openshift
   - why vendor image fails on openshift
+  - How does OpenShift secure containers?
+  - How to secure containers on OpenShift?
+  - pod security context constraints scc
+  - security context
 difficulty: basic
 demo: scc-non-root
 owner: ralvares

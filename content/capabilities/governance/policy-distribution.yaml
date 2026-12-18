@@ -15,7 +15,7 @@ hubs:
       aggregation, and cloud-account CSPM outside Kubernetes.
 outcomes:
   risk: Prevents clusters across clouds, datacenters and edge sites from drifting out of security baseline.
-  metric: Percentage of managed clusters compliant with central PolicySets.
+  metric: Percentage of managed clusters compliant with central fleet security policy bundles.
   effort: Define once on Red Hat Advanced Cluster Management (RHACM) hub; roll out safely from inform to enforce.
   money: Scales security operations to dozens or hundreds of clusters without linear headcount growth.
 gaps:

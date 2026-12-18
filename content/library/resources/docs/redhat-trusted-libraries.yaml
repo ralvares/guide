@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../../schemas/resource.schema.json
-title: Red Hat Trusted Libraries 1.0 Documentation
+title: Red Hat Trusted Libraries Documentation
 url: https://docs.redhat.com/en/documentation/red_hat_trusted_libraries/
 read_this_if: >-
-  You want curated, built-from-source enterprise Python 3.12.x manylinux wheels (GA 1.0, served directly via
+  You want curated, built-from-source enterprise Python 3.12.x manylinux wheels (served directly via
   pip at https://packages.redhat.com/trusted-libraries/python/ without service account credentials) rebuilt by
   Red Hat from verified upstream source code.
 topics:

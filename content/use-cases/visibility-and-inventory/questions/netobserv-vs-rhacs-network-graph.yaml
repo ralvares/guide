@@ -2,10 +2,10 @@
 text: When should we use included Network Observability versus optional Red Hat Advanced Cluster Security (RHACS) Network Graph?
 answer: >-
   They answer different questions cleanly without conflict. The **opt-in included Network Observability Operator
-  (NetObserv)** (no extra SKU once installed and configured via `FlowCollector`) captures deep eBPF L3/L4 packet
-  flows across pods, VMs, and nodes, with opt-in `DNSTracking`, `PacketDrop`, and `IPSec` telemetry (when
-  cluster IPsec is enabled; check the linked feature card below for policy-event tracking maturity) for network
-  troubleshooting and flow auditing. Optional **Red Hat Advanced Cluster Security (RHACS) Network Graph** adds a security-centric
+  (NetObserv)** (no extra SKU once installed and configured) captures deep kernel-level (eBPF) Layer 3/Layer 4 packet
+  flows across pods, VMs, and nodes, with opt-in DNS tracking, packet-drop, and IPsec flow telemetry (when
+  cluster IPsec is enabled; check the linked feature card below for exact feature toggles and policy-event
+  tracking maturity) for network troubleshooting and flow auditing. Optional **Red Hat Advanced Cluster Security (RHACS) Network Graph** adds a security-centric
   service map across clusters that compares live deployment-to-deployment connections directly against allowed
   Kubernetes `NetworkPolicies` and highlights unexpected exposure (see the Segmentation & Isolation track for
   generating and enforcing policies).

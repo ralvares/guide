@@ -15,8 +15,8 @@ hubs:
       isolation, and external perimeter firewall/SWG L7/URL inspection.
 outcomes:
   risk: Blocks data exfiltration and command-and-control callbacks to unauthorized external hosts.
-  metric: Percentage of namespaces with enforced egress policies and mapped EgressIPs.
-  effort: Declarative EgressFirewall, ANP egress and EgressIP objects.
+  metric: Percentage of namespaces with enforced egress policies and mapped static outbound IPs.
+  effort: Declarative OpenShift outbound firewall rules, cluster-wide egress guardrails, and static outbound IPs.
   money: Integrates cleanly with existing enterprise perimeter firewalls.
 gaps:
   - perimeter-waf-ids

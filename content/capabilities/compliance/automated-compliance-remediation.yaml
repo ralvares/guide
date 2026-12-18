@@ -23,7 +23,7 @@ gaps:
 outcomes:
   risk: Closes benchmark configuration drift consistently across nodes.
   metric: Time from benchmark failure detection to verified remediation.
-  effort: Automated MachineConfig rollouts coordinated with maintenance windows.
+  effort: Automated, rolling host configuration updates coordinated with scheduled maintenance windows.
   money: Eliminates manual SSH host hardening.
 labs:
   - compliance-operator-tailoring-profile

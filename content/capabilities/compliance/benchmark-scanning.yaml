@@ -15,7 +15,7 @@ hubs:
 outcomes:
   risk: Replaces error-prone manual hardening checklists with repeatable automated benchmark scans.
   metric: Percentage of cluster platform and node controls verified automatically.
-  effort: Declarative ScanSettingBinding scheduled across clusters.
+  effort: Declarative compliance scan schedules applied consistently across clusters via the included OpenShift Compliance Operator.
   money: Cuts audit readiness preparation time across multiple frameworks.
 gaps:
   - grc-audit-certification

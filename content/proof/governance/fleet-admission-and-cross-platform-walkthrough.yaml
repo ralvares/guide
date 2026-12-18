@@ -13,7 +13,7 @@ minutes: 5
 environment:
   needs: >-
     Red Hat Advanced Cluster Management (RHACM) hub managing multiple OpenShift or external Kubernetes clusters (such as EKS, AKS, or GKE), with native
-    ValidatingAdmissionPolicy (CEL) or optional Gatekeeper policies and Red Hat Advanced Cluster Security (RHACS) Central connected across the fleet.
+    ValidatingAdmissionPolicy (CEL) (or optional Gatekeeper policies), and Red Hat Advanced Cluster Security (RHACS) Central connected across the fleet.
 steps:
   - say: >-
       Start with built-in Kubernetes ValidatingAdmissionPolicy (CEL) for fast in-process admission rules, and inspect

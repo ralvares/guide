@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do we stop an AI agent or RAG pipeline from accessing data or APIs it should not touch?
 answer: >-
-  Never give AI agents blanket admin keys. Start with built-in OpenShift non-root `restricted-v2` SCCs,
+  Never give AI agents blanket admin keys. Start with built-in OpenShift restricted non-root SCCs,
   opt-in default-deny `NetworkPolicy` / `AdminNetworkPolicy` rules (for cluster-internal services) paired with
   `EgressFirewall` rules (for external/corporate-network endpoints) so agents cannot bypass the gateway to call
   backend APIs directly, and short-lived Bound ServiceAccount Tokens (no extra SKU), then layer OpenShift's
@@ -19,11 +19,11 @@ capabilities:
   - mcp-gateway-security
 intent: how-to-roll-out
 why_they_ask: >-
-  Agentic AI workflows with MCP tools can execute real actions across enterprise APIs if permissions are too
+  Agentic AI workflows with Model Context Protocol (MCP) tools can execute real actions across enterprise APIs if permissions are too
   broad.
 say_it_like_this: >-
   Treat every AI agent like a junior contractor: give it a short-lived identity with
-  strict API and tool limits, enforce document permissions in your RAG app, and require
+  strict API and tool limits, enforce document permissions in your Retrieval-Augmented Generation (RAG) app, and require
   human approval for risky actions.
 variants:
   - agentic AI security least privilege

@@ -30,22 +30,39 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { BackNavBar } from '../components/BackNavBar';
 import { MarkdownText } from '../components/MarkdownText';
+import { MaturityLabel } from '../components/MaturityLabel';
 import { ProductBreakdown, type ModularFeature } from '../components/ProductBreakdown';
 import { SolutionLayersCard, type SolutionLayers } from '../components/SolutionLayersCard';
 import { useApp } from '../lib/context';
 import { loadTrackPage } from '../lib/data';
 import {
+  computeExcludedProductSet,
   filterDemosForAudiences,
   filterLabsForAudiences,
   filterQuestionsForSegment,
   filterRegulations,
+  formatVersionLabel,
+  isAddonTier,
+  isDemoAllowedForStack,
   isEffectiveSegment,
+  isLabAllowedForStack,
+  type StackProductMeta,
 } from '../lib/resolution';
 import { strings } from '../strings';
 import type { BuiltTrackPage } from '../types/generated';
 
 export function PrepBuilderPage() {
-  const { catalog, filters, setSegment, setAudiences, toggleAudience, buildHref } = useApp();
+  const {
+    catalog,
+    filters,
+    setSegment,
+    setAudiences,
+    toggleAudience,
+    setStackAll,
+    setStackIncludedOnly,
+    toggleExcludedProduct: toggleCtxExcludedProduct,
+    buildHref,
+  } = useApp();
   const [selectedTracks, setSelectedTracks] = useState<string[]>([]);
   const [loadedTracks, setLoadedTracks] = useState<BuiltTrackPage[]>([]);
   const [loading, setLoading] = useState(false);
@@ -53,7 +70,6 @@ export function PrepBuilderPage() {
   const [copied, setCopied] = useState(false);
   const [setupExpanded, setSetupExpanded] = useState(true);
   const [showStackFilter, setShowStackFilter] = useState(false);
-  const [excludedProducts, setExcludedProducts] = useState<Set<string>>(() => new Set());
 
   const toggleTrack = (id: string) => {
     setSelectedTracks((prev) => {
@@ -95,10 +111,14 @@ export function PrepBuilderPage() {
     () => new Map((catalog?.audiences ?? []).map((a) => [a.id, a])),
     [catalog],
   );
+  const maturityMap = useMemo(
+    () => new Map((catalog?.vocab.maturity ?? []).map((m) => [m.key, m])),
+    [catalog],
+  );
 
   // Unique products across selected tracks for live Customer Stack filtering
   const stackProducts = useMemo(() => {
-    const map = new Map<string, { id: string; short: string; name: string; tier: string }>();
+    const map = new Map<string, StackProductMeta>();
     for (const tr of loadedTracks) {
       for (const q of tr.questions) {
         for (const f of q.features) {
@@ -108,6 +128,7 @@ export function PrepBuilderPage() {
               short: f.product_short,
               name: f.product_name,
               tier: f.product_tier ?? 'add-on-product',
+              docs: f.docs_url,
             });
           }
         }
@@ -117,14 +138,21 @@ export function PrepBuilderPage() {
     return [...map.values()].sort((a, b) => (rank[a.tier] ?? 9) - (rank[b.tier] ?? 9) || a.short.localeCompare(b.short));
   }, [loadedTracks]);
 
-  const effectiveExcludedProducts = useMemo(() => {
-    const activeIds = new Set(stackProducts.map((p) => p.id));
-    const next = new Set<string>();
-    for (const id of excludedProducts) {
-      if (activeIds.has(id)) next.add(id);
-    }
-    return next;
-  }, [excludedProducts, stackProducts]);
+  const effectiveExcludedProducts = useMemo(
+    () => computeExcludedProductSet(stackProducts, filters.stackMode, filters.excludedProducts),
+    [stackProducts, filters.stackMode, filters.excludedProducts],
+  );
+  const stackProductById = useMemo(
+    () => new Map(stackProducts.map((p) => [p.id, p])),
+    [stackProducts],
+  );
+  const isIncludedOnlyActive =
+    (filters.stackMode === 'included-only' &&
+      stackProducts.filter((p) => !isAddonTier(p.tier)).every((p) => !effectiveExcludedProducts.has(p.id))) ||
+    (effectiveExcludedProducts.size > 0 &&
+      stackProducts.some((p) => isAddonTier(p.tier)) &&
+      stackProducts.filter((p) => isAddonTier(p.tier)).every((p) => effectiveExcludedProducts.has(p.id)) &&
+      stackProducts.filter((p) => !isAddonTier(p.tier)).every((p) => !effectiveExcludedProducts.has(p.id)));
 
   if (!catalog) return null;
 
@@ -141,20 +169,36 @@ export function PrepBuilderPage() {
   };
 
   const toggleExcludedProduct = (prodId: string) => {
-    setExcludedProducts((prev) => {
-      const next = new Set(prev);
-      if (next.has(prodId)) next.delete(prodId);
-      else next.add(prodId);
-      return next;
-    });
+    toggleCtxExcludedProduct(prodId, stackProducts);
   };
 
   // Helper to synthesize rich per-track battlecard data directly from single-source-of-truth BuiltTrackPage
   const buildTrackBrief = (t: BuiltTrackPage) => {
     const questions = filterQuestionsForSegment(t.questions, effSeg);
-    const regulations = filterRegulations(t.regulations, effSeg, '');
+    const activeQuestions = questions.filter(
+      (q) => q.features.length === 0 || q.features.some((f) => !effectiveExcludedProducts.has(f.product)),
+    );
+    const regulations = filterRegulations(t.regulations, effSeg, filters.region);
 
-    // Synthesize 4-layer solution breakdown
+    const capProductsMap = new Map<string, string[]>();
+    const labProductsMap = new Map<string, string[]>();
+    for (const q of questions) {
+      for (const cd of q.capability_details) {
+        const cProds = [...new Set((cd.features ?? []).map((fid) => fid.split('/')[0]))];
+        capProductsMap.set(cd.id, cProds);
+        for (const lk of cd.labs ?? []) {
+          const prev = labProductsMap.get(lk) ?? [];
+          labProductsMap.set(lk, [...new Set([...prev, ...cProds])]);
+        }
+      }
+    }
+    const capHasActiveAddon = (capId: string) => {
+      const prods = capProductsMap.get(capId) ?? [];
+      const addons = prods.filter((pid) => isAddonTier(stackProductById.get(pid)?.tier));
+      return addons.length > 0 && addons.some((pid) => !effectiveExcludedProducts.has(pid));
+    };
+
+    // Synthesize 4-layer solution breakdown strictly from stack-active questions
     const layers: SolutionLayers = {};
     const collectors: Record<keyof SolutionLayers, Set<string>> = {
       process: new Set(),
@@ -171,20 +215,29 @@ export function PrepBuilderPage() {
     const gapMap = new Map<string, BuiltTrackPage['gaps'][number]>();
 
     for (const g of t.gaps) gapMap.set(g.id, g);
-    for (const l of t.labs) labMap.set(l.key, l);
+    for (const l of t.labs) {
+      if (isLabAllowedForStack(l, labProductsMap, effectiveExcludedProducts, stackProducts)) {
+        labMap.set(l.key, l);
+      }
+    }
 
-    for (const q of questions) {
+    for (const q of activeQuestions) {
       for (const g of q.gaps) gapMap.set(g.id, g);
       for (const c of q.controls) controlMap.set(c.id, c);
-      for (const f of q.features) featMap.set(f.id, f);
+      for (const f of q.features) {
+        if (!effectiveExcludedProducts.has(f.product)) featMap.set(f.id, f);
+      }
       for (const d of filterDemosForAudiences(q.demos, filters.audiences, audienceMap)) {
-        demoMap.set(d.id, d);
+        if (isDemoAllowedForStack(d, capProductsMap, effectiveExcludedProducts, stackProducts)) {
+          demoMap.set(d.id, d);
+        }
       }
       for (const cap of q.capability_details) {
         capMap.set(cap.id, cap);
         const sl = (cap as { solution_layers?: SolutionLayers }).solution_layers;
         if (!sl) continue;
         for (const k of ['process', 'architecture', 'platform', 'products', 'partners'] as const) {
+          if (k === 'products' && !capHasActiveAddon(cap.id)) continue;
           if (sl[k] && collectors[k].size < 2) collectors[k].add(sl[k]!);
         }
       }
@@ -209,11 +262,16 @@ export function PrepBuilderPage() {
       return am - bm;
     });
 
+    const allFeatures = [...featMap.values()];
+    const nonGaFeatures = allFeatures.filter((f) => f.maturity !== 'ga');
+
     return {
       questions,
+      activeQuestions,
       regulations,
       layers,
-      features: [...featMap.values()],
+      features: allFeatures,
+      nonGaFeatures,
       demos: [...demoMap.values()],
       labs: filterLabsForAudiences([...labMap.values()], filters.audiences),
       controls: [...controlMap.values()],
@@ -227,9 +285,15 @@ export function PrepBuilderPage() {
 
   const buildMarkdown = () => {
     const audNames = filters.audiences.map((id) => audienceMap.get(id)?.name ?? id);
+    const excludedNames = stackProducts.filter((p) => effectiveExcludedProducts.has(p.id)).map((p) => p.name);
     const lines: string[] = [
       `# ${strings.prepBuilder.heading}${segObj ? ` — ${segObj.name}` : ''}`,
       ...(audNames.length > 0 ? [`**In the room:** ${audNames.join(', ')}`] : []),
+      ...(isIncludedOnlyActive
+        ? [`**${strings.trackPage.customerStack.label}:** ${strings.trackPage.customerStack.includedOnly}`]
+        : excludedNames.length > 0
+          ? [`**${strings.trackPage.customerStack.label} (excluded):** ${excludedNames.join(', ')}`]
+          : []),
       '',
     ];
     for (const t of loadedTracks) {
@@ -257,6 +321,13 @@ export function PrepBuilderPage() {
         if (b.layers.partners) lines.push(`- **Partners:** ${b.layers.partners}`);
         lines.push('');
       }
+      if (b.hasExecOrMgr && b.outcomes.length > 0) {
+        lines.push('### Executive Outcomes & Business Framing');
+        for (const o of b.outcomes) {
+          lines.push(`- **${o.capName}:** ${o.risk} — _Metric:_ ${o.metric} — _Effort:_ ${o.effort} — _Value:_ ${o.money}`);
+        }
+        lines.push('');
+      }
       if (t.discovery?.length) {
         lines.push('### Discovery Questions');
         for (const d of t.discovery) lines.push(`- **Ask:** ${d.ask} _(Listen for: ${d.listen_for})_`);
@@ -275,6 +346,14 @@ export function PrepBuilderPage() {
         for (const q of activeQuestions) {
           lines.push(`- **${q.text}**`);
           if (q.say_it_like_this) lines.push(`  - *Say it like this:* ${q.say_it_like_this}`);
+          if (effSeg && q.segment_notes?.[effSeg]) {
+            lines.push(`  - *${segObj?.name ?? effSeg} note:* ${q.segment_notes[effSeg]}`);
+          }
+          for (const aid of filters.audiences) {
+            if (q.audiences?.[aid]) {
+              lines.push(`  - *${audienceMap.get(aid)?.name ?? aid}:* ${q.audiences[aid]}`);
+            }
+          }
           lines.push(`  - ${q.answer}`);
         }
         lines.push('');
@@ -282,15 +361,21 @@ export function PrepBuilderPage() {
       if (b.demos.length || b.labs.length) {
         lines.push('### What to Show & Prove');
         for (const d of b.demos) lines.push(`- **Demo:** ${d.title}${d.minutes ? ` (${d.minutes} min)` : ''} — ${d.proof}`);
-        for (const l of b.labs) lines.push(`- **Hands-on Lab:** ${l.title} (${l.level})`);
+        for (const l of b.labs) lines.push(`- **Hands-on Lab:** ${l.title} (${strings.enums.level[l.level]})`);
         lines.push('');
       }
       if (b.regulations.length) {
         lines.push(`### Applicable Regulations`, b.regulations.map((r) => `${r.region.toUpperCase()} · ${r.aliases?.[0] ?? r.name}`).join(', '), '');
       }
-      if (b.gaps.length) {
+      if (b.gaps.length || b.nonGaFeatures.length) {
         lines.push('### Honest Boundaries');
         for (const g of b.gaps) lines.push(`- **${g.name}:** ${g.statement}${g.mitigation ? ` (${g.mitigation})` : ''}`);
+        for (const f of b.nonGaFeatures) {
+          const m = maturityMap.get(f.maturity);
+          const sinceTxt = f.since ? ` (Since ${formatVersionLabel(f.since)})` : '';
+          const supportTxt = f.support ? ` — Verified scope & limits: ${f.support}` : '';
+          lines.push(`- **${f.product_name} — ${f.name}${sinceTxt}** (${m?.label ?? f.maturity}): ${m?.guidance ?? ''}${supportTxt}`);
+        }
         lines.push('');
       }
     }
@@ -587,35 +672,17 @@ export function PrepBuilderPage() {
                               <Button
                                 size="sm"
                                 variant={effectiveExcludedProducts.size === 0 ? 'primary' : 'secondary'}
-                                onClick={() => setExcludedProducts(new Set())}
+                                onClick={setStackAll}
                               >
                                 {strings.trackPage.customerStack.allStack}
                               </Button>
                             </FlexItem>
-                            {stackProducts.some((p) => p.tier === 'add-on-product') && (
+                            {stackProducts.some((p) => isAddonTier(p.tier)) && (
                               <FlexItem>
                                 <Button
                                   size="sm"
-                                  variant={
-                                    effectiveExcludedProducts.size > 0 &&
-                                    stackProducts
-                                      .filter((p) => p.tier === 'add-on-product' || p.tier === 'partner-ecosystem')
-                                      .every((p) => effectiveExcludedProducts.has(p.id)) &&
-                                    stackProducts
-                                      .filter((p) => p.tier === 'core-platform' || p.tier === 'included-operator')
-                                      .every((p) => !effectiveExcludedProducts.has(p.id))
-                                      ? 'primary'
-                                      : 'secondary'
-                                  }
-                                  onClick={() =>
-                                    setExcludedProducts(
-                                      new Set(
-                                        stackProducts
-                                          .filter((p) => p.tier === 'add-on-product' || p.tier === 'partner-ecosystem')
-                                          .map((p) => p.id),
-                                      ),
-                                    )
-                                  }
+                                  variant={isIncludedOnlyActive ? 'primary' : 'secondary'}
+                                  onClick={setStackIncludedOnly}
                                 >
                                   {strings.trackPage.customerStack.includedOnly}
                                 </Button>
@@ -847,18 +914,28 @@ export function PrepBuilderPage() {
 
                         {/* 7. Customer Q&A Cheat Sheet — Why first, flattened, no redundant feature dump */}
                         {(() => {
-                          const activeQuestions = brief.questions.filter(
-                            (q) => q.features.length === 0 || q.features.some((f) => !effectiveExcludedProducts.has(f.product)),
-                          );
+                          const activeQuestions = brief.activeQuestions;
                           return (
                             <StackItem>
                               <Title headingLevel="h3" size="lg" style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
                                 {strings.prepSheet.questionsHeading} ({activeQuestions.length}
                                 {activeQuestions.length !== brief.questions.length ? ` / ${brief.questions.length}` : ''})
                               </Title>
+                              {activeQuestions.length === 0 ? (
+                                <Alert
+                                  component="div"
+                                  isInline
+                                  variant="info"
+                                  title={strings.trackPage.allQuestionsExcludedStack}
+                                >
+                                  <Button variant="link" isInline onClick={setStackAll}>
+                                    {strings.trackPage.customerStack.allStack}
+                                  </Button>
+                                </Alert>
+                              ) : (
                               <div className="spk-flat-list">
                                 {activeQuestions.map((q) => {
-                                  const audOverride = filters.audiences.find((aid) => q.audiences?.[aid]);
+                                  const audOverrides = filters.audiences.filter((aid) => Boolean(q.audiences?.[aid]));
                                   return (
                                     <div key={q.id} className="spk-flat-item">
                                       <Stack hasGutter>
@@ -876,6 +953,13 @@ export function PrepBuilderPage() {
                                             </p>
                                           </StackItem>
                                         )}
+                                        {effSeg && q.segment_notes?.[effSeg] && (
+                                          <StackItem>
+                                            <div className="spk-callout spk-prose">
+                                              <strong>{segObj?.name ?? effSeg} note:</strong> {q.segment_notes[effSeg]}
+                                            </div>
+                                          </StackItem>
+                                        )}
                                         {q.say_it_like_this && (
                                           <StackItem>
                                             <div className="spk-callout spk-prose">
@@ -883,14 +967,14 @@ export function PrepBuilderPage() {
                                             </div>
                                           </StackItem>
                                         )}
-                                        {audOverride && q.audiences?.[audOverride] && (
-                                          <StackItem>
+                                        {audOverrides.map((aid) => (
+                                          <StackItem key={aid}>
                                             <div className="spk-audience-panel spk-prose">
-                                              <strong>{audienceMap.get(audOverride)?.name ?? audOverride}:</strong>{' '}
-                                              <MarkdownText text={q.audiences[audOverride]} highlightGlossary={false} />
+                                              <strong>{audienceMap.get(aid)?.name ?? aid}:</strong>{' '}
+                                              <MarkdownText text={q.audiences![aid]} highlightGlossary={false} />
                                             </div>
                                           </StackItem>
-                                        )}
+                                        ))}
                                         {q.features.length > 0 && (
                                           <StackItem>
                                             <ProductBreakdown
@@ -905,6 +989,7 @@ export function PrepBuilderPage() {
                                   );
                                 })}
                               </div>
+                              )}
                             </StackItem>
                           );
                         })()}
@@ -961,7 +1046,7 @@ export function PrepBuilderPage() {
                         )}
 
                         {/* 11. Honest Boundaries & Gaps */}
-                        {brief.gaps.length > 0 && (
+                        {(brief.gaps.length > 0 || brief.nonGaFeatures.length > 0) && (
                           <StackItem>
                             <Alert component="div" isInline variant="warning" title={strings.prepSheet.sayItHonestlyHeading}>
                               <List>
@@ -971,6 +1056,33 @@ export function PrepBuilderPage() {
                                     {g.mitigation && <span> ({g.mitigation})</span>}
                                   </ListItem>
                                 ))}
+                                {brief.nonGaFeatures.map((f) => {
+                                  const m = maturityMap.get(f.maturity);
+                                  return (
+                                    <ListItem key={f.id}>
+                                      <strong>
+                                        {f.product_name} — {f.name}
+                                      </strong>
+                                      {f.since && (
+                                        <span style={{ color: 'var(--pf-t--global--text--color--subtle)', marginInlineStart: '6px', fontSize: 'var(--pf-t--global--font--size--sm)' }}>
+                                          (Since {formatVersionLabel(f.since)})
+                                        </span>
+                                      )}{' '}
+                                      <MaturityLabel maturityKey={f.maturity} support={f.support} /> {m?.guidance}
+                                      {f.support && (
+                                        <div
+                                          style={{
+                                            marginTop: '3px',
+                                            fontSize: 'var(--pf-t--global--font--size--sm)',
+                                            color: 'var(--pf-t--global--text--color--subtle)',
+                                          }}
+                                        >
+                                          <strong>Verified scope &amp; limits:</strong> {f.support}
+                                        </div>
+                                      )}
+                                    </ListItem>
+                                  );
+                                })}
                               </List>
                             </Alert>
                           </StackItem>

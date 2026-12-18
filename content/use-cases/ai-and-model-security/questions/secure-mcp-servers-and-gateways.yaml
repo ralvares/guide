@@ -2,7 +2,7 @@
 text: How do we secure Model Context Protocol (MCP) servers and prevent unauthorized AI tool access?
 answer: >-
   Treat MCP servers as critical production APIs, never open localhost scripts: start by containerizing every
-  MCP server on OpenShift with built-in default non-root `restricted-v2` SCCs alongside explicitly configured
+  MCP server on OpenShift with built-in default restricted non-root SCCs alongside explicitly configured
   read-only root filesystems, default-deny pod NetworkPolicies, and opt-in `EgressFirewall` rules (no extra
   SKU). Address the NeighborJack
   (`0.0.0.0` binding) lateral-exposure risk directly: bind local or sidecar MCP servers strictly to `127.0.0.1`
@@ -15,11 +15,11 @@ capabilities:
   - mcp-gateway-security
 intent: how-it-works
 why_they_ask: >-
-  Teams are rapidly connecting LLMs to internal databases and APIs through MCP servers that often ship without
+  Teams are rapidly connecting Large Language Models (LLMs) to internal databases and APIs through Model Context Protocol (MCP) servers that often ship without
   built-in authentication or least-privilege guardrails. Security leads want to stop shadow or exposed MCP
   endpoints from becoming unauthenticated backdoors into enterprise data.
 say_it_like_this: >-
-  Treat MCP servers like production APIs, not open local scripts: run them in locked-down
+  Treat Model Context Protocol (MCP) tool servers like production APIs, not open local scripts: run them in locked-down
   non-root containers behind default-deny networking, and put a central gateway in front
   to check identity, tool scope, and audit logs.
 variants:

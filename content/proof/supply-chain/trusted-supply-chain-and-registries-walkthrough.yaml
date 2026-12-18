@@ -15,7 +15,7 @@ audiences:
 minutes: 5
 environment:
   needs: >-
-    OpenShift 4.x or 5.0 cluster with cluster-admin read access, plus optional Red Hat Developer Hub (RHDH),
+    OpenShift 4.x or 5.0 cluster with cluster-admin read access, plus Red Hat Developer Hub (RHDH),
     Red Hat Advanced Developer Suite (RHADS-SSC) 1.9 (with Conforma 0.7 - note RHADS-SSC 1.9 does not support air-gapped, FIPS,
     IBM Power, IBM Z, or ARM64 clusters), and Red Hat Trusted Profile Analyzer (RHTPA) 3.2 / Red Hat Dependency Analytics (RHDA) / Red Hat Trusted Libraries 1.0 / Lightwell for full software supply
     chain inspection.

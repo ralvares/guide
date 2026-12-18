@@ -204,21 +204,37 @@ async function runPageChecks() {
     await cleanCtx.close();
     console.log('PASS interactive Red Hat logo + 4-tab track + CISO toggle + flashcards flip + frameworks overlap check.');
 
-    // 3. Print media check on prep sheet (masthead hidden)
+    // 3. Print media check on prep sheet (masthead hidden & multi-page content not clipped to 1 viewport)
     await page.goto(`${url}/#/prep/vulnerability-management?segment=fsi&aud=ciso`, { waitUntil: 'networkidle' });
     await page.emulateMedia({ media: 'print' });
-    const mastheadHidden = await page.evaluate(() => {
+    const printMetrics = await page.evaluate(() => {
       const m = document.querySelector('.pf-v6-c-masthead');
-      return m ? window.getComputedStyle(m).display === 'none' : true;
+      const main = document.querySelector('.pf-v6-c-page__main');
+      const pageEl = document.querySelector('.pf-v6-c-page');
+      return {
+        mastheadHidden: m ? window.getComputedStyle(m).display === 'none' : true,
+        mainOverflow: main ? window.getComputedStyle(main).overflowY : 'visible',
+        pageHeight: pageEl ? pageEl.getBoundingClientRect().height : 0,
+      };
     });
-    if (!mastheadHidden) throw new Error('Masthead was not hidden in print media on prep sheet');
+    if (!printMetrics.mastheadHidden) throw new Error('Masthead was not hidden in print media on prep sheet');
+    if (printMetrics.mainOverflow !== 'visible' || printMetrics.pageHeight < 1200) {
+      throw new Error(`Prep sheet clipped in print media: overflowY=${printMetrics.mainOverflow}, pageHeight=${printMetrics.pageHeight}`);
+    }
     await page.emulateMedia({ media: 'screen' });
-    console.log('PASS prep sheet print stylesheet hides masthead.');
+    console.log('PASS prep sheet print stylesheet hides masthead and renders full multi-page height.');
 
-    // 4. Mobile 375px responsiveness check (no crash, renders cleanly)
+    // 4. Mobile 375px responsiveness & zero horizontal overflow check
     await page.setViewportSize({ width: 375, height: 812 });
-    await visitAndAssert(page, `${url}/#/track/vulnerability-management?segment=fsi`, 'Vulnerability Management');
-    console.log('PASS 375px mobile viewport check.');
+    await visitAndAssert(page, `${url}/#/track/vulnerability-management?segment=fsi&q=what-to-fix-first`, 'Vulnerability Management');
+    const mobileOverflow = await page.evaluate(() => {
+      const main = document.querySelector('.pf-v6-c-page__main');
+      return main ? main.scrollWidth - main.clientWidth : 0;
+    });
+    if (mobileOverflow > 2) {
+      throw new Error(`Mobile 375px horizontal overflow detected: +${mobileOverflow}px`);
+    }
+    console.log('PASS 375px mobile viewport check (0 horizontal overflow).');
 
     // 5. Offline portable zip test (unzip to temp folder and open directly via file://)
     const zipPath = path.join(DIST_DIR, 'offline', 'security-kit-offline.zip');

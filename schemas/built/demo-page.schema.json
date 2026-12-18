@@ -209,6 +209,9 @@
             "ready",
             "wip"
           ]
+        },
+        "summary": {
+          "type": "string"
         }
       }
     },

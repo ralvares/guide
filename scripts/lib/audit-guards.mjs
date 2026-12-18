@@ -46,10 +46,10 @@ export const FORBIDDEN_CONTENT_PHRASES = [
   { id: 'no_internal_docs_cache_leak', re: /\bNOT_IN_CACHED_DOCS\b|\.docs-cache\b/i, msg: 'Never leak internal audit sentinels (NOT_IN_CACHED_DOCS) or local cache paths (.docs-cache) into customer-facing content' },
   { id: 'no_unverified_rhacs_rhel_only_vm', re: /\bnon-RHEL\s+(?:guest\s+)?VMs\b/i, msg: 'RHACS 5.0 VM vulnerability management docs specify an in-guest VM agent and guest OS filtering (do not assert an unverified RHEL-only exclusion)' },
   { id: 'no_unverified_keycloak_oke_matrix', re: /excluded from OpenShift Kubernetes Engine/i, msg: 'Keycloak entitlement matrix (Application Foundations / Runtimes / OKE exclusion) is not verified in cached docs; refer readers to verify subscription entitlement scope' },
-  { id: 'no_csi_tmpfs_memory', re: /\b(?:into pod memory|into container memory|vault-to-pod tmpfs|in-memory pod volumes|in-memory CSI volume|ephemeral memory mounts|mounted ephemerally in memory)\b/i, msg: 'OpenShift 5.0 Secrets Store CSI docs describe "CSI inline ephemeral volumes" (which do not persist after pod termination), not tmpfs/pod memory' },
+  { id: 'no_csi_tmpfs_memory', re: /\b(?:into pod memory|into container memory|vault-to-pod tmpfs|in-memory pod volumes|in-memory CSI volume|temporary in-memory volumes|ephemeral memory mounts|mounted ephemerally in memory)\b/i, msg: 'OpenShift 5.0 Secrets Store CSI docs describe "CSI inline ephemeral volumes" (which do not persist after pod termination), not tmpfs/pod memory' },
   { id: 'no_secrets_plugin_422', re: /external secrets management console plug-in[^\n.]{0,60}4\.22|4\.22[–-]5\.0[^\n.]{0,60}external secrets management console plug-in/i, msg: 'External Secrets Management Console Plug-in v0.1.0 Technology Preview is documented in OpenShift 5.0 only (not 4.22)' },
   { id: 'no_openshell_kernel_level', re: /OpenShell\s+kernel-level|kernel\/VM agent sandboxing|layered kernel- and VM-enforced sandboxes/i, msg: 'OpenShift AI 3.6 docs describe OpenShell as gateway-mediated agent sandboxing over Agent Sandbox / Kubernetes compute driver, not kernel-level sandboxing' },
-  { id: 'no_rhacs_sbom_generation', re: /RHACS\)?\s+generates?\s+container(?:\s+image)?\s+SBOMs|RHACS-generated\s+SBOMs/i, msg: 'Cached RHACS 5.0 docs verify Technology Preview SPDX 2.3 SBOM scanning via Scanner V4 APIs, not GA SBOM generation' },
+  { id: 'no_rhacs_sbom_generation', re: /RHACS\)?\s+generates?\s+container(?:\s+image)?\s+SBOMs|RHACS-generated\s+SBOMs|SBOMs?\s+generated(?:(?!\.\s+[A-Z])[^\n]){0,180}\bRHACS\b/i, msg: 'Cached RHACS 5.0 docs verify Technology Preview SPDX 2.3 SBOM scanning via Scanner V4 APIs, not GA SBOM generation' },
   { id: 'no_lightspeed_read_only_interactive', re: /remains read-only in interactive\s+mode/i, msg: 'OpenShift Lightspeed 2.0 Kubernetes MCP server supports both read and write operations gated by default UI HITL approval (toolsApprovalConfig.approvalType: tool_annotations)' },
   { id: 'no_lightwell_csaf', re: /Lightwell[^\n.]{0,120}\bCSAF\b/i, msg: 'Cached Red Hat Lightwell docs document CycloneDX SBOMs, SLSA L3, and VEX/OSV disclosures (not CSAF)' },
   { id: 'no_nemo_ga_since_3_4', re: /NeMo Guardrails[^\n.]{0,60}GA since 3\.4|GA since 3\.4[^\n.]{0,60}TrustyAI/i, msg: 'Cached OpenShift AI 3.5/3.6 docs do not verify "GA since 3.4" for NVIDIA NeMo Guardrails' },
@@ -62,6 +62,8 @@ export const FORBIDDEN_CONTENT_PHRASES = [
   { id: 'no_dora_art_12_5_backup_segregation', re: /DORA\s+Art\.\s*12\(5\)[^\n.]{0,80}(?:backup|segregated)/i, msg: 'DORA physically and logically segregated backup restoration systems are mandated in Art. 12(3) (Art. 12(5) covers CSD secondary processing sites)' },
   { id: 'no_cip_008_r4_1_1hour_timeline', re: /R4\.1\s+reporting[^\n.]{0,80}1\s+hour/i, msg: 'NERC CIP-008-6 1-hour / next-calendar-day initial reporting timelines are in Requirement R4.2 (R4.1 defines minimum report attributes)' },
   { id: 'no_rox_plaintext_hyphen_typo', re: /\bROX-PLAINTEXT_ENDPOINTS\b/, msg: 'RHACS Central environment variable uses underscore ROX_PLAINTEXT_ENDPOINTS (not hyphen ROX-PLAINTEXT_ENDPOINTS)' },
+  { id: 'no_fips_mode_setup_rhel10', re: /\bfips-mode-setup\b/, msg: 'fips-mode-setup was removed in RHEL 10 / RHCOS 10.2 (OpenShift 5.0 default); use update-crypto-policies --show and /proc/sys/crypto/fips_enabled' },
+  { id: 'no_cosign_v2_fulcio_rekor_env', re: /\b(?:COSIGN_FULCIO_URL|COSIGN_REKOR_URL)\b/, msg: 'RHTAS 1.5 uses Cosign v3 TUF signing_config (cosign initialize --mirror ... --root .../1.root.json --root-checksum ...) + COSIGN_OIDC_CLIENT_ID rather than legacy v2 COSIGN_FULCIO_URL / COSIGN_REKOR_URL' },
 ];
 
 export function lintShellCli(cmd) {
@@ -107,7 +109,7 @@ export const NARRATIVE_SPEC_DUPLICATION_RULES = [
   {
     id: 'rh_product_version_pin',
     re: /\b(?:OpenShift(?:\s+(?:Container Platform|AI|Sandboxed Containers|GitOps|Logging|Pipelines|Service Mesh|Lightspeed|Virtualization))?|OCP|RHOAI|RHACS|RHACM|Quay|OSC|Trustee|RHADS-SSC|Conforma|RHTPA|RHTAS|Keycloak|RHCS|Lightspeed|Connectivity Link|RHCL|OADP|Trusted Libraries|Agent Sandbox|Compliance Operator|Developer Hub|RHDH)\)?\s+(?:v?\d+\.\d+|4\.x)\b|\b(?:GA\s+)?since\s+(?:(?:OpenShift|OCP|RHACS|RHACM|Quay|OADP|RHOAI|OSC)\s+)?\d+\.\d+\b|\b(?:removed|deprecated|introduced|added)\s+in\s+(?:[A-Za-z]+\s+)?\d+\.\d+\b/gi,
-    msg: 'Do not hardcode Red Hat product version pins in durable narrative files (capabilities, tracks, non-whats-new Q&As, gaps, glossary); version specs live exclusively in content/portfolio/ and render live in the UI',
+    msg: 'Do not hardcode Red Hat product version pins in durable narrative files (capabilities, tracks, non-whats-new Q&As, gaps, glossary, durable topics, unversioned resources); version specs live exclusively in content/portfolio/ and render live in the UI',
   },
   {
     id: 'duplicated_preview_tag',

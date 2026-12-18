@@ -36,6 +36,6 @@ auditor_guidance:
   evidence_artifacts:
     - Signed annual CDE scope validation (Req. 12.5), external NSC/firewall ruleset reviews (Req. 1.2), and independent Req. 11.4.5 segmentation penetration test results.
     - Immutable WORM SIEM archive showing 12-month log retention (Req. 10.5), ClusterLogForwarder RBAC lockdown configs, chrony MachineConfig pointing to internal NTP servers (Req. 10.6), and weekly File Integrity Operator AIDE reports (Req. 11.5.2).
-    - Timestamped Compliance Operator ocp4-pci-dss-4-0 ARF bundles, quarterly PCI SSC ASV external scan reports (Req. 11.3.2), Req. 4.2.1.1 trusted certificate inventory, and signed 6-month RBAC/IdP recertification records (Req. 7.2.4).
+    - Timestamped Compliance Operator ARF bundles from both ocp4-pci-dss-4-0 and ocp4-pci-dss-node-4-0, quarterly PCI SSC ASV external scan reports (Req. 11.3.2), Req. 4.2.1.1 trusted certificate inventory, and signed 6-month RBAC/IdP recertification records (Req. 7.2.4).
 owner: ralvares
 status: draft

@@ -62,7 +62,7 @@ discovery:
     leads_to:
       - secrets-and-certificates/certificates-keep-expiring
   - ask: Do your teams already standardize on HashiCorp Vault, CyberArk Conjur, or a
-      cloud KMS — and how do OpenShift apps pull secrets from it today?
+      cloud Key Management Service (KMS) — and how do OpenShift apps pull secrets from it today?
     listen_for: Manual copy-paste into Kubernetes Secrets, secrets accidentally
       committed to Git
     leads_to:
@@ -70,7 +70,7 @@ discovery:
       - secrets-and-certificates/avoid-etcd-completely
   - ask: Does your security policy forbid storing sensitive database or payment
       credentials inside Kubernetes etcd at all?
-    listen_for: Strict FSI/sovereign rules against etcd secret persistence, HYOK
+    listen_for: Strict FSI/sovereign rules against etcd secret persistence, Hold Your Own Key (HYOK)
       requirements
     leads_to:
       - secrets-and-certificates/avoid-etcd-completely
@@ -88,12 +88,13 @@ objections:
       - ciso
       - security-architect
     reply: Base64 is only encoding, not encryption — which is why OpenShift
-      supports opt-in etcd encryption at rest (AES-GCM or AES-CBC natively; see
-      linked feature cards below for external KMS v2 maturity and provider
-      scope), and included operators (External Secrets Operator & Secrets Store
-      CSI) let you keep master secrets in your corporate vault or mount them
-      into pods as CSI inline ephemeral volumes (which do not persist after pod
-      termination) without touching etcd at all.
+      supports opt-in cluster secret-store (etcd) encryption at rest (with
+      built-in strong encryption profiles; see linked feature cards below for
+      external Key Management Service (KMS) maturity and provider scope), and
+      included operators (External Secrets Operator & Secrets Store Container
+      Storage Interface (CSI) Driver) let you keep master secrets in your
+      corporate vault or mount them into pods as CSI inline ephemeral volumes
+      that do not persist after pod termination without touching etcd at all.
   - they_say: We already pay for HashiCorp Vault / Azure Key Vault / CyberArk — we
       do not want another secret store.
     audiences:
@@ -109,9 +110,7 @@ objections:
     audiences:
       - platform-engineer
       - it-director
-    reply: No — the cert-manager Operator is included with OpenShift at no extra SKU
-      and, once installed and configured, automates issuance and renewal from
-      ACME, Venafi, Vault, or optional Red Hat Certificate System.
+    reply: No — built-in OpenShift platform/service-CA rotation handles internal TLS automatically, and the opt-in included cert-manager Operator (no extra license) automates external issuance and renewal from Automated Certificate Management Environment (ACME) providers, Vault, Venafi, Google CAS, or internal CAs.
   - they_say: Best way to protect a secret is not having a static secret at all —
       can OpenShift do that?
     audiences:
@@ -119,14 +118,14 @@ objections:
       - devsecops-engineer
     reply: >-
       For modern cloud, Kubernetes, mesh, and Vault authentication, yes —
-      built-in OpenShift uses short-lived Bound ServiceAccount OIDC tokens and
-      install-time Cloud Credential Operator STS workload identity, and the
-      included Zero Trust Workload Identity Manager (SPIFFE/SPIRE) extends
-      short-lived attested identities across clusters and AI agents. Honest
-      limit: legacy databases or third-party SaaS APIs that only accept static
-      passwords or API keys still need those credentials stored in your vault
-      and delivered via the included External Secrets Operator or Secrets Store
-      CSI Driver.
+      built-in OpenShift uses short-lived projected service-account tokens and
+      install-time Cloud Credential Operator Workload Identity / Security Token
+      Service (STS) credentials, and the included Zero Trust Workload Identity
+      Manager (SPIFFE/SPIRE) extends short-lived attested identities across
+      clusters and AI agents. Honest limit: legacy databases or third-party SaaS
+      APIs that only accept static passwords or API keys still need those
+      credentials stored in your vault and delivered via the included External
+      Secrets Operator or Secrets Store CSI Driver.
 owner: ralvares
 status: reviewed
 reviewed: '2026-12-18'

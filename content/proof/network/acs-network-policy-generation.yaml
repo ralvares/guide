@@ -28,17 +28,17 @@ steps:
       oc exec -n "<demo-ns>" "deploy/<unauthorized-client>" -- curl -sS --max-time 3 "http://<target-service>:<port>" || true
     show: The generated NetworkPolicy takes effect immediately and drops unauthorized lateral connections.
     expect: NetworkPolicy applied and the unauthorized curl probe times out or fails to connect.
-  - say: Inspect packet drops and policy decisions in Network Observability to prove enforcement to auditors.
+  - say: Inspect eBPF flow and packet-drop telemetry in Network Observability to verify blocked traffic to auditors (note that PacketDrop is GA opt-in with privileged eBPF agents, whereas OVN-Kubernetes NetworkEvents attributing specific NetworkPolicy allow/deny rules is Technology Preview only under TechPreviewNoUpgrade).
     do: OpenShift Console -> Observe -> Network Traffic -> Filter by namespace and Dropped packets
-    show: Exact flow records showing which NetworkPolicy allowed or dropped packets.
+    show: Flow records and kernel packet-drop telemetry confirming dropped packets from the unauthorized client (attributing specific NetworkPolicy/ANP allow/deny rules via OVNObservability NetworkEvents is Technology Preview only and not for production clusters).
     expect: Live eBPF flow telemetry confirming dropped packets from the unauthorized client.
-proof: You move from open pod networking to enforced, auditor-provable micro-segmentation without guessing firewall rules.
+proof: You move from open pod networking to enforced, auditor-provable NetworkPolicy micro-segmentation without guessing firewall rules.
 if_it_fails:
   - "No traffic edges appear in RHACS Network Graph: send a couple of live requests between pods in the demo namespace and wait 30 seconds for Collector flow aggregation."
   - "Observe -> Network Traffic tab missing: confirm the Network Observability Operator and FlowCollector CR are installed."
 cleanup:
   - 'oc delete -f "<generated-netpol.yaml>" -n "<demo-ns>" --ignore-not-found'
-evidence: RHACS Network Graph baseline export and NetObserv policy drop telemetry.
+evidence: RHACS Network Graph baseline export and NetObserv eBPF flow and packet-drop telemetry.
 sources:
   - https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/
 owner: ralvares

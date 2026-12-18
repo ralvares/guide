@@ -18,7 +18,7 @@ outcomes:
   risk: Protects data in use in memory even from cloud providers or infrastructure
     administrators.
   metric: Sensitive workloads verified by remote TEE attestation before key release.
-  effort: RuntimeClass selection paired with Trustee attestation policy.
+  effort: Per-workload confidential sandbox selection paired with Trustee remote attestation policies.
   money: Unlocks public cloud deployment for sovereign and regulated workloads.
 gaps:
   - confidential-tee-hardware-limits

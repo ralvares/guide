@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=../../../../schemas/resource.schema.json
-title: Red Hat Connectivity Link 1.5 (MCP Gateway) Security Documentation
+title: Red Hat Connectivity Link (MCP Gateway) Security Documentation
 url: https://docs.redhat.com/en/documentation/red_hat_connectivity_link/
 read_this_if: >-
   You are securing Model Context Protocol (MCP) tool servers and AI API gateways with OAuth 2.0, token rate
-  limiting, and NVIDIA NeMo Guardrails tool-call inspection via Red Hat Connectivity Link 1.5.
+  limiting, and NVIDIA NeMo Guardrails tool-call inspection via Red Hat Connectivity Link.
 topics:
   - sovereign-ai-security
 tracks:

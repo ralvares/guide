@@ -32,7 +32,7 @@ hubs:
 outcomes:
   risk: Proves credible cloud-exit portability and prevents single-hyperscaler operational lock-in.
   metric: Measured time to redeploy core applications declaratively onto an alternate OpenShift environment.
-  effort: Uses standard Kubernetes and Argo CD ApplicationSets stored in customer-controlled Git repositories.
+  effort: Uses standard Kubernetes and Argo CD multi-cluster GitOps manifests stored in customer-controlled Git repositories.
   money: Eliminates proprietary cloud rewrite costs during sovereign migrations or regulatory exit drills.
 gaps:
   - sovereign-cloud-hosting

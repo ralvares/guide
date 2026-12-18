@@ -19,7 +19,6 @@ primer: >-
   registries, cryptographic signing, deploy-time admission gates, and runtime
   guardrails.
 featured_for:
-  - fsi
   - healthcare
   - public-sector
   - telco
@@ -73,17 +72,17 @@ story:
     restricted internal systems.
   after: >-
     OpenShift's built-in non-root defaults alongside opt-in egress controls,
-    opt-in workload ClusterImagePolicy signature checks (extending the default
+    opt-in workload image signature checks (extending the default
     OpenShift release payload policy to your ModelCars), and opt-in included
     operators once installed and configured (OpenShift Sandboxed Containers
     (OSC), Trustee, and Zero Trust Workload Identity Manager) keep AI workloads
     isolated inside your sovereign boundary with no extra license. Optional add-ons then layer on independently where needed:
     Red Hat OpenShift AI for private ModelCar serving, inline NVIDIA NeMo
-    Guardrails (managed via the TrustyAI Operator, including bidirectional MaaS
+    Guardrails (managed via the TrustyAI Operator, including bidirectional Model-as-a-Service (MaaS)
     gateway enforcement), OpenShell agent sandboxing (layered on Agent Sandbox),
     and Confidential GPUs; Red Hat Quay for private model registry storage; Red
     Hat Trusted Artifact Signer (RHTAS) for keyless ModelCar signing; and Red Hat
-    Connectivity Link for MCP gateway controls (check each linked feature's
+    Connectivity Link for Model Context Protocol (MCP) gateway controls (check each linked feature's
     maturity badge and verified scope below).
 discovery:
   - ask: Where are your teams running LLMs and AI agents today — and how do you
@@ -107,7 +106,7 @@ discovery:
       - ai-and-model-security/sandbox-autonomous-ai-agents-openshell
       - ai-and-model-security/secure-mcp-servers-and-gateways
   - ask: How are you preparing technical controls for the EU AI Act -- including
-      prompt-injection guardrails, RAG least-privilege access, and multi-tenant
+      prompt-injection guardrails, Retrieval-Augmented Generation (RAG) least-privilege access, and multi-tenant
       GPU isolation?
     listen_for: Unclear technical mapping to EU AI Act, shared GPU clusters between teams
     leads_to:
@@ -121,9 +120,9 @@ objections:
     audiences:
       - ciso
       - security-architect
-    reply: "Prompt filters are essential for PII and toxicity (optional Red Hat OpenShift AI with NVIDIA NeMo Guardrails managed via the TrustyAI Operator),
+    reply: "Prompt filters are essential for Personally Identifiable Information (PII) and toxicity (optional Red Hat OpenShift AI with NVIDIA NeMo Guardrails managed via the TrustyAI Operator),
       but clever indirect prompt injections can still trick an autonomous agent.
-      Layer OS-enforced isolation: built-in OpenShift non-root SCCs and NetworkPolicies,
+      Layer OS-enforced isolation: built-in OpenShift non-root container guardrails and pod network policies,
       included OpenShift Sandboxed Containers (Kata and Agent Sandbox), and optional OpenShell
       gateway-mediated agent sandboxing (check linked feature maturity and verified scope below)."
   - they_say: Does OpenShift AI make us EU AI Act compliant out of the box?
@@ -146,23 +145,27 @@ objections:
       - security-architect
       - developer
     reply: >-
-      Propagate user-scoped identity from your corporate OIDC IdP, gate tool
-      access with optional Red Hat Connectivity Link (Kuadrant) MCP Gateway
-      and included Service Mesh authorization policies (check linked feature
-      maturity and verified scope below), and enforce document-level ACL filtering inside your RAG application and
-      vector database so retrieval is scoped to what the logged-in user is
-      authorized to see.
+      Propagate user-scoped identity from your corporate single sign-on (OIDC)
+      identity provider and enforce document-level Access Control List (ACL)
+      filtering inside your Retrieval-Augmented Generation (RAG) application and
+      vector database first; then layer built-in OpenShift least-privilege
+      workload tokens and network/egress policies plus included OpenShift
+      Service Mesh authorization policies, and optionally add Red Hat
+      Connectivity Link (Kuadrant) Model Context Protocol (MCP) Gateway for
+      centralized tool authentication and auditing (check linked feature
+      maturity and verified scope below).
   - they_say: Running private sovereign AI models sounds impossible in an air-gapped
       environment.
     audiences:
       - it-director
       - platform-engineer
     reply: >-
-      OpenShift's built-in oc-mirror v2 and disconnected foundation let you
-      mirror the platform and OCI ModelCar artifacts into any local OCI registry
-      with zero external internet access — and optional OpenShift AI, private
-      Red Hat Quay, and Red Hat Trusted Artifact Signer (RHTAS) layer on model serving, registry management, and
-      offline signing inside that air-gapped perimeter.
+      OpenShift's built-in disconnected mirroring workflow lets you mirror the
+      platform and Open Container Initiative (OCI) ModelCar artifacts into any
+      local registry with zero external internet access — and optional OpenShift
+      AI, private Red Hat Quay, and Red Hat Trusted Artifact Signer (RHTAS) layer
+      on model serving, registry management, and offline signing inside that
+      air-gapped perimeter.
 owner: ralvares
 status: reviewed
 reviewed: '2026-12-18'

@@ -24,7 +24,7 @@ capabilities:
 intent: limits
 why_they_ask: >-
   Security architects know that guardrails and model gateways are themselves network-facing services that
-  attackers probe for SSRF, privilege escalation, or bypass. They want proof that the underlying AI platform is
+  attackers probe for Server-Side Request Forgery (SSRF), privilege escalation, or bypass. They want proof that the underlying AI platform is
   hardened against direct compromise, not just prompt-level tricks.
 say_it_like_this: >-
   Treat AI gateways and training jobs like any exposed production service: isolate them in

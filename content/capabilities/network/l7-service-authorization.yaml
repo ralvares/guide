@@ -15,7 +15,7 @@ hubs:
 outcomes:
   risk: Restricts lateral movement inside the cluster down to specific API methods and paths.
   metric: Percentage of sensitive east-west APIs protected by explicit L7 allow-lists.
-  effort: Declarative AuthorizationPolicy manifests applied to enrolled mesh namespaces.
+  effort: Declarative Layer 7 service-to-service authorization policies applied to enrolled mesh namespaces.
   money: Strengthens Zero Trust micro-segmentation without embedding custom authz logic in every microservice.
 gaps:
   - perimeter-waf-ids

@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Cluster allowed-registries image policy
 summary: >-
-  Opt-in platform image configuration (image.config.openshift.io/cluster) restricting which container registries
-  nodes may pull images from via allowedRegistries (mutually exclusive with blockedRegistries).
+  Opt-in platform image registry configuration (image.config.openshift.io/cluster) restricting which container
+  registries nodes may pull images from via allowedRegistries (mutually exclusive with blockedRegistries).
 stages:
   - deploy
   - platform

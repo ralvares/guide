@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=../../../../schemas/resource.schema.json
-title: Red Hat OpenShift AI 3.6 Security Documentation
+title: Red Hat OpenShift AI Security Documentation
 url: https://docs.redhat.com/en/documentation/red_hat_openshift_ai/
 read_this_if: >-
   You are architecting Sovereign AI with NVIDIA NeMo Guardrails, ModelCar provenance, or OpenShell agent
-  sandboxing (Tech Preview) on Red Hat OpenShift AI 3.6.
+  sandboxing on Red Hat OpenShift AI.
 topics:
   - sovereign-ai-security
 tracks:

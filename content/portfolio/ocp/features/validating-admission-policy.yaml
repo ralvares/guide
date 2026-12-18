@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: ValidatingAdmissionPolicy (Kubernetes-native CEL guardrails)
 summary: >-
-  Opt-in Kubernetes-native admission policy resource supported on OpenShift API resources (such as
-  BuildConfig and DeploymentConfig) and recommended in OpenShift 5.0 alongside RBAC to govern OLM v1
-  ClusterExtension access.
+  Opt-in Kubernetes-native built-in admission controller policy resource (CEL) supported on OpenShift API
+  resources (such as BuildConfig and DeploymentConfig) and recommended in OpenShift 5.0 alongside RBAC to
+  govern OLM v1 ClusterExtension access.
 stages:
   - deploy
   - platform

@@ -11,8 +11,8 @@ summary: >-
   supply-chain security, risk management, encryption, and 24h/72h incident reporting via national
   Member State transposition laws (for covered FSI entities, DORA applies as lex specialis).
 enforcement_note: >-
-  Member State transposition deadline 2024-10-17 (national laws apply from 2024-10-18; some Member
-  States transposed in 2025–2026)
+  Member State transposition deadline 2024-10-17 (national laws apply from 2024-10-18; verify current
+  Member State national transposition status directly with the relevant national Competent Authority)
 auditor_guidance:
   scope_and_isolation: >-
     Directive (EU) 2022/2555 (NIS2) is an EU directive enforced through NATIONAL Member State
@@ -28,7 +28,7 @@ auditor_guidance:
   dont_say_this:
     - Do not treat NIS2 as a uniform directly applicable EU regulation without checking the specific Member State's national transposition law and national CSIRT rules.
     - Do not claim OpenShift security tools satisfy Art. 20 board training/liability, corporate HR security, physical security, or non-OpenShift OT/IT systems.
-    - Do not confuse NIS2 timelines (24h early warning / 72h notification) with DORA (4h from classification) or tell EU banks that NIS2 overrides DORA (DORA is lex specialis).
+    - Do not confuse NIS2 timelines (24h early warning / 72h notification) with DORA Art. 19(4)/Art. 20 ESA RTS timelines or tell EU banks that NIS2 overrides DORA (DORA is lex specialis).
   evidence_artifacts:
     - National entity registration confirmation, board-approved Art. 21 cybersecurity risk-management policies, and signed Art. 20 management-body training attendance records.
     - Direct-supplier supply-chain risk assessments (Art. 21(2)(d)) backed by CI/CD-generated SBOMs and VEX advisories analyzed in Red Hat Trusted Profile Analyzer (RHTPA), Red Hat Quay Clair registry scan reports, and signed artifact provenance via Red Hat Trusted Artifact Signer (RHTAS) and Conforma, plus Red Hat Advanced Cluster Security (RHACS) and Compliance Operator posture reports.

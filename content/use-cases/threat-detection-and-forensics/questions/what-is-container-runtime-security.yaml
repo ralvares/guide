@@ -21,6 +21,7 @@ say_it_like_this: >-
   without chasing malware signatures.
 variants:
   - container runtime security vs traditional antivirus edr
+  - container malware antivirus edr openshift
   - why process baselines beat signatures in kubernetes
 difficulty: basic
 owner: ralvares

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Confidential containers (CoCo) with Trustee attestation
-summary: Runs workloads inside hardware TEEs (Intel TDX, AMD SEV-SNP, and IBM Secure Execution for IBM Z and LinuxONE) and verifies attestation via Red Hat build of
+summary: Runs workloads inside hardware TEEs (Intel TDX, AMD SEV-SNP, and IBM Secure Execution for IBM Z and LinuxONE, including cloud peer pods) and verifies attestation via Red Hat build of
   Trustee before releasing keys.
 stages:
   - runtime

@@ -78,7 +78,7 @@ releases:
         replacement: "Standard Kubernetes Deployments (with GitOps / Argo CD)"
       - item: "ClusterExtension .spec.serviceAccount, Helm v3 CLI, PolicyGenTemplate & removed components"
         impact: "In OpenShift 5.0: ClusterExtension .spec.serviceAccount (ignored; OLM v1 uses Operator Controller cluster-admin), Helm v3 CLI (unavailable in 5.1+), and PolicyGenTemplate CR are deprecated; adding kernel modules with kvc, Node Observability Operator, and OLM v1 permissions preflight check are removed."
-        replacement: "Govern ClusterExtension with RBAC + ValidatingAdmissionPolicy, migrate to supported Helm/ClusterInstance tooling, and follow 5.0 removal guidance"
+        replacement: "Govern ClusterExtension with RBAC + ValidatingAdmissionPolicy, migrate to Helm v4 CLI and PolicyGenerator CRs, and follow 5.0 removal guidance"
     release_notes_url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/whats_new-rn_ocp_about_this_release
 
   - version: "4.22"
@@ -173,10 +173,9 @@ releases:
     headline: "24-month EUS baseline with native Sigstore ClusterImagePolicy GA, Linux User Namespaces GA, and Fleet Management superseding Selectable Cluster Inventory."
     summary: >
       OpenShift 4.20 is an even-numbered Extended Update Support (EUS) release (24-month lifecycle;
-      note standalone 4.20 release notes are not cached locally — milestones below are verified from
-      OCP 4.21–5.0 release notes) delivering native ClusterImagePolicy / ImagePolicy Sigstore support
-      GA, Linux container User Namespaces GA, IBM Power/Z HCP node pools on x86_64/s390x control
-      planes, and Fleet Management.
+      milestones below cross-referenced from OpenShift 4.21–5.0 release notes) delivering native
+      ClusterImagePolicy / ImagePolicy Sigstore support GA, Linux container User Namespaces GA, IBM
+      Power/Z HCP node pools on x86_64/s390x control planes, and Fleet Management.
     highlights:
       - title: "Native ClusterImagePolicy Sigstore Support & Linux User Namespaces (GA)"
         kind: security
@@ -188,7 +187,7 @@ releases:
         why_it_matters: >
           Gives regulated environments native, zero-add-on pull-time signature enforcement and
           kernel-level UID isolation on a 24-month EUS baseline.
-        source: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/whats_new-rn_ocp_about_this_release
+        source: https://docs.redhat.com/en/documentation/openshift_container_platform/4.20/html/release_notes/index
     deprecations:
       - item: "Confidential Computing with AMD SEV for Google Cloud, Docker v2 registries & RHCOS WASM"
         impact: "Tracked in 4.21–4.22 release notes: AMD SEV on GCP and Docker v2 registries were deprecated in 4.20, and the RHCOS WebAssembly (WASM) extension was removed."

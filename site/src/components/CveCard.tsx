@@ -173,7 +173,11 @@ export function CveCard({
                       <Td dataLabel={strings.today.cveTable.details}>
                         {p.fixed_versions.length > 0 && `Fixed: ${p.fixed_versions.join(', ')} `}
                         {p.advisories.length > 0 && `(${p.advisories.join(', ')}) `}
-                        {p.justification ?? ''}
+                        {p.justification
+                          ? strings.enums.vexJustification[
+                              p.justification as keyof typeof strings.enums.vexJustification
+                            ] ?? p.justification.replace(/_/g, ' ')
+                          : ''}
                       </Td>
                     </Tr>
                   ))

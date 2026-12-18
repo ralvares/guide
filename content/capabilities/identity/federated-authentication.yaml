@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
-name: Federated authentication
+name: Federated authentication (SSO)
 concept: >-
-  Connect cluster login to corporate OIDC or LDAP identity providers so centralized lifecycle management and
-  MFA policies govern every human login.
+  Connect cluster login to corporate single sign-on (SSO) identity providers via OIDC or LDAP so centralized
+  lifecycle management and MFA policies govern every human login.
 features:
   - ocp/federated-oauth
 hubs:
@@ -19,7 +19,7 @@ outcomes:
     MFA and centralized offboarding (bounded by short configured OAuth token lifetimes or active token
     revocation).
   metric: 100% of human cluster logins federated through corporate IdP with MFA.
-  effort: Configured once per cluster via OpenShift OAuth CR.
+  effort: Configured once per cluster via OpenShift's built-in identity provider settings.
   money: Reuses existing enterprise IdP and MFA investments.
 gaps:
   - human-pam

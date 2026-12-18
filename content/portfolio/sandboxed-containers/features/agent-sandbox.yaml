@@ -2,7 +2,7 @@
 name: Red Hat build of Agent Sandbox (Kata micro-VM isolation for AI agents)
 summary: >-
   Runs autonomous AI agent workloads and untrusted code execution inside ephemeral Kata or kata-remote
-  micro-VM sandboxes via Sandbox, SandboxTemplate (with managed default NetworkPolicy permitting ingress
+  micro-VM sandboxes via Sandbox, SandboxTemplate (with managed default NetworkPolicy permitting inbound traffic
   only from the sandbox router), SandboxWarmPool, and SandboxClaim CRDs.
 stages:
   - runtime

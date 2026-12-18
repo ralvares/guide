@@ -19,13 +19,13 @@
     - title: Create a sandbox project
       why: Always isolate hands-on tests inside a dedicated namespace.
       command: oc new-project lab-least-privilege
-      expect: A fresh project is created with default restricted Pod Security and SCC policies.
+      expect: A fresh project is created with default restricted non-root SCC enforcement and synced Pod Security Admission restricted warn/audit labels (PSA enforces privileged globally while SCC enforces non-root).
     - title: Attempt to run a root-only container
       why: Show that OpenShift enforces non-root security automatically without extra tools.
       command: >-
         oc run root-test --image=registry.access.redhat.com/ubi9/ubi-minimal
         --overrides='{"spec":{"containers":[{"name":"root-test","image":"registry.access.redhat.com/ubi9/ubi-minimal","command":["sleep","300"],"securityContext":{"runAsUser":0}}]}}'
-      expect: OpenShift rejects the pod because UID 0 (root) violates the restricted-v2 SCC.
+      expect: OpenShift rejects the pod because UID 0 (root) violates the restricted non-root SCC (restricted-v2 or restricted-v3 for user-namespace pods).
     - title: Run cleanly as a non-root user
       why: Prove that cloud-native apps run safely with an assigned random UID.
       command: |-
@@ -84,18 +84,18 @@
     If a delivery truck is too tall for the garage, you repack the load — you do not tear down the safety
     beam.
   steps:
-    - title: Inspect the restricted-v2 SCC
-      why: See the exact guardrails OpenShift applies to every workload by default.
-      command: oc describe scc restricted-v2
+    - title: Inspect the restricted-v2 and restricted-v3 SCCs
+      why: See the exact guardrails OpenShift applies to every workload by default (restricted-v2 for standard pods, restricted-v3 for user-namespace pods).
+      command: oc describe scc restricted-v2 restricted-v3
       expect: 'Shows `MustRunAsRange`, dropped Linux capabilities, and `Allow Privilege Escalation: false`.'
     - title: Check which SCC matched a running pod
       why: Quickly verify what security level any workload actually received.
       command: oc get pods -o custom-columns='NAME:.metadata.name,SCC:.metadata.annotations.openshift\.io/scc'
-      expect: Standard apps show `restricted-v2`.
+      expect: Standard apps show `restricted-v2` (or `restricted-v3` for user-namespace pods on OpenShift 5.0).
     - title: Make directories group-writable (GID 0) instead of granting root
       why: >-
         OpenShift assigns a random UID in GID 0; group-writable app paths let third-party apps run cleanly
-        under restricted-v2.
+        under restricted-v2 or restricted-v3.
       command: oc logs "<pod-name>" | tail -n 20
       expect: >-
         Permission-denied paths are fixed in the Dockerfile with `chgrp -R 0` and `chmod -R g=u` instead of
@@ -163,7 +163,7 @@
     - security-architect
   minutes: 25
   lab_status: ready
-  summary: Block lateral movement inside a cluster by applying default-deny and explicit allow NetworkPolicies.
+  summary: Block lateral movement inside a cluster by applying default-deny and explicit allow NetworkPolicy rules.
   goal: Lock down pod-to-pod traffic so only the frontend can talk to the backend database.
   analogy: Like adding keycard doors between office departments so a visitor in the lobby cannot stroll into payroll.
   steps:
@@ -350,10 +350,12 @@
       why: Supports compatibility with OpenShift restricted-v2 SCC out of the box alongside unprivileged ports and default seccomp settings.
       command: grep -E "USER|chgrp|chmod" "<path/to/Containerfile>"
       expect: Container runs with a numeric non-root `USER 1001`.
-    - title: Scan the rebuilt image before pushing
-      why: Shift-left scanning proves the CVE count dropped dramatically (requires `ROX_ENDPOINT` and `ROX_API_TOKEN` environment variables).
-      command: roxctl image scan --image "<your-image:tag>" -e "$ROX_ENDPOINT"
-      expect: Clean scan showing minimal packages and zero critical fixable CVEs.
+    - title: Verify minimal non-root image locally (and optionally scan with RHACS)
+      why: Confirm the rebuilt image runs non-root with minimal packages; optionally run RHACS roxctl shift-left scanning when ROX_ENDPOINT and ROX_API_TOKEN are configured.
+      command: |-
+        podman run --rm "<your-image:tag>" id
+        if [ -n "${ROX_ENDPOINT:-}" ]; then roxctl image scan --image "<your-image:tag>" -e "$ROX_ENDPOINT"; fi
+      expect: Image runs as numeric non-root UID 1001 with minimal packages (and clean optional RHACS scan when configured).
 - key: enforcing-tls-end-to-end
   title: Friends Don't Let Friends Use HTTP – Enforcing TLS End-to-End
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
@@ -651,7 +653,7 @@
       command: oc exec "<pod-name>" -- ip addr show net1
       expect: Shows the dedicated VLAN interface and IP.
 - key: shift-left-cicd-scanning-signing
-  title: Shift Left – CI/CD Scanning & Signing Pipeline
+  title: Shift Left – CI/CD Scanning & Signing Pipeline (RHACS & RHTAS)
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_security_for_kubernetes/5.0/discover-welcome_operating_acs
   level: intermediate
   audiences:
@@ -660,9 +662,8 @@
   minutes: 35
   lab_status: ready
   summary: >-
-    Scan images for fixable CVEs in CI with optional Red Hat Advanced Cluster Security (RHACS), generate SBOM
-    provenance, and sign artifacts with Sigstore / optional Red Hat Trusted Artifact Signer (RHTAS) before
-    deployment.
+    Scan container images for fixable CVEs in CI with optional Red Hat Advanced Cluster Security (RHACS) and sign
+    and verify image digests with Sigstore / optional Red Hat Trusted Artifact Signer (RHTAS) before deployment.
   goal: >-
     Scan container images in a CI pipeline, verify cryptographic artifact signatures before deployment, and see
     non-compliant builds fail early.
@@ -677,9 +678,9 @@
     - title: Sign the verified digest with Red Hat Trusted Artifact Signer (RHTAS) and Cosign
       why: >-
         Creates cryptographic proof that the artifact came from your trusted pipeline. Bare `cosign` defaults to
-        public `sigstore.dev` — to target private Red Hat Trusted Artifact Signer (RHTAS), first initialize TUF
-        (`cosign initialize --mirror "$TUF_URL" --root "$TUF_URL/root.json"`) and point `COSIGN_FULCIO_URL`,
-        `COSIGN_REKOR_URL`, and `--oidc-issuer` to your enterprise RHTAS endpoints.
+        public `sigstore.dev` — to target private Red Hat Trusted Artifact Signer (RHTAS) with Cosign v3, first
+        initialize your private TUF trust root and signing config (`cosign initialize --mirror "$TUF_URL" --root
+        "$TUF_URL/1.root.json" --root-checksum "$ROOT_CHECKSUM"`) and set `COSIGN_OIDC_CLIENT_ID="trusted-artifact-signer"`.
       command: cosign sign "<registry>/<app>@sha256:<digest>"
       expect: Signature is stored alongside the image and recorded in the Rekor transparency log.
     - title: Verify signature at deploy time
@@ -795,7 +796,7 @@
   lab_status: ready
   summary: >-
     Detect shells spawned inside containers, package managers running at runtime, or suspicious process
-    deviations using optional Red Hat Advanced Cluster Security (RHACS) baselines.
+    deviations using Red Hat Advanced Cluster Security (RHACS) baselines.
   goal: >-
     Trigger a harmless runtime policy alert (unexpected package-manager execution inside a running pod) and
     inspect the full process and network trail.
@@ -924,7 +925,7 @@
       why: Locks the container strictly to the syscalls it genuinely uses.
       expect: Pod runs cleanly while unauthorized syscalls are blocked by the kernel.
 - key: admission-governance-gatekeeper
-  title: Policy at the Front Door – Admission Governance (Gatekeeper)
+  title: Policy at the Front Door – Multi-Cluster Admission Governance (RHACM & Gatekeeper)
   url: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/5.0/configure-grc_intro
   level: intermediate
   audiences:
@@ -1146,9 +1147,9 @@
       why: >-
         Keyless Sigstore signing via Red Hat Trusted Artifact Signer binds the exact OCI ModelCar digest to a
         short-lived OIDC identity recorded in Rekor without managing long-lived signing keys. Bare `cosign`
-        defaults to public `sigstore.dev` — to target private RHTAS, first initialize TUF (`cosign initialize
-        --mirror "$TUF_URL" --root "$TUF_URL/root.json"`) and point `COSIGN_FULCIO_URL`, `COSIGN_REKOR_URL`, and
-        `--oidc-issuer` to your enterprise RHTAS endpoints.
+        defaults to public `sigstore.dev` — to target private RHTAS with Cosign v3, first initialize your private
+        TUF trust root and signing config (`cosign initialize --mirror "$TUF_URL" --root "$TUF_URL/1.root.json"
+        --root-checksum "$ROOT_CHECKSUM"`) and set `COSIGN_OIDC_CLIENT_ID="trusted-artifact-signer"`.
       command: |-
         cosign sign "quay.io/<org>/llm-modelcar@sha256:<digest>"
         cosign verify \
@@ -1242,7 +1243,7 @@
     - security-engineer
   minutes: 25
   lab_status: ready
-  summary: Run an untrusted AI coding or tool-calling agent inside a hardware-isolated Kata VM paired with a default-deny egress NetworkPolicy so it cannot exfiltrate prompts or reach cluster APIs.
+  summary: Run an untrusted AI coding or tool-calling agent inside a hardware-isolated OpenShift Sandboxed Containers (Kata) VM paired with a default-deny egress NetworkPolicy so it cannot exfiltrate prompts or reach cluster APIs.
   goal: Prove OS-level and network-level containment around an AI agent workload that prompt injection cannot talk its way past.
   analogy: Putting an autonomous lab robot inside a reinforced glass booth with no phone line to the outside world, so even if someone slips it a trick instruction, it cannot touch the rest of the building or leak secrets.
   steps:
@@ -1354,9 +1355,9 @@
       command: oc get pods -A -o jsonpath='{range .items[*]}{range .spec.containers[*]}{.image}{"\n"}{end}{end}' | sort -u | head -n 30
       expect: Sorted list of unique container images currently deployed across namespaces.
     - title: Identify pods running under non-default elevated SCCs
-      why: Pinpoints workloads exempted from restricted-v2 so teams prioritize risk reviews where blast radius is highest.
-      command: oc get pods -A -o jsonpath='{range .items[*]}{.metadata.namespace}{"\t"}{.metadata.name}{"\t"}{.metadata.annotations.openshift\.io/scc}{"\n"}{end}' | grep -v "restricted-v2" | head -n 25
-      expect: Table of namespace, pod name, and SCC for pods running outside restricted-v2.
+      why: Pinpoints workloads exempted from the default restricted-v2/restricted-v3 SCCs so teams prioritize risk reviews where blast radius is highest.
+      command: oc get pods -A -o jsonpath='{range .items[*]}{.metadata.namespace}{"\t"}{.metadata.name}{"\t"}{.metadata.annotations.openshift\.io/scc}{"\n"}{end}' | grep -vE "restricted-v[23]" | head -n 25
+      expect: Table of namespace, pod name, and SCC for pods running outside restricted-v2 and restricted-v3.
     - title: Summarize workload exposure via external OpenShift Routes
       why: Correlates running workloads with internet- or network-exposed entry points to focus inventory triage.
       command: oc get routes -A -o custom-columns='NAMESPACE:.metadata.namespace,NAME:.metadata.name,HOST:.spec.host,TLS:.spec.tls.termination' | head -n 25

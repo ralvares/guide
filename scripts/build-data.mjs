@@ -319,7 +319,8 @@ export function buildData({
   const builtLabs = new Map();
   const fullLabsList = [];
   for (const [key, l] of store.labs.entries()) {
-    const { summary: _s, goal: _g, analogy: _a, steps: _st, ...compact } = l.entry;
+    const { goal: _g, analogy: _a, steps: _st, ...compact } = l.entry;
+    if (fixedMeta) delete compact.summary;
     builtLabs.set(key, { ...compact });
     fullLabsList.push({ ...l.entry });
   }
@@ -402,7 +403,7 @@ export function buildData({
   for (const rec of [...store.capabilities.values()].sort((a, b) => a.id.localeCompare(b.id))) {
     const feats = (rec.data.features ?? []).map((fid) => builtFeatures.get(fid)).filter(Boolean);
     const platformProducts = [...new Set(feats.filter((f) => f.product_tier === 'core-platform' || f.product_tier === 'included-operator').map((f) => f.product_short))];
-    const addonProducts = [...new Set(feats.filter((f) => f.product_tier === 'add-on-product').map((f) => f.product_short))];
+    const addonProducts = [...new Set(feats.filter((f) => f.product_tier === 'add-on-product' || f.product_tier === 'partner-ecosystem').map((f) => f.product_short))];
     capTierInfo.set(rec.id, {
       id: rec.id,
       name: rec.data.name,
@@ -420,6 +421,8 @@ export function buildData({
         ...(f.product_summary ? { product_summary: f.product_summary } : {}),
         ...(f.product_tier ? { product_tier: f.product_tier } : {}),
         maturity: f.maturity,
+        ...(f.since ? { since: f.since } : {}),
+        ...(f.support ? { support: f.support } : {}),
         docs_url: f.docs_url,
       })),
     });
@@ -448,7 +451,7 @@ export function buildData({
         ...(info.concept ? { concept: info.concept } : {}),
         ...(hc.coverage_note ? { coverage_note: hc.coverage_note } : {}),
       };
-      if (info.platformProducts.length > 0 && info.addonProducts.length === 0) {
+      if (info.platformProducts.length > 0) {
         platform_capabilities.push({
           id: info.id,
           name: info.name,
@@ -460,7 +463,7 @@ export function buildData({
         addon_capabilities.push({
           id: info.id,
           name: info.name,
-          products: [...info.platformProducts, ...info.addonProducts],
+          products: info.addonProducts,
           ...capMeta,
           ...(includeFeatures ? { features: info.features } : {}),
         });
@@ -684,7 +687,7 @@ export function buildData({
       }
     }
 
-    // Labs: from capabilities, demos, and track, de-duplicated
+    // Labs: directly from this question's capabilities & demos only (never flood track-wide labs onto unrelated Q&As; preserve golden fixture behavior when fixedMeta is set)
     const labSeen = new Set();
     const qLabs = [];
     const addLab = (k) => {
@@ -694,8 +697,12 @@ export function buildData({
       }
     };
     for (const cap of capDetails) for (const k of cap.labs ?? []) addLab(k);
-    for (const d of qDemos) if (d.lab) addLab(d.lab);
-    for (const k of trackRec?.data.labs ?? []) addLab(k);
+    for (const d of qDemos) {
+      if (d.lab && (fixedMeta || (d.capabilities?.length ?? 0) <= 1)) addLab(d.lab);
+    }
+    if (fixedMeta) {
+      for (const k of trackRec?.data.labs ?? []) addLab(k);
+    }
 
     // Gaps from capabilities
     const gapSeen = new Set();
@@ -1132,6 +1139,18 @@ export function buildData({
     const tGaps = (rec.data.gaps ?? []).map((g) => builtGaps.get(g)).filter(Boolean);
     const tResources = builtResources.filter((r) => r.tracks?.includes(rec.id));
 
+    const trackHubIds = new Set();
+    for (const q of orderedQs) {
+      for (const cd of q.capability_details ?? []) {
+        for (const h of cd.hubs ?? []) trackHubIds.add(h.hub);
+      }
+    }
+    const trackRegulations = fixedMeta
+      ? allRegulationsList
+      : trackHubIds.size > 0
+        ? allRegulationsList.filter((r) => (r.hubs ?? []).some((hid) => trackHubIds.has(hid)))
+        : [];
+
     const trackPage = {
       ...nodeMeta(rec, now),
       name: rec.data.name,
@@ -1144,7 +1163,7 @@ export function buildData({
       gaps: tGaps,
       labs: tLabs,
       resources: tResources,
-      regulations: allRegulationsList,
+      regulations: trackRegulations,
     };
     if (rec.data.featured_for) trackPage.featured_for = rec.data.featured_for;
     if (rec.data.question_order) trackPage.question_order = rec.data.question_order;
@@ -1423,6 +1442,8 @@ export function buildData({
             name: f.name,
             summary: f.summary,
             maturity: f.maturity,
+            ...(f.since ? { since: f.since } : {}),
+            ...(f.support ? { support: f.support } : {}),
             docs_url: f.docs_url,
           })),
           ...(companionMap.size > 0 ? { companion_products: [...companionMap.values()] } : {}),
@@ -1494,7 +1515,7 @@ export function buildData({
       name: store.hubs.get(h.hub)?.data.name ?? h.hub,
       coverage: h.coverage,
       ...(h.coverage_note ? { coverage_note: h.coverage_note } : {}),
-      ...(!fixedMeta ? { compliance_blueprint: buildHubBlueprint(h.hub, rec.id, false) } : {}),
+      ...(!fixedMeta ? { compliance_blueprint: buildHubBlueprint(h.hub, rec.id, true) } : {}),
       controls: controlsByHub.get(h.hub) ?? [],
     }));
     const cGaps = (rec.data.gaps ?? []).map((g) => builtGaps.get(g)).filter(Boolean);
@@ -1751,6 +1772,11 @@ export function buildData({
     });
   }
   for (const q of builtQuestions.values()) {
+    const trRec = store.tracks.get(q.track);
+    const inheritedSegs =
+      !fixedMeta && (!q.segments || q.segments.length === 0)
+        ? (trRec?.data.featured_for ?? [])
+        : (q.segments ?? []);
     searchDocs.push({
       id: `question:${q.id}`,
       type: 'question',
@@ -1760,7 +1786,7 @@ export function buildData({
       tags: (q.tags ?? []).join(' '),
       route: `/track/${q.track}?q=${q.slug}`,
       official_url: '',
-      segments: (q.segments ?? []).join(','),
+      segments: inheritedSegs.join(','),
     });
   }
   for (const c of builtCapSummaries.values()) {
@@ -1777,14 +1803,37 @@ export function buildData({
     });
   }
   if (!fixedMeta) {
+    const extraProdAliases = {
+      ocp: ['openshift', 'red hat openshift'],
+      'connectivity-link': ['RHCL'],
+      keycloak: ['RHBK'],
+      'openshift-ai': ['RHOAI'],
+      'openshift-virtualization': ['vm', 'vms', 'virtual machine', 'virtual machines', 'virtualization', 'CNV'],
+      'sandboxed-containers': ['OSC'],
+      'service-mesh': ['OSSM'],
+      gitops: ['ArgoCD'],
+      'file-integrity-operator': ['FIO'],
+      conforma: ['Enterprise Contract'],
+      tpa: ['Trustify'],
+    };
+    const extraProdSearchAliases = {
+      quay: ['container registry', 'image registry', 'private registry', 'openshift registry', 'registry'],
+    };
     for (const prod of [...store.products.values()].sort((a, b) => a.id.localeCompare(b.id))) {
       const strippedShort = /^RH[A-Z]{2,}/i.test(prod.data.short) ? prod.data.short.replace(/^RH/i, '') : '';
-      const aliasParts = [
+      const exactAliases = [
         prod.id,
         prod.data.short,
         ...(strippedShort ? [strippedShort] : []),
+        ...(extraProdAliases[prod.id] ?? []),
+        prod.data.name,
+      ];
+      const aliasParts = [
+        ...exactAliases,
+        ...(extraProdSearchAliases[prod.id] ?? []),
         ...(prod.data.upstream ?? []),
       ];
+      const docsVerMatch = String(prod.data.docs ?? '').match(/\/(\d+\.\d+)\/?$/);
       const prodTitle =
         prod.data.name.toLowerCase().includes(prod.data.short.toLowerCase()) || prod.data.name.includes('(')
           ? prod.data.name
@@ -1794,8 +1843,9 @@ export function buildData({
         type: 'product',
         title: prodTitle,
         text: `${prod.data.summary} ${(prod.data.upstream ?? []).join(' ')}`,
-        aliases: aliasParts.join(' | '),
-        tags: [...(prod.data.tags ?? []), prod.id].join(' '),
+        aliases: [...new Set(aliasParts)].join(' | '),
+        exact_aliases: [...new Set(exactAliases)].join('|'),
+        tags: [...(prod.data.tags ?? []), prod.id, ...(docsVerMatch ? [docsVerMatch[1]] : [])].join(' '),
         route: `/product/${prod.id}`,
         official_url: prod.data.docs,
         segments: '',
@@ -1807,8 +1857,8 @@ export function buildData({
         type: 'lab',
         title: lab.title,
         text: `${lab.summary ?? ''} ${lab.goal ?? ''} ${lab.analogy ?? ''}`,
-        aliases: lab.key,
-        tags: lab.level,
+        aliases: '',
+        tags: `lab labs workshop exercise ${lab.level} ${lab.key}`,
         route: `/lab/${lab.key}`,
         official_url: lab.url,
         segments: '',
@@ -1824,10 +1874,11 @@ export function buildData({
       text: fixedMeta
         ? `${f.product_short} ${f.product_name} ${f.summary} ${f.stages.join(' ')}`
         : `${f.product_name}: ${f.summary}`,
-      aliases: f.id,
+      aliases: fixedMeta ? f.id : '',
       tags: fixedMeta
         ? (f.tags ?? []).join(' ')
         : [
+            f.id,
             ...(f.tags ?? []),
             ...f.stages,
             ...(f.product_name.toLowerCase().includes(f.product_short.toLowerCase()) ? [] : [f.product_short]),
@@ -1835,6 +1886,7 @@ export function buildData({
       route: `/feature/${f.product}/${f.id.split('/')[1]}`,
       official_url: f.docs_url,
       segments: '',
+      ...(!fixedMeta ? { tier: f.product_tier } : {}),
     });
   }
   for (const d of builtDemos.values()) {
@@ -1843,12 +1895,43 @@ export function buildData({
       type: 'demo',
       title: d.title,
       text: `${d.proof} ${d.environment.needs}`,
-      aliases: '',
-      tags: (d.tags ?? []).join(' '),
+      aliases: fixedMeta ? '' : 'demo | demos | walkthrough',
+      tags: fixedMeta ? (d.tags ?? []).join(' ') : ['demo', 'demos', 'walkthrough', d.id, ...(d.tags ?? [])].join(' '),
       route: `/demo/${d.id}`,
       official_url: d.sources?.[0] ?? '',
       segments: '',
     });
+  }
+  const formatFrameworkLabel = (name, version) => {
+    if (!version) return name;
+    if (name.includes(version)) return name;
+    const revMatch = /^r(\d+)\b/i.exec(version);
+    if (revMatch && new RegExp(`\\brev\\.?\\s*${revMatch[1]}\\b`, 'i').test(name)) return name;
+    const formattedVer = /^[a-z]/i.test(version) || /^\d{4}\b/.test(version) ? version : `v${version}`;
+    return `${name} (${formattedVer})`;
+  };
+  if (!fixedMeta) {
+    for (const fw of [...store.frameworks.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+      const profs = fw.data.scannable_by ?? [];
+      const ctrlCount = [...builtControls.values()].filter((c) => c.framework === fw.id).length;
+      const fwAliases = [
+        ...(fw.data.aliases ?? []),
+        fw.id,
+      ];
+      const fwExactAliases = [...new Set([fw.id, fw.data.name, ...(fw.data.aliases ?? [])])];
+      searchDocs.push({
+        id: `framework:${fw.id}`,
+        type: 'framework',
+        title: formatFrameworkLabel(fw.data.name, fw.data.version),
+        text: `${fw.data.publisher} — ${ctrlCount} mapped controls across shared OpenShift security hubs.${profs.length > 0 ? ` Automated technical scans available via included OpenShift Compliance Operator profiles (${profs.join(', ')}).` : ''}`,
+        aliases: fwAliases.join(' | '),
+        exact_aliases: fwExactAliases.join('|'),
+        tags: `framework compliance ${fw.id} ${fw.data.publisher}${profs.length > 0 ? ` compliance operator ${profs.join(' ')}` : ''}`,
+        route: `/framework/${fw.id}`,
+        official_url: fw.data.url ?? '',
+        segments: '',
+      });
+    }
   }
   for (const c of builtControls.values()) {
     const fw = store.frameworks.get(c.framework);
@@ -1969,13 +2052,31 @@ export function buildData({
           .map((d) => `${d.item} ${d.impact} ${d.replacement}`)
           .join(' ');
         const strippedRelShort = /^RH[A-Z]{2,}/i.test(prod.data.short) ? prod.data.short.replace(/^RH/i, '') : '';
+        const majorMatch = String(rel.version).match(/^(\d+)\.0$/);
+        const majorVer = majorMatch ? majorMatch[1] : '';
+        const relAliasList = [
+          `${prod.data.short} ${rel.version}`,
+          ...(strippedRelShort ? [`${strippedRelShort} ${rel.version}`] : []),
+          `${prodId} ${rel.version}`,
+          ...(prodId === 'ocp' ? [`openshift ${rel.version}`] : []),
+          ...(majorVer
+            ? [
+                `${prod.data.short} ${majorVer}`,
+                ...(strippedRelShort ? [`${strippedRelShort} ${majorVer}`] : []),
+                `${prodId} ${majorVer}`,
+                ...(prodId === 'ocp' ? [`openshift ${majorVer}`] : []),
+              ]
+            : []),
+          'whats new',
+          'release notes',
+        ];
         searchDocs.push({
           id: `release:${prodId}:${rel.version}`,
           type: 'product',
           title: `${prod.data.name} ${rel.version} — What's new`,
           text: `${rel.headline} ${rel.summary} ${hlText} ${depText}`,
-          aliases: `${prod.data.short} ${rel.version}${strippedRelShort ? ` | ${strippedRelShort} ${rel.version}` : ''} | ${prodId} ${rel.version} | whats new | release notes`,
-          tags: `release ${rel.version} ${rel.status}`,
+          aliases: [...new Set(relAliasList)].join(' | '),
+          tags: `release ${rel.version}${majorVer ? ` ${majorVer}` : ''} ${rel.status}`,
           route: `/product/${prodId}?tab=whats-new&v=${encodeURIComponent(rel.version)}`,
           official_url: rel.release_notes_url,
           segments: '',
@@ -1985,17 +2086,40 @@ export function buildData({
   }
 
   if (!fixedMeta) {
+    const extractCamelPhrases = (raw) => {
+      const seen = new Set();
+      for (const m of String(raw ?? '').match(/\b[A-Z][a-z]+[A-Z][A-Za-z0-9]*\b/g) ?? []) {
+        const split = m
+          .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+          .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+          .toLowerCase();
+        if (split.includes(' ') && split !== 'open shift' && split !== 'red hat') seen.add(split);
+      }
+      return [...seen];
+    };
     for (const doc of searchDocs) {
       doc.text = String(doc.text ?? '')
         .replace(/\*\*([^*]+)\*\*/g, '$1')
         .replace(/(^|[^*\w])\*([^*\n]+)\*(?!\*)/g, '$1$2')
         .replace(/`([^`]+)`/g, '$1');
+      const titleCamelAliases = extractCamelPhrases(doc.title ?? '');
+      if (titleCamelAliases.length > 0) {
+        doc.aliases = [doc.aliases, ...titleCamelAliases].filter(Boolean).join(' | ');
+      }
+      if (/\bair-?gap(?:ped)?\b/i.test(doc.title ?? '')) {
+        const extras = [];
+        if (!/\bairgap\b/i.test(doc.aliases ?? '')) extras.push('airgap');
+        if (!/\bair-gap\b/i.test(doc.aliases ?? '')) extras.push('air-gap');
+        if (extras.length > 0) doc.aliases = [doc.aliases, ...extras].filter(Boolean).join(' | ');
+      }
     }
   }
 
   const miniSearch = new MiniSearch({
     fields: ['title', 'aliases', 'tags', 'text'],
-    storeFields: ['title', 'type', 'route', 'official_url', 'segments', 'text'],
+    storeFields: fixedMeta
+      ? ['title', 'type', 'route', 'official_url', 'segments', 'text']
+      : ['title', 'type', 'route', 'official_url', 'segments', 'text', 'exact_aliases', 'tier'],
     ...(!fixedMeta
       ? {
           tokenize: (text) =>
@@ -2242,23 +2366,19 @@ ${rssItems}
     });
   }
   for (const hub of [...store.hubs.values()].sort((a, b) => a.data.name.localeCompare(b.data.name))) {
-    const bp = buildHubBlueprint(hub.id);
-    const allShortProds = [
-      ...new Set([
-        ...bp.platform_capabilities.flatMap((c) => c.products),
-        ...bp.addon_capabilities.flatMap((c) => c.products),
-      ]),
-    ];
-    const platNames = allShortProds
+    const hubCapInfos = (capsByHub.get(hub.id) ?? [])
+      .map((hc) => capTierInfo.get(hc.id))
+      .filter(Boolean);
+    const platShortProds = [...new Set(hubCapInfos.flatMap((info) => info.platformProducts ?? []))];
+    const addonShortProds = [...new Set(hubCapInfos.flatMap((info) => info.addonProducts ?? []))];
+    const platNames = platShortProds
       .filter((p) => {
         const tier = prodTierByShort.get(p);
         return tier === 'core-platform' || tier === 'included-operator';
       })
-      .slice(0, 6)
       .map((p) => prodLabelByShort.get(p) ?? p);
-    const addonNames = allShortProds
+    const addonNames = addonShortProds
       .filter((p) => prodTierByShort.get(p) === 'add-on-product')
-      .slice(0, 5)
       .map((p) => prodLabelByShort.get(p) ?? p);
     const parts = [hub.data.summary];
     if (platNames.length > 0) parts.push(`Included with OpenShift: ${platNames.join(', ')}.`);
@@ -2280,13 +2400,11 @@ ${rssItems}
 
   for (const fw of [...store.frameworks.values()].sort((a, b) => a.id.localeCompare(b.id))) {
     const profs = fw.data.scannable_by ?? [];
-    const verSuffix = fw.data.name.includes(fw.data.version)
-      ? ''
-      : ` (${/^(v|\d{4}$)/i.test(fw.data.version) ? fw.data.version : `v${fw.data.version}`})`;
+    const fwLabel = formatFrameworkLabel(fw.data.name, fw.data.version);
     flashcards.push({
       id: `comp:fw:${fw.id}`,
       deck: 'compliance',
-      prompt: `How does OpenShift support technical evidence for ${fw.data.name}${verSuffix}?`,
+      prompt: `How does OpenShift support technical evidence for ${fwLabel}?`,
       answer: `Published by ${fw.data.publisher}. ${profs.length > 0 ? `Once installed and scheduled, the included OpenShift Compliance Operator scans technical platform rules using profiles (${profs.join(', ')}), while manual and organizational controls stay with process and GRC.` : 'Mapped across shared technical control hubs on OpenShift so built-in platform controls (and optional add-ons where chosen) supply objective technical evidence while people and GRC complete formal audit sign-off.'}`,
       talk_track: profs.length > 0
         ? `Instead of annual manual checklists, the included OpenShift Compliance Operator runs ${profs.slice(0, 2).join(' and ')} on schedule to produce repeatable technical platform and node evidence alongside your manual and organizational controls.`

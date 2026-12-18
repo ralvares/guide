@@ -653,15 +653,32 @@ export function ProductDetailPage() {
                                         <ul className="spk-feature-list">
                                           {q.product_features.map((pf) => (
                                             <li key={pf.id}>
-                                              <strong>{pf.name}:</strong> {pf.summary}{' '}
+                                              <strong>{pf.name}</strong>
+                                              {pf.since && (
+                                                <span style={{ color: 'var(--pf-t--global--text--color--subtle)', marginInlineStart: '6px', fontSize: 'var(--pf-t--global--font--size--sm)' }}>
+                                                  (Since {formatVersionLabel(pf.since)})
+                                                </span>
+                                              )}
+                                              <strong>:</strong> {pf.summary}{' '}
                                               {pf.maturity && pf.maturity !== 'ga' && (
                                                 <>
-                                                  <MaturityLabel maturityKey={pf.maturity} />{' '}
+                                                  <MaturityLabel maturityKey={pf.maturity} support={pf.support} />{' '}
                                                 </>
                                               )}
                                               <a href={pf.docs_url} target="_blank" rel="noopener noreferrer" aria-label={pf.name}>
                                                 <ExternalLinkAltIcon />
                                               </a>
+                                              {pf.support && (
+                                                <div
+                                                  style={{
+                                                    marginTop: '3px',
+                                                    fontSize: 'var(--pf-t--global--font--size--sm)',
+                                                    color: 'var(--pf-t--global--text--color--subtle)',
+                                                  }}
+                                                >
+                                                  <strong>Verified scope &amp; limits:</strong> {pf.support}
+                                                </div>
+                                              )}
                                             </li>
                                           ))}
                                         </ul>
@@ -986,6 +1003,11 @@ export function FeatureDetailPage() {
                   <div className="spk-prose">
                     <MarkdownText text={feat.summary} />
                   </div>
+                  {feat.support && (
+                    <div className="spk-callout spk-prose" style={{ marginTop: 'var(--pf-t--global--spacer--sm)' }}>
+                      <strong>Verified scope &amp; limits:</strong> {feat.support}
+                    </div>
+                  )}
                   <Content style={{ marginTop: 'var(--pf-t--global--spacer--sm)' }}>
                     <p>
                       <a href={feat.docs_url} target="_blank" rel="noopener noreferrer">

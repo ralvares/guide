@@ -23,6 +23,8 @@ say_it_like_this: >-
 variants:
   - sigstore keyless container signing
   - prove build provenance
+  - How do we sign container images?
+  - sign images
 difficulty: basic
 owner: ralvares
 status: reviewed

@@ -32,18 +32,21 @@ labs:
   - openshift-networking-demo-flow
 segment_notes:
   fsi: >-
-    PCI DSS 4.0.1 Requirement 1.3 requires verifiable CDE isolation; shared-cluster MachineSets and
-    AdminNetworkPolicy do NOT shrink CDE audit scope alone (shared etcd, control plane, and ingress) — run
-    CDE workloads on dedicated OpenShift clusters behind external stateful firewalls and validate via
-    Requirement 11.4.5 segmentation penetration testing, with Network Observability Operator (NetObserv) providing ongoing flow evidence.
+    PCI DSS 4.0.1 Requirement 1.3 requires verifiable Cardholder Data Environment (CDE) isolation;
+    shared-cluster MachineSets and AdminNetworkPolicy do NOT shrink CDE audit scope alone (shared etcd,
+    control plane, and ingress) — run CDE workloads on dedicated OpenShift clusters behind external stateful
+    firewalls and validate via Requirement 11.4.5 segmentation penetration testing, with Network Observability
+    Operator (NetObserv) providing ongoing flow evidence.
   telco: >-
-    Telco 5G cores and multi-tenant network functions combine SR-IOV/Multus VLAN attachment, User-Defined
-    Networks, dedicated worker MachineSets, and deterministic EgressIPs to separate user-plane, control-plane,
-    and management traffic across hardware interfaces.
+    Telco 5G cores and multi-tenant network functions combine Single Root I/O Virtualization (SR-IOV) and
+    Multus multi-network VLAN attachment, User-Defined Networks, dedicated worker MachineSets, and
+    deterministic EgressIPs to separate user-plane, control-plane, and management traffic across hardware
+    interfaces.
   energy-and-utilities: >-
     Kubernetes NetworkPolicies, EgressIP, and User-Defined Networks are NEVER a substitute for a NERC CIP-005
-    Electronic Security Perimeter (ESP/EAP) firewall — keep external stateful perimeter firewalls at the ESP
-    boundary and use in-cluster OVN-Kubernetes controls strictly for defense-in-depth inside the cluster.
+    Electronic Security Perimeter (ESP) / Electronic Access Point (EAP) firewall — keep external stateful
+    perimeter firewalls at the ESP boundary and use in-cluster OVN-Kubernetes controls strictly for
+    defense-in-depth inside the cluster.
 story:
   headline: Put fire doors between workloads and prove isolation to auditors
     without breaking apps.
@@ -53,22 +56,23 @@ story:
     A single vulnerable web container can turn into a full-cluster breach and
     expand PCI audit scope to every server.
   after: >-
-    Built-in and included OpenShift isolation (AdminNetworkPolicy, EgressIP, User-Defined Networks, Network
-    Observability, and OpenShift Sandboxed Containers) separates workloads and generates auditor-ready flow proof
-    with no extra SKU once configured, while optional Red Hat Advanced Cluster Security (RHACS) Network Graph
-    helps draft and simulate least-privilege NetworkPolicies across clusters.
+    Built-in and included OpenShift isolation (cluster-wide network guardrails, static outbound IPs, isolated
+    User-Defined Networks, Network Observability, and OpenShift Sandboxed Containers) separates workloads and
+    generates auditor-ready flow proof with no extra license once configured, while optional Red Hat Advanced
+    Cluster Security (RHACS) Network Graph helps draft and simulate least-privilege pod network policies
+    across clusters.
 discovery:
   - ask: If a single internet-facing web pod is compromised today, can it open a
       direct network connection to your internal databases or payment
       namespaces?
-    listen_for: Flat default Kubernetes networking, few or zero NetworkPolicies in
+    listen_for: Flat default Kubernetes networking, few or zero pod network isolation rules in
       production
     leads_to:
       - segmentation-and-isolation/enforce-default-deny
       - segmentation-and-isolation/hard-network-separation-tenants
   - ask: How do you stop application teams from accidentally deleting or loosening a
       mandatory corporate firewall rule in their namespace?
-    listen_for: Developers hold namespace admin rights, no cluster-wide AdminNetworkPolicy
+    listen_for: Developers hold namespace admin rights, no cluster-wide admin network guardrails
     leads_to:
       - segmentation-and-isolation/enforce-default-deny
   - ask: How do you prove to PCI DSS or DORA auditors that blocked traffic is
@@ -84,48 +88,50 @@ discovery:
       - segmentation-and-isolation/untrusted-or-sensitive-workloads
       - segmentation-and-isolation/keep-pci-workloads-separate
 objections:
-  - they_say: Writing Kubernetes NetworkPolicies by hand is too hard — we are afraid
+  - they_say: Writing Kubernetes pod network policies by hand is too hard — we are afraid
       of breaking production apps.
     audiences:
       - network-engineer
       - developer
-    reply: Start cleanly with OpenShift built-in AdminNetworkPolicy guardrails and
+    reply: Start cleanly with OpenShift built-in cluster-wide network guardrails and
       Network Observability flow logs (both included with OpenShift) to see real
       traffic before blocking — and optional Red Hat Advanced Cluster Security (RHACS) Network Graph can
       automatically simulate and draft least-privilege policies for you.
-  - they_say: We already use a third-party firewall/CNI or scanner instead of Red Hat Advanced Cluster Security (RHACS) — can
+  - they_say: We already use a third-party firewall/Container Network Interface (CNI) or scanner instead of Red Hat Advanced Cluster Security (RHACS) — can
       we still prove segmentation on OpenShift?
     audiences:
       - network-engineer
       - security-architect
     reply: >-
-      Yes — OpenShift includes OVN-Kubernetes AdminNetworkPolicies and
-      User-Defined Networks (built in, configured as day-2 policies) plus the
-      included Network Observability (eBPF allow/drop logs once installed and
-      enabled) and Compliance Operator (once installed and scheduled) at no
-      extra SKU, completely independent of Red Hat Advanced Cluster Security (RHACS).
+      Yes — OpenShift includes built-in cluster-wide network guardrails and
+      User-Defined Networks (configured as day-2 policies) plus the included
+      Network Observability Operator (kernel-level flow and packet-drop logs once
+      installed and enabled) and Compliance Operator (once installed and
+      scheduled) at no extra license, completely independent of Red Hat Advanced
+      Cluster Security (RHACS).
   - they_say: Our auditors insist regulated PCI or sovereign tenants cannot share
       worker nodes with other apps.
     audiences:
       - risk-compliance
       - ciso
     reply: >-
-      Dedicated worker compute pools (taints/tolerations and MachineSets),
-      User-Defined Networks for isolated tenant routing, and OpenShift Sandboxed
-      Containers (Kata VM kernels) isolate workloads and host kernels on a shared
-      cluster. When PCI DSS CDE or sovereign auditors require hard control-plane
-      and audit-scope boundaries -- because a shared cluster still shares etcd,
-      the Kubernetes API server, ingress, and cluster-wide operators -- step up
-      to QSA-validated Hosted Control Planes or dedicated clusters behind
+      Dedicated worker compute pools, User-Defined Networks for isolated tenant
+      routing, and OpenShift Sandboxed Containers (lightweight per-pod virtual
+      machines) isolate workloads and host kernels on a shared cluster. When PCI
+      DSS Cardholder Data Environment (CDE) or sovereign auditors require hard
+      control-plane and audit-scope boundaries — because a shared cluster still
+      shares the cluster state database, API control plane, ingress, and
+      cluster-wide operators — step up to Qualified Security Assessor
+      (QSA)-validated Hosted Control Planes or dedicated clusters behind
       external stateful firewalls.
-  - they_say: Does OpenShift replace our corporate perimeter firewall or WAF?
+  - they_say: Does OpenShift replace our corporate perimeter firewall or Web Application Firewall (WAF)?
     audiences:
       - network-engineer
       - ciso
-    reply: No — keep your enterprise perimeter firewall and WAF at the edge.
-      OpenShift locks down east-west pod traffic, outbound
-      EgressIP/EgressFirewall rules, and opt-in IPsec/mTLS encryption inside the
-      cluster.
+    reply: No — keep your enterprise perimeter firewall and Web Application
+      Firewall (WAF) at the edge. OpenShift locks down internal pod-to-pod
+      traffic, outbound firewall and static-IP rules, and opt-in IPsec/mutual
+      TLS encryption inside the cluster.
 owner: ralvares
 status: reviewed
 reviewed: '2026-12-18'

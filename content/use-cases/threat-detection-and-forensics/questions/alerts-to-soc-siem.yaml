@@ -21,6 +21,7 @@ say_it_like_this: >-
 variants:
   - send acs alerts to splunk siem
   - mitre attack containers mapping
+  - Does OpenShift replace our SIEM like Splunk, QRadar, or Sentinel?
 difficulty: basic
 owner: ralvares
 status: reviewed

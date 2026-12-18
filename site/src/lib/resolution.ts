@@ -5,12 +5,139 @@ type QuestionJoined = BuiltTrackPage['questions'][number];
 type RegulationRef = BuiltTrackPage['regulations'][number];
 type LabRef = BuiltTrackPage['labs'][number];
 
+export interface StackProductMeta {
+  id: string;
+  short: string;
+  name: string;
+  tier: string;
+  docs?: string;
+}
+
+export function isAddonTier(tier?: string): boolean {
+  return tier === 'add-on-product' || tier === 'partner-ecosystem';
+}
+
+export function computeExcludedProductSet(
+  products: StackProductMeta[],
+  stackMode: 'all' | 'included-only',
+  explicitExcluded: string[],
+): Set<string> {
+  const activeIds = new Set(products.map((p) => p.id));
+  const out = new Set<string>();
+  if (stackMode === 'included-only') {
+    for (const p of products) {
+      if (isAddonTier(p.tier)) out.add(p.id);
+    }
+  }
+  for (const id of explicitExcluded) {
+    if (activeIds.has(id)) out.add(id);
+  }
+  return out;
+}
+
+function escapeRe(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function stripOptionalClauses(text: string): string {
+  // Mask parenthetical optional/alternative clauses (allowing 1 nested paren pair like "(or optional ... (RHACS) ...)")
+  let cleaned = text.replace(/\((?:optional|or)\b(?:[^()]|\([^()]*\))*\)/gi, ' ');
+  // Mask non-parenthetical "optional ..." clauses up to clause separators (preserving decimal dots like 1.5 or 3.6)
+  cleaned = cleaned.replace(/\boptional\b(?:(?![,;]|(?:\.(?:\s|$))).)+/gi, ' ');
+  return cleaned;
+}
+
+function productMatchTokens(p: StackProductMeta): string[] {
+  const baseName = p.name
+    .replace(/\s+for\s+(?:Red Hat\s+)?(?:OpenShift|Kubernetes)\b.*$/i, '')
+    .trim();
+  const raw = [p.name, baseName, p.short].filter((t) => t && t.length >= 3);
+  return [...new Set(raw)];
+}
+
+function mentionsProductInText(text: string, p: StackProductMeta): boolean {
+  if (!text) return false;
+  for (const tok of productMatchTokens(p)) {
+    const re = new RegExp(`\\b${escapeRe(tok)}\\b`, 'i');
+    if (re.test(text)) return true;
+  }
+  return false;
+}
+
+function mentionsRequiredExcludedProduct(
+  text: string,
+  excludedMeta: StackProductMeta[],
+): boolean {
+  if (!text || excludedMeta.length === 0) return false;
+  const requiredText = stripOptionalClauses(text);
+  for (const p of excludedMeta) {
+    if (mentionsProductInText(requiredText, p)) return true;
+  }
+  return false;
+}
+
+function docsProductSlug(url?: string): string {
+  const m = String(url ?? '').match(/\/en\/documentation\/([^/]+)(?:\/|$)/i);
+  return m ? m[1].toLowerCase() : '';
+}
+
+export function isDemoAllowedForStack(
+  demo: { title: string; capabilities: string[]; environment?: { needs?: string } },
+  capProducts: Map<string, string[]>,
+  excluded: Set<string>,
+  products: StackProductMeta[],
+): boolean {
+  if (excluded.size === 0) return true;
+  const prodIds = [...new Set(demo.capabilities.flatMap((cid) => capProducts.get(cid) ?? []))];
+  if (prodIds.length > 0 && prodIds.every((pid) => excluded.has(pid))) return false;
+  const excludedMeta = products.filter((p) => excluded.has(p.id));
+  const needs = demo.environment?.needs ?? '';
+  if (mentionsRequiredExcludedProduct(needs, excludedMeta)) return false;
+  // If an excluded product is explicitly listed in environment.needs ONLY inside an optional clause,
+  // do not reject the demo due to a generic phrase match in demo.title.
+  const titleExcludedMeta = excludedMeta.filter(
+    (p) => !(mentionsProductInText(needs, p) && !mentionsRequiredExcludedProduct(needs, [p])),
+  );
+  if (mentionsRequiredExcludedProduct(demo.title, titleExcludedMeta)) return false;
+  return true;
+}
+
+export function isLabAllowedForStack(
+  lab: { key: string; title: string; url?: string; summary?: string },
+  labProducts: Map<string, string[]>,
+  excluded: Set<string>,
+  products: StackProductMeta[],
+): boolean {
+  if (excluded.size === 0) return true;
+  const excludedMeta = products.filter((p) => excluded.has(p.id));
+  const summary = lab.summary ?? '';
+  const prodIds = labProducts.get(lab.key) ?? [];
+  if (prodIds.length > 0 && prodIds.every((pid) => excluded.has(pid))) {
+    // Allow if the lab summary explicitly marks all of those excluded products as optional
+    // (indicating a non-excluded built-in/free path, such as UBI Minimal alongside optional Hardened Images).
+    const allMarkedOptionalInSummary = prodIds.every((pid) => {
+      const meta = excludedMeta.find((p) => p.id === pid);
+      return Boolean(meta && mentionsProductInText(summary, meta) && !mentionsRequiredExcludedProduct(summary, [meta]));
+    });
+    if (!allMarkedOptionalInSummary) return false;
+  }
+  if (mentionsRequiredExcludedProduct(lab.title, excludedMeta)) return false;
+  if (mentionsRequiredExcludedProduct(summary, excludedMeta)) return false;
+  const labSlug = docsProductSlug(lab.url);
+  if (labSlug) {
+    for (const p of excludedMeta) {
+      if ((p.tier === 'core-platform' || isAddonTier(p.tier)) && docsProductSlug(p.docs) === labSlug) return false;
+    }
+  }
+  return true;
+}
+
 export function isEffectiveSegment(segment: string): boolean {
   return Boolean(segment) && segment !== 'cross-industry';
 }
 
 export function formatVersionLabel(version: string): string {
-  return /^(v|\d{4}\b)/i.test(version) ? version : `v${version}`;
+  return /^[a-z]/i.test(version) || /^\d{4}\b/.test(version) ? version : `v${version}`;
 }
 
 export function shouldShowShort(name: string, short?: string): boolean {

@@ -36,9 +36,9 @@ outcomes:
   risk: >-
     Blocks misconfigured or risky deployments at the API door without adding
     fragile third-party webhook bottlenecks.
-  metric: 100% of API admission policy checks evaluated in-process with zero
-    external webhook latency.
-  effort: Standard Kubernetes YAML + CEL expressions managed cleanly via GitOps.
+  metric: Percentage of manifest-level configuration guardrails evaluated in-process
+    without external webhook latency.
+  effort: Built-in declarative Kubernetes admission rules managed cleanly via GitOps without external webhook servers.
   money: >-
     Included natively in OpenShift - eliminates separate webhook infrastructure
     for standard Kubernetes guardrails.

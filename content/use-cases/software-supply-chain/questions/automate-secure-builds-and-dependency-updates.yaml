@@ -4,17 +4,18 @@ answer: >-
   Start with opt-in included OpenShift Pipelines (once installed and configured with Tekton Chains and signing keys or optional Red Hat Trusted Artifact Signer (RHTAS)) for automated build provenance and free minimal Red Hat Universal Base Image (UBI)
   bases (no extra SKU). Then layer modular optional Red Hat add-ons depending on what you need: Red Hat
   Dependency Analytics (RHDA) IDE plugin queries the Red Hat Trusted Profile Analyzer (RHTPA) Exhort backend
-  endpoint for dependency vulnerability reports; Red Hat Advanced Developer Suite — Software Supply Chain
+  endpoint for dependency vulnerability reports (see the Visibility & Inventory track for full RHTPA SBOM/VEX
+  inventory); Red Hat Advanced Developer Suite — Software Supply Chain
   (RHADS-SSC) runs SLSA Build L3 Tekton pipelines (SLSA Build L2 for external CI providers) with Conforma
   promotion gates (check the linked feature cards below for supported OpenShift, air-gap, FIPS, and CPU
-  architecture limits); and Renovate configured with Red Hat
-  Lightwell presets (schedule-based rather than real-time) automatically opens pull requests for pinned
-  Lightwell `.rhlw-*` security backports so patches reach production without manual ticket chasing. Dedicated
-  source-code SAST/DAST scanners remain complementary.
+  architecture limits); and Renovate configured with Red Hat Lightwell presets automatically opens pull
+  requests for pinned Lightwell security backports (check the linked feature card below for sync cadence and
+  versioning details) so patches reach production without manual ticket chasing. Dedicated
+  source-code Static and Dynamic Application Security Testing (SAST/DAST) scanners remain complementary.
 capabilities:
+  - signing-and-provenance
   - policy-gate-on-promotion
   - automated-dependency-updates
-  - sbom-inventory
 intent: how-it-works
 why_they_ask: >-
   Security alerts that arrive weeks after deployment create massive developer friction, and manually chasing

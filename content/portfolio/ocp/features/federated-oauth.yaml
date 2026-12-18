@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: Federated OAuth with OIDC/LDAP and IdP MFA
+name: Federated SSO & OAuth (OIDC, LDAP & enterprise IdP MFA)
 summary: >-
-  Integrates cluster authentication with enterprise identity providers via the built-in OAuth server (OIDC
-  and LDAP natively; SAML 2.0 via optional Red Hat build of Keycloak) or direct external OIDC authentication
-  bypassing the built-in OAuth server.
+  Integrates cluster authentication with enterprise single sign-on (SSO) identity providers via the built-in
+  OAuth server (OIDC and LDAP natively; SAML 2.0 via optional Red Hat build of Keycloak) or direct external
+  OIDC authentication bypassing the built-in OAuth server.
 stages:
   - platform
 maturity: ga

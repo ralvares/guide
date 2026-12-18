@@ -3,12 +3,12 @@ text: How do we safely sandbox autonomous AI agents so prompt injection cannot s
 answer: >-
   Never rely on LLM prompt guardrails alone - models can be tricked by indirect prompt injections hidden in
   code, PRs, or emails. Layer OS-enforced isolation on OpenShift: run containers non-root with default-deny
-  AdminNetworkPolicies (built in), isolate untrusted AI-generated code in dedicated Kata micro-VM kernels via
+  AdminNetworkPolicies and opt-in EgressFirewall rules (built in) to confine outbound network reach, isolate untrusted AI-generated code in dedicated Kata micro-VM kernels via
   OpenShift Sandboxed Containers 1.14 (included operator delivering Kata VM isolation, with Red Hat build of Agent
   Sandbox 1.0 GA shipping under the OSC umbrella as a separate opt-in Operator via `agentSandbox=true`, disabled by default), and wrap the agent process with OpenShell (Technology Preview standalone Helm deployment in
   optional OpenShift AI 3.6 requiring Agent Sandbox 1.0 GA, customer-managed OIDC, and PostgreSQL, not managed by
-  the OpenShift AI Operator — adding gateway-mediated access controls, credential management, workspace-based
-  access management, mTLS, and controlled network egress). Because Kata micro-VMs isolate the workload in a
+  the OpenShift AI Operator — adding gateway-mediated access controls, credential management, and workspace-based
+  access management). Because Kata micro-VMs isolate the workload in a
   lightweight guest kernel while OpenShell governs agent access without extra LLM round-trips, the two layers
   work together with minimal latency overhead compared to multi-second LLM inference and external tool-call latency.
 capabilities:
@@ -27,14 +27,14 @@ variants:
   - indirect prompt injection autonomous coding agents
   - sandbox untrusted ai generated code kata containers
   - openshell kata sandboxed containers minimal latency overhead agent isolation
+  - How do we secure autonomous AI agents?
 difficulty: intermediate
 audiences:
   ciso: >-
     Autonomous AI agents need OS-level containment, not prompt filters alone. OpenShift's built-in non-root
-    guardrails, network policies, and included Sandboxed Containers 1.14 (with Agent Sandbox 1.0 GA) are generally
+    guardrails, network and egress firewall policies, and included Sandboxed Containers 1.14 (with Agent Sandbox 1.0 GA) are generally
     available today to limit blast radius, while OpenShell adds gateway-mediated sandbox access controls,
-    credential management, and controlled network egress in Technology Preview as a standalone Helm deployment
-    with optional OpenShift AI 3.6.
+    credential management, and workspace-based access management in Technology Preview with optional OpenShift AI 3.6.
 owner: ralvares
 status: reviewed
 reviewed: '2026-12-18'

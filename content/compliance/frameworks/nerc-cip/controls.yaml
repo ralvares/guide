@@ -10,7 +10,7 @@
   hub: platform-compliance
   relation: intersects
   resolution: process
-  resolution_note: "Effective April 1, 2026 (adding Low-Impact BES vendor electronic remote access supply chain controls under Attachment 1, Section 6); organizational cyber security policies and senior-manager approvals are utility-owned governance duties."
+  resolution_note: "Phased mandatory compliance dates per the NERC Implementation Plan for CIP-003-9 (adding Low-Impact BES vendor electronic remote access supply chain controls under Attachment 1, Section 6); organizational cyber security policies and senior-manager approvals are utility-owned governance duties."
 - key: "CIP-004-7"
   title: Personnel security training, risk checks, and access revocation
   hub: identity-and-access-control
@@ -22,7 +22,7 @@
   hub: network-segmentation
   relation: intersects
   resolution: via-product
-  resolution_note: "OpenShift TLS profiles, NetworkPolicies, and Compliance Operator ocp4-nerc-cip checks cover cluster-side network controls only. High- and Medium-Impact BES workloads require dedicated OpenShift clusters and hardware inside a physical and firewall-enforced Electronic Security Perimeter (ESP) behind an Electronic Access Point (EAP); co-tenanting BES and non-BES workloads via Kubernetes NetworkPolicy alone is NOT an EAP and pulls the entire cluster, hypervisor, storage, and management plane into ESP/CIP scope. CIP-005-7 R2 Intermediate Systems (jump hosts), MFA for Interactive Remote Access, and R2.4/R2.5 vendor remote-access session monitoring and termination live in utility network and PAM infrastructure."
+  resolution_note: "OpenShift TLS profiles, NetworkPolicies, and Compliance Operator ocp4-nerc-cip checks cover cluster-side network controls only. High- and Medium-Impact BES Cyber Systems and their associated PCAs require dedicated OpenShift clusters and hardware inside a logical, firewall-enforced Electronic Security Perimeter (ESP) behind an Electronic Access Point (EAP) (distinct from the CIP-006-6 Physical Security Perimeter, with EACMS/PACS remaining in CIP scope even outside the ESP); co-tenanting BES and non-BES workloads via Kubernetes NetworkPolicy alone is NOT an EAP and pulls the entire cluster, hypervisor, storage, and management plane into ESP/CIP scope. CIP-005-7 R2 Intermediate Systems (jump hosts), MFA for Interactive Remote Access, and R2.4/R2.5 vendor remote-access session monitoring and termination live in utility network and PAM infrastructure."
 - key: "CIP-006-6"
   title: Physical security perimeters for BES Cyber Systems
   hub: platform-compliance
@@ -34,7 +34,7 @@
   hub: vulnerability-management
   relation: intersects
   resolution: via-product
-  resolution_note: "Compliance Operator ocp4-nerc-cip, ocp4-nerc-cip-node, and rhcos4-nerc-cip check OpenShift/Red Hat Enterprise Linux CoreOS (RHCOS) logical port, API/node audit, SCC, and RBAC settings only. CIP-007-6 spans all five mandatory utility-owned requirements across BES Cyber Systems, EACMS, PACS, and PCAs: R1 physical ports (USB, unused NICs, BMC/iLO/iDRAC) and logical ports; R2 formal 35-day security patch evaluation and apply-or-mitigation plans across firmware, hypervisors, network gear, RHCOS, and containers; R3 malicious code prevention (including Transient Cyber Assets/USB; RHCOS immutability, restricted-v2 SCC, and Red Hat Advanced Cluster Security (RHACS) require a documented utility technical rationale); R4 event monitoring, R4.3 90-day minimum log retention for High-Impact and Medium-Impact Control Centers in external WORM/SIEM (local node logs rotate quickly), and R4.4 mandatory documented human review at least every 15 calendar days for High-Impact BES and associated EACMS/PCA; R5 removing default passwords (including manual kubeadmin deletion), restricting/justifying shared accounts, password rotation, and failed-login lockout in corporate IdP/PAM."
+  resolution_note: "Compliance Operator ocp4-nerc-cip, ocp4-nerc-cip-node, and rhcos4-nerc-cip check OpenShift/Red Hat Enterprise Linux CoreOS (RHCOS) logical port, API/node audit, SCC, and RBAC settings only. CIP-007-6 spans all five mandatory utility-owned requirements across BES Cyber Systems, EACMS, PACS, and PCAs: R1 physical ports (USB, unused NICs, BMC/iLO/iDRAC) and logical ports; R2 formal 35-day security patch evaluation and apply-or-mitigation plans across firmware, hypervisors, network gear, RHCOS, and containers; R3 malicious code prevention (RHCOS immutability, restricted non-root SCCs, and Red Hat Advanced Cluster Security (RHACS) require a documented utility technical rationale; Transient Cyber Asset/Removable Media malware controls are governed separately under CIP-010-4 R4); R4 event monitoring, R4.3 90-day minimum log retention for High-Impact and Medium-Impact Control Centers in external WORM/SIEM (local node logs rotate quickly), and R4.4 mandatory documented human review at least every 15 calendar days for High-Impact BES and associated EACMS/PCA; R5 removing default passwords (including manual kubeadmin deletion), restricting/justifying shared accounts, password rotation, and failed-login lockout in corporate IdP/PAM."
 - key: "CIP-008-6"
   title: Cyber security incident response planning and E-ISAC/CISA reporting
   hub: runtime-threat-detection
@@ -64,7 +64,7 @@
   hub: secrets-and-cryptography
   relation: intersects
   resolution: process
-  resolution_note: "Effective July 1, 2026; mandates protecting confidentiality, integrity, and availability of Real-time Assessment and Real-time Monitoring data and inter-Control-Center SCADA/EMS communication links (including WAN carrier diversity, redundant links, and failover) in utility WAN infrastructure; OpenShift TLS and opt-in IPsec protect cluster traffic only."
+  resolution_note: "Approved by FERC Order May 23, 2024 (Docket No. RD24-3-000; effective date per the NERC Implementation Plan for CIP-012-2); mandates protecting confidentiality, integrity, and availability of Real-time Assessment and Real-time Monitoring data and inter-Control-Center SCADA/EMS communication links (including WAN carrier diversity, redundant links, and failover) in utility WAN infrastructure; OpenShift TLS and opt-in IPsec protect cluster traffic only."
 - key: "CIP-013-2"
   title: Supply Chain Risk Management
   hub: supply-chain-integrity

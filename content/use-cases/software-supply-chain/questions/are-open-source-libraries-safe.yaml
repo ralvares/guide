@@ -4,11 +4,11 @@ answer: >-
   Start with package governance and IDE checks, then layer modular optional Red Hat supply-chain tools: optional
   Red Hat Dependency Analytics (RHDA) and Red Hat Trusted Profile Analyzer (RHTPA) evaluate Software Bills of
   Materials (SBOMs) with official Vulnerability Exploitability eXchange (VEX) verdicts to highlight genuinely
-  risky dependencies; optional Red Hat Trusted Libraries (curated Python 3.12.x manylinux wheels
-  via pip at https://packages.redhat.com/trusted-libraries/python/ without service account credentials) delivers
-  pre-built libraries rebuilt by Red Hat from verified upstream source code; and optional Red Hat Lightwell supplies signed,
+  risky dependencies; optional Red Hat Trusted Libraries delivers curated, pre-built packages rebuilt by Red Hat
+  from verified upstream source code (check the linked feature card below for current language ecosystems and
+  package index details); and optional Red Hat Lightwell supplies signed,
   backported fixes for pinned Java (Maven) and Python (PyPI) libraries when major upgrades would break apps.
-  Honest boundary: keep dedicated SAST and code-scanning tools to inspect your own custom source code.
+  Honest boundary: keep dedicated Static Application Security Testing (SAST) and code-scanning tools to inspect your own custom source code.
 capabilities:
   - trusted-dependencies
   - backported-remediation

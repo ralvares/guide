@@ -40,7 +40,7 @@ solution_layers:
     Design stateless workloads so terminating a compromised pod does not take down critical customer
     operations.
   platform: >-
-    Built-in OpenShift restricted-v2 non-root SCCs, opt-in readOnlyRootFilesystem containers, and configured
+    Built-in OpenShift restricted non-root SCCs, opt-in readOnlyRootFilesystem containers, and configured
     default-deny NetworkPolicies contain runtime blast radius natively before adding automated pod termination.
   products: >-
     Red Hat Advanced Cluster Security (RHACS) runtime policies detect anomalous process execution and can alert

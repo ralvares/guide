@@ -16,7 +16,7 @@ hubs:
 outcomes:
   risk: Ensures every newly provisioned cluster ships with the full security stack from day one.
   metric: Time to onboard a new cluster to full security baseline.
-  effort: GitOps + OpenShift Platform Plus PolicySet.
+  effort: GitOps paired with fleet-wide Red Hat Advanced Cluster Management (RHACM) security policy bundles.
   money: Repeatable day-1 security in a box.
 labs:
   - gitops-rhacm-fleet-governance

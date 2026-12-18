@@ -1130,6 +1130,9 @@
                         "ready",
                         "wip"
                       ]
+                    },
+                    "summary": {
+                      "type": "string"
                     }
                   }
                 },
@@ -1220,6 +1223,9 @@
                     "ready",
                     "wip"
                   ]
+                },
+                "summary": {
+                  "type": "string"
                 }
               }
             }
@@ -1565,6 +1571,9 @@
               "ready",
               "wip"
             ]
+          },
+          "summary": {
+            "type": "string"
           }
         }
       }

@@ -7,6 +7,7 @@ aliases:
   - NIST
   - NIST 800-53
   - SP 800-53
+  - FedRAMP
 scannable_by:
   - ocp4-moderate
   - ocp4-moderate-node
@@ -24,7 +25,7 @@ auditor_guidance:
     gateways, IdP, SIEM, databases, custom apps, and OpenShift. OpenShift is a system component inside
     that boundary, not an accredited boundary itself, and most controls contain customer or agency
     Organization-Defined Parameters (ODPs). This kit catalogues 180 cloud/platform-relevant controls
-    verified directly against the cached NIST SP 800-53 Rev 5 PDF (FedRAMP or agency baseline counts
+    verified directly against the official NIST SP 800-53 Rev 5 publication (FedRAMP or agency baseline counts
     and ODPs are external overlays defined by the authorizing body).
   what_auditors_ask:
     - Show me your System Security Plan (SSP) authorization boundary diagram, inherited vs customer-implemented control matrix, and exact Organization-Defined Parameters for your target baseline.
@@ -36,7 +37,7 @@ auditor_guidance:
     - Do not claim FIPS mode can be toggled on after cluster installation, or that OpenShift FIPS mode validates third-party statically linked non-FIPS binaries inside customer container images.
   evidence_artifacts:
     - Signed System Security Plan (SSP), Authorization Boundary diagram, Customer Responsibility Matrix (CRM), and Plan of Action and Milestones (POA&M, CA-5).
-    - Timestamped Compliance Operator ocp4-moderate/high and rhcos4-moderate/high ARF/XCCDF results, install-time FIPS verification output (fips-mode-setup --check), and immutable MachineConfig/GitOps baselines (CM-2/CM-6).
+    - Timestamped Compliance Operator ocp4-moderate/high and rhcos4-moderate/high ARF/XCCDF results, install-time FIPS verification output (update-crypto-policies --show and /proc/sys/crypto/fips_enabled), and immutable MachineConfig/GitOps baselines (CM-2/CM-6).
     - RA-5 scan bundles combining Red Hat Advanced Cluster Security (RHACS) and Quay container scans with external OS/DB/DAST scanner reports, external WORM SIEM AU-9 access-control proof, and IdP MFA logs (IA-2).
 owner: ralvares
 status: reviewed

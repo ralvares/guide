@@ -118,6 +118,8 @@ export interface BuiltCapabilityPage {
           product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
           maturity: string;
           docs_url: string;
+          since?: string;
+          support?: string;
         }[];
       }[];
       addon_capabilities: {
@@ -137,6 +139,8 @@ export interface BuiltCapabilityPage {
           product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
           maturity: string;
           docs_url: string;
+          since?: string;
+          support?: string;
         }[];
       }[];
       process_capabilities: {
@@ -213,6 +217,7 @@ export interface BuiltCapabilityPage {
     audiences?: string[];
     minutes?: number;
     lab_status: 'ready' | 'wip';
+    summary?: string;
   }[];
   demos: {
     id: string;
@@ -249,6 +254,7 @@ export interface BuiltCapabilityPage {
       audiences?: string[];
       minutes?: number;
       lab_status: 'ready' | 'wip';
+      summary?: string;
     };
     setup?: string[];
     if_it_fails?: string[];
@@ -293,6 +299,7 @@ export interface BuiltCapabilityPage {
           audiences?: string[];
           minutes?: number;
           lab_status: 'ready' | 'wip';
+          summary?: string;
         }
       | undefined;
   }[];
@@ -448,6 +455,8 @@ export interface BuiltCapabilityPage {
               product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
               maturity: string;
               docs_url: string;
+              since?: string;
+              support?: string;
             }[];
           }[];
           addon_capabilities: {
@@ -467,6 +476,8 @@ export interface BuiltCapabilityPage {
               product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
               maturity: string;
               docs_url: string;
+              since?: string;
+              support?: string;
             }[];
           }[];
           process_capabilities: {
@@ -543,6 +554,7 @@ export interface BuiltCapabilityPage {
         audiences?: string[];
         minutes?: number;
         lab_status: 'ready' | 'wip';
+        summary?: string;
       }[]
     | {
         id: string;
@@ -579,6 +591,7 @@ export interface BuiltCapabilityPage {
           audiences?: string[];
           minutes?: number;
           lab_status: 'ready' | 'wip';
+          summary?: string;
         };
         setup?: string[];
         if_it_fails?: string[];
@@ -623,6 +636,7 @@ export interface BuiltCapabilityPage {
               audiences?: string[];
               minutes?: number;
               lab_status: 'ready' | 'wip';
+              summary?: string;
             }
           | undefined;
       }[]
@@ -931,6 +945,7 @@ export interface BuiltCvePage {
       audiences?: string[];
       minutes?: number;
       lab_status: 'ready' | 'wip';
+      summary?: string;
     };
     setup?: string[];
     if_it_fails?: string[];
@@ -975,6 +990,7 @@ export interface BuiltCvePage {
           audiences?: string[];
           minutes?: number;
           lab_status: 'ready' | 'wip';
+          summary?: string;
         }
       | undefined;
   }[];
@@ -1067,6 +1083,7 @@ export interface BuiltCvePage {
           audiences?: string[];
           minutes?: number;
           lab_status: 'ready' | 'wip';
+          summary?: string;
         };
         setup?: string[];
         if_it_fails?: string[];
@@ -1111,6 +1128,7 @@ export interface BuiltCvePage {
               audiences?: string[];
               minutes?: number;
               lab_status: 'ready' | 'wip';
+              summary?: string;
             }
           | undefined;
       }[]
@@ -1158,6 +1176,7 @@ export interface BuiltDemoPage {
     audiences?: string[];
     minutes?: number;
     lab_status: 'ready' | 'wip';
+    summary?: string;
   };
   setup?: string[];
   if_it_fails?: string[];
@@ -1202,6 +1221,7 @@ export interface BuiltDemoPage {
         audiences?: string[];
         minutes?: number;
         lab_status: 'ready' | 'wip';
+        summary?: string;
       }
     | undefined;
 }
@@ -1333,6 +1353,8 @@ export interface BuiltFrameworkPage {
             product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
             maturity: string;
             docs_url: string;
+            since?: string;
+            support?: string;
           }[];
         }[];
         addon_capabilities: {
@@ -1352,6 +1374,8 @@ export interface BuiltFrameworkPage {
             product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
             maturity: string;
             docs_url: string;
+            since?: string;
+            support?: string;
           }[];
         }[];
         process_capabilities: {
@@ -1474,6 +1498,8 @@ export interface BuiltFrameworkPage {
           product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
           maturity: string;
           docs_url: string;
+          since?: string;
+          support?: string;
         }[];
       }[];
       addon_capabilities: {
@@ -1493,6 +1519,8 @@ export interface BuiltFrameworkPage {
           product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
           maturity: string;
           docs_url: string;
+          since?: string;
+          support?: string;
         }[];
       }[];
       process_capabilities: {
@@ -1624,6 +1652,8 @@ export interface BuiltFrameworkPage {
                 product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
                 maturity: string;
                 docs_url: string;
+                since?: string;
+                support?: string;
               }[];
             }[];
             addon_capabilities: {
@@ -1643,6 +1673,8 @@ export interface BuiltFrameworkPage {
                 product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
                 maturity: string;
                 docs_url: string;
+                since?: string;
+                support?: string;
               }[];
             }[];
             process_capabilities: {
@@ -1765,6 +1797,8 @@ export interface BuiltFrameworkPage {
               product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
               maturity: string;
               docs_url: string;
+              since?: string;
+              support?: string;
             }[];
           }[];
           addon_capabilities: {
@@ -1784,6 +1818,8 @@ export interface BuiltFrameworkPage {
               product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
               maturity: string;
               docs_url: string;
+              since?: string;
+              support?: string;
             }[];
           }[];
           process_capabilities: {
@@ -2227,6 +2263,7 @@ export interface BuiltNewsPage {
         audiences?: string[];
         minutes?: number;
         lab_status: 'ready' | 'wip';
+        summary?: string;
       };
       setup?: string[];
       if_it_fails?: string[];
@@ -2271,6 +2308,7 @@ export interface BuiltNewsPage {
             audiences?: string[];
             minutes?: number;
             lab_status: 'ready' | 'wip';
+            summary?: string;
           }
         | undefined;
     }[];
@@ -2282,6 +2320,7 @@ export interface BuiltNewsPage {
       audiences?: string[];
       minutes?: number;
       lab_status: 'ready' | 'wip';
+      summary?: string;
     }[];
     gaps: {
       id: string;
@@ -2567,6 +2606,7 @@ export interface BuiltNewsPage {
             audiences?: string[];
             minutes?: number;
             lab_status: 'ready' | 'wip';
+            summary?: string;
           };
           setup?: string[];
           if_it_fails?: string[];
@@ -2611,6 +2651,7 @@ export interface BuiltNewsPage {
                 audiences?: string[];
                 minutes?: number;
                 lab_status: 'ready' | 'wip';
+                summary?: string;
               }
             | undefined;
         }[]
@@ -2622,6 +2663,7 @@ export interface BuiltNewsPage {
           audiences?: string[];
           minutes?: number;
           lab_status: 'ready' | 'wip';
+          summary?: string;
         }[]
       | {
           id: string;
@@ -2853,6 +2895,7 @@ export interface BuiltNewsPage {
         audiences?: string[];
         minutes?: number;
         lab_status: 'ready' | 'wip';
+        summary?: string;
       };
       setup?: string[];
       if_it_fails?: string[];
@@ -2897,6 +2940,7 @@ export interface BuiltNewsPage {
             audiences?: string[];
             minutes?: number;
             lab_status: 'ready' | 'wip';
+            summary?: string;
           }
         | undefined;
     }[];
@@ -2989,6 +3033,7 @@ export interface BuiltNewsPage {
             audiences?: string[];
             minutes?: number;
             lab_status: 'ready' | 'wip';
+            summary?: string;
           };
           setup?: string[];
           if_it_fails?: string[];
@@ -3033,6 +3078,7 @@ export interface BuiltNewsPage {
                 audiences?: string[];
                 minutes?: number;
                 lab_status: 'ready' | 'wip';
+                summary?: string;
               }
             | undefined;
         }[]
@@ -3078,6 +3124,7 @@ export interface BuiltNewsPage {
       audiences?: string[];
       minutes?: number;
       lab_status: 'ready' | 'wip';
+      summary?: string;
     };
     setup?: string[];
     if_it_fails?: string[];
@@ -3122,6 +3169,7 @@ export interface BuiltNewsPage {
           audiences?: string[];
           minutes?: number;
           lab_status: 'ready' | 'wip';
+          summary?: string;
         }
       | undefined;
   }[];
@@ -3483,6 +3531,7 @@ export interface BuiltNewsPage {
             audiences?: string[];
             minutes?: number;
             lab_status: 'ready' | 'wip';
+            summary?: string;
           };
           setup?: string[];
           if_it_fails?: string[];
@@ -3527,6 +3576,7 @@ export interface BuiltNewsPage {
                 audiences?: string[];
                 minutes?: number;
                 lab_status: 'ready' | 'wip';
+                summary?: string;
               }
             | undefined;
         }[];
@@ -3538,6 +3588,7 @@ export interface BuiltNewsPage {
           audiences?: string[];
           minutes?: number;
           lab_status: 'ready' | 'wip';
+          summary?: string;
         }[];
         gaps: {
           id: string;
@@ -3823,6 +3874,7 @@ export interface BuiltNewsPage {
                 audiences?: string[];
                 minutes?: number;
                 lab_status: 'ready' | 'wip';
+                summary?: string;
               };
               setup?: string[];
               if_it_fails?: string[];
@@ -3867,6 +3919,7 @@ export interface BuiltNewsPage {
                     audiences?: string[];
                     minutes?: number;
                     lab_status: 'ready' | 'wip';
+                    summary?: string;
                   }
                 | undefined;
             }[]
@@ -3878,6 +3931,7 @@ export interface BuiltNewsPage {
               audiences?: string[];
               minutes?: number;
               lab_status: 'ready' | 'wip';
+              summary?: string;
             }[]
           | {
               id: string;
@@ -4109,6 +4163,7 @@ export interface BuiltNewsPage {
             audiences?: string[];
             minutes?: number;
             lab_status: 'ready' | 'wip';
+            summary?: string;
           };
           setup?: string[];
           if_it_fails?: string[];
@@ -4153,6 +4208,7 @@ export interface BuiltNewsPage {
                 audiences?: string[];
                 minutes?: number;
                 lab_status: 'ready' | 'wip';
+                summary?: string;
               }
             | undefined;
         }[];
@@ -4245,6 +4301,7 @@ export interface BuiltNewsPage {
                 audiences?: string[];
                 minutes?: number;
                 lab_status: 'ready' | 'wip';
+                summary?: string;
               };
               setup?: string[];
               if_it_fails?: string[];
@@ -4289,6 +4346,7 @@ export interface BuiltNewsPage {
                     audiences?: string[];
                     minutes?: number;
                     lab_status: 'ready' | 'wip';
+                    summary?: string;
                   }
                 | undefined;
             }[]
@@ -4334,6 +4392,7 @@ export interface BuiltNewsPage {
           audiences?: string[];
           minutes?: number;
           lab_status: 'ready' | 'wip';
+          summary?: string;
         };
         setup?: string[];
         if_it_fails?: string[];
@@ -4378,6 +4437,7 @@ export interface BuiltNewsPage {
               audiences?: string[];
               minutes?: number;
               lab_status: 'ready' | 'wip';
+              summary?: string;
             }
           | undefined;
       }[]
@@ -4628,6 +4688,8 @@ export interface BuiltProductPage {
       summary: string;
       maturity: string;
       docs_url: string;
+      since?: string;
+      support?: string;
     }[];
     companion_products?: {
       id: string;
@@ -4794,6 +4856,8 @@ export interface BuiltProductPage {
           summary: string;
           maturity: string;
           docs_url: string;
+          since?: string;
+          support?: string;
         }[];
         companion_products?: {
           id: string;
@@ -4903,6 +4967,8 @@ export interface BuiltRegulationRegionPage {
             product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
             maturity: string;
             docs_url: string;
+            since?: string;
+            support?: string;
           }[];
         }[];
         addon_capabilities: {
@@ -4922,6 +4988,8 @@ export interface BuiltRegulationRegionPage {
             product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
             maturity: string;
             docs_url: string;
+            since?: string;
+            support?: string;
           }[];
         }[];
         process_capabilities: {
@@ -5011,6 +5079,8 @@ export interface BuiltRegulationRegionPage {
                 product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
                 maturity: string;
                 docs_url: string;
+                since?: string;
+                support?: string;
               }[];
             }[];
             addon_capabilities: {
@@ -5030,6 +5100,8 @@ export interface BuiltRegulationRegionPage {
                 product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
                 maturity: string;
                 docs_url: string;
+                since?: string;
+                support?: string;
               }[];
             }[];
             process_capabilities: {
@@ -5192,6 +5264,7 @@ export interface BuiltToday {
         audiences?: string[];
         minutes?: number;
         lab_status: 'ready' | 'wip';
+        summary?: string;
       };
       setup?: string[];
       if_it_fails?: string[];
@@ -5236,6 +5309,7 @@ export interface BuiltToday {
             audiences?: string[];
             minutes?: number;
             lab_status: 'ready' | 'wip';
+            summary?: string;
           }
         | undefined;
     }[];
@@ -5328,6 +5402,7 @@ export interface BuiltToday {
             audiences?: string[];
             minutes?: number;
             lab_status: 'ready' | 'wip';
+            summary?: string;
           };
           setup?: string[];
           if_it_fails?: string[];
@@ -5372,6 +5447,7 @@ export interface BuiltToday {
                 audiences?: string[];
                 minutes?: number;
                 lab_status: 'ready' | 'wip';
+                summary?: string;
               }
             | undefined;
         }[]
@@ -6150,6 +6226,7 @@ export interface BuiltTrackPage {
         audiences?: string[];
         minutes?: number;
         lab_status: 'ready' | 'wip';
+        summary?: string;
       };
       setup?: string[];
       if_it_fails?: string[];
@@ -6194,6 +6271,7 @@ export interface BuiltTrackPage {
             audiences?: string[];
             minutes?: number;
             lab_status: 'ready' | 'wip';
+            summary?: string;
           }
         | undefined;
     }[];
@@ -6205,6 +6283,7 @@ export interface BuiltTrackPage {
       audiences?: string[];
       minutes?: number;
       lab_status: 'ready' | 'wip';
+      summary?: string;
     }[];
     gaps: {
       id: string;
@@ -6490,6 +6569,7 @@ export interface BuiltTrackPage {
             audiences?: string[];
             minutes?: number;
             lab_status: 'ready' | 'wip';
+            summary?: string;
           };
           setup?: string[];
           if_it_fails?: string[];
@@ -6534,6 +6614,7 @@ export interface BuiltTrackPage {
                 audiences?: string[];
                 minutes?: number;
                 lab_status: 'ready' | 'wip';
+                summary?: string;
               }
             | undefined;
         }[]
@@ -6545,6 +6626,7 @@ export interface BuiltTrackPage {
           audiences?: string[];
           minutes?: number;
           lab_status: 'ready' | 'wip';
+          summary?: string;
         }[]
       | {
           id: string;
@@ -6651,6 +6733,7 @@ export interface BuiltTrackPage {
     audiences?: string[];
     minutes?: number;
     lab_status: 'ready' | 'wip';
+    summary?: string;
   }[];
   resources: {
     id: string;
@@ -7019,6 +7102,7 @@ export interface BuiltTrackPage {
             audiences?: string[];
             minutes?: number;
             lab_status: 'ready' | 'wip';
+            summary?: string;
           };
           setup?: string[];
           if_it_fails?: string[];
@@ -7063,6 +7147,7 @@ export interface BuiltTrackPage {
                 audiences?: string[];
                 minutes?: number;
                 lab_status: 'ready' | 'wip';
+                summary?: string;
               }
             | undefined;
         }[];
@@ -7074,6 +7159,7 @@ export interface BuiltTrackPage {
           audiences?: string[];
           minutes?: number;
           lab_status: 'ready' | 'wip';
+          summary?: string;
         }[];
         gaps: {
           id: string;
@@ -7359,6 +7445,7 @@ export interface BuiltTrackPage {
                 audiences?: string[];
                 minutes?: number;
                 lab_status: 'ready' | 'wip';
+                summary?: string;
               };
               setup?: string[];
               if_it_fails?: string[];
@@ -7403,6 +7490,7 @@ export interface BuiltTrackPage {
                     audiences?: string[];
                     minutes?: number;
                     lab_status: 'ready' | 'wip';
+                    summary?: string;
                   }
                 | undefined;
             }[]
@@ -7414,6 +7502,7 @@ export interface BuiltTrackPage {
               audiences?: string[];
               minutes?: number;
               lab_status: 'ready' | 'wip';
+              summary?: string;
             }[]
           | {
               id: string;
@@ -7520,6 +7609,7 @@ export interface BuiltTrackPage {
         audiences?: string[];
         minutes?: number;
         lab_status: 'ready' | 'wip';
+        summary?: string;
       }[]
     | {
         id: string;

@@ -50,8 +50,8 @@ story:
   after: >-
     Built-in OpenShift hardening (immutable Red Hat Enterprise Linux CoreOS (RHCOS), non-root Security Context
     Constraints (SCCs), and API audit logs) plus included OpenShift Logging and Network Observability stream
-    cluster audit and network telemetry off-cluster to your SIEM at no extra SKU — while optional Red Hat
-    Advanced Cluster Security (RHACS) adds container process baselines, runtime containment, and MITRE-mapped
+    cluster audit and network telemetry off-cluster to your SIEM at no extra license — while optional Red Hat
+    Advanced Cluster Security (RHACS) adds container process baselines, runtime containment, and MITRE ATT&CK-mapped
     alerts into your existing SIEM.
 discovery:
   - ask: If someone opened an interactive shell inside a production container or
@@ -83,16 +83,16 @@ discovery:
       - threat-detection-and-forensics/stop-attack-automatically
       - threat-detection-and-forensics/spot-unusual-without-rules
 objections:
-  - they_say: We already have an EDR agent on our Linux servers — why is that not enough?
+  - they_say: We already have an Endpoint Detection and Response (EDR) agent on our Linux servers — why is that not enough?
     audiences:
       - security-engineer
       - ciso
-    reply: Host EDR tools rarely understand Kubernetes namespaces, pod labels, image
-      digests, or user RBAC context. Built-in OpenShift already reduces
-      post-exploit risk with immutable Red Hat Enterprise Linux CoreOS (RHCOS), non-root SCCs, and API audit logs
-      plus included OpenShift Logging and eBPF Network Observability flows — and
-      optional Red Hat Advanced Cluster Security (RHACS) adds Kubernetes-native eBPF process baselines mapped to
-      MITRE ATT&CK.
+    reply: Host Endpoint Detection and Response (EDR) tools rarely understand Kubernetes namespaces, pod labels, image
+      digests, or user Role-Based Access Control (RBAC) context. Built-in OpenShift already reduces
+      post-exploit risk with immutable Red Hat Enterprise Linux CoreOS (RHCOS), non-root Security Context Constraints (SCCs), and API audit logs
+      plus included OpenShift Logging and kernel-level Network Observability flows — and
+      optional Red Hat Advanced Cluster Security (RHACS) adds Kubernetes-native container process baselines mapped to
+      MITRE ATT&CK attack techniques.
   - they_say: Our SOC does not want yet another console to stare at.
     audiences:
       - security-engineer

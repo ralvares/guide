@@ -6,7 +6,7 @@ answer: >-
   regulated container and opt-in included OpenShift Virtualization VM workloads and host kernels on a shared cluster, **but they do not by themselves shrink PCI DSS
   cardholder data environment (CDE) audit scope** because etcd, the Kubernetes API control plane, ingress, and
   cluster-wide operators remain shared (keeping the cluster in PCI connected-to scope). Hard PCI CDE scope
-  reduction requires dedicated OpenShift clusters (or QSA-validated Hosted Control Planes via opt-in MCE/RHACM) behind external
+  reduction requires dedicated OpenShift clusters (or QSA-validated Hosted Control Planes via opt-in multicluster engine for Kubernetes (MCE) / Red Hat Advanced Cluster Management (RHACM)) behind external
   stateful Network Security Controls plus PCI DSS Requirement 11.4.5 segmentation testing.
 capabilities:
   - dedicated-compute-pools
@@ -15,11 +15,11 @@ capabilities:
 intent: compliance
 why_they_ask: >-
   Regulated teams often assume placing PCI workloads on dedicated worker nodes removes the rest of a shared
-  cluster from PCI DSS CDE audit scope, when shared control-plane services actually keep connected-to systems in
-  scope unless hard cluster and external network boundaries are validated by a QSA.
+  cluster from PCI DSS Cardholder Data Environment (CDE) audit scope, when shared control-plane services actually keep connected-to systems in
+  scope unless hard cluster and external network boundaries are validated by a Qualified Security Assessor (QSA).
 say_it_like_this: >-
   Dedicated node pools and network rules separate workloads on a shared cluster, but shared control
-  planes keep it in PCI scope. Reducing scope needs dedicated clusters or QSA-validated hosted control
+  planes keep it in PCI scope. Reducing scope needs dedicated clusters or Qualified Security Assessor (QSA)-validated hosted control
   planes plus testing.
 variants:
   - isolate pci workloads dedicated nodes

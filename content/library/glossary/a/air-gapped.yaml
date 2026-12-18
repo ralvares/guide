@@ -2,7 +2,9 @@
 term: Air-Gapped / Disconnected (DDIL)
 aliases:
   - Air-gap
+  - Airgap
   - Disconnected cluster
+  - Offline cluster
   - DDIL
 definition: >-
   An environment completely cut off from the public internet (or operating with Denied, Disrupted, Intermittent,

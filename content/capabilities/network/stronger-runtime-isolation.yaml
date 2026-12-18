@@ -8,13 +8,13 @@ features:
 hubs:
   - hub: configuration-hardening
     coverage: partial
-    coverage_note: "Covered: hardware VM-level kernel isolation (Kata / OpenShift Sandboxed Containers, GA).
+    coverage_note: "Covered: hardware VM-level kernel isolation (Kata / OpenShift Sandboxed Containers).
       Still needed: baseline SCCs, RBAC, host OS hardening, admission guardrails, and Confidential Containers
       with Trustee where hardware TEE memory encryption is required."
 outcomes:
   risk: Contains kernel escape attempts inside a dedicated per-pod lightweight virtual machine boundary.
-  metric: High-risk or untrusted workloads isolated via Kata RuntimeClass.
-  effort: Selected per pod via Kubernetes RuntimeClass.
+  metric: High-risk or untrusted workloads isolated inside dedicated per-pod Kata sandboxes.
+  effort: Enabled selectively per workload with no application code changes.
   money: Runs untrusted workloads safely on shared clusters without dedicating separate physical clusters.
 mitigates:
   - T1611
@@ -33,4 +33,4 @@ solution_layers:
     support.
   platform: >-
     OpenShift Sandboxed Containers (included operator) isolates pods inside dedicated lightweight Kata VMs
-    (GA) with a separate guest kernel per pod.
+    with a separate guest kernel per pod.

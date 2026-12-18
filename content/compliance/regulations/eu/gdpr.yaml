@@ -9,7 +9,7 @@ summary: >-
   72-hour breach notification (Art. 33), and international transfers (Ch. V) of personal data.
   Platform encryption, RBAC, audit logs, and sovereignty controls support Art. 32 technical
   measures while legal basis, DPIAs, and data-subject rights remain controller responsibilities.
-enforcement_note: Applicable across the EU since 2018-05-25 and across the non-EU EEA states (Iceland, Liechtenstein, Norway) since 2018-07-20 (EEA Joint Committee Decision No. 154/2018)
+enforcement_note: Applicable across the EU since 2018-05-25 (Art. 99(2); text with EEA relevance — verify EEA incorporation dates separately)
 auditor_guidance:
   scope_and_isolation: >-
     Regulation (EU) 2016/679 (GDPR, applicable since May 25, 2018) governs the processing of personal

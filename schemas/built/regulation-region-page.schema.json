@@ -341,6 +341,12 @@
                                 },
                                 "docs_url": {
                                   "type": "string"
+                                },
+                                "since": {
+                                  "type": "string"
+                                },
+                                "support": {
+                                  "type": "string"
                                 }
                               }
                             }
@@ -427,6 +433,12 @@
                                   "type": "string"
                                 },
                                 "docs_url": {
+                                  "type": "string"
+                                },
+                                "since": {
+                                  "type": "string"
+                                },
+                                "support": {
                                   "type": "string"
                                 }
                               }

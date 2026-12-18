@@ -565,6 +565,19 @@ features:
       doc: portfolio/ocp/5.0/secure.md
       page: 621
       quote: The Custom TLS profile type has an empty key exchange groups list by default. To configure specific key exchange groups with a custom profile, you must specify them explicitly in spec.tlsSecurityProfile.custom.groups .
+  ocp/rbac-access-control:
+    - claim: OpenShift Container Platform enforces authorization with built-in role-based access control (RBAC) combining cluster roles and local project roles to enforce least privilege and keep tenants isolated.
+      doc: portfolio/ocp/5.0/secure.md
+      page: 261
+      quote: Authorization in OpenShift Container Platform is enforced with role-based access control (RBAC), which binds users and groups to roles that grant specific actions on specific resources.
+    - claim: OpenShift ships default cluster roles (admin, basic-user, cluster-admin, cluster-reader, cluster-status, edit, self-provisioner, view) that must not be manually modified because changes can break cluster operation.
+      doc: portfolio/ocp/5.0/secure.md
+      page: 265
+      quote: OpenShift Container Platform includes a set of default cluster roles that you can bind to users and groups cluster-wide or locally.
+    - claim: OpenShift recommends managing RBAC access through organizational groups rather than individual user IDs and using dedicated project ServiceAccounts to scope workload RBAC privileges.
+      doc: portfolio/ocp/5.0/secure.md
+      page: 1636
+      quote: To reduce operational overhead, manage access through groups rather than handling individual user IDs across multiple clusters.
   ocp/rhcos-immutable-os:
     - claim: Control plane and compute machines must use Red Hat Enterprise Linux CoreOS (RHCOS); new OCP 5.0 installations default to RHCOS 10.2 (RHEL 10.2 packages), while RHCOS 9.x is deprecated and will be removed in OCP 5.3.
       doc: portfolio/ocp/5.0/whats-new.md
@@ -578,6 +591,10 @@ features:
       doc: portfolio/ocp/5.0/whats-new.md
       page: 23
       quote: With this update, RHCOS automatically updates the boot loader on nodes when a node gets updated to a new operating system image. The automatic updates occur only on clusters that use the x86_64 or ARM CPU architecture.
+    - claim: SELinux enforcing is mandatory on RHCOS nodes; disabling SELinux on RHCOS nodes is not supported.
+      doc: portfolio/ocp/5.0/secure.md
+      page: 917
+      quote: 'WARNING: Disabling SELinux on RHCOS nodes is not supported.'
   ocp/scc-restricted:
     - claim: Security Context Constraints (SCCs) control pod privileges including capabilities, host mounts/namespaces, UID/SELinux/FSGroup ranges, and seccomp profiles; default SCCs must never be modified directly.
       doc: portfolio/ocp/5.0/secure.md
@@ -600,6 +617,15 @@ features:
       doc: portfolio/ocp/5.0/secure.md
       page: 662
       quote: External Secrets Management Console Plug-in is a Technology Preview feature only.
+  ocp/service-ca-certificates:
+    - claim: OpenShift Container Platform includes the service-ca controller which issues TLS serving certificates into Kubernetes secrets and automatically replaces them near expiration.
+      doc: portfolio/ocp/5.0/secure.md
+      page: 602
+      quote: Service serving certificates are TLS web server certificates that OpenShift Container Platform issues for middleware applications that require encryption. The service-ca controller stores the certificate and key in a secret and automatically replaces them near expiration.
+    - claim: Service-ca generated certificates are valid only for internal cluster service DNS names (<service>.<namespace>.svc, or wildcard for headless services).
+      doc: portfolio/ocp/5.0/secure.md
+      page: 603
+      quote: The generated certificate is only valid for the internal service DNS name <service.name>.<service.namespace>.svc , and is only valid for internal communications.
   ocp/tls-security-profiles:
     - claim: OpenShift TLS security profiles (Old, Intermediate, Modern, Custom) are based on Mozilla recommended configurations and define minimum TLS versions, cipher suites, and key exchange groups per component.
       doc: portfolio/ocp/5.0/secure.md
@@ -1593,7 +1619,7 @@ compliance:
       page: 562
       quote: It MUST be ensured that all images used originate from trusted sources. The creator of each image MUST be clearly identifiable.
   eu-ai-act:
-    - claim: Regulation (EU) 2024/1689 (EU AI Act) Art. 113 sets phased application starting 2 February 2025 for Chapters I and II (AI literacy and prohibited practices), 2 August 2025 for GPAI, and 2 August 2026 general application (with high-risk timelines subsequently extended by Regulation (EU) 2026/1744).
+    - claim: Regulation (EU) 2024/1689 (EU AI Act) Art. 113 sets phased application starting 2 February 2025 for Chapters I and II (AI literacy and prohibited practices), 2 August 2025 for Chapter III Section 4 / Chapter V (GPAI) / Chapters VII and XII / Art. 78 (except Art. 101), 2 August 2026 general application, and 2 August 2027 for Art. 6(1) high-risk obligations.
       doc: compliance/eu-ai-act/2024-1689/regulation-2024-1689.md
       page: 123
       quote: 'It shall apply from 2 August 2026. However: (a) Chapters I and II shall apply from 2 February 2025;'

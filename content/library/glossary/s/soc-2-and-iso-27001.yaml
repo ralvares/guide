@@ -3,6 +3,7 @@ term: Management System Audits vs. Technical Scans
 aliases:
   - ISO 27001 vs CIS
   - SOC 2 audit
+  - SOC2
 definition: Broad management standards (such as ISO 27001 or SOC 2) evaluate people, training, vendor
   contracts, and incident processes alongside technology — so automated platform scans supply strong technical
   proof, while people and accredited auditors complete formal certification or attestation (such as ISO 27001

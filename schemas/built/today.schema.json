@@ -526,6 +526,9 @@
                         "ready",
                         "wip"
                       ]
+                    },
+                    "summary": {
+                      "type": "string"
                     }
                   }
                 },
@@ -715,16 +718,28 @@
       "patternProperties": {
         "^x-[a-z0-9][a-z0-9_-]*$": {
           "oneOf": [
-            { "type": "string" },
-            { "type": "number" },
-            { "type": "boolean" },
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
             {
               "type": "array",
               "items": {
                 "oneOf": [
-                  { "type": "string" },
-                  { "type": "number" },
-                  { "type": "boolean" }
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  }
                 ]
               }
             }
@@ -732,85 +747,210 @@
         }
       },
       "properties": {
-        "id": { "type": "string", "minLength": 1 },
-        "file": { "type": "string", "minLength": 1 },
-        "owner": { "type": "string", "minLength": 1 },
-        "status": { "type": "string", "enum": ["draft", "reviewed"] },
-        "reviewed": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
-        "stale": { "type": "boolean" },
-        "tags": { "type": "array", "items": { "type": "string" } },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "reviewed"
+          ]
+        },
+        "reviewed": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "stale": {
+          "type": "boolean"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "links": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["type", "title", "url"],
+            "required": [
+              "type",
+              "title",
+              "url"
+            ],
             "additionalProperties": false,
             "properties": {
-              "type": { "type": "string", "minLength": 1 },
-              "title": { "type": "string", "minLength": 1 },
-              "url": { "type": "string", "format": "uri" }
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
             }
           }
         },
-        "title": { "type": "string" },
-        "date": { "type": "string" },
-        "shelf_life_days": { "type": "number" },
-        "heat": { "type": "string", "enum": ["high", "medium", "low"] },
-        "what_happened": { "type": "string" },
-        "why_customers_care": { "type": "string" },
+        "title": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "shelf_life_days": {
+          "type": "number"
+        },
+        "heat": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "what_happened": {
+          "type": "string"
+        },
+        "why_customers_care": {
+          "type": "string"
+        },
         "they_will_ask": {
           "type": "array",
           "items": {
             "oneOf": [
-              { "type": "string" },
+              {
+                "type": "string"
+              },
               {
                 "type": "object",
-                "required": ["ask", "answer"],
+                "required": [
+                  "ask",
+                  "answer"
+                ],
                 "additionalProperties": false,
                 "properties": {
-                  "ask": { "type": "string" },
-                  "answer": { "type": "string" }
+                  "ask": {
+                    "type": "string"
+                  },
+                  "answer": {
+                    "type": "string"
+                  }
                 }
               }
             ]
           }
         },
-        "talk_track_30s": { "type": "string" },
-        "sources": { "type": "array", "items": { "type": "string" } },
-        "topics": { "type": "array", "items": { "type": "string" } },
-        "cves": { "type": "array", "items": { "type": "string" } },
-        "segments": { "type": "array", "items": { "type": "string" } },
-        "audiences": { "type": "object", "additionalProperties": { "type": "string" } },
+        "talk_track_30s": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cves": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "audiences": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
         "answer_with": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "questions": { "type": "array", "items": { "type": "string" } },
-            "capabilities": { "type": "array", "items": { "type": "string" } }
+            "questions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "capabilities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         },
         "first_demo": {
           "type": "object",
-          "required": ["id", "title", "is_demo"],
+          "required": [
+            "id",
+            "title",
+            "is_demo"
+          ],
           "additionalProperties": false,
           "properties": {
-            "id": { "type": "string" },
-            "title": { "type": "string" },
-            "minutes": { "type": "number" },
-            "is_demo": { "type": "boolean" }
+            "id": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "minutes": {
+              "type": "number"
+            },
+            "is_demo": {
+              "type": "boolean"
+            }
           }
         },
         "products": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "short", "name"],
+            "required": [
+              "id",
+              "short",
+              "name"
+            ],
             "additionalProperties": false,
             "properties": {
-              "id": { "type": "string" },
-              "short": { "type": "string" },
-              "name": { "type": "string" },
-              "tier": { "type": "string" }
+              "id": {
+                "type": "string"
+              },
+              "short": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "tier": {
+                "type": "string"
+              }
             }
           }
         },
@@ -818,11 +958,18 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "name"],
+            "required": [
+              "id",
+              "name"
+            ],
             "additionalProperties": false,
             "properties": {
-              "id": { "type": "string" },
-              "name": { "type": "string" }
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
             }
           }
         },
@@ -830,13 +977,26 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "track", "slug", "text"],
+            "required": [
+              "id",
+              "track",
+              "slug",
+              "text"
+            ],
             "additionalProperties": false,
             "properties": {
-              "id": { "type": "string" },
-              "track": { "type": "string" },
-              "slug": { "type": "string" },
-              "text": { "type": "string" }
+              "id": {
+                "type": "string"
+              },
+              "track": {
+                "type": "string"
+              },
+              "slug": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
             }
           }
         }

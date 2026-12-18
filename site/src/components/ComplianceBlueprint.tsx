@@ -2,7 +2,7 @@ import { Stack, StackItem, Title } from '@patternfly/react-core';
 import { ExternalLinkAltIcon } from '@patternfly/react-icons';
 import { Link } from 'react-router';
 import { useApp } from '../lib/context';
-import { shouldShowShort } from '../lib/resolution';
+import { formatVersionLabel, shouldShowShort } from '../lib/resolution';
 import { strings } from '../strings';
 import { MaturityLabel } from './MaturityLabel';
 
@@ -16,6 +16,8 @@ export interface BlueprintFeature {
   product_summary?: string;
   product_tier?: 'core-platform' | 'included-operator' | 'add-on-product' | 'partner-ecosystem';
   maturity: string;
+  since?: string;
+  support?: string;
   docs_url: string;
 }
 
@@ -130,15 +132,32 @@ export function ComplianceBlueprint({
           <ul className="spk-feature-list">
             {prod.features.map((f) => (
               <li key={f.id}>
-                <strong>{f.name}:</strong> {f.summary}{' '}
+                <strong>{f.name}</strong>
+                {f.since && (
+                  <span style={{ color: 'var(--pf-t--global--text--color--subtle)', marginInlineStart: '6px', fontSize: 'var(--pf-t--global--font--size--sm)' }}>
+                    (Since {formatVersionLabel(f.since)})
+                  </span>
+                )}
+                <strong>:</strong> {f.summary}{' '}
                 {f.maturity && f.maturity !== 'ga' && (
                   <>
-                    <MaturityLabel maturityKey={f.maturity} />{' '}
+                    <MaturityLabel maturityKey={f.maturity} support={f.support} />{' '}
                   </>
                 )}
                 <a href={f.docs_url} target="_blank" rel="noopener noreferrer" aria-label={f.name}>
                   <ExternalLinkAltIcon />
                 </a>
+                {f.support && (
+                  <div
+                    style={{
+                      marginTop: '3px',
+                      fontSize: 'var(--pf-t--global--font--size--sm)',
+                      color: 'var(--pf-t--global--text--color--subtle)',
+                    }}
+                  >
+                    <strong>Verified scope &amp; limits:</strong> {f.support}
+                  </div>
+                )}
               </li>
             ))}
           </ul>

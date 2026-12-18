@@ -26,7 +26,7 @@ hubs:
 outcomes:
   risk: Keeps regulated or sovereign container clusters upgradeable and patched even when severed from the public internet.
   metric: 100% of cluster upgrades and operator installs served from local mirrored catalogs with zero internet calls.
-  effort: Declarative oc-mirror ImageSetConfiguration run on scheduled sync cadences.
+  effort: Declarative disconnected mirroring configuration run on scheduled sync cadences.
   money: Eliminates custom air-gap packaging scripts with a supported Red Hat mirroring workflow.
 gaps:
   - sovereign-cloud-hosting

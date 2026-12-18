@@ -17,7 +17,7 @@ solution_layers:
     Funnel all agent-to-tool traffic through a centralized MCP gateway with OIDC/OAuth 2.0 authentication and
     default-deny egress preventing agents from calling backend APIs directly.
   platform: >-
-    OpenShift enforces default non-root restricted-v2 SCCs on gateway and tool pods, while opt-in EgressFirewall
+    OpenShift enforces default restricted non-root SCCs on gateway and tool pods, while opt-in EgressFirewall
     and default-deny pod NetworkPolicies confine outbound egress once explicitly configured.
   products: >-
     Optional Red Hat Connectivity Link delivers the MCP Gateway with OIDC/OAuth 2.0 authentication, rate limiting,
@@ -33,7 +33,7 @@ hubs:
 outcomes:
   risk: Prevents unauthorized MCP tool invocation, credential abuse, and shadow AI API sprawl.
   metric: Percentage of production MCP tool endpoints authenticated, rate-limited, and audited through a central gateway.
-  effort: Enforced declaratively via Red Hat Connectivity Link Gateway and Kuadrant AuthPolicy/RateLimitPolicy CRs.
+  effort: Enforced declaratively through Red Hat Connectivity Link authentication and rate-limiting gateway policies.
   money: Consolidates AI tool authentication, rate limiting, and audit logging onto one Kubernetes-native gateway.
 gaps:
   - llm-prompt-injection-advanced

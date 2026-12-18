@@ -24,8 +24,8 @@ hubs:
       host file integrity monitoring.
 outcomes:
   risk: Prevents unauthorized or unreviewed operator installations from silently modifying cluster state.
-  metric: 100% of cluster extensions declared in Git and governed by RBAC and ValidatingAdmissionPolicy rules.
-  effort: Native ClusterExtension CRs managed cleanly via Git-reviewed cluster manifests.
+  metric: 100% of cluster extensions declared in Git and governed by RBAC and cluster admission guardrails.
+  effort: Declarative cluster extension manifests managed cleanly via Git-reviewed approvals.
   money: Built into OpenShift with zero extra licensing or external extension managers.
 owner: ralvares
 status: reviewed

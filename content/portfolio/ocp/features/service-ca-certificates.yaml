@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../../../schemas/feature.schema.json
+name: Built-in platform & service-ca TLS certificate rotation
+summary: >-
+  Built-in OpenShift platform certificate management and service-ca controller that automatically issues
+  PEM TLS serving certificates into Kubernetes Secrets for annotated internal cluster services and rotates
+  both service certificates and internal platform CAs automatically before expiration.
+stages:
+  - platform
+  - runtime
+maturity: ga
+support: >-
+  Built into OpenShift by default (no extra Operator or SKU). Service-ca certificates are valid only for
+  internal cluster service DNS names (<service>.<namespace>.svc, or wildcard for headless services) using
+  x509.SHA256WithRSA; use the opt-in included cert-manager Operator for external, Route, ACME/Let's
+  Encrypt, or enterprise PKI application certificates.
+docs: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
+owner: ralvares
+status: reviewed
+reviewed: '2026-12-18'

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
-name: RHACS SPDX 2.3 SBOM scanning (Technology Preview)
+name: RHACS SPDX 2.3 SBOM scanning
 summary: >-
   Scanner V4 APIs ingest SPDX version 2.3 Software Bill of Materials (SBOM) files to report component
   vulnerabilities without requiring direct container image access, complementing image scanning in

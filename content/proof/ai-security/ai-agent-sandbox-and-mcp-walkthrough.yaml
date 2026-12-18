@@ -13,9 +13,9 @@ minutes: 5
 environment:
   needs: >-
     OpenShift 4.22+ or 5.0 cluster with OpenShift Sandboxed Containers 1.14 (Kata RuntimeClass and GA Agent Sandbox
-    1.0) and optional Red Hat Connectivity Link 1.5 (GA MCP Gateway) for tool-call auth and rate limiting.
-    OpenShell on OpenShift AI 3.6 is Technology Preview (standalone Helm requiring GA Agent Sandbox 1.0, OIDC, and
-    PostgreSQL).
+    1.0) and optional Red Hat Connectivity Link 1.5 (GA MCP Gateway) for tool-call auth and rate limiting
+    (optional OpenShell on OpenShift AI 3.6 is Technology Preview — standalone Helm requiring GA Agent Sandbox 1.0,
+    OIDC, and PostgreSQL).
 steps:
   - say: >-
       Prompt injection can trick an autonomous AI agent into running shell commands. Isolate the agent inside a
@@ -27,7 +27,7 @@ steps:
         --overrides='{"spec":{"runtimeClassName":"kata"}}' -- sleep 600
       oc wait -n lab-agent-demo --for=condition=Ready pod/agent-sandbox --timeout=120s
       oc exec -n lab-agent-demo agent-sandbox -- sh -c 'id; uname -a'
-    show: The agent runs non-root under restricted-v2 SCC inside its own Kata guest Linux kernel separate from the worker host kernel.
+    show: The agent runs non-root under the restricted non-root SCC inside its own Kata guest Linux kernel separate from the worker host kernel.
     expect: Non-root UID printed by id and isolated Kata guest kernel reported by uname -a.
   - say: >-
       Next, enforce a default-deny egress NetworkPolicy so even a prompt-injected agent cannot exfiltrate prompts,

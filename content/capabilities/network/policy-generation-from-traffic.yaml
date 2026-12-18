@@ -15,7 +15,7 @@ hubs:
 outcomes:
   risk: Accelerates rollout of least-privilege network policies without breaking
     live application flows.
-  metric: Time to move namespaces from open networking to enforced NetworkPolicies.
+  metric: Time to move application namespaces from open networking to enforced network segmentation policies.
   effort: Automated policy drafting and simulation in Red Hat Advanced Cluster Security (RHACS) Network Graph.
   money: Cuts months of manual firewall-rule discovery.
 gaps:
