@@ -5,8 +5,8 @@ answer: >-
   architecture first), then enable OpenShift Confidential Containers using the included OpenShift Sandboxed
   Containers and Red Hat build of Trustee operators (no extra SKU). Pods run inside hardware-isolated Trusted
   Execution Environments (Intel TDX, AMD SEV-SNP, or IBM Secure Execution for IBM Z and LinuxONE CPUs) while
-  Trustee — hosted in your own trusted zone paired
-  with your customer HSM — verifies hardware attestation before releasing keys; confirm the target bare-metal or
+  Trustee — hosted in your own trusted zone using the `Restricted` profile (optionally backed by an external
+  Vault such as IBM Vault KV v1 instead of default `LocalFs`) — verifies hardware attestation before releasing keys; confirm the target bare-metal or
   cloud TEE support matrix, plan for TEE performance and encrypted-storage trade-offs, and keep in mind that the
   host or cloud operator can still affect availability or observe unencrypted metadata and network traffic
   patterns.

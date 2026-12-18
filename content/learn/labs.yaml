@@ -698,8 +698,8 @@
   minutes: 30
   lab_status: ready
   summary: >-
-    Mount secrets directly from an external Vault into pod memory via Secrets Store CSI Driver without
-    creating etcd Secret objects.
+    Mount secrets directly from an external Vault as CSI inline ephemeral volumes via Secrets Store CSI Driver
+    without creating etcd Secret objects.
   goal: Verify ephemeral secrets disappear automatically when a pod stops.
   analogy: >-
     Reading a confidential blueprint in a secure viewing room instead of photocopying it and leaving copies in
@@ -707,18 +707,18 @@
   steps:
     - title: Check Secrets Store CSI Driver installation
       why: >-
-        Enables direct vault-to-pod tmpfs mounts (requires the opt-in included Secrets Store CSI Driver Operator
-        paired with your external vault's CSI provider).
+        Enables direct vault-to-pod CSI inline ephemeral volume mounts (requires the opt-in included Secrets
+        Store CSI Driver Operator paired with your external vault's CSI provider).
       command: oc get csidrivers | grep secrets-store
       expect: Shows `secrets-store.csi.k8s.io` active.
     - title: Inspect the SecretProviderClass
       why: Declaratively maps external Vault paths to mounted files.
       command: oc get secretproviderclass -A
       expect: Lists vault provider mappings.
-    - title: Verify secret is mounted in-memory with zero Kubernetes Secret copy
+    - title: Verify secret is mounted ephemerally with zero Kubernetes Secret copy
       why: Reduces secret sprawl inside etcd.
       command: oc exec "<pod-name>" -- ls -la /mnt/secrets-store
-      expect: Secret file is present inside tmpfs and disappears when the pod terminates.
+      expect: Secret file is present in the CSI inline ephemeral mount and does not persist after the pod terminates.
 - key: external-secrets-operator-declarative
   title: Declarative Distribution – External Secrets Operator (ESO)
   url: https://docs.redhat.com/en/documentation/openshift_container_platform/5.0/secure-security_platform_authentication
@@ -804,7 +804,7 @@
     window at 3 AM.
   steps:
     - title: Review active runtime policies in Red Hat Advanced Cluster Security (RHACS)
-      why: Red Hat Advanced Cluster Security (RHACS) ships 80+ ready-to-use system policies (including ~30 runtime policies) mapped to MITRE ATT&CK (requires `ROX_ENDPOINT` and `ROX_API_TOKEN` environment variables).
+      why: Red Hat Advanced Cluster Security (RHACS) ships built-in default build, deploy, and runtime security policies mapped to MITRE ATT&CK (requires `ROX_ENDPOINT` and `ROX_API_TOKEN` environment variables).
       command: roxctl central whoami -e "$ROX_ENDPOINT"
       expect: Authenticated to Red Hat Advanced Cluster Security (RHACS) Central.
     - title: Inspect a deployment's learned process baseline
@@ -1207,7 +1207,7 @@
   analogy: Placing a trained compliance reviewer at the call-center microphone who lets normal customer questions pass through while immediately blocking requests that expose personal data or try to trick the agent.
   steps:
     - title: Inspect the NeMo Guardrails custom resource and pods managed by TrustyAI
-      why: In OpenShift AI 3.6, NVIDIA NeMo Guardrails (GA since 3.4, managed by the TrustyAI Operator, with bidirectional MaaS gateway enforcement GA in 3.6 — monitoring Red Hat Connectivity Link (RHCL) MissingDependency status conditions to avoid fail-open gaps — and preconfigured disconnected safety profiles) is the sole supported safety framework after FMS Guardrails Orchestrator removal.
+      why: In OpenShift AI 3.6, NVIDIA NeMo Guardrails (GA, managed by the TrustyAI Operator, with bidirectional MaaS gateway enforcement GA in 3.6 — monitoring Red Hat Connectivity Link (RHCL) MissingDependency status conditions to avoid fail-open gaps — and preconfigured disconnected safety profiles) is the sole supported safety framework after FMS Guardrails Orchestrator removal.
       command: |-
         oc get nemoguardrails -n "<ai-namespace>"
         oc get pods,svc,routes -n "<ai-namespace>"

@@ -2,9 +2,11 @@
 term: FIPS 140-3 Validated Cryptography
 definition: A strict U.S. NIST standard (widely adopted across Europe and global
   FSI) under which CMVP validates cryptographic modules (and CAVP tests
-  algorithms). On OpenShift, FIPS mode is install-time only, validates Red Hat
-  OS/platform modules (not third-party static binaries), and excludes hybrid PQC
-  TLS 1.3 key exchange (X25519MLKEM768) when strict FIPS mode is enabled.
+  algorithms). On OpenShift, FIPS mode is install-time only (x86_64, ppc64le,
+  and s390x only), configures Red Hat OS/platform core components to use RHEL
+  cryptographic libraries submitted to NIST for FIPS validation (not third-party
+  static binaries), and excludes hybrid PQC TLS 1.3 key exchange (X25519MLKEM768)
+  when FIPS mode is enabled.
 analogy: Like buying UL-certified fire doors instead of homemade wooden doors —
   independent lab testing proves the locks meet government strength
   requirements.

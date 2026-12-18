@@ -6,8 +6,9 @@ answer: >-
   on RHACS Cloud Service — evaluate today; do not commit for production SLAs until GA). It lets teams ask
   plain-language security questions as a triage helper alongside deterministic OpenShift and RHACS dashboards.
   Lightspeed runs against your own bring-your-own LLM endpoint (`OLSConfig`, including self-hosted vLLM on
-  OpenShift AI for data residency), supports explicit telemetry opt-out, and remains read-only in interactive
-  mode with zero cluster mutations unless explicitly approved.
+  OpenShift AI for data residency), supports explicit transcript and feedback opt-out (`spec.ols.userDataCollection`),
+  and gates interactive Kubernetes MCP write operations behind explicit UI human-in-the-loop approval by default
+  (`toolsApprovalConfig.approvalType: tool_annotations`).
 capabilities:
   - assisted-triage
 intent: whats-new

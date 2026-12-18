@@ -18,10 +18,11 @@ solution_layers:
     with opt-in NetworkPolicies, AdminNetworkPolicies, and EgressFirewalls from the Segmentation & Isolation
     track to restrict network paths).
   products: >-
-    OpenShift AI 3.6 TrustyAI Operator with NVIDIA NeMo Guardrails (GA since 3.4, with MaaS bidirectional
+    OpenShift AI 3.6 TrustyAI Operator with NVIDIA NeMo Guardrails (GA, with MaaS bidirectional
     gateway enforcement GA in 3.6; monitor Red Hat Connectivity Link (RHCL) MissingDependency status conditions because missing gateway
-    dependencies can fail open; FMS Guardrails Orchestrator, Kubeflow Training Operator, and Llama Stack
-    Operator are removed in 3.6, replaced by Kubeflow Trainer and GA Open GenAI Stack (OGX)) detects PII, toxicity, and policy
+    dependencies can fail open; FMS Guardrails Orchestrator is removed in 3.6, and Training Operator and Llama Stack
+    Operator are removed from DataScienceCluster v3 in 3.6 — with trainingoperator retained in DSC v2 for
+    compatibility — replaced by Kubeflow Trainer and GA OGX (formerly Llama Stack)) detects PII, toxicity, and policy
     violations in prompts and responses.
   partners: Specialized AI firewall and red-teaming partners add deeper
     adversarial prompt-injection defenses.

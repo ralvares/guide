@@ -334,7 +334,7 @@
   hub: vulnerability-management
   relation: intersects
   resolution: process
-  resolution_note: "Patching third-party desktop, server, and database applications across the enterprise is customer IT/AppSec ops; included opt-in OpenShift Pipelines, optional Red Hat Lightwell (for supported pinned Java and Python open-source dependencies), and third-party open-source Mend Renovate automate rebuilds and dependency update PRs for containerized and supported open-source application workloads only."
+  resolution_note: "Patching third-party desktop, server, and database applications across the enterprise is customer IT/AppSec ops; included opt-in OpenShift Pipelines, optional Red Hat Lightwell (for supported pinned Java and Python open-source dependencies), and third-party open-source Renovate automate rebuilds and dependency update PRs for containerized and supported open-source application workloads only."
 - key: "7.5"
   title: Run scheduled automated vulnerability scans across internal systems
   hub: vulnerability-management
@@ -772,7 +772,7 @@
   hub: supply-chain-integrity
   relation: subset
   resolution: via-product
-  resolution_note: "Included opt-in OpenShift Pipelines can run customer-configured SBOM-generation tasks (such as Syft), while optional Red Hat Advanced Developer Suite - Software Supply Chain (RHADS-SSC) and Red Hat Advanced Cluster Security (RHACS) generate container SBOMs, optional Conforma verifies build attestations and release policies, and optional Red Hat Trusted Profile Analyzer (RHTPA) stores and tracks SBOMs for container workloads only; SBOM inventories for non-containerized enterprise apps and commercial software remain customer-owned."
+  resolution_note: "Included opt-in OpenShift Pipelines can run customer-configured SBOM-generation tasks (such as Syft), optional Red Hat Advanced Developer Suite - Software Supply Chain (RHADS-SSC) generates build-time SBOMs, optional Conforma verifies build attestations and release policies, optional Red Hat Trusted Profile Analyzer (RHTPA) stores and tracks SBOMs, and optional Red Hat Advanced Cluster Security (RHACS) 5.0 adds Technology Preview SPDX 2.3 SBOM scanning via Scanner V4 APIs; SBOM inventories for non-containerized enterprise apps and commercial software remain customer-owned."
 - key: "16.5"
   title: Source maintained, verified third-party packages and base images
   hub: supply-chain-integrity

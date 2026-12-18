@@ -99,8 +99,8 @@ objections:
       - it-director
     reply: They do not have to — included OpenShift Logging and Network
       Observability stream audit and flow logs natively, and optional Red Hat Advanced Cluster Security (RHACS)
-      streams structured runtime alerts directly into Splunk, Sentinel, QRadar,
-      or any webhook/syslog SIEM.
+      streams structured runtime alerts directly into Splunk or any webhook/syslog SIEM (including Microsoft
+      Sentinel and QRadar).
   - they_say: Auto-killing pods on runtime alerts could cause a production outage
       from a false positive.
     audiences:

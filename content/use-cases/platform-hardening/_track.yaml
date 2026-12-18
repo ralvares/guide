@@ -35,7 +35,7 @@ segment_notes:
     mode, and included File Integrity Operator (see the Compliance & Audit track
     for Compliance Operator DISA STIG profiles).
   fsi: >-
-    Emphasize non-root restricted-v2 SCCs, native ValidatingAdmissionPolicy
+    Emphasize non-root restricted-v2 (and OpenShift 5.0 restricted-v3) SCCs, native ValidatingAdmissionPolicy
     guardrails, TLS Security Profiles, and AIDE host integrity monitoring for
     PCI DSS Req. 2.2 and 11.5.2.
   healthcare: >-

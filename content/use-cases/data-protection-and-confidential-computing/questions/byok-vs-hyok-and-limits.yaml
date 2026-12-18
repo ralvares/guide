@@ -4,10 +4,12 @@ answer: >-
   Be explicit about four architectural boundaries: (1) **BYOK vs. HYOK** — Bring Your Own Key (BYOK) imports
   customer-generated key material into a cloud provider's KMS (the provider still operates the KMS), whereas Hold
   Your Own Key (HYOK) keeps master keys exclusively inside a customer-controlled external HSM/KMS outside
-  cloud-provider reach. OpenShift integrates with your external KMS/HSM (via Tang/NBDE for install-time LUKS disk
-  encryption, opt-in etcd encryption — using cluster-managed keys on standalone OpenShift or external KMS on
-  architectures like Hosted Control Planes — or external vaults for app secrets), but Red
-  Hat does not sell physical HSM hardware, and HYOK alone only protects stored data at rest (you must pair it with
+  cloud-provider reach. OpenShift separates these mechanisms cleanly: install-time LUKS disk encryption uses TPM2
+  or customer-hosted NBDE Tang servers (not key-escrow KMS/HSM), opt-in standalone `etcd` encryption uses
+  cluster-managed keys (`aesgcm`, or mandatory `aescbc` in FIPS mode) while Kubernetes KMS v2 etcd encryption
+  (externally hosted HashiCorp Vault Enterprise only) remains Technology Preview (`TechPreviewNoUpgrade`), and
+  application secrets integrate with external vaults or cloud KMS via External Secrets Operator or Secrets Store
+  CSI Driver. Red Hat does not sell physical HSM hardware, and HYOK alone only protects stored data at rest (you must pair it with
   hardware TEEs for data in memory); (2) **Confidential
   Containers** require supported cloud or bare-metal CPU TEE hardware (Intel TDX, AMD SEV-SNP, or IBM Secure
   Execution for IBM Z and LinuxONE — verify

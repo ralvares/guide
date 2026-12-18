@@ -38,7 +38,8 @@ solution_layers:
     provisioning policies before onboarding clusters.
   architecture: >-
     The Keycloak Operator does not provision a production database; pair it with a customer-managed, highly
-    available external relational database (such as PostgreSQL, Oracle, or SQL Server) plus HA caching and
+    available external relational database (such as a supported PostgreSQL version — PostgreSQL 13 support ended
+    in Keycloak 26.6; verify other supported databases directly in Keycloak documentation) plus HA caching and
     multi-site DR backups inside your trusted identity zone.
   products: >-
     Red Hat build of Keycloak provides sovereign, on-premises SSO, MFA, and SAML-to-OIDC identity brokering

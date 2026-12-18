@@ -3,7 +3,7 @@ name: Digital sovereignty, jurisdictional control & portability
 summary: Support operational, cryptographic, telemetry, and workload-portability controls across sovereign and
   air-gapped environments (legal sovereignty remains governed by customer contracts, hosting jurisdiction, and counsel).
 customer_responsibility: National datacenter/sovereign-cloud hosting, legal-jurisdiction contracts and
-  operator-citizenship controls, customer-owned physical HSMs, hosting Red Hat build of Trustee Key Broker Service (KBS) inside a customer-owned
+  in-jurisdiction operator and support controls, customer-owned physical HSMs, hosting Red Hat build of Trustee Key Broker Service (KBS) inside a customer-owned
   sovereign trust zone, in-jurisdiction hosting of external SIEM/IdP/backup targets, and rehearsed exit
   governance.
 nist_pivot:

@@ -4,8 +4,11 @@ answer: >-
   Roll out resilience in four testable phases: (1) **Declarative baseline first** — store cluster configurations,
   RBAC, network policies, and application manifests in Git reconciled via opt-in included **OpenShift GitOps** and
   optional **Red Hat Advanced Cluster Management (RHACM)** for multi-site placement; (2) **Automate scheduled
-  snapshots and backups** — schedule native `etcd` snapshots plus opt-in included **OpenShift API for Data
-  Protection (OADP)** backups targeting external immutable Object-Lock storage; (3)
+  snapshots and backups** — run scheduled `etcd` snapshots via external customer automation from a single
+  control-plane host (native automated etcd backup CRs remain Technology Preview / `TechPreviewNoUpgrade` and are
+  not for production) plus opt-in included **OpenShift API for Data Protection (OADP)** backups (noting OADP
+  immutability is supported only on versioned AWS S3 Object Lock buckets — generic S3-compatible WORM, Azure Blob,
+  and GCS immutability are not supported by OADP); (3)
   **Separate identity and keys** — keep Git admin access, backup bucket credentials, and restore keys outside the
   production cluster's admin blast radius; and (4) **Run quarterly clean-room restore drills** into an isolated
   recovery cluster or namespace, timing actual RPO and RTO and archiving dated drill reports for regulators.

@@ -31,7 +31,7 @@ auditor_guidance:
     - Do not confuse NIS2 timelines (24h early warning / 72h notification) with DORA (4h from classification) or tell EU banks that NIS2 overrides DORA (DORA is lex specialis).
   evidence_artifacts:
     - National entity registration confirmation, board-approved Art. 21 cybersecurity risk-management policies, and signed Art. 20 management-body training attendance records.
-    - Direct-supplier supply-chain risk assessments (Art. 21(2)(d)) backed by CI/CD- or RHACS-generated SBOMs and VEX advisories analyzed in Red Hat Trusted Profile Analyzer (RHTPA), Red Hat Quay Clair registry scan reports, and signed artifact provenance via Red Hat Trusted Artifact Signer (RHTAS) and Conforma, plus Red Hat Advanced Cluster Security (RHACS) and Compliance Operator posture reports.
+    - Direct-supplier supply-chain risk assessments (Art. 21(2)(d)) backed by CI/CD-generated SBOMs and VEX advisories analyzed in Red Hat Trusted Profile Analyzer (RHTPA), Red Hat Quay Clair registry scan reports, and signed artifact provenance via Red Hat Trusted Artifact Signer (RHTAS) and Conforma, plus Red Hat Advanced Cluster Security (RHACS) and Compliance Operator posture reports.
     - Tested Art. 23 24h/72h/1-month national CSIRT incident-reporting playbooks, immutable SIEM monitoring logs, and dated OpenShift API for Data Protection (OADP) and OpenShift GitOps backup and crisis-management exercise reports.
 segments:
   - telco

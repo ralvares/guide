@@ -108,9 +108,9 @@ objections:
       (X25519MLKEM768) by default across Go-based platform TLS servers using
       predefined TLS profiles whenever peers support it (not TLS 1.2, and
       ignored under strict FIPS mode), and
-      optional Red Hat Trusted Profile Analyzer (RHTPA 3.2) flags
-      quantum-vulnerable cryptography across container SBOMs (see the
-      Visibility & Inventory track for SBOM inventory) -- while maintaining a
+      optional Red Hat Trusted Profile Analyzer (RHTPA 3.2) assesses
+      quantum-vulnerable cryptography across ingested CycloneDX 1.6/1.7 SBOMs
+      containing CBOMs (see the Visibility & Inventory track for SBOM inventory) -- while maintaining a
       full cryptographic bill of materials (CBOM) across custom apps and
       databases remains a customer architecture and GRC process.
   - they_say: Confidential Computing sounds slow and only works on exotic hardware.
@@ -124,8 +124,8 @@ objections:
       requires supported hardware TEEs — Intel TDX, AMD SEV-SNP, or IBM Secure
       Execution for IBM Z and LinuxONE (confirm your target cloud or bare-metal
       TEE support matrix) — hosting Trustee on a separate customer-controlled
-      trusted/sovereign cluster paired with your HSM, and
-      carries performance and encrypted-storage trade-offs (for Confidential
+      trusted cluster (optionally backed by an external Vault such as IBM Vault
+      KV v1 instead of default LocalFs), and carries performance and encrypted-storage trade-offs (for Confidential
       GPUs in optional OpenShift AI — Technology Preview — see the AI & Model
       Security track).
   - they_say: Does Red Hat sell the physical HSM hardware where we keep our master keys?
@@ -134,10 +134,13 @@ objections:
       - security-architect
     reply: >-
       No — you keep full control of your own Thales, Utimaco, Entrust, or cloud
-      KMS/HSM hardware. OpenShift KMS/Vault integrations and included Trustee
-      integrate cleanly with your KMS/HSM so Red Hat or a cloud hoster never
-      touches your root keys (see the Secrets & Certificates track for External
-      Secrets Operator and Secrets Store CSI vault patterns).
+      KMS/HSM hardware. OpenShift external-secret operators (External Secrets
+      Operator and Secrets Store CSI Driver) integrate with external vaults and
+      cloud KMS, included Trustee supports an external IBM Vault (KV v1) secret
+      backend (which can be HSM-backed), and Kubernetes KMS v2 etcd encryption
+      (externally hosted HashiCorp Vault Enterprise only) remains Technology
+      Preview in OpenShift 5.0 (see the Secrets & Certificates track for vault
+      patterns).
 owner: ralvares
 status: reviewed
 reviewed: '2026-12-18'

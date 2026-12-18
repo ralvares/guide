@@ -15,7 +15,7 @@ answer: >-
   pools (see the GPU multi-tenancy question for dedicated GPU node pools and Hosted Control Planes). Layer optional OpenShift AI 3.6 NVIDIA NeMo Guardrails (GA via the TrustyAI Operator, with bidirectional
   MaaS gateway enforcement GA in 3.6; monitor Red Hat Connectivity Link (RHCL) `MissingDependency` status conditions because missing gateway
   dependencies can fail open; FMS Guardrails Orchestrator and Llama Stack Operator in DataScienceCluster v3 are also removed in
-  3.6, with Llama Stack replaced by GA Open GenAI Stack (OGX)) for inline prompt/response checks and optional Red Hat Connectivity
+  3.6, with Llama Stack replaced by GA OGX (formerly Llama Stack)) for inline prompt/response checks and optional Red Hat Connectivity
   Link 1.5 (Kuadrant) MCP Gateway (GA; OpenShift AI 3.6 spec.gateway / AI Hub MCP Catalog integration
   remains Tech Preview) for gateway auth, tool-call guardrails, and rate limiting -- see the Identity & Access
   and Threat Detection & Forensics tracks for human OIDC federation and cluster runtime anomaly detection.

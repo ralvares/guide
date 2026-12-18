@@ -68,7 +68,7 @@ releases:
         replacement: "NVIDIA NeMo Guardrails managed via the TrustyAI Operator (GA) and MCPGateway CRs via OpenShift 5.0 + Red Hat Connectivity Link 1.5"
       - item: "Llama Stack Operator, Training Operator (DSC v3), kserve.wva & kserve.modelsAsService"
         impact: "Removed from DataScienceCluster v3 spec/status in 3.6 (trainingoperator remains in DSC v2 for compatibility so existing workloads keep running; kserve.modelsAsService moves to aigateway.modelsAsAService; Workload Variant Autoscaler kserve.wva is removed)."
-        replacement: "Open GenAI Stack (OGX, GA since 3.5), Kubeflow Trainer, KEDA autoscaling, and aigateway.modelsAsAService"
+        replacement: "OGX (formerly Llama Stack, GA since 3.5), Kubeflow Trainer, KEDA autoscaling, and aigateway.modelsAsAService"
       - item: "DataScienceCluster v1 (retired) and v2 (deprecated) APIs"
         impact: "DataScienceCluster v1 is retired and v2 is deprecated in OpenShift AI 3.6; GitOps manifests must migrate to v3."
         replacement: "DataScienceCluster v3 API (migrate using rhai-cli)"
@@ -83,9 +83,9 @@ releases:
   - version: "3.5"
     status: previous
     released: "2026"
-    headline: "Open GenAI Stack (OGX) GA replacing Llama Stack, External OIDC for MaaS, EvalHub GA with garak adversarial scanning, NVIDIA NeMo Guardrails, and OpenShell Developer Preview guide."
+    headline: "OGX (formerly Llama Stack) GA, External OIDC for MaaS, EvalHub GA with garak adversarial scanning, NVIDIA NeMo Guardrails, and OpenShell Developer Preview guide."
     summary: >
-      Red Hat OpenShift AI 3.5 renamed Llama Stack to Open GenAI Stack (OGX) and graduated OGX
+      Red Hat OpenShift AI 3.5 renamed Llama Stack to OGX and graduated OGX
       (including the Responses API) to General Availability, added External OIDC authentication for
       Models-as-a-Service (MaaS), graduated EvalHub with garak adversarial vulnerability scanning,
       standardized inference safety on NVIDIA NeMo Guardrails (deprecating FMS Guardrails
@@ -93,10 +93,10 @@ releases:
       guide for upstream OpenShell artifacts alongside Technology Preview MCP Gateway integration
       with Red Hat Connectivity Link.
     highlights:
-      - title: "Open GenAI Stack (OGX) Graduates to GA (Replacing Llama Stack)"
+      - title: "OGX (Formerly Llama Stack) Graduates to GA"
         kind: new
         what_changed: >
-          Renames Llama Stack and its configurations to Open GenAI Stack (OGX) starting in 3.5 EA1
+          Renames Llama Stack and its configurations to OGX starting in 3.5 EA1
           and introduces official GA support for OGX and its Responses API (superseding legacy Llama
           Stack Operator, which is later removed from DataScienceCluster v3 in 3.6).
         why_it_matters: >

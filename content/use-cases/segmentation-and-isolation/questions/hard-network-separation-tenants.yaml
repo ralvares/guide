@@ -1,10 +1,11 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: We need hard network separation between tenants — including VMs and containers.
 answer: >-
-  Built-in OpenShift User-Defined Networks (UDN) and cluster-scoped `ClusterUserDefinedNetwork` (CUDN)
-  `Localnet`/VLAN attachments (GA since 4.19) create dedicated L2/L3 virtual networks consistently across both
-  containers and opt-in included OpenShift Virtualization VMs (for platform and VM-extension compliance posture
-  checks, see the Compliance & Audit track). Honest architectural limit: UDN isolates the **data plane**, so pair
+  Built-in OpenShift User-Defined Networks (UDN, Layer2/Layer3 for pods) and cluster-scoped
+  `ClusterUserDefinedNetwork` (CUDN) Layer2 or secondary `Localnet`/VLAN attachments (GA since 4.19) isolate
+  both containers and opt-in included OpenShift Virtualization VMs (note: OpenShift Virtualization supports
+  Layer2 and `Localnet` topologies only, not Layer3; for platform and VM-extension compliance posture checks,
+  see the Compliance & Audit track). Honest architectural limit: UDN isolates the **data plane**, so pair
   it with Hosted Control Planes (via opt-in MCE/RHACM) or separate clusters when tenants also require
   control-plane isolation.
 capabilities:

@@ -10,9 +10,11 @@ answer: >-
   PQC CBOM cryptography assessment for ingested CycloneDX 1.6/1.7 SBOMs containing CBOMs (see the Visibility &
   Inventory track for SBOM inventory). What remains is customer process and certificate readiness: building a full
   cryptographic bill of materials (CBOM) across custom apps and databases, upgrading legacy TLS 1.2 clients using
-  OpenShift TLS Security Profiles, and automating certificate rotation via opt-in included cert-manager Operator
-  alongside optional Red Hat Certificate System (RHCS) 11.0 (which delivers GA ML-DSA FIPS 204 certificate signing
-  and GA ML-KEM FIPS 203 KRA key archival).
+  OpenShift TLS Security Profiles, automating cluster X.509 rotation via the opt-in included cert-manager Operator
+  (using supported issuers such as ACME, Vault, or internal CA), and separately evaluating optional Red Hat
+  Certificate System (RHCS) 11.0 (on RHEL 10.2+) for sovereign enterprise PKI requiring GA ML-DSA (FIPS 204)
+  certificate signing and GA ML-KEM (FIPS 203) KRA key archival (no native cert-manager/RHCS PQC issuer is
+  documented; hardware PQC HSM support is documented only for Entrust nShield 5c firmware 13.8+, FIPS pending).
 capabilities:
   - post-quantum-key-exchange
   - crypto-agility

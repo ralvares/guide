@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Autonomous AI agent sandboxing
 concept: >-
-  Contain autonomous AI agents that execute code and read files using layered kernel- and VM-enforced sandboxes
-  paired with default-deny outbound egress controls so prompt injection cannot compromise the host or steal
-  credentials.
+  Contain autonomous AI agents that execute code and read files using VM-enforced micro-VM sandboxes and
+  gateway-mediated agent sandboxes paired with default-deny outbound egress controls so prompt injection cannot
+  compromise the host or steal credentials.
 features:
   - ocp/scc-restricted
   - ocp/admin-network-policy
@@ -25,16 +25,16 @@ solution_layers:
     1.14 (included operator) runs untrusted AI-generated code inside dedicated Kata VM kernels and includes
     Red Hat build of Agent Sandbox 1.0 (GA).
   products: >-
-    Red Hat OpenShift AI 3.6 graduates OpenShell kernel-level agent sandboxing to Technology Preview
-    (standalone Helm deployment requiring GA Red Hat build of Agent Sandbox 1.0, customer-managed OIDC, and
-    PostgreSQL).
+    Red Hat OpenShift AI 3.6 graduates OpenShell gateway-mediated agent sandboxing to Technology Preview
+    (standalone Helm deployment using the Kubernetes compute driver and requiring GA Red Hat build of Agent
+    Sandbox 1.0, customer-managed OIDC, and PostgreSQL).
   partners: >-
     Enterprise SIEM/SOAR for cross-domain incident response and human governance frameworks for EU AI Act sign-off.
 hubs:
   - hub: ai-governance
     coverage: partial
     coverage_note: >-
-      Covered: kernel- and VM-enforced agent isolation (GA Agent Sandbox 1.0 and Kata, plus Tech Preview
+      Covered: VM-enforced and gateway-mediated agent isolation (GA Agent Sandbox 1.0 and Kata, plus Tech Preview
       OpenShell), non-root SCCs, and default-deny AdminNetworkPolicy/EgressFirewall boundaries for autonomous
       AI agents. Still needed: authenticated MCP tool gateways, EU AI Act risk classification, human-in-the-loop
       approval policies, and GA verification for Tech Preview OpenShell.

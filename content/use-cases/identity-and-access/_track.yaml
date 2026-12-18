@@ -29,8 +29,9 @@ labs:
   - audit-forensics-who-did-what
 segment_notes:
   fsi: >-
-    European and global FSI regulators (DORA Art. 9, PCI DSS 4.0.1 Req. 7–8, SAMA) mandate quarterly
-    privilege reviews, MFA on every administrative action, and prompt offboarding — lead with built-in
+    European and global FSI regulators (DORA Art. 9, PCI DSS 4.0.1 Req. 7–8, SAMA) mandate periodic
+    privilege reviews (such as semi-annual recertification under PCI DSS 4.0.1 Req. 7.2.4), MFA on every
+    administrative action, and prompt offboarding — lead with built-in
     corporate External OIDC/OAuth federation, API audit logs, and included Compliance Operator allow-lists,
     adding optional Red Hat Advanced Cluster Security (RHACS) for fleet-wide cluster-admin inventory and alerts.
   public-sector: >-

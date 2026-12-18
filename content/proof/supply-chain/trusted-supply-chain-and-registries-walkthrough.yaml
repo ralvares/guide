@@ -32,13 +32,13 @@ steps:
       policy gates before promotion to production.
     do: |
       # RHDH Console -> Create -> select hardened Golden Path Software Template
-      oc get enterprisecontractpolicy -A || true
+      ec version || true
       (oc get pipelinerun -A || true) | head -n 10
-    show: Pre-vetted developer golden path templates paired with centralized Conforma 0.7 policy-as-code checks validating signatures, SLSA provenance, and SBOM attestations before release promotion.
-    expect: Active Conforma policy resources and recent build/verification PipelineRuns (or RHDH template catalog) demonstrating automated promotion gating.
+    show: Pre-vetted developer golden path templates paired with centralized Conforma 0.7 policy-as-code checks (ec CLI / Tekton tasks, non-blocking by default in 1.9) validating signatures, SLSA provenance, and SBOM attestations before release promotion.
+    expect: Installed Conforma (ec) CLI and recent build/verification PipelineRuns (or RHDH template catalog) demonstrating automated promotion gating.
   - say: >-
       Close the loop on open-source dependencies: inspect RHTPA SBOM and VEX context alongside Red Hat Dependency
-      Analytics (IDE/CI), Red Hat Trusted Libraries 1.0 (GA curated Python 3.12.x manylinux packages), and Lightwell Renovate
+      Analytics (IDE plugin via RHTPA Exhort), Red Hat Trusted Libraries 1.0 (GA curated Python 3.12.x manylinux packages), and Lightwell Renovate
       automation so developers consume vetted dependencies from day one.
     do: >-
       RHTPA Console -> SBOMs -> select application SBOM -> inspect package VEX advisories, then open an automated
@@ -50,7 +50,7 @@ proof: >-
   images pulled strictly from approved registries.
 if_it_fails:
   - "registrySources is empty on a connected lab cluster: walk through how blockedRegistries or allowedRegistries (including quay.io and registry.redhat.io on connected clusters) restricts pulls at the node runtime."
-  - "EnterpriseContractPolicy resource type missing: explain that Conforma ships inside RHADS-SSC 1.9 (optional add-on; confirm non-FIPS and connected topology requirements before deployment)."
+  - "ec binary not in PATH: download the Conforma (ec) CLI from OpenShift Web Console Command Line Tools; in RHADS-SSC 1.9 Conforma 0.7 policies live in Git repositories and run in Tekton tasks (non-blocking by default; confirm non-FIPS and connected topology requirements)."
   - "PipelineRun resource type missing: explain that OpenShift Pipelines (Tekton) is an opt-in included operator installed via OperatorHub or as part of RHADS-SSC."
 evidence: Cluster registrySources configuration, RHDH golden path template catalog, Conforma release policy gate status, RHTPA SBOM/VEX dependency report, and Renovate dependency-update PR.
 sources:

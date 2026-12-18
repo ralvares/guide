@@ -26,7 +26,7 @@ say_it_like_this: >-
 variants:
   - red hat dependency analytics rhda ide scanning
   - konflux downstream red hat software factory
-  - automate lightwell updates mend renovate pull requests
+  - automate lightwell updates renovate pull requests
   - shift left supply chain automation openshift
 difficulty: intermediate
 audiences:

@@ -4,7 +4,7 @@ answer: >-
   First restrict what the inference service and RAG pipeline can legitimately access using built-in OpenShift
   short-lived Bound ServiceAccount Tokens and namespace RBAC (see the Segmentation & Isolation and Identity & Access
   tracks for egress firewalls, SPIFFE workload identity, and Service Mesh L7 authorization). Then place optional OpenShift
-  AI NVIDIA NeMo Guardrails (GA since 3.4, managed via the TrustyAI Operator, with bidirectional MaaS gateway
+  AI NVIDIA NeMo Guardrails (GA, managed via the TrustyAI Operator, with bidirectional MaaS gateway
   enforcement GA in 3.6 and preconfigured disconnected safety profiles — monitor Red Hat Connectivity Link (RHCL) `MissingDependency` status
   conditions because missing gateway dependencies can fail open; NeMo Guardrails is the sole supported guardrails
   framework now that FMS Guardrails Orchestrator is removed in OpenShift AI 3.6) inline in the serving path to

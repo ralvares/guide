@@ -26,8 +26,8 @@ segment_notes:
   fsi: >-
     PCI DSS 4.0.1 and DORA demand continuous evidence, not point-in-time audit prep. Start with the included
     OpenShift Compliance Operator (no extra SKU) for scheduled platform and node checks, then optionally layer
-    Red Hat Advanced Cluster Security (RHACS) for workload compliance and Red Hat Advanced Cluster Management
-    (RHACM) for multi-cluster rollups.
+    Red Hat Advanced Cluster Security (RHACS) for centralized Compliance Operator scheduling, workload security
+    policy checks, and CVE evidence, and Red Hat Advanced Cluster Management (RHACM) for multi-cluster rollups.
   public-sector: >-
     Highlight the included Compliance Operator's DISA STIG V2R6, NIST 800-53 Moderate/High, and BSI
     IT-Grundschutz profiles.
@@ -46,9 +46,9 @@ story:
   if_nothing_changes: Audit findings repeat every year because clusters drift between assessments.
   after: >-
     The included OpenShift Compliance Operator checks platform and node benchmarks continuously with no extra SKU,
-    while optional Red Hat Advanced Cluster Security (RHACS) adds workload compliance and CVE evidence and
-    optional Red Hat Advanced Cluster Management (RHACM) rolls up fleet-wide policy status for on-demand audit
-    exports.
+    while optional Red Hat Advanced Cluster Security (RHACS) adds centralized Compliance Operator scheduling,
+    workload security policy checks, and CVE evidence and optional Red Hat Advanced Cluster Management (RHACM)
+    rolls up fleet-wide policy status for on-demand audit exports.
 discovery:
   - ask: How many engineering weeks does your team spend preparing evidence before a PCI, ISO or regulator audit?
     listen_for: Weeks of manual screenshots, separate effort per framework even for the same control

@@ -47,5 +47,7 @@ solution_layers:
     default across Go-based TLS servers on predefined TLS profiles (ignored in FIPS mode), and the opt-in included cert-manager
     Operator automates X.509 certificate issuance and rotation.
   products: >-
-    Optional Red Hat Certificate System (RHCS) 11.0 provides HSM-backed enterprise PKI for sovereign internal CA
-    hierarchies with GA ML-DSA (FIPS 204) certificate signing and ML-KEM (FIPS 203) KRA key archival.
+    Optional Red Hat Certificate System (RHCS) 11.0 (on RHEL 10.2+) provides HSM-backed enterprise PKI for
+    sovereign internal CA hierarchies with GA ML-DSA (FIPS 204) certificate signing and ML-KEM (FIPS 203) KRA
+    key archival (hardware PQC mechanisms are documented only for Entrust nShield 5c firmware 13.8+, with 13.8.6
+    FIPS certification pending).

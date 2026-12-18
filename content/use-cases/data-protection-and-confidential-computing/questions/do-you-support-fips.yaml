@@ -1,12 +1,16 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Do you support FIPS-validated cryptography?
 answer: >-
-  Yes — built-in OpenShift platform components and supported Red Hat operators run on FIPS-validated
-  cryptographic modules when FIPS mode is selected at cluster installation time. Verify the exact NIST CMVP
-  certificate status for your target OpenShift and Red Hat Enterprise Linux CoreOS (RHCOS) stream and each operator's FIPS support matrix, remember
-  that FIPS mode governs cryptographic algorithms rather than automatically enabling opt-in encryption features
-  (such as etcd encryption, OVN-Kubernetes IPsec, or Service Mesh mTLS), and ensure custom applications and
-  third-party operators are also built with FIPS-validated cryptographic libraries.
+  Yes — when FIPS mode (`fips: true`, installed via `openshift-install-fips` from a RHEL host in FIPS mode) is
+  selected at cluster installation time on supported architectures (`x86_64`, `ppc64le`, and `s390x` only — not
+  `aarch64`/ARM64), built-in OpenShift core components and supported Red Hat operators use RHEL/RHCOS
+  cryptographic libraries submitted to NIST for FIPS validation (FIPS validated or Modules In Process; note
+  OpenShift 5.0 documents that TLS FIPS support is not yet complete and lacks single-step hash-and-sign/validate
+  functions). Verify the exact NIST CMVP certificate status for your target OpenShift/RHCOS stream and each
+  operator's FIPS support matrix, remember that FIPS mode requires `aescbc` when etcd encryption is enabled,
+  ignores `X25519MLKEM768` hybrid PQC TLS, and does not automatically enable opt-in encryption features (such as
+  etcd encryption, OVN-Kubernetes IPsec, or Service Mesh mTLS); custom applications and third-party operators
+  must also use FIPS-compliant cryptographic libraries.
 capabilities:
   - validated-cryptography
 intent: compliance

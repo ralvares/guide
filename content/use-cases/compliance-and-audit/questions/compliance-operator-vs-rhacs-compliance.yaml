@@ -4,12 +4,13 @@ answer: >-
   They are complementary rather than competing tools. The **included OpenShift Compliance Operator** (no extra
   SKU; opt-in once installed and scheduled) is the underlying engine that scans OpenShift cluster settings and
   Red Hat Enterprise Linux CoreOS (RHCOS) host nodes against official SCAP/OpenSCAP profiles (CIS OpenShift, NIST
-  800-53 Moderate/High, PCI DSS 4.0/4.0.1, DISA STIG, NERC CIP, BSI IT-Grundschutz, Essential Eight) and can apply
-  declarative remediations. Optional **Red Hat Advanced Cluster Security (RHACS)** integrates with the Compliance
-  Operator to schedule and aggregate those OpenShift infrastructure scans centrally across clusters, while adding
-  workload-level compliance checks across deployments, images, and non-OpenShift clusters (EKS, AKS, GKE) with
-  scheduled and on-demand CSV compliance reports (OpenShift infrastructure compliance via the Compliance
-  Operator) alongside RHACS security policy reporting across OpenShift and non-OpenShift clusters.
+  800-53 Moderate/High, PCI DSS 4.0, DISA STIG, NERC CIP, BSI IT-Grundschutz, Essential Eight) and can apply
+  declarative remediations. Optional **Red Hat Advanced Cluster Security (RHACS)** integrates with the OpenShift
+  Compliance Operator to schedule, tailor, and aggregate those OpenShift infrastructure scans centrally with
+  scheduled and on-demand CSV compliance reports (note: legacy RHACS Compliance V1 and PDF export were removed
+  in RHACS 4.11, and Compliance support for non-OpenShift Kubernetes distributions is deprecated), while RHACS
+  build/deploy/runtime security policies and vulnerability scanning evaluate deployments and images across both
+  OpenShift and non-OpenShift clusters (EKS, AKS, GKE).
 capabilities:
   - benchmark-scanning
   - workload-compliance-scanning
@@ -20,8 +21,9 @@ why_they_ask: >-
   duplicate tooling.
 say_it_like_this: >-
   OpenShift's included Compliance Operator runs and remediates host and cluster benchmark scans, while optional
-  Red Hat Advanced Cluster Security (RHACS) adds workload compliance, non-OpenShift cluster coverage, and
-  centralized scheduling and fleet reporting on top of those scans.
+  Red Hat Advanced Cluster Security (RHACS) centralizes Compliance Operator scheduling and CSV reporting across
+  OpenShift clusters and adds fleet-wide workload security policy and vulnerability checks across OpenShift and
+  other Kubernetes clusters.
 variants:
   - compliance operator vs rhacs compliance
   - do we need both compliance operator and acs

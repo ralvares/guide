@@ -3,8 +3,8 @@ text: Can sensitive secrets avoid etcd completely?
 answer: >-
   Yes — the Secrets Store CSI Driver Operator (included with OpenShift at no
   extra SKU, paired with your vault's CSI provider) mounts secrets directly from
-  your external vault into ephemeral pod memory volumes without storing values in
-  etcd. Keep Kubernetes Secret mirroring (`secretObjects`) disabled; the OpenShift
+  your external vault into CSI inline ephemeral volumes (which do not persist
+  after pod termination) without storing values in etcd. Keep Kubernetes Secret mirroring (`secretObjects`) disabled; the OpenShift
   operator enables automatic in-pod file rotation by default (2-minute polling
   interval, configurable via `ClusterCSIDriver`), and note that apps must watch
   and reload mounted files to pick up rotated values (environment variables do not hot-reload).
@@ -16,7 +16,7 @@ why_they_ask: >-
   datastore at all, even when etcd encryption is turned on.
 say_it_like_this: >-
   Yes. Instead of writing passwords into the cluster database, OpenShift can mount secrets straight
-  from your vault into container memory as files. Just disable secret mirroring and have apps reload
+  from your vault into containers as ephemeral inline volume files. Just disable secret mirroring and have apps reload
   files when values rotate.
 variants:
   - secrets store csi driver no etcd

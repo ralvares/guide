@@ -3,7 +3,8 @@ text: How do we prove resilience and multi-site readiness to a regulator?
 answer: >-
   OpenShift separates recovery cleanly using built-in and opt-in included tools (no extra SKU): built-in **etcd
   snapshots** protect cluster control-plane state, opt-in included **OpenShift API for Data Protection (OADP)**
-  (once installed and configured with external immutable/off-cluster backup storage) backs up and restores
+  (once installed and configured with external backup storage; OADP WORM Object Lock immutability is supported
+  only on versioned AWS S3 buckets, not generic S3-compatible/Azure/GCS immutability) backs up and restores
   application namespaces and persistent volumes, and opt-in included **OpenShift GitOps** (once installed and
   configured) proves repeatable declarative rebuilds from Git. For multi-cluster fleets, optional **Red Hat
   Advanced Cluster Management (RHACM)** orchestrates multi-site failover — while external immutable/off-cluster

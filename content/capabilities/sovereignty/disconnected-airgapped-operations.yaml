@@ -17,7 +17,8 @@ solution_layers:
   products: >-
     Red Hat Quay hosts locally mirrored OCI images and AI ModelCar artifacts imported via oc-mirror v2 inside
     the enclave (with Quay repository mirroring available between network-reachable internal registries), and Red
-    Hat Advanced Cluster Security (RHACS) runs in offline mode using signed CVE bundles.
+    Hat Advanced Cluster Security (RHACS) runs in offline mode using offline Scanner vulnerability definition
+    bundles transferred via roxctl scanner download-db and upload-db.
   partners: >-
     Physical network diodes, local storage appliances and vetted national operators handle air-gapped transfer
     facilities.

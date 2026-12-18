@@ -9,9 +9,11 @@ hubs:
   - hub: identity-and-access-control
     coverage: partial
     coverage_note: >-
-      Covered: surfacing effective user, group, and service-account permissions across clusters via optional
-      Red Hat Advanced Cluster Security (RHACS). Still needed: federated human SSO/MFA, Compliance Operator cluster-admin allow-list rules,
-      workload identity controls, and recurring human access-recertification workflows.
+      Covered: surfacing cross-cluster Kubernetes RBAC context via Central APIs and integrated risk and policy
+      management workflows in optional Red Hat Advanced Cluster Security (RHACS) (note: the standalone
+      Configuration Management Dashboard and its sub-menus are deprecated in RHACS 4.10–5.0). Still needed:
+      federated human SSO/MFA, Compliance Operator cluster-admin allow-list rules, workload identity controls,
+      and recurring human access-recertification workflows.
 gaps:
   - human-pam
 outcomes:
@@ -36,4 +38,7 @@ solution_layers:
   process: >-
     Tools only show who has access today; true least privilege depends on quarterly access recertification,
     separation of duties, break-glass elevation and fast offboarding.
-  products: Red Hat Advanced Cluster Security (RHACS) surfaces effective cluster and namespace privileges across every deployment, service account, and user.
+  products: >-
+    Red Hat Advanced Cluster Security (RHACS) surfaces Kubernetes RBAC configuration context via Central APIs
+    and integrated risk and policy management workflows (the standalone Configuration Management Dashboard and
+    its sub-menus are deprecated in RHACS 4.10–5.0).

@@ -44,5 +44,6 @@ solution_layers:
     RBAC change locally, while the opt-in included OpenShift Logging Operator (ClusterLogForwarder) forwards
     those audit trails over mTLS to your external SIEM.
   products: >-
-    Red Hat Advanced Cluster Security (RHACS) evaluates Kubernetes audit events in real time against built-in runtime policies to alert on
-    unauthorized exec, port-forward, or privilege changes.
+    Red Hat Advanced Cluster Security (RHACS) enforces runtime policies for Kubernetes pod exec, attach
+    (including oc debug and oc debug node), and port-forward activity, while OpenShift Kubernetes API Audit
+    Logs forwarded via ClusterLogForwarder capture secret-read and RBAC mutations for SIEM alerting.

@@ -35,5 +35,7 @@ solution_layers:
     OpenShift enforces native Kubernetes ValidatingAdmissionPolicy (CEL) in-process at the API server with
     zero external webhook dependencies.
   products: >-
-    Red Hat Advanced Cluster Management (RHACM) distributes Gatekeeper and native admission policies across managed clusters, while Red Hat Advanced Cluster Security (RHACS) Central
-    pushes unified CVE, signature, and deployment admission gates fleet-wide.
+    Red Hat Advanced Cluster Management (RHACM) distributes Gatekeeper (supported only on OpenShift versions in
+    standard support, without custom user-written ConstraintTemplates/Rego policies, and with failurePolicy
+    defaulting to Ignore) and native admission policies across managed clusters, while Red Hat Advanced Cluster
+    Security (RHACS) Central pushes unified CVE, signature, and deployment admission gates fleet-wide.

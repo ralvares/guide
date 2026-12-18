@@ -412,7 +412,7 @@
   hub: asset-inventory
   relation: superset
   resolution: process
-  resolution_note: "Maintaining an authoritative enterprise hardware, network, license, and asset-owner inventory is a customer CMDB/ITAM responsibility; OpenShift, optional Red Hat Advanced Cluster Security (RHACS), and optional Red Hat Advanced Cluster Management (RHACM) inventory clusters, workloads, images, and SBOMs only."
+  resolution_note: "Maintaining an authoritative enterprise hardware, network, license, and asset-owner inventory is a customer CMDB/ITAM responsibility; OpenShift, optional Red Hat Advanced Cluster Security (RHACS), and optional Red Hat Advanced Cluster Management (RHACM) inventory clusters, workloads, and container images (while optional Red Hat Trusted Profile Analyzer [RHTPA] inventories ingested SBOMs)."
 - key: "CM-8(1)"
   title: "System Component Inventory | Updates During Installation and Removal"
   hub: asset-inventory

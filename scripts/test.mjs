@@ -304,6 +304,19 @@ function runGuardSelfTests(dataDir) {
     no_internal_docs_cache_leak: 'Details are not cached locally in .docs-cache/ (NOT_IN_CACHED_DOCS)',
     no_unverified_rhacs_rhel_only_vm: 'non-RHEL guest VMs remain out of scope for RHACS 5.0',
     no_unverified_keycloak_oke_matrix: 'Keycloak is excluded from OpenShift Kubernetes Engine [OKE]',
+    no_csi_tmpfs_memory: 'Secrets Store CSI mounts secrets straight into pod memory via vault-to-pod tmpfs',
+    no_secrets_plugin_422: 'OpenShift 4.22–5.0 includes the external secrets management console plug-in',
+    no_openshell_kernel_level: 'OpenShell kernel-level agent sandboxing blocks syscalls',
+    no_rhacs_sbom_generation: 'Optional Red Hat Advanced Cluster Security (RHACS) generates container image SBOMs directly',
+    no_lightspeed_read_only_interactive: 'Lightspeed remains read-only in interactive mode',
+    no_lightwell_csaf: 'Lightwell Network delivers CycloneDX SBOMs and CSAF VEX advisories',
+    no_nemo_ga_since_3_4: 'NVIDIA NeMo Guardrails (GA since 3.4, managed via TrustyAI)',
+    no_enterprisecontractpolicy_crd: 'oc get enterprisecontractpolicy -A',
+    no_rhacs_risk_priority_sort: 'RHACS console -> Risk -> sort by Risk Priority',
+    no_kmip_unverified: 'Integrate your HSM via KMIP and PKCS#11',
+    no_volsync_unverified: 'Use VolSync cross-site replication with OADP',
+    no_pci_dss_4_0_1_co_profile: 'Compliance Operator profiles cover PCI DSS 4.0/4.0.1',
+    no_mend_renovate_branding: 'Use Mend Renovate presets for Lightwell updates',
   };
   for (const rule of FORBIDDEN_CONTENT_PHRASES) {
     const sample = badSamples[rule.id];

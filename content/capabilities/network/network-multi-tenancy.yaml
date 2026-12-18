@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Network multi-tenancy and converged VM isolation
 concept: >-
-  Provide hard L2/L3 network separation for tenants with isolated user-defined networks and VLAN attachments
-  applying consistently across both containers and virtual machines.
+  Provide hard L2/L3 network separation for tenants with isolated user-defined networks (L2/L3 for pods; L2 and
+  secondary Localnet/VLAN attachments for virtual machines) across containers and virtual machines.
 features:
   - ocp/user-defined-networks
   - ocp/hosted-control-planes
@@ -11,9 +11,10 @@ hubs:
   - hub: network-segmentation
     coverage: partial
     coverage_note: >-
-      Covered: hard L2/L3 tenant network isolation across containers and VMs (UDN) plus optional dedicated
-      Hosted Control Planes per regulated tenant. Still needed: cluster-wide east-west default-deny policies,
-      outbound egress filtering, and perimeter WAF/IDS/IPS controls.
+      Covered: hard tenant network isolation via UDN/CUDN (Layer2/Layer3 for pods; Layer2 and secondary Localnet
+      for OpenShift Virtualization VMs) plus optional dedicated Hosted Control Planes per regulated tenant. Still
+      needed: cluster-wide east-west default-deny policies, outbound egress filtering, and perimeter WAF/IDS/IPS
+      controls.
 outcomes:
   risk: Isolates sensitive tenants and migrated VMs cleanly on shared infrastructure.
   metric: Unified L2/L3 network isolation policy across VMs and containers via UDN and OpenShift Virtualization.
@@ -41,7 +42,9 @@ solution_layers:
     network/node tenancy (UDN + dedicated nodes), or Hosted Control Planes (dedicated etcd & API server per
     tenant).
   platform: >-
-    OpenShift User-Defined Networks isolate tenant pod and VM networks natively, opt-in included OpenShift
-    Virtualization applies consistent Kubernetes RBAC, SCC/SELinux pod isolation, and network policies to VMs
-    (while physical host and guest-OS hardening remain required), and Hosted Control Planes give regulated
-    tenants their own control plane.
+    OpenShift User-Defined Networks (Layer2/Layer3 for pods; Layer2 and secondary Localnet for VMs) isolate
+    tenant networks natively, opt-in included OpenShift Virtualization adds hypervisor VM boundaries, KubeVirt
+    CSI isolation for Hosted Control Planes, and Compliance Operator 1.10 VM extension profiles (verify
+    standalone OpenShift Virtualization VM security internals directly against official documentation; physical
+    host and guest-OS hardening remain required), and Hosted Control Planes give regulated tenants their own
+    control plane.

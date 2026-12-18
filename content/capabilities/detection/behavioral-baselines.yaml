@@ -38,6 +38,5 @@ solution_layers:
     included Security Profiles Operator shrink the binaries and syscalls a container can execute before layering
     process baselines.
   products: >-
-    Red Hat Advanced Cluster Security (RHACS) automatically observes processes executed inside running containers
-    during an initial learning window, lets operators lock approved baselines (manually or via opt-in auto-lock),
-    and alerts on any unexpected binary or shell launch once locked.
+    Red Hat Advanced Cluster Security (RHACS) observes processes executed inside running containers, lets
+    operators lock approved baselines, and alerts on any unexpected binary or shell launch once locked.
