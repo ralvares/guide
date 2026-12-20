@@ -19,6 +19,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { OptionalBlocks } from '../blocks';
 import { useApp } from '../lib/context';
+import { computeExcludedProductSet, isDemoAllowedForStack, type StackProductMeta } from '../lib/resolution';
 import { strings } from '../strings';
 import type { BuiltCvePage } from '../types/generated';
 import { NodeMetaBar } from './NodeMetaBar';
@@ -47,8 +48,24 @@ export function CveCard({
   showMeta?: boolean;
   headingLevel?: 'h2' | 'h3';
 }) {
-  const { buildHref } = useApp();
+  const { portfolio, filters, buildHref } = useApp();
   const [showOther, setShowOther] = useState(false);
+
+  const stackProducts: StackProductMeta[] = (portfolio?.products ?? []).map((p) => ({
+    id: p.id,
+    short: p.short,
+    name: p.name,
+    tier: p.tier ?? 'add-on-product',
+    docs: p.docs,
+  }));
+  const excludedProducts = computeExcludedProductSet(
+    stackProducts,
+    filters.stackMode,
+    filters.excludedProducts,
+  );
+  const visibleCveDemos = cve.demos.filter((d) =>
+    isDemoAllowedForStack(d, new Map(), excludedProducts, stackProducts),
+  );
 
   const yearMatch = /^CVE-(\d{4})-/i.exec(cve.id);
   const csafVexUrl = yearMatch
@@ -158,12 +175,23 @@ export function CveCard({
                   visibleProducts.map((p, idx) => (
                     <Tr key={`${p.cpe}-${idx}`}>
                       <Td dataLabel={strings.today.cveTable.product}>
-                        {'product_id' in p && p.product_id ? (
-                          <Link to={buildHref(`/product/${p.product_id}`)}>{p.name}</Link>
-                        ) : (
-                          p.name
-                        )}
-                        {p.version && !p.name.includes(p.version) ? ` ${p.version}` : ''}
+                        {(() => {
+                          const ver = p.version;
+                          let label = p.name;
+                          if (ver && !p.name.includes(ver)) {
+                            const major = ver.split('.')[0];
+                            if (major && ver.startsWith(`${major}.`) && new RegExp(`\\s+${major}$`).test(p.name)) {
+                              label = `${p.name.slice(0, -major.length)}${ver}`;
+                            } else {
+                              label = `${p.name} ${ver}`;
+                            }
+                          }
+                          return 'product_id' in p && p.product_id ? (
+                            <Link to={buildHref(`/product/${p.product_id}`)}>{label}</Link>
+                          ) : (
+                            label
+                          );
+                        })()}
                       </Td>
                       <Td dataLabel={strings.today.cveTable.status}>
                         <Label color={vexColor(p.status)} isCompact>
@@ -191,13 +219,13 @@ export function CveCard({
             )}
           </StackItem>
 
-          {cve.demos.length > 0 && (
+          {visibleCveDemos.length > 0 && (
             <StackItem>
               <Title headingLevel={headingLevel} size="md">
                 {strings.today.yourWorkloadsHeading}
               </Title>
               <Flex spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
-                {cve.demos.map((d) => (
+                {visibleCveDemos.map((d) => (
                   <FlexItem key={d.id}>
                     <Button
                       variant="secondary"

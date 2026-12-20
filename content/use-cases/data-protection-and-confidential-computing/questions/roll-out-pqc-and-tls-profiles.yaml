@@ -11,8 +11,8 @@ answer: >-
   exchange groups); and (3) **Automate certificate rotation** with the opt-in included `cert-manager` Operator
   via its supported issuers (ACME, Vault, internal CA, etc.), and separately evaluate optional **Red Hat
   Certificate System (RHCS)** for sovereign enterprise PKI requiring ML-DSA (FIPS 204) signing and ML-KEM (FIPS
-  203) KRA archival (no native cert-manager/RHCS PQC issuer integration is documented — check the linked feature
-  card below for supported RHEL and HSM firmware requirements).
+  203) KRA archival (no native cert-manager/RHCS PQC issuer integration is documented — check the feature
+  card in the Portfolio for supported RHEL and HSM firmware requirements).
 capabilities:
   - crypto-agility
   - crypto-inventory

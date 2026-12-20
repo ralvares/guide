@@ -34,7 +34,7 @@ hubs:
     coverage: partial
     coverage_note: >-
       Covered: open-Kubernetes portability guidance supporting regulatory cloud-exit planning (such as DORA exit
-      strategies). Still needed: automated etcd and OpenShift API for Data Protection (OADP) backup execution, declarative GitOps rebuild pipelines,
+      strategies). Still needed: externally scheduled control-plane etcd snapshots (see the Portfolio for native automated etcd backup maturity), OpenShift API for Data Protection (OADP) application/persistent-volume backups, declarative GitOps rebuild pipelines,
       and periodic exit-rehearsal testing.
 gaps:
   - sovereign-cloud-hosting

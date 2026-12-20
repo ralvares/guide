@@ -46,6 +46,7 @@ import { MarkdownText } from '../components/MarkdownText';
 import { NodeMetaBar } from '../components/NodeMetaBar';
 import { ProductBreakdown, type ModularFeature } from '../components/ProductBreakdown';
 import { SolutionLayersCard, type SolutionLayers } from '../components/SolutionLayersCard';
+import { PageErrorState } from '../components/PageErrorState';
 import { useApp } from '../lib/context';
 import { loadTrackPage } from '../lib/data';
 import { useReadiness } from '../lib/readiness';
@@ -56,9 +57,11 @@ import {
   filterQuestionsForSegment,
   filterRegulations,
   isAddonTier,
+  isCapabilityAllowedForStack,
   isDemoAllowedForStack,
   isEffectiveSegment,
   isLabAllowedForStack,
+  isResourceAllowedForStack,
   resolveAudienceBlocks,
   type StackProductMeta,
 } from '../lib/resolution';
@@ -137,7 +140,7 @@ export function TrackPage() {
     [catalog],
   );
 
-  if (loading) {
+  if (loading || (!error && track?.id !== trackId)) {
     return (
       <PageSection>
         <Spinner aria-label={strings.loading} />
@@ -146,13 +149,7 @@ export function TrackPage() {
   }
 
   if (error || !track || !catalog) {
-    return (
-      <PageSection>
-        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-          {error ?? strings.notFound}
-        </Alert>
-      </PageSection>
-    );
+    return <PageErrorState message={error} />;
   }
 
   const effectiveSeg = isEffectiveSegment(filters.segment) ? filters.segment : '';
@@ -201,20 +198,13 @@ export function TrackPage() {
   const addonProductIds = trackProducts
     .filter((p) => isAddonTier(p.tier))
     .map((p) => p.id);
-  const coreAndIncludedIds = trackProducts
-    .filter((p) => !isAddonTier(p.tier))
-    .map((p) => p.id);
   const excludedProducts = computeExcludedProductSet(
     trackProducts,
     filters.stackMode,
     filters.excludedProducts,
   );
   const isIncludedOnly =
-    (filters.stackMode === 'included-only' &&
-      coreAndIncludedIds.every((id) => !excludedProducts.has(id))) ||
-    (addonProductIds.length > 0 &&
-      addonProductIds.every((id) => excludedProducts.has(id)) &&
-      coreAndIncludedIds.every((id) => !excludedProducts.has(id)));
+    filters.stackMode === 'included-only' && filters.excludedProducts.length === 0;
 
   const toggleExcludedProduct = (prodId: string) => {
     toggleCtxExcludedProduct(prodId, trackProducts);
@@ -243,6 +233,15 @@ export function TrackPage() {
   const excludedOnlyQuestions = keywordMatchedQuestions.filter(
     (q) => q.features.length > 0 && q.features.every((f) => excludedProducts.has(f.product)),
   );
+  const deepLinkedExcludedQuestion = expandedSlug
+    ? excludedOnlyQuestions.find((q) => q.slug === expandedSlug)
+    : undefined;
+  const displayedStackQuestions = deepLinkedExcludedQuestion
+    ? [deepLinkedExcludedQuestion, ...matchingStackQuestions]
+    : matchingStackQuestions;
+  const remainingExcludedQuestions = deepLinkedExcludedQuestion
+    ? excludedOnlyQuestions.filter((q) => q.slug !== deepLinkedExcludedQuestion.slug)
+    : excludedOnlyQuestions;
   const questionById = new Map(track.questions.map((q) => [q.id, q]));
   const questionBySlug = new Map(track.questions.map((q) => [q.slug, q]));
   const applicableRegulations = filterRegulations(track.regulations, effectiveSeg, filters.region);
@@ -250,6 +249,17 @@ export function TrackPage() {
   const isTrackReady = learnedTracks.includes(track.id);
   const goDeeperLabs = filterLabsForAudiences(track.labs, filters.audiences).filter((l) =>
     isLabAllowedForStack(l, labProductsMap, excludedProducts, trackProducts),
+  );
+  const allAddonsExcluded =
+    addonProductIds.length > 0 && addonProductIds.every((id) => excludedProducts.has(id));
+  const stackResources = track.resources.filter((r) =>
+    isResourceAllowedForStack(
+      r,
+      excludedProducts,
+      trackProducts,
+      filters.stackMode === 'included-only' || allAddonsExcluded ? 'included-only' : 'all',
+      filters.excludedProducts,
+    ),
   );
 
   const allDemosMap = new Map<string, BuiltTrackPage['questions'][number]['demos'][number]>();
@@ -262,11 +272,22 @@ export function TrackPage() {
   }
   const allTrackDemos = [...allDemosMap.values()];
 
-  const activeAdvancedFilterCount = (difficultyFilter ? 1 : 0) + excludedProducts.size;
+  const activeAdvancedFilterCount =
+    (difficultyFilter ? 1 : 0) +
+    (filters.stackMode === 'included-only'
+      ? Math.max(excludedProducts.size, 1)
+      : Math.max(excludedProducts.size, filters.excludedProducts.length));
   const capHasActiveAddon = (capId: string) => {
     const prods = capProductsMap.get(capId) ?? [];
     const addons = prods.filter((pid) => isAddonTier(trackProductsMap.get(pid)?.tier));
     return addons.length > 0 && addons.some((pid) => !excludedProducts.has(pid));
+  };
+  const capHasActivePlatform = (capId: string) => {
+    const prods = capProductsMap.get(capId) ?? [];
+    const plats = prods.filter((pid) => !isAddonTier(trackProductsMap.get(pid)?.tier));
+    if (plats.length > 0) return plats.some((pid) => !excludedProducts.has(pid));
+    const coreProds = trackProducts.filter((p) => p.tier === 'core-platform');
+    return coreProds.length === 0 || coreProds.some((p) => !excludedProducts.has(p.id));
   };
 
   const trackLayers: SolutionLayers = {};
@@ -279,10 +300,12 @@ export function TrackPage() {
   };
   for (const q of stackActiveTrackQuestions) {
     for (const cap of q.capability_details) {
+      if (!isCapabilityAllowedForStack(cap.id, capProductsMap, excludedProducts)) continue;
       const sl = (cap as { solution_layers?: SolutionLayers }).solution_layers;
       if (!sl) continue;
       for (const k of ['process', 'architecture', 'platform', 'products', 'partners'] as const) {
         if (k === 'products' && !capHasActiveAddon(cap.id)) continue;
+        if (k === 'platform' && !capHasActivePlatform(cap.id)) continue;
         if (sl[k] && layerCollectors[k].size < 2) layerCollectors[k].add(sl[k]!);
       }
     }
@@ -300,7 +323,7 @@ export function TrackPage() {
 
   const allGapsMap = new Map<string, BuiltTrackPage['gaps'][number]>();
   for (const g of track.gaps) allGapsMap.set(g.id, g);
-  for (const q of visibleQuestions) for (const g of q.gaps) allGapsMap.set(g.id, g);
+  for (const q of stackActiveTrackQuestions) for (const g of q.gaps) allGapsMap.set(g.id, g);
   const allGaps = [...allGapsMap.values()];
 
   const orderedTracks = [...catalog.tracks].sort((a, b) => a.order - b.order);
@@ -341,6 +364,7 @@ export function TrackPage() {
                     <p className="spk-track-quote">&ldquo;{track.quote}&rdquo;</p>
                   </Content>
                   <NodeMetaBar
+                    key={track.file}
                     file={track.file}
                     status={track.status}
                     reviewed={track.reviewed}
@@ -420,7 +444,7 @@ export function TrackPage() {
                   tabContentId="track-workspace-panel-2"
                   title={
                     <TabTitleText>
-                      {strings.trackTabs.qa} ({matchingStackQuestions.length})
+                      {strings.trackTabs.qa} ({displayedStackQuestions.length})
                     </TabTitleText>
                   }
                 />
@@ -541,6 +565,7 @@ export function TrackPage() {
                               </StackItem>
                               <StackItem>
                                 <ProductBreakdown
+                                  key={track.id}
                                   features={allTrackFeatures}
                                   excludedProducts={excludedProducts}
                                   heading={strings.trackPage.focusStackHeading}
@@ -593,7 +618,7 @@ export function TrackPage() {
                         <Flex spaceItems={{ default: 'spaceItemsSm' }} flexWrap={{ default: 'wrap' }}>
                           <FlexItem>
                             <Button variant="primary" onClick={() => setMainTab(2)}>
-                              {strings.trackTabs.qa} ({matchingStackQuestions.length}) →
+                              {strings.trackTabs.qa} ({displayedStackQuestions.length}) →
                             </Button>
                           </FlexItem>
                           <FlexItem>
@@ -652,6 +677,8 @@ export function TrackPage() {
                                               isInline
                                               onClick={() => {
                                                 if (tSlug === track.id && qSlug) {
+                                                  setQaFilter('');
+                                                  setDifficultyFilter('');
                                                   setMainTab(2);
                                                   const next = new URLSearchParams(searchParams);
                                                   next.set('q', qSlug);
@@ -796,7 +823,7 @@ export function TrackPage() {
                                           <strong>{strings.trackPage.customerStack.label}:</strong>{' '}
                                           {excludedProducts.size > 0 && (
                                             <small style={{ color: 'var(--pf-t--global--text--color--subtle)' }}>
-                                              {strings.trackPage.customerStack.showingPrefix} {matchingStackQuestions.length}{' '}
+                                              {strings.trackPage.customerStack.showingPrefix} {displayedStackQuestions.length}{' '}
                                               {strings.trackPage.customerStack.ofLabel} {keywordMatchedQuestions.length}
                                             </small>
                                           )}
@@ -806,13 +833,19 @@ export function TrackPage() {
                                             <FlexItem>
                                               <Button
                                                 size="sm"
-                                                variant={excludedProducts.size === 0 ? 'primary' : 'secondary'}
+                                                variant={
+                                                  filters.stackMode === 'all' &&
+                                                  excludedProducts.size === 0 &&
+                                                  filters.excludedProducts.length === 0
+                                                    ? 'primary'
+                                                    : 'secondary'
+                                                }
                                                 onClick={setStackAll}
                                               >
                                                 {strings.trackPage.customerStack.allStack}
                                               </Button>
                                             </FlexItem>
-                                            {addonProductIds.length > 0 && (
+                                            {(addonProductIds.length > 0 || filters.stackMode === 'included-only') && (
                                               <FlexItem>
                                                 <Button
                                                   size="sm"
@@ -874,8 +907,24 @@ export function TrackPage() {
                       </Card>
                     </StackItem>
 
+                    {deepLinkedExcludedQuestion && (
+                      <StackItem>
+                        <Alert
+                          component="div"
+                          isInline
+                          variant="warning"
+                          title={strings.trackPage.customerStack.deepLinkedExcludedTitle}
+                        >
+                          <p style={{ margin: '0 0 6px 0' }}>{strings.trackPage.customerStack.deepLinkedExcludedBody}</p>
+                          <Button variant="link" isInline onClick={() => setStackAll()}>
+                            {strings.common.showAllProducts}
+                          </Button>
+                        </Alert>
+                      </StackItem>
+                    )}
+
                     <StackItem>
-                      {matchingStackQuestions.length === 0 ? (
+                      {displayedStackQuestions.length === 0 ? (
                         <Alert
                           component="div"
                           isInline
@@ -902,9 +951,11 @@ export function TrackPage() {
                         </Alert>
                       ) : (
                         <Accordion asDefinitionList={false} headingLevel="h2" isBordered displaySize="lg">
-                          {matchingStackQuestions.map((q) => {
+                          {displayedStackQuestions.map((q) => {
                             const isExpanded = expandedSlug === q.slug;
-                            const audienceBlocks = resolveAudienceBlocks(q, filters.audiences, audienceMap);
+                            const audienceBlocks = resolveAudienceBlocks(q, filters.audiences, audienceMap, (cid) =>
+                              isCapabilityAllowedForStack(cid, capProductsMap, excludedProducts),
+                            );
                             const demos = filterDemosForAudiences(q.demos, filters.audiences, audienceMap).filter((d) =>
                               isDemoAllowedForStack(d, capProductsMap, excludedProducts, trackProducts),
                             );
@@ -912,10 +963,12 @@ export function TrackPage() {
 
                             const qLayers: SolutionLayers = {};
                             for (const cap of q.capability_details) {
+                              if (!isCapabilityAllowedForStack(cap.id, capProductsMap, excludedProducts)) continue;
                               const sl = (cap as { solution_layers?: SolutionLayers }).solution_layers;
                               if (!sl) continue;
                               for (const k of ['process', 'architecture', 'platform', 'products', 'partners'] as const) {
                                 if (k === 'products' && !capHasActiveAddon(cap.id)) continue;
+                                if (k === 'platform' && !capHasActivePlatform(cap.id)) continue;
                                 if (sl[k] && !qLayers[k]) qLayers[k] = sl[k];
                               }
                             }
@@ -937,7 +990,10 @@ export function TrackPage() {
                                 </AccordionToggle>
                                 <AccordionContent id={`q-content-${q.slug}`}>
                                   {isExpanded && (() => {
-                                    const primaryCap = q.capability_details[0];
+                                    const primaryCap =
+                                      q.capability_details.find((c) =>
+                                        isCapabilityAllowedForStack(c.id, capProductsMap, excludedProducts),
+                                      ) ?? q.capability_details[0];
                                     const coreConcept = primaryCap?.concept?.trim();
                                     const coreRisk = primaryCap?.outcomes?.risk?.trim();
                                     return (
@@ -1033,7 +1089,7 @@ export function TrackPage() {
                                             </StackItem>
                                           )}
 
-                                          {!q.say_it_like_this && (
+                                          {!q.say_it_like_this && !audienceBlocks.some((blk) => Boolean(blk.defaultAnswer)) && (
                                             <StackItem>
                                               <div className="spk-prose">
                                                 <MarkdownText text={q.answer} />
@@ -1049,7 +1105,7 @@ export function TrackPage() {
                                             </StackItem>
                                           )}
 
-                                          {(q.say_it_like_this || Object.keys(qLayers).length > 0) && (
+                                          {((q.say_it_like_this && !audienceBlocks.some((blk) => Boolean(blk.defaultAnswer))) || Object.keys(qLayers).length > 0) && (
                                             <StackItem>
                                               <ExpandableSection
                                                 toggleText={strings.trackPage.detailsToggle}
@@ -1059,7 +1115,7 @@ export function TrackPage() {
                                                 }
                                               >
                                                 <Stack hasGutter style={{ marginTop: 'var(--pf-t--global--spacer--sm)' }}>
-                                                  {q.say_it_like_this && (
+                                                  {q.say_it_like_this && !audienceBlocks.some((blk) => Boolean(blk.defaultAnswer)) && (
                                                     <StackItem>
                                                       <div className="spk-prose">
                                                         <MarkdownText text={q.answer} />
@@ -1155,21 +1211,23 @@ export function TrackPage() {
                       )}
                     </StackItem>
 
-                    {excludedOnlyQuestions.length > 0 && (
+                    {remainingExcludedQuestions.length > 0 && (
                       <StackItem>
                         <Card isCompact>
                           <CardBody>
                             <ExpandableSection
-                              toggleText={`${strings.trackPage.customerStack.addonOnlyHeading} (${excludedOnlyQuestions.length})`}
+                              toggleText={`${strings.trackPage.customerStack.addonOnlyHeading} (${remainingExcludedQuestions.length})`}
                               onToggle={(_e, expanded) => setShowExcludedQuestions(expanded)}
                               isExpanded={showExcludedQuestions}
                             >
                               <div className="spk-flat-list" style={{ marginTop: 'var(--pf-t--global--spacer--sm)' }}>
-                                {excludedOnlyQuestions.map((q) => {
+                                {remainingExcludedQuestions.map((q) => {
                                   const reqProds = [...new Set(q.features.map((f) => f.product_name))];
                                   return (
                                     <div key={q.id} className="spk-product-entry">
-                                      <strong>{q.text}</strong>
+                                      <Button variant="link" isInline onClick={() => toggleQuestion(q.slug)}>
+                                        <strong>{q.text}</strong>
+                                      </Button>
                                       <div style={{ fontSize: 'var(--pf-t--global--font--size--sm)', color: 'var(--pf-t--global--text--color--subtle)', marginTop: '2px' }}>
                                         <MarkdownText text={q.say_it_like_this ?? q.answer} highlightGlossary={false} />
                                       </div>
@@ -1268,13 +1326,13 @@ export function TrackPage() {
                   </StackItem>
                 )}
 
-                {track.resources.length > 0 && (
+                {stackResources.length > 0 && (
                   <StackItem>
                     <Card isCompact>
                       <CardTitle>{strings.trackPage.officialDocsHeading}</CardTitle>
                       <CardBody>
                         <List isPlain>
-                          {track.resources.map((r) => (
+                          {stackResources.map((r) => (
                             <ListItem key={r.id} style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
                               <a href={r.url} target="_blank" rel="noopener noreferrer">
                                 {r.title}

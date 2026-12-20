@@ -5,7 +5,10 @@ publisher: Center for Internet Security
 url: https://www.cisecurity.org/controls/v8
 aliases:
   - CIS v8
+  - CIS 8
   - CIS Controls
+  - CIS Controls 8.1
+  - CIS Controls v8.1
   - CIS 8.1
 license_note: Safeguard numbers and short titles only; consult the official CIS Critical Security Controls v8.1 (Center for Internet Security) for full safeguard text and Implementation Groups.
 auditor_guidance:

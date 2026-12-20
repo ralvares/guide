@@ -10,7 +10,7 @@
   hub: platform-compliance
   relation: intersects
   resolution: process
-  resolution_note: "Phased mandatory compliance dates per the NERC Implementation Plan for CIP-003-9 (adding Low-Impact BES vendor electronic remote access supply chain controls under Attachment 1, Section 6); organizational cyber security policies and senior-manager approvals are utility-owned governance duties."
+  resolution_note: "Covers organizational cyber security management policies, senior-manager approvals, and Low-Impact BES vendor electronic remote access supply chain controls under CIP-003-9 Attachment 1, Section 6 (verify effective dates and any successor versions against the official NERC Implementation Plan); policy governance and approvals remain utility-owned duties."
 - key: "CIP-004-7"
   title: Personnel security training, risk checks, and access revocation
   hub: identity-and-access-control
@@ -64,7 +64,7 @@
   hub: secrets-and-cryptography
   relation: intersects
   resolution: process
-  resolution_note: "Approved by FERC Order May 23, 2024 (Docket No. RD24-3-000; effective date per the NERC Implementation Plan for CIP-012-2); mandates protecting confidentiality, integrity, and availability of Real-time Assessment and Real-time Monitoring data and inter-Control-Center SCADA/EMS communication links (including WAN carrier diversity, redundant links, and failover) in utility WAN infrastructure; OpenShift TLS and opt-in IPsec protect cluster traffic only."
+  resolution_note: "Approved by FERC Order May 23, 2024 (Docket No. RD24-3-000; verify mandatory effective dates against the official NERC Implementation Plan); mandates protecting confidentiality, integrity, and availability of Real-time Assessment and Real-time Monitoring data and inter-Control-Center SCADA/EMS communication links (including WAN carrier diversity, redundant links, and failover) in utility WAN infrastructure; OpenShift TLS and opt-in IPsec protect cluster traffic only."
 - key: "CIP-013-2"
   title: Supply Chain Risk Management
   hub: supply-chain-integrity
@@ -76,4 +76,4 @@
   hub: runtime-threat-detection
   relation: intersects
   resolution: process
-  resolution_note: "Applies to High-Impact BES and Medium-Impact BES with External Routable Connectivity (FERC Order RM24-7-000 approved June 26, 2025; phased mandatory compliance dates per NERC Implementation Plan) covering R1 risk-based network data feeds and anomalous east-west traffic detection/evaluation, R2 retention of anomalous INSM data at a minimum until the R1.3 evaluation action completes, and R3 protection of INSM data from unauthorized deletion or modification; included Network Observability (IPFIX/eBPF L3/L4 flows) and optional Red Hat Advanced Cluster Security (RHACS) do not perform OT/SCADA protocol deep packet inspection (DNP3, IEC 61850, ICCP/TASE.2, Modbus) and do not replace out-of-band ESP LAN TAP/SPAN + OT-aware NIDS sensors or external R2/R3 immutable storage."
+  resolution_note: "Applies to High-Impact BES and Medium-Impact BES with External Routable Connectivity (approved by FERC June 26, 2025, Docket No. RM24-7-000; verify mandatory enforcement milestones against the official NERC Implementation Plan) covering R1 risk-based network data feeds and anomalous east-west traffic detection/evaluation, R2 retention of anomalous INSM data at a minimum until the R1.3 evaluation action completes, and R3 protection of INSM data from unauthorized deletion or modification; included Network Observability (IPFIX/eBPF L3/L4 flows) and optional Red Hat Advanced Cluster Security (RHACS) do not perform OT/SCADA protocol deep packet inspection (DNP3, IEC 61850, ICCP/TASE.2, Modbus) and do not replace out-of-band ESP LAN TAP/SPAN + OT-aware NIDS sensors or external R2/R3 immutable storage."

@@ -2,7 +2,7 @@
 # source_version: Compliance Operator (OCP 4.20-5.0)
 # imported: 2026-12-18
 # license: BSD-3-Clause (ComplianceAsCode)
-# checksum: sha256:94c144ef41dbf0a077f6dedd9658e28b37843dd4c1520228b70f3f0ff0059f38
+# checksum: sha256:9fef13d53a9a3cdb8f38942fe63964c80e14d7f91613c97899a0cf5d7e98a729
 - name: ocp4-api-server-api-priority-gate-enabled
   title: Enable API priority and fairness gate on the API server
   severity: medium
@@ -24,7 +24,7 @@
       - Req-2.2
 - name: ocp4-configure-network-policies-namespaces
   title: Ensure that all non-system namespaces define NetworkPolicies
-  severity: medium
+  severity: high
   description: Checks only that at least one NetworkPolicy object exists in each non-system namespace (does not verify
     default-deny or actual traffic isolation; an allow-all NetworkPolicy passes).
   rationale: Prevents unrestricted lateral movement between pods across namespaces.
@@ -55,7 +55,7 @@
   description: Verifies that the APIServer encryption configuration uses AES-CBC or AES-GCM for etcd.
   rationale: Protects stored Kubernetes secrets and sensitive objects on disk.
   manual: false
-  remediation: false
+  remediation: true
   profiles:
     - ocp4-cis
     - ocp4-moderate

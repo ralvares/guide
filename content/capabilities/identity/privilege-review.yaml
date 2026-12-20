@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Privilege review
 concept: >-
-  Inspect effective permissions for users, groups and service accounts across clusters and continuously verify
-  cluster-admin grants against an approved allow-list.
+  Inspect effective permissions for users, groups and service accounts across clusters and review
+  cluster-admin grants on a recurring schedule against an approved allow-list.
 features:
   - ocp/rbac-access-control
   - rhacs/privilege-view
@@ -16,8 +16,6 @@ hubs:
       (note: the standalone Configuration Management Dashboard and its sub-menus are deprecated). Still
       needed: federated human SSO/MFA, Compliance Operator cluster-admin allow-list rules, workload
       identity controls, and recurring human access-recertification workflows.
-gaps:
-  - human-pam
 outcomes:
   risk: Stops silent privilege creep and over-permissioned administrative bindings.
   metric: Number of unauthorized cluster-admin and over-privileged service-account bindings detected and removed.

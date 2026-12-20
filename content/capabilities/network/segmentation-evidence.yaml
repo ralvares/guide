@@ -11,8 +11,9 @@ hubs:
   - hub: network-segmentation
     coverage: partial
     coverage_note: >-
-      Covered: auditable flow and policy evidence showing in-cluster NetworkPolicies exist and drop
-      unauthorized pod traffic. Still needed: enforced NetworkPolicies and AdminNetworkPolicies, egress
+      Covered: auditable policy-presence checks, kernel packet-drop telemetry, and observed-versus-allowed pod flow
+      visibility across namespaces (see verified feature scope in the Portfolio for OVN policy-event tracking
+      maturity). Still needed: enforced NetworkPolicies and AdminNetworkPolicies, egress
       controls, perimeter firewalls/WAF, and independent PCI segmentation testing.
   - hub: platform-compliance
     coverage: partial
@@ -23,9 +24,9 @@ gaps:
   - perimeter-waf-ids
   - grc-audit-certification
 outcomes:
-  risk: Provides verifiable proof that segmentation policies exist and actively block unauthorized flows.
+  risk: Provides repeatable policy-presence, kernel packet-drop, and observed-versus-allowed traffic signals supporting segmentation audits.
   metric: Audit evidence readiness across PCI 1.3 and NIST SC-7 requirements.
-  effort: Opt-in network flow and packet-drop telemetry from the included Network Observability Operator (see verified feature scope below for maturity details), optional Red Hat Advanced Cluster Security (RHACS) network flow visibility, and scheduled Compliance Operator scans.
+  effort: Opt-in network flow and packet-drop telemetry from the included Network Observability Operator (see verified feature scope in the Portfolio for maturity details), optional Red Hat Advanced Cluster Security (RHACS) network flow visibility, and scheduled Compliance Operator scans.
   money: Cuts manual firewall-policy and traffic-proof screenshot collection between formal independent
     penetration tests.
 labs:
@@ -40,7 +41,7 @@ solution_layers:
     drops, policy configurations, and compliance scan outputs.
   platform: >-
     Opt-in included Network Observability Operator (NetObserv, once installed and configured with FlowCollector
-    and PacketDrop) records eBPF flow and drop telemetry (see verified feature scope below for policy-event
+    and PacketDrop) records eBPF flow and drop telemetry (see verified feature scope in the Portfolio for policy-event
     tracking maturity), while opt-in Compliance Operator runs scheduled checks verifying that NetworkPolicy
     objects exist.
   products: >-

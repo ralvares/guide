@@ -11,18 +11,20 @@ countries:
   - ae
 kind: national-standard
 summary: >-
-  United Arab Emirates Information Assurance (IA) Standard v2 / v2.1 under the National Information
-  Assurance Framework (NIAF), issued by the UAE Cyber Security Council (CSC) (134 controls across 15
-  families), updating the legacy TDRA UAE IA Regulation v1.1 (2020) and NESA/SIA baselines for UAE
-  government entities and critical infrastructure sectors.
+  United Arab Emirates Information Assurance (IA) Standard v2.1 under the National Information Assurance
+  Framework (NIAF), issued by the UAE Cyber Security Council (CSC) in November 2025 (134 core controls —
+  70 Always Applicable and 64 risk-based — across 15 families: 6 Management M1-M6 and 9 Technical T1-T9),
+  updating the legacy TDRA UAE IA Regulation v1.1 (2020) and NESA/SIA baselines for UAE government entities
+  and critical infrastructure sectors.
 enforcement_note: >-
-  UAE IA Standard v2 / v2.1 under NIAF issued by the UAE Cyber Security Council (2025-2026; 134
-  controls across 15 families), updating legacy TDRA UAE IA Regulation v1.1 (2020) for UAE
-  government and designated critical-sector entities
+  UAE IA Standard v2.1 under NIAF issued by the UAE Cyber Security Council in November 2025 (134 controls:
+  70 Always Applicable + 64 risk-based across 15 families), updating legacy TDRA UAE IA Regulation v1.1 (2020)
+  for UAE government and designated critical-sector entities
 auditor_guidance:
   scope_and_isolation: >-
-    UAE IA Standard v2/v2.1 under the National Information Assurance Framework (NIAF, issued by the UAE
-    Cyber Security Council with 134 controls across 15 families) applies organization-wide to UAE
+    UAE IA Standard v2.1 under the National Information Assurance Framework (NIAF, issued by the UAE Cyber
+    Security Council in November 2025 with 134 controls — 70 Always Applicable + 64 risk-based — across 15
+    families: 6 Management M1-M6 and 9 Technical T1-T9) applies organization-wide to UAE
     government entities and designated critical-sector operators, often alongside sector regulators
     such as CBUAE, ADHICS, or DESC ISR. OpenShift provides technical platform controls inside
     UAE-hosted infrastructure only; data residency, governance, physical security, and accredited local

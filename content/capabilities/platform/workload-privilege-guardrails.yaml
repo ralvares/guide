@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Workload privilege & Security Context guardrails (SCC)
 concept: >-
-  Deny root execution and host privilege escalation by default via platform pod-security guardrails and
-  restricted Pod Security Admission, recording any exception explicitly.
+  Deny root execution and host privilege escalation by default via platform-enforced restricted pod security
+  guardrails alongside Pod Security Admission warn/audit label sync (check the platform Pod Security
+  Admission feature card in the Portfolio for restricted-enforcement maturity), recording any exception explicitly.
 features:
   - ocp/scc-restricted
   - ocp/pod-security-admission
@@ -11,13 +12,13 @@ hubs:
     coverage: partial
     coverage_note: >-
       Covered: default non-root execution and dropped Linux capabilities via restricted SCCs, plus built-in Pod
-      Security Admission (warn/audit synced by default — check verified feature scope below for restricted
+      Security Admission (warn/audit synced by default — check verified feature scope in the Portfolio for restricted
       enforcement maturity). Still needed: custom seccomp/SELinux profiles, CEL admission guardrails, host OS
       hardening, and formal exception governance.
 outcomes:
   risk: Blocks container breakout paths that rely on root privileges or host-level permissions.
   metric: Percentage of workloads running under default non-root, least-privilege container guardrails.
-  effort: Enforced out of the box on every OpenShift cluster alongside built-in Kubernetes pod-security warnings (see verified feature maturity below for enforcement mode).
+  effort: Enforced out of the box on every OpenShift cluster alongside built-in Kubernetes pod-security warnings (see verified feature maturity in the Portfolio for enforcement mode).
   money: Ships secure by default with zero add-on licensing.
 mitigates:
   - T1611
@@ -37,5 +38,5 @@ solution_layers:
     Context Constraint exception through formal security sign-off.
   platform: >-
     OpenShift enforces restricted Security Context Constraints out of the box (assigning randomized non-root UIDs
-    and blocking privilege escalation natively — see verified feature scope below for default restricted SCC
+    and blocking privilege escalation natively — see verified feature scope in the Portfolio for default restricted SCC
     variants), while built-in Kubernetes Pod Security Admission automatically sets warn/audit labels.

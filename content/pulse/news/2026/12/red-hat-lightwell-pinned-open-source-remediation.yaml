@@ -27,7 +27,7 @@ they_will_ask:
     answer: >-
       Optional Red Hat Lightwell delivers cryptographically signed, SLSA Level 3 security backports directly onto
       pinned Java (Maven) and Python (PyPI) package versions for eligible curated libraries. Engineering teams pull
-      the remediated drop-in build (such as a .rhlw-00001 version) instead of jumping across breaking major upstream
+      the remediated drop-in build (such as a .rhlw-00001 / .rhlw-00002 version) instead of jumping across breaking major upstream
       releases, while still running standard CI test suites before promoting to production.
   - ask: "How are Lightwell Network repositories structured (Validated, Remediated, and Predisclosure)?"
     answer: >-

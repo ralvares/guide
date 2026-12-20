@@ -21,7 +21,7 @@ hubs:
       customer-held HSM/HYOK keys, and sovereign logging/backup targets.
 outcomes:
   risk: Eliminates cross-border cloud IdP dependency and bridges SAML 2.0 enterprise directories cleanly to cluster OIDC authentication.
-  metric: 100% of sovereign or SAML-backed cluster logins brokered on-premises with MFA enforced.
+  metric: Share of sovereign or SAML-backed cluster logins brokered on-premises with MFA enforced.
   effort: Deployed via the Red Hat build of Keycloak Operator inside your trusted identity zone backed by a customer-managed HA external relational database (e.g., PostgreSQL) and integrated with OpenShift OAuth or External OIDC.
   money: Avoids custom SAML proxy infrastructure and recurring cloud IdP egress lock-in.
 gaps:
@@ -38,8 +38,7 @@ solution_layers:
     provisioning policies before onboarding clusters.
   architecture: >-
     The Keycloak Operator does not provision a production database; pair it with a customer-managed, highly
-    available external relational database (such as a supported PostgreSQL version; see verified feature scope
-    below for supported database requirements) plus HA caching and
+    available external relational database (such as a supported PostgreSQL version; see verified feature scope in the Portfolio for supported database requirements) plus HA caching and
     multi-site DR backups inside your trusted identity zone.
   products: >-
     Red Hat build of Keycloak provides sovereign, on-premises SSO, MFA, and SAML-to-OIDC identity brokering

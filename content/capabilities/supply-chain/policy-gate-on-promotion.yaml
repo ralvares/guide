@@ -17,7 +17,7 @@ outcomes:
   risk: Enforces consistent, auditable release gates for regulated software delivery.
   metric: Percentage of releases verified against OPA/Rego supply-chain policies.
   effort: Declarative Rego policies evaluated automatically in CI/CD.
-  money: Automates release compliance sign-off.
+  money: Automates technical release-gate verification and audit evidence ahead of formal GRC sign-off.
 mitigates:
   - T1525
   - T1204.003
@@ -38,4 +38,6 @@ solution_layers:
     pipelines for downstream policy evaluation.
   products: >-
     Red Hat Conforma evaluates artifact signatures, Tekton Chains and SBOM attestations, and centralized OPA/Rego
-    release policies automatically during CI/CD promotion.
+    release policies during CI/CD promotion (build pipeline violations default to non-blocking until blocking
+    enforcement is explicitly configured; pair with built-in OpenShift ClusterImagePolicy for CRI-O pull-time
+    verification or optional RHACS Admission Controller for Kubernetes API admission enforcement).

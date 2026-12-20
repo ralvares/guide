@@ -4,12 +4,12 @@ answer: >-
   Layer three clean controls: (1) use built-in OpenShift IdP federation (removing
   `kubeadmin` and setting short token lifetimes or External OIDC so offboarded
   users lose access promptly; see the OAuth vs External OIDC vs Keycloak
-  question for sovereign identity brokering) and bind permissions strictly to
+  question in the Identity & Access track for sovereign identity brokering) and bind permissions strictly to
   corporate IdP groups; (2) use opt-in included OpenShift GitOps for declarative
   Git-driven RBAC rollout across clusters, and optionally add Red Hat Advanced Cluster
   Management (RHACM) Governance policies for centralized multi-cluster fleet enforcement
   and drift reporting (see the Multi-cluster Governance track for full fleet drift control);
-  and (3) audit standing privileged bindings continuously with included Compliance Operator
+  and (3) audit standing privileged bindings on schedule with the opt-in included Compliance Operator (once installed and configured via ScanSettingBindings)
   or optional Red Hat Advanced Cluster Security (RHACS).
 capabilities:
   - federated-authentication

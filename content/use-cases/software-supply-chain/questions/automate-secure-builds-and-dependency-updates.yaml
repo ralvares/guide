@@ -7,9 +7,9 @@ answer: >-
   endpoint for dependency vulnerability reports (see the Visibility & Inventory track for full RHTPA SBOM/VEX
   inventory); Red Hat Advanced Developer Suite — Software Supply Chain
   (RHADS-SSC) runs SLSA Build L3 Tekton pipelines (SLSA Build L2 for external CI providers) with Conforma
-  promotion gates (check the linked feature cards below for supported OpenShift, air-gap, FIPS, and CPU
+  promotion gates (check the feature cards in the Portfolio for supported OpenShift, air-gap, FIPS, and CPU
   architecture limits); and Renovate configured with Red Hat Lightwell presets automatically opens pull
-  requests for pinned Lightwell security backports (check the linked feature card below for sync cadence and
+  requests for pinned Lightwell security backports (check the feature card in the Portfolio for sync cadence and
   versioning details) so patches reach production without manual ticket chasing. Dedicated
   source-code Static and Dynamic Application Security Testing (SAST/DAST) scanners remain complementary.
 capabilities:

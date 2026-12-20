@@ -5,7 +5,7 @@ aliases:
 definition: A hardware-encrypted memory enclave inside modern CPUs (Intel TDX, AMD SEV-SNP, IBM Secure Execution for IBM Z and LinuxONE) that keeps running
   application memory unreadable even to cloud admins.
 analogy: >-
-  Like a tamper-proof safe-deposit room inside a bank vault where even the bank manager cannot see what is
+  Like a hardware-sealed safe-deposit room inside a bank vault where even the bank manager cannot see what is
   inside while you are working.
 category: architecture
 see_also:

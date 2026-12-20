@@ -24,17 +24,26 @@ import { BackNavBar } from '../components/BackNavBar';
 import { CveCard } from '../components/CveCard';
 import { DemoViewer } from '../components/DemoViewer';
 import { MarkdownText } from '../components/MarkdownText';
+import { AggregateMaturityLabels, summarizeFeaturesNonGa } from '../components/MaturityLabel';
 import { NodeMetaBar } from '../components/NodeMetaBar';
 import { ProductBreakdown, type ModularFeature } from '../components/ProductBreakdown';
+import { PageErrorState } from '../components/PageErrorState';
 import { useApp } from '../lib/context';
 import { loadCvePage, loadNewsPage, loadTopicPage } from '../lib/data';
-import { resolveAudienceBlocks } from '../lib/resolution';
+import {
+  computeExcludedProductSet,
+  isCapabilityAllowedForStack,
+  isDemoAllowedForStack,
+  isResourceAllowedForStack,
+  resolveAudienceBlocks,
+  type StackProductMeta,
+} from '../lib/resolution';
 import { strings } from '../strings';
 import type { BuiltCvePage, BuiltNewsPage, BuiltTopicPage } from '../types/generated';
 
 export function NewsPage() {
   const { id = '' } = useParams();
-  const { catalog, filters, buildHref } = useApp();
+  const { catalog, portfolio, filters, buildHref } = useApp();
   const [news, setNews] = useState<BuiltNewsPage | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -72,7 +81,7 @@ export function NewsPage() {
     [catalog],
   );
 
-  if (loading) {
+  if (loading || (!error && news?.id !== id)) {
     return (
       <PageSection>
         <Spinner aria-label={strings.loading} />
@@ -80,13 +89,7 @@ export function NewsPage() {
     );
   }
   if (error || !news) {
-    return (
-      <PageSection>
-        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-          {error ?? strings.notFound}
-        </Alert>
-      </PageSection>
-    );
+    return <PageErrorState message={error} />;
   }
 
   const hasExecOrManager = filters.audiences.some((a) => {
@@ -110,6 +113,65 @@ export function NewsPage() {
   }
   const newsFeatures = [...newsFeatureMap.values()];
 
+  const newsProductsMap = new Map<string, StackProductMeta>();
+  for (const p of portfolio?.products ?? []) {
+    newsProductsMap.set(p.id, {
+      id: p.id,
+      short: p.short,
+      name: p.name,
+      tier: p.tier ?? 'add-on-product',
+      docs: p.docs,
+    });
+  }
+  for (const f of newsFeatures) {
+    if (!newsProductsMap.has(f.product)) {
+      newsProductsMap.set(f.product, {
+        id: f.product,
+        short: f.product_short,
+        name: f.product_name,
+        tier: f.product_tier ?? 'add-on-product',
+      });
+    }
+  }
+  const newsStackProducts = [...newsProductsMap.values()];
+  const excludedProducts = computeExcludedProductSet(
+    newsStackProducts,
+    filters.stackMode,
+    filters.excludedProducts,
+  );
+  const capProductsMap = new Map<string, string[]>();
+  const addCapProds = (capId: string, prods: string[]) => {
+    const existing = new Set(capProductsMap.get(capId) ?? []);
+    for (const p of prods) existing.add(p);
+    capProductsMap.set(capId, [...existing]);
+  };
+  for (const [cid, prods] of Object.entries(news.capability_products ?? {})) {
+    addCapProds(cid, prods);
+  }
+  for (const c of news.capabilities) {
+    addCapProds(
+      c.id,
+      (c.features ?? []).map((fid) => String(fid).split('/')[0]).filter(Boolean),
+    );
+  }
+  for (const q of news.questions) {
+    for (const cd of q.capability_details ?? []) {
+      addCapProds(
+        cd.id,
+        (cd.features ?? []).map((fid) => String(fid).split('/')[0]).filter(Boolean),
+      );
+    }
+  }
+  const isCapAllowed = (capId: string) =>
+    isCapabilityAllowedForStack(capId, capProductsMap, excludedProducts);
+  const visibleNewsQuestions = news.questions.filter(
+    (q) => (q.features ?? []).length === 0 || (q.features ?? []).some((f) => !excludedProducts.has(f.product)),
+  );
+  const visibleNewsCapabilities = news.capabilities.filter((c) => isCapAllowed(c.id));
+  const visibleNewsDemos = news.demos.filter((d) =>
+    isDemoAllowedForStack(d, capProductsMap, excludedProducts, newsStackProducts),
+  );
+
   return (
     <>
       <PageSection className="spk-page-header">
@@ -132,6 +194,7 @@ export function NewsPage() {
                 ))}
               </div>
               <NodeMetaBar
+                key={news.file}
                 file={news.file}
                 status={news.status}
                 reviewed={news.reviewed}
@@ -235,14 +298,14 @@ export function NewsPage() {
           </StackItem>
         )}
 
-        {news.questions.length > 0 && (
+        {visibleNewsQuestions.length > 0 && (
           <StackItem>
             <Card isCompact>
               <CardTitle>{strings.trackPage.questionsHeading}</CardTitle>
               <CardBody>
                 <div className="spk-flat-list">
-                  {news.questions.map((q) => {
-                    const blocks = resolveAudienceBlocks(q, filters.audiences, audienceMap);
+                  {visibleNewsQuestions.map((q) => {
+                    const blocks = resolveAudienceBlocks(q, filters.audiences, audienceMap, isCapAllowed);
                     return (
                       <div key={q.id} className="spk-flat-item spk-prose">
                         <div>
@@ -278,13 +341,13 @@ export function NewsPage() {
           </StackItem>
         )}
 
-        {news.capabilities.length > 0 && (
+        {visibleNewsCapabilities.length > 0 && (
           <StackItem>
             <Card isCompact>
               <CardTitle>{strings.search.groups.capabilities}</CardTitle>
               <CardBody>
                 <div className="spk-flat-list">
-                  {news.capabilities.map((cap) => (
+                  {visibleNewsCapabilities.map((cap) => (
                     <div key={cap.id} className="spk-flat-item spk-prose">
                       <div>
                         <Link to={buildHref(`/capability/${cap.id}`)}>
@@ -326,18 +389,18 @@ export function NewsPage() {
           <StackItem>
             <Card>
               <CardBody>
-                <ProductBreakdown features={newsFeatures} headingLevel="h2" />
+                <ProductBreakdown features={newsFeatures} excludedProducts={excludedProducts} headingLevel="h2" />
               </CardBody>
             </Card>
           </StackItem>
         )}
 
-        {news.demos.length > 0 && (
+        {visibleNewsDemos.length > 0 && (
           <StackItem>
             <Title headingLevel="h2" size="lg">
               {strings.search.groups.demos}
             </Title>
-            {news.demos.map((d) => (
+            {visibleNewsDemos.map((d) => (
               <DemoViewer key={d.id} demo={d} />
             ))}
           </StackItem>
@@ -422,7 +485,7 @@ export function CvePage() {
     };
   }, [cveId]);
 
-  if (loading) {
+  if (loading || (!error && cve?.id !== cveId)) {
     return (
       <PageSection>
         <Spinner aria-label={strings.loading} />
@@ -430,13 +493,7 @@ export function CvePage() {
     );
   }
   if (error || !cve) {
-    return (
-      <PageSection>
-        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-          {error ?? strings.notFound}
-        </Alert>
-      </PageSection>
-    );
+    return <PageErrorState message={error} />;
   }
 
   return (
@@ -473,7 +530,7 @@ export function CvePage() {
           </Alert>
         </StackItem>
         <StackItem>
-          <CveCard cve={cve} showMeta headingLevel="h2" />
+          <CveCard key={cve.id} cve={cve} showMeta headingLevel="h2" />
         </StackItem>
         {cve.news.length > 0 && (
           <StackItem>
@@ -500,7 +557,7 @@ export function CvePage() {
 
 export function TopicPage() {
   const { id = '' } = useParams();
-  const { buildHref } = useApp();
+  const { portfolio, filters, buildHref } = useApp();
   const [topic, setTopic] = useState<BuiltTopicPage | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -527,7 +584,7 @@ export function TopicPage() {
     };
   }, [id]);
 
-  if (loading) {
+  if (loading || (!error && topic?.id !== id)) {
     return (
       <PageSection>
         <Spinner aria-label={strings.loading} />
@@ -535,14 +592,41 @@ export function TopicPage() {
     );
   }
   if (error || !topic) {
-    return (
-      <PageSection>
-        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-          {error ?? strings.notFound}
-        </Alert>
-      </PageSection>
-    );
+    return <PageErrorState message={error} />;
   }
+
+  const topicStackProducts: StackProductMeta[] = (portfolio?.products ?? []).map((p) => ({
+    id: p.id,
+    short: p.short,
+    name: p.name,
+    tier: p.tier ?? 'add-on-product',
+    docs: p.docs,
+  }));
+  const topicExcludedProducts = computeExcludedProductSet(
+    topicStackProducts,
+    filters.stackMode,
+    filters.excludedProducts,
+  );
+  const topicCapProductsMap = new Map<string, string[]>();
+  for (const c of topic.capabilities) {
+    const prods = [...new Set((c.features ?? []).map((fid) => String(fid).split('/')[0]).filter(Boolean))];
+    topicCapProductsMap.set(c.id, prods);
+  }
+  const visibleTopicQuestions = topic.questions.filter(
+    (q) => !q.products || q.products.length === 0 || q.products.some((pid) => !topicExcludedProducts.has(pid)),
+  );
+  const visibleTopicCapabilities = topic.capabilities.filter((c) =>
+    isCapabilityAllowedForStack(c.id, topicCapProductsMap, topicExcludedProducts),
+  );
+  const visibleTopicResources = topic.resources.filter((r) =>
+    isResourceAllowedForStack(
+      r,
+      topicExcludedProducts,
+      topicStackProducts,
+      filters.stackMode,
+      filters.excludedProducts,
+    ),
+  );
 
   return (
     <>
@@ -558,6 +642,7 @@ export function TopicPage() {
               </Title>
               <MarkdownText text={topic.summary} />
               <NodeMetaBar
+                key={topic.file}
                 file={topic.file}
                 status={topic.status}
                 reviewed={topic.reviewed}
@@ -571,13 +656,13 @@ export function TopicPage() {
         <div className="spk-container">
           <Stack hasGutter>
 
-        {topic.questions.length > 0 && (
+        {visibleTopicQuestions.length > 0 && (
           <StackItem>
             <Card>
               <CardTitle>{strings.trackPage.questionsHeading}</CardTitle>
               <CardBody>
                 <div className="spk-flat-list">
-                  {topic.questions.map((q) => (
+                  {visibleTopicQuestions.map((q) => (
                     <div key={q.id} className="spk-flat-item spk-prose">
                       <Link to={buildHref(`/track/${q.track}`, { q: q.slug })}>
                         <strong>{q.text}</strong>
@@ -593,13 +678,13 @@ export function TopicPage() {
           </StackItem>
         )}
 
-        {topic.capabilities.length > 0 && (
+        {visibleTopicCapabilities.length > 0 && (
           <StackItem>
             <Card>
               <CardTitle>{strings.search.groups.capabilities}</CardTitle>
               <CardBody>
                 <div className="spk-flat-list">
-                  {topic.capabilities.map((c) => (
+                  {visibleTopicCapabilities.map((c) => (
                     <div key={c.id} className="spk-flat-item spk-prose">
                       <Link to={buildHref(`/capability/${c.id}`)}>
                         <strong>{c.name}</strong>
@@ -621,32 +706,38 @@ export function TopicPage() {
               <CardTitle>{strings.today.pulseHeading}</CardTitle>
               <CardBody>
                 <div className="spk-flat-list">
-                  {topic.news.map((n) => (
-                    <div key={n.id} className="spk-flat-item spk-prose">
-                      <Link to={buildHref(`/news/${n.id}`)}>
-                        <strong>{n.title}</strong>
-                      </Link>{' '}
-                      <span style={{ fontSize: 'var(--pf-t--global--font--size--xs)', color: 'var(--pf-t--global--text--color--subtle)' }}>
-                        · {n.date}
-                      </span>
-                      <div style={{ marginTop: '4px', fontSize: 'var(--pf-t--global--font--size--sm)', color: 'var(--pf-t--global--text--color--subtle)' }}>
-                        <MarkdownText text={n.talk_track_30s} highlightGlossary={false} />
+                  {topic.news.map((n) => {
+                    const visibleNewsNotes = n.features
+                      ? summarizeFeaturesNonGa(n.features.filter((f) => !topicExcludedProducts.has(f.product)))
+                      : n.non_ga_notes;
+                    return (
+                      <div key={n.id} className="spk-flat-item spk-prose">
+                        <Link to={buildHref(`/news/${n.id}`)}>
+                          <strong>{n.title}</strong>
+                        </Link>{' '}
+                        <span style={{ fontSize: 'var(--pf-t--global--font--size--xs)', color: 'var(--pf-t--global--text--color--subtle)' }}>
+                          · {n.date}
+                        </span>
+                        <AggregateMaturityLabels notes={visibleNewsNotes} inlineMargin="6px" />
+                        <div style={{ marginTop: '4px', fontSize: 'var(--pf-t--global--font--size--sm)', color: 'var(--pf-t--global--text--color--subtle)' }}>
+                          <MarkdownText text={n.talk_track_30s} highlightGlossary={false} />
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </CardBody>
             </Card>
           </StackItem>
         )}
 
-        {topic.resources.length > 0 && (
+        {visibleTopicResources.length > 0 && (
           <StackItem>
             <Card isCompact>
               <CardTitle>{strings.trackPage.readMore}</CardTitle>
               <CardBody>
                 <List isPlain>
-                  {topic.resources.map((r) => (
+                  {visibleTopicResources.map((r) => (
                     <ListItem key={r.id} style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
                       <a href={r.url} target="_blank" rel="noopener noreferrer">
                         <strong>{r.title}</strong> <ExternalLinkAltIcon />

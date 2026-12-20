@@ -12,6 +12,7 @@ scannable_by:
   - ocp4-cis-node
   - ocp4-cis-vm-extension
   - ocp4-cis-vm-extension-node
+scannable_note: "Note: live Compliance Operator ocp4-cis and ocp4-cis-node profiles track CIS Red Hat OpenShift Benchmark v2.0.0 (with v1.9.0 deprecated), while this kit catalogues the v1.8 baseline."
 co_annotation:
   name: CIS-OCP
 license_note: Control keys and short titles only (v1.8 is the catalogued baseline in this kit, while live Compliance Operator profiles ocp4-cis and ocp4-cis-node track the latest CIS Red Hat OpenShift Benchmark v2.0.0, with v1.9.0 deprecated as ocp4-cis-1-9 and ocp4-cis-node-1-9); consult the official Center for Internet Security benchmark for full rationale, audit, and remediation procedures.

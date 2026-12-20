@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Automated benchmark scanning
 concept: >-
-  Scan container platform and host-node configurations continuously against industry and regional security
+  Scan container platform and host-node configurations on a repeatable schedule against industry and regional security
   benchmarks such as CIS, NIST 800-53, PCI DSS, DISA STIG, NERC CIP, Essential Eight, and BSI profiles.
 features:
   - compliance-operator/benchmark-profiles
@@ -33,8 +33,8 @@ solution_layers:
     Select the target regulatory profiles with your compliance team, define scan schedules, and establish an
     exception/waiver review cadence for intentional deviations.
   platform: >-
-    OpenShift Compliance Operator (included operator) continuously evaluates control-plane and Red Hat Enterprise Linux CoreOS (RHCOS) node
-    configurations against CIS, NIST 800-53, PCI DSS, DISA STIG, NERC CIP, Essential Eight, and BSI benchmarks.
+    Opt-in included OpenShift Compliance Operator runs scheduled evaluations of control-plane and Red Hat Enterprise Linux CoreOS (RHCOS) node
+    configurations (once installed and configured via ScanSettingBindings) against CIS, NIST 800-53, PCI DSS, DISA STIG, NERC CIP, Essential Eight, and BSI benchmarks.
   partners: >-
     Accredited external auditors and enterprise GRC platforms consume exported scan evidence for formal
     certification and non-technical process controls.

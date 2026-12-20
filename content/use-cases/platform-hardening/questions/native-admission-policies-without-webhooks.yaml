@@ -3,12 +3,16 @@ text: Can we enforce custom Kubernetes admission policies without deploying
   heavy third-party webhooks?
 answer: >-
   Yes. OpenShift includes Kubernetes-native `ValidatingAdmissionPolicy` (using
-  CEL) and Pod Security Admission directly inside the API server — letting you
-  block unsafe pod specs, missing labels, or forbidden volumes with zero external
-  webhook latency. Choose CEL when a rule inspects a single Kubernetes object
-  with fast in-process evaluation and zero webhook operational overhead; choose
-  OPA Gatekeeper (via optional Red Hat Advanced Cluster Management in the Multi-cluster Governance track) when
-  you need cross-object referential checks, external data lookups, or centralized
+  CEL) directly inside the API server — letting you block unsafe pod specs,
+  missing labels, or forbidden volumes in-process with zero external webhook
+  latency — while default pod privilege blocking is enforced by built-in
+  restricted Security Context Constraints (SCCs) alongside Pod Security
+  Admission `warn`/`audit` label sync (check the Pod Security Admission feature
+  card in the Portfolio for restricted-enforcement maturity). Choose CEL when a
+  rule inspects a single Kubernetes object with fast in-process evaluation and
+  zero webhook operational overhead; choose OPA Gatekeeper (via optional Red Hat
+  Advanced Cluster Management in the Multi-cluster Governance track) when you
+  need cross-object referential checks, external data lookups, or centralized
   fleet-wide compliance reporting (and see Vulnerability Management and Software
   Supply Chain for CVE or signature admission gates).
 capabilities:

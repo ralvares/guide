@@ -1,9 +1,4 @@
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { validateRepository } from './validate.mjs';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '..');
 
 function resolveSeedCapabilities(seed, store) {
   if (!seed) return [...store.capabilities.keys()].sort();

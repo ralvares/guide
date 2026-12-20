@@ -30,17 +30,20 @@ import {
   Title,
 } from '@patternfly/react-core';
 import { CopyIcon, ExternalLinkAltIcon } from '@patternfly/react-icons';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { BackNavBar } from '../components/BackNavBar';
 import { MarkdownText } from '../components/MarkdownText';
+import { copyTextToClipboard } from '../lib/clipboard';
+import { PageErrorState } from '../components/PageErrorState';
 import { useApp } from '../lib/context';
 import { loadLabs } from '../lib/data';
+import { computeExcludedProductSet, isLabAllowedForStack, type StackProductMeta } from '../lib/resolution';
 import { strings } from '../strings';
 import type { BuiltLabs } from '../types/generated';
 
 export function LabsIndexPage() {
-  const { buildHref } = useApp();
+  const { portfolio, filters, setStackAll, buildHref } = useApp();
   const [data, setData] = useState<BuiltLabs | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -67,9 +70,32 @@ export function LabsIndexPage() {
     };
   }, []);
 
+  const stackAllowedLabs = useMemo(() => {
+    const labStackProducts: StackProductMeta[] = (portfolio?.products ?? []).map((p) => ({
+      id: p.id,
+      short: p.short,
+      name: p.name,
+      tier: p.tier,
+      docs: p.docs,
+    }));
+    const excludedProducts = computeExcludedProductSet(
+      labStackProducts,
+      filters.stackMode,
+      filters.excludedProducts,
+    );
+    const labProducts = new Map<string, string[]>(
+      (data?.labs ?? []).filter((l) => l.products && l.products.length > 0).map((l) => [l.key, l.products!]),
+    );
+    return (data?.labs ?? []).filter((l) =>
+      isLabAllowedForStack(l, labProducts, excludedProducts, labStackProducts),
+    );
+  }, [data, portfolio, filters.stackMode, filters.excludedProducts]);
+
+  const hiddenByStackCount = (data?.labs.length ?? 0) - stackAllowedLabs.length;
+
   const filtered = useMemo(() => {
     const q = filterText.trim().toLowerCase();
-    return (data?.labs ?? []).filter((l) => {
+    return stackAllowedLabs.filter((l) => {
       if (levelFilter && l.level !== levelFilter) return false;
       if (!q) return true;
       return (
@@ -78,7 +104,7 @@ export function LabsIndexPage() {
         (l.goal ?? '').toLowerCase().includes(q)
       );
     });
-  }, [data, filterText, levelFilter]);
+  }, [stackAllowedLabs, filterText, levelFilter]);
 
   if (loading) {
     return (
@@ -88,13 +114,7 @@ export function LabsIndexPage() {
     );
   }
   if (error || !data) {
-    return (
-      <PageSection>
-        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-          {error ?? strings.notFound}
-        </Alert>
-      </PageSection>
-    );
+    return <PageErrorState message={error} />;
   }
 
   return (
@@ -142,127 +162,113 @@ export function LabsIndexPage() {
 
       <PageSection className="spk-page-canvas">
         <div className="spk-container">
-          {filtered.length === 0 ? (
-            <EmptyState titleText={strings.labsPage.noMatches} headingLevel="h2">
-              <EmptyStateBody>{strings.labsPage.subtitle}</EmptyStateBody>
-              <EmptyStateFooter>
-                <EmptyStateActions>
-                  <Button
-                    variant="secondary"
-                    onClick={() => {
-                      setFilterText('');
-                      setLevelFilter('');
-                    }}
-                  >
-                    {strings.labsPage.clearFilters}
+          <Stack hasGutter>
+            {hiddenByStackCount > 0 && (
+              <StackItem>
+                <Alert
+                  component="div"
+                  isInline
+                  variant="info"
+                  title={`${strings.trackPage.customerStack.showingPrefix} ${stackAllowedLabs.length} ${strings.trackPage.customerStack.ofLabel} ${data.labs.length}`}
+                >
+                  <Button variant="link" isInline onClick={() => setStackAll()}>
+                    {strings.common.showAllProducts}
                   </Button>
-                </EmptyStateActions>
-              </EmptyStateFooter>
-            </EmptyState>
-          ) : (
-            <Gallery hasGutter minWidths={{ default: '100%', sm: '310px' }}>
-              {filtered.map((l) => (
-                <GalleryItem key={l.key}>
-                  <Card isFullHeight>
-                    <CardTitle>
-                      <Link to={buildHref(`/lab/${l.key}`)}>{l.title}</Link>
-                    </CardTitle>
-                    <CardBody>
-                      <Stack hasGutter>
-                        {l.summary && (
-                          <StackItem>
-                            <Content>
-                              <p>{l.summary}</p>
-                            </Content>
-                          </StackItem>
-                        )}
-                        <StackItem>
-                          <div className="spk-meta-line">
-                            <span>{strings.enums.level[l.level]}</span>
-                            {l.minutes && (
-                              <span className="spk-meta-dot">
-                                {l.minutes} {strings.common.minutesShort}
-                              </span>
+                </Alert>
+              </StackItem>
+            )}
+            <StackItem>
+              {filtered.length === 0 ? (
+                <EmptyState titleText={strings.labsPage.noMatches} headingLevel="h2">
+                  <EmptyStateBody>{strings.labsPage.subtitle}</EmptyStateBody>
+                  <EmptyStateFooter>
+                    <EmptyStateActions>
+                      <Button
+                        variant="secondary"
+                        onClick={() => {
+                          setFilterText('');
+                          setLevelFilter('');
+                          if (hiddenByStackCount > 0) setStackAll();
+                        }}
+                      >
+                        {strings.labsPage.clearFilters}
+                      </Button>
+                    </EmptyStateActions>
+                  </EmptyStateFooter>
+                </EmptyState>
+              ) : (
+                <Gallery hasGutter minWidths={{ default: '100%', sm: '310px' }}>
+                  {filtered.map((l) => (
+                    <GalleryItem key={l.key}>
+                      <Card isFullHeight>
+                        <CardTitle>
+                          <Link to={buildHref(`/lab/${l.key}`)}>{l.title}</Link>
+                        </CardTitle>
+                        <CardBody>
+                          <Stack hasGutter>
+                            {l.summary && (
+                              <StackItem>
+                                <Content>
+                                  <p>{l.summary}</p>
+                                </Content>
+                              </StackItem>
                             )}
-                            {l.steps && (
-                              <span className="spk-meta-dot">
-                                {l.steps.length} {strings.demo.steps.toLowerCase()}
-                              </span>
-                            )}
-                          </div>
-                        </StackItem>
-                      </Stack>
-                    </CardBody>
-                    <CardFooter>
-                      <Link to={buildHref(`/lab/${l.key}`)}>{strings.labsPage.openLab} →</Link>
-                    </CardFooter>
-                  </Card>
-                </GalleryItem>
-              ))}
-            </Gallery>
-          )}
+                            <StackItem>
+                              <div className="spk-meta-line">
+                                <span>{strings.enums.level[l.level]}</span>
+                                {l.minutes && (
+                                  <span className="spk-meta-dot">
+                                    {l.minutes} {strings.common.minutesShort}
+                                  </span>
+                                )}
+                                {l.steps && (
+                                  <span className="spk-meta-dot">
+                                    {l.steps.length} {strings.demo.steps.toLowerCase()}
+                                  </span>
+                                )}
+                              </div>
+                            </StackItem>
+                          </Stack>
+                        </CardBody>
+                        <CardFooter>
+                          <Link to={buildHref(`/lab/${l.key}`)}>{strings.labsPage.openLab} →</Link>
+                        </CardFooter>
+                      </Card>
+                    </GalleryItem>
+                  ))}
+                </Gallery>
+              )}
+            </StackItem>
+          </Stack>
         </div>
       </PageSection>
     </>
   );
 }
 
-export function LabDetailPage() {
-  const { key = '' } = useParams();
+function LabDetailContent({
+  lab,
+  prevLab,
+  nextLab,
+}: {
+  lab: BuiltLabs['labs'][number];
+  prevLab?: BuiltLabs['labs'][number];
+  nextLab?: BuiltLabs['labs'][number];
+}) {
   const { buildHref } = useApp();
-  const [data, setData] = useState<BuiltLabs | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [doneSteps, setDoneSteps] = useState<number[]>([]);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+  const copyGenRef = useRef(0);
 
-  useEffect(() => {
-    let active = true;
-    loadLabs()
-      .then((d) => {
-        if (active) {
-          setData(d);
-          setLoading(false);
-        }
-      })
-      .catch((err) => {
-        if (active) {
-          setError(err instanceof Error ? err.message : String(err));
-          setLoading(false);
-        }
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
+  useEffect(
+    () => () => {
+      copyGenRef.current += 1;
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    },
+    [],
+  );
 
-  useEffect(() => {
-    setDoneSteps([]);
-    setCopiedIdx(null);
-  }, [key]);
-
-  if (loading) {
-    return (
-      <PageSection>
-        <Spinner aria-label={strings.loading} />
-      </PageSection>
-    );
-  }
-  const lab = data?.labs.find((l) => l.key === key);
-  if (error || !lab) {
-    return (
-      <PageSection>
-        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-          {error ?? strings.notFound}
-        </Alert>
-      </PageSection>
-    );
-  }
-
-  const allLabs = data?.labs ?? [];
-  const labIdx = allLabs.findIndex((l) => l.key === key);
-  const prevLab = labIdx > 0 ? allLabs[labIdx - 1] : undefined;
-  const nextLab = labIdx >= 0 && labIdx < allLabs.length - 1 ? allLabs[labIdx + 1] : undefined;
   const steps = lab.steps ?? [];
   const pct = steps.length > 0 ? Math.round((doneSteps.length / steps.length) * 100) : 0;
 
@@ -271,28 +277,15 @@ export function LabDetailPage() {
   };
 
   const copyCommand = (idx: number, cmd: string) => {
-    const fallbackCopy = () => {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = cmd;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-      } catch {
-        // Ignore clipboard errors in restricted offline views
-      }
-    };
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(cmd).catch(fallbackCopy);
-    } else {
-      fallbackCopy();
-    }
-    setCopiedIdx(idx);
-    setTimeout(() => setCopiedIdx((prev) => (prev === idx ? null : prev)), 1500);
+    const gen = ++copyGenRef.current;
+    void copyTextToClipboard(cmd).then((ok) => {
+      if (!ok || gen !== copyGenRef.current) return;
+      setCopiedIdx(idx);
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => {
+        if (gen === copyGenRef.current) setCopiedIdx((prev) => (prev === idx ? null : prev));
+      }, 1500);
+    });
   };
 
   return (
@@ -466,4 +459,68 @@ export function LabDetailPage() {
       </PageSection>
     </>
   );
+}
+
+export function LabDetailPage() {
+  const { key = '' } = useParams();
+  const { portfolio, filters } = useApp();
+  const [data, setData] = useState<BuiltLabs | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    loadLabs()
+      .then((d) => {
+        if (active) {
+          setData(d);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setError(err instanceof Error ? err.message : String(err));
+          setLoading(false);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (loading) {
+    return (
+      <PageSection>
+        <Spinner aria-label={strings.loading} />
+      </PageSection>
+    );
+  }
+  const lab = data?.labs.find((l) => l.key === key);
+  if (error || !lab) {
+    return <PageErrorState message={error} />;
+  }
+
+  const labStackProducts: StackProductMeta[] = (portfolio?.products ?? []).map((p) => ({
+    id: p.id,
+    short: p.short,
+    name: p.name,
+    tier: p.tier,
+    docs: p.docs,
+  }));
+  const excludedProducts = computeExcludedProductSet(
+    labStackProducts,
+    filters.stackMode,
+    filters.excludedProducts,
+  );
+  const labProducts = new Map<string, string[]>(
+    (data?.labs ?? []).filter((l) => l.products && l.products.length > 0).map((l) => [l.key, l.products!]),
+  );
+  const allLabs = (data?.labs ?? []).filter((l) =>
+    isLabAllowedForStack(l, labProducts, excludedProducts, labStackProducts),
+  );
+  const labIdx = allLabs.findIndex((l) => l.key === key);
+  const prevLab = labIdx > 0 ? allLabs[labIdx - 1] : undefined;
+  const nextLab = labIdx >= 0 && labIdx < allLabs.length - 1 ? allLabs[labIdx + 1] : undefined;
+
+  return <LabDetailContent key={lab.key} lab={lab} prevLab={prevLab} nextLab={nextLab} />;
 }

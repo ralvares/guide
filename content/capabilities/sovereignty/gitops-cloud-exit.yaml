@@ -15,8 +15,9 @@ solution_layers:
     Keep infrastructure-agnostic Kubernetes manifests, security policies, and application deployments in
     sovereign Git repositories separate from any single cloud provider control plane.
   platform: >-
-    Included Red Hat OpenShift GitOps (Argo CD) continuously reconciles cluster configurations and applications
-    from Git onto any OpenShift target (on-premises, bare metal, sovereign cloud, or hyperscaler).
+    Opt-in included Red Hat OpenShift GitOps (Argo CD) reconciles explicitly tracked cluster configurations and
+    applications from Git onto any OpenShift target (on-premises, bare metal, sovereign cloud, or hyperscaler)
+    when automated sync and self-heal are enabled per Application.
 hubs:
   - hub: digital-sovereignty
     coverage: partial

@@ -82,8 +82,8 @@ story:
     gateway enforcement), OpenShell agent sandboxing (layered on Agent Sandbox),
     and Confidential GPUs; Red Hat Quay for private model registry storage; Red
     Hat Trusted Artifact Signer (RHTAS) for keyless ModelCar signing; and Red Hat
-    Connectivity Link for Model Context Protocol (MCP) gateway controls (check each linked feature's
-    maturity badge and verified scope below).
+    Connectivity Link for Model Context Protocol (MCP) gateway controls (check each feature's
+    maturity badge and verified scope in the Portfolio).
 discovery:
   - ask: Where are your teams running LLMs and AI agents today — and how do you
       verify proprietary customer data and prompts never leave your boundary?
@@ -122,9 +122,10 @@ objections:
       - security-architect
     reply: "Prompt filters are essential for Personally Identifiable Information (PII) and toxicity (optional Red Hat OpenShift AI with NVIDIA NeMo Guardrails managed via the TrustyAI Operator),
       but clever indirect prompt injections can still trick an autonomous agent.
-      Layer OS-enforced isolation: built-in OpenShift non-root container guardrails and pod network policies,
-      included OpenShift Sandboxed Containers (Kata and Agent Sandbox), and optional OpenShell
-      gateway-mediated agent sandboxing (check linked feature maturity and verified scope below)."
+      Layer OS-enforced isolation: built-in OpenShift non-root container guardrails, opt-in pod network policies,
+      opt-in included OpenShift Sandboxed Containers (Kata) paired with the separate opt-in Red Hat build of
+      Agent Sandbox Operator (disabled by default until enabled), and optional OpenShell
+      gateway-mediated agent sandboxing (check OpenShift AI feature maturity and verified scope in the Portfolio)."
   - they_say: Does OpenShift AI make us EU AI Act compliant out of the box?
     audiences:
       - risk-compliance
@@ -136,8 +137,7 @@ objections:
       identity controls plus optional OpenShift AI and supply-chain add-ons
       provide auditable technical controls — signed ModelCars, NVIDIA NeMo
       Guardrails (managed via the TrustyAI Operator), and Confidential GPUs
-      (verify current feature maturity and CPU/GPU hardware matrix in the linked
-      feature card) — that back up your governance (see the Compliance & Audit track for
+      (verify current feature maturity and CPU/GPU hardware matrix in the Portfolio) — that back up your governance (see the Compliance & Audit track for
       cluster audit log archiving).
   - they_say: How do we stop an AI model or agent from accidentally leaking another
       department's RAG documents?
@@ -152,8 +152,8 @@ objections:
       workload tokens and network/egress policies plus included OpenShift
       Service Mesh authorization policies, and optionally add Red Hat
       Connectivity Link (Kuadrant) Model Context Protocol (MCP) Gateway for
-      centralized tool authentication and auditing (check linked feature
-      maturity and verified scope below).
+      centralized tool authentication and auditing (check Connectivity Link feature
+      maturity and verified scope in the Portfolio).
   - they_say: Running private sovereign AI models sounds impossible in an air-gapped
       environment.
     audiences:

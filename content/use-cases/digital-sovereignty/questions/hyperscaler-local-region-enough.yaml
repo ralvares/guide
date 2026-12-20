@@ -2,7 +2,8 @@
 text: We already use a hyperscaler region inside our country — why is that not enough for sovereignty?
 answer: >-
   A local AWS, Azure, or GCP region only addresses where disks physically sit. Under frameworks like the EU Cloud
-  Sovereignty Framework (SEAL), UAE National Cloud Security Policy v2.0 and SAMA, auditors also evaluate
+  Sovereignty Framework (SEAL) and national GCC sovereign cloud mandates (verify applicable local regulator
+  versions and rules directly), auditors also evaluate
   extraterritorial legal access risks (such as the U.S. CLOUD Act), who holds encryption keys, whether SaaS
   control planes or logs leave the country, and whether you can exit the cloud without rewriting apps.
 capabilities:

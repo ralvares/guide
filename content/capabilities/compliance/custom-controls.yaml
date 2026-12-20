@@ -15,7 +15,7 @@ hubs:
 gaps:
   - grc-audit-certification
 outcomes:
-  risk: Continuously audits internal security standards alongside industry benchmarks without losing upgradeability.
+  risk: Audits internal security standards on a repeatable schedule alongside industry benchmarks without losing upgradeability.
   metric: Custom organizational controls automated alongside standard compliance benchmarks.
   effort: Declarative tailored compliance profiles and custom check definitions managed in Git.
   money: Avoids custom compliance scripts that break across upgrades.
@@ -30,5 +30,6 @@ solution_layers:
     Document business justifications for any tailored benchmark exclusions and version-control custom internal
     security standards in Git for audit review.
   platform: >-
-    OpenShift Compliance Operator (included operator) supports declarative TailoredProfiles and CEL-based
-    CustomRules to verify internal Kubernetes policies alongside standard benchmarks.
+    Once installed and scheduled via ScanSettingBindings, the opt-in included OpenShift Compliance Operator supports
+    declarative TailoredProfiles and CEL-based CustomRules to verify internal Kubernetes policies alongside standard
+    benchmarks.

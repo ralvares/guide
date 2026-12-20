@@ -163,12 +163,18 @@ export function verifyEvidenceMap({
         );
         continue;
       }
-      if (e.page !== undefined && docObj.hasPages) {
-        const pageSlice = extractPageWindow(docObj.body, e.page);
-        if (!pageSlice || !quoteExistsInDoc(pageSlice, e.quote)) {
+      if (docObj.hasPages) {
+        if (e.page === undefined) {
           errors.push(
-            `${section}.${key}[${i}]: quote exists in ${DOCS_CACHE_DIR}/${e.doc} but NOT on page ${e.page} -> "${String(e.quote).slice(0, 90)}"`,
+            `${section}.${key}[${i}]: missing required integer "page" field for paginated PDF doc ${DOCS_CACHE_DIR}/${e.doc}`,
           );
+        } else {
+          const pageSlice = extractPageWindow(docObj.body, e.page);
+          if (!pageSlice || !quoteExistsInDoc(pageSlice, e.quote)) {
+            errors.push(
+              `${section}.${key}[${i}]: quote exists in ${DOCS_CACHE_DIR}/${e.doc} but NOT on page ${e.page} -> "${String(e.quote).slice(0, 90)}"`,
+            );
+          }
         }
       }
     }
@@ -205,6 +211,11 @@ export function verifyEvidenceMap({
       errors.push(`Missing evidence-map entry for open cached compliance source "${cid}".`);
     } else {
       checkEntryList('compliance', cid, compliance[cid]);
+    }
+  }
+  for (const cid of Object.keys(compliance)) {
+    if (!requiredComplianceIds.includes(cid)) {
+      errors.push(`Orphan evidence-map entry for unknown compliance source "${cid}".`);
     }
   }
 

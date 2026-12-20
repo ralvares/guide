@@ -10,16 +10,18 @@ summary: >-
   OpenShift AI act as infrastructure platforms — legal risk classification, data governance, and
   high-risk conformity obligations apply to how the customer designs and deploys its AI systems.
 enforcement_note: >-
-  Entered into force 2024-08-01 · Art. 113 phased schedule (OJ 2024/1689): Prohibited AI & AI literacy
-  2025-02-02 · GPAI & governance rules 2025-08-02 · General application 2026-08-02 · Art. 6(1) embedded
-  high-risk AI 2027-08-02 (verify any subsequent EU amending regulations with legal counsel)
+  Entered into force 2024-08-01 · Prohibited AI & AI literacy 2025-02-02 · GPAI & governance 2025-08-02 ·
+  Art. 50 transparency & enforcement powers 2026-08-02 (Art. 111(4) pre-existing GenAI marking 2026-12-02) ·
+  Digital Omnibus on AI (Regulation (EU) 2026/1744, in force 2026-07-27) postponed Annex III stand-alone
+  High-Risk AI to 2027-12-02 and Annex I (Art. 6(1)) embedded High-Risk AI to 2028-08-02
 auditor_guidance:
   scope_and_isolation: >-
-    Regulation (EU) 2024/1689 (Art. 113 phased dates in the 2024 Official Journal text: Chapters I–II
-    Prohibited AI/AI literacy Feb 2025, GPAI/governance Aug 2025, general application Aug 2026, Art. 6(1)
-    embedded high-risk Aug 2027; verify any subsequent EU legislative amendments with legal counsel) regulates
-    AI systems and GPAI models by risk tier and legal role
-    (Provider vs Deployer). OpenShift and OpenShift AI act as general-purpose infrastructure
+    Regulation (EU) 2024/1689 as amended by the Digital Omnibus on AI (Regulation (EU) 2026/1744, in force
+    July 27, 2026) phases obligations across Prohibited AI/AI literacy (Feb 2, 2025), GPAI/governance
+    (Aug 2, 2025), Art. 50 transparency and enforcement powers (Aug 2, 2026; Art. 111(4) pre-existing GenAI
+    marking Dec 2, 2026), Annex III stand-alone High-Risk AI (postponed to Dec 2, 2027), and Annex I
+    embedded High-Risk AI (postponed to Aug 2, 2028). It regulates AI systems and GPAI models by risk tier
+    and legal role (Provider vs Deployer). OpenShift and OpenShift AI act as general-purpose infrastructure
     platforms; the customer owns AI risk classification, dataset governance, copyright/bias testing,
     Fundamental Rights Impact Assessments (FRIA), human oversight, and conformity assessment.
   what_auditors_ask:
@@ -29,7 +31,7 @@ auditor_guidance:
   dont_say_this:
     - Do not claim OpenShift AI or vLLM/guardrails certifies an AI application as EU AI Act compliant or shifts legal Provider obligations onto Red Hat.
     - Do not claim Kubernetes RBAC or confidential computing solves Art. 10 training-data bias, copyright compliance, Art. 14 human-in-the-loop oversight, or Art. 50 user transparency notices.
-    - Do not promise Dev Preview or Tech Preview AI security features for production regulatory conformity without explicit customer risk acceptance and GA verification.
+    - Do not promise non-GA or preview AI security features for production regulatory conformity without checking the verified Portfolio maturity badge and obtaining explicit customer risk acceptance.
   evidence_artifacts:
     - Signed AI System Inventory, legal risk classification memo, Annex IV technical documentation (Providers), and Fundamental Rights Impact Assessments (Art. 27 Deployers).
     - Immutable model provenance records (signed model/container artifacts via Red Hat Trusted Artifact Signer (RHTAS) and Model Registry, model cards, training/RAG dataset lineage, and bias/red-team evaluation reports).

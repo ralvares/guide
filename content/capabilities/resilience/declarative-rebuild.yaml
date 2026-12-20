@@ -34,7 +34,7 @@ solution_layers:
   architecture: >-
     Keep cluster definitions, security policies and application manifests declaratively in Git with multi-site
     failover topology and defined RPO/RTO targets.
-  platform: OpenShift GitOps (Argo CD) continuously reconciles cluster and app configuration from Git.
+  platform: Opt-in included OpenShift GitOps (Argo CD) reconciles explicitly tracked cluster and app configurations from Git once automated sync and self-heal are enabled per Application.
   products: >-
     Red Hat Advanced Cluster Management (RHACM) coordinates multi-cluster placement and fleet-wide policy re-application across replacement or DR
     clusters.

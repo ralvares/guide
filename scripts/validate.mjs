@@ -630,6 +630,7 @@ export function validateRepository({
     }
     if (rec.data.topics) rec.data.topics.forEach((t, i) => checkRef(rec, ['topics', i], t, topicIds, 'topic'));
     if (rec.data.tracks) rec.data.tracks.forEach((t, i) => checkRef(rec, ['tracks', i], t, trackIds, 'track'));
+    if (rec.data.products) rec.data.products.forEach((p, i) => checkRef(rec, ['products', i], p, productIds, 'product'));
     if (rec.data.audiences) rec.data.audiences.forEach((a, i) => checkRef(rec, ['audiences', i], a, audienceIds, 'audience'));
   }
 
@@ -720,7 +721,7 @@ export function validateRepository({
         .map((r) => r.data.name)
         .sort((a, b) => a.localeCompare(b));
       const expectedTracks = [...store.tracks.values()]
-        .sort((a, b) => a.data.order - b.data.order)
+        .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name))
         .map((r) => r.data.name);
 
       const segField = formParsed.data.body.find((b) => b.id === 'segment');

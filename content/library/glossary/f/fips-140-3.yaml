@@ -13,6 +13,7 @@ analogy: Like buying UL-certified fire doors instead of homemade wooden doors â€
 category: fundamentals
 aliases:
   - FIPS
+  - FIPS 140-3
   - FIPS Mode
 see_also:
   - encryption-states

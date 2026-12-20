@@ -30,9 +30,12 @@ hubs:
       Still needed: build provenance generation, promotion policy gates, and pull-time signature verification.
 outcomes:
   risk: Preserves full cryptographic artifact integrity in disconnected enclaves without leaking metadata to public transparency logs.
-  metric: 100% of air-gapped production images signed and logged inside private enclave Red Hat Trusted Artifact Signer (RHTAS) instances.
+  metric: Share of air-gapped production images signed and logged inside private enclave Red Hat Trusted Artifact Signer (RHTAS) instances.
   effort: Deployed as a managed operator inside the disconnected enclave using internal OIDC and PKI roots.
   money: Reuses standard Sigstore tooling offline instead of building bespoke air-gapped signing infrastructure.
+gaps:
+  - hsm-hyok-hardware
+  - sovereign-cloud-hosting
 owner: ralvares
 status: reviewed
 reviewed: '2026-12-18'

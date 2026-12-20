@@ -133,22 +133,23 @@ objections:
       - platform-engineer
       - it-director
     reply: >-
-      Bind cluster roles to corporate identity-provider groups rather than individual users, and enforce
-      role permissions declaratively with included OpenShift GitOps so drift self-heals — adding optional
-      Red Hat Advanced Cluster Management (RHACM) Governance policies when you want centralized fleet RBAC
-      enforcement and compliance reporting from one hub.
+      Bind cluster roles to corporate identity-provider groups rather than individual users, and reconcile
+      role permissions declaratively with opt-in included OpenShift GitOps (with automated sync and self-heal
+      enabled per Application so unauthorized drift is reverted) — adding optional Red Hat Advanced Cluster
+      Management (RHACM) Governance policies (inform mode by default; enforce mode opt-in per policy) when you
+      want centralized fleet RBAC reporting and enforcement from one hub.
   - they_say: Moving away from static service passwords and API keys sounds like a massive app rewrite.
     audiences:
       - developer
       - devsecops-engineer
     reply: >-
-      Start with zero app changes: built-in OpenShift already issues short-lived projected service-account
-      tokens and cloud Workload Identity / Security Token Service (STS) credentials (selected at install time),
-      and the included Zero Trust Workload Identity Manager (SPIFFE/SPIRE) hands short-lived cryptographic
-      workload identity certificates to workloads transparently (see Segmentation & Isolation for Service Mesh
-      mutual TLS). For legacy databases or third-party SaaS APIs that still require static keys, pull those
-      from your enterprise vault (see the Secrets & Certificates track for External Secrets Operator and
-      Secrets Store Container Storage Interface (CSI) mounting).
+      Start with zero app changes for built-in short-lived projected service-account tokens and install-time
+      cloud Workload Identity / Security Token Service (STS) credentials. For cross-cluster cryptographic
+      workload identity, install the opt-in included Zero Trust Workload Identity Manager (SPIFFE/SPIRE) for
+      SPIFFE-aware workloads or pair it with opt-in OpenShift Service Mesh sidecar mode (see Segmentation &
+      Isolation for Service Mesh mutual TLS). For legacy databases or third-party SaaS APIs that still require
+      static keys, pull those from your enterprise vault (see the Secrets & Certificates track for External
+      Secrets Operator and Secrets Store Container Storage Interface (CSI) mounting).
 owner: ralvares
 status: reviewed
 reviewed: '2026-12-18'

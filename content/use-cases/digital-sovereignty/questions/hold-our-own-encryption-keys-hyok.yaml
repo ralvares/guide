@@ -4,10 +4,10 @@ answer: >-
   Combine customer-owned key hardware with OpenShift's built-in and included operators (no extra SKU): keep
   root keys in your own in-country physical Hardware Security Module (HSM) — using Hold Your Own Key (HYOK, where root keys stay exclusively in your external HSM
   outside cloud-provider Key Management Service (KMS) reach, rather than Bring Your Own Key (BYOK) where key material is imported into a cloud KMS; Red Hat
-  does not sell physical HSMs) — backing your external Vault/KMS (connected via included External Secrets Operator or Secrets Store CSI) and encrypted storage arrays.
+  does not sell physical HSMs) — backing your external vault or cloud secret manager (connected via opt-in included External Secrets Operator or Secrets Store CSI) and encrypted storage arrays.
   For node disks, install-time LUKS encryption uses TPM2 or customer-hosted Network-Bound Disk Encryption (NBDE) Tang servers (stateless network key exchange, not HSM key escrow).
-  On standalone OpenShift, opt-in built-in etcd encryption uses cluster-managed keys (check the linked etcd
-  encryption feature card below for external KMS v2 maturity and provider scope); for in-memory confidentiality, run your
+  On standalone OpenShift, opt-in built-in etcd encryption uses cluster-managed keys (check the etcd
+  encryption feature card in the Portfolio for external KMS v2 maturity and provider scope); for in-memory confidentiality, run your
   most sensitive pods inside Confidential Containers using included OpenShift Sandboxed Containers and Red Hat
   build of Trustee hosted inside your own trusted sovereign zone (optionally backed by an HSM-backed external vault) so keys are released only after hardware
   attestation succeeds (confirm the target Trusted Execution Environment (TEE) CPU and cloud/bare-metal support matrix).

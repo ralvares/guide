@@ -42,7 +42,7 @@ story:
     downtime and regulatory penalties.
   after: >-
     Built-in OpenShift controls (native control-plane etcd snapshots and opt-in
-    admission image signature checks) paired with opt-in included operators
+    CRI-O pull-time image signature checks) paired with opt-in included operators
     once installed and configured (OpenShift GitOps for clean cluster rebuilds
     and OpenShift API for Data Protection (OADP) for application and persistent
     volume backups) deliver repeatable recovery with no extra license. Optional
@@ -83,10 +83,13 @@ objections:
     audiences:
       - developer
       - it-director
-    reply: Kubernetes restarts crashed pods, not deleted databases or corrupted etcd
-      state. OpenShift includes OpenShift API for Data Protection (OADP) for
-      Velero-based backup and restore plus OpenShift GitOps at no extra SKU to
-      recover both persistent data and cluster configuration cleanly.
+    reply: >-
+      Kubernetes restarts crashed pods, not deleted databases or corrupted etcd
+      state. OpenShift separates recovery into three built-in or included layers
+      at no extra SKU: built-in etcd snapshots for control-plane recovery,
+      opt-in included OpenShift API for Data Protection (OADP) for application
+      namespaces and persistent volumes (not etcd), and opt-in included
+      OpenShift GitOps to rebuild cluster configuration declaratively from Git.
   - they_say: We already use Veeam / Portworx / Rubrik for enterprise backups — does
       OpenShift force us to replace it?
     audiences:
@@ -109,7 +112,7 @@ objections:
       file-level backups into supported versioned AWS S3 Object Lock storage
       (generic S3-compatible WORM, Azure Blob, and Google Cloud Storage
       bucket-level immutability are not supported by OADP), OpenShift GitOps,
-      and built-in admission image signature checks — handle clean rebuilds,
+      and built-in opt-in CRI-O pull-time image signature checks — handle clean rebuilds,
       while optional Red Hat Trusted Artifact Signer (RHTAS), Red Hat Conforma,
       and Red Hat Advanced Cluster Management (RHACM) extend signing, release
       policy verification, and multi-site orchestration.

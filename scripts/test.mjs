@@ -9,6 +9,7 @@ import { buildData } from './build-data.mjs';
 import { parseStrictYaml, walkYamlFiles } from './lib/yaml-loader.mjs';
 import {
   FORBIDDEN_CONTENT_PHRASES,
+  VENDOR_NEUTRAL_CONCEPT_FORBIDDEN_RE,
   findNarrativeSpecDuplications,
   lintShellCli,
 } from './lib/audit-guards.mjs';
@@ -326,6 +327,73 @@ function runGuardSelfTests(dataDir) {
     no_rox_plaintext_hyphen_typo: 'Deprecated ROX-PLAINTEXT_ENDPOINTS in RHACS 4.11',
     no_fips_mode_setup_rhel10: 'Run oc debug node -- chroot /host fips-mode-setup --check on OCP 5.0',
     no_cosign_v2_fulcio_rekor_env: 'Export COSIGN_FULCIO_URL and COSIGN_REKOR_URL for private RHTAS 1.5',
+    no_loki_35_day_rotation: 'Loki AWS S3 VPC endpoint validation with 35-day internal certificate rotation',
+    no_netobserv_ga_policy_drops: 'Network Observability Operator gives you live kernel-level pod flow visibility and policy drops',
+    no_csi_cloud_kms: 'Secrets Store CSI Driver mounts secrets ephemerally supporting Vault, cloud KMS, and CyberArk Conjur',
+    no_stale_eu_ai_act_high_risk_2026: 'General application 2026-08-02 · Art. 6(1) embedded high-risk AI 2027-08-02',
+    no_psa_restricted_by_default: 'Deny root execution by default via platform pod-security guardrails and restricted Pod Security Admission',
+    no_exclusively_fips_validated: 'Operate clusters exclusively on FIPS-validated cryptographic modules selected at install time',
+    no_rhacs_v1_standalone_compliance: 'Red Hat Advanced Cluster Security (RHACS) evaluates workload-level compliance across clusters',
+    no_uncached_lightwell_plus_rhlw: 'Lightwell publishes PEP 440 +rhlw.1 local identifiers for PyPI',
+    no_satisfy_regulatory_mandates: 'Store SBOMs to satisfy customer supplier questionnaires and regulatory mandates like EU CRA.',
+    no_databases_etcd_encryption: 'At Rest (saved on disks/databases — protected by disk & etcd encryption)',
+    no_rhacm_placement_rules: 'Add RHACM when you need central policy rollups, placement rules, and governance.',
+    no_rhacs_compliance_dashboard_active: 'RHACS adds CI checks via roxctl and fleet-wide compliance dashboards.',
+    no_model_transparency_go_ga: 'tufcli Replaces tuftool & model-transparency-go Reaches GA (OMS v1.0)',
+    no_ztwim_ga_since_1_0: 'Zero Trust Workload Identity Manager (GA since 1.0.0; v1.1.1 in OCP 5.0 docs)',
+    no_satisfies_strict_policies: 'Satisfies strict policies forbidding sensitive credentials from touching etcd.',
+    no_security_in_a_box_overclaim: 'Repeatable day-1 security in a box.',
+    no_nonexistent_overview_tab: 'check the feature card on the Overview tab or Portfolio',
+    no_gitops_ensures_match: 'OpenShift GitOps (Argo CD) continuously ensures live clusters match Git and heals drift.',
+    no_onboard_full_security_stack: 'automatically onboard newly provisioned clusters with the full security stack',
+    no_automatically_signed_compliant_path: 'so the fastest path for developers is automatically the signed, compliant path',
+    no_blocks_bad_registries_natively: 'OpenShift blocks bad registries natively.',
+    no_git_history_proves_cluster_match: 'Git history proves every cluster matches approved baselines.',
+    no_tuf_kms_delegation: 'centralizing CA and TUF root key custody in enterprise KMS backends',
+    no_cntr_os_000020_omits_kubelet: 'verify API server and ingress TLS profiles only, NOT route re-encrypt, KubeletConfig TLS, or east-west mTLS.',
+    no_oadp_automated_etcd: 'Still needed: automated etcd and persistent-volume backups via OpenShift API for Data Protection (OADP).',
+    no_satisfy_fips_requirements: 'PKCS#11 signing to satisfy FIPS 140-2 and FIPS 140-3 requirements.',
+    no_pipelines_already_automates: 'Included OpenShift Pipelines already automates CI builds and provenance.',
+    no_gitops_unqualified_continuous: 'OpenShift GitOps (Argo CD) continuously reconciles cluster and app configuration from Git.',
+    no_compliance_operator_continuous: 'Compliance Operator continuously checks host OS and OpenShift cluster benchmarks.',
+    no_agent_sandbox_bundled_inside_osc: 'included OpenShift Sandboxed Containers (Kata and Agent Sandbox)',
+    no_hcp_only_two_profiles: 'on Hosted Control Planes, only ocp4-cis and ocp4-pci-dss are supported.',
+    no_gitops_can_already_reconcile: 'Included Red Hat OpenShift GitOps (Argo CD) can already reconcile declarative manifests.',
+    no_pipelines_records_without_optin: 'Included OpenShift Pipelines records how every artifact was built.',
+    no_truncated_logging_roles: 'requires cluster-logging-application-view, infrastructure-view, or audit-view roles.',
+    no_remediation_always_human_reviewed: 'Remediation is always opt-in and human-reviewed.',
+    no_never_becomes_data_breach: 'RHACS runtime detection so one component flaw never becomes a data breach.',
+    no_automates_compliance_signoff: 'Automates release compliance sign-off.',
+    no_from_ever_running: 'Prevents unauthorized or tampered images from ever running in production clusters.',
+    no_prevents_upstream_malware: 'prevents upstream malware or build-time tampering from entering enterprise Python workloads.',
+    no_stops_container_escapes: 'Blocking root by default is what stops container escapes.',
+    no_logging_netobserv_stream_natively: 'included OpenShift Logging and Network Observability stream audit and flow logs natively.',
+    no_hardened_images_supported_footprint: 'step up to hardened images where you need the leanest supported footprint.',
+    no_active_database_encryption_status: 'Show auditors active database encryption status and certificate renewals.',
+    no_tamper_proof_overclaim: 'Level 3 proves the factory line was sealed and tamper-proof.',
+    no_government_validated_crypto: 'run OpenShift and supported operators on government-validated cryptography.',
+    no_rhtpa_indexes_running_images: 'optional RHACS and Red Hat Trusted Profile Analyzer (RHTPA) continuously index every running image.',
+    no_continuous_cis_pci_nist_scans: 'for continuous CIS, PCI DSS, and NIST platform benchmark scans, see the Compliance & Audit track.',
+    no_vm_udn_no_layer3: 'OpenShift Virtualization supports Layer2 and Localnet topologies only, not Layer3.',
+    no_policydependencies_crd: 'externally deployed policies lack PolicyDependencies, PolicyGenerator, and PolicyAutomation.',
+    no_blocking_host_escape: 'Contains blast radius by blocking host escape.',
+    no_read_only_immutable_host_os: 'starts secure by default: a read-only, immutable host OS.',
+    no_eliminates_secrets_in_git: 'Eliminates secrets committed in Git or copied manually.',
+    no_syncsecret_helm_key: 'Kubernetes Secret syncing (syncSecret / secretObjects) is enabled.',
+    no_built_in_admission_image_sig: 'Built-in OpenShift admission signature policies prove nobody swapped the image.',
+    no_quantum_proof_overclaim: 'Like exchanging a shared padlock inside a quantum-proof puzzle box.',
+    no_prevents_credential_leaks: 'Prevents credential leaks without manual manifest reviews.',
+    no_recreate_exact_approved_state: 'let OpenShift GitOps recreate the exact approved state automatically.',
+    no_anp_dns_name_conflation: 'opt-in per-namespace L3/L4 CIDR and DNS-name outbound destination restrictions (EgressFirewall, AdminNetworkPolicy egress — not L7/URL filtering).',
+    no_uncached_tier1_compliance_dates: 'NIST also issued SP 800-53 Release 5.2.0 on August 27, 2025 adding SA-15(13).',
+    no_eso_eliminates_static_credentials: 'eliminate static API credentials across distributed sites via External Secrets Operator (ESO).',
+    no_signed_rhacs_offline_bundles: 'RHACS in offline mode using signed offline vulnerability bundles.',
+    no_uncached_gcc_policy_v2: 'UAE National Cloud Security Policy v2.0 and Haseen reporting.',
+    no_keycloak_postgres_only_db: 'Production deployments require a customer-managed external relational database on a supported PostgreSQL version.',
+    no_rhdh_scorecard_remains_tp: 'The Scorecard plugin remains Technology Preview in RHDH 2.1.',
+    no_builtin_hyok_hsm_integration: 'built-in cluster monitoring for in-country observability, and customer-owned HYOK/HSM integration; plus opt-in included operators.',
+    no_spo_alongside_default_restricted_scc: 'distributes custom seccomp and SELinux profiles alongside default built-in restricted non-root SCCs.',
+    no_rhacs_container_node_only_scan: 'optional Red Hat Advanced Cluster Security (RHACS) and Quay cover container/node scanning only.',
   };
   for (const rule of FORBIDDEN_CONTENT_PHRASES) {
     const sample = badSamples[rule.id];
@@ -349,7 +417,12 @@ function runGuardSelfTests(dataDir) {
     'oc get enterprisecontractpolicy,releaseplanadmission -A',
     'oc run foo --image=ubi9 --limits=cpu=100m',
     'oc auth can-i get pods/log',
+    'oc set volume deploy/app --add --secret-name=my-secret --mount-path=/etc/secret',
     'oc exec deploy/app -- whoami',
+    `oc get etcd cluster -o jsonpath='{.status.conditions[?(@.type=="Available")].status}'`,
+    'oc get nodes -o name | xargs -I{} oc adm node-logs {} --path=audit.log',
+    'openssl s_client -connect api.example.com:6443',
+    'oc get pods -o custom-columns=NAME:.metadata.name,IMG:.spec.containers[*].image',
   ];
   for (const cmd of badCommands) {
     if (lintShellCli(cmd).length === 0) {
@@ -403,6 +476,17 @@ function runGuardSelfTests(dataDir) {
     const hits = findNarrativeSpecDuplications(s);
     if (hits.length > 0) {
       throw new Error(`Pillar 8 anti-duplication guard false-positived on "${s}": ${hits.map((h) => h.id).join(', ')}`);
+    }
+  }
+  // 5. Verify vendor-neutral capability.concept guard catches included-operator / add-on product names & proprietary APIs
+  for (const badConcept of [
+    'Combine included Compliance Operator benchmark scans across clusters.',
+    'Check the Network Observability feature card for OVN policy-event tracking.',
+    'Enforce non-root workloads via Security Context Constraints (SCCs).',
+    'Consume signed Validated, Remediated, and Predisclosure repositories.',
+  ]) {
+    if (!VENDOR_NEUTRAL_CONCEPT_FORBIDDEN_RE.test(badConcept)) {
+      throw new Error(`Vendor-neutral concept guard failed to catch: "${badConcept}"`);
     }
   }
 
@@ -582,23 +666,32 @@ function runEvidenceSelfTests() {
 }
 
 function main() {
-  // 1. Build primary data & validate every output JSON against schemas/built/
-  const dataDir = path.join(ROOT, 'site', 'public', 'data');
-  buildData({ outDir: dataDir, quiet: true });
-  const primaryChecked = validateBuiltDir(dataDir);
-  console.log(`PASS built JSON schema check (${primaryChecked} files validated against schemas/built/).`);
+  // 1. Build primary data into an isolated temp directory (never clobbering live site/public/data/)
+  // and validate every output JSON against schemas/built/. Also read-only validate live site/public/data/ if present.
+  const tmpDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'spk-test-primary-'));
+  try {
+    buildData({ outDir: tmpDataDir, quiet: true });
+    const primaryChecked = validateBuiltDir(tmpDataDir);
+    const liveDataDir = path.join(ROOT, 'site', 'public', 'data');
+    if (fs.existsSync(path.join(liveDataDir, 'meta.json'))) {
+      validateBuiltDir(liveDataDir);
+    }
+    console.log(`PASS built JSON schema check (${primaryChecked} files validated against schemas/built/).`);
 
-  // 2. Golden tests
-  runGoldenTests();
+    // 2. Golden tests
+    runGoldenTests();
 
-  // 3. Swap fixture test
-  runSwapDataTest();
+    // 3. Swap fixture test
+    runSwapDataTest();
 
-  // 4. Code scan
-  runCodeScan();
+    // 4. Code scan
+    runCodeScan();
 
-  // 5. Audit guard & CLI linter self-tests
-  runGuardSelfTests(dataDir);
+    // 5. Audit guard & CLI linter self-tests
+    runGuardSelfTests(tmpDataDir);
+  } finally {
+    fs.rmSync(tmpDataDir, { recursive: true, force: true });
+  }
 
   // 6. Upstream docs cache manifest & helper self-tests
   runDocsCacheSelfTests();

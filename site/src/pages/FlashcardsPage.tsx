@@ -1,5 +1,4 @@
 import {
-  Alert,
   Button,
   Card,
   CardBody,
@@ -31,6 +30,7 @@ import {
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { MarkdownText } from '../components/MarkdownText';
+import { PageErrorState } from '../components/PageErrorState';
 import { useApp } from '../lib/context';
 import { loadFlashcards } from '../lib/data';
 import { useReadiness } from '../lib/readiness';
@@ -179,13 +179,7 @@ export function FlashcardsPage() {
     );
   }
   if (error || !data) {
-    return (
-      <PageSection>
-        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-          {error ?? strings.notFound}
-        </Alert>
-      </PageSection>
-    );
+    return <PageErrorState message={error} />;
   }
 
   const masteredInView = filteredCards.filter((c) => masteredCards.includes(c.id)).length;
@@ -222,7 +216,7 @@ export function FlashcardsPage() {
                         {strings.practice.shuffle}
                       </Button>
                     </FlexItem>
-                    {masteredCards.length + reviewCards.length > 0 && (
+                    {data.cards.some((c) => masteredCards.includes(c.id) || reviewCards.includes(c.id)) && (
                       <FlexItem>
                         <Button variant="link" onClick={resetFlashcards}>
                           {strings.common.resetProgress}

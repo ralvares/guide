@@ -15,9 +15,9 @@ why_they_ask: >-
   Auditors increasingly sample multiple production and disaster-recovery clusters rather than accepting evidence
   from a single flagship cluster.
 say_it_like_this: >-
-  Git history proves every cluster matches approved baselines, and central fleet governance rolls
-  policy status and drift violations into one auditor-ready view across all your clusters instead of
-  checking them one by one.
+  Git history paired with live Argo CD sync status shows whether tracked manifests match approved
+  baselines, and central fleet governance rolls policy status and drift violations into one view
+  across managed clusters instead of checking them one by one.
 variants:
   - multi cluster compliance evidence for auditors
   - fleet posture reporting across openshift eks aks gke

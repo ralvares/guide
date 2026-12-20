@@ -34,7 +34,7 @@ features:
       page: 229
       quote: When spec.remediationAction is set to inform , the enforcementAction field of the Gatekeeper constraint is overridden to warn .
   acm/governance-policy-distribution:
-    - claim: CertificatePolicy, ConfigurationPolicy, OperatorPolicy, and Gatekeeper constraints can be delivered via the hub policy framework (Policy + Placement + PlacementBinding) or external tools like OpenShift GitOps; externally deployed policies appear in Discovered policies (not the Governance Overview dashboard) and lack PolicyDependencies, PolicyGenerator, and PolicyAutomation.
+    - claim: CertificatePolicy, ConfigurationPolicy, OperatorPolicy, and Gatekeeper constraints can be delivered via the hub policy framework (Policy + Placement + PlacementBinding) or external tools like OpenShift GitOps; externally deployed policies appear in Discovered policies (not the Governance Overview dashboard) and lack native policy dependencies, PolicyGenerator, and PolicyAutomation.
       doc: portfolio/acm/5.0/secure.md
       page: 65
       quote: Policies that are deployed with external tools are not displayed from the Governance Overview dashboard. You must enable the search service on your managed cluster.
@@ -51,7 +51,7 @@ features:
       doc: portfolio/acm/5.0/secure.md
       page: 86
       quote: To use a Placement resource, bind a ManagedClusterSet resource to the namespace of the Placement resource with a ManagedClusterSetBinding resource.
-    - claim: PlacementRule has been deprecated since RHACM 2.8 (available but unsupported; console displays Placement by default) and should be replaced by Placement.
+    - claim: PlacementRule is deprecated and should be replaced by Placement (or placementName).
       doc: portfolio/acm/5.0/secure.md
       page: 136
       quote: PlacementRule is deprecated. Alternatively, use placementName to specify a placement.
@@ -310,10 +310,14 @@ features:
       doc: portfolio/ocp/5.0/networking.md
       page: 459
       quote: An AdminNetworkPolicy (ANP) is a cluster-scoped custom resource definition (CRD) that you can define to establish ingress and egress rules before namespaces are created. You can use ANPs to ensure tenant NetworkPolicy objects cannot override your administrative controls.
-    - claim: ANP supports explicit Allow, Deny, and Pass (delegation to tenant NetworkPolicy) actions, while cluster ingress traffic and FQDN peer matching are not supported.
+    - claim: ANP supports explicit Allow, Deny, and Pass (delegation to tenant NetworkPolicy) actions evaluated in OVN-Kubernetes tiered ACLs before lower-tier NetworkPolicies take effect.
       doc: portfolio/ocp/5.0/networking.md
-      page: 458
-      quote: OpenShift Container Platform defines network policy through both cluster-scoped and namespace-scoped APIs. Understanding how NetworkPolicy , AdminNetworkPolicy , and BaselineAdminNetworkPolicy differ helps you choose the right API for each isolation requirement.
+      page: 462
+      quote: You can set the action field to Allow , Deny , or Pass on each AdminNetworkPolicy (ANP) custom resource rule so OVN-Kubernetes tiered ACLs apply administrative decisions before lower-tier networkpolicies can take effect.
+    - claim: Cluster ingress traffic and FQDN peer matching are not supported in AdminNetworkPolicy or BaselineAdminNetworkPolicy.
+      doc: portfolio/ocp/5.0/networking.md
+      page: 459
+      quote: Cluster ingress traffic Not supported. Not supported. Fully qualified domain names (FQDN) peer support Not supported. Not supported.
     - claim: BaselineAdminNetworkPolicy (BANP) is a cluster singleton CR (must be named default) evaluated last in tier 3 ACL as a guardrail policy when passed traffic matches no NetworkPolicy.
       doc: portfolio/ocp/5.0/networking.md
       page: 465
@@ -744,10 +748,14 @@ features:
       doc: portfolio/openshift-logging/6.7/secure.md
       page: 13
       quote: If you do not define a spec.collector.networkPolicy field, the Operator will not create a NetworkPolicy resource for the collector. Without a NetworkPolicy resource, logging components might not function if a cluster-wide AdminNetworkPolicy restricts traffic or other restrictive network policies are in place.
-    - claim: OpenShift Logging 6.7 components enforce the cluster-wide TLS profile (ciphers, minimum TLS version, curves) on their endpoints when tlsAdherence is strict, and user access to Loki logs is deny-by-default unless administrators bind cluster-logging-application-view, infrastructure-view, or audit-view roles.
+    - claim: OpenShift Logging 6.7 components enforce the cluster-wide TLS profile (ciphers, minimum TLS version, curves) on their endpoints when tlsAdherence is strict.
       doc: portfolio/openshift-logging/6.7/whats-new.md
       page: 4
       quote: With this release, OpenShift Logging components apply the cluster-wide TLS profile to their endpoints, ensuring consistent TLS configuration when tlsAdherence is set to strict .
+    - claim: User access to Loki logs is deny-by-default unless administrators bind explicit cluster-logging-application-view, cluster-logging-infrastructure-view, or cluster-logging-audit-view ClusterRoles.
+      doc: portfolio/openshift-logging/6.7/secure.md
+      page: 3
+      quote: The Red Hat OpenShift Logging Operator does not grant all users access to logs by default.
   openshift-pipelines/tekton-chains:
     - claim: Tekton Chains is installed by default by the OpenShift Pipelines 1.24 Operator (GA), observes all TaskRun executions across all namespaces by default (configurable per-namespace via --namespace= in TektonConfig), and defaults to in-toto taskrun/pipelinerun format, oci storage, and x509 signer.
       doc: portfolio/openshift-pipelines/1.24/secure.md
@@ -906,10 +914,10 @@ features:
     - claim: In RHACS 5.0, roxctl image scan pre-scans images by tag so the admission controller reuses existing scan results when image digests remain unchanged.
       doc: portfolio/rhacs/5.0/whats-new-features.md
       quote: With the improved admission controller behavior in this release, the admission controller checks if a previously scanned digest exists for tag-based image references. If scan results are already available, RHACS does not scan again.
-    - claim: Starting with RHACS 4.11, roxctl deployment check with --cluster evaluates deployment YAML against policies as if running on the specified cluster; roxctl is also bundled in the RHACS Main image for CI systems.
-      doc: portfolio/rhacs/5.0/configure.md
-      page: 5
-      quote: Use the roxctl CLI to interact with RHACS for authentication, configuration, and administrative tasks.
+    - claim: Starting with RHACS 4.11, roxctl deployment check with -cluster evaluates deployment YAML against policies as if running on the specified cluster.
+      doc: portfolio/rhacs/4.11/release-notes.md
+      page: 17
+      quote: Starting with RHACS 4.11, the command roxctl deployment check -f <deployment.yaml> -cluster <cluster name or id> will evaluate the deployment against the policies as if the deployment is running on the cluster as specified.
     - claim: roxctl central login is only for interactive local use (CI/automation uses API tokens via ROX_API_TOKEN or short-lived tokens), and legacy roxctl --admission-controller-* flags are deprecated.
       doc: portfolio/rhacs/5.0/configure.md
       page: 8
@@ -1163,7 +1171,7 @@ features:
       doc: portfolio/tas/1.5/secure.md
       page: 31
       quote: By default, each Trusted Artifact Signer component (Rekor, Fulcio, and Timestamp Authority) uses its own internal signer where the private key is stored in a Kubernetes Secret or generated in memory.
-    - claim: 'RHTAS 1.5 adds Technology Preview PKCS#11 and HSM signing (signer.type: pkcs11) for Fulcio CA and CTLog to satisfy FIPS 140-2 and FIPS 140-3 requirements without keys leaving the HSM.'
+    - claim: 'RHTAS 1.5 adds Technology Preview PKCS#11 and HSM signing (signer.type: pkcs11) for Fulcio CA and CTLog to help support FIPS 140-2 and FIPS 140-3 key-custody requirements without keys leaving the HSM (Technology Preview — verify production SLA and validated HSM scope).'
       doc: portfolio/tas/1.5/whats-new.md
       page: 6
       quote: With this update, Red Hat Trusted Artifact Signer supports configuring the Fulcio certificate authority (CA) and Certificate Transparency Log (CTLog) signers to use PKCS#11 with Hardware Security Modules (HSMs).
@@ -1224,7 +1232,7 @@ features:
       page: 46
       quote: The GPU must be NVIDIA H100 hardware with Confidential Computing capabilities enabled. Other GPU models are not supported in this Technology Preview.
   ztwim/spiffe-workload-identity:
-    - claim: Zero Trust Workload Identity Manager (GA since 1.0.0; latest v1.1.1) manages SPIRE Server, SPIRE Agent, SPIRE Controller Manager, SPIFFE CSI Driver, and SPIRE OIDC Discovery Provider to issue cryptographically verifiable X.509-SVIDs and JWT-SVIDs via ephemeral inline Workload API socket volumes.
+    - claim: Zero Trust Workload Identity Manager (GA since 0.1.0; latest v1.1.1; SPIRE federation and PostgreSQL persistence added in 1.0.0) manages SPIRE Server, SPIRE Agent, SPIRE Controller Manager, SPIFFE CSI Driver, and SPIRE OIDC Discovery Provider to issue cryptographically verifiable X.509-SVIDs and JWT-SVIDs via ephemeral inline Workload API socket volumes.
       doc: portfolio/ocp/5.0/secure.md
       page: 1047
       quote: It enables workload identity management based on the Secure Production Identity Framework for Everyone (SPIFFE) standard, providing cryptographically verifiable identities (SVIDs) to workloads running in OpenShift Container Platform clusters.
@@ -1618,11 +1626,38 @@ compliance:
       doc: compliance/de-bsi-grundschutz/2022/compendium-2022-en.md
       page: 562
       quote: It MUST be ensured that all images used originate from trusted sources. The creator of each image MUST be clearly identifiable.
+  disa-stig-ocp:
+    - claim: DISA Red Hat OpenShift Container Platform 4.x STIG V2R6 carries Benchmark Date 01 Jul 2026 (status date 2026-05-13, 83 rules) and V2R7 carries Benchmark Date 30 Sep 2026 (status date 2026-08-24, 83 rules).
+      doc: compliance/disa-stig-ocp/v2r6/stig-v2r6-xccdf.md
+      quote: 'Release Info: Release: 6 Benchmark Date: 01 Jul 2026'
+    - claim: DISA Red Hat OpenShift Container Platform 4.x STIG V2R7 updates Benchmark Date to 30 Sep 2026 across 83 rules.
+      doc: compliance/disa-stig-ocp/v2r7/stig-v2r7-xccdf.md
+      quote: 'Release Info: Release: 7 Benchmark Date: 30 Sep 2026'
+    - claim: CNTR-OS-000040 (V-257508) requires disabling the default kubeadmin account by verifying the kubeadmin secret is absent from kube-system.
+      doc: compliance/disa-stig-ocp/v2r6/stig-v2r6-xccdf.md
+      quote: 'Title: The kubeadmin account must be disabled.'
+    - claim: CNTR-OS-000510 (V-257546, CAT I / High) mandates FIPS 140-2 or 140-3 validated cryptography verified via crypto.fips_enabled on every cluster node.
+      doc: compliance/disa-stig-ocp/v2r6/stig-v2r6-xccdf.md
+      quote: 'Title: OpenShift must protect authenticity of communications sessions with the use of FIPS-validated 140-2 or 140-3 validated cryptography.'
+    - claim: CNTR-OS-000490 (V-257544) mandates terminating privileged in-band management sessions after 10 minutes of inactivity, and CNTR-OS-000760 (V-257562) caps OAuth server token max age at 8 hours (28800 seconds).
+      doc: compliance/disa-stig-ocp/v2r6/stig-v2r6-xccdf.md
+      quote: 'Title: OpenShift must set server token max age no greater than eight hours.'
+    - claim: CNTR-OS-001010 (V-257583, CAT I / High) requires disabling and stopping the SSHD service on Red Hat Enterprise Linux CoreOS (RHCOS) cluster nodes.
+      doc: compliance/disa-stig-ocp/v2r6/stig-v2r6-xccdf.md
+      quote: 'Title: Red Hat Enterprise Linux CoreOS (RHCOS) must disable SSHD service.'
   eu-ai-act:
-    - claim: Regulation (EU) 2024/1689 (EU AI Act) Art. 113 sets phased application starting 2 February 2025 for Chapters I and II (AI literacy and prohibited practices), 2 August 2025 for Chapter III Section 4 / Chapter V (GPAI) / Chapters VII and XII / Art. 78 (except Art. 101), 2 August 2026 general application, and 2 August 2027 for Art. 6(1) high-risk obligations.
+    - claim: Regulation (EU) 2024/1689 (EU AI Act) Art. 113 originally set phased application starting 2 February 2025 for Chapters I and II, 2 August 2025 for GPAI/governance, and 2 August 2026 general application.
       doc: compliance/eu-ai-act/2024-1689/regulation-2024-1689.md
       page: 123
       quote: 'It shall apply from 2 August 2026. However: (a) Chapters I and II shall apply from 2 February 2025;'
+    - claim: Digital Omnibus on AI (Regulation (EU) 2026/1744, published 24 July 2026, in force 27 July 2026) amends Art. 113 to postpone Chapter III Sections 1-3 high-risk AI obligations to 2 December 2027 for Article 6(2)/Annex III systems and 2 August 2028 for Article 6(1)/Annex I embedded systems.
+      doc: compliance/eu-ai-act/2026-1744/regulation-2026-1744-digital-omnibus.md
+      page: 35
+      quote: '(i) 2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III; and'
+    - claim: Regulation (EU) 2026/1744 inserts Art. 111(4) giving providers of synthetic-content AI systems placed on the market before 2 August 2026 until 2 December 2026 to comply with Article 50(2) marking obligations.
+      doc: compliance/eu-ai-act/2026-1744/regulation-2026-1744-digital-omnibus.md
+      page: 35
+      quote: Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, that have been placed on the market before 2 August 2026 shall take the necessary steps in order to comply with Article 50(2) by 2 December 2026.
     - claim: EU AI Act Art. 5(1)(e) prohibits creating or expanding facial recognition databases through untargeted scraping of facial images from the internet or CCTV footage.
       doc: compliance/eu-ai-act/2024-1689/regulation-2024-1689.md
       page: 51
@@ -1710,6 +1745,10 @@ compliance:
       doc: compliance/eu-dora/2022-2554/regulation-2022-2554.md
       page: 59
       quote: The amount of the periodic penalty payment, calculated from the date stipulated in the decision imposing the periodic penalty payment, shall be up to 1 % of the average daily worldwide turnover of the critical ICT third-party service provider in the preceding business year.
+    - claim: Commission Delegated Regulation (EU) 2025/301 Art. 5(1) sets binding DORA major ICT incident reporting time limits of 4 hours from classification (and no later than 24 hours from awareness) for the initial report, 72 hours from initial notification for the intermediate report, and 1 month for the final report.
+      doc: compliance/eu-dora/2025-301/rts-2025-301-incident-reporting.md
+      page: 4
+      quote: '(a) for the initial report: as early as possible, but in any case, within four hours from the classification of the ICT-related incident as a major ICT-related incident and no later than 24 hours from the moment the financial entity has become aware of the ICT-related incident;'
   eu-gdpr:
     - claim: Regulation (EU) 2016/679 (GDPR) Art. 99 enters into force on the 20th day following OJ publication and applies from 25 May 2018.
       doc: compliance/eu-gdpr/2016-679/regulation-2016-679.md
@@ -1860,27 +1899,39 @@ compliance:
       page: 372
       quote: Integrity-checking mechanisms—including parity checks, cyclical redundancy checks, cryptographic hashes, and associated tools—can automatically monitor the integrity of systems and hosted applications.
   sa-nca-ecc:
-    - claim: This cached NCA PDF is strictly edition ECC-1:2018 (ECC-2:2024 is NOT present in this cached file), setting minimum cybersecurity requirements structured into 5 Cybersecurity Main Domains (Governance, Defense, Resilience, Third-Party & Cloud Computing, ICS), 29 Subdomains, and 114 Controls.
-      doc: compliance/sa-nca-ecc/1-2018/ecc-en.md
-      page: 6
-      quote: 'From this perspective, NCA developed the Essential Cybersecurity Controls (ECC-1: 2018) to set the minimum cybersecurity requirements for national organizations that are within its scope of ECC implementation.'
-    - claim: ECC-1:2018 applies mandatorily to KSA government organizations and their entities as well as private-sector organizations owning, operating, or hosting Critical National Infrastructures (CNIs), with conditional applicability for Subdomain 4-2 (cloud/hosting) and Main Domain 5 (ICS); the Arabic version is legally binding.
-      doc: compliance/sa-nca-ecc/1-2018/ecc-en.md
-      page: 9
-      quote: These controls are applicable to government organizations in the Kingdom of Saudi Arabia (including ministries, authorities, establishments and others) and its companies and entities, as well as private sector organizations owning, operating or hosting Critical National Infrastructures (CNIs), which are all referred to herein as “The Organization”.
-    - claim: ECC-1:2018 Domain 1 (Cybersecurity Governance) requires a dedicated cybersecurity function independent from IT/ICT (1-2-1), full-time experienced Saudi cybersecurity professionals in the CISO and supervisory/critical cybersecurity roles (1-2-2), and a cybersecurity steering committee (1-2-3).
-      doc: compliance/sa-nca-ecc/1-2018/ecc-en.md
-      page: 14
-      quote: The position of cybersecurity function head (e.g., CISO), and related supervisory and critical positions within the function, must be filled with full-time and experienced Saudi cybersecurity professionals.
-    - claim: ECC-1:2018 Subdomain 2-8 (Cryptography) mandates defined, approved, implemented, and periodically reviewed cryptographic requirements covering approved standards (2-8-3-1), secure cryptographic key lifecycle management (2-8-3-2), and encryption of data in-transit and at-rest per classification and laws (2-8-3-3).
-      doc: compliance/sa-nca-ecc/1-2018/ecc-en.md
-      page: 22
-      quote: Encryption of data in-transit and at-rest as per classification and related laws and regulations.
-    - claim: ECC-1:2018 Subdomain 4-1 (Third-Party Cybersecurity) control 4-1-3-2 mandates that cybersecurity managed services centers for monitoring and operations must be completely present inside the Kingdom of Saudi Arabia.
-      doc: compliance/sa-nca-ecc/1-2018/ecc-en.md
-      page: 27
-      quote: Cybersecurity managed services centers for monitoring and operations must be completely present inside the Kingdom of Saudi Arabia.
-    - claim: ECC-1:2018 Subdomain 4-2 (Cloud Computing and Hosting Cybersecurity) requires pre-hosting data classification and usable-format data return upon service completion (4-2-3-1), separation of organizational environments/virtual servers at the cloud provider (4-2-3-2), and in-Kingdom hosting and storage inside Saudi Arabia (4-2-3-3).
+    - claim: Saudi NCA Essential Cybersecurity Controls (ECC-2:2024) consist of 4 Cybersecurity Main Domains (Governance, Defense, Resilience, Third-Party and Cloud Computing Cybersecurity), 28 Subdomains, 108 Main Controls, and 92 Subcontrols.
+      doc: compliance/sa-nca-ecc/2-2024/ecc-2-2024-en.md
+      page: 10
+      quote: 'The Essential Cybersecurity Controls consist of the following:  4 Cybersecurity Main Domains.  28 Cybersecurity Subdomains.  108 Cybersecurity Main Controls.  92 Cybersecurity Subcontrols.'
+    - claim: ECC-2:2024 applies mandatorily to Saudi government agencies and their affiliated companies/entities inside and outside the Kingdom, as well as private-sector entities owning, operating, or hosting Critical National Infrastructures (CNIs), with the Arabic text legally binding.
+      doc: compliance/sa-nca-ecc/2-2024/ecc-2-2024-en.md
+      page: 12
+      quote: These Controls are applicable to government agencies in the Kingdom of Saudi Arabia (including ministries, authorities, establishments and others) and their affiliated companies and entities (inside and outside the kingdom), as well as all private sector entities owning, operating, or hosting Critical National Infrastructures (CNIs)
+    - claim: ECC-2:2024 Control 1-2-2 expands the Saudization mandate so that ALL cybersecurity positions must be filled with full-time and qualified Saudi cybersecurity professionals (updated from CISO/supervisory/critical roles in ECC-1:2018).
+      doc: compliance/sa-nca-ecc/2-2024/ecc-2-2024-en.md
+      page: 16
+      quote: All cybersecurity positions shall be filled out with full-time and qualified Saudi 1-2-2 cybersecurity professionals.
+    - claim: ECC-2:2024 Appendix C confirms Main Domain 5 (ICS) was deleted from ECC and moved to the Operational Technology Cybersecurity Controls (OTCC).
+      doc: compliance/sa-nca-ecc/2-2024/ecc-2-2024-en.md
+      page: 45
+      quote: Deletion of main domain 5. Controls in domain 5 moved to the OTCC (Operational Technology Cybersecurity Controls)
+    - claim: ECC-2:2024 specifies that NCA evaluates compliance via self-assessment, periodic reports of the ECC-2:2024 Assessment and Compliance Tool, and/or field auditing visits.
+      doc: compliance/sa-nca-ecc/2-2024/ecc-2-2024-en.md
+      page: 12
+      quote: The NCA will issue a tool (ECC-2:2024 Assessment and Compliance Tool) to organize the process of assessment and measurement of compliance by entities in applying the ECC.
+    - claim: ECC-2:2024 Control 1-8-2 requires cybersecurity control implementation to be reviewed and audited independently by parties outside the cybersecurity department per Generally Accepted Auditing Standards (GAAS).
+      doc: compliance/sa-nca-ecc/2-2024/ecc-2-2024-en.md
+      page: 20
+      quote: The implementation of cybersecurity controls by the entity shall be reviewed and audited by parties other than the cybersecurity department at the entity, provided that the audit and review are to be conducted independently while considering the principle 1-8-2 of conflict of interest, as per the Generally Accepted Auditing Standards (GAAS) and the relevant legislative and regulatory requirements.
+    - claim: ECC-2:2024 Sub-control 4.1.3.2 mandates that third-party cybersecurity managed service centers for monitoring and operations using remote access be fully located in the Kingdom of Saudi Arabia.
+      doc: compliance/sa-nca-ecc/2-2024/ecc-2-2024-en.md
+      page: 33
+      quote: 4.1.3.2 Cybersecurity managed service centers for monitoring and operations which use remote access shall be fully located in the Kingdom of Saudi Arabia.
+    - claim: ECC-2:2024 Appendix C deleted legacy Sub-control 4-2-3-3 (in-Kingdom hosting/storage) and transferred data-localization mandates to the National Data Management Office (NDMO) at SDAIA.
+      doc: compliance/sa-nca-ecc/2-2024/ecc-2-2024-en.md
+      page: 50
+      quote: National Data Management Office (NDMO) at the Saudi Data and Artificial Intelligence Authority for as per the mandates, and entities must refer to the National Data Management Office regarding data localization before taking any action in this regard.
+    - claim: ECC-1:2018 archive reference (Subdomain 4-2) established historical cloud environment separation requirements for virtual servers at cloud service providers.
       doc: compliance/sa-nca-ecc/1-2018/ecc-en.md
       page: 28
       quote: Separation of organization’s environments (specifically virtual servers) from other environments hosted at the cloud service provider.

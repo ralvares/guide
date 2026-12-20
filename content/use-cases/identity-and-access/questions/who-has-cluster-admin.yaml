@@ -3,7 +3,7 @@ text: Who actually has cluster-admin today?
 answer: >-
   Start with built-in OpenShift RBAC inspection (`oc get clusterrolebindings`
   and `oc auth can-i`), then layer the included Compliance Operator (no extra
-  license) once installed and scheduled to continuously **audit** (rather than
+  license) once installed and scheduled via ScanSettingBindings to **audit** on schedule (rather than
   enforce or block) direct `cluster-admin` bindings against your approved
   allow-list — pair it with built-in `ValidatingAdmissionPolicy` to block
   unapproved bindings (and see the Multi-cluster Governance or Resilience &
@@ -23,7 +23,7 @@ why_they_ask: >-
   troubleshooting, creating an immediate audit finding. Security leads want a fast, repeatable way to inventory
   effective admin permissions across users, groups, and service accounts.
 say_it_like_this: >-
-  Once the included Compliance Operator is configured, OpenShift continuously audits who holds cluster-admin
+  Once the opt-in included Compliance Operator is configured, OpenShift audits on schedule who holds cluster-admin
   against your allow-list and flags surprises, while optional Red Hat Advanced Cluster Security (RHACS)
   unifies effective permissions across every cluster.
 variants:

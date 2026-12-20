@@ -6,11 +6,12 @@ answer: >-
   guardrails, developer `NetworkPolicy` controls pod-to-pod traffic per namespace, and `BaselineAdminNetworkPolicy`
   enforces a default-deny floor; (2) **Outbound egress controls** — opt-in `EgressFirewall` (L3/L4 CIDR and DNS
   names, not L7/URL filtering) restricts destinations while `EgressIP` assigns deterministic source IPs for
-  corporate perimeter firewalls; and (3) **Hard L2/L3 multi-tenancy** — User-Defined Networks (UDN, Layer2/Layer3
-  for pods) and cluster-scoped `ClusterUserDefinedNetwork` (CUDN) Layer2 or secondary `Localnet`/VLAN attachments
-  isolate both container and opt-in included OpenShift Virtualization VM networks (OpenShift
-  Virtualization supports Layer2 and `Localnet` topologies only, not Layer3), with Hosted Control Planes (via
-  opt-in multicluster engine for Kubernetes (MCE) / Red Hat Advanced Cluster Management (RHACM)) or dedicated clusters available when hard control-plane separation is required.
+  corporate perimeter firewalls; and (3) **Hard L2/L3 multi-tenancy** — User-Defined Networks (UDN, Layer2/Layer3)
+  and cluster-scoped `ClusterUserDefinedNetwork` (CUDN, including secondary `Localnet`/VLAN underlay attachments)
+  isolate both container and opt-in included OpenShift Virtualization VM networks (Layer2 is preferred for VMs
+  requiring persistent IPs across reboots and seamless live migration). When hard control-plane separation
+  is required, step up to Hosted Control Planes (via included opt-in multicluster engine for Kubernetes (MCE), or
+  optional add-on Red Hat Advanced Cluster Management (RHACM)) or dedicated clusters.
 capabilities:
   - cluster-wide-network-guardrails
   - egress-control

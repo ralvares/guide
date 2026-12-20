@@ -47,7 +47,7 @@
   title: etcd data directory owned by etcd user and group (root:root on OpenShift Red Hat Enterprise Linux CoreOS (RHCOS))
   hub: configuration-hardening
   relation: subset
-  resolution_note: "CIS OCP v1.8.0 retains the etcd:etcd POSIX user/group check, whereas Red Hat Enterprise Linux CoreOS (RHCOS) does not define an etcd POSIX user (root and core are the default interactive accounts alongside standard system daemon accounts) and cluster-etcd-operator manages /var/lib/etcd as root:root (aligned in CIS OCP v1.9.0+/v2.0.0)."
+  resolution_note: "CIS Benchmark v1.8.0 retains the etcd:etcd POSIX user/group check, whereas Red Hat Enterprise Linux CoreOS (RHCOS) does not define an etcd POSIX user (root and core are the default interactive accounts alongside standard system daemon accounts) and cluster-etcd-operator manages /var/lib/etcd as root:root (aligned in CIS Benchmark v1.9.0+/v2.0.0)."
 - key: "1.1.13"
   title: Control-plane kubeconfig file permissions (0600 or stricter)
   hub: configuration-hardening
@@ -467,12 +467,12 @@
   title: Integrate external secrets management vaults for sensitive credentials
   hub: secrets-and-cryptography
   relation: intersects
-  resolution_note: "CIS Manual check; requires an external customer vault (such as HashiCorp Vault, AWS Secrets Manager, Azure Key Vault, Google Secret Manager, or IBM Cloud Secrets Manager) integrated via External Secrets Operator or Secrets Store CSI Driver (with CyberArk Conjur integrated via partner operator or CSI)."
+  resolution_note: "CIS Manual check; requires an external customer vault integrated via External Secrets Operator (tested with HashiCorp Vault, AWS Secrets Manager, Azure Key Vault, Google Secret Manager, and IBM Cloud Secrets Manager) or Secrets Store CSI Driver (tested with HashiCorp Vault, AWS Secrets Manager / Parameter Store, Azure Key Vault, and Google Secret Manager; with CyberArk Conjur integrated via partner operator or CSI)."
 - key: "5.5.1"
   title: Restrict allowed container registries through image policy settings
   hub: supply-chain-integrity
   relation: subset
-  resolution_note: "CIS Manual/opt-in Day-2 check; while OpenShift 4.21+ activates a default openshift ClusterImagePolicy verifying OpenShift release payload signatures, application workloads can pull from any reachable registry by default until you configure image.config.openshift.io/cluster allowedRegistries (or Red Hat Advanced Cluster Security (RHACS)/admission policies) to restrict registries, plus custom ClusterImagePolicy/ImagePolicy scopes for application signature verification."
+  resolution_note: "CIS Manual/opt-in Day-2 check; while OpenShift activates a default openshift ClusterImagePolicy verifying OpenShift release payload signatures, application workloads can pull from any reachable registry by default until you configure image.config.openshift.io/cluster allowedRegistries (or Red Hat Advanced Cluster Security (RHACS)/admission policies) to restrict registries, plus custom ClusterImagePolicy/ImagePolicy scopes for application signature verification."
 - key: "5.7.1"
   title: Separate tenant workloads using dedicated Kubernetes namespaces
   hub: configuration-hardening

@@ -8,13 +8,13 @@
 - key: "1.3"
   title: Inbound and outbound CDE traffic isolation
   hub: network-segmentation
-  relation: subset
+  relation: intersects
   resolution: via-product
   resolution_note: "Kubernetes NetworkPolicy alone does NOT isolate the CDE on a shared cluster or shrink PCI scope because pods share the Linux kernel, container runtime, CNI, etcd, and control plane (pulling the entire shared cluster into CDE scope); run CDE workloads on dedicated clusters behind external stateful Network Security Controls (NSCs) validated by segmentation penetration testing (Req. 11.4.5 annually for merchants, Req. 11.4.6 every 6 months for service providers)."
 - key: "1.4"
   title: Boundary filtering between trusted and untrusted zones
   hub: network-segmentation
-  relation: subset
+  relation: intersects
   resolution: process
   resolution_note: "Req. 1.4 requires external stateful perimeter NSCs/DMZ firewalls between untrusted networks and trusted/CDE zones, prohibiting direct inbound/outbound connections between untrusted networks and CHD storage, plus anti-spoofing and RFC1918 hiding; OpenShift Routes and NetworkPolicies are not perimeter DMZ NSCs and require dedicated CDE clusters validated via Req. 11.4.5 segmentation testing."
 - key: "2.2"
@@ -26,19 +26,19 @@
 - key: "3.5"
   title: Encryption and protection of stored payment data
   hub: secrets-and-cryptography
-  relation: subset
+  relation: intersects
   resolution: via-product
-  resolution_note: "Protecting stored Primary Account Numbers (PAN) via truncation, tokenization, or payment-database encryption is application/database-owned; OpenShift opt-in etcd encryption covers Kubernetes Secrets, ConfigMaps, Routes, and OAuth tokens in etcd only (not application databases, persistent volumes, or PAN stores)."
+  resolution_note: "Compliance Operator ocp4-api-server-encryption-provider-cipher verifies opt-in etcd encryption for Kubernetes Secrets, ConfigMaps, Routes, and OAuth tokens inside the CDE only; protecting stored Primary Account Numbers (PAN) via truncation, tokenization, or payment-database encryption is strictly application/database-owned (etcd encryption never covers application databases, persistent volumes, or PAN stores)."
 - key: "3.6"
   title: Securing cryptographic keys protecting stored account data
   hub: secrets-and-cryptography
-  relation: subset
+  relation: intersects
   resolution: process
   resolution_note: "PCI DSS v4.0.1 Req. 3.6 mandates restricting cryptographic key access to the fewest custodians and protecting keys in HSMs/SCDs, KEKs, or split components (while full key-lifecycle procedures and split knowledge/dual control for manual cleartext operations sit under Req. 3.7 / 3.7.6); all remain customer-owned governance and infrastructure responsibilities."
 - key: "4.2"
   title: Strong TLS encryption for data in transit
   hub: secrets-and-cryptography
-  relation: subset
+  relation: intersects
   resolution: via-product
   resolution_note: "Automated Compliance Operator rules (ocp4-api-server-tls-cipher-suites and ocp4-ingress-controller-tls-cipher-suites) verify kube-apiserver and IngressController TLS cipher profiles only; PCI DSS v4.0.1 Req. 4.2.1 and 4.2.1.1 (mandatory March 31, 2025) govern strong cryptography and a trusted key/certificate inventory for PAN transmitted over open, public networks, while optional in-cluster east-west encryption requires opt-in Service Mesh STRICT mTLS (same-node and inter-node) or opt-in OVN-Kubernetes IPsec (inter-node overlay only, not same-node pod-to-pod), and external networks and end-user messaging (4.2.2) remain customer-owned."
 - key: "5.2"
@@ -58,7 +58,7 @@
   hub: vulnerability-management
   relation: intersects
   resolution: via-product
-  resolution_note: "Req. 6.3 mandates customer vulnerability risk-ranking methodology (6.3.1), bespoke/custom/third-party software component inventory (6.3.2, mandatory March 31, 2025), and patching all Critical vulnerabilities within one month of release (6.3.3) across all CDE OS, firmware, database, application, network, and container systems; optional Red Hat Advanced Cluster Security (RHACS) and Quay cover container/node scanning only."
+  resolution_note: "Req. 6.3 mandates customer vulnerability risk-ranking methodology (6.3.1), bespoke/custom/third-party software component inventory (6.3.2, mandatory March 31, 2025), and patching all Critical vulnerabilities within one month of release (6.3.3) across all CDE OS, firmware, database, application, network, and container systems; optional Red Hat Advanced Cluster Security (RHACS) covers container images, Red Hat Enterprise Linux CoreOS (RHCOS) nodes, and OpenShift Virtualization VMs (via an in-guest VM agent), and optional Quay scans registry container images only."
 - key: "6.4"
   title: Public-facing web application attack protection
   hub: network-segmentation
@@ -74,61 +74,61 @@
 - key: "7.2"
   title: Least-privilege role definition and assignment
   hub: identity-and-access-control
-  relation: subset
+  relation: intersects
   resolution: via-product
   resolution_note: "Req. 7.2 mandates documented access approval (7.2.2-7.2.3), semi-annual (6-month) human user access recertification with management sign-off (7.2.4, mandatory March 31, 2025), Targeted Risk Analysis periodic review of application/system accounts (7.2.5.1, mandatory March 31, 2025), and restricting direct query access to CHD databases (7.2.6); OpenShift RBAC enforces cluster roles only."
 - key: "8.2"
   title: Unique user identities and account lifecycle control
   hub: identity-and-access-control
-  relation: subset
+  relation: intersects
   resolution: process
   resolution_note: "Enterprise user provisioning, unique ID governance, and account lifecycle management live in corporate IdP/IAM or optional Keycloak; OpenShift federates via OAuth/OIDC."
 - key: "8.3"
   title: Strong user and administrator authentication
   hub: identity-and-access-control
-  relation: subset
+  relation: intersects
   resolution: process
   resolution_note: "Enterprise password complexity, rotation, and account lockout policies live in corporate IdP/IAM or optional Keycloak; OpenShift federates interactive logins via OAuth/OIDC."
 - key: "8.4"
   title: Multi-factor authentication for CDE and admin access
   hub: identity-and-access-control
-  relation: subset
+  relation: intersects
   resolution: process
   resolution_note: "Multi-factor authentication enforcement for CDE and administrative logins lives in corporate IdP/IAM or optional Keycloak; OpenShift federates authentication via OAuth/OIDC."
 - key: "8.6"
   title: Non-human service account credential hygiene and rotation
   hub: identity-and-access-control
-  relation: subset
+  relation: intersects
   resolution: via-product
   resolution_note: "All of Req. 8.6 became mandatory March 31, 2025: 8.6.1 exceptional, approved, attributed interactive use of system accounts; 8.6.2 prohibiting hard-coded passwords/passphrases for application/system accounts that can be used for interactive login in scripts, config files, or bespoke/custom source code; and 8.6.3 Targeted Risk Analysis-governed periodic rotation and complexity of application/system passwords. OpenShift projected ServiceAccount JWTs, External Secrets Operator, and Zero Trust Workload Identity Manager (ZTWIM) assist with Kubernetes/vault credentials, while custom app DB/API secrets and TRA schedules remain customer AppSec/PAM processes."
 - key: "10.2"
   title: Security and API audit log generation
   hub: audit-and-logging
-  relation: subset
+  relation: intersects
   resolution: via-product
   resolution_note: "Automated Compliance Operator rules verify Kubernetes API audit logging on OpenShift only; Kubernetes API audit logs do NOT record individual user access to Cardholder Data (CHD) inside applications or databases (Req. 10.2.1.1), and IdP, non-OpenShift CDE server, database, and network audit logging remain customer-owned."
 - key: "10.3"
   title: Audit log tamper protection and restricted log access
   hub: audit-and-logging
-  relation: subset
+  relation: intersects
   resolution: process
   resolution_note: "Local OpenShift node audit logs (/var/log/kube-apiserver/, /var/log/audit/) are NOT tamper-proof because cluster-admins or a compromised node can alter/delete local logs or modify ClusterLogForwarder; Req. 10.3.1-10.3.4 require immediate off-cluster forwarding via OpenShift Logging to an external WORM/immutable SIEM with separation of duties (cluster-admins cannot modify SIEM logs), strict RBAC protecting log-collector pods/configs, and FIM on log files."
 - key: "10.4"
   title: Automated daily review of security and audit logs
   hub: audit-and-logging
-  relation: subset
+  relation: intersects
   resolution: process
   resolution_note: OpenShift forwards logs via OpenShift Logging, while daily automated correlation and analyst review run in your enterprise SIEM/SOC.
 - key: "10.5"
   title: Audit log archival and 12-month retention
   hub: audit-and-logging
-  relation: subset
+  relation: intersects
   resolution: process
   resolution_note: Long-term 12-month tamper-evident retention lives in your external SIEM/WORM archive fed by OpenShift Logging.
 - key: "10.6"
-  title: Synchronized cluster clock sources across nodes
+  title: Consistent time synchronization across critical systems
   hub: audit-and-logging
-  relation: subset
+  relation: intersects
   resolution: process
   resolution_note: "Req. 10.6.1-10.6.3 require syncing all critical clocks from designated internal authoritative enterprise NTP/PTP time servers (not random public internet NTP pools from CDE nodes), protecting time configurations from tampering, and logging changes; OpenShift Red Hat Enterprise Linux CoreOS (RHCOS) chronyd via MachineConfig is a client consumer only and does not operate authoritative time servers or sync non-OpenShift CDE systems."
 - key: "10.7"
@@ -142,7 +142,7 @@
   hub: vulnerability-management
   relation: intersects
   resolution: process
-  resolution_note: "Quarterly external vulnerability scans must be performed by a PCI SSC Approved Scanning Vendor (ASV); optional Red Hat Advanced Cluster Security (RHACS) and Quay cover internal container and node CVE scanning only."
+  resolution_note: "Quarterly external vulnerability scans must be performed by a PCI SSC Approved Scanning Vendor (ASV); optional Red Hat Advanced Cluster Security (RHACS) covers internal container images, Red Hat Enterprise Linux CoreOS (RHCOS) nodes, and OpenShift Virtualization VMs (via an in-guest VM agent), and optional Quay covers registry container-image CVE scanning only."
 - key: "11.4"
   title: Periodic external and internal penetration testing
   hub: platform-compliance
@@ -160,7 +160,7 @@
   hub: runtime-threat-detection
   relation: intersects
   resolution: process
-  resolution_note: "Mandatory from March 31, 2025 (Req. 11.6.1): monitoring browser-loaded payment-page HTTP headers and client-side scripts at least weekly is an application and client-side security control owned by external WAF/browser-integrity tooling outside OpenShift."
+  resolution_note: "Mandatory from March 31, 2025 (Req. 11.6.1): monitoring browser-loaded payment-page HTTP headers and client-side scripts at least once every seven days (weekly) or periodically as defined by a Targeted Risk Analysis (Req. 12.3.1) is an application and client-side security control owned by external WAF/browser-integrity tooling outside OpenShift."
 - key: "12.1"
   title: Organizational information security policy governance
   hub: platform-compliance

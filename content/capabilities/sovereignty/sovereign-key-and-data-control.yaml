@@ -28,9 +28,11 @@ hubs:
   - hub: digital-sovereignty
     coverage: partial
     coverage_note: >-
-      Covered: opt-in disk and etcd encryption and hardware-attested Confidential Containers with Trustee
-      (verify target CPU TEE support matrix; host Trustee inside a separate customer-controlled trusted zone in
-      production) so infrastructure providers cannot read sensitive data. Still needed: external vault secret
+      Covered: opt-in node disk and etcd encryption alongside hardware-attested Confidential Containers with
+      Trustee (verify target CPU TEE support matrix; host Trustee inside a separate customer-controlled trusted
+      zone in production) to help protect in-use memory of confidential workloads from host/cloud admin inspection
+      (unencrypted metadata, network traffic patterns, and non-confidential storage/databases remain outside TEE
+      memory protection). Still needed: external vault secret
       sync/CSI mounting, customer-owned physical HSM/HYOK hardware, air-gapped operations, in-jurisdiction
       logging/backups, and legal sovereignty governance.
   - hub: secrets-and-cryptography
@@ -44,11 +46,12 @@ gaps:
   - confidential-tee-hardware-limits
 outcomes:
   risk: >-
-    Even if a hosting provider is compromised or legally compelled, they do not hold the keys or plaintext
-    memory to read your sensitive data.
+    Helps protect sensitive Confidential Containers workloads in use from host/cloud admin memory inspection
+    while keeping customer-owned root keys under your jurisdiction (non-confidential storage, databases, and
+    metadata require separate encryption and governance).
   metric: >-
-    100% of regulated encryption keys generated and held under customer jurisdiction with attested key
-    release.
+    Share of regulated encryption keys generated and held under customer jurisdiction, with hardware TEE attested key
+    release scoped to eligible Confidential Containers workloads.
   effort: >-
     Requires HSM/KMS integration planning and scoping Confidential Containers to the highest-sensitivity
     workloads.

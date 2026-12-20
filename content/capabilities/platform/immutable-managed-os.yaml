@@ -16,7 +16,7 @@ hubs:
       Still needed: workload privilege/admission guardrails (SCCs, CEL, seccomp), host file integrity monitoring,
       and infrastructure/hypervisor hardening.
 outcomes:
-  risk: Prevents host configuration drift and persistent unauthorized tampering on cluster nodes.
+  risk: Minimizes host OS configuration drift and unauthorized core OS package tampering on cluster nodes (pair with opt-in File Integrity Operator for writable /etc and /var monitoring).
   metric: Zero manual SSH host configuration drift across cluster nodes.
   effort: Managed declaratively by the Machine Config Operator.
   money: Eliminates manual OS patching and host hardening scripts.

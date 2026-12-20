@@ -1,5 +1,6 @@
 import {
   Alert,
+  Button,
   Card,
   CardBody,
   CardFooter,
@@ -22,9 +23,16 @@ import {
 import { ExternalLinkAltIcon } from '@patternfly/react-icons';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
+import { AggregateMaturityLabels, summarizeFeaturesNonGa } from '../components/MaturityLabel';
+import { PageErrorState } from '../components/PageErrorState';
 import { useApp } from '../lib/context';
 import { loadPortfolio } from '../lib/data';
-import { formatVersionLabel, shouldShowShort } from '../lib/resolution';
+import {
+  computeExcludedProductSet,
+  formatVersionLabel,
+  shouldShowShort,
+  type StackProductMeta,
+} from '../lib/resolution';
 import { strings } from '../strings';
 import type { BuiltPortfolio } from '../types/generated';
 
@@ -38,7 +46,7 @@ const TIER_COLOR: Record<(typeof TIER_ORDER)[number], LabelProps['color']> = {
 };
 
 export function PortfolioPage() {
-  const { buildHref } = useApp();
+  const { buildHref, filters, setStackAll } = useApp();
   const [data, setData] = useState<BuiltPortfolio | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -65,10 +73,28 @@ export function PortfolioPage() {
     };
   }, []);
 
+  const stackAllowedProducts = useMemo(() => {
+    const products = data?.products ?? [];
+    const stackMeta: StackProductMeta[] = products.map((p) => ({
+      id: p.id,
+      short: p.short,
+      name: p.name,
+      tier: p.tier,
+      docs: p.docs,
+    }));
+    const excluded = computeExcludedProductSet(stackMeta, filters.stackMode, filters.excludedProducts);
+    if (excluded.size === 0) return products;
+    return products.filter((p) => !excluded.has(p.id));
+  }, [data, filters.stackMode, filters.excludedProducts]);
+
+  const hiddenByStackCount = (data?.products.length ?? 0) - stackAllowedProducts.length;
+  const effectiveSelectedTier =
+    selectedTier && stackAllowedProducts.some((p) => p.tier === selectedTier) ? selectedTier : '';
+
   const filteredProducts = useMemo(() => {
     const q = filterText.trim().toLowerCase();
-    return (data?.products ?? []).filter((p) => {
-      if (selectedTier && p.tier !== selectedTier) return false;
+    return stackAllowedProducts.filter((p) => {
+      if (effectiveSelectedTier && p.tier !== effectiveSelectedTier) return false;
       if (!q) return true;
       return (
         p.name.toLowerCase().includes(q) ||
@@ -78,7 +104,7 @@ export function PortfolioPage() {
         (p.features ?? []).some((f) => f.name.toLowerCase().includes(q) || f.summary.toLowerCase().includes(q))
       );
     });
-  }, [data, filterText, selectedTier]);
+  }, [stackAllowedProducts, filterText, effectiveSelectedTier]);
 
   if (loading) {
     return (
@@ -88,13 +114,7 @@ export function PortfolioPage() {
     );
   }
   if (error || !data) {
-    return (
-      <PageSection>
-        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-          {error ?? strings.notFound}
-        </Alert>
-      </PageSection>
-    );
+    return <PageErrorState message={error} />;
   }
 
   return (
@@ -128,19 +148,19 @@ export function PortfolioPage() {
                 <FlexItem>
                   <LabelGroup numLabels={10}>
                     <Label
-                      color={!selectedTier ? 'blue' : 'grey'}
+                      color={!effectiveSelectedTier ? 'blue' : 'grey'}
                       onClick={() => setSelectedTier('')}
                     >
-                      {strings.portfolioPage.allTiers} ({data.products.length})
+                      {strings.portfolioPage.allTiers} ({stackAllowedProducts.length})
                     </Label>
                     {TIER_ORDER.map((tier) => {
-                      const cnt = data.products.filter((p) => p.tier === tier).length;
+                      const cnt = stackAllowedProducts.filter((p) => p.tier === tier).length;
                       if (cnt === 0) return null;
                       return (
                         <Label
                           key={tier}
-                          color={selectedTier === tier ? TIER_COLOR[tier] : 'grey'}
-                          onClick={() => setSelectedTier(selectedTier === tier ? '' : tier)}
+                          color={effectiveSelectedTier === tier ? TIER_COLOR[tier] : 'grey'}
+                          onClick={() => setSelectedTier(effectiveSelectedTier === tier ? '' : tier)}
                         >
                           {strings.portfolioPage.tiers[tier]} ({cnt})
                         </Label>
@@ -157,9 +177,29 @@ export function PortfolioPage() {
       <PageSection className="spk-page-canvas">
         <div className="spk-container">
           <Stack hasGutter>
+            {hiddenByStackCount > 0 && (
+              <StackItem>
+                <Alert
+                  component="div"
+                  isInline
+                  variant="info"
+                  title={`${strings.trackPage.customerStack.showingPrefix} ${stackAllowedProducts.length} ${strings.trackPage.customerStack.ofLabel} ${data.products.length}`}
+                >
+                  <Button variant="link" isInline onClick={() => setStackAll()}>
+                    {strings.common.showAllProducts}
+                  </Button>
+                </Alert>
+              </StackItem>
+            )}
             {filteredProducts.length === 0 ? (
               <StackItem>
-                <Alert component="div" isInline variant="info" title={strings.common.noItems} />
+                <Alert component="div" isInline variant="info" title={strings.common.noItems}>
+                  {hiddenByStackCount > 0 && (
+                    <Button variant="link" isInline onClick={() => setStackAll()}>
+                      {strings.common.showAllProducts}
+                    </Button>
+                  )}
+                </Alert>
               </StackItem>
             ) : (
               TIER_ORDER.map((tier) => {
@@ -188,12 +228,17 @@ export function PortfolioPage() {
                             <GalleryItem key={p.id}>
                               <Card isFullHeight>
                                 <CardTitle>
-                                  <Link to={buildHref(`/product/${p.id}`)}>{p.name}</Link>
-                                  {shouldShowShort(p.name, p.short) && (
-                                    <span style={{ marginInlineStart: '6px', fontSize: 'var(--pf-t--global--font--size--sm)', fontWeight: 'normal', color: 'var(--pf-t--global--text--color--subtle)' }}>
-                                      ({p.short})
-                                    </span>
-                                  )}
+                                  <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsXs' }} flexWrap={{ default: 'wrap' }}>
+                                    <FlexItem>
+                                      <Link to={buildHref(`/product/${p.id}`)}>{p.name}</Link>
+                                      {shouldShowShort(p.name, p.short) && (
+                                        <span style={{ marginInlineStart: '6px', fontSize: 'var(--pf-t--global--font--size--sm)', fontWeight: 'normal', color: 'var(--pf-t--global--text--color--subtle)' }}>
+                                          ({p.short})
+                                        </span>
+                                      )}
+                                    </FlexItem>
+                                    <AggregateMaturityLabels notes={summarizeFeaturesNonGa(p.features)} asFlexItems />
+                                  </Flex>
                                 </CardTitle>
                                 <CardBody>
                                   <Stack hasGutter>

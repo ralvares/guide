@@ -10,6 +10,8 @@ topics:
 tracks:
   - software-supply-chain
   - vulnerability-management
+products:
+  - hardened-images
 audiences:
   - devsecops-engineer
   - platform-engineer

@@ -5,7 +5,7 @@ answer: >-
   OCI registry, lets you disable external telemetry completely (by removing `cloud.openshift.com` from the pull
   secret and blocking outbound egress), and runs included OpenShift Logging and local API audit trails fully
   offline once installed from your mirrored catalog (no extra SKU). Optional self-hosted add-ons — such as
-  private Red Hat Quay, Red Hat Advanced Cluster Security (RHACS) in offline mode using signed vulnerability bundles, private Red Hat Trusted Artifact Signer (RHTAS), Red Hat build of
+  private Red Hat Quay, Red Hat Advanced Cluster Security (RHACS) in offline mode using offline Scanner vulnerability definition bundles, private Red Hat Trusted Artifact Signer (RHTAS), Red Hat build of
   Keycloak — run inside the same disconnected enclave backed by your team's repeatable offline bundle-refresh
   process. For offline benchmark scanning, in-enclave fleet governance, or declarative GitOps disaster recovery,
   see the Compliance & Audit, Multi-cluster Governance, and Resilience & Recovery tracks.
@@ -28,8 +28,8 @@ difficulty: intermediate
 audiences:
   platform-engineer: >-
     Use oc-mirror v2 to mirror release images and OLM catalogs into your private OCI registry (such as
-    optional Quay), disable Telemetry/Insights, schedule repeatable offline bundle refreshes, and import signed
-    offline scanner bundles if running optional Red Hat Advanced Cluster Security (RHACS) Central.
+    optional Quay), disable Telemetry/Insights, schedule repeatable offline bundle refreshes, and import offline
+    Scanner vulnerability definition bundles if running optional Red Hat Advanced Cluster Security (RHACS) Central.
 owner: ralvares
 status: reviewed
 reviewed: '2026-12-18'

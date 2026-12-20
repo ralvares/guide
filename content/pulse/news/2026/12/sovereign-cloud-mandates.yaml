@@ -12,8 +12,7 @@ segments:
   - telco
   - energy-and-utilities
 what_happened: >-
-  European procurement and regulatory frameworks (the non-binding European Commission Cloud Sovereignty Framework / SEAL and binding DORA rules) alongside GCC regulators (UAE National Cloud Security
-  Policy v2.0, CBUAE Sovereign Financial Cloud, Saudi SAMA/CST, Qatar NCSA) have tightened sovereignty criteria
+  European procurement and regulatory frameworks (the non-binding European Commission Cloud Sovereignty Framework / SEAL and binding DORA rules) alongside GCC national cloud-sovereignty and financial-sector mandates (verify applicable UAE, Saudi, and Qatar regulator publications directly) have tightened sovereignty criteria
   beyond simple in-country server hosting to demand verifiable legal, cryptographic and operational autonomy.
 why_customers_care: >-
   Customers who assumed a local hyperscaler region made them compliant are now being asked by auditors to
@@ -23,9 +22,10 @@ they_will_ask:
   - ask: "Our hyperscaler has a local region in our country - why is that not enough?"
     answer: >-
       A local region only addresses where disks physically sit. Under frameworks such as the non-binding EU Cloud
-      Sovereignty Framework (SEAL), binding DORA rules, UAE National Cloud Security Policy v2.0, and Saudi SAMA/CST
-      mandates, assessors also scrutinize extraterritorial legal access, who controls encryption keys (HYOK), whether
-      SaaS control planes or logs cross borders, and whether you have a tested exit path without rewriting apps.
+      Sovereignty Framework (SEAL), binding DORA rules, and applicable national GCC sovereign cloud mandates (verify
+      current UAE, Saudi, and Qatar regulator publications directly), assessors also scrutinize extraterritorial
+      legal access, who controls encryption keys (HYOK), whether SaaS control planes or logs cross borders, and
+      whether you have a tested exit path without rewriting apps.
   - ask: "How do we prevent logs, SSO or vulnerability feeds from leaking outside our borders?"
     answer: >-
       Built-in OpenShift lets you disable external Telemetry/Insights (by removing cloud.openshift.com from the pull
@@ -33,7 +33,7 @@ they_will_ask:
       ClusterLogForwarder. For identity and security tooling, deploy self-hosted optional add-ons inside your
       sovereign enclave - such as Red Hat build of Keycloak or an in-country OIDC IdP, private Red Hat Quay, and
       optional Red Hat Advanced Cluster Security (RHACS) configured in install-time offline mode
-      (spec.egress.connectivityPolicy: Offline) with signed offline vulnerability bundles.
+      (spec.egress.connectivityPolicy: Offline) with offline Scanner vulnerability definition bundles.
   - ask: "Can we run OpenShift and AI models completely offline or move them out of a cloud if required?"
     answer: >-
       Yes. Built-in OpenShift supports fully disconnected installs and upgrades via oc-mirror v2 into any private OCI

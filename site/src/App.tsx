@@ -1,5 +1,4 @@
 import {
-  Alert,
   Button,
   EmptyState,
   EmptyStateActions,
@@ -24,6 +23,7 @@ import {
 } from '@patternfly/react-core';
 import { useState } from 'react';
 import { Link, Route, Routes, useLocation, useNavigate } from 'react-router';
+import { PageErrorState } from './components/PageErrorState';
 import { AppProvider, useApp } from './lib/context';
 import {
   ControlDetailPage,
@@ -101,7 +101,7 @@ function AppMasthead() {
     <Masthead className="spk-masthead">
       <MastheadMain>
         <MastheadBrand>
-          <MastheadLogo component="a" href={`#${buildHref('/')}`} className="spk-masthead-brand">
+          <MastheadLogo component={(props) => <Link {...props} to={buildHref('/')} />} className="spk-masthead-brand">
             <img src={redHatLogoSrc} alt="Red Hat" className="spk-masthead-logo" />
             <span className="spk-masthead-divider" aria-hidden="true" />
             <span className="spk-masthead-title">{strings.appName}</span>
@@ -118,10 +118,9 @@ function AppMasthead() {
                     <NavItem
                       key={item.path}
                       itemId={item.path}
-                      to={`#${buildHref(item.path)}`}
                       isActive={isNavItemActive(item.path, pathname)}
                     >
-                      {item.label}
+                      <Link to={buildHref(item.path)}>{item.label}</Link>
                     </NavItem>
                   ))}
                 </NavList>
@@ -205,11 +204,7 @@ function AppShell() {
           </EmptyState>
         </PageSection>
       ) : error ? (
-        <PageSection>
-          <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-            {error}
-          </Alert>
-        </PageSection>
+        <PageErrorState message={error} />
       ) : (
         <Routes>
           <Route path="/" element={<TodayPage />} />

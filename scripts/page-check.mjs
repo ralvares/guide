@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import AxeBuilder from '@axe-core/playwright';
 import JSZip from 'jszip';
 import { chromium } from 'playwright';
@@ -70,7 +70,7 @@ async function visitAndAssert(page, url, expectedSubstring, { checkA11y = false 
           expectedSubstring,
           { timeout: 10000 },
         );
-      } catch (err) {
+      } catch {
         throw new Error(`Timed out waiting for "${expectedSubstring}" on ${url}`);
       }
     }
@@ -238,7 +238,10 @@ async function runPageChecks() {
 
     // 5. Offline portable zip test (unzip to temp folder and open directly via file://)
     const zipPath = path.join(DIST_DIR, 'offline', 'security-kit-offline.zip');
-    if (fs.existsSync(zipPath)) {
+    if (!fs.existsSync(zipPath)) {
+      throw new Error(`Missing offline portable zip at ${zipPath} — run "npm run build:offline" after "vite build site".`);
+    }
+    {
       const tmpUnzip = fs.mkdtempSync(path.join(os.tmpdir(), 'spk-offline-test-'));
       try {
         const zip = await JSZip.loadAsync(fs.readFileSync(zipPath));
@@ -248,7 +251,7 @@ async function runPageChecks() {
           fs.mkdirSync(path.dirname(outFile), { recursive: true });
           fs.writeFileSync(outFile, await entry.async('nodebuffer'));
         }
-        const fileUrl = `file://${path.join(tmpUnzip, 'index.html')}`;
+        const fileUrl = pathToFileURL(path.join(tmpUnzip, 'index.html')).href;
         const offlinePage = await context.newPage();
         await offlinePage.setViewportSize({ width: 1280, height: 900 });
         await visitAndAssert(offlinePage, `${fileUrl}#/`, 'Today');

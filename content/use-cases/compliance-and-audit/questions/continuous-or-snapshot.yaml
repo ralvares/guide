@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: Is compliance a one-time snapshot or continuous across workloads and clusters?
 answer: >-
-  Continuous checking starts inside OpenShift itself: once installed and scheduled, the included Compliance
-  Operator (no extra SKU) runs continuous platform scans automatically and operates independently alongside
-  existing third-party vulnerability or CSPM scanners without replacing them. Optional add-ons extend continuous
+  Recurring compliance checking starts inside OpenShift itself: once installed and scheduled via ScanSettingBindings,
+  the opt-in included Compliance Operator (no extra SKU) runs scheduled platform and node benchmark scans automatically
+  and operates independently alongside existing third-party vulnerability or CSPM scanners without replacing them. Optional add-ons extend continuous
   checks further -- Red Hat Advanced Cluster Security (RHACS) watches container posture and CVEs continuously, and Red Hat Advanced Cluster Management (RHACM) monitors policy drift across
   your entire cluster fleet.
 capabilities:

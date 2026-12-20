@@ -6,7 +6,9 @@ aliases:
   - Data in Use
 category: fundamentals
 definition: >-
-  Data moves through three states: At Rest (saved on disks/databases — protected by disk & etcd encryption),
+  Data moves through three states: At Rest (saved on disks, persistent volumes, or databases — protected by
+  storage/database encryption, while opt-in Kubernetes etcd encryption covers cluster Secrets, ConfigMaps,
+  Routes, and OAuth tokens only),
   In Transit (moving across networks — protected by TLS/mTLS/IPsec), and In Use (actively inside CPU/GPU RAM —
   protected by Confidential Computing).
 analogy: >-

@@ -14,7 +14,7 @@ hubs:
       HSM/vault key custody, and application/endpoint cryptographic governance.
 outcomes:
   risk: Eliminates weak ciphers and deprecated TLS 1.0/1.1 protocols across platform endpoints.
-  metric: 100% of control-plane and ingress endpoints enforcing Intermediate or Modern TLS.
+  metric: Share of control-plane and ingress endpoints enforcing Intermediate or Modern TLS.
   effort: Declarative TLS security profiles applied across OpenShift control-plane API, ingress router, and node endpoints.
   money: Simplifies regulatory cryptography audits.
 labs:

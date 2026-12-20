@@ -2,7 +2,7 @@
 name: Network flow map
 concept: >-
   Visualize observed service-to-service communication against allowed policies
-  and inspect eBPF packet flows and policy drops in real time.
+  and inspect opt-in eBPF pod network flows and kernel packet drops in real time.
 features:
   - netobserv/ebpf-flow-and-drops
   - rhacs/network-graph
@@ -36,7 +36,7 @@ solution_layers:
   platform: >-
     Opt-in included Network Observability Operator (NetObserv, once installed and configured with FlowCollector
     and PacketDrop) captures real-time eBPF network flows and packet drops across pods, VMs, and nodes without
-    modifying application code (see verified feature scope below for policy-event tracking maturity).
+    modifying application code (see verified feature scope in the Portfolio for policy-event tracking maturity).
   products: >-
     Red Hat Advanced Cluster Security (RHACS) Network Graph maps observed service-to-service communication against allowed NetworkPolicies to
     surface anomalous connections across clusters.

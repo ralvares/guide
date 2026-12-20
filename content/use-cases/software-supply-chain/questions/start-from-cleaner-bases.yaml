@@ -12,7 +12,7 @@ why_they_ask: >-
 say_it_like_this: >-
   Cleaner building blocks mean fewer security alerts from day one. Start with free minimal Red Hat
   base images to cut unneeded packages, and step up to hardened images where you need the leanest
-  supported footprint.
+  footprint (confirming catalog and commercial support scope with Red Hat).
 variants:
   - hardened minimal base containers
 difficulty: basic

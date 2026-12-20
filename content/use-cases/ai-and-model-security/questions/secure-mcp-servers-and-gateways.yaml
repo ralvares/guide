@@ -10,7 +10,7 @@ answer: >-
   NetworkPolicies so neighboring pods cannot hijack unauthenticated MCP ports. Optionally place Red Hat
   Connectivity Link (Kuadrant) MCP Gateway in front for OIDC and OAuth 2.0 authentication, per-tool
   authorization, NeMo Guardrails inspection/blocking/masking of MCP tool calls, audit trails, and rate limiting
-  (check the linked feature card below for current gateway, egress, and OpenShift AI integration maturity).
+  (check the feature card in the Portfolio for current gateway, egress, and OpenShift AI integration maturity).
 capabilities:
   - mcp-gateway-security
 intent: how-it-works

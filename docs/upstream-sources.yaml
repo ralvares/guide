@@ -370,7 +370,7 @@ portfolio:
     notes: IDE/CI dependency vulnerability analysis backed by Red Hat Trusted Profile Analyzer (Exhort/Trustify).
 
   - id: rhads-ssc
-    name: Red Hat Advanced Developer Suite — Software Supply Chain (Konflux)
+    name: Red Hat Advanced Developer Suite — Software Supply Chain
     guides:
       - guide: release-notes
         version: "1.9"
@@ -570,9 +570,14 @@ compliance:
   - id: sa-nca-ecc
     name: Saudi NCA Essential Cybersecurity Controls (ECC)
     guides:
+      - guide: ecc-2-2024-en
+        version: "2-2024"
+        title: "Saudi NCA Essential Cybersecurity Controls (ECC-2:2024 — English)"
+        format: pdf
+        url: https://cdn.nca.gov.sa/api/files/public/upload/86e09090-44e4-481f-bc28-355673607654_ECC--2024-EN.pdf
       - guide: ecc-en
         version: "1-2018"
-        title: "Saudi NCA Essential Cybersecurity Controls (ECC-1:2018 cached PDF; ECC-2:2024 CDN intermittently rate-limits automated CLI fetches — drop ECC-2:2024 PDF into sources/pdfs/ to upgrade)"
+        title: "Saudi NCA Essential Cybersecurity Controls (ECC-1:2018 — English archive)"
         format: pdf
         url: https://nca.gov.sa/ecc-en.pdf
 
@@ -667,6 +672,16 @@ compliance:
         title: "Regulation (EU) 2022/2554 (DORA) — Official Journal of the European Union"
         format: pdf
         url: https://publications.europa.eu/resource/cellar/0caf473a-85bd-11ed-9887-01aa75ed71a1.0006.01/DOC_1
+      - guide: rts-2025-301-incident-reporting
+        version: "2025-301"
+        title: "Commission Delegated Regulation (EU) 2025/301 (DORA RTS on Incident Reporting Content & Time Limits)"
+        format: pdf
+        url: https://publications.europa.eu/resource/cellar/36795cde-ef2b-11ef-981b-01aa75ed71a1.0006.01/DOC_1
+      - guide: rts-2024-1772-incident-classification
+        version: "2024-1772"
+        title: "Commission Delegated Regulation (EU) 2024/1772 (DORA RTS on Incident Classification)"
+        format: pdf
+        url: https://publications.europa.eu/resource/cellar/fa35ec94-328d-11ef-a61b-01aa75ed71a1.0006.01/DOC_1
 
   - id: eu-nis2
     name: EU NIS2 Directive
@@ -694,6 +709,11 @@ compliance:
         title: "Regulation (EU) 2024/1689 (EU AI Act) — Official Journal of the European Union"
         format: pdf
         url: https://publications.europa.eu/resource/cellar/dc8116a1-3fe6-11ef-865a-01aa75ed71a1.0006.01/DOC_1
+      - guide: regulation-2026-1744-digital-omnibus
+        version: "2026-1744"
+        title: "Regulation (EU) 2026/1744 (Digital Omnibus on AI amending Regulation (EU) 2024/1689)"
+        format: pdf
+        url: https://publications.europa.eu/resource/cellar/b459c07f-86fb-11f1-bf5e-01aa75ed71a1.0006.01/DOC_1
 
   - id: eu-gdpr
     name: EU General Data Protection Regulation (GDPR)
@@ -721,8 +741,17 @@ compliance:
 
   - id: disa-stig-ocp
     name: DISA STIG for Red Hat OpenShift Container Platform
-    access: restricted
-    reason: Published via DoD Cyber Exchange as STIG ZIP/XCCDF bundle rather than an open standalone PDF; technical rules are verified via Compliance Operator ocp4-stig profiles in imported/compliance-operator/rules.yaml. Drop official PDF into sources/pdfs/ if desired.
+    guides:
+      - guide: stig-v2r6-xccdf
+        version: "v2r6"
+        title: "DISA Red Hat OpenShift Container Platform 4.x STIG V2R6 (Official DoD XCCDF)"
+        format: stig_zip
+        url: https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RH_OpenShift_Container_Platform_4-x_V2R6_STIG.zip
+      - guide: stig-v2r7-xccdf
+        version: "v2r7"
+        title: "DISA Red Hat OpenShift Container Platform 4.x STIG V2R7 (Official DoD XCCDF)"
+        format: stig_zip
+        url: https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RH_OpenShift_Container_Platform_4-x_V2R7_STIG.zip
 
   - id: regional-portal-standards
     name: UAE IA v2/v2.1 (CSC), Qatar NIAS v2.1 (NCSA), SAMA CSF (SAMA Rulebook)

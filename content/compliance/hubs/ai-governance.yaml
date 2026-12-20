@@ -4,8 +4,8 @@ summary: Verify AI model supply-chain lineage, protect sensitive prompts and wei
   least-privilege access for RAG/agents and apply runtime safety guardrails.
 customer_responsibility: EU AI Act risk classification and legal sign-off, training-data copyright/bias
   governance, training and RAG PII scrubbing, third-party model licensing due diligence, human-in-the-loop
-  approvals for agent actions, continuous AI red-teaming, production-readiness checks for Dev/Tech Preview
-  components, and TEE-capable hardware.
+  approvals for agent actions, continuous AI red-teaming, production-readiness and verified feature-maturity
+  checks for non-GA components, and TEE-capable hardware.
 nist_pivot:
   - SR-3
   - SI-7

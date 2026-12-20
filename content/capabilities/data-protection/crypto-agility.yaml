@@ -49,4 +49,4 @@ solution_layers:
   products: >-
     Optional Red Hat Certificate System (RHCS) provides HSM-backed enterprise PKI for sovereign internal CA
     hierarchies with ML-DSA (FIPS 204) certificate signing and ML-KEM (FIPS 203) KRA key archival (see verified
-    feature scope below for supported RHEL and HSM firmware requirements).
+    feature scope in the Portfolio for supported RHEL and HSM firmware requirements).

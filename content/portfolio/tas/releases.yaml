@@ -5,13 +5,14 @@ releases:
   - version: "1.5"
     status: current
     released: "2026"
-    headline: "New visual Red Hat Trusted Artifact Signer (RHTAS) Console (GA), Fulcio external KMS key delegation (GA), Go-based tufcli, model-transparency-go (GA), and opt-in Cosign v3 bundle verification."
+    headline: "New visual Red Hat Trusted Artifact Signer (RHTAS) Console (GA), Fulcio external KMS key delegation (GA), Go-based tufcli, model-transparency-go (OMS v1.0), and opt-in Cosign v3 bundle verification."
     summary: >
       Red Hat Trusted Artifact Signer (RHTAS) 1.5 strengthens enterprise cryptographic signing and
       FIPS 140 posture on OpenShift: a visual RHTAS Console replaces the removed Rekor Search UI,
       Fulcio adds GA external KMS key delegation (AWS KMS, Google Cloud KMS, Azure Key Vault,
       HashiCorp Vault, OpenBao; file-based remains default), native Go tufcli replaces tuftool,
-      model-transparency-go (GA) signs ML models per Open Model Signing v1.0, and the policy
+      model-transparency-go signs ML models per Open Model Signing v1.0 (CLI AI/ML model signing is
+      marked Technology Preview in the Secure guide), and the policy
       controller adds opt-in Cosign v3 bundle verification via the OCI 1.1 Referrers API.
     highlights:
       - title: "Red Hat Trusted Artifact Signer Console (GA) & External KMS Key Delegation for Fulcio"
@@ -26,7 +27,7 @@ releases:
           Auditors and platform leads can inspect signing health visually while regulated teams keep
           Fulcio CA private signing keys inside enterprise KMS vaults instead of local key files.
         source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/whats_new-release_notes_for_red_hat_trusted_artifact_signer
-      - title: "tufcli Replaces tuftool & model-transparency-go Reaches GA (OMS v1.0)"
+      - title: "tufcli Replaces tuftool & model-transparency-go Adds OMS v1.0 Model Signing"
         kind: security
         what_changed: >
           Migrates TUF (The Update Framework) root and repository management to native Go-based
@@ -37,7 +38,8 @@ releases:
           rh-model-signing is marked Technology Preview in the RHTAS 1.5 Secure guide).
         why_it_matters: >
           Hardens TUF root key management for strict financial and government key policies and gives
-          AI platform teams a GA, standards-based signer for machine learning models.
+          AI platform teams a standards-based OMS v1.0 signer for machine learning models (verify
+          Technology Preview support scope for CLI model signing before production SLAs).
         source: https://docs.redhat.com/en/documentation/red_hat_trusted_artifact_signer/1.5/whats_new-release_notes_for_red_hat_trusted_artifact_signer
       - title: "Opt-In Cosign v3 Bundle Verification in Policy Controllers"
         kind: enhanced

@@ -2,21 +2,27 @@
 text: How does this map to EU Cloud Sovereignty (SEAL), UAE National Cloud Security Policy, Saudi SAMA/CST and Qatar NIA?
 answer: >-
   Distinguish the mandate types first: EU SEAL is a non-binding European Commission Cloud Sovereignty
-  procurement assurance framework (scoring operational, legal, and technical independence), whereas GCC rules
-  -- including UAE National Cloud Security Policy v2.0, Saudi SAMA, CST, and SDAIA, and Qatar NIA -- are binding
-  national regulations enforcing strict data-classification tiers, local residency, and key custody. Across both,
+  procurement assurance framework (scoring operational, legal, and technical independence), whereas national GCC
+  sovereign cloud and sector frameworks (such as UAE, Saudi, and Qatar national rules — verify exact applicable
+  versions, data-classification tiers, and local residency rules directly against the customer's regulator
+  publications) carry local regulatory obligations. Across both,
   OpenShift maps concrete built-in and opt-in included technical controls (no extra SKU): built-in air-gapped
-  `oc-mirror` v2 for disconnected updates, explicit telemetry opt-out, strict egress controls, built-in API audit
-  logs, built-in cluster monitoring for in-country observability, and customer-owned HYOK/HSM integration; plus
-  opt-in included operators (once installed and configured) including OpenShift Logging for in-country SIEM
-  forwarding, OpenShift Sandboxed Containers (Confidential Containers) paired with customer-hosted Red Hat build
-  of Trustee for hardware-attested key and in-memory protection (verify target CPU TEE support matrix), and
-  OpenShift GitOps and OpenShift API for Data Protection (OADP) for repeatable cloud-exit portability --
-  alongside optional self-hosted add-ons where needed. Legal data classification, national hosting contracts,
+  `oc-mirror` v2 for disconnected updates, explicit telemetry opt-out, opt-in egress controls, built-in API audit
+  logs, built-in cluster monitoring for in-country observability, and opt-in etcd encryption and install-time
+  node disk encryption (LUKS with TPM2 or external NBDE Tang; check the OpenShift etcd feature card in the
+  Portfolio for external KMS maturity); plus opt-in included operators (once installed and configured) including
+  External Secrets Operator or Secrets Store CSI Driver for customer-owned HSM-backed external vaults (HYOK),
+  OpenShift Logging for in-country SIEM forwarding, OpenShift Sandboxed Containers (Confidential Containers)
+  paired with customer-hosted Red Hat build of Trustee for hardware-attested key and in-memory protection
+  (verify target CPU TEE support matrix), and OpenShift GitOps and OpenShift API for Data Protection (OADP) for
+  repeatable cloud-exit portability -- alongside optional self-hosted add-ons where needed. Legal data classification, national hosting contracts,
   physical HSMs, external immutable SIEM/backup targets, and formal regulator sign-off remain with your
   organization and sovereign hosting partner.
 capabilities:
   - sovereign-governance-and-portability
+  - sovereign-key-and-data-control
+  - external-secret-sync
+  - mounted-secrets
   - disconnected-platform-mirroring
   - sovereign-telemetry-and-logging
   - confidential-containers
@@ -25,8 +31,9 @@ capabilities:
 intent: compliance
 why_they_ask: EMEA and GCC customers face overlapping sovereign cloud regulations and non-binding procurement frameworks (such as EU SEAL) with strict classification tiers.
 say_it_like_this: >-
-  Whether your auditor cites EU SEAL, UAE National Cloud Security Policy v2.0, SAMA/CST or Qatar NIA, the architecture
-  checklist is the same: classify data first, keep keys and telemetry local, and avoid proprietary lock-in.
+  Whether your auditor cites EU SEAL or national GCC sovereign cloud rules, the architecture
+  checklist is the same: verify your local regulator's classification rules first, keep keys and telemetry local,
+  and avoid proprietary lock-in.
 variants:
   - UAE sovereign cloud OpenShift
   - SAMA SDAIA CST Kubernetes sovereignty

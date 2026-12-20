@@ -5,7 +5,7 @@ answer: >-
   selected at cluster installation time on supported architectures (`x86_64`, `ppc64le`, and `s390x` only — not
   `aarch64`/ARM64), built-in OpenShift core components and supported Red Hat operators use RHEL/RHCOS
   cryptographic libraries submitted to NIST for FIPS validation (FIPS validated or Modules In Process — check the
-  linked feature card below for current TLS FIPS caveats). Verify the exact NIST CMVP certificate status for your target OpenShift/RHCOS stream and each
+  feature card in the Portfolio for current TLS FIPS caveats). Verify the exact NIST CMVP certificate status for your target OpenShift/RHCOS stream and each
   operator's FIPS support matrix, remember that FIPS mode requires `aescbc` when etcd encryption is enabled,
   ignores `X25519MLKEM768` hybrid PQC TLS, and does not automatically enable opt-in encryption features (such as
   etcd encryption, OVN-Kubernetes IPsec, or Service Mesh mTLS); custom applications and third-party operators
@@ -18,9 +18,10 @@ why_they_ask: >-
   140-validated cryptographic modules across production infrastructure. Architects ask early because FIPS mode
   must be enabled at cluster installation and cannot be toggled on later.
 say_it_like_this: >-
-  Enable FIPS mode at cluster install time to run OpenShift and supported operators on
-  government-validated cryptography -- just plan ahead, since it cannot be turned on later
-  and your own apps must use FIPS libraries too.
+  Enable FIPS mode at cluster install time to run OpenShift and supported operators on RHEL
+  cryptographic libraries submitted to NIST for FIPS validation (confirm current CMVP status and
+  TLS caveats) -- just plan ahead, since it cannot be turned on later and your own apps must use
+  FIPS-compliant libraries too.
 variants:
   - openshift fips 140 mode
   - fips validated crypto

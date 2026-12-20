@@ -56,7 +56,8 @@ segment_notes:
     Red Hat Trusted Artifact Signer (RHTAS), and open-source transparency.
   fsi: >-
     Connect Technological Sovereignty directly to DORA cloud-exit plans,
-    SAMA/CBUAE sovereign financial cloud rules and HYOK key custody.
+    national financial-sector sovereign cloud rules (verify applicable regional
+    regulator mandates directly), and HYOK key custody.
   telco: Highlight disconnected edge/5G core autonomy and zero dependency on
     external SaaS control planes.
   energy-and-utilities: >-
@@ -74,7 +75,7 @@ story:
     on foreign SaaS control planes, cloud-managed Key Management Service (KMS) keys and proprietary APIs
     they cannot exit.
   if_nothing_changes: >-
-    A regulatory audit (DORA, UAE National Cloud Security Policy, SAMA) or EU
+    A regulatory audit (such as DORA or national sovereign cloud mandates) or EU
     Cloud Sovereignty (SEAL) procurement assessment or geopolitical disruption
     exposes hidden cross-border log leaks, key-custody gaps and impossible cloud
     lock-in.

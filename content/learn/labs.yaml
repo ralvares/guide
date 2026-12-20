@@ -318,7 +318,7 @@
       command: oc get csv -A | grep -E "compliance|acs|advanced-cluster|file-integrity|cert-manager"
       expect: Lists active security operators and their versions.
     - title: Inspect Compliance Operator benchmark status
-      why: Platform/node compliance is checked continuously against CIS, NIST or PCI profiles once the opt-in Compliance Operator is installed.
+      why: Platform/node compliance is checked on schedule via ScanSettingBindings against CIS, NIST or PCI profiles once the opt-in Compliance Operator is installed.
       command: oc get compliancescan -n openshift-compliance || echo "Install the included Compliance Operator via OperatorHub first"
       expect: Shows `DONE` scans and compliance summary (or confirms Compliance Operator is not yet installed).
     - title: Review Red Hat Advanced Cluster Security (RHACS) workload risk ranking
@@ -668,7 +668,7 @@
     Scan container images in a CI pipeline, verify cryptographic artifact signatures before deployment, and see
     non-compliant builds fail early.
   analogy: >-
-    Checking food quality and sealing the jar with a tamper-proof stamp at the factory before it ever ships to
+    Checking food quality and sealing the jar with a tamper-evident stamp at the factory before it ever ships to
     stores.
   steps:
     - title: Scan image in CI with roxctl
@@ -1385,7 +1385,7 @@
       command: oc get policy,policyset -A || echo "Run on an RHACM hub cluster to inspect fleet-wide Policies"
       expect: Lists Red Hat Advanced Cluster Management (RHACM) Policies with Compliant or NonCompliant status per managed cluster.
     - title: Check managed cluster inventory and label selectors
-      why: Label-driven Placement rules attach security baselines automatically when a new regulated cluster joins the fleet.
+      why: Label-driven Placement bindings attach security baselines automatically when a new regulated cluster joins the fleet.
       command: oc get managedclusters --show-labels || echo "Run on an RHACM hub cluster to list ManagedClusters"
       expect: Displays managed clusters with environment and compliance labels driving automatic policy attachment.
 - key: vex-cve-impact-triage

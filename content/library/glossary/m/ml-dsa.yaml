@@ -2,6 +2,7 @@
 term: ML-DSA
 aliases:
   - Dilithium
+  - FIPS 204
 definition: The NIST-standardized post-quantum digital signature algorithm used to sign certificates and software artifacts.
 analogy: >-
   Like upgrading from an ink wax seal to a quantum-resistant notary stamp that future quantum computers still

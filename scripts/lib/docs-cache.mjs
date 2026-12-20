@@ -176,6 +176,12 @@ export function validateUpstreamManifest(manifest, portfolioProductIds = []) {
       if (!g.guide || !g.version || !g.url || !g.format) {
         errors.push(`Compliance "${entry.id}" guide missing required field (guide/version/url/format).`);
       }
+      if (g.format && !['pdf', 'cloudfront_html', 'stig_zip'].includes(g.format)) {
+        errors.push(`Compliance "${entry.id}" guide "${g.guide}" has unsupported format "${g.format}".`);
+      }
+      if (g.url && !/^https:\/\//.test(g.url)) {
+        errors.push(`Compliance "${entry.id}" guide "${g.guide}" URL must use https://.`);
+      }
     }
   }
 

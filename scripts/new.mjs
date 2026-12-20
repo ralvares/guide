@@ -123,27 +123,22 @@ async function handleDemoFromLab(labKey, owner) {
     throw new Error(`Lab "${labKey}" not found in content/learn/labs.yaml`);
   }
 
-  let steps = [
-    {
-      say: `Walk through ${lab.title}.`,
-      do: '# Add command or console path with →',
-      show: 'Observable output from the lab step.',
-      expect: 'Expected command or console result.',
-    },
-  ];
-  // Attempt to extract commands if URL points to a raw/local AsciiDoc or Markdown file
-  if (fs.existsSync(lab.url)) {
-    const raw = fs.readFileSync(lab.url, 'utf8');
-    const blocks = [...raw.matchAll(/```(?:bash|sh)?\n([\s\S]*?)```/g)].slice(0, 5);
-    if (blocks.length > 0) {
-      steps = blocks.map((b, idx) => ({
-        say: `Step ${idx + 1} from ${lab.title}.`,
-        do: b[1].trim(),
-        show: 'Point at the output.',
-        expect: 'Command succeeds.',
-      }));
-    }
-  }
+  const steps =
+    Array.isArray(lab.steps) && lab.steps.length > 0
+      ? lab.steps.slice(0, 5).map((st, idx) => ({
+          say: st.why || `Step ${idx + 1}: ${st.title || lab.title}.`,
+          do: st.command || '# Add command or console path with →',
+          show: 'Point at the observable output from this step.',
+          expect: st.expect || 'Command succeeds.',
+        }))
+      : [
+          {
+            say: `Walk through ${lab.title}.`,
+            do: '# Add command or console path with →',
+            show: 'Observable output from the lab step.',
+            expect: 'Expected command or console result.',
+          },
+        ];
 
   const defaultCap = firstExistingId(path.join(ROOT, 'content', 'capabilities')) || 'privilege-review';
   return writeYamlFile(
@@ -154,9 +149,11 @@ async function handleDemoFromLab(labKey, owner) {
       capabilities: [defaultCap],
       audiences: lab.audiences && lab.audiences.length > 0 ? lab.audiences : ['platform-engineer'],
       lab: lab.key,
-      environment: { needs: 'OpenShift 4 cluster matching lab prerequisites.' },
+      environment: { needs: 'Any OpenShift 4.x / 5.0 cluster matching lab prerequisites.' },
       steps,
       proof: `Demonstrates ${lab.title}.`,
+      if_it_fails: ['Verify oc whoami and required namespace permissions before retrying the step.'],
+      minutes: 5,
       sources: [lab.url],
       owner,
       status: 'draft',
@@ -204,7 +201,6 @@ async function main() {
   const title = opts.title || (await input({ message: 'Title or name' }));
   const slug = opts.slug || slugify(title);
   const today = new Date().toISOString().slice(0, 10);
-  const [yyyy, mm] = today.split('-');
   const defaultCap = firstExistingId(path.join(ROOT, 'content', 'capabilities')) || 'risk-based-prioritization';
   const defaultFeat = (() => {
     const rhacsFeats = path.join(ROOT, 'content', 'portfolio', 'rhacs', 'features');
@@ -242,7 +238,7 @@ async function main() {
         title,
         capabilities: [opts.capability || defaultCap],
         audiences: ['platform-engineer'],
-        environment: { needs: 'Any OpenShift 4 cluster.' },
+        environment: { needs: 'Any OpenShift 4.x / 5.0 cluster.' },
         steps: [
           {
             say: 'Explain what this step proves.',
@@ -252,6 +248,8 @@ async function main() {
           },
         ],
         proof: 'One-sentence proof takeaway.',
+        if_it_fails: ['Verify oc whoami and cluster connectivity before retrying.'],
+        minutes: 5,
         owner,
         status: 'draft',
       });

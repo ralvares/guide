@@ -14,7 +14,7 @@ hubs:
       key custody, and media sanitization processes.
 outcomes:
   risk: Protects cluster node storage at rest in edge, datacenter and regulated environments.
-  metric: 100% of bare-metal and edge nodes using LUKS disk encryption.
+  metric: Share of bare-metal and edge nodes using LUKS disk encryption.
   effort: Configured at install time with hardware TPM2 or NBDE Tang Server Operator hosted externally outside the encrypted cluster for unattended trusted unlock.
   money: Avoids manual passphrase entry during node reboots.
 gaps:

@@ -21,8 +21,8 @@ releases:
           upstream source for Python 3.12.x, offering a consistent, hardened Red Hat-maintained
           package index with a transparent audit trail for production-ready code.
         why_it_matters: >
-          Eliminates blind trust in unverified third-party binary wheels and prevents upstream
-          malware or build-time tampering from entering enterprise Python workloads.
+          Eliminates blind trust in unverified third-party binary wheels and helps guard against
+          upstream malware or build-time tampering in curated enterprise Python workloads.
         source: https://docs.redhat.com/en/documentation/red_hat_trusted_libraries/1.0
       - title: Direct pip Configuration Without Service Account Credentials
         kind: enhanced

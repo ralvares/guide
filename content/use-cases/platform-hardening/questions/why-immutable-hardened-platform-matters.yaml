@@ -5,7 +5,7 @@ answer: >-
   and permissive upstream Kubernetes defaults allow root containers and host mounts until every team remembers to
   opt into guardrails. OpenShift ships **Red Hat Enterprise Linux CoreOS (RHCOS)** updated atomically through
   managed update channels and enforces non-root restricted Security Context Constraints (SCCs) alongside synced
-  **Pod Security Admission** `warn`/`audit` labels out of the box (check the linked feature cards below for
+  **Pod Security Admission** `warn`/`audit` labels out of the box (check the feature cards in the Portfolio for
   current default RHCOS/SCC variants and PSA enforcement maturity) — closing entire classes of container-escape
   and host-drift paths before the first workload ever deploys, at zero extra license.
 capabilities:

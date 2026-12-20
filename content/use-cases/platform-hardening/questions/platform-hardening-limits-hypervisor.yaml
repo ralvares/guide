@@ -3,7 +3,7 @@ text: What host and infrastructure layers sit outside OpenShift platform hardeni
 answer: >-
   OpenShift hardens the container host OS with immutable Red Hat Enterprise Linux CoreOS (RHCOS), SELinux enforcing,
   atomic updates, and opt-in periodic File Integrity Operator AIDE scans, and enforces non-root restricted SCCs
-  by default (with Pod Security Admission `warn`/`audit` synced by default — check linked feature cards below for
+  by default (with Pod Security Admission `warn`/`audit` synced by default — check feature cards in the Portfolio for
   current default SCC variants and PSA enforcement maturity) inside the
   cluster, but four layers stay outside its control: (1) **physical datacenter security, BIOS/UEFI firmware, and
   BMC/iLO management**; (2) **underlying cloud infrastructure or virtualization hypervisors** (VMware, KVM, bare-metal

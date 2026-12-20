@@ -67,8 +67,12 @@ async function fetchDataJson<T>(relPath: string): Promise<T> {
   }
   const promise = (async () => {
     const offline = window.__PREPKIT_OFFLINE_DATA__;
-    if (offline && Object.prototype.hasOwnProperty.call(offline, relPath)) {
-      return offline[relPath] as T;
+    if (offline) {
+      if (Object.prototype.hasOwnProperty.call(offline, relPath)) {
+        return offline[relPath] as T;
+      }
+      cache.delete(relPath);
+      throw new Error(`Data file data/${relPath} was not found in the offline bundle.`);
     }
     try {
       return await fetchJsonOnce<T>(relPath, false);

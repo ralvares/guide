@@ -488,6 +488,15 @@
                 },
                 "support": {
                   "type": "string"
+                },
+                "product": {
+                  "type": "string"
+                },
+                "product_name": {
+                  "type": "string"
+                },
+                "product_tier": {
+                  "type": "string"
                 }
               }
             }
@@ -514,6 +523,38 @@
                 },
                 "tier": {
                   "type": "string"
+                },
+                "non_ga_maturities": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "non_ga_notes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "maturity",
+                      "mixed",
+                      "features"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "maturity": {
+                        "type": "string"
+                      },
+                      "mixed": {
+                        "type": "boolean"
+                      },
+                      "features": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -548,6 +589,38 @@
           },
           "feature_count": {
             "type": "number"
+          },
+          "non_ga_maturities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "non_ga_notes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "maturity",
+                "mixed",
+                "features"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "maturity": {
+                  "type": "string"
+                },
+                "mixed": {
+                  "type": "boolean"
+                },
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
           }
         }
       }

@@ -8,7 +8,7 @@ answer: >-
   services can keep running if external cloud links are cut and whether an organization can exit a single provider
   without rewriting its applications. OpenShift provides an open, portable, air-gap-capable platform — optionally
   extended with private Red Hat Quay, offline Red Hat Advanced Cluster Security (RHACS), and private Red Hat
-  Trusted Artifact Signer (RHTAS) (see the air-gapped operations question below) — that executes your sovereignty
+  Trusted Artifact Signer (RHTAS) (see the related air-gapped operations question in the Digital Sovereignty track) — that executes your sovereignty
   architecture without vendor lock-in.
 capabilities:
   - sovereign-governance-and-portability

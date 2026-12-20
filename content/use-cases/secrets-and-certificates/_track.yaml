@@ -34,8 +34,10 @@ segment_notes:
     bank vault.
   telco: >-
     Automate high-volume internal and edge TLS certificate rotation with
-    included cert-manager and eliminate static API credentials across distributed
-    sites via External Secrets Operator (ESO) or Zero Trust Workload Identity Manager (ZTWIM) SPIFFE identities.
+    included cert-manager, eliminate static service-to-service credentials across
+    distributed sites with Zero Trust Workload Identity Manager (ZTWIM) SPIFFE
+    identities, and sync remaining vault-managed credentials declaratively via
+    External Secrets Operator (ESO).
   healthcare: >-
     Keep clinical database credentials and API keys inside the enterprise vault
     with ephemeral CSI mounts and opt-in etcd encryption while enforcing automated
@@ -62,7 +64,7 @@ discovery:
     leads_to:
       - secrets-and-certificates/certificates-keep-expiring
   - ask: Do your teams already standardize on HashiCorp Vault, CyberArk Conjur, or a
-      cloud Key Management Service (KMS) — and how do OpenShift apps pull secrets from it today?
+      cloud secret manager (such as AWS Secrets Manager, Azure Key Vault, or Google Cloud Secret Manager) — and how do OpenShift apps pull secrets from it today?
     listen_for: Manual copy-paste into Kubernetes Secrets, secrets accidentally
       committed to Git
     leads_to:
@@ -89,8 +91,7 @@ objections:
       - security-architect
     reply: Base64 is only encoding, not encryption — which is why OpenShift
       supports opt-in cluster secret-store (etcd) encryption at rest (with
-      built-in strong encryption profiles; see linked feature cards below for
-      external Key Management Service (KMS) maturity and provider scope), and
+      built-in strong encryption profiles; check the OpenShift etcd feature card in the Portfolio for external Key Management Service (KMS) maturity and provider scope), and
       included operators (External Secrets Operator & Secrets Store Container
       Storage Interface (CSI) Driver) let you keep master secrets in your
       corporate vault or mount them into pods as CSI inline ephemeral volumes

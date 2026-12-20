@@ -18,20 +18,38 @@ import {
   Switch,
   Title,
 } from '@patternfly/react-core';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
+import { copyTextToClipboard } from '../lib/clipboard';
 import { useApp } from '../lib/context';
+import { computeExcludedProductSet, isLabAllowedForStack, type StackProductMeta } from '../lib/resolution';
 import { strings } from '../strings';
 import type { BuiltDemoPage } from '../types/generated';
 import { NodeMetaBar } from './NodeMetaBar';
 
 function CopyableCode({ code, id }: { code: string; id: string }) {
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | null>(null);
+  const copyGenRef = useRef(0);
+
+  useEffect(
+    () => () => {
+      copyGenRef.current += 1;
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    },
+    [],
+  );
 
   const onCopy = () => {
-    void navigator.clipboard?.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+    const gen = ++copyGenRef.current;
+    void copyTextToClipboard(code).then((ok) => {
+      if (!ok || gen !== copyGenRef.current) return;
+      setCopied(true);
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      timerRef.current = window.setTimeout(() => {
+        if (gen === copyGenRef.current) setCopied(false);
+      }, 1500);
+    });
   };
 
   return (
@@ -66,7 +84,7 @@ export function DemoViewer({
   showFullScreenLink?: boolean;
   hideTitle?: boolean;
 }) {
-  const { catalog, buildHref } = useApp();
+  const { catalog, portfolio, filters, buildHref } = useApp();
   const [rehearse, setRehearse] = useState(defaultRehearse);
   const [stepIndex, setStepIndex] = useState(0);
   const [setupOpen, setSetupOpen] = useState(false);
@@ -75,6 +93,26 @@ export function DemoViewer({
 
   const audienceNames = new Map((catalog?.audiences ?? []).map((a) => [a.id, a.name]));
   const currentStep = demo.steps[Math.min(stepIndex, demo.steps.length - 1)];
+  const demoStackProducts: StackProductMeta[] = (portfolio?.products ?? []).map((p) => ({
+    id: p.id,
+    short: p.short,
+    name: p.name,
+    tier: p.tier,
+    docs: p.docs,
+  }));
+  const excludedProducts = computeExcludedProductSet(
+    demoStackProducts,
+    filters.stackMode,
+    filters.excludedProducts,
+  );
+  const labProductsMap = new Map<string, string[]>(
+    demo.lab_info?.products && demo.lab_info.products.length > 0
+      ? [[demo.lab_info.key, demo.lab_info.products]]
+      : [],
+  );
+  const showRelatedLab =
+    Boolean(demo.lab_info) &&
+    isLabAllowedForStack(demo.lab_info!, labProductsMap, excludedProducts, demoStackProducts);
 
   return (
     <Stack hasGutter>
@@ -212,7 +250,11 @@ export function DemoViewer({
                   <p className="spk-rehearse-say">{currentStep.say}</p>
                 </StackItem>
                 <StackItem>
-                  <CopyableCode code={currentStep.do} id={`rehearse-step-${demo.id}-${stepIndex}`} />
+                  <CopyableCode
+                    key={`rehearse-step-${demo.id}-${stepIndex}`}
+                    code={currentStep.do}
+                    id={`rehearse-step-${demo.id}-${stepIndex}`}
+                  />
                 </StackItem>
                 <StackItem>
                   <Content>
@@ -273,7 +315,7 @@ export function DemoViewer({
         </StackItem>
       )}
 
-      {demo.lab_info && (
+      {showRelatedLab && demo.lab_info && (
         <StackItem>
           <Content>
             <p>

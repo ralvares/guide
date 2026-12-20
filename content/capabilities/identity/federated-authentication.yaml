@@ -18,7 +18,7 @@ outcomes:
     Eliminates local cluster passwords once local bootstrap administrator accounts are removed and enforces enterprise
     MFA and centralized offboarding (bounded by short configured OAuth token lifetimes or active token
     revocation).
-  metric: 100% of human cluster logins federated through corporate IdP with MFA.
+  metric: Share of human cluster logins federated through corporate IdP with MFA.
   effort: Configured once per cluster via OpenShift's built-in identity provider settings.
   money: Reuses existing enterprise IdP and MFA investments.
 gaps:

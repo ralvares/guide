@@ -1133,6 +1133,12 @@
                     },
                     "summary": {
                       "type": "string"
+                    },
+                    "products": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
                     }
                   }
                 },
@@ -1709,6 +1715,15 @@
             "items": {
               "type": "string"
             }
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "addon_only": {
+            "type": "boolean"
           },
           "audiences": {
             "type": "array",

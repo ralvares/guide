@@ -43,9 +43,10 @@ import { DemoViewer } from '../components/DemoViewer';
 import { EvidenceProvenancePanel } from '../components/EvidenceProvenancePanel';
 import { FeaturesTable } from '../components/FeaturesTable';
 import { MarkdownText } from '../components/MarkdownText';
-import { MaturityLabel } from '../components/MaturityLabel';
+import { AggregateMaturityLabels, MaturityLabel, summarizeFeaturesNonGa } from '../components/MaturityLabel';
 import { NodeMetaBar } from '../components/NodeMetaBar';
 import { SolutionLayersCard } from '../components/SolutionLayersCard';
+import { PageErrorState } from '../components/PageErrorState';
 import { useApp } from '../lib/context';
 import {
   loadCapabilityPage,
@@ -54,7 +55,16 @@ import {
   loadProductPage,
   loadResources,
 } from '../lib/data';
-import { formatVersionLabel, shouldShowShort } from '../lib/resolution';
+import {
+  computeExcludedProductSet,
+  formatVersionLabel,
+  isAddonTier,
+  isDemoAllowedForStack,
+  isLabAllowedForStack,
+  isResourceAllowedForStack,
+  shouldShowShort,
+  type StackProductMeta,
+} from '../lib/resolution';
 import { strings } from '../strings';
 import type {
   BuiltCapabilityPage,
@@ -66,15 +76,17 @@ import type {
 
 export function CapabilityDetailPage() {
   const { id = '' } = useParams();
-  const { buildHref } = useApp();
+  const { portfolio, filters, buildHref } = useApp();
   const [cap, setCap] = useState<BuiltCapabilityPage | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [expandedHubs, setExpandedHubs] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     let active = true;
     setLoading(true);
     setError(null);
+    setExpandedHubs({});
     loadCapabilityPage(id)
       .then((d) => {
         if (active) {
@@ -93,7 +105,7 @@ export function CapabilityDetailPage() {
     };
   }, [id]);
 
-  if (loading) {
+  if (loading || (!error && cap?.id !== id)) {
     return (
       <PageSection>
         <Spinner aria-label={strings.loading} />
@@ -101,14 +113,69 @@ export function CapabilityDetailPage() {
     );
   }
   if (error || !cap) {
-    return (
-      <PageSection>
-        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-          {error ?? strings.notFound}
-        </Alert>
-      </PageSection>
-    );
+    return <PageErrorState message={error} />;
   }
+
+  const capProductsMap = new Map<string, StackProductMeta>();
+  for (const p of portfolio?.products ?? []) {
+    capProductsMap.set(p.id, {
+      id: p.id,
+      short: p.short,
+      name: p.name,
+      tier: p.tier ?? 'add-on-product',
+      docs: p.docs,
+    });
+  }
+  for (const f of cap.features) {
+    if (!capProductsMap.has(f.product)) {
+      capProductsMap.set(f.product, {
+        id: f.product,
+        short: f.product_short,
+        name: f.product_name,
+        tier: f.product_tier ?? 'add-on-product',
+      });
+    }
+  }
+  const capStackProducts = [...capProductsMap.values()];
+  const excludedProducts = computeExcludedProductSet(
+    capStackProducts,
+    filters.stackMode,
+    filters.excludedProducts,
+  );
+  const capFeatProducts = [...new Set(cap.features.map((f) => f.product))];
+  const capProdsById = new Map<string, string[]>([[cap.id, capFeatProducts]]);
+  const demoLabProds = new Map<string, string[]>(
+    cap.demos
+      .filter((d) => d.lab_info?.products && d.lab_info.products.length > 0)
+      .map((d) => [d.lab_info!.key, d.lab_info!.products!]),
+  );
+  const labProdsMap = new Map<string, string[]>(
+    cap.labs.map((l) => [l.key, l.products ?? demoLabProds.get(l.key) ?? capFeatProducts]),
+  );
+  const visibleCapLabs = cap.labs.filter((l) =>
+    isLabAllowedForStack(l, labProdsMap, excludedProducts, capStackProducts),
+  );
+  const visibleCapDemos = cap.demos.filter((d) =>
+    isDemoAllowedForStack(d, capProdsById, excludedProducts, capStackProducts),
+  );
+  const hasActiveAddon = cap.features.some(
+    (f) => isAddonTier(f.product_tier ?? capProductsMap.get(f.product)?.tier) && !excludedProducts.has(f.product),
+  );
+  const hasActivePlatform = (() => {
+    const platFeats = cap.features.filter(
+      (f) => !isAddonTier(f.product_tier ?? capProductsMap.get(f.product)?.tier),
+    );
+    if (platFeats.length > 0) return platFeats.some((f) => !excludedProducts.has(f.product));
+    const coreProds = capStackProducts.filter((p) => p.tier === 'core-platform');
+    return coreProds.length === 0 || coreProds.some((p) => !excludedProducts.has(p.id));
+  })();
+  const filteredSolutionLayers = cap.solution_layers
+    ? {
+        ...cap.solution_layers,
+        ...(hasActivePlatform ? {} : { platform: undefined }),
+        ...(hasActiveAddon ? {} : { products: undefined }),
+      }
+    : undefined;
 
   return (
     <PageSection className="spk-page-canvas">
@@ -126,6 +193,7 @@ export function CapabilityDetailPage() {
                       {cap.name}
                     </Title>
                     <NodeMetaBar
+                      key={cap.file}
                       file={cap.file}
                       status={cap.status}
                       reviewed={cap.reviewed}
@@ -150,9 +218,9 @@ export function CapabilityDetailPage() {
             </Card>
           </StackItem>
 
-          {cap.solution_layers && (
+          {filteredSolutionLayers && (
             <StackItem>
-              <SolutionLayersCard layers={cap.solution_layers} deliveryMode={cap.delivery_mode} compact={false} />
+              <SolutionLayersCard layers={filteredSolutionLayers} deliveryMode={cap.delivery_mode} compact={false} />
             </StackItem>
           )}
 
@@ -186,7 +254,7 @@ export function CapabilityDetailPage() {
 
           {cap.features.length > 0 && (
             <StackItem>
-              <FeaturesTable features={cap.features} />
+              <FeaturesTable features={cap.features} excludedProducts={excludedProducts} />
             </StackItem>
           )}
 
@@ -211,7 +279,7 @@ export function CapabilityDetailPage() {
                       )}
                       {h.controls.length > 0 && (
                         <div style={{ marginTop: 'var(--pf-t--global--spacer--sm)', fontSize: 'var(--pf-t--global--font--size--sm)' }}>
-                          {h.controls.slice(0, 12).map((c, idx) => (
+                          {(expandedHubs[h.id] ? h.controls : h.controls.slice(0, 12)).map((c, idx) => (
                             <span key={c.id}>
                               {idx > 0 ? ' · ' : ''}
                               <Link to={buildHref(`/control/${c.framework}/${encodeURIComponent(c.key)}`)}>
@@ -220,9 +288,16 @@ export function CapabilityDetailPage() {
                             </span>
                           ))}
                           {h.controls.length > 12 && (
-                            <span style={{ color: 'var(--pf-t--global--text--color--subtle)' }}>
-                              {' '}· +{h.controls.length - 12} more
-                            </span>
+                            <>
+                              {' · '}
+                              <Button
+                                variant="link"
+                                isInline
+                                onClick={() => setExpandedHubs((prev) => ({ ...prev, [h.id]: !prev[h.id] }))}
+                              >
+                                {expandedHubs[h.id] ? 'Show fewer' : `+${h.controls.length - 12} more`}
+                              </Button>
+                            </>
                           )}
                         </div>
                       )}
@@ -278,13 +353,13 @@ export function CapabilityDetailPage() {
           </StackItem>
         )}
 
-        {cap.labs.length > 0 && (
+        {visibleCapLabs.length > 0 && (
           <StackItem>
             <Card isCompact>
               <CardTitle>{strings.blocks.labs}</CardTitle>
               <CardBody>
                 <List>
-                  {cap.labs.map((l) => (
+                  {visibleCapLabs.map((l) => (
                     <ListItem key={l.key}>
                       <Link to={buildHref(`/lab/${l.key}`)}>
                         {l.title}
@@ -297,33 +372,39 @@ export function CapabilityDetailPage() {
           </StackItem>
         )}
 
-        {cap.demos.length > 0 && (
+        {visibleCapDemos.length > 0 && (
           <StackItem>
             <Title headingLevel="h2" size="lg">
               {strings.search.groups.demos}
             </Title>
-            {cap.demos.map((d) => (
+            {visibleCapDemos.map((d) => (
               <DemoViewer key={d.id} demo={d} />
             ))}
           </StackItem>
         )}
 
-        {cap.questions.length > 0 && (
-          <StackItem>
-            <Card isCompact>
-              <CardTitle>{strings.trackPage.questionsHeading}</CardTitle>
-              <CardBody>
-                <List>
-                  {cap.questions.map((q) => (
-                    <ListItem key={q.id}>
-                      <Link to={buildHref(`/track/${q.track}`, { q: q.slug })}>{q.text}</Link>
-                    </ListItem>
-                  ))}
-                </List>
-              </CardBody>
-            </Card>
-          </StackItem>
-        )}
+        {(() => {
+          const visibleCapQuestions = cap.questions.filter(
+            (q) => !q.products || q.products.length === 0 || q.products.some((pid) => !excludedProducts.has(pid)),
+          );
+          if (visibleCapQuestions.length === 0) return null;
+          return (
+            <StackItem>
+              <Card isCompact>
+                <CardTitle>{strings.trackPage.questionsHeading}</CardTitle>
+                <CardBody>
+                  <List>
+                    {visibleCapQuestions.map((q) => (
+                      <ListItem key={q.id}>
+                        <Link to={buildHref(`/track/${q.track}`, { q: q.slug })}>{q.text}</Link>
+                      </ListItem>
+                    ))}
+                  </List>
+                </CardBody>
+              </Card>
+            </StackItem>
+          );
+        })()}
 
         {cap.news.length > 0 && (
           <StackItem>
@@ -364,7 +445,7 @@ const HIGHLIGHT_KIND_COLOR: Record<string, 'blue' | 'green' | 'purple' | 'orange
 export function ProductDetailPage() {
   const { id = '' } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { buildHref } = useApp();
+  const { portfolio, filters, buildHref } = useApp();
   const [prod, setProd] = useState<BuiltProductPage | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -406,14 +487,14 @@ export function ProductDetailPage() {
   useEffect(() => {
     if (tabParam === 'whats-new') {
       setActiveTab(4);
-      if (versionParam) setSelectedVersion(versionParam);
+      setSelectedVersion(versionParam);
     } else {
       setActiveTab((prev) => (prev === 4 ? 0 : prev));
       setSelectedVersion('');
     }
   }, [tabParam, versionParam]);
 
-  if (loading) {
+  if (loading || (!error && prod?.id !== id)) {
     return (
       <PageSection>
         <Spinner aria-label={strings.loading} />
@@ -421,17 +502,33 @@ export function ProductDetailPage() {
     );
   }
   if (error || !prod) {
-    return (
-      <PageSection>
-        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-          {error ?? strings.notFound}
-        </Alert>
-      </PageSection>
-    );
+    return <PageErrorState message={error} />;
   }
 
-  const tracks = prod.tracks ?? [];
-  const questions = prod.questions ?? [];
+  const prodStackProducts: StackProductMeta[] = (portfolio?.products ?? []).map((p) => ({
+    id: p.id,
+    short: p.short,
+    name: p.name,
+    tier: p.tier ?? 'add-on-product',
+    docs: p.docs,
+  }));
+  const prodExcludedProducts = computeExcludedProductSet(
+    prodStackProducts,
+    filters.stackMode,
+    filters.excludedProducts,
+  );
+  const questions = (prod.questions ?? []).filter((q) => {
+    const pfs = q.product_features ?? [];
+    if (pfs.length === 0) return true;
+    return pfs.some((pf) => !pf.product || pf.product === prod.id || !prodExcludedProducts.has(pf.product));
+  });
+  const activeCountByTrack = new Map<string, number>();
+  for (const q of questions) {
+    activeCountByTrack.set(q.track, (activeCountByTrack.get(q.track) ?? 0) + 1);
+  }
+  const tracks = (prod.tracks ?? [])
+    .filter((tr) => (activeCountByTrack.get(tr.id) ?? 0) > 0)
+    .map((tr) => ({ ...tr, question_count: activeCountByTrack.get(tr.id) ?? tr.question_count }));
   const filteredProdQuestions = prodQFilter.trim()
     ? questions.filter((q) => {
         const kw = prodQFilter.trim().toLowerCase();
@@ -442,9 +539,12 @@ export function ProductDetailPage() {
         );
       })
     : questions;
-  const includedOps = prod.included_operators ?? [];
+  const includedOps = (prod.included_operators ?? []).filter((op) => !prodExcludedProducts.has(op.id));
   const releases = prod.releases ?? [];
-  const effectiveTab = activeTab === 4 && releases.length === 0 ? 0 : activeTab;
+  const effectiveTab =
+    (activeTab === 4 && releases.length === 0) || (activeTab === 2 && includedOps.length === 0)
+      ? 0
+      : activeTab;
   const activeRelease = releases.find((r) => r.version === selectedVersion) ?? releases[0];
 
   const handleTabSelect = (key: number) => {
@@ -482,6 +582,7 @@ export function ProductDetailPage() {
                     </Label>
                   </FlexItem>
                 )}
+                <AggregateMaturityLabels notes={summarizeFeaturesNonGa(prod.features)} asFlexItems />
               </Flex>
               <MarkdownText text={prod.summary} />
               <Content>
@@ -492,12 +593,14 @@ export function ProductDetailPage() {
                 </p>
               </Content>
               <NodeMetaBar
+                key={prod.file}
                 file={prod.file}
                 status={prod.status}
                 reviewed={prod.reviewed}
                 stale={prod.stale}
               />
               <EvidenceProvenancePanel
+                key={prod.id}
                 trustTier={prod.trust_tier}
                 trustNote={prod.trust_note}
                 evidence={prod.evidence}
@@ -592,8 +695,8 @@ export function ProductDetailPage() {
                     {questions.length > 6 && (
                       <FlexItem style={{ width: '320px', maxWidth: '100%' }}>
                         <SearchInput
-                          aria-label={strings.trackPage.filterQuestionsPlaceholder}
-                          placeholder={strings.trackPage.filterQuestionsPlaceholder}
+                          aria-label={strings.trackPage.productFilterQuestionsPlaceholder}
+                          placeholder={strings.trackPage.productFilterQuestionsPlaceholder}
                           value={prodQFilter}
                           onChange={(_e, v) => setProdQFilter(v)}
                           onClear={() => setProdQFilter('')}
@@ -642,64 +745,110 @@ export function ProductDetailPage() {
                                       </div>
                                     </StackItem>
                                   )}
-                                  {q.product_features && q.product_features.length > 0 && (
-                                    <StackItem>
-                                      <div className="spk-tier-block">
-                                        <div className="spk-tier-heading">
-                                          <span>
-                                            {strings.trackPage.customerStack.productSpecificHeading}: {prod.name}
-                                          </span>
+                                  {q.product_features && q.product_features.length > 0 && (() => {
+                                    const visibleProdFeatures = q.product_features.filter(
+                                      (pf) => !pf.product || pf.product === prod.id || !prodExcludedProducts.has(pf.product),
+                                    );
+                                    if (visibleProdFeatures.length === 0) return null;
+                                    const hasRolledUpOp = visibleProdFeatures.some((pf) => Boolean(pf.product && pf.product !== prod.id));
+                                    return (
+                                      <StackItem>
+                                        <div className="spk-tier-block">
+                                          <div className="spk-tier-heading">
+                                            <span>
+                                              {hasRolledUpOp
+                                                ? strings.trackPage.customerStack.productWithIncludedOpsHeading
+                                                : `${strings.trackPage.customerStack.productSpecificHeading}: ${prod.name}`}
+                                            </span>
+                                          </div>
+                                          <ul className="spk-feature-list">
+                                            {visibleProdFeatures.map((pf) => (
+                                              <li key={pf.id}>
+                                                <strong>{pf.name}</strong>
+                                                {pf.product && pf.product !== prod.id && pf.product_name && (
+                                                  <span style={{ color: 'var(--pf-t--global--text--color--subtle)', marginInlineStart: '6px', fontSize: 'var(--pf-t--global--font--size--sm)' }}>
+                                                    ({strings.trackPage.customerStack.viaIncludedOperator}:{' '}
+                                                    <Link to={buildHref(`/product/${pf.product}`)}>{pf.product_name}</Link>)
+                                                  </span>
+                                                )}
+                                                {pf.since && (
+                                                  <span style={{ color: 'var(--pf-t--global--text--color--subtle)', marginInlineStart: '6px', fontSize: 'var(--pf-t--global--font--size--sm)' }}>
+                                                    (Since {formatVersionLabel(pf.since)})
+                                                  </span>
+                                                )}
+                                                <strong>:</strong> {pf.summary}{' '}
+                                                {pf.maturity && pf.maturity !== 'ga' && (
+                                                  <>
+                                                    <MaturityLabel maturityKey={pf.maturity} support={pf.support} />{' '}
+                                                  </>
+                                                )}
+                                                <a href={pf.docs_url} target="_blank" rel="noopener noreferrer" aria-label={pf.name}>
+                                                  <ExternalLinkAltIcon />
+                                                </a>
+                                                {pf.support && (
+                                                  <div
+                                                    style={{
+                                                      marginTop: '3px',
+                                                      fontSize: 'var(--pf-t--global--font--size--sm)',
+                                                      color: 'var(--pf-t--global--text--color--subtle)',
+                                                    }}
+                                                  >
+                                                    <strong>Verified scope &amp; limits:</strong> {pf.support}
+                                                  </div>
+                                                )}
+                                              </li>
+                                            ))}
+                                          </ul>
                                         </div>
-                                        <ul className="spk-feature-list">
-                                          {q.product_features.map((pf) => (
-                                            <li key={pf.id}>
-                                              <strong>{pf.name}</strong>
-                                              {pf.since && (
-                                                <span style={{ color: 'var(--pf-t--global--text--color--subtle)', marginInlineStart: '6px', fontSize: 'var(--pf-t--global--font--size--sm)' }}>
-                                                  (Since {formatVersionLabel(pf.since)})
+                                      </StackItem>
+                                    );
+                                  })()}
+                                  {q.companion_products && q.companion_products.length > 0 && (() => {
+                                    const activeCompanions = q.companion_products.filter(
+                                      (cp) => !prodExcludedProducts.has(cp.id),
+                                    );
+                                    if (activeCompanions.length === 0) return null;
+                                    const includedCompanions = activeCompanions.filter(
+                                      (cp) => cp.tier === 'core-platform' || cp.tier === 'included-operator',
+                                    );
+                                    const addonCompanions = activeCompanions.filter(
+                                      (cp) => cp.tier !== 'core-platform' && cp.tier !== 'included-operator',
+                                    );
+                                    return (
+                                      <StackItem>
+                                        <div style={{ fontSize: 'var(--pf-t--global--font--size--sm)', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                                          {includedCompanions.length > 0 && (
+                                            <div>
+                                              <strong>{strings.trackPage.customerStack.pairedIncludedWithOpenShift}:</strong>{' '}
+                                              {includedCompanions.map((cp, idx) => (
+                                                <span key={cp.id}>
+                                                  {idx > 0 ? ' · ' : ''}
+                                                  <Link to={buildHref(`/product/${cp.id}`)}>
+                                                    {cp.name}
+                                                  </Link>
+                                                  <AggregateMaturityLabels notes={cp.non_ga_notes} inlineMargin="4px" />
                                                 </span>
-                                              )}
-                                              <strong>:</strong> {pf.summary}{' '}
-                                              {pf.maturity && pf.maturity !== 'ga' && (
-                                                <>
-                                                  <MaturityLabel maturityKey={pf.maturity} support={pf.support} />{' '}
-                                                </>
-                                              )}
-                                              <a href={pf.docs_url} target="_blank" rel="noopener noreferrer" aria-label={pf.name}>
-                                                <ExternalLinkAltIcon />
-                                              </a>
-                                              {pf.support && (
-                                                <div
-                                                  style={{
-                                                    marginTop: '3px',
-                                                    fontSize: 'var(--pf-t--global--font--size--sm)',
-                                                    color: 'var(--pf-t--global--text--color--subtle)',
-                                                  }}
-                                                >
-                                                  <strong>Verified scope &amp; limits:</strong> {pf.support}
-                                                </div>
-                                              )}
-                                            </li>
-                                          ))}
-                                        </ul>
-                                      </div>
-                                    </StackItem>
-                                  )}
-                                  {q.companion_products && q.companion_products.length > 0 && (
-                                    <StackItem>
-                                      <div style={{ fontSize: 'var(--pf-t--global--font--size--sm)' }}>
-                                        <strong>{strings.trackPage.customerStack.oftenPairedWith}:</strong>{' '}
-                                        {q.companion_products.map((cp, idx) => (
-                                          <span key={cp.id}>
-                                            {idx > 0 ? ' · ' : ''}
-                                            <Link to={buildHref(`/product/${cp.id}`)}>
-                                              {cp.name}
-                                            </Link>
-                                          </span>
-                                        ))}
-                                      </div>
-                                    </StackItem>
-                                  )}
+                                              ))}
+                                            </div>
+                                          )}
+                                          {addonCompanions.length > 0 && (
+                                            <div>
+                                              <strong>{strings.trackPage.customerStack.pairedOptionalAddons}:</strong>{' '}
+                                              {addonCompanions.map((cp, idx) => (
+                                                <span key={cp.id}>
+                                                  {idx > 0 ? ' · ' : ''}
+                                                  <Link to={buildHref(`/product/${cp.id}`)}>
+                                                    {cp.name}
+                                                  </Link>
+                                                  <AggregateMaturityLabels notes={cp.non_ga_notes} inlineMargin="4px" />
+                                                </span>
+                                              ))}
+                                            </div>
+                                          )}
+                                        </div>
+                                      </StackItem>
+                                    );
+                                  })()}
                                   <StackItem>
                                     <Button
                                       variant="link"
@@ -726,7 +875,7 @@ export function ProductDetailPage() {
             {effectiveTab === 1 && (
               <Stack hasGutter>
                 <StackItem>
-                  <FeaturesTable features={prod.features} />
+                  <FeaturesTable features={prod.features} excludedProducts={new Set()} />
                 </StackItem>
                 <StackItem>
                   <OptionalBlocks node={prod as unknown as Record<string, unknown>} headingLevel="h2" />
@@ -743,12 +892,17 @@ export function ProductDetailPage() {
                     <GalleryItem key={op.id}>
                       <Card isCompact isFullHeight>
                         <CardTitle>
-                          <Link to={buildHref(`/product/${op.id}`)}>{op.name}</Link>
-                          {shouldShowShort(op.name, op.short) && (
-                            <span style={{ marginInlineStart: '6px', fontSize: 'var(--pf-t--global--font--size--sm)', fontWeight: 'normal', color: 'var(--pf-t--global--text--color--subtle)' }}>
-                              ({op.short})
-                            </span>
-                          )}
+                          <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsXs' }} flexWrap={{ default: 'wrap' }}>
+                            <FlexItem>
+                              <Link to={buildHref(`/product/${op.id}`)}>{op.name}</Link>
+                              {shouldShowShort(op.name, op.short) && (
+                                <span style={{ marginInlineStart: '6px', fontSize: 'var(--pf-t--global--font--size--sm)', fontWeight: 'normal', color: 'var(--pf-t--global--text--color--subtle)' }}>
+                                  ({op.short})
+                                </span>
+                              )}
+                            </FlexItem>
+                            <AggregateMaturityLabels notes={op.non_ga_notes} asFlexItems />
+                          </Flex>
                         </CardTitle>
                         <CardBody>
                           <p>{op.summary}</p>
@@ -799,7 +953,13 @@ export function ProductDetailPage() {
                             <Button
                               size="sm"
                               variant={isSelected ? 'primary' : 'secondary'}
-                              onClick={() => setSelectedVersion(rel.version)}
+                              onClick={() => {
+                                setSelectedVersion(rel.version);
+                                const next = new URLSearchParams(searchParams);
+                                next.set('tab', 'whats-new');
+                                next.set('v', rel.version);
+                                setSearchParams(next, { replace: true });
+                              }}
                             >
                               {formatVersionLabel(rel.version)} · {strings.portfolioPage.releaseStatus[rel.status]}
                             </Button>
@@ -947,7 +1107,7 @@ export function FeatureDetailPage() {
     };
   }, [product]);
 
-  if (loading) {
+  if (loading || (!error && prod?.id !== product)) {
     return (
       <PageSection>
         <Spinner aria-label={strings.loading} />
@@ -957,13 +1117,7 @@ export function FeatureDetailPage() {
   const fullId = `${product}/${feature}`;
   const feat = prod?.features.find((f) => f.id === fullId);
   if (error || !prod || !feat) {
-    return (
-      <PageSection>
-        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-          {error ?? strings.notFound}
-        </Alert>
-      </PageSection>
-    );
+    return <PageErrorState message={error} />;
   }
 
   const stageLabels = new Map((catalog?.vocab.stages ?? []).map((s) => [s.key, s.label]));
@@ -1016,6 +1170,7 @@ export function FeatureDetailPage() {
                     </p>
                   </Content>
                   <NodeMetaBar
+                    key={feat.id}
                     file={feat.file}
                     status={feat.status}
                     reviewed={feat.reviewed}
@@ -1080,7 +1235,7 @@ export function DemoDetailPage() {
     };
   }, [id]);
 
-  if (loading) {
+  if (loading || (!error && demo?.id !== id)) {
     return (
       <PageSection>
         <Spinner aria-label={strings.loading} />
@@ -1088,13 +1243,7 @@ export function DemoDetailPage() {
     );
   }
   if (error || !demo) {
-    return (
-      <PageSection>
-        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-          {error ?? strings.notFound}
-        </Alert>
-      </PageSection>
-    );
+    return <PageErrorState message={error} />;
   }
 
   return (
@@ -1117,7 +1266,7 @@ export function DemoDetailPage() {
         <div className="spk-container">
           <Stack hasGutter>
             <StackItem>
-              <DemoViewer demo={demo} defaultRehearse showFullScreenLink={false} hideTitle />
+              <DemoViewer key={demo.id} demo={demo} defaultRehearse showFullScreenLink={false} hideTitle />
             </StackItem>
             <StackItem>
               <OptionalBlocks node={demo as unknown as Record<string, unknown>} headingLevel="h2" />
@@ -1316,7 +1465,7 @@ export function GlossaryPage() {
 }
 
 export function ResourcesPage() {
-  const { catalog } = useApp();
+  const { catalog, portfolio, filters, setStackAll } = useApp();
   const [data, setData] = useState<BuiltResources | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -1349,18 +1498,28 @@ export function ResourcesPage() {
     );
   }
   if (error || !data) {
-    return (
-      <PageSection>
-        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-          {error ?? strings.notFound}
-        </Alert>
-      </PageSection>
-    );
+    return <PageErrorState message={error} />;
   }
 
   const kindLabels = new Map((catalog?.vocab.link_types ?? []).map((t) => [t.key, t.label]));
+  const resStackProducts: StackProductMeta[] = (portfolio?.products ?? []).map((p) => ({
+    id: p.id,
+    short: p.short,
+    name: p.name,
+    tier: p.tier,
+    docs: p.docs,
+  }));
+  const excludedProducts = computeExcludedProductSet(
+    resStackProducts,
+    filters.stackMode,
+    filters.excludedProducts,
+  );
+  const visibleResources = data.resources.filter((r) =>
+    isResourceAllowedForStack(r, excludedProducts, resStackProducts, filters.stackMode, filters.excludedProducts),
+  );
+  const hiddenCount = data.resources.length - visibleResources.length;
   const grouped = new Map<string, BuiltResources['resources']>();
-  for (const r of data.resources) {
+  for (const r of visibleResources) {
     if (!grouped.has(r.kind)) grouped.set(r.kind, []);
     grouped.get(r.kind)!.push(r);
   }
@@ -1384,6 +1543,20 @@ export function ResourcesPage() {
       <PageSection className="spk-page-canvas">
         <div className="spk-container">
           <Stack hasGutter>
+            {hiddenCount > 0 && (
+              <StackItem>
+                <Alert
+                  component="div"
+                  isInline
+                  variant="info"
+                  title={`${strings.trackPage.customerStack.showingPrefix} ${visibleResources.length} ${strings.trackPage.customerStack.ofLabel} ${data.resources.length}`}
+                >
+                  <Button variant="link" isInline onClick={() => setStackAll()}>
+                    {strings.common.showAllProducts}
+                  </Button>
+                </Alert>
+              </StackItem>
+            )}
             {[...grouped.entries()].map(([kind, items]) => (
           <StackItem key={kind}>
             <Card>
@@ -1415,6 +1588,7 @@ export function ResourcesPage() {
 export function MarkdownPage({ page }: { page: 'contribute' | 'journey' }) {
   const { buildHref } = useApp();
   const [doc, setDoc] = useState<BuiltMarkdownPage | null>(null);
+  const [loadedPage, setLoadedPage] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -1426,6 +1600,7 @@ export function MarkdownPage({ page }: { page: 'contribute' | 'journey' }) {
       .then((d) => {
         if (active) {
           setDoc(d);
+          setLoadedPage(page);
           setLoading(false);
         }
       })
@@ -1440,7 +1615,7 @@ export function MarkdownPage({ page }: { page: 'contribute' | 'journey' }) {
     };
   }, [page]);
 
-  if (loading) {
+  if (loading || (!error && loadedPage !== page)) {
     return (
       <PageSection>
         <Spinner aria-label={strings.loading} />
@@ -1448,13 +1623,7 @@ export function MarkdownPage({ page }: { page: 'contribute' | 'journey' }) {
     );
   }
   if (error || !doc) {
-    return (
-      <PageSection>
-        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-          {error ?? strings.notFound}
-        </Alert>
-      </PageSection>
-    );
+    return <PageErrorState message={error} />;
   }
 
   return (

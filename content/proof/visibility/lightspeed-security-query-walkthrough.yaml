@@ -10,13 +10,14 @@ audiences:
 minutes: 4
 environment:
   needs: >-
-    Self-managed OpenShift cluster (not RHACS Cloud Service) with OpenShift Lightspeed Operator enabled on the
-    same cluster as RHACS Central, RHACS 5.0 AI workflows (Technology Preview - show it, do not promise GA
-    timelines: RHACS MCP server configured with a read-only API token for Lightspeed queries and/or RHACS portal
-    Lightspeed risk enrichment), and an existing <target-namespace> containing sample workloads plus an
-    SCC-blocked pod or Deployment (for example, requesting runAsUser 0 under restricted-v2).
+    OpenShift cluster with OpenShift Lightspeed Operator enabled and RHACS 5.0 AI workflows (Technology
+    Preview — show it, do not promise GA timelines): the RHACS MCP server configured with a read-only API
+    token against Central for Lightspeed queries, and/or RHACS portal Lightspeed risk enrichment (self-managed
+    only on the same cluster as Central — not supported on RHACS Cloud Service), plus an existing
+    <target-namespace> containing sample workloads and an SCC-blocked pod or Deployment (for example,
+    requesting runAsUser 0 under restricted-v2).
 steps:
-  - say: "OpenShift Lightspeed paired with the RHACS 5.0 Model Context Protocol (MCP) server brings plain-English read-only security queries to operators without memorizing complex CLI filters, while RHACS portal risk enrichment explains deployment risk scores. Both RHACS AI features are Technology Preview and self-managed only (not supported on RHACS Cloud Service)."
+  - say: "OpenShift Lightspeed paired with the RHACS 5.0 Model Context Protocol (MCP) server brings plain-English read-only security queries to operators without memorizing complex CLI filters, while RHACS portal risk enrichment explains deployment risk scores. Both RHACS AI features are Technology Preview, and RHACS portal Lightspeed risk enrichment is self-managed only on the same cluster as Central (not supported on RHACS Cloud Service)."
     do: Open the Lightspeed panel connected to the read-only RHACS MCP server and ask "Which pods in <target-namespace> are running with privileged security context or fixable critical CVEs?"
     show: OpenShift Lightspeed summarizes the matching workloads and references the underlying OpenShift / RHACS posture data.
     expect: Plain-English summary listing affected deployments and recommended remediation steps.
@@ -30,7 +31,7 @@ steps:
     expect: Clear separation between AI-assisted triage and deterministic audit proof.
 proof: OpenShift Lightspeed speeds up day-2 security triage and developer troubleshooting in plain English while OpenShift and RHACS remain the deterministic policy and audit engines.
 if_it_fails:
-  - Confirm you are running self-managed RHACS 5.0 (not RHACS Cloud Service), OpenShift Lightspeed is configured with an approved enterprise or on-prem vLLM endpoint on the same cluster as Central, and the read-only RHACS MCP server token is active.
+  - For RHACS portal risk enrichment, confirm you are running self-managed RHACS 5.0 (not RHACS Cloud Service) with OpenShift Lightspeed deployed on the same cluster as Central; for the RHACS MCP server, verify the Central endpoint and read-only API token are active and OpenShift Lightspeed is configured with an approved enterprise or on-prem vLLM endpoint.
 evidence: Live walkthrough showing OpenShift Lightspeed answering workload security questions alongside deterministic RHACS compliance reports.
 sources:
   - https://docs.redhat.com/en/documentation/red_hat_openshift_lightspeed/

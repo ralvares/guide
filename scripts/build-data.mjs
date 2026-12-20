@@ -316,13 +316,24 @@ export function buildData({
   }
 
   // 2. Labs & Gaps (keep compact summary on tracks/capabilities; full steps live in labs.json)
+  const productsByLab = new Map();
+  for (const capRec of store.capabilities.values()) {
+    const capProds = [
+      ...new Set((capRec.data.features ?? []).map((fid) => builtFeatures.get(fid)?.product).filter(Boolean)),
+    ];
+    for (const labKey of capRec.data.labs ?? []) {
+      if (!productsByLab.has(labKey)) productsByLab.set(labKey, new Set());
+      for (const pid of capProds) productsByLab.get(labKey).add(pid);
+    }
+  }
   const builtLabs = new Map();
   const fullLabsList = [];
   for (const [key, l] of store.labs.entries()) {
     const { goal: _g, analogy: _a, steps: _st, ...compact } = l.entry;
     if (fixedMeta) delete compact.summary;
     builtLabs.set(key, { ...compact });
-    fullLabsList.push({ ...l.entry });
+    const labProds = productsByLab.has(key) ? [...productsByLab.get(key)].sort() : [];
+    fullLabsList.push({ ...l.entry, ...(labProds.length > 0 ? { products: labProds } : {}) });
   }
   const builtGaps = new Map();
   for (const rec of [...store.gaps.values()].sort((a, b) => a.id.localeCompare(b.id))) {
@@ -595,7 +606,10 @@ export function buildData({
     };
     if (rec.data.lab) {
       obj.lab = rec.data.lab;
-      if (builtLabs.has(rec.data.lab)) obj.lab_info = builtLabs.get(rec.data.lab);
+      if (builtLabs.has(rec.data.lab)) {
+        const labProds = !fixedMeta && productsByLab.has(rec.data.lab) ? [...productsByLab.get(rec.data.lab)].sort() : [];
+        obj.lab_info = { ...builtLabs.get(rec.data.lab), ...(labProds.length > 0 ? { products: labProds } : {}) };
+      }
     }
     if (rec.data.setup) obj.setup = rec.data.setup;
     if (rec.data.if_it_fails) obj.if_it_fails = rec.data.if_it_fails;
@@ -626,6 +640,13 @@ export function buildData({
     if (rec.data.published) obj.published = rec.data.published;
     if (rec.data.topics) obj.topics = rec.data.topics;
     if (rec.data.tracks) obj.tracks = rec.data.tracks;
+    if (rec.data.products) {
+      obj.products = rec.data.products;
+      const tiers = rec.data.products.map((pid) => store.products.get(pid)?.data?.tier);
+      if (tiers.length > 0 && tiers.every((t) => t === 'add-on-product' || t === 'partner-ecosystem')) {
+        obj.addon_only = true;
+      }
+    }
     if (rec.data.audiences) obj.audiences = rec.data.audiences;
     builtResources.push(obj);
   }
@@ -746,7 +767,15 @@ export function buildData({
     questionsByTrack.get(rec.track).push(qObj);
     for (const cid of rec.data.capabilities) {
       if (!questionsByCap.has(cid)) questionsByCap.set(cid, []);
-      questionsByCap.get(cid).push({ id: rec.id, slug: rec.slug, track: rec.track, text: rec.data.text });
+      questionsByCap.get(cid).push({
+        id: rec.id,
+        slug: rec.slug,
+        track: rec.track,
+        text: rec.data.text,
+        ...(!fixedMeta
+          ? { products: [...new Set((qObj.features ?? []).map((f) => f.product).filter(Boolean))] }
+          : {}),
+      });
     }
   }
 
@@ -755,6 +784,38 @@ export function buildData({
   const newsByCap = new Map();
   const newsByTopic = new Map();
   const sortedNews = [...store.news.values()].sort((a, b) => b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id));
+
+  const productHasGa = new Map();
+  for (const f of builtFeatures.values()) {
+    if ((f.maturity ?? 'ga') === 'ga') productHasGa.set(f.product, true);
+  }
+
+  function buildNonGaSummary(featObjs, forceMixed = false) {
+    if (fixedMeta || !featObjs || featObjs.length === 0) return null;
+    const byMat = new Map();
+    let hasGa = Boolean(forceMixed);
+    for (const raw of featObjs) {
+      const f = typeof raw === 'string' ? builtFeatures.get(raw) : raw;
+      if (!f) continue;
+      const m = f.maturity ?? 'ga';
+      if (m === 'ga') {
+        hasGa = true;
+        continue;
+      }
+      if (!byMat.has(m)) byMat.set(m, new Set());
+      byMat.get(m).add(f.name);
+    }
+    const mats = [...byMat.keys()].sort();
+    if (mats.length === 0) return null;
+    return {
+      non_ga_maturities: mats,
+      non_ga_notes: mats.map((maturity) => ({
+        maturity,
+        mixed: hasGa,
+        features: [...byMat.get(maturity)].sort(),
+      })),
+    };
+  }
 
   for (const rec of sortedNews) {
     for (const cveId of rec.data.cves ?? []) {
@@ -765,6 +826,25 @@ export function buildData({
       if (!newsByCap.has(cid)) newsByCap.set(cid, []);
       newsByCap.get(cid).push({ id: rec.id, title: rec.data.title, date: rec.data.date });
     }
+    const topicNewsCapIds = new Set([
+      ...(rec.data.answer_with.capabilities ?? []),
+      ...(rec.data.answer_with.questions ?? []).flatMap((qid) => builtQuestions.get(qid)?.capabilities ?? []),
+    ]);
+    const topicNewsFeats = [
+      ...new Map(
+        [...topicNewsCapIds]
+          .flatMap((cid) => store.capabilities.get(cid)?.data.features ?? [])
+          .map((fid) => [fid, builtFeatures.get(fid)])
+          .filter(([, f]) => Boolean(f)),
+      ).values(),
+    ];
+    const topicNewsNonGa = buildNonGaSummary(topicNewsFeats);
+    const topicNewsFeatSummary =
+      !fixedMeta && topicNewsFeats.length > 0
+        ? topicNewsFeats
+            .map((f) => ({ name: f.name, product: f.product, maturity: f.maturity ?? 'ga' }))
+            .sort((a, b) => a.product.localeCompare(b.product) || a.name.localeCompare(b.name))
+        : null;
     for (const tid of rec.data.topics ?? []) {
       if (!newsByTopic.has(tid)) newsByTopic.set(tid, []);
       newsByTopic.get(tid).push({
@@ -773,6 +853,8 @@ export function buildData({
         date: rec.data.date,
         heat: rec.data.heat,
         talk_track_30s: rec.data.talk_track_30s,
+        ...(topicNewsNonGa ?? {}),
+        ...(topicNewsFeatSummary ? { features: topicNewsFeatSummary } : {}),
       });
     }
   }
@@ -992,6 +1074,20 @@ export function buildData({
         }
       }
       newsPage.features = nFeatures;
+      const nCapIds = new Set();
+      for (const cap of nCaps) nCapIds.add(cap.id);
+      for (const q of nQuestions) {
+        for (const cd of q.capability_details ?? []) nCapIds.add(cd.id);
+      }
+      for (const d of nDemos) {
+        for (const cid of d.capabilities ?? []) nCapIds.add(cid);
+      }
+      const nCapProds = {};
+      for (const cid of [...nCapIds].sort()) {
+        const feats = store.capabilities.get(cid)?.data.features ?? [];
+        nCapProds[cid] = [...new Set(feats.map((fid) => String(fid).split('/')[0]).filter(Boolean))];
+      }
+      newsPage.capability_products = nCapProds;
     }
     writeOutJson(`news/${rec.id}.json`, newsPage);
 
@@ -1043,9 +1139,13 @@ export function buildData({
       if (!fixedMeta) {
         // Auto-derive clickable products, tracks, and quick Q&A actions from linked graph (zero YAML duplication)
         const nProdMap = new Map();
+        const nProdFeats = new Map();
         const addFeatProd = (raw) => {
           const f = typeof raw === 'string' ? builtFeatures.get(raw) : raw;
-          if (!f || !f.product || nProdMap.has(f.product)) return;
+          if (!f || !f.product) return;
+          if (!nProdFeats.has(f.product)) nProdFeats.set(f.product, new Map());
+          nProdFeats.get(f.product).set(f.id, f);
+          if (nProdMap.has(f.product)) return;
           const p = store.products.get(f.product);
           nProdMap.set(f.product, {
             id: f.product,
@@ -1056,6 +1156,10 @@ export function buildData({
         };
         for (const c of nCaps) for (const f of c.features ?? []) addFeatProd(f);
         for (const q of nQuestions) for (const f of q.features ?? []) addFeatProd(f);
+        for (const [pid, obj] of nProdMap.entries()) {
+          const summary = buildNonGaSummary([...(nProdFeats.get(pid)?.values() ?? [])], Boolean(productHasGa.get(pid)));
+          if (summary) Object.assign(obj, summary);
+        }
         const tierSort = { 'core-platform': 0, 'included-operator': 1, 'add-on-product': 2, 'partner-ecosystem': 3 };
         const nProds = [...nProdMap.values()].sort(
           (a, b) => (tierSort[a.tier] ?? 9) - (tierSort[b.tier] ?? 9) || a.short.localeCompare(b.short),
@@ -1071,12 +1175,26 @@ export function buildData({
         }
         if (nTrackMap.size > 0) todayItem.tracks = [...nTrackMap.values()];
 
+        if (nDemos.length > 0) {
+          todayItem.demos = nDemos.map((d) => ({
+            id: d.id,
+            title: d.title,
+            ...(d.minutes !== undefined ? { minutes: d.minutes } : {}),
+            is_demo: d.is_demo,
+            capabilities: d.capabilities ?? [],
+            environment: { needs: d.environment?.needs ?? '' },
+          }));
+        }
+        if (newsPage.capability_products && Object.keys(newsPage.capability_products).length > 0) {
+          todayItem.capability_products = newsPage.capability_products;
+        }
         if (nQuestions.length > 0) {
-          todayItem.quick_questions = nQuestions.slice(0, 4).map((q) => ({
+          todayItem.quick_questions = nQuestions.map((q) => ({
             id: q.id,
             track: q.track,
             slug: q.slug,
             text: q.text,
+            products: [...new Set((q.features ?? []).map((f) => f.product).filter(Boolean))],
           }));
         }
       }
@@ -1175,13 +1293,72 @@ export function buildData({
     writeOutJson(`tracks/${rec.id}.json`, trackPage);
   }
 
+  // Standalone views (topics/*.json, today.json, search-index.json, flashcards.json) do not render feature cards underneath or sibling track questions above/below — normalize relative spatial pointers cleanly
+  const normalizeStandaloneCardText = (txt) =>
+    typeof txt === 'string'
+      ? txt
+          .replace(/\b(check|see)\s+the\s+([a-z0-9 -]*?)questions?\s+(?:above|below)\b/gi, (_, verb, mod) => `${verb} the related ${mod}question in the track`)
+          .replace(/\b(check|see)\s+(?:the\s+)?(?:linked\s+|verified\s+)?([a-z0-9 -]*?)(?:feature\s+(?:cards?|maturity(?:\s+badge)?(?:\s+and\s+(?:verified|version)\s+scope)?|scope)|hardware\s+scope)\s+below\b/gi, (m) => m.replace(/\s+below$/i, ' in the Portfolio').replace(/\blinked\s+/i, ''))
+      : txt;
+
+  const formatNonGaSuffix = (mats) => {
+    const hasGa = mats.has('ga');
+    const nonGa = [];
+    if (mats.has('tech-preview')) nonGa.push('Technology Preview');
+    if (mats.has('dev-preview')) nonGa.push('Developer Preview');
+    if (mats.has('verify')) nonGa.push('Verify before quoting');
+    if (nonGa.length === 0) return '';
+    return hasGa ? ` (includes ${nonGa.join(' / ')})` : ` (${nonGa.join(' / ')})`;
+  };
+
+  const appendNonGaNoticeForQuestion = (q, text) => {
+    if (fixedMeta || !text) return text;
+    if (/\b(?:Technology Preview|Developer Preview|Verify before quoting)\b/i.test(text)) return text;
+    const featObjs = (q.capabilities ?? [])
+      .flatMap((cid) => store.capabilities.get(cid)?.data.features ?? [])
+      .map((fid) => builtFeatures.get(fid))
+      .filter(Boolean);
+    if (featObjs.length === 0) return text;
+    const mats = new Set(featObjs.map((f) => f.maturity ?? 'ga'));
+    const suffix = formatNonGaSuffix(mats);
+    if (!suffix) return text;
+    const label = suffix.replace(/^\s*\(|\)$/g, '');
+    return `${text} [Feature maturity: ${label} — verify scope in the Portfolio.]`;
+  };
+
+  const appendNonGaNoticeForCapability = (capId, text) => {
+    if (fixedMeta || !text) return text;
+    if (/\b(?:Technology Preview|Developer Preview|Verify before quoting)\b/i.test(text)) return text;
+    const featObjs = (store.capabilities.get(capId)?.data.features ?? [])
+      .map((fid) => builtFeatures.get(fid))
+      .filter(Boolean);
+    if (featObjs.length === 0) return text;
+    const mats = new Set(featObjs.map((f) => f.maturity ?? 'ga'));
+    const suffix = formatNonGaSuffix(mats);
+    if (!suffix) return text;
+    const label = suffix.replace(/^\s*\(|\)$/g, '');
+    return `${text} [Feature maturity: ${label} — verify scope in the Portfolio.]`;
+  };
+
   // 11. Topics (topics/<id>.json)
   for (const rec of [...store.topics.values()].sort((a, b) => a.id.localeCompare(b.id))) {
     const tQuestions = (rec.data.questions ?? [])
       .map((qid) => builtQuestions.get(qid))
       .filter(Boolean)
-      .map((q) => ({ id: q.id, slug: q.slug, track: q.track, text: q.text, answer: q.answer }));
-    const tCaps = (rec.data.capabilities ?? []).map((cid) => builtCapSummaries.get(cid)).filter(Boolean);
+      .map((q) => ({
+        id: q.id,
+        slug: q.slug,
+        track: q.track,
+        text: q.text,
+        answer: fixedMeta ? q.answer : appendNonGaNoticeForQuestion(q, normalizeStandaloneCardText(q.answer)),
+        ...(!fixedMeta
+          ? { products: [...new Set((q.features ?? []).map((f) => f.product).filter(Boolean))] }
+          : {}),
+      }));
+    const tCaps = (rec.data.capabilities ?? [])
+      .map((cid) => builtCapSummaries.get(cid))
+      .filter(Boolean)
+      .map((c) => (fixedMeta ? c : { ...c, concept: appendNonGaNoticeForCapability(c.id, c.concept) }));
     const tNews = newsByTopic.get(rec.id) ?? [];
     const tRes = builtResources.filter((r) => r.topics?.includes(rec.id));
     writeOutJson(`topics/${rec.id}.json`, {
@@ -1218,7 +1395,6 @@ export function buildData({
         ...(typeof e.page === 'number' ? { page: e.page } : {}),
         quote: stripInlineMd(e.quote),
       }));
-  const PARTIAL_CACHE_PRODUCTS = new Set();
   const REG_TO_EVIDENCE_KEY = {
     'de/bsi-grundschutz': { key: 'de-bsi-grundschutz', tier1: true },
     'eu/cra': { key: 'eu-cra', tier1: true },
@@ -1229,11 +1405,7 @@ export function buildData({
     'eu/nis2': { key: 'eu-nis2', tier1: true },
     'gb/ncsc-caf': { key: 'gb-ncsc-caf', tier1: true },
     'us/hipaa': { key: 'us-hipaa', tier1: true },
-    'sa/nca-ecc': {
-      key: 'sa-nca-ecc',
-      tier1: false,
-      note: 'Partial local cache — cached NCA PDF is ECC-1:2018 (5 domains); ECC-2:2024 (4 domains) text is not cached locally yet.',
-    },
+    'sa/nca-ecc': { key: 'sa-nca-ecc', tier1: true },
   };
 
   for (const fw of [...store.frameworks.values()].sort((a, b) => a.id.localeCompare(b.id))) {
@@ -1313,6 +1485,7 @@ export function buildData({
       controls: fwControls,
     };
     if (fw.data.scannable_by) fwPage.scannable_by = fw.data.scannable_by;
+    if (fw.data.scannable_note) fwPage.scannable_note = fw.data.scannable_note;
     if (fw.data.license_note) fwPage.license_note = fw.data.license_note;
     if (fw.data.auditor_guidance) fwPage.auditor_guidance = fw.data.auditor_guidance;
     if (!fixedMeta && evidenceMap) {
@@ -1347,7 +1520,6 @@ export function buildData({
           trustFields = {
             trust_tier: 'tier2_external_reference',
             trust_note:
-              regMap?.note ||
               'External reference — official regulatory PDF is not cached locally (add official PDF to sources/pdfs/ to promote to Tier 1).',
             ...(regClaims.length > 0 ? { evidence: regClaims } : {}),
           };
@@ -1403,22 +1575,39 @@ export function buildData({
       const matchProdIds = new Set([prod.id]);
       if (prod.data.tier === 'core-platform') {
         for (const op of allIncludedOps) matchProdIds.add(op.id);
-        prodPage.included_operators = allIncludedOps.map((op) => ({
-          id: op.id,
-          name: op.data.name,
-          short: op.data.short,
-          summary: op.data.summary,
-          feature_count: [...builtFeatures.values()].filter((f) => f.product === op.id).length,
-        }));
+        prodPage.included_operators = allIncludedOps.map((op) => {
+          const opFeats = [...builtFeatures.values()].filter((f) => f.product === op.id);
+          const nonGa = buildNonGaSummary(opFeats);
+          return {
+            id: op.id,
+            name: op.data.name,
+            short: op.data.short,
+            summary: op.data.summary,
+            feature_count: opFeats.length,
+            ...(nonGa ?? {}),
+          };
+        });
       }
+      const tierSort = { 'core-platform': 0, 'included-operator': 1, 'add-on-product': 2, 'partner-ecosystem': 3 };
       const prodQuestions = [];
       const trackQuestionCounts = new Map();
       for (const q of builtQuestions.values()) {
-        const ownFeatures = q.features.filter((f) => matchProdIds.has(f.product));
+        const ownFeatures = q.features
+          .filter((f) => matchProdIds.has(f.product))
+          .sort(
+            (a, b) =>
+              (a.product === prod.id ? 0 : 1) - (b.product === prod.id ? 0 : 1) ||
+              a.product_name.localeCompare(b.product_name) ||
+              a.name.localeCompare(b.name),
+          );
         if (ownFeatures.length === 0) continue;
         const companionMap = new Map();
+        const companionFeats = new Map();
         for (const f of q.features) {
-          if (matchProdIds.has(f.product) || companionMap.has(f.product)) continue;
+          if (matchProdIds.has(f.product)) continue;
+          if (!companionFeats.has(f.product)) companionFeats.set(f.product, new Map());
+          companionFeats.get(f.product).set(f.id, f);
+          if (companionMap.has(f.product)) continue;
           const cp = store.products.get(f.product);
           companionMap.set(f.product, {
             id: f.product,
@@ -1427,6 +1616,13 @@ export function buildData({
             ...(cp?.data.tier ? { tier: cp.data.tier } : {}),
           });
         }
+        for (const [cid, cobj] of companionMap.entries()) {
+          const summary = buildNonGaSummary([...(companionFeats.get(cid)?.values() ?? [])], Boolean(productHasGa.get(cid)));
+          if (summary) Object.assign(cobj, summary);
+        }
+        const sortedCompanions = [...companionMap.values()].sort(
+          (a, b) => (tierSort[a.tier] ?? 9) - (tierSort[b.tier] ?? 9) || a.name.localeCompare(b.name),
+        );
         const tr = store.tracks.get(q.track);
         prodQuestions.push({
           id: q.id,
@@ -1437,16 +1633,26 @@ export function buildData({
           ...(q.why_they_ask ? { why_they_ask: q.why_they_ask } : {}),
           answer: q.answer,
           ...(q.say_it_like_this ? { say_it_like_this: q.say_it_like_this } : {}),
-          product_features: ownFeatures.map((f) => ({
-            id: f.id,
-            name: f.name,
-            summary: f.summary,
-            maturity: f.maturity,
-            ...(f.since ? { since: f.since } : {}),
-            ...(f.support ? { support: f.support } : {}),
-            docs_url: f.docs_url,
-          })),
-          ...(companionMap.size > 0 ? { companion_products: [...companionMap.values()] } : {}),
+          product_features: ownFeatures.map((f) => {
+            const ownerProd = f.product !== prod.id ? store.products.get(f.product) : null;
+            return {
+              id: f.id,
+              name: f.name,
+              summary: f.summary,
+              maturity: f.maturity,
+              ...(f.since ? { since: f.since } : {}),
+              ...(f.support ? { support: f.support } : {}),
+              docs_url: f.docs_url,
+              ...(f.product !== prod.id
+                ? {
+                    product: f.product,
+                    product_name: ownerProd?.data.name ?? f.product_name,
+                    ...(ownerProd?.data.tier ? { product_tier: ownerProd.data.tier } : {}),
+                  }
+                : {}),
+            };
+          }),
+          ...(sortedCompanions.length > 0 ? { companion_products: sortedCompanions } : {}),
         });
         trackQuestionCounts.set(q.track, (trackQuestionCounts.get(q.track) ?? 0) + 1);
       }
@@ -1494,10 +1700,10 @@ export function buildData({
         for (const rel of prodPage.releases ?? []) {
           prodClaims.push(...mapEvidenceList(`Release ${rel.version}`, evidenceMap.releases?.[`${prod.id}@${rel.version}`]));
         }
-        if (PARTIAL_CACHE_PRODUCTS.has(prod.id) || prodClaims.length === 0) {
+        if (prodClaims.length === 0) {
           prodPage.trust_tier = 'tier2_external_reference';
           prodPage.trust_note =
-            'Partial local cache — standalone product security documentation is not cached locally; listed quotes cover references verified in cached Red Hat platform PDFs.';
+            'External reference — no verbatim product quotes bound in docs/evidence-map.yaml yet.';
         } else {
           prodPage.trust_tier = 'tier1_source_verified';
         }
@@ -1519,7 +1725,14 @@ export function buildData({
       controls: controlsByHub.get(h.hub) ?? [],
     }));
     const cGaps = (rec.data.gaps ?? []).map((g) => builtGaps.get(g)).filter(Boolean);
-    const cLabs = (rec.data.labs ?? []).map((k) => builtLabs.get(k)).filter(Boolean);
+    const cLabs = (rec.data.labs ?? [])
+      .map((k) => {
+        const base = builtLabs.get(k);
+        if (!base) return null;
+        const labProds = !fixedMeta && productsByLab.has(k) ? [...productsByLab.get(k)].sort() : [];
+        return labProds.length > 0 ? { ...base, products: labProds } : base;
+      })
+      .filter(Boolean);
     const cDemos = (demosByCap.get(rec.id) ?? []).slice().sort((a, b) => a.title.localeCompare(b.title));
     const cQuestions = questionsByCap.get(rec.id) ?? [];
     const cNews = newsByCap.get(rec.id) ?? [];
@@ -1605,14 +1818,17 @@ export function buildData({
   let oneThing = [
     ...[...store.terms.values()]
       .filter((t) => t.data.status === 'reviewed')
-      .map((t) => ({ id: t.id, kind: 'term', title: t.data.term, summary: t.data.definition, route: `/glossary/${t.id}` })),
+      .map((t) => ({ id: t.id, kind: 'term', title: t.data.term, summary: normalizeStandaloneCardText(t.data.definition), route: `/glossary/${t.id}` })),
     ...[...store.questions.values()]
       .filter((q) => q.data.status === 'reviewed')
       .map((q) => ({
         id: q.id,
         kind: 'question',
         title: q.data.text,
-        summary: fixedMeta ? q.data.answer : (q.data.say_it_like_this ?? q.data.answer),
+        summary: appendNonGaNoticeForQuestion(
+          q.data,
+          normalizeStandaloneCardText(fixedMeta ? q.data.answer : (q.data.say_it_like_this ?? q.data.answer)),
+        ),
         route: `/track/${q.track}?q=${q.slug}`,
       })),
   ].sort((a, b) => a.id.localeCompare(b.id));
@@ -1622,7 +1838,7 @@ export function buildData({
         id: t.id,
         kind: 'term',
         title: t.data.term,
-        summary: t.data.definition,
+        summary: normalizeStandaloneCardText(t.data.definition),
         route: `/glossary/${t.id}`,
       })),
       ...[...store.questions.values()]
@@ -1631,7 +1847,7 @@ export function buildData({
           id: q.id,
           kind: 'question',
           title: q.data.text,
-          summary: q.data.say_it_like_this ?? q.data.answer,
+          summary: appendNonGaNoticeForQuestion(q.data, normalizeStandaloneCardText(q.data.say_it_like_this ?? q.data.answer)),
           route: `/track/${q.track}?q=${q.slug}`,
         })),
     ].sort((a, b) => a.id.localeCompare(b.id));
@@ -1703,6 +1919,7 @@ export function buildData({
       url: fw.data.url,
       aliases: fw.data.aliases,
       ...(fw.data.scannable_by ? { scannable_by: fw.data.scannable_by } : {}),
+      ...(fw.data.scannable_note ? { scannable_note: fw.data.scannable_note } : {}),
       control_count: [...builtControls.values()].filter((c) => c.framework === fw.id).length,
     }));
 
@@ -1771,61 +1988,89 @@ export function buildData({
       segments: (rec.data.featured_for ?? []).join(','),
     });
   }
+  const formatSearchMaturityPrefix = (featObjs) => {
+    if (fixedMeta || !featObjs || featObjs.length === 0) return '';
+    const mats = new Set(featObjs.map((f) => f.maturity ?? 'ga'));
+    const suffix = formatNonGaSuffix(mats);
+    if (!suffix) return '';
+    const label = suffix.replace(/^\s*\(|\)$/g, '').replace(/^includes /, 'Includes ');
+    return `[${label}] `;
+  };
   for (const q of builtQuestions.values()) {
     const trRec = store.tracks.get(q.track);
     const inheritedSegs =
       !fixedMeta && (!q.segments || q.segments.length === 0)
         ? (trRec?.data.featured_for ?? [])
         : (q.segments ?? []);
+    const qFeatObjs = (q.capabilities ?? [])
+      .flatMap((cid) => store.capabilities.get(cid)?.data.features ?? [])
+      .map((fid) => builtFeatures.get(fid))
+      .filter(Boolean);
+    const qProdIds = [...new Set(qFeatObjs.map((f) => f.product).filter(Boolean))];
     searchDocs.push({
       id: `question:${q.id}`,
       type: 'question',
       title: q.text,
-      text: `${q.answer} ${q.why_they_ask ?? ''} ${q.say_it_like_this ?? ''}`,
+      text: fixedMeta
+        ? `${q.answer} ${q.why_they_ask ?? ''} ${q.say_it_like_this ?? ''}`
+        : `${formatSearchMaturityPrefix(qFeatObjs)}${normalizeStandaloneCardText(`${q.answer} ${q.why_they_ask ?? ''} ${q.say_it_like_this ?? ''}`)}`,
       aliases: (q.variants ?? []).join(' | '),
       tags: (q.tags ?? []).join(' '),
       route: `/track/${q.track}?q=${q.slug}`,
       official_url: '',
       segments: inheritedSegs.join(','),
+      ...(!fixedMeta && qProdIds.length > 0 ? { products: qProdIds.join(',') } : {}),
     });
   }
   for (const c of builtCapSummaries.values()) {
+    const capFeatObjs = (store.capabilities.get(c.id)?.data.features ?? [])
+      .map((fid) => builtFeatures.get(fid))
+      .filter(Boolean);
+    const capProdIds = [...new Set(capFeatObjs.map((f) => f.product).filter(Boolean))];
     searchDocs.push({
       id: `capability:${c.id}`,
       type: 'capability',
       title: c.name,
-      text: c.concept,
+      text: fixedMeta ? c.concept : `${formatSearchMaturityPrefix(capFeatObjs)}${c.concept}`,
       aliases: '',
       tags: (c.tags ?? []).join(' '),
       route: `/capability/${c.id}`,
       official_url: '',
       segments: '',
+      ...(!fixedMeta && capProdIds.length > 0 ? { products: capProdIds.join(',') } : {}),
     });
   }
+  const extraProdAliases = {
+    ocp: ['openshift', 'red hat openshift'],
+    'connectivity-link': ['RHCL', 'Kuadrant'],
+    keycloak: ['RHBK'],
+    'openshift-ai': ['RHOAI'],
+    'openshift-virtualization': ['vm', 'vms', 'virtual machine', 'virtual machines', 'virtualization', 'CNV'],
+    'sandboxed-containers': ['OSC'],
+    'service-mesh': ['OSSM'],
+    gitops: ['ArgoCD'],
+    'file-integrity-operator': ['FIO'],
+    conforma: ['Enterprise Contract'],
+    tpa: ['Trustify'],
+  };
   if (!fixedMeta) {
-    const extraProdAliases = {
-      ocp: ['openshift', 'red hat openshift'],
-      'connectivity-link': ['RHCL'],
-      keycloak: ['RHBK'],
-      'openshift-ai': ['RHOAI'],
-      'openshift-virtualization': ['vm', 'vms', 'virtual machine', 'virtual machines', 'virtualization', 'CNV'],
-      'sandboxed-containers': ['OSC'],
-      'service-mesh': ['OSSM'],
-      gitops: ['ArgoCD'],
-      'file-integrity-operator': ['FIO'],
-      conforma: ['Enterprise Contract'],
-      tpa: ['Trustify'],
-    };
     const extraProdSearchAliases = {
       quay: ['container registry', 'image registry', 'private registry', 'openshift registry', 'registry'],
     };
     for (const prod of [...store.products.values()].sort((a, b) => a.id.localeCompare(b.id))) {
       const strippedShort = /^RH[A-Z]{2,}/i.test(prod.data.short) ? prod.data.short.replace(/^RH/i, '') : '';
+      const noVendorPrefix = prod.data.name.replace(/^Red Hat\s+(?:build of\s+)?/i, '').trim();
+      const noPlatformSuffix = noVendorPrefix.replace(/\s+for\s+(?:Red Hat\s+OpenShift|Kubernetes)$/i, '').trim();
+      const rawNoPlatformSuffix = prod.data.name.replace(/\s+for\s+(?:Red Hat\s+OpenShift|Kubernetes)$/i, '').trim();
+      const derivedNameAliases = [noVendorPrefix, noPlatformSuffix, rawNoPlatformSuffix].filter(
+        (v) => v && v.length >= 4 && v !== prod.data.name,
+      );
       const exactAliases = [
         prod.id,
         prod.data.short,
         ...(strippedShort ? [strippedShort] : []),
         ...(extraProdAliases[prod.id] ?? []),
+        ...derivedNameAliases,
         prod.data.name,
       ];
       const aliasParts = [
@@ -1838,13 +2083,30 @@ export function buildData({
         prod.data.name.toLowerCase().includes(prod.data.short.toLowerCase()) || prod.data.name.includes('(')
           ? prod.data.name
           : `${prod.data.name} (${prod.data.short})`;
+      const prodFeatObjs = [...builtFeatures.values()].filter((f) => f.product === prod.id);
+      const knownVerSet = new Set();
+      if (docsVerMatch) knownVerSet.add(docsVerMatch[1]);
+      for (const f of prodFeatObjs) {
+        const s = String(f.since ?? '').trim();
+        if (/^\d+(?:\.\d+)*$/.test(s)) {
+          const m2 = s.match(/^(\d+(?:\.\d+)?)/);
+          if (m2) knownVerSet.add(m2[1]);
+        }
+      }
+      if (prod.id === 'openshift-virtualization') {
+        for (const r of store.releases.get('ocp')?.data.releases ?? []) {
+          if (r.version) knownVerSet.add(String(r.version));
+        }
+      }
       searchDocs.push({
         id: `product:${prod.id}`,
         type: 'product',
         title: prodTitle,
-        text: `${prod.data.summary} ${(prod.data.upstream ?? []).join(' ')}`,
+        text: `${formatSearchMaturityPrefix(prodFeatObjs)}${prod.data.summary} ${(prod.data.upstream ?? []).join(' ')}`,
         aliases: [...new Set(aliasParts)].join(' | '),
         exact_aliases: [...new Set(exactAliases)].join('|'),
+        known_versions: [...knownVerSet].sort().join('|'),
+        tier: prod.data.tier ?? '',
         tags: [...(prod.data.tags ?? []), prod.id, ...(docsVerMatch ? [docsVerMatch[1]] : [])].join(' '),
         route: `/product/${prod.id}`,
         official_url: prod.data.docs,
@@ -1862,6 +2124,7 @@ export function buildData({
         route: `/lab/${lab.key}`,
         official_url: lab.url,
         segments: '',
+        ...(lab.products && lab.products.length > 0 ? { products: lab.products.join(',') } : {}),
       });
     }
   }
@@ -1873,7 +2136,7 @@ export function buildData({
       title: f.name,
       text: fixedMeta
         ? `${f.product_short} ${f.product_name} ${f.summary} ${f.stages.join(' ')}`
-        : `${f.product_name}: ${f.summary}`,
+        : `${f.maturity === 'tech-preview' ? '[Technology Preview] ' : f.maturity === 'dev-preview' ? '[Developer Preview] ' : f.maturity === 'verify' ? '[Verify before quoting] ' : ''}${normalizeStandaloneCardText(`${f.product_name}: ${f.summary}`)}`,
       aliases: fixedMeta ? f.id : '',
       tags: fixedMeta
         ? (f.tags ?? []).join(' ')
@@ -1890,6 +2153,14 @@ export function buildData({
     });
   }
   for (const d of builtDemos.values()) {
+    const demoProdIds = [
+      ...new Set(
+        (d.capabilities ?? [])
+          .flatMap((cid) => store.capabilities.get(cid)?.data.features ?? [])
+          .map((fid) => builtFeatures.get(fid)?.product)
+          .filter(Boolean),
+      ),
+    ];
     searchDocs.push({
       id: `demo:${d.id}`,
       type: 'demo',
@@ -1900,6 +2171,12 @@ export function buildData({
       route: `/demo/${d.id}`,
       official_url: d.sources?.[0] ?? '',
       segments: '',
+      ...(!fixedMeta
+        ? {
+            ...(demoProdIds.length > 0 ? { products: demoProdIds.join(',') } : {}),
+            ...(d.environment?.needs ? { env_needs: d.environment.needs } : {}),
+          }
+        : {}),
     });
   }
   const formatFrameworkLabel = (name, version) => {
@@ -1913,20 +2190,45 @@ export function buildData({
   if (!fixedMeta) {
     for (const fw of [...store.frameworks.values()].sort((a, b) => a.id.localeCompare(b.id))) {
       const profs = fw.data.scannable_by ?? [];
-      const ctrlCount = [...builtControls.values()].filter((c) => c.framework === fw.id).length;
+      const fwCtrls = [...builtControls.values()].filter((c) => c.framework === fw.id);
+      const ctrlCount = fwCtrls.length;
+      const fwCtrlKeys = new Set(fwCtrls.map((c) => c.key));
+      const rawBareVer = fw.data.version ? String(fw.data.version).replace(/^v(?=\d)/i, '') : '';
+      const bareVer = /^\d+\.\d+(?:\.\d+)?$/.test(rawBareVer) && !fwCtrlKeys.has(rawBareVer) ? rawBareVer : '';
+      const bareMajorMinor =
+        bareVer && /^\d+\.\d+\.\d+$/.test(bareVer) ? bareVer.split('.').slice(0, 2).join('.') : '';
+      const fwVerTokens = [
+        ...(bareVer ? [bareVer, `v${bareVer}`] : []),
+        ...(bareMajorMinor && !fwCtrlKeys.has(bareMajorMinor) ? [bareMajorMinor, `v${bareMajorMinor}`] : []),
+      ];
+      const unversionedFwAliases = (fw.data.aliases ?? []).filter((a) => !/\bv?\d+(?:\.\d+)*$/i.test(a.trim()));
       const fwAliases = [
         ...(fw.data.aliases ?? []),
+        ...(bareVer ? [bareVer, ...unversionedFwAliases.map((a) => `${a} ${bareVer}`)] : []),
+        ...(bareMajorMinor && !fwCtrlKeys.has(bareMajorMinor)
+          ? [`v${bareMajorMinor}`, ...unversionedFwAliases.map((a) => `${a} v${bareMajorMinor}`)]
+          : []),
         fw.id,
       ];
-      const fwExactAliases = [...new Set([fw.id, fw.data.name, ...(fw.data.aliases ?? [])])];
+      const fwExactAliases = [
+        ...new Set([
+          fw.id,
+          fw.data.name,
+          ...(fw.data.aliases ?? []),
+          ...(bareVer ? [bareVer, ...unversionedFwAliases.map((a) => `${a} ${bareVer}`)] : []),
+          ...(bareMajorMinor && !fwCtrlKeys.has(bareMajorMinor)
+            ? [...unversionedFwAliases.map((a) => `${a} v${bareMajorMinor}`)]
+            : []),
+        ]),
+      ];
       searchDocs.push({
         id: `framework:${fw.id}`,
         type: 'framework',
         title: formatFrameworkLabel(fw.data.name, fw.data.version),
-        text: `${fw.data.publisher} — ${ctrlCount} mapped controls across shared OpenShift security hubs.${profs.length > 0 ? ` Automated technical scans available via included OpenShift Compliance Operator profiles (${profs.join(', ')}).` : ''}`,
+        text: `${fw.data.publisher} — ${ctrlCount} controls.${profs.length > 0 ? ` Compliance Operator: ${profs.join(', ')}.` : ''}${fw.data.scannable_note ? ` ${fw.data.scannable_note}` : ''}`,
         aliases: fwAliases.join(' | '),
         exact_aliases: fwExactAliases.join('|'),
-        tags: `framework compliance ${fw.id} ${fw.data.publisher}${profs.length > 0 ? ` compliance operator ${profs.join(' ')}` : ''}`,
+        tags: `framework compliance ${fw.id} ${fw.data.publisher}${fwVerTokens.length > 0 ? ` ${fwVerTokens.join(' ')}` : ''}${profs.length > 0 ? ` compliance operator ${profs.join(' ')}` : ''}`,
         route: `/framework/${fw.id}`,
         official_url: fw.data.url ?? '',
         segments: '',
@@ -1935,7 +2237,30 @@ export function buildData({
   }
   for (const c of builtControls.values()) {
     const fw = store.frameworks.get(c.framework);
+    const rawFwVer = fw?.data?.version ? String(fw.data.version).replace(/^v(?=\d)/i, '') : '';
+    const fwBareVer = /^\d+\.\d+(?:\.\d+)?$/.test(rawFwVer) ? rawFwVer : '';
+    const fwMajorMinor =
+      fwBareVer && /^\d+\.\d+\.\d+$/.test(fwBareVer) ? fwBareVer.split('.').slice(0, 2).join('.') : '';
+    const fwCtrlVerTags = [
+      ...(fwBareVer ? [fwBareVer, `v${fwBareVer}`] : []),
+      ...(fwMajorMinor ? [fwMajorMinor, `v${fwMajorMinor}`] : []),
+    ];
     const aliasPairs = (fw?.data.aliases ?? []).map((a) => `${a} ${c.key}`);
+    if (!fixedMeta && /^A\.\d/i.test(c.key)) {
+      const bareKey = c.key.slice(2);
+      for (const a of fw?.data.aliases ?? []) {
+        aliasPairs.push(`${a} ${bareKey}`);
+      }
+      aliasPairs.push(`${c.framework} ${bareKey}`);
+    }
+    if (!fixedMeta && fwBareVer) {
+      for (const a of (fw?.data.aliases ?? []).filter((al) => !/\bv?\d+(?:\.\d+)*$/i.test(al.trim()))) {
+        aliasPairs.push(`${a} ${fwBareVer} ${c.key}`, `${a} v${fwBareVer} ${c.key}`);
+        if (fwMajorMinor) {
+          aliasPairs.push(`${a} ${fwMajorMinor} ${c.key}`, `${a} v${fwMajorMinor} ${c.key}`);
+        }
+      }
+    }
     aliasPairs.push(`${c.framework} ${c.key}`, c.id);
     const hubName = store.hubs.get(c.hub)?.data.name ?? c.hub;
     const resLabel = resolutionLabels.get(c.resolution) ?? c.resolution;
@@ -1945,15 +2270,55 @@ export function buildData({
       title: `${c.framework_name} ${c.key} — ${c.title}`,
       text: fixedMeta ? `${c.title} ${c.hub} ${c.resolution}` : `${c.title} — ${hubName} (${resLabel})`,
       aliases: aliasPairs.join(' | '),
-      tags: fixedMeta ? '' : `${c.hub} ${c.resolution}`,
+      tags: fixedMeta
+        ? ''
+        : `compliance ${c.hub} ${c.resolution}${fwCtrlVerTags.length > 0 ? ` ${fwCtrlVerTags.join(' ')}` : ''}`,
       route: `/control/${c.framework}/${encodeURIComponent(c.key)}`,
       official_url: fw?.data.url ?? '',
       segments: '',
     });
   }
+  const extractRegulationCitations = (regData) => {
+    if (!regData) return [];
+    const src = [
+      regData.summary ?? '',
+      regData.enforcement_note ?? '',
+      regData.auditor_guidance?.scope_and_isolation ?? '',
+      ...(regData.auditor_guidance?.what_auditors_ask ?? []),
+      ...(regData.auditor_guidance?.evidence_artifacts ?? []),
+    ].join(' ');
+    const out = new Set();
+    for (const m of src.matchAll(/\bArt(?:icle)?s?\.?\s*(\d+(?:\s*(?:[-–/]\s*\d+|,\s*\d+))*)/gi)) {
+      const spec = m[1];
+      for (const part of spec.split(/[,/]/)) {
+        const rangeMatch = part.trim().match(/^(\d+)\s*[-–]\s*(\d+)$/);
+        if (rangeMatch) {
+          const a = Number(rangeMatch[1]);
+          const b = Number(rangeMatch[2]);
+          if (b >= a && b - a <= 10) {
+            for (let n = a; n <= b; n++) out.add(`Art ${n}`);
+          } else {
+            out.add(`Art ${a}`);
+            out.add(`Art ${b}`);
+          }
+        } else {
+          const numMatch = part.trim().match(/^(\d+)$/);
+          if (numMatch) out.add(`Art ${numMatch[1]}`);
+        }
+      }
+    }
+    for (const m of src.matchAll(/(?:§\s*)?(164\.\d+(?:\([a-z0-9]+\))*)/gi)) {
+      const full = m[1];
+      out.add(full);
+      const base = full.match(/^164\.\d+/)?.[0];
+      if (base) out.add(base);
+    }
+    return [...out];
+  };
   for (const r of allRegulationsList) {
     const regRec = store.regulations.get(r.id);
     const hubNames = r.hubs.map((hid) => store.hubs.get(hid)?.data.name ?? hid).join(', ');
+    const regCitations = fixedMeta ? [] : extractRegulationCitations(regRec?.data);
     searchDocs.push({
       id: `regulation:${r.id}`,
       type: 'regulation',
@@ -1961,8 +2326,16 @@ export function buildData({
       text: fixedMeta
         ? `${r.region} ${r.segments.join(' ')} ${r.hubs.join(' ')}`
         : regRec?.data.summary || `${r.region.toUpperCase()} — ${hubNames}`,
-      aliases: (r.aliases ?? []).join(' | '),
-      tags: fixedMeta ? (r.tags ?? []).join(' ') : [...(r.tags ?? []), r.region, ...r.segments, ...r.hubs].join(' '),
+      aliases: [...(r.aliases ?? []), ...regCitations].join(' | '),
+      ...(!fixedMeta
+        ? {
+            exact_aliases: [...new Set([r.name, ...(r.aliases ?? [])])].join('|'),
+            ...(regCitations.length > 0 ? { citations: regCitations.join(' | ') } : {}),
+          }
+        : {}),
+      tags: fixedMeta
+        ? (r.tags ?? []).join(' ')
+        : ['regulation', 'compliance', ...(r.tags ?? []), r.region, ...r.segments, ...r.hubs].join(' '),
       route: `/regulation/${r.region}/${r.id.split('/')[1]}`,
       official_url: r.url,
       segments: r.segments.join(','),
@@ -1987,11 +2360,19 @@ export function buildData({
       : (n.data.they_will_ask ?? [])
           .map((item) => (typeof item === 'string' ? item : `${item.ask} ${item.answer}`))
           .join(' ');
+    const nCapIds = new Set([
+      ...(n.data.answer_with?.capabilities ?? []),
+      ...(n.data.answer_with?.questions ?? []).flatMap((qid) => builtQuestions.get(qid)?.capabilities ?? []),
+    ]);
+    const nFeatObjs = [...nCapIds]
+      .flatMap((cid) => store.capabilities.get(cid)?.data.features ?? [])
+      .map((fid) => builtFeatures.get(fid))
+      .filter(Boolean);
     searchDocs.push({
       id: `news:${n.id}`,
       type: 'news',
       title: n.data.title,
-      text: `${n.data.what_happened} ${n.data.why_customers_care} ${n.data.talk_track_30s}${qaText ? ` ${qaText}` : ''}`,
+      text: `${fixedMeta ? '' : formatSearchMaturityPrefix(nFeatObjs)}${n.data.what_happened} ${n.data.why_customers_care} ${n.data.talk_track_30s}${qaText ? ` ${qaText}` : ''}`,
       aliases: (n.data.cves ?? []).join(' | '),
       tags: (n.data.tags ?? []).join(' '),
       route: `/news/${n.id}`,
@@ -2020,7 +2401,9 @@ export function buildData({
       title: term.term,
       text: term.definition,
       aliases: (term.aliases ?? []).join(' | '),
-      tags: (term.tags ?? []).join(' '),
+      tags: fixedMeta
+        ? (term.tags ?? []).join(' ')
+        : [...(term.tags ?? []), ...(term.category ? [term.category] : [])].join(' '),
       route: `/glossary/${term.id}`,
       official_url: '',
       segments: '',
@@ -2037,6 +2420,12 @@ export function buildData({
       route: `/resources`,
       official_url: res.url,
       segments: '',
+      ...(!fixedMeta
+        ? {
+            ...(res.products && res.products.length > 0 ? { products: res.products.join(',') } : {}),
+            ...(res.addon_only ? { addon_only: '1' } : {}),
+          }
+        : {}),
     });
   }
 
@@ -2052,19 +2441,25 @@ export function buildData({
           .map((d) => `${d.item} ${d.impact} ${d.replacement}`)
           .join(' ');
         const strippedRelShort = /^RH[A-Z]{2,}/i.test(prod.data.short) ? prod.data.short.replace(/^RH/i, '') : '';
+        const noVendorRelName = prod.data.name.replace(/^Red Hat\s+(?:build of\s+)?/i, '').trim();
+        const noPlatRelName = noVendorRelName.replace(/\s+for\s+(?:Red Hat\s+OpenShift|Kubernetes)$/i, '').trim();
+        const derivedRelNames = [noVendorRelName, noPlatRelName].filter(
+          (v) => v && v.length >= 4 && v !== prod.data.name,
+        );
         const majorMatch = String(rel.version).match(/^(\d+)\.0$/);
         const majorVer = majorMatch ? majorMatch[1] : '';
+        const relExtraAliases = [...(extraProdAliases[prodId] ?? []), ...derivedRelNames];
         const relAliasList = [
           `${prod.data.short} ${rel.version}`,
           ...(strippedRelShort ? [`${strippedRelShort} ${rel.version}`] : []),
           `${prodId} ${rel.version}`,
-          ...(prodId === 'ocp' ? [`openshift ${rel.version}`] : []),
+          ...relExtraAliases.map((a) => `${a} ${rel.version}`),
           ...(majorVer
             ? [
                 `${prod.data.short} ${majorVer}`,
                 ...(strippedRelShort ? [`${strippedRelShort} ${majorVer}`] : []),
                 `${prodId} ${majorVer}`,
-                ...(prodId === 'ocp' ? [`openshift ${majorVer}`] : []),
+                ...relExtraAliases.map((a) => `${a} ${majorVer}`),
               ]
             : []),
           'whats new',
@@ -2110,6 +2505,7 @@ export function buildData({
         const extras = [];
         if (!/\bairgap\b/i.test(doc.aliases ?? '')) extras.push('airgap');
         if (!/\bair-gap\b/i.test(doc.aliases ?? '')) extras.push('air-gap');
+        if (!/\bairgapped\b/i.test(doc.aliases ?? '')) extras.push('airgapped');
         if (extras.length > 0) doc.aliases = [doc.aliases, ...extras].filter(Boolean).join(' | ');
       }
     }
@@ -2119,13 +2515,27 @@ export function buildData({
     fields: ['title', 'aliases', 'tags', 'text'],
     storeFields: fixedMeta
       ? ['title', 'type', 'route', 'official_url', 'segments', 'text']
-      : ['title', 'type', 'route', 'official_url', 'segments', 'text', 'exact_aliases', 'tier'],
+      : [
+          'title',
+          'type',
+          'route',
+          'official_url',
+          'segments',
+          'text',
+          'exact_aliases',
+          'known_versions',
+          'tier',
+          'products',
+          'env_needs',
+          'addon_only',
+          'citations',
+        ],
     ...(!fixedMeta
       ? {
           tokenize: (text) =>
             text
               .toLowerCase()
-              .split(/[^a-z0-9.]+|(?<!\d)\.(?!\d)/)
+              .split(/[^a-z0-9.]+|(?<!\d)\.(?!\d)|(?<![a-z0-9])\.|\.(?![a-z0-9])/)
               .filter(Boolean),
         }
       : {}),
@@ -2317,23 +2727,6 @@ ${rssItems}
       if (!gapFirstTrack.has(gid)) gapFirstTrack.set(gid, rec.id);
     }
   }
-  const prodTierByShort = new Map();
-  const prodLabelByShort = new Map();
-  for (const prod of store.products.values()) {
-    const inferredTier =
-      prod.data.tier ??
-      (prod.id === 'ocp'
-        ? 'core-platform'
-        : (prod.data.sku?.offerings ?? []).some((o) => /included with/i.test(o))
-          ? 'included-operator'
-          : 'add-on-product');
-    prodTierByShort.set(prod.data.short, inferredTier);
-    const fullLabel =
-      prod.data.name.toLowerCase().includes(prod.data.short.toLowerCase()) || prod.data.name.includes('(')
-        ? prod.data.name
-        : `${prod.data.name} (${prod.data.short})`;
-    prodLabelByShort.set(prod.data.short, fullLabel);
-  }
 
   for (const t of fundamentalTerms) {
     flashcards.push({
@@ -2365,21 +2758,31 @@ ${rssItems}
       route: `/glossary/${t.id}`,
     });
   }
+  const formatProdLabel = (f) =>
+    f.product_name.toLowerCase().includes(f.product_short.toLowerCase()) || f.product_name.includes('(')
+      ? f.product_name
+      : `${f.product_name} (${f.product_short})`;
+  const formatScenarioProdLabels = (feats) => {
+    const byLabel = new Map();
+    for (const f of feats) {
+      const label = formatProdLabel(f);
+      if (!byLabel.has(label)) byLabel.set(label, new Set());
+      byLabel.get(label).add(f.maturity ?? 'ga');
+    }
+    return [...byLabel.entries()].map(([label, mats]) => `${label}${formatNonGaSuffix(mats)}`);
+  };
+
   for (const hub of [...store.hubs.values()].sort((a, b) => a.data.name.localeCompare(b.data.name))) {
-    const hubCapInfos = (capsByHub.get(hub.id) ?? [])
-      .map((hc) => capTierInfo.get(hc.id))
+    const hubFeatObjs = (capsByHub.get(hub.id) ?? [])
+      .flatMap((hc) => store.capabilities.get(hc.id)?.data.features ?? [])
+      .map((fid) => builtFeatures.get(fid))
       .filter(Boolean);
-    const platShortProds = [...new Set(hubCapInfos.flatMap((info) => info.platformProducts ?? []))];
-    const addonShortProds = [...new Set(hubCapInfos.flatMap((info) => info.addonProducts ?? []))];
-    const platNames = platShortProds
-      .filter((p) => {
-        const tier = prodTierByShort.get(p);
-        return tier === 'core-platform' || tier === 'included-operator';
-      })
-      .map((p) => prodLabelByShort.get(p) ?? p);
-    const addonNames = addonShortProds
-      .filter((p) => prodTierByShort.get(p) === 'add-on-product')
-      .map((p) => prodLabelByShort.get(p) ?? p);
+    const platNames = formatScenarioProdLabels(
+      hubFeatObjs.filter((f) => f.product_tier === 'core-platform' || f.product_tier === 'included-operator'),
+    );
+    const addonNames = formatScenarioProdLabels(
+      hubFeatObjs.filter((f) => f.product_tier === 'add-on-product'),
+    );
     const parts = [hub.data.summary];
     if (platNames.length > 0) parts.push(`Included with OpenShift: ${platNames.join(', ')}.`);
     if (addonNames.length > 0) parts.push(`Optional add-ons: ${addonNames.join(', ')}.`);
@@ -2400,6 +2803,7 @@ ${rssItems}
 
   for (const fw of [...store.frameworks.values()].sort((a, b) => a.id.localeCompare(b.id))) {
     const profs = fw.data.scannable_by ?? [];
+    const scanNote = fw.data.scannable_note ? ` ${fw.data.scannable_note}` : '';
     const fwLabel = formatFrameworkLabel(fw.data.name, fw.data.version);
     flashcards.push({
       id: `comp:fw:${fw.id}`,
@@ -2407,30 +2811,22 @@ ${rssItems}
       prompt: `How does OpenShift support technical evidence for ${fwLabel}?`,
       answer: `Published by ${fw.data.publisher}. ${profs.length > 0 ? `Once installed and scheduled, the included OpenShift Compliance Operator scans technical platform rules using profiles (${profs.join(', ')}), while manual and organizational controls stay with process and GRC.` : 'Mapped across shared technical control hubs on OpenShift so built-in platform controls (and optional add-ons where chosen) supply objective technical evidence while people and GRC complete formal audit sign-off.'}`,
       talk_track: profs.length > 0
-        ? `Instead of annual manual checklists, the included OpenShift Compliance Operator runs ${profs.slice(0, 2).join(' and ')} on schedule to produce repeatable technical platform and node evidence alongside your manual and organizational controls.`
-        : `Because related controls map into shared hubs, technical evidence collected once on OpenShift supports ${fw.data.name} alongside other mapped benchmarks and regulations.`,
+        ? `Instead of annual manual checklists, the included OpenShift Compliance Operator runs ${profs.join(', ')} on schedule to produce repeatable technical platform and node evidence alongside your manual and organizational controls.${scanNote}`
+        : `Because related controls map into shared hubs, technical evidence collected once on OpenShift supports ${fw.data.name} alongside other mapped benchmarks and regulations.${scanNote}`,
       hint: `Global framework · ${fw.data.publisher}`,
       difficulty: 'basic',
       route: `/framework/${fw.id}`,
     });
   }
   // Deck 3: Which Product Solves It? (4-Layer Scenario Quiz — zero YAML duplication!)
-  const formatProdLabel = (f) =>
-    f.product_name.toLowerCase().includes(f.product_short.toLowerCase()) || f.product_name.includes('(')
-      ? f.product_name
-      : `${f.product_name} (${f.product_short})`;
   for (const cap of [...store.capabilities.values()].sort((a, b) => a.id.localeCompare(b.id))) {
     const featObjs = (cap.data.features ?? []).map((fid) => builtFeatures.get(fid)).filter(Boolean);
-    const platProds = [...new Set(
-      featObjs
-        .filter((f) => f.product_tier === 'core-platform' || f.product_tier === 'included-operator')
-        .map(formatProdLabel),
-    )];
-    const addonProds = [...new Set(
-      featObjs
-        .filter((f) => f.product_tier === 'add-on-product')
-        .map(formatProdLabel),
-    )];
+    const platProds = formatScenarioProdLabels(
+      featObjs.filter((f) => f.product_tier === 'core-platform' || f.product_tier === 'included-operator'),
+    );
+    const addonProds = formatScenarioProdLabels(
+      featObjs.filter((f) => f.product_tier === 'add-on-product'),
+    );
     const prodParts = [cap.data.concept];
     if (platProds.length > 0) prodParts.push(`Included with OpenShift: ${platProds.join(', ')}.`);
     if (addonProds.length > 0) prodParts.push(`Optional add-ons: ${addonProds.join(', ')}.`);
@@ -2496,7 +2892,7 @@ ${rssItems}
         id: `q:${q.id}`,
         deck: 'question',
         prompt: q.text,
-        answer: q.answer,
+        answer: appendNonGaNoticeForQuestion(q, q.answer),
         ...(q.say_it_like_this ? { talk_track: q.say_it_like_this } : {}),
         ...(q.why_they_ask ? { hint: q.why_they_ask } : {}),
         track_id: rec.id,
@@ -2520,6 +2916,10 @@ ${rssItems}
     });
   }
   if (!fixedMeta) {
+    for (const c of flashcards) {
+      if (c.answer) c.answer = normalizeStandaloneCardText(c.answer);
+      if (c.talk_track) c.talk_track = normalizeStandaloneCardText(c.talk_track);
+    }
     writeOutJson('flashcards.json', { cards: flashcards });
   }
 

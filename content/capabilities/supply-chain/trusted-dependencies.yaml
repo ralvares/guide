@@ -24,7 +24,7 @@ outcomes:
   effort: Combines the Red Hat Dependency Analytics (RHDA) IDE plugin (RHTPA Exhort backend), Red Hat Trusted Profile Analyzer (RHTPA) SBOM/VEX correlation, and curated package indexes.
   money: Prevents disruptive emergency dependency upgrades.
 gaps:
-  - git-secret-scanning
+  - app-code-sast-dast
 owner: ralvares
 status: reviewed
 reviewed: '2026-12-18'

@@ -8,7 +8,7 @@ answer: >-
   release payloads automatically) with zero extra add-ons, blocking unsigned or tampered
   images before a container starts. Optional Red Hat Advanced Cluster Security (RHACS) then adds Kubernetes API
   admission blocking, centralized multi-cluster signature policies, CI checks
-  via `roxctl`, and fleet-wide compliance dashboards.
+  via `roxctl`, and centralized fleet-wide policy violation views.
 capabilities:
   - signature-verification-at-admission
 intent: how-it-works

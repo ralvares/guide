@@ -13,7 +13,7 @@ hubs:
   - hub: resilience-and-recovery
     coverage: partial
     coverage_note: "Covered: verifying container images redeployed during recovery are
-      cryptographically signed. Still needed: automated etcd and persistent-volume backups via OpenShift API for Data Protection (OADP),
+      cryptographically signed. Still needed: externally scheduled control-plane etcd snapshots (see the Portfolio for native automated etcd backup maturity), application and persistent-volume backups via OpenShift API for Data Protection (OADP),
       cross-site replication, and regular DR drills."
   - hub: supply-chain-integrity
     coverage: partial
@@ -24,7 +24,7 @@ hubs:
 outcomes:
   risk: Prevents re-infection during recovery by blocking unsigned or tampered
     images.
-  metric: 100% of redeployed recovery workloads signature-verified.
+  metric: Share of redeployed recovery workloads signature-verified.
   effort: Enforced natively via OpenShift image signature and allowed-registry policies, optionally extended with Red Hat Trusted Artifact Signer (RHTAS) signing and Conforma release policies.
   money: Protects recovery investment from immediate re-compromise.
 owner: ralvares

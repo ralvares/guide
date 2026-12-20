@@ -2,8 +2,10 @@
 text: Can we check a release against our own supply-chain rules before promoting it?
 answer: Once installed and configured with Tekton Chains and signing keys or optional Red Hat Trusted Artifact Signer
   (RHTAS), opt-in included OpenShift Pipelines captures build provenance during CI, while optional Red Hat Conforma
-  verifies image signatures, build origin, and customizable policy-as-code rules (including SLSA checks) as an
-  automated gate before promoting a release.
+  verifies image signatures, build origin, and customizable policy-as-code rules (including SLSA checks) during CI/CD
+  promotion (configure blocking enforcement explicitly because build violations default to non-blocking, and pair with
+  built-in OpenShift ClusterImagePolicy for CRI-O pull-time verification or optional RHACS Admission Controller for
+  Kubernetes API admission enforcement).
 capabilities:
   - signing-and-provenance
   - policy-gate-on-promotion
@@ -11,9 +13,9 @@ intent: compliance
 why_they_ask: >-
   Manual release checklists and ticket approvals do not scale across dozens of pipelines, making it hard to
   verify that every production release passed the same build and security standards.
-say_it_like_this: Included OpenShift Pipelines records how every artifact was built, and optional Red Hat Conforma
-  acts as an automated quality inspector before production — no signed provenance and passing policy checks, no
-  promotion.
+say_it_like_this: Once installed and configured with Tekton Chains signing, opt-in included OpenShift Pipelines records how every artifact was built, and optional Red Hat Conforma
+  evaluates signed provenance and release policies before promotion (configure blocking mode explicitly alongside
+  cluster admission checks for a hard production gate).
 variants:
   - conforma enterprise contract slsa gate
   - supply chain release policy

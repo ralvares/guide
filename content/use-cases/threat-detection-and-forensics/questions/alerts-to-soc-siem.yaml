@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../../schemas/question.schema.json
 text: How do alerts reach our SOC, SIEM and MITRE ATT&CK workflows?
-answer: "Every security layer integrates cleanly with your existing SIEM without
+answer: "OpenShift does not replace your enterprise SIEM or 24/7 SOC. Every security layer integrates cleanly with your existing SIEM without
   forcing one bundle: OpenShift Logging forwards cluster audit logs, Network
   Observability exports network flow events (both opt-in operators included with
   OpenShift, once installed and configured), and Red Hat Advanced Cluster Security (RHACS, optional add-on) streams MITRE

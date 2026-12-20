@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: Network multi-tenancy and converged VM isolation
 concept: >-
-  Provide hard L2/L3 network separation for tenants with isolated user-defined networks (L2/L3 for pods; L2 and
-  secondary Localnet/VLAN attachments for virtual machines) across containers and virtual machines.
+  Provide hard L2/L3 network separation for tenants with isolated user-defined networks (Layer2/Layer3 plus
+  cluster-scoped secondary Localnet/VLAN underlay attachments) across containers and virtual machines.
 features:
   - ocp/user-defined-networks
   - ocp/hosted-control-planes
@@ -11,8 +11,9 @@ hubs:
   - hub: network-segmentation
     coverage: partial
     coverage_note: >-
-      Covered: hard tenant network isolation via UDN/CUDN (Layer2/Layer3 for pods; Layer2 and secondary Localnet
-      for OpenShift Virtualization VMs) plus optional dedicated Hosted Control Planes per regulated tenant. Still
+      Covered: hard tenant network isolation via UDN/CUDN (Layer2/Layer3 and secondary Localnet/VLAN underlay
+      attachments across containers and OpenShift Virtualization VMs, with Layer2 preferred for VM live migration)
+      plus optional dedicated Hosted Control Planes per regulated tenant. Still
       needed: cluster-wide east-west default-deny policies, outbound egress filtering, and perimeter WAF/IDS/IPS
       controls.
 outcomes:
@@ -42,7 +43,8 @@ solution_layers:
     network/node tenancy (UDN + dedicated nodes), or Hosted Control Planes (dedicated etcd & API server per
     tenant).
   platform: >-
-    OpenShift User-Defined Networks (Layer2/Layer3 for pods; Layer2 and secondary Localnet for VMs) isolate
+    OpenShift User-Defined Networks (Layer2/Layer3 plus cluster-scoped secondary Localnet/VLAN underlay
+    attachments; Layer2 preferred for VM persistent IPs and live migration) isolate
     tenant networks natively, opt-in included OpenShift Virtualization adds hypervisor VM boundaries, KubeVirt
     CSI isolation for Hosted Control Planes, and Compliance Operator VM extension profiles (verify
     standalone OpenShift Virtualization VM security internals directly against official documentation; physical

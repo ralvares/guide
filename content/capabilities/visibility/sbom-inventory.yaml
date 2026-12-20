@@ -21,10 +21,6 @@ outcomes:
   metric: Time to answer whether an organization uses a newly vulnerable library.
   effort: Ingests SBOMs directly from CI pipelines.
   money: Avoids emergency manual audits across hundreds of development teams.
-gaps:
-  - external-cmdb-cspm
-labs:
-  - vex-cve-impact-triage
 owner: ralvares
 status: reviewed
 reviewed: '2026-12-18'

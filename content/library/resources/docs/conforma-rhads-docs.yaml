@@ -4,6 +4,9 @@ url: https://docs.redhat.com/en/documentation/red_hat_advanced_developer_suite_-
 read_this_if: Official Red Hat Advanced Developer Suite (RHADS-SSC) 1.9 guide to SLSA provenance verification and OPA/Rego release gates with Conforma (note that RHADS-SSC 1.9 does not support air-gapped environments, OpenShift FIPS mode, IBM Power, IBM Z, or ARM64).
 tracks:
   - software-supply-chain
+products:
+  - conforma
+  - rhads-ssc
 topics:
   - software-supply-chain-attacks
   - dora-nis2-cra-readiness

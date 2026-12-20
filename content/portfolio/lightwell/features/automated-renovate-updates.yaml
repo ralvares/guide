@@ -2,7 +2,7 @@
 name: Automated Lightwell patch pull requests (Renovate)
 summary: >-
   Uses shareable Renovate presets that identify applicable Lightwell-suffixed artifact versions
-  (such as .rhlw-00001) so repositories open automated pull or merge requests for pinned security
+  (such as .rhlw-00001 / .rhlw-00002, and -nxxxx for novel Predisclosure builds) so repositories open automated pull or merge requests for pinned security
   patches within existing source control and CI/CD workflows.
 stages:
   - source

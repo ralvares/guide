@@ -3,7 +3,7 @@
   resolution: via-product
   capability: privilege-review
   note: >-
-    Covered continuously via Red Hat Advanced Cluster Security (RHACS) effective RBAC analysis and a Compliance Operator CEL CustomRule allow-list
+    Covered on schedule via a Compliance Operator CEL CustomRule allow-list and Red Hat Advanced Cluster Security (RHACS) effective RBAC analysis
     for cluster-admin; periodic human approval and recertification of the allow-list remain customer IAM governance.
 - rule: ocp4-scc-drop-container-capabilities
   resolution: via-product
@@ -23,9 +23,9 @@
   capability: workload-privilege-guardrails
   note: >-
     OpenShift denies privileged containers by default under the restricted-v2 SCC (while Pod Security Admission
-    syncs warn/audit labels by default; PSA restricted enforcement remains Technology Preview across OpenShift
-    4.20–5.0); periodic review of
-    privileged SCC grants to system or custom workloads remains customer governance.
+    syncs warn/audit labels by default; check the platform Pod Security Admission feature card in the Portfolio
+    for restricted-enforcement maturity); periodic review of privileged SCC grants to system or custom workloads
+    remains customer governance.
 - rule: ocp4-scc-limit-root-containers
   resolution: via-product
   capability: workload-privilege-guardrails

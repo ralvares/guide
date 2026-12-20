@@ -15,8 +15,9 @@ support: >-
   ClusterLogForwarder, the Operator creates no collector NetworkPolicy at all, which can break log
   forwarding under restrictive AdminNetworkPolicy rules (configure ruleSet: RestrictIngressEgress or
   AllowAllIngressEgress). Workload Identity Federation (CCO Manual mode) applies to LokiStack cloud object
-  storage authentication. User access to Loki logs requires explicit cluster-logging-application-view,
-  infrastructure-view, or audit-view roles.
+  storage authentication. User access to Loki logs is deny-by-default unless administrators bind explicit
+  cluster-logging-application-view, cluster-logging-infrastructure-view, or cluster-logging-audit-view
+  ClusterRoles.
 docs: https://docs.redhat.com/en/documentation/red_hat_openshift_logging/
 owner: ralvares
 status: reviewed

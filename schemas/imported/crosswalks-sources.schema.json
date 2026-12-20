@@ -48,6 +48,9 @@
       "license": {
         "type": "string",
         "minLength": 1
+      },
+      "snapshot_only": {
+        "type": "boolean"
       }
     }
   }

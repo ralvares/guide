@@ -9,7 +9,7 @@
   hub: secrets-and-cryptography
   relation: subset
   resolution: via-product
-  resolution_note: "Automated Compliance Operator rules (ocp4-api-server-tls-cipher-suites and ocp4-ingress-controller-tls-cipher-suites) verify API server and ingress TLS profiles only, NOT route re-encrypt, KubeletConfig TLS, or east-west mTLS/IPsec."
+  resolution_note: "Automated Compliance Operator rules (ocp4-api-server-tls-cipher-suites and ocp4-ingress-controller-tls-cipher-suites) verify API server and ingress TLS profiles, and the full STIG check also inspects KubeletConfig TLS (ocp4-kubelet-configure-tls-cipher-suites) — NOT route re-encrypt or east-west mTLS/IPsec."
 - key: "CNTR-OS-000030"
   title: Integrate centralized enterprise identity provider
   hub: identity-and-access-control
@@ -70,12 +70,12 @@
   title: Enforce FIPS 140-2/140-3 validated cryptography
   hub: secrets-and-cryptography
   relation: subset
-  resolution_note: "FIPS mode (fips: true) MUST be enabled at cluster install time and cannot be enabled retroactively; cluster FIPS mode validates Red Hat OS and platform crypto modules only, NOT third-party or customer statically linked non-FIPS binaries inside containers."
+  resolution_note: "FIPS mode (fips: true) MUST be enabled at cluster install time and cannot be enabled retroactively; install-time cluster FIPS mode configures Red Hat OS and core platform components on x86_64, ppc64le, and s390x (not aarch64/ARM64) to use RHEL cryptographic libraries submitted to NIST for FIPS 140-2/140-3 validation (check the platform FIPS feature card in the Portfolio for current TLS/etcd caveats), and does not validate third-party or customer statically linked non-FIPS binaries inside containers."
 - key: "CNTR-OS-000740"
   title: Verify digital signatures on platform patches and OS updates
   hub: supply-chain-integrity
   relation: subset
-  resolution_note: "OpenShift verifies signed release payload images via the Cluster Version Operator and (in OpenShift 4.21+) the default openshift ClusterImagePolicy for automatic CRI-O Sigstore signature verification; disconnected mirrors must preserve signature configmaps and Sigstore signatures via oc-mirror v2."
+  resolution_note: "OpenShift verifies signed release payload images via the Cluster Version Operator and the default openshift ClusterImagePolicy for automatic CRI-O Sigstore signature verification; disconnected mirrors must preserve signature configmaps and Sigstore signatures via oc-mirror v2."
 - key: "CNTR-OS-000760"
   title: Restrict API and OAuth token maximum lifetime
   hub: identity-and-access-control
@@ -103,7 +103,7 @@
   resolution: process
   resolution_note: "Meeting mandated DoD IAVA/CAT I patching timelines is a customer operational SLA supported by OpenShift update channels, scheduled ImageStream imports (importPolicy.scheduled: true, which CNTR-OS-000900 inspects on ImageStream tags), and Red Hat Advanced Cluster Security (RHACS)/Quay vulnerability alerts."
 - key: "CNTR-OS-000910"
-  title: Configure Compliance Operator for continuous monitoring
+  title: Configure Compliance Operator for scheduled benchmark scanning
   hub: platform-compliance
   relation: subset
   resolution_note: "Opt-in Day-2 installation of the included Compliance Operator plus scheduled ScanSettingBinding profiles covering ocp4-stig, ocp4-stig-node, and rhcos4-stig."

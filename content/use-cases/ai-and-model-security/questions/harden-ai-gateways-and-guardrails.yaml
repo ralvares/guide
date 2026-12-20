@@ -8,13 +8,13 @@ answer: >-
   server-side request forgery (SSRF) toward internal APIs or cloud metadata, use short-lived Bound ServiceAccount
   Tokens (see Identity & Access for SPIFFE and Zero Trust Workload Identity Manager (ZTWIM) workload attestation)
   for workload authentication (see the
-  autonomous AI agent sandboxing question for Kata micro-VMs and OpenShell). Harden training jobs explicitly
+  autonomous AI agent sandboxing question in the AI & Model Security track for Kata micro-VMs and OpenShell). Harden training jobs explicitly
   by isolating training namespaces with least-privilege ServiceAccount RoleBindings (never `cluster-admin`),
   mounting training datasets read-only where possible, and scheduling untrusted runs onto dedicated GPU node
-  pools (see the GPU multi-tenancy question for dedicated GPU node pools and Hosted Control Planes). Layer
+  pools (see the GPU multi-tenancy question in the AI & Model Security track for dedicated GPU node pools and Hosted Control Planes). Layer
   optional Red Hat OpenShift AI NVIDIA NeMo Guardrails (managed via the TrustyAI Operator, including bidirectional
   MaaS gateway enforcement) for inline prompt/response checks and optional Red Hat Connectivity Link (Kuadrant)
-  MCP Gateway for gateway auth, tool-call guardrails, and rate limiting (check the linked feature cards below for
+  MCP Gateway for gateway auth, tool-call guardrails, and rate limiting (check the feature cards in the Portfolio for
   current component lifecycle, maturity, and verified operational caveats) -- see the Identity & Access
   and Threat Detection & Forensics tracks for human OIDC federation and cluster runtime anomaly detection.
 capabilities:

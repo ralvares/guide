@@ -1,10 +1,10 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: Security Context Constraints and restricted Pod Security
 summary: >-
-  Enforces non-root, SELinux MCS-isolated, unprivileged pod SecurityContext defaults cluster-wide (restricted-v2
-  dropping ALL capabilities except optional NET_BIND_SERVICE with seccomp runtime/default and SELinux
-  MustRunAs ranges; OCP 5.0 also documents restricted-v3 requiring hostUsers: false Linux user namespaces as
-  the most restrictive default SCC on new installations).
+  Enforces non-root, SELinux MCS-isolated, unprivileged pod SecurityContext defaults cluster-wide via
+  SecurityContextConstraints (restricted-v2 dropping ALL capabilities except optional NET_BIND_SERVICE with
+  seccomp runtime/default and SELinux MustRunAs ranges; OCP 5.0 also documents restricted-v3 requiring
+  hostUsers: false Linux user namespaces as the most restrictive default SCC on new installations).
 stages:
   - deploy
   - runtime

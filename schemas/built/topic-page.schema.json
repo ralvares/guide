@@ -138,6 +138,12 @@
           },
           "answer": {
             "type": "string"
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       }
@@ -438,6 +444,61 @@
           },
           "talk_track_30s": {
             "type": "string"
+          },
+          "non_ga_maturities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "non_ga_notes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "maturity",
+                "mixed",
+                "features"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "maturity": {
+                  "type": "string"
+                },
+                "mixed": {
+                  "type": "boolean"
+                },
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "product",
+                "maturity"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "product": {
+                  "type": "string"
+                },
+                "maturity": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       }
@@ -573,6 +634,15 @@
             "items": {
               "type": "string"
             }
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "addon_only": {
+            "type": "boolean"
           },
           "audiences": {
             "type": "array",

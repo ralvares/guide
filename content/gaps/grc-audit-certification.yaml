@@ -1,7 +1,6 @@
 # yaml-language-server: $schema=../../schemas/gap.schema.json
 name: Organizational GRC controls and formal audit certification
-statement: Compliance Operator verifies technical platform controls; it is not an auditor and cannot certify
-  organizational policies or training.
+statement: OpenShift platform, cryptographic, compliance, and optional vulnerability controls verify technical settings and supply objective evidence; they are not auditors and cannot certify organizational policies, governance, or training.
 mitigation: Export automated compliance and vulnerability evidence into the organization's GRC system.
 who_does_it: Accredited external auditors and customer GRC platforms.
 owner: ralvares

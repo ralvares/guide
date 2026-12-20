@@ -7,8 +7,8 @@ answer: >-
   memory is required, add Confidential Containers with included Red Hat build of Trustee remote attestation on
   supported Trusted Execution Environment (TEE) CPU hardware (Intel TDX, AMD SEV-SNP, or IBM Secure Execution for IBM Z and LinuxONE),
   hosting Trustee on a separate customer-controlled trusted cluster hardened for production with TLS and an
-  external secret store (check the linked Trustee feature card below for verified deployment profiles and
-  supported secret backends).
+  optional external secret backend (alternative to the default local file backend; check the Trustee
+  feature card in the Portfolio for verified deployment profiles and supported secret-backend scope).
 capabilities:
   - stronger-runtime-isolation
   - confidential-containers

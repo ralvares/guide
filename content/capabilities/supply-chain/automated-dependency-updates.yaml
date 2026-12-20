@@ -13,7 +13,7 @@ hubs:
     coverage_note: >-
       Covered: IDE dependency checks via Red Hat Dependency Analytics (RHDA) Exhort backend, integrated SLSA Build
       L3 Tekton (L2 external CI) supply-chain pipelines via Red Hat Advanced Developer Suite (RHADS-SSC; see
-      verified feature scope below for cluster, FIPS, air-gap, and architecture limits), and schedule-based
+      verified feature scope in the Portfolio for cluster, FIPS, air-gap, and architecture limits), and schedule-based
       Renovate dependency update PRs with Lightwell Network presets. Still needed: keyless image signing,
       promotion policy gates, cluster admission verification, and continuous runtime scanning.
 outcomes:
@@ -22,7 +22,7 @@ outcomes:
   effort: Uses declarative Red Hat Advanced Developer Suite (RHADS-SSC) pipelines and Lightwell Renovate presets rather than manual ticket queues.
   money: Reduces developer toil chasing transitive CVE updates across hundreds of repositories.
 gaps:
-  - git-secret-scanning
+  - app-code-sast-dast
 owner: ralvares
 status: reviewed
 reviewed: '2026-12-18'
@@ -34,7 +34,7 @@ solution_layers:
   products: >-
     Red Hat Dependency Analytics (RHDA) IDE plugin queries the Trusted Profile Analyzer Exhort endpoint for
     dependency vulnerability reports, Red Hat Advanced Developer Suite — Software Supply Chain (RHADS-SSC) runs
-    SLSA Build L3 Tekton pipelines (SLSA Build L2 for external CI providers; see verified feature scope below for
+    SLSA Build L3 Tekton pipelines (SLSA Build L2 for external CI providers; see verified feature scope in the Portfolio for
     supported OpenShift, air-gap, FIPS, and CPU architecture limits), and Renovate configured with Red Hat
     Lightwell presets triggers schedule-based automated pull requests for signed backported library releases.
   partners: >-

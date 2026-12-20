@@ -10,7 +10,8 @@ support: >-
   Red Hat Developer Hub 2.1 (Backstage 1.54.9, RHEL 10 images) ships the RBAC plugin disabled by default
   (administrators must enable RBAC and declare policy admins) and requires installing authentication
   providers as dynamic plugins rather than statically bundled defaults. Default NetworkPolicies are
-  created by the Operator/Helm chart; PostgreSQL 14 support is removed (PostgreSQL 15-18 supported).
+  created by the Operator/Helm chart; PostgreSQL 14 support is removed (PostgreSQL 15-18 supported). The
+  Scorecard plugin moves from Developer Preview to Technology Preview in RHDH 2.1.
 docs: https://docs.redhat.com/en/documentation/red_hat_developer_hub/
 owner: ralvares
 status: reviewed

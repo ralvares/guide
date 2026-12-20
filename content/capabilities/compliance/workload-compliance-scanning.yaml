@@ -1,31 +1,38 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
-name: Workload compliance policy scanning
+name: Cross-cluster compliance scan orchestration & CSV reporting
 concept: >-
-  Evaluate deployed container workloads, images, and Kubernetes manifests continuously against security
-  standards (PCI DSS, NIST 800-53, CIS, DISA STIG) and export audit-ready violation reports.
+  Orchestrate scheduled platform and node compliance benchmark scans (CIS, NIST 800-53, PCI DSS, DISA STIG,
+  BSI, NERC CIP), manage custom profile overrides and rules, and export CSV compliance reports across clusters.
 features:
+  - compliance-operator/benchmark-profiles
   - rhacs/workload-compliance-policies
-delivery_mode: product
+delivery_mode: hybrid
 solution_layers:
   process: >-
-    Map continuous workload compliance policies to organizational audit frameworks and review failing
-    deployments with application owners on a defined remediation cadence.
+    Map scheduled cluster and node benchmark scans to organizational audit frameworks and review failing checks
+    with platform and application owners on a defined remediation cadence.
+  platform: >-
+    The included opt-in OpenShift Compliance Operator executes the underlying cluster, node, and virtualization
+    benchmark scans (CIS, NIST 800-53 Rev 4 profiles, PCI DSS 4.0, DISA STIG, BSI, NERC CIP).
   products: >-
-    Red Hat Advanced Cluster Security (RHACS) continuously evaluates running deployments, images, and cluster
-    configurations against built-in and custom security policies and exports CSV compliance and violation
-    evidence (via OpenShift Compliance Operator integration and RHACS APIs/notifiers).
+    Optional Red Hat Advanced Cluster Security (RHACS) integrates with OpenShift Compliance Operator to schedule
+    scans across clusters, manage tailored profiles and CustomRules, and export CSV compliance reports (note that
+    legacy RHACS Compliance V1 and PDF export were removed; workload-level container/deployment checks run via
+    RHACS build, deploy, and runtime security policies).
 hubs:
   - hub: platform-compliance
     coverage: partial
     coverage_note: >-
-      Covered: continuous workload and deployment compliance posture reporting via optional Red Hat Advanced Cluster Security (RHACS). Still needed:
-      OpenShift host/control-plane CIS/STIG benchmark scanning (Compliance Operator), multi-cluster fleet policy
-      distribution, and organizational GRC/audit sign-off.
+      Covered: included OpenShift Compliance Operator cluster/node benchmark scanning orchestrated across clusters
+      with CSV compliance exports via optional Red Hat Advanced Cluster Security (RHACS). Still needed:
+      multi-cluster fleet policy distribution, custom organizational controls, and formal GRC/audit sign-off.
 outcomes:
-  risk: Catches non-compliant application deployments continuously instead of discovering drift during annual audits.
-  metric: Percentage of production workloads passing mapped compliance standards with exportable evidence.
-  effort: Out-of-the-box security policy views and scheduled or on-demand CSV compliance evidence exports in optional Red Hat Advanced Cluster Security (RHACS) once deployed.
-  money: Cuts manual spreadsheet collection across application teams during recurring audits.
+  risk: Catches cluster and node benchmark compliance drift on a repeatable schedule instead of discovering gaps during annual audits.
+  metric: Percentage of production clusters passing scheduled Compliance Operator benchmark profiles with exportable CSV evidence.
+  effort: Centralized scan scheduling, custom compliance profile management, and CSV compliance exports across clusters via included Compliance Operator and optional Red Hat Advanced Cluster Security (RHACS).
+  money: Cuts manual spreadsheet collection across clusters during recurring audits.
+gaps:
+  - grc-audit-certification
 owner: ralvares
 status: reviewed
-reviewed: '2026-12-18'
+reviewed: '2026-12-19'

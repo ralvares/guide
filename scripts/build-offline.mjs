@@ -59,17 +59,26 @@ async function main() {
     .replace(/\s+crossorigin(?=\s|>)/g, '');
   fs.writeFileSync(indexPath, html, 'utf8');
 
-  // 5. Create zip archive
+  // 5. Create zip archive (skip repository placeholder dotfiles/dot-directories like .gitkeep)
   const zip = new JSZip();
   for (const full of walkFiles(OFFLINE_DIST)) {
     const rel = path.relative(OFFLINE_DIST, full).split(path.sep).join('/');
+    if (rel.split('/').some((seg) => seg.startsWith('.'))) continue;
     zip.file(rel, fs.readFileSync(full));
   }
 
   const todayStr = new Date().toISOString().slice(0, 10);
-  const datedZipPath = path.join(ROOT, `security-kit-offline-${todayStr}.zip`);
+  const datedZipName = `security-kit-offline-${todayStr}.zip`;
+  const datedZipPath = path.join(ROOT, datedZipName);
   const distOfflineDir = path.join(ROOT, 'site', 'dist', 'offline');
   const distZipPath = path.join(distOfflineDir, 'security-kit-offline.zip');
+
+  // Prune stale dated offline zip archives in ROOT so only the freshly built archive remains
+  for (const entry of fs.readdirSync(ROOT)) {
+    if (/^security-kit-offline-\d{4}-\d{2}-\d{2}\.zip$/.test(entry) && entry !== datedZipName) {
+      fs.rmSync(path.join(ROOT, entry), { force: true });
+    }
+  }
 
   const buf = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE', compressionOptions: { level: 9 } });
   fs.writeFileSync(datedZipPath, buf);

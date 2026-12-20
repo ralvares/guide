@@ -10,7 +10,7 @@ answer: >-
   Kyverno CEL policy types in Governance and Search, console deletion safety flags (`preserveOnDelete` /
   `preserveResourcesOnDeletion`), `ManagedClusterImageRegistry` GitOps add-on integration, and FIPS-ready
   PolicySet and RBAC placement governance (building on the RHACM 2.17 Search MCP Server; see the admission
-  enforcement question for OPA Gatekeeper fleet policies).
+  enforcement question in the Multi-cluster Governance track for OPA Gatekeeper fleet policies).
 capabilities:
   - policy-distribution
   - native-admission-guardrails

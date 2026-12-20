@@ -6,7 +6,8 @@ heat: medium
 what_happened: >-
   Red Hat published guidance showing how engineering teams automate consumption of optional
   Red Hat Lightwell security backports using open-source Renovate (third-party) presets. Because Lightwell
-  publishes signed, backported remediations with distinct release suffixes (such as `.rhlw-00001`), shareable
+  publishes signed, backported remediations with distinct release suffixes (such as .rhlw-00001 / .rhlw-00002,
+  and -nxxxx for novel Predisclosure builds), shareable
   open-source Renovate (third-party) presets let dependency bots
   treat Lightwell builds as preferred security upgrades and automatically open pull or merge requests without
   triggering disruptive major framework jumps. Paired with optional Red Hat Advanced Developer
@@ -21,8 +22,8 @@ they_will_ask:
     answer: >-
       Standard dependency bots often misread custom backport qualifiers or try to jump to breaking upstream major
       versions. Configuring open-source Renovate (third-party) with the shareable Red Hat Lightwell presets
-      teaches Renovate to recognize Lightwell release suffixes (such as
-      .rhlw-00001) as preferred security updates and automatically open clean pull or merge requests.
+      teaches Renovate to recognize Lightwell release suffixes (such as .rhlw-00001 / .rhlw-00002) as preferred
+      security updates and automatically open clean pull or merge requests.
   - ask: "How does Renovate fit alongside Red Hat Dependency Analytics (RHDA) and RHADS-SSC pipelines on OpenShift?"
     answer: >-
       They work modularly across the build lifecycle: optional Red Hat Dependency Analytics (RHDA) flags vulnerable
@@ -48,7 +49,7 @@ answer_with:
     - shift-left-scanning
     - signing-and-provenance
 talk_track_30s: >-
-  Included OpenShift Pipelines already automates CI builds and provenance. When you add optional Red Hat
+  Opt-in included OpenShift Pipelines automates CI builds and signed provenance once installed and configured with Tekton Chains. When you add optional Red Hat
   Lightwell for pinned Java and Python security backports, open-source Renovate (third-party) presets
   automatically open pull requests on your Renovate schedule as .rhlw-* patches land. Those pull requests feed straight into
   optional Red Hat Advanced Developer Suite (RHADS-SSC) signed builds and optional Red Hat

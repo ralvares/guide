@@ -76,6 +76,10 @@
         "minLength": 1
       }
     },
+    "scannable_note": {
+      "type": "string",
+      "minLength": 1
+    },
     "co_annotation": {
       "type": "object",
       "required": [

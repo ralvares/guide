@@ -73,7 +73,7 @@ Content specific to a segment or an audience lives **inside the fact it changes*
 
 ### Worked example: Copy Fail, end to end
 
-1. `content/pulse/news/2026/04/copy-fail.yaml` (layer 10) says what happened and points to `cves: [CVE-2026-31431]`, `topics: [ai-found-vulnerabilities]` and `answer_with.capabilities: [behavioral-baselines, platform-vulnerability-management, policy-distribution]`.
+1. `content/pulse/news/2026/04/copy-fail.yaml` (layer 10) says what happened and points to `cves: [CVE-2026-31431]`, `topics: [ai-found-vulnerabilities, container-escape-mitigation]` and `answer_with.capabilities: [behavioral-baselines, platform-vulnerability-management, stronger-runtime-isolation, workload-privilege-guardrails]`.
 2. `content/pulse/cves/2026/CVE-2026-31431.yaml` (layer 10) says the component is `linux-kernel`, which versions are affected and fixed, and points to the demos for "are your own workloads affected".
 3. `imported/vex/2026/CVE-2026-31431.yaml` holds Red Hat's status per product, from `npm run import:vex`.
 4. `content/capabilities/detection/behavioral-baselines.yaml` (layer 6) points to the RHACS feature and its hub, and has the executive `outcomes`. It does not know the news exists.
@@ -165,7 +165,7 @@ No folder is expected to hold more than about 100 files: capabilities and demos 
 | news | `content/pulse/news/2026/04/copy-fail.yaml` | `copy-fail` |
 | Compliance Operator rule | entry in `imported/compliance-operator/rules.yaml` | the rule name |
 | ATT&CK technique | entry in `imported/mitre/attack-containers.yaml` | the technique ID, for example `T1610` |
-| docs topic | entry in `imported/docs/<product>/<version>.yaml` | `<product>-<version>:<book>/<section>`, for example `rhacs-4.11:operating/risk-ranking` |
+| docs topic | entry in `imported/docs/<product>/<version>.yaml` | `<product>-<version>:<book>/<section>`, for example `rhacs-5.0:operating/evaluate-security-risks` |
 | VEX snapshot | `imported/vex/2026/CVE-2026-31431.yaml` | the CVE ID; always reached through the CVE file |
 
 Hubs and tracks live in separate namespaces, so a hub and a track may share a name (`vulnerability-management`).
@@ -193,7 +193,7 @@ Hubs and tracks live in separate namespaces, so a hub and a track may share a na
 
 ## 5. Common fields
 
-Every file under `content/` accepts these, except list files (vocabularies, learn, controls, manual rules) and the files of section 17, whose entries carry only their own fields.
+Every file under `content/` accepts these, except list files (vocabularies, learn, controls, manual rules), `content/portfolio/<product>/releases.yaml`, and the files of section 17, whose entries carry only their own fields.
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
@@ -355,7 +355,7 @@ summary: Ranks deployments by combined risk from fixable CVEs, severity, exposur
 stages: [runtime, deploy]
 maturity: ga
 since: "4.0"
-docs_ref: rhacs-4.11:operating/risk-ranking
+docs_ref: rhacs-5.0:operating/evaluate-security-risks
 owner: jdoe
 status: reviewed
 reviewed: '2026-12-15'
@@ -425,6 +425,7 @@ One folder per major version (`pci-dss-4`, `nist-800-53-r5`, `iso-27001-2022`, `
 | `url` | URL | yes | Official page |
 | `aliases` | list of text | yes | What people type: `[PCI, PCI DSS, PCI DSS 4]`; every control is searchable as "\<alias> \<key>" |
 | `scannable_by` | list of text | no | Compliance Operator profile names that check it |
+| `scannable_note` | text | no | Explicit version-alignment or scope caveat displayed alongside `scannable_by` profiles on Framework, Control, Search, and Flashcard surfaces (e.g., NIST Rev 4 baselines vs Rev 5; CIS OCP v2.0.0 vs v1.8) |
 | `co_annotation` | block | no | How Compliance Operator rules name this framework: `name`, the suffix of the rule annotation (`PCI-DSS` in `control.compliance.openshift.io/PCI-DSS`), and `strip_prefix`, the text removed from each annotation value before it is matched to a control `key` (`Req-` for PCI DSS, so `Req-6.3` matches `"6.3"`). Without it, no rule maps to this framework |
 | `license_note` | text | no | When control titles must stay short for licensing (ISO) |
 | `auditor_guidance` | block | no | Auditor's Lens card rendered on the Framework detail page: `scope_and_isolation` (hard-isolation & audit-scope boundary), `what_auditors_ask` (list), `dont_say_this` (list of SA traps to avoid), and `evidence_artifacts` (list of artifacts to prepare) |
@@ -494,10 +495,13 @@ name: Risk-based prioritization
 concept: |
   Rank findings by real risk (fixable, known to be exploited, exposed, privileged)
   instead of by count, so effort goes to the few issues that matter.
-features: [rhacs/risk-ranking, tpa/vex-analysis]
+features: [ocp/cluster-workload-visibility, rhacs/risk-ranking, tpa/vex-analysis]
 hubs:
   - hub: vulnerability-management
     coverage: partial
+    coverage_note: >-
+      Covered: cluster workload inventory, combined CVE/exposure/privilege risk ranking, and VEX exploitability triage.
+      Still needed: formal remediation SLAs, patching approvals, and non-container/OS vulnerability scanning.
 outcomes:
   risk: Remediation effort goes to the small set of issues that are fixable, exploited and exposed.
   metric: Mean time to remediate critical, exploitable CVEs in production.
@@ -550,7 +554,7 @@ capabilities: [privilege-review]
 audiences: [ciso, platform-engineer, security-architect, risk-compliance]
 lab: rbac-built-in-roles
 environment:
-  needs: Any OpenShift 4 cluster; a user who can create projects and role bindings.
+  needs: Any OpenShift 4.x / 5.0 cluster; a user who can create projects and role bindings.
 setup:
   - oc new-project rbac-demo
 steps:
@@ -559,10 +563,12 @@ steps:
     show: Read is allowed, change is not.
     expect: "no"
 proof: Access follows documented built-in tiers, and every grant is checkable.
+if_it_fails:
+  - If oc auth can-i returns "yes", confirm dev-user was not previously granted cluster-admin or edit in rbac-demo.
 cleanup:
   - oc delete project rbac-demo --wait=false
 rehearsed: '2026-12-10'
-minutes: 6
+minutes: 5
 owner: jdoe
 status: reviewed
 reviewed: '2026-12-15'
@@ -658,7 +664,7 @@ News and resources attach themselves to a topic through their own `topics` field
 | `definition` | text | yes | One or two plain sentences |
 | `see_also` | list of term IDs | no |  |
 
-Terms are found in text automatically (whole word; case-insensitive for words of four letters or more, exact case for shorter ones). Nobody links a term by hand.
+Terms are found in text automatically with whole-word and hyphenated-token boundary checks (case-sensitive for words under four characters and for ALL-CAPS acronyms of any length, case-insensitive otherwise, and bare ALL-CAPS acronyms do not partially highlight when immediately followed by a multi-digit standard number). Nobody links a term by hand.
 
 ### Resource · `content/library/resources/<kind>/<resource>.yaml`
 
@@ -672,6 +678,7 @@ Terms are found in text automatically (whole word; case-insensitive for words of
 | `published` | date | no |  |
 | `topics` | list of topic IDs | no |  |
 | `tracks` | list of track IDs | no |  |
+| `products` | list of product IDs | no | Optional portfolio product IDs this resource specifically documents (powers Customer Stack filtering and compiled `addon_only` derivation on Track & Prep Sheet views) |
 | `audiences` | list of audience IDs | no |  |
 
 ### CVE · `content/pulse/cves/<yyyy>/<CVE-ID>.yaml`
@@ -766,10 +773,10 @@ Every script-written file starts with this header. Nothing below it is edited by
 | `imported/docs/<product>/<version>.yaml`, `<version>-whats-new.yaml` | list | `id` (`<book>/<section>`), `title`, `headings` (list), `summary`, `tech_preview` (true \| false), `url` (official docs.redhat.com link) |
 | `imported/vex/<yyyy>/<CVE-ID>.yaml` | map | `cve`, `found` (false when Red Hat publishes no VEX file for the CVE), `updated` (the VEX file's last-updated date), `url`, `products`: list of `{name, cpe, version, status, fixed_versions, advisories, justification}`, with `status` exactly as published |
 | `content/pulse/_sources.yaml` | list | `name`, `url`, `kind` (`rss` \| `atom` \| `page`) |
-| `imported/crosswalks/_sources.yaml` | list | `name`, `url` or `path`, `source_framework`, `target_framework`, `license` |
-| `imported/docs/_sources.yaml` | list | `product` (a product folder name), `version` (quoted), `repo`, `ref` (tag or branch) |
+| `imported/crosswalks/_sources.yaml` | list | `name`, `url` or `path`, `source_framework`, `target_framework`, `license`, optional `snapshot_only` (boolean) |
+| `imported/docs/_sources.yaml` | list | `product` (a product folder name), `version` (quoted), `repo`, `ref` (tag or branch), optional `paths` (list of AsciiDoc doc paths), optional `release_notes_paths` (list of release-note paths) |
 
-The `_sources.yaml` files have no header and no checksum. Crosswalks are never shown in the app: the authoring skill and `npm run coverage` read them to propose a `hub` for a control.
+The `_sources.yaml` files have no header and no checksum. Crosswalks are never shown in the app: they are schema- and checksum-validated reference mappings (with `cis-ocp-to-mitre-attack.yaml` ATT&CK targets verified by `npm run audit:strict`), not consumed by `npm run coverage` or the UI.
 
 ## 18. Schema Extensions (v1.1 — Use-Case-First 4-Layer Model, Flashcards & In-App Labs)
 
@@ -792,6 +799,10 @@ The following optional fields extend the base schemas cleanly without breaking e
   - `portfolio.json` (`schemas/built/portfolio.schema.json`): tiered product catalog + curated release summary metadata from per-product `releases.yaml` (`whats_new` kept empty to avoid raw AsciiDoc noise).
   - `flashcards.json` (`schemas/built/flashcards.schema.json`): compiled tactile study decks (`fundamentals`, `compliance`, `scenario`, `glossary`, `objection`, `question`, `limit`).
   - `labs.json` (`schemas/built/labs-page.schema.json`): full self-contained lab steps.
+- **Frameworks (`schemas/framework.schema.json`)**:
+  - `scannable_note`: plain-text baseline-alignment caveat surfaced alongside `scannable_by` profiles across Framework pages, Control pages, Search snippets, and Compliance Flashcards.
+- **Resources (`schemas/resource.schema.json`)**:
+  - `products`: optional list of portfolio product IDs documented by the resource (used to derive `addon_only` in built JSON and filter add-on documentation under Customer Stack filtering).
 - **Vocabulary Additions**:
   - Domains (`content/_vocab/domains.yaml`): `sovereignty`, `ai-security`.
   - Tags (`content/_vocab/tags.yaml`): `sovereignty`, `air-gapped`.

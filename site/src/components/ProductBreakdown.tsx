@@ -3,7 +3,7 @@ import { ExternalLinkAltIcon } from '@patternfly/react-icons';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useApp } from '../lib/context';
-import { shouldShowShort } from '../lib/resolution';
+import { formatVersionLabel, shouldShowShort } from '../lib/resolution';
 import { strings } from '../strings';
 import { MaturityLabel } from './MaturityLabel';
 
@@ -42,7 +42,7 @@ export function ProductBreakdown({
   headingLevel?: 'h2' | 'h3' | 'h4' | 'h5';
   compactOverview?: boolean;
 }) {
-  const { buildHref } = useApp();
+  const { buildHref, setStackAll } = useApp();
   const [expandedDetails, setExpandedDetails] = useState(false);
   if (!features || features.length === 0) return null;
 
@@ -108,7 +108,19 @@ export function ProductBreakdown({
           {grp.summary && <p className="spk-product-what">{grp.summary}</p>}
           {compactOverview && !expandedDetails ? (
             <p style={{ margin: '2px 0 0 0', fontSize: 'var(--pf-t--global--font--size--xs)', color: 'var(--pf-t--global--text--color--subtle)' }}>
-              <strong>{strings.trackPage.howItHelpsHere}:</strong> {grp.features.map((f) => f.name).join(' · ')}
+              <strong>{strings.trackPage.howItHelpsHere}:</strong>{' '}
+              {grp.features.map((f, idx) => (
+                <span key={f.id}>
+                  {idx > 0 ? ' · ' : ''}
+                  {f.name}
+                  {f.maturity && f.maturity !== 'ga' && (
+                    <>
+                      {' '}
+                      <MaturityLabel maturityKey={f.maturity} support={f.support} />
+                    </>
+                  )}
+                </span>
+              ))}
             </p>
           ) : (
             <ul className="spk-feature-list">
@@ -128,7 +140,7 @@ export function ProductBreakdown({
                         marginInlineEnd: '4px',
                       }}
                     >
-                      ({strings.provenance.sincePrefix} {f.since})
+                      ({strings.provenance.sincePrefix} {formatVersionLabel(f.since)})
                     </span>
                   )}
                   <a href={f.docs_url} target="_blank" rel="noopener noreferrer" aria-label={f.name}>
@@ -176,13 +188,20 @@ export function ProductBreakdown({
             <List isPlain>
               {excludedGroups.map((g) => (
                 <ListItem key={g.id}>
-                  <strong>
-                    {g.name}
-                    {shouldShowShort(g.name, g.short) ? ` (${g.short})` : ''}
-                  </strong>
+                  <Link to={buildHref(`/product/${g.id}`)}>
+                    <strong>
+                      {g.name}
+                      {shouldShowShort(g.name, g.short) ? ` (${g.short})` : ''}
+                    </strong>
+                  </Link>
                 </ListItem>
               ))}
             </List>
+            <div style={{ marginTop: '6px' }}>
+              <Button variant="link" isInline onClick={() => setStackAll()}>
+                {strings.common.showAllProducts}
+              </Button>
+            </div>
           </Alert>
         </StackItem>
       ) : (
@@ -224,14 +243,22 @@ export function ProductBreakdown({
             <List isPlain>
               {excludedGroups.map((g) => (
                 <ListItem key={g.id}>
-                  <strong>
-                    {g.name}
-                    {shouldShowShort(g.name, g.short) ? ` (${g.short})` : ''}:
-                  </strong>{' '}
+                  <Link to={buildHref(`/product/${g.id}`)}>
+                    <strong>
+                      {g.name}
+                      {shouldShowShort(g.name, g.short) ? ` (${g.short})` : ''}
+                    </strong>
+                  </Link>
+                  {': '}
                   {g.features.map((f) => f.name).join('; ')}
                 </ListItem>
               ))}
             </List>
+            <div style={{ marginTop: '6px' }}>
+              <Button variant="link" isInline onClick={() => setStackAll()}>
+                {strings.common.showAllProducts}
+              </Button>
+            </div>
           </Alert>
         </StackItem>
       )}

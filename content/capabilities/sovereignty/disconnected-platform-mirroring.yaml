@@ -25,7 +25,7 @@ hubs:
       private artifact signing, and sovereign key/logging governance.
 outcomes:
   risk: Keeps regulated or sovereign container clusters upgradeable and patched even when severed from the public internet.
-  metric: 100% of cluster upgrades and operator installs served from local mirrored catalogs with zero internet calls.
+  metric: Share of cluster upgrades and operator installs served from local mirrored catalogs with zero internet calls.
   effort: Declarative disconnected mirroring configuration run on scheduled sync cadences.
   money: Eliminates custom air-gap packaging scripts with a supported Red Hat mirroring workflow.
 gaps:

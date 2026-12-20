@@ -9,9 +9,10 @@ summary: >-
 stages:
   - runtime
 maturity: ga
-since: '1.0'
+since: '0.1.0'
 support: >-
-  Zero Trust Workload Identity Manager (GA since 1.0.0; v1.1.1 in OCP 5.0 docs) uses sqlite3 by default
+  Zero Trust Workload Identity Manager (GA since 0.1.0; v1.1.1 in OCP 5.0 docs; SPIRE federation and PostgreSQL
+  production persistence added in 1.0.0) uses sqlite3 by default
   (external PostgreSQL or MySQL is required for production HA). OpenShift Service Mesh 3.5 ZTWIM/SPIRE
   integration is GA in sidecar mode only (not ambient mode). Starting in ZTWIM 1.1.0, the custom
   spire-spiffe-csi-driver SCC is deprecated in favor of a RoleBinding to the built-in privileged SCC

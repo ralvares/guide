@@ -17,14 +17,15 @@ hubs:
       tracking.
 outcomes:
   risk: >-
-    Proves every artifact came from an authorized CI pipeline without managing long-lived signing keys on
-    laptops.
+    Attaches verifiable cryptographic provenance to signed CI artifacts without managing long-lived signing keys on
+    laptops (pair with pull-time/admission signature verification and promotion gates).
   metric: Share of production images signed with verified build provenance.
   effort: Keyless OIDC signing integrated into CI pipelines.
   money: >-
     Eliminates manual per-developer and per-pipeline signing key rotation overhead via short-lived OIDC
-    certificates while centralizing CA and TUF root key custody in enterprise KMS backends (see verified feature
-    scope below for PKCS#11 HSM maturity).
+    certificates while delegating Fulcio CA, Rekor, and Timestamp Authority (TSA) signing keys to enterprise KMS
+    backends and using Go-based tufcli production signing backends for TUF root management (see verified feature
+    scope in the Portfolio for PKCS#11 HSM maturity).
 mitigates:
   - T1525
 labs:

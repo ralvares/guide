@@ -20,7 +20,7 @@ import {
   Title,
 } from '@patternfly/react-core';
 import { CheckCircleIcon } from '@patternfly/react-icons';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type MouseEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useApp } from '../lib/context';
 import { useReadiness } from '../lib/readiness';
@@ -80,6 +80,14 @@ export function TracksPage() {
               to: `#${buildHref(`/track/${track.id}`)}`,
               selectableActionId: `track-${track.id}`,
               selectableActionAriaLabelledby: `track-title-${track.id}`,
+              selectableActionProps: {
+                onClick: (e: MouseEvent<HTMLAnchorElement>) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate(buildHref(`/track/${track.id}`));
+                  }
+                },
+              },
             }}
           >
             <CardTitle id={`track-title-${track.id}`} className="spk-track-title-big">

@@ -529,6 +529,12 @@
                     },
                     "summary": {
                       "type": "string"
+                    },
+                    "products": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
                     }
                   }
                 },
@@ -928,6 +934,61 @@
             }
           }
         },
+        "demos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "is_demo",
+              "capabilities",
+              "environment"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "minutes": {
+                "type": "number"
+              },
+              "is_demo": {
+                "type": "boolean"
+              },
+              "capabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "environment": {
+                "type": "object",
+                "required": [
+                  "needs"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "needs": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "capability_products": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
         "products": {
           "type": "array",
           "items": {
@@ -950,6 +1011,38 @@
               },
               "tier": {
                 "type": "string"
+              },
+              "non_ga_maturities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "non_ga_notes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "maturity",
+                    "mixed",
+                    "features"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "maturity": {
+                      "type": "string"
+                    },
+                    "mixed": {
+                      "type": "boolean"
+                    },
+                    "features": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
               }
             }
           }
@@ -996,6 +1089,12 @@
               },
               "text": {
                 "type": "string"
+              },
+              "products": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
               }
             }
           }

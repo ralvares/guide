@@ -38,9 +38,10 @@ import { BackNavBar } from '../components/BackNavBar';
 import { ComplianceBlueprint, type BlueprintData } from '../components/ComplianceBlueprint';
 import { EvidenceProvenancePanel } from '../components/EvidenceProvenancePanel';
 import { NodeMetaBar } from '../components/NodeMetaBar';
+import { PageErrorState } from '../components/PageErrorState';
 import { useApp } from '../lib/context';
 import { loadFrameworkPage, loadRegulationRegion } from '../lib/data';
-import { formatVersionLabel } from '../lib/resolution';
+import { computeExcludedProductSet, formatVersionLabel } from '../lib/resolution';
 import { strings } from '../strings';
 import type { BuiltFrameworkPage, BuiltRegulationRegionPage } from '../types/generated';
 
@@ -128,8 +129,18 @@ function QuietDisclaimer() {
 }
 
 export function FrameworksPage() {
-  const { catalog, buildHref } = useApp();
+  const { catalog, portfolio, filters, buildHref } = useApp();
   const navigate = useNavigate();
+  const excludedProducts = useMemo(() => {
+    const stackProducts = (portfolio?.products ?? []).map((p) => ({
+      id: p.id,
+      short: p.short,
+      name: p.name,
+      tier: p.tier,
+    }));
+    return computeExcludedProductSet(stackProducts, filters.stackMode, filters.excludedProducts);
+  }, [portfolio, filters.stackMode, filters.excludedProducts]);
+  const scannerExcluded = excludedProducts.has(strings.frameworksPage.scannerProductId);
   const [activeTab, setActiveTab] = useState(0);
   const [fwPages, setFwPages] = useState<BuiltFrameworkPage[]>([]);
   const [loadingAll, setLoadingAll] = useState(true);
@@ -277,9 +288,9 @@ export function FrameworksPage() {
         fw.name.toLowerCase().includes(q) ||
         fw.publisher.toLowerCase().includes(q) ||
         fw.aliases.some((a) => a.toLowerCase().includes(q)) ||
-        (fw.scannable_by ?? []).some((p) => p.toLowerCase().includes(q)),
+        (!scannerExcluded && (fw.scannable_by ?? []).some((p) => p.toLowerCase().includes(q))),
     );
-  }, [catalog, fwFilter]);
+  }, [catalog, fwFilter, scannerExcluded]);
 
   const filteredHubRows = useMemo(() => {
     const q = hubFilter.trim().toLowerCase();
@@ -404,13 +415,19 @@ export function FrameworksPage() {
                                     </span>
                                   </div>
                                 </StackItem>
-                                {fw.scannable_by && fw.scannable_by.length > 0 && (
+                                {!scannerExcluded && fw.scannable_by && fw.scannable_by.length > 0 ? (
                                   <StackItem>
                                     <p style={{ margin: 0, fontSize: 'var(--pf-t--global--font--size--sm)', color: 'var(--pf-t--global--text--color--subtle)' }}>
-                                      {strings.frameworksPage.scannablePlainEnglish} ({fw.scannable_by.length} profiles).
+                                      {strings.frameworksPage.scannablePlainEnglish} ({fw.scannable_by.length} profiles).{fw.scannable_note ? ` ${fw.scannable_note}` : ''}
                                     </p>
                                   </StackItem>
-                                )}
+                                ) : !scannerExcluded && fw.scannable_note ? (
+                                  <StackItem>
+                                    <p style={{ margin: 0, fontSize: 'var(--pf-t--global--font--size--sm)', color: 'var(--pf-t--global--text--color--subtle)' }}>
+                                      {fw.scannable_note}
+                                    </p>
+                                  </StackItem>
+                                ) : null}
                               </Stack>
                             </CardBody>
                             <CardFooter>
@@ -712,7 +729,17 @@ export function FrameworksPage() {
 
 export function FrameworkDetailPage() {
   const { id = '' } = useParams();
-  const { catalog, buildHref } = useApp();
+  const { catalog, portfolio, filters, buildHref } = useApp();
+  const excludedProducts = useMemo(() => {
+    const stackProducts = (portfolio?.products ?? []).map((p) => ({
+      id: p.id,
+      short: p.short,
+      name: p.name,
+      tier: p.tier,
+    }));
+    return computeExcludedProductSet(stackProducts, filters.stackMode, filters.excludedProducts);
+  }, [portfolio, filters.stackMode, filters.excludedProducts]);
+  const scannerExcluded = excludedProducts.has(strings.frameworksPage.scannerProductId);
   const [fw, setFw] = useState<BuiltFrameworkPage | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -744,7 +771,7 @@ export function FrameworkDetailPage() {
     };
   }, [id]);
 
-  if (loading) {
+  if (loading || (!error && fw?.id !== id)) {
     return (
       <PageSection>
         <Spinner aria-label={strings.loading} />
@@ -752,13 +779,7 @@ export function FrameworkDetailPage() {
     );
   }
   if (error || !fw) {
-    return (
-      <PageSection>
-        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-          {error ?? strings.notFound}
-        </Alert>
-      </PageSection>
-    );
+    return <PageErrorState message={error} />;
   }
 
   const resLabels = new Map((catalog?.vocab.resolution ?? []).map((r) => [r.key, r.label]));
@@ -796,6 +817,24 @@ export function FrameworkDetailPage() {
     );
   });
 
+  const handleFilterChange = (val: string) => {
+    setFilterText(val);
+    const trimmed = val.trim().toLowerCase();
+    if (trimmed) {
+      const matchingIds = [...byHub.entries()]
+        .filter(
+          ([, group]) =>
+            group.hubName.toLowerCase().includes(trimmed) ||
+            (group.hubSummary ?? '').toLowerCase().includes(trimmed) ||
+            group.items.some(
+              (c) => c.key.toLowerCase().includes(trimmed) || c.title.toLowerCase().includes(trimmed),
+            ),
+        )
+        .map(([hid]) => hid);
+      setExpandedHubs(new Set(matchingIds));
+    }
+  };
+
   const toggleHub = (hid: string) => {
     setExpandedHubs((prev) => {
       const next = new Set(prev);
@@ -829,18 +868,23 @@ export function FrameworkDetailPage() {
                   </a>
                 </span>
               </div>
-              {fw.scannable_by && fw.scannable_by.length > 0 && (
+              {!scannerExcluded && fw.scannable_by && fw.scannable_by.length > 0 ? (
                 <p className="spk-prose" style={{ marginTop: 'var(--pf-t--global--spacer--sm)', marginBottom: 0, fontSize: 'var(--pf-t--global--font--size--sm)' }}>
-                  <strong>{strings.frameworksPage.scannablePlainEnglish}:</strong> {fw.scannable_by.join(', ')}.
+                  <strong>{strings.frameworksPage.scannablePlainEnglish}:</strong> {fw.scannable_by.join(', ')}.{fw.scannable_note ? ` ${fw.scannable_note}` : ''}
                 </p>
-              )}
+              ) : !scannerExcluded && fw.scannable_note ? (
+                <p className="spk-prose" style={{ marginTop: 'var(--pf-t--global--spacer--sm)', marginBottom: 0, fontSize: 'var(--pf-t--global--font--size--sm)' }}>
+                  {fw.scannable_note}
+                </p>
+              ) : null}
               {fw.license_note && (
                 <p style={{ marginTop: 'var(--pf-t--global--spacer--xs)', marginBottom: 0, fontSize: 'var(--pf-t--global--font--size--xs)', color: 'var(--pf-t--global--text--color--subtle)' }}>
                   {fw.license_note}
                 </p>
               )}
-              <NodeMetaBar file={fw.file} status={fw.status} reviewed={fw.reviewed} stale={fw.stale} />
+              <NodeMetaBar key={fw.file} file={fw.file} status={fw.status} reviewed={fw.reviewed} stale={fw.stale} />
               <EvidenceProvenancePanel
+                key={fw.id}
                 trustTier={fw.trust_tier}
                 trustNote={fw.trust_note}
                 evidence={fw.evidence}
@@ -875,8 +919,8 @@ export function FrameworkDetailPage() {
                         aria-label={strings.frameworksPage.filterControlsPlaceholder}
                         placeholder={strings.frameworksPage.filterControlsPlaceholder}
                         value={filterText}
-                        onChange={(_e, v) => setFilterText(v)}
-                        onClear={() => setFilterText('')}
+                        onChange={(_e, v) => handleFilterChange(v)}
+                        onClear={() => handleFilterChange('')}
                       />
                     </FlexItem>
                     <FlexItem>
@@ -901,7 +945,7 @@ export function FrameworkDetailPage() {
               ) : (
                 <Accordion asDefinitionList={false} isBordered displaySize="lg">
                   {hubEntries.map(([hubId, group]) => {
-                    const isOpen = expandedHubs.has(hubId) || q.length > 0;
+                    const isOpen = expandedHubs.has(hubId);
                     const keyPreview = group.items.slice(0, 6).map((c) => c.key).join(', ');
                     const moreCount = group.items.length > 6 ? ` +${group.items.length - 6}` : '';
                     let stepNum = 0;
@@ -988,7 +1032,7 @@ export function FrameworkDetailPage() {
 
             {fw.auditor_guidance && (
               <StackItem>
-                <AuditorLensSection guidance={fw.auditor_guidance} />
+                <AuditorLensSection key={fw.id} guidance={fw.auditor_guidance} />
               </StackItem>
             )}
 
@@ -1006,70 +1050,31 @@ export function FrameworkDetailPage() {
   );
 }
 
-export function ControlDetailPage() {
-  const { frameworkId = '', key = '' } = useParams();
-  const { catalog, buildHref } = useApp();
-  const [fw, setFw] = useState<BuiltFrameworkPage | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+function ControlDetailContent({
+  fw,
+  control,
+}: {
+  fw: BuiltFrameworkPage;
+  control: BuiltFrameworkPage['controls'][number];
+}) {
+  const { catalog, portfolio, filters, buildHref } = useApp();
   const [showRules, setShowRules] = useState(false);
   const [showRelated, setShowRelated] = useState(false);
-
-  useEffect(() => {
-    setShowRules(false);
-    setShowRelated(false);
-  }, [frameworkId, key]);
-
-  useEffect(() => {
-    let active = true;
-    setLoading(true);
-    setError(null);
-    loadFrameworkPage(frameworkId)
-      .then((d) => {
-        if (active) {
-          setFw(d);
-          setLoading(false);
-        }
-      })
-      .catch((err) => {
-        if (active) {
-          setError(err instanceof Error ? err.message : String(err));
-          setLoading(false);
-        }
-      });
-    return () => {
-      active = false;
-    };
-  }, [frameworkId]);
-
-  if (loading) {
-    return (
-      <PageSection>
-        <Spinner aria-label={strings.loading} />
-      </PageSection>
-    );
-  }
-  const control = fw?.controls.find((c) => {
-    if (c.key === key) return true;
-    try {
-      return c.key === decodeURIComponent(key);
-    } catch {
-      return false;
-    }
-  });
-  if (error || !fw || !control) {
-    return (
-      <PageSection>
-        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-          {error ?? strings.notFound}
-        </Alert>
-      </PageSection>
-    );
-  }
 
   const resEntry = catalog?.vocab.resolution.find((r) => r.key === control.resolution);
   const blueprint = control.compliance_blueprint as BlueprintData | undefined;
   const relatedCount = control.other_controls.length + control.regulations.length;
+  const stackProducts = (portfolio?.products ?? []).map((p) => ({
+    id: p.id,
+    short: p.short,
+    name: p.name,
+    tier: p.tier,
+  }));
+  const excludedProducts = computeExcludedProductSet(stackProducts, filters.stackMode, filters.excludedProducts);
+  const scannerExcluded = excludedProducts.has(strings.frameworksPage.scannerProductId);
+  const visibleControlQuestions = control.questions.filter(
+    (q) => !q.products || q.products.length === 0 || q.products.some((pid) => !excludedProducts.has(pid)),
+  );
 
   // Group other controls cleanly by framework name for low-noise display
   const otherByFw = new Map<string, typeof control.other_controls>();
@@ -1107,6 +1112,11 @@ export function ControlDetailPage() {
                   <strong>{strings.frameworksPage.relationLabel}:</strong> {strings.enums.relation[control.relation]}
                 </span>
               </div>
+              {!scannerExcluded && fw.scannable_note && (
+                <p style={{ marginTop: 'var(--pf-t--global--spacer--xs)', marginBottom: 0, fontSize: 'var(--pf-t--global--font--size--xs)', color: 'var(--pf-t--global--text--color--subtle)' }}>
+                  {fw.scannable_note}
+                </p>
+              )}
               {control.stub && (
                 <div style={{ marginTop: 'var(--pf-t--global--spacer--sm)' }}>
                   <Alert component="div" isInline variant="warning" title={strings.frameworksPage.stubNotice} />
@@ -1165,13 +1175,13 @@ export function ControlDetailPage() {
               </StackItem>
             )}
 
-            {control.questions.length > 0 && (
+            {visibleControlQuestions.length > 0 && (
               <StackItem>
                 <Card isCompact>
                   <CardTitle>{strings.frameworksPage.questionsHeading}</CardTitle>
                   <CardBody>
                     <List isPlain>
-                      {control.questions.map((q) => (
+                      {visibleControlQuestions.map((q) => (
                         <ListItem key={q.id} style={{ marginBottom: 'var(--pf-t--global--spacer--xs)' }}>
                           <Link to={buildHref(`/track/${q.track}`, { q: q.slug })}>{q.text} →</Link>
                         </ListItem>
@@ -1182,7 +1192,7 @@ export function ControlDetailPage() {
               </StackItem>
             )}
 
-            {control.rules.length > 0 && (
+            {!scannerExcluded && control.rules.length > 0 && (
               <StackItem>
                 <Card isCompact>
                   <CardBody>
@@ -1269,28 +1279,20 @@ export function ControlDetailPage() {
   );
 }
 
-export function RegulationDetailPage() {
-  const { region = '', id = '' } = useParams();
-  const { catalog, buildHref } = useApp();
-  const [regionData, setRegionData] = useState<BuiltRegulationRegionPage | null>(null);
+export function ControlDetailPage() {
+  const { frameworkId = '', key = '' } = useParams();
+  const [fw, setFw] = useState<BuiltFrameworkPage | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [expandedHubs, setExpandedHubs] = useState<Set<string>>(() => new Set());
-  const [showControlsByHub, setShowControlsByHub] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     let active = true;
     setLoading(true);
     setError(null);
-    setShowControlsByHub({});
-    loadRegulationRegion(region)
+    loadFrameworkPage(frameworkId)
       .then((d) => {
         if (active) {
-          setRegionData(d);
-          const fullId = `${region}/${id}`;
-          const match = d.regulations.find((r) => r.id === fullId);
-          const initial = (match?.hub_details ?? []).slice(0, 1).map((h) => h.id);
-          setExpandedHubs(new Set(initial));
+          setFw(d);
           setLoading(false);
         }
       })
@@ -1303,28 +1305,43 @@ export function RegulationDetailPage() {
     return () => {
       active = false;
     };
-  }, [region, id]);
+  }, [frameworkId]);
 
-  if (loading) {
+  if (loading || (!error && fw?.id !== frameworkId)) {
     return (
       <PageSection>
         <Spinner aria-label={strings.loading} />
       </PageSection>
     );
   }
-  const fullId = `${region}/${id}`;
-  const reg = regionData?.regulations.find((r) => r.id === fullId);
-  if (error || !reg) {
-    return (
-      <PageSection>
-        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-          {error ?? strings.notFound}
-        </Alert>
-      </PageSection>
-    );
+  const control = fw?.controls.find((c) => {
+    if (c.key === key) return true;
+    try {
+      return c.key === decodeURIComponent(key);
+    } catch {
+      return false;
+    }
+  });
+  if (error || !fw || !control) {
+    return <PageErrorState message={error} />;
   }
 
-  const segLabels = new Map((catalog?.segments ?? []).map((s) => [s.id, s.name]));
+  return <ControlDetailContent key={`${fw.id}:${control.key}`} fw={fw} control={control} />;
+}
+
+function RegulationDetailContent({
+  reg,
+  segLabels,
+}: {
+  reg: BuiltRegulationRegionPage['regulations'][number];
+  segLabels: Map<string, string>;
+}) {
+  const { buildHref } = useApp();
+  const [expandedHubs, setExpandedHubs] = useState<Set<string>>(
+    () => new Set((reg.hub_details ?? []).slice(0, 1).map((h) => h.id)),
+  );
+  const [showControlsByHub, setShowControlsByHub] = useState<Record<string, boolean>>({});
+
   const toggleHub = (hid: string) => {
     setExpandedHubs((prev) => {
       const next = new Set(prev);
@@ -1378,8 +1395,9 @@ export function RegulationDetailPage() {
                   {reg.enforcement_note}
                 </p>
               )}
-              <NodeMetaBar file={reg.file} status={reg.status} reviewed={reg.reviewed} stale={reg.stale} />
+              <NodeMetaBar key={reg.file} file={reg.file} status={reg.status} reviewed={reg.reviewed} stale={reg.stale} />
               <EvidenceProvenancePanel
+                key={reg.id}
                 trustTier={reg.trust_tier}
                 trustNote={reg.trust_note}
                 evidence={reg.evidence}
@@ -1520,7 +1538,7 @@ export function RegulationDetailPage() {
 
             {reg.auditor_guidance && (
               <StackItem>
-                <AuditorLensSection guidance={reg.auditor_guidance} />
+                <AuditorLensSection key={reg.id} guidance={reg.auditor_guidance} />
               </StackItem>
             )}
 
@@ -1536,4 +1554,50 @@ export function RegulationDetailPage() {
       </PageSection>
     </>
   );
+}
+
+export function RegulationDetailPage() {
+  const { region = '', id = '' } = useParams();
+  const { catalog } = useApp();
+  const [regionData, setRegionData] = useState<BuiltRegulationRegionPage | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setError(null);
+    loadRegulationRegion(region)
+      .then((d) => {
+        if (active) {
+          setRegionData(d);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setError(err instanceof Error ? err.message : String(err));
+          setLoading(false);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [region]);
+
+  if (loading || (!error && regionData?.region !== region)) {
+    return (
+      <PageSection>
+        <Spinner aria-label={strings.loading} />
+      </PageSection>
+    );
+  }
+  const fullId = `${region}/${id}`;
+  const reg = regionData?.regulations.find((r) => r.id === fullId);
+  if (error || !reg) {
+    return <PageErrorState message={error} />;
+  }
+
+  const segLabels = new Map((catalog?.segments ?? []).map((s) => [s.id, s.name]));
+  return <RegulationDetailContent key={reg.id} reg={reg} segLabels={segLabels} />;
 }

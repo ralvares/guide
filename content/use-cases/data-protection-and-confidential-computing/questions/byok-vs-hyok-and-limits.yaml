@@ -7,8 +7,8 @@ answer: >-
   cloud-provider reach. OpenShift separates these mechanisms cleanly: install-time LUKS disk encryption uses TPM2
   or customer-hosted NBDE Tang servers (not key-escrow KMS/HSM), opt-in standalone `etcd` encryption uses
   cluster-managed keys (`aesgcm`, or mandatory `aescbc` in FIPS mode) while external KMS v2 etcd encryption
-  remains subject to its current feature maturity and provider scope (see verified feature card below), and
-  application secrets integrate with external vaults or cloud KMS via External Secrets Operator or Secrets Store
+  remains subject to its current feature maturity and provider scope (see verified feature card in the Portfolio), and
+  application secrets integrate with external vaults or cloud secret managers via External Secrets Operator or Secrets Store
   CSI Driver (see the Secrets & Certificates track). Red Hat does not sell physical HSM hardware, and HYOK alone only protects stored data at rest (you must pair it with
   hardware TEEs for data in memory); (2) **Confidential
   Containers** require supported cloud or bare-metal CPU TEE hardware (Intel TDX, AMD SEV-SNP, or IBM Secure

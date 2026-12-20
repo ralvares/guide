@@ -80,13 +80,13 @@
 - key: "A.8.2"
   title: Privileged administrative access restriction
   hub: identity-and-access-control
-  relation: subset
+  relation: intersects
   resolution: via-product
   resolution_note: "Enterprise privileged access allocation, PAM break-glass, and periodic recertification across Active Directory, cloud IAM, hypervisors, and databases are customer ISMS duties; OpenShift RBAC, SCCs, and optional Red Hat Advanced Cluster Security (RHACS) cover cluster privileges only."
 - key: "A.8.5"
   title: Strong authentication and MFA enforcement
   hub: identity-and-access-control
-  relation: subset
+  relation: intersects
   resolution: process
   resolution_note: "Enterprise MFA and authentication lifecycle policies live in corporate IdP/IAM or optional Keycloak; OpenShift federates interactive authentication via OAuth/OIDC."
 - key: "A.8.7"
@@ -114,9 +114,9 @@
   resolution: process
   resolution_note: Enterprise Data Loss Prevention (DLP) across endpoints, email, and application data sits outside OpenShift; platform egress controls provide network-level boundary restriction only.
 - key: "A.8.13"
-  title: Control-plane and workload data backups
+  title: Information and system data backups
   hub: resilience-and-recovery
-  relation: subset
+  relation: intersects
   resolution: via-product
   resolution_note: "Included OpenShift API for Data Protection (OADP) and etcd snapshots provide technical cluster/PV backups; enterprise non-cluster database and SaaS backups, immutable off-site WORM storage, periodic restore-verification drills, and alignment to the topic-specific backup policy and SoA remain customer ISMS responsibilities."
 - key: "A.8.15"
@@ -134,7 +134,7 @@
 - key: "A.8.17"
   title: Clock synchronization across information systems
   hub: audit-and-logging
-  relation: subset
+  relation: intersects
   resolution: process
   resolution_note: "Operating authoritative enterprise NTP/PTP time sources and enforcing organization-wide clock synchronization is an infrastructure duty; OpenShift Red Hat Enterprise Linux CoreOS (RHCOS) chronyd configured via MachineConfig consumes customer time servers on cluster nodes only."
 - key: "A.8.20"

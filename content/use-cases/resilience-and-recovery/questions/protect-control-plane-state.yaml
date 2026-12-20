@@ -3,7 +3,7 @@ text: Can we protect the control plane state too?
 answer: >-
   Built-in OpenShift etcd snapshot backup and restore procedures protect cluster control-plane state as part of
   standard disaster recovery runbooks — pair this with application and persistent-volume backups via included
-  OpenShift API for Data Protection (OADP), covered in the application backup question. To stay resilient against ransomware, teams must schedule etcd
+  OpenShift API for Data Protection (OADP), covered in the application backup question in the Resilience & Recovery track. To stay resilient against ransomware, teams must schedule etcd
   snapshots, encrypt them, copy them off-cluster to immutable storage, and test restores periodically.
 capabilities:
   - control-plane-backup

@@ -560,6 +560,9 @@
               "type": "string"
             }
           },
+          "scannable_note": {
+            "type": "string"
+          },
           "control_count": {
             "type": "number"
           }

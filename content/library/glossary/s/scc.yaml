@@ -2,8 +2,7 @@
 term: SCC
 aliases:
   - Security Context Constraints
-  - Security Context
-  - SecurityContext
+  - SecurityContextConstraints
 definition: >-
   OpenShift built-in guardrails that block containers from running as root or accessing host privileges unless
   an explicit, auditable exception is granted.

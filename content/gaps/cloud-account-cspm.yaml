@@ -2,7 +2,7 @@
 name: Cloud account posture outside clusters (IAM, buckets, VPCs)
 statement: Cloud account posture checks for cloud IAM, object storage buckets and cloud VPCs outside clusters belong to
   CSPM tools.
-mitigation: Use Red Hat Advanced Cluster Management (RHACM) and Red Hat Advanced Cluster Security (RHACS) for multi-cluster Kubernetes posture while keeping CSPM for cloud account configuration.
+mitigation: Pair built-in OpenShift cluster and short-lived cloud-credential controls (plus optional Red Hat Advanced Cluster Management (RHACM) and Red Hat Advanced Cluster Security (RHACS) where multi-cluster Kubernetes posture is needed) with your existing CSPM platform for cloud account IAM, bucket, and VPC configuration.
 who_does_it: Cloud Security Posture Management (CSPM) platforms.
 owner: ralvares
 status: reviewed

@@ -32,7 +32,7 @@ difficulty: intermediate
 audiences:
   ciso: >-
     Autonomous AI agents need OS-level containment, not prompt filters alone. OpenShift's built-in non-root
-    guardrails, network and egress firewall policies, and included Sandboxed Containers 1.14 (with Agent Sandbox 1.0 GA) are generally
+    guardrails, opt-in network and egress firewall policies, opt-in included Sandboxed Containers 1.14 (Kata), and the separate opt-in Agent Sandbox 1.0 GA Operator (disabled by default until enabled) are generally
     available today to limit blast radius, while OpenShell adds gateway-mediated sandbox access controls,
     credential management, and workspace-based access management in Technology Preview with optional OpenShift AI 3.6.
 owner: ralvares

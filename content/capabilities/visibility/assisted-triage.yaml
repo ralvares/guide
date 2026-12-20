@@ -10,7 +10,7 @@ hubs:
     coverage: partial
     coverage_note: >-
       Covered: optional natural-language triage helper over existing Red Hat Advanced Cluster Security (RHACS)
-      findings (check verified feature maturity below). Still needed: deterministic vulnerability scanning, VEX
+      findings (check verified feature maturity in the Portfolio). Still needed: deterministic vulnerability scanning, VEX
       governance, and remediation SLAs.
   - hub: asset-inventory
     coverage: partial
@@ -21,7 +21,7 @@ outcomes:
   risk: Shortens investigation time for operators who do not memorize complex
     query syntax.
   metric: Time from question to actionable cluster security summary.
-  effort: Optional AI assistant layered on existing Red Hat Advanced Cluster Security (RHACS) security telemetry (see feature maturity and verified scope below).
+  effort: Optional AI assistant layered on existing Red Hat Advanced Cluster Security (RHACS) security telemetry (see feature maturity and verified scope in the Portfolio).
   money: Improves analyst productivity without replacing core security engines.
 owner: ralvares
 status: reviewed
@@ -35,10 +35,10 @@ solution_layers:
     OpenShift Lightspeed requires a customer-configured bring-your-own LLM endpoint via OLSConfig (such as
     self-hosted vLLM on OpenShift AI for sovereign data residency or an approved enterprise provider), supports
     explicit transcript and feedback opt-out, and gates Kubernetes MCP write operations behind UI human-in-the-loop
-    approval by default (see verified feature scope below for current configuration keys and autonomous agent
+    approval by default (see verified feature scope in the Portfolio for current configuration keys and autonomous agent
     maturity).
   products: >-
     Optional Red Hat Advanced Cluster Security (RHACS) integrates with OpenShift Lightspeed for natural-language
     deployment risk explanations (self-managed Central on the same cluster as Lightspeed) and exposes an MCP
     server so AI assistants can query cluster vulnerabilities, policies, and deployments (check verified feature
-    maturity below before committing to production SLAs).
+    maturity in the Portfolio before committing to production SLAs).

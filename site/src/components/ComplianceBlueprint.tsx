@@ -1,8 +1,13 @@
-import { Stack, StackItem, Title } from '@patternfly/react-core';
+import { Alert, Button, List, ListItem, Stack, StackItem, Title } from '@patternfly/react-core';
 import { ExternalLinkAltIcon } from '@patternfly/react-icons';
 import { Link } from 'react-router';
 import { useApp } from '../lib/context';
-import { formatVersionLabel, shouldShowShort } from '../lib/resolution';
+import {
+  computeExcludedProductSet,
+  formatVersionLabel,
+  shouldShowShort,
+  type StackProductMeta,
+} from '../lib/resolution';
 import { strings } from '../strings';
 import { MaturityLabel } from './MaturityLabel';
 
@@ -92,27 +97,83 @@ export function ComplianceBlueprint({
   mode?: 'full' | 'companions';
   hideHeader?: boolean;
 }) {
-  const { buildHref } = useApp();
+  const { portfolio, filters, buildHref, setStackAll } = useApp();
 
   if (!blueprint) return null;
 
   const allCaps = [...blueprint.platform_capabilities, ...blueprint.addon_capabilities];
   const hasFeatureDetails = allCaps.some((c) => (c.features?.length ?? 0) > 0);
-  const includedProducts = hasFeatureDetails
+  const allIncludedProducts = hasFeatureDetails
     ? groupFeaturesByProduct(allCaps, (t) => t === 'core-platform' || t === 'included-operator')
     : [];
-  const addonProducts = hasFeatureDetails
+  const allAddonProducts = hasFeatureDetails
     ? groupFeaturesByProduct(allCaps, (t) => t === 'add-on-product' || t === 'partner-ecosystem')
     : [];
 
-  const hasPlatform = hasFeatureDetails ? includedProducts.length > 0 : blueprint.platform_capabilities.length > 0;
-  const hasAddons = hasFeatureDetails ? addonProducts.length > 0 : blueprint.addon_capabilities.length > 0;
+  const stackProductsMap = new Map<string, StackProductMeta>();
+  for (const p of portfolio?.products ?? []) {
+    stackProductsMap.set(p.id, {
+      id: p.id,
+      short: p.short,
+      name: p.name,
+      tier: p.tier ?? 'add-on-product',
+      docs: p.docs,
+    });
+  }
+  for (const p of [...allIncludedProducts, ...allAddonProducts]) {
+    if (!stackProductsMap.has(p.id)) {
+      stackProductsMap.set(p.id, {
+        id: p.id,
+        short: p.short,
+        name: p.name,
+        tier: p.tier,
+      });
+    }
+  }
+  const excludedProducts = computeExcludedProductSet(
+    [...stackProductsMap.values()],
+    filters.stackMode,
+    filters.excludedProducts,
+  );
+
+  const includedProducts = allIncludedProducts.filter((p) => !excludedProducts.has(p.id));
+  const addonProducts = allAddonProducts.filter((p) => !excludedProducts.has(p.id));
+  const excludedProductGroups = [...allIncludedProducts, ...allAddonProducts].filter((p) =>
+    excludedProducts.has(p.id),
+  );
+  const shortToId = new Map<string, string>(
+    [...stackProductsMap.values()].map((p) => [p.short.toLowerCase(), p.id]),
+  );
+  const isBlueprintProdExcluded = (ref: string) =>
+    excludedProducts.has(ref) || excludedProducts.has(shortToId.get(ref.toLowerCase()) ?? '');
+  const activePlatformCaps = blueprint.platform_capabilities.filter(
+    (c) => (c.products?.length ?? 0) === 0 || c.products.some((pRef) => !isBlueprintProdExcluded(pRef)),
+  );
+  const activeAddonCaps =
+    filters.stackMode === 'included-only'
+      ? []
+      : blueprint.addon_capabilities.filter(
+          (c) => (c.products?.length ?? 0) === 0 || c.products.some((pRef) => !isBlueprintProdExcluded(pRef)),
+        );
+  const excludedCaps = hasFeatureDetails
+    ? []
+    : [
+        ...blueprint.platform_capabilities.filter((c) => !activePlatformCaps.includes(c)),
+        ...blueprint.addon_capabilities.filter((c) => !activeAddonCaps.includes(c)),
+      ];
+  const activeGroupCount = includedProducts.length + addonProducts.length;
+  const totalGroupCount = allIncludedProducts.length + allAddonProducts.length;
+  const hasExcludedItems = excludedProductGroups.length > 0 || excludedCaps.length > 0;
+
+  const hasPlatform = hasFeatureDetails ? includedProducts.length > 0 : activePlatformCaps.length > 0;
+  const hasAddons = hasFeatureDetails ? addonProducts.length > 0 : activeAddonCaps.length > 0;
   const hasProcess = blueprint.process_capabilities.length > 0;
   const hasCustomer = Boolean(blueprint.customer_responsibility);
 
-  if (!hasPlatform && !hasAddons && !hasProcess && !hasCustomer) return null;
+  if (!hasPlatform && !hasAddons && !hasProcess && !hasCustomer && !hasExcludedItems) return null;
 
   const bp = strings.complianceBlueprint;
+  const cs = strings.trackPage.customerStack;
 
   const renderProductGroup = (products: GroupedProduct[]) => (
     <div className="spk-flat-list">
@@ -201,7 +262,7 @@ export function ComplianceBlueprint({
               <span className="spk-tier-dot spk-tier-dot-included" aria-hidden="true" />
               <span>{bp.platformLayer}</span>
             </div>
-            {hasFeatureDetails ? renderProductGroup(includedProducts) : renderCapabilityList(blueprint.platform_capabilities)}
+            {hasFeatureDetails ? renderProductGroup(includedProducts) : renderCapabilityList(activePlatformCaps)}
           </div>
         </StackItem>
       )}
@@ -213,8 +274,57 @@ export function ComplianceBlueprint({
               <span className="spk-tier-dot spk-tier-dot-addon" aria-hidden="true" />
               <span>{bp.addonLayer}</span>
             </div>
-            {hasFeatureDetails ? renderProductGroup(addonProducts) : renderCapabilityList(blueprint.addon_capabilities)}
+            {hasFeatureDetails ? renderProductGroup(addonProducts) : renderCapabilityList(activeAddonCaps)}
           </div>
+        </StackItem>
+      )}
+
+      {hasExcludedItems && (
+        <StackItem>
+          <Alert
+            component="div"
+            isInline
+            variant="warning"
+            title={
+              !hasPlatform && !hasAddons
+                ? cs.allExcludedTitle
+                : hasFeatureDetails
+                  ? `${cs.partialStackTitle} (${activeGroupCount} ${cs.ofLabel} ${totalGroupCount})`
+                  : cs.partialStackTitle
+            }
+          >
+            <p>{!hasPlatform && !hasAddons ? cs.allExcludedBody : cs.partialStackBody}</p>
+            {excludedProductGroups.length > 0 ? (
+              <List isPlain>
+                {excludedProductGroups.map((g) => (
+                  <ListItem key={g.id}>
+                    <Link to={buildHref(`/product/${g.id}`)}>
+                      <strong>
+                        {g.name}
+                        {shouldShowShort(g.name, g.short) ? ` (${g.short})` : ''}
+                      </strong>
+                    </Link>
+                    : {g.features.map((f) => f.name).join('; ')}
+                  </ListItem>
+                ))}
+              </List>
+            ) : (
+              <List isPlain>
+                {excludedCaps.map((c) => (
+                  <ListItem key={c.id}>
+                    <Link to={buildHref(`/capability/${c.id}`)}>
+                      <strong>{c.name}</strong>
+                    </Link>
+                  </ListItem>
+                ))}
+              </List>
+            )}
+            <div style={{ marginTop: '6px' }}>
+              <Button variant="link" isInline onClick={() => setStackAll()}>
+                {strings.common.showAllProducts}
+              </Button>
+            </div>
+          </Alert>
         </StackItem>
       )}
 

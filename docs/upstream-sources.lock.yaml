@@ -4,7 +4,7 @@
 schema_version: 1
 generated_by: scripts/sync-docs-cache.mjs
 manifest: docs/upstream-sources.yaml
-count: 97
+count: 103
 documents:
   - local_path: .docs-cache/compliance/de-bsi-grundschutz/2022/compendium-2022-en.md
     category: compliance
@@ -30,6 +30,30 @@ documents:
     source_bytes: 5682286
     md_chars: 2509154
     fetched_at: 2026-12-18T11:51:16.888Z
+  - local_path: .docs-cache/compliance/disa-stig-ocp/v2r6/stig-v2r6-xccdf.md
+    category: compliance
+    id: disa-stig-ocp
+    version: v2r6
+    guide: stig-v2r6-xccdf
+    format: stig_zip
+    source_url: https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RH_OpenShift_Container_Platform_4-x_V2R6_STIG.zip
+    sha256: dba61b6440f35a67d9643517ce6c206c885c73a532727070a93e57f8a3dd104a
+    pages: null
+    source_bytes: 2461255
+    md_chars: 261720
+    fetched_at: 2026-12-19T03:53:22.948Z
+  - local_path: .docs-cache/compliance/disa-stig-ocp/v2r7/stig-v2r7-xccdf.md
+    category: compliance
+    id: disa-stig-ocp
+    version: v2r7
+    guide: stig-v2r7-xccdf
+    format: stig_zip
+    source_url: https://dl.dod.cyber.mil/wp-content/uploads/stigs/zip/U_RH_OpenShift_Container_Platform_4-x_V2R7_STIG.zip
+    sha256: 98235dc181f0d0671eae9cdd09b880c10bcb5b74254270f1ce3cb710c4d4f2ce
+    pages: null
+    source_bytes: 2381029
+    md_chars: 261289
+    fetched_at: 2026-12-19T03:53:22.880Z
   - local_path: .docs-cache/compliance/eu-ai-act/2024-1689/regulation-2024-1689.md
     category: compliance
     id: eu-ai-act
@@ -42,6 +66,18 @@ documents:
     source_bytes: 2583319
     md_chars: 600940
     fetched_at: 2026-12-18T11:51:20.835Z
+  - local_path: .docs-cache/compliance/eu-ai-act/2026-1744/regulation-2026-1744-digital-omnibus.md
+    category: compliance
+    id: eu-ai-act
+    version: 2026-1744
+    guide: regulation-2026-1744-digital-omnibus
+    format: pdf
+    source_url: https://publications.europa.eu/resource/cellar/b459c07f-86fb-11f1-bf5e-01aa75ed71a1.0006.01/DOC_1
+    sha256: 0bea4d808256b08275777949ba9cb3c70b7d02e4ebb3ac9b205671b1f552d386
+    pages: 41
+    source_bytes: 1121625
+    md_chars: 152053
+    fetched_at: 2026-12-19T03:53:22.355Z
   - local_path: .docs-cache/compliance/eu-cloud-sovereignty/2025/cloud-sovereignty-framework.md
     category: compliance
     id: eu-cloud-sovereignty
@@ -78,6 +114,30 @@ documents:
     source_bytes: 1493241
     md_chars: 311520
     fetched_at: 2026-12-18T11:51:19.271Z
+  - local_path: .docs-cache/compliance/eu-dora/2024-1772/rts-2024-1772-incident-classification.md
+    category: compliance
+    id: eu-dora
+    version: 2024-1772
+    guide: rts-2024-1772-incident-classification
+    format: pdf
+    source_url: https://publications.europa.eu/resource/cellar/fa35ec94-328d-11ef-a61b-01aa75ed71a1.0006.01/DOC_1
+    sha256: 416fb104161f8b3eb0aae2601060ab869b1672cfa8452d20798800301538ceab
+    pages: 9
+    source_bytes: 569063
+    md_chars: 32156
+    fetched_at: 2026-12-19T03:53:21.977Z
+  - local_path: .docs-cache/compliance/eu-dora/2025-301/rts-2025-301-incident-reporting.md
+    category: compliance
+    id: eu-dora
+    version: 2025-301
+    guide: rts-2025-301-incident-reporting
+    format: pdf
+    source_url: https://publications.europa.eu/resource/cellar/36795cde-ef2b-11ef-981b-01aa75ed71a1.0006.01/DOC_1
+    sha256: 47a209a9f73e228e85e1dad2934d917d5791629fc98add06fc6fda0acb872dbf
+    pages: 5
+    source_bytes: 521410
+    md_chars: 17508
+    fetched_at: 2026-12-19T03:53:21.923Z
   - local_path: .docs-cache/compliance/eu-gdpr/2016-679/regulation-2016-679.md
     category: compliance
     id: eu-gdpr
@@ -294,6 +354,18 @@ documents:
     source_bytes: 679093
     md_chars: 69634
     fetched_at: 2026-12-18T08:46:50.038Z
+  - local_path: .docs-cache/compliance/sa-nca-ecc/2-2024/ecc-2-2024-en.md
+    category: compliance
+    id: sa-nca-ecc
+    version: 2-2024
+    guide: ecc-2-2024-en
+    format: pdf
+    source_url: https://cdn.nca.gov.sa/api/files/public/upload/86e09090-44e4-481f-bc28-355673607654_ECC--2024-EN.pdf
+    sha256: 146505199e5374d99302fc3d7e1fdc73b6e2f3292fefd535d5dd891294a81db1
+    pages: 56
+    source_bytes: 1231347
+    md_chars: 88537
+    fetched_at: 2026-12-19T03:53:20.316Z
   - local_path: .docs-cache/compliance/us-hipaa/2025/45-cfr-part-164.md
     category: compliance
     id: us-hipaa

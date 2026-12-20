@@ -12,6 +12,8 @@ topics:
 tracks:
   - software-supply-chain
   - ai-and-model-security
+products:
+  - trusted-libraries
 audiences:
   - developer
   - devsecops-engineer

@@ -2,7 +2,7 @@
 
 > **Zero-Memory-Reliance Tracking Spec:** Auto-generated from live compiled repo state by `npm run audit:checklist` (`scripts/audit-matrix.mjs --write-checklist`) and enforced deterministically by `npm run audit:strict` (`scripts/audit-strict.mjs`). Never check off an item from memory — re-run `npm run audit:strict && npm run audit:checklist` after every change.
 
-- **Last synced:** `2026-12-18T16:39:48.040Z` (`schema_version: 1.0`)
+- **Last synced:** `2026-12-20T05:25:31.184Z` (`schema_version: 1.0`)
 - **Total compiled nodes:** 14 tracks · 143 Q&As · 34 OpenShift-ecosystem products · 91 capabilities · 7 frameworks (544 controls) · 13 regulations · 41 hands-on labs · 32 walkthroughs · 11 Pulse briefings · 4 CVEs · 399 flashcards · 69 glossary terms
 
 ---
@@ -11,6 +11,9 @@
 
 Run the full deterministic verification suite after every change (this script inspects compiled `site/public/data/` outputs rather than executing these commands itself):
 
+- `npm run docs:check` — All official upstream PDFs/docs cached locally and verified against `docs/upstream-sources.lock.yaml`
+- `npm run docs:verify-evidence` — 100% claim-level verbatim + PDF page alignment verified against `.docs-cache/` (`docs/evidence-map.yaml`)
+- `npm run labs:rehearse` — All lab & walkthrough shell steps pass `bash -n` and OpenShift 5.0 CLI lint
 - `npm run sync:forms` — Issue template segments & tracks synced
 - `npm run validate` — Strict YAML 1.2 + JSON Schema + graph links + imported SHA-256 checksums (`0 errors`)
 - `npm run test` — Built JSON schemas + 6 golden snapshots + 50 swap fixtures + code token scan
@@ -86,8 +89,8 @@ Run the full deterministic verification suite after every change (this script in
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | [x] | `ocp` (OpenShift) — Red Hat OpenShift Container Platform | core-platform | 30 | 48 | 119 | 4 | 5.0 |
 | [x] | `cert-manager` (cert-manager) — cert-manager Operator for Red Hat OpenShift | included-operator | 1 | 2 | 5 | 0 | - |
-| [x] | `compliance-operator` (Compliance Operator) — Compliance Operator for Red Hat OpenShift | included-operator | 3 | 5 | 14 | 0 | - |
-| [x] | `external-secrets` (ESO) — External Secrets Operator for Red Hat OpenShift | included-operator | 1 | 1 | 4 | 0 | - |
+| [x] | `compliance-operator` (Compliance Operator) — Compliance Operator for Red Hat OpenShift | included-operator | 3 | 6 | 14 | 0 | - |
+| [x] | `external-secrets` (ESO) — External Secrets Operator for Red Hat OpenShift | included-operator | 1 | 1 | 5 | 0 | - |
 | [x] | `file-integrity-operator` (File Integrity) — File Integrity Operator | included-operator | 1 | 1 | 3 | 0 | - |
 | [x] | `netobserv` (NetObserv) — Network Observability Operator | included-operator | 1 | 3 | 9 | 0 | - |
 | [x] | `oadp` (OADP) — OpenShift API for Data Protection | included-operator | 1 | 1 | 7 | 0 | - |
@@ -98,7 +101,7 @@ Run the full deterministic verification suite after every change (this script in
 | [x] | `openshift-pipelines` (OpenShift Pipelines) — Red Hat OpenShift Pipelines | included-operator | 1 | 2 | 4 | 1 | 1.24 |
 | [x] | `service-mesh` (Service Mesh) — Red Hat OpenShift Service Mesh | included-operator | 2 | 2 | 4 | 1 | 3.5 |
 | [x] | `openshift-virtualization` (OpenShift Virt) — Red Hat OpenShift Virtualization | included-operator | 1 | 1 | 3 | 0 | - |
-| [x] | `secrets-store-csi` (Secrets Store CSI) — Secrets Store CSI Driver Operator | included-operator | 1 | 1 | 6 | 0 | - |
+| [x] | `secrets-store-csi` (Secrets Store CSI) — Secrets Store CSI Driver Operator | included-operator | 1 | 1 | 7 | 0 | - |
 | [x] | `security-profiles-operator` (SPO) — Security Profiles Operator | included-operator | 1 | 1 | 1 | 0 | - |
 | [x] | `ztwim` (ZTWIM) — Zero Trust Workload Identity Manager | included-operator | 1 | 1 | 3 | 0 | - |
 | [x] | `acm` (RHACM) — Red Hat Advanced Cluster Management for Kubernetes | add-on-product | 5 | 7 | 25 | 2 | 5.0 |
@@ -173,13 +176,13 @@ Run the full deterministic verification suite after every change (this script in
 | [x] | ai-security | `agent-sandboxing` | hybrid | 6 | 1 | - |
 | [x] | ai-security | `ai-inference-guardrails-and-rag` | hybrid | 2 | 1 | - |
 | [x] | ai-security | `confidential-ai-gpu-protection` | hybrid | 3 | 0 | Explicit |
-| [x] | ai-security | `mcp-gateway-security` | hybrid | 3 | 1 | - |
+| [x] | ai-security | `mcp-gateway-security` | hybrid | 4 | 1 | - |
 | [x] | ai-security | `sovereign-model-supply-chain` | hybrid | 5 | 1 | - |
 | [x] | compliance | `automated-compliance-remediation` | platform | 1 | 1 | - |
 | [x] | compliance | `benchmark-scanning` | platform | 1 | 1 | - |
 | [x] | compliance | `custom-controls` | platform | 1 | 1 | - |
 | [x] | compliance | `workload-and-fleet-compliance` | hybrid | 3 | 1 | - |
-| [x] | compliance | `workload-compliance-scanning` | product | 1 | 1 | - |
+| [x] | compliance | `workload-compliance-scanning` | hybrid | 2 | 1 | - |
 | [x] | data-protection | `confidential-containers` | platform | 2 | 1 | - |
 | [x] | data-protection | `crypto-agility` | hybrid | 4 | 1 | - |
 | [x] | data-protection | `crypto-inventory` | hybrid | 2 | 0 | Explicit |
@@ -258,7 +261,7 @@ Run the full deterministic verification suite after every change (this script in
 | [x] | vulnerability | `minimal-base-images` | product | 1 | 1 | - |
 | [x] | vulnerability | `platform-vulnerability-management` | hybrid | 3 | 1 | - |
 | [x] | vulnerability | `risk-based-prioritization` | hybrid | 2 | 1 | - |
-| [x] | vulnerability | `sbom-management` | product | 2 | 1 | - |
+| [x] | vulnerability | `sbom-management` | product | 3 | 1 | - |
 | [x] | vulnerability | `shift-left-scanning` | product | 2 | 1 | - |
 | [x] | vulnerability | `vulnerability-evidence` | product | 1 | 1 | - |
 
@@ -310,14 +313,14 @@ Run the full deterministic verification suite after every change (this script in
 
 ## 8. Upstream Evidence Grounding & `reviewed` Promotion Status
 
-- Cached upstream docs locked (`docs/upstream-sources.lock.yaml`): **97** official PDFs/guides
-- Verbatim upstream evidence bindings (`docs/evidence-map.yaml`): **99** features, **28** releases, **12** open compliance sources
-- Content promotion status: **555** `reviewed` / **41** `draft` (596 status-tracked YAML files)
+- Cached upstream docs locked (`docs/upstream-sources.lock.yaml`): **103** official PDFs/guides
+- Verbatim upstream evidence bindings (`docs/evidence-map.yaml`): **99** features, **28** releases, **13** open compliance sources
+- Content promotion status: **557** `reviewed` / **39** `draft` (596 status-tracked YAML files)
 
 | Content Layer | `reviewed` | `draft` |
 | --- | ---: | ---: |
 | `content/capabilities/` | 91 | 0 |
-| `content/compliance/` | 25 | 9 |
+| `content/compliance/` | 27 | 7 |
 | `content/gaps/` | 18 | 0 |
 | `content/library/` | 101 | 0 |
 | `content/people/` | 15 | 0 |

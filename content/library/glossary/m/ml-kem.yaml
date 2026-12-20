@@ -6,8 +6,8 @@ aliases:
 definition: The NIST-standardized post-quantum key encapsulation mechanism (often paired with classical X25519 as hybrid X25519MLKEM768) used to establish encrypted session keys safely even against
   future quantum computers.
 analogy: >-
-  Like exchanging a shared padlock combination inside a quantum-proof puzzle box so eavesdroppers recording the
-  call can never reconstruct the key later.
+  Like exchanging a shared padlock combination inside a quantum-resistant puzzle box so eavesdroppers recording the
+  call face post-quantum cryptographic protection designed to resist later key reconstruction.
 category: fundamentals
 see_also:
   - ml-dsa

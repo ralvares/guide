@@ -11,8 +11,8 @@ answer: >-
   in-country SIEM, and connect your local identity provider
   via OAuth/OIDC. Combined with those in-jurisdiction services and egress guardrails, optional self-hosted
   add-ons like Red Hat build of Keycloak keep identity and operational traffic within your chosen border (see the
-  Multi-cluster Governance track for in-jurisdiction fleet hubs and the air-gapped operations question for private
-  in-country Quay mirroring).
+  Multi-cluster Governance track for in-jurisdiction fleet hubs, and the air-gapped operations question in the
+  Digital Sovereignty track for private in-country Quay mirroring).
 capabilities:
   - sovereign-telemetry-and-logging
   - federated-authentication

@@ -1,8 +1,10 @@
 # yaml-language-server: $schema=../../../../schemas/feature.schema.json
 name: EgressFirewall, ANP egress and EgressIP
 summary: >-
-  Opt-in controls for outbound L3/L4 CIDR and DNS-name destinations (EgressFirewall, AdminNetworkPolicy egress;
-  not L7/URL filtering) plus deterministic per-tenant source IP addresses (EgressIP) for external firewalls.
+  Opt-in outbound controls via per-namespace EgressFirewall (L3/L4 CIDR and DNS-name rules) and
+  cluster-scoped AdminNetworkPolicy egress (L3/L4 IP/CIDR/node/namespace peers — no FQDN/DNS-name
+  matching; neither provides L7/URL filtering), plus deterministic per-tenant source IP addresses
+  (EgressIP) for external firewalls.
 stages:
   - deploy
   - runtime

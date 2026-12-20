@@ -8,11 +8,16 @@ aliases:
   - PCI DSS
   - PCI-DSS
   - PCI DSS 4
+  - PCI DSS v4
+  - PCI v4
   - PCI DSS 4.0
   - PCI DSS 4.0.1
 scannable_by:
   - ocp4-pci-dss-4-0
   - ocp4-pci-dss-node-4-0
+scannable_note: >-
+  Note: Compliance Operator profiles ocp4-pci-dss-4-0 and ocp4-pci-dss-node-4-0 evaluate PCI DSS v4.0 (not v4.0.1);
+  verify any v4.0.1 clarifications or deltas separately with your QSA.
 co_annotation:
   name: PCI-DSS
   strip_prefix: Req-
@@ -31,6 +36,7 @@ auditor_guidance:
     - Show me your Req. 6.3.3 evidence that critical vulnerabilities were patched within one month of release, your Req. 7.2.4 six-month user access recertification sign-offs, and your Req. 8.6.2/8.6.3 service-account credential controls.
   dont_say_this:
     - Do not claim Kubernetes NetworkPolicies isolate a PCI CDE on a shared cluster without dedicated clusters or QSA-validated hard isolation and Req. 11.4.5 segmentation testing.
+    - Do not claim Compliance Operator ocp4-pci-dss-4-0 / ocp4-pci-dss-node-4-0 profiles evaluate PCI DSS v4.0.1 directly (they target PCI DSS v4.0, so review v4.0.1 clarifications with your QSA).
     - Do not claim local OpenShift node audit logs satisfy Req. 10.3 tamper protection or that Kubernetes API audit logs satisfy Req. 10.2.1.1 cardholder data access logging.
     - Do not claim OpenShift etcd encryption satisfies Req. 3.5 for stored PAN (etcd encryption covers Kubernetes Secrets, ConfigMaps, Routes, and OAuth tokens only, never application databases or persistent volumes).
   evidence_artifacts:

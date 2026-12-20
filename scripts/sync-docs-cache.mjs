@@ -81,7 +81,7 @@ function collectTargets(manifest, filters) {
   return targets;
 }
 
-function convertPdfBufferToMarkdown(buf, target) {
+function convertPdfBufferToMarkdown(buf) {
   if (!isValidPdfBuffer(buf)) {
     throw new Error(`Downloaded payload is not a valid PDF (magic="${buf.subarray(0, 16).toString('utf8').replace(/\s+/g, ' ')}")`);
   }
@@ -127,6 +127,68 @@ function convertCloudfrontHtmlToMarkdown(html) {
   return { body: md, pages: null };
 }
 
+function decodeXmlEntities(s) {
+  return String(s || '')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'");
+}
+
+function convertStigZipToMarkdown(buf) {
+  if (!buf || buf.length < 4 || buf.subarray(0, 2).toString('utf8') !== 'PK') {
+    throw new Error('Downloaded payload is not a valid ZIP archive.');
+  }
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'spk-stig-'));
+  const tmpZip = path.join(tmpDir, 'stig.zip');
+  try {
+    fs.writeFileSync(tmpZip, buf);
+    const xml = execFileSync('unzip', ['-p', tmpZip, '*Manual-xccdf.xml'], {
+      encoding: 'utf8',
+      maxBuffer: 32 * 1024 * 1024,
+    });
+    const benchTitle = decodeXmlEntities(xml.match(/<title>([\s\S]*?)<\/title>/)?.[1] || '').trim();
+    const statusDate = xml.match(/<status[^>]*date="([^"]+)"/)?.[1] || '';
+    const relInfo = decodeXmlEntities(xml.match(/<plain-text id="release-info">([\s\S]*?)<\/plain-text>/)?.[1] || '').trim();
+    const groups = xml.split('<Group id="').slice(1);
+    const parts = [
+      `Benchmark: ${benchTitle}`,
+      `Status Date: ${statusDate}`,
+      `Release Info: ${relInfo}`,
+      `Total Rules: ${groups.length}`,
+      '',
+    ];
+    for (const g of groups) {
+      const vid = g.slice(0, g.indexOf('"'));
+      const ruleSection = g.slice(g.indexOf('<Rule '));
+      const sev = ruleSection.match(/severity="([^"]+)"/)?.[1] || '';
+      const stigId = decodeXmlEntities(ruleSection.match(/<version>([\s\S]*?)<\/version>/)?.[1] || '').trim();
+      const title = decodeXmlEntities(ruleSection.match(/<title>([\s\S]*?)<\/title>/)?.[1] || '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const check = decodeXmlEntities(ruleSection.match(/<check-content>([\s\S]*?)<\/check-content>/)?.[1] || '')
+        .replace(/\r\n/g, '\n')
+        .trim();
+      const fix = decodeXmlEntities(ruleSection.match(/<fixtext[^>]*>([\s\S]*?)<\/fixtext>/)?.[1] || '')
+        .replace(/\r\n/g, '\n')
+        .trim();
+      parts.push(`## ${stigId} (${vid} · severity: ${sev})`);
+      parts.push(`Title: ${title}`);
+      if (check) parts.push(`Check:\n${check}`);
+      if (fix) parts.push(`Fix:\n${fix}`);
+      parts.push('');
+    }
+    const body = parts.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    if (body.length < 500) {
+      throw new Error(`Converted STIG XCCDF markdown unexpectedly short (${body.length} chars)`);
+    }
+    return { body, pages: null };
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
 async function fetchWithRetry(url, attempts = 3) {
   let lastErr;
   for (let i = 1; i <= attempts; i++) {
@@ -154,9 +216,11 @@ async function syncTarget(target, { force, keepPdfs }) {
 
   let converted;
   if (target.format === 'pdf') {
-    converted = convertPdfBufferToMarkdown(buf, target);
+    converted = convertPdfBufferToMarkdown(buf);
   } else if (target.format === 'cloudfront_html') {
     converted = convertCloudfrontHtmlToMarkdown(buf.toString('utf8'));
+  } else if (target.format === 'stig_zip') {
+    converted = convertStigZipToMarkdown(buf);
   } else {
     throw new Error(`Unsupported format: ${target.format}`);
   }
@@ -332,7 +396,7 @@ async function main() {
         continue;
       }
       try {
-        const converted = convertPdfBufferToMarkdown(buf, { local_path: localPath });
+        const converted = convertPdfBufferToMarkdown(buf);
         const fetchedAt = new Date().toISOString();
         const md = formatCachedMarkdown(
           {

@@ -8,6 +8,8 @@ topics:
   - sovereign-ai-security
 tracks:
   - ai-and-model-security
+products:
+  - openshift-ai
 audiences:
   - security-architect
   - platform-engineer

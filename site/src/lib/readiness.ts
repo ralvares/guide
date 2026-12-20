@@ -14,15 +14,20 @@ const DEFAULT_STATE: ReadinessState = {
   reviewCards: [],
 };
 
+function sanitizeIdList(arr: unknown): string[] {
+  if (!Array.isArray(arr)) return [];
+  return [...new Set(arr.filter((x): x is string => typeof x === 'string' && x.length > 0))];
+}
+
 function readStorage(): ReadinessState {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_STATE;
     const parsed = JSON.parse(raw) as Partial<ReadinessState>;
     return {
-      learnedTracks: Array.isArray(parsed.learnedTracks) ? parsed.learnedTracks : [],
-      masteredCards: Array.isArray(parsed.masteredCards) ? parsed.masteredCards : [],
-      reviewCards: Array.isArray(parsed.reviewCards) ? parsed.reviewCards : [],
+      learnedTracks: sanitizeIdList(parsed.learnedTracks),
+      masteredCards: sanitizeIdList(parsed.masteredCards),
+      reviewCards: sanitizeIdList(parsed.reviewCards),
     };
   } catch {
     return DEFAULT_STATE;

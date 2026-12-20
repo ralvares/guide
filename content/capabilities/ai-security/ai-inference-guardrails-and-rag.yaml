@@ -20,7 +20,7 @@ solution_layers:
   products: >-
     Optional Red Hat OpenShift AI (TrustyAI Operator with NVIDIA NeMo Guardrails, including bidirectional MaaS
     gateway enforcement) detects PII, toxicity, and policy violations in prompts and responses (see verified
-    feature scope below for gateway dependency checks and runtime lifecycle details).
+    feature scope in the Portfolio for gateway dependency checks and runtime lifecycle details).
   partners: Specialized AI firewall and red-teaming partners add deeper
     adversarial prompt-injection defenses.
 features:

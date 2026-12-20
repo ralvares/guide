@@ -19,13 +19,15 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import { BackNavBar } from '../components/BackNavBar';
 import { NewsAccordionList, type NewsAccordionEntry } from '../components/NewsAccordionList';
+import { PageErrorState } from '../components/PageErrorState';
 import { useApp } from '../lib/context';
 import { loadToday } from '../lib/data';
+import { computeExcludedProductSet } from '../lib/resolution';
 import { strings } from '../strings';
 import type { BuiltToday } from '../types/generated';
 
 export function AllNewsPage() {
-  const { catalog } = useApp();
+  const { catalog, portfolio, filters } = useApp();
   const [today, setToday] = useState<BuiltToday | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -68,18 +70,35 @@ export function AllNewsPage() {
 
   const hasArchived = (today?.archived_items?.length ?? 0) > 0;
 
+  const excludedProducts = useMemo(() => {
+    const stackProducts = (portfolio?.products ?? []).map((p) => ({
+      id: p.id,
+      short: p.short,
+      name: p.name,
+      tier: p.tier,
+    }));
+    return computeExcludedProductSet(stackProducts, filters.stackMode, filters.excludedProducts);
+  }, [portfolio, filters.stackMode, filters.excludedProducts]);
+
   const newsProducts = useMemo(() => {
     const map = new Map<string, { id: string; short: string; name: string; tier?: string }>();
     for (const { item } of allEntries) {
       for (const p of item.products ?? []) {
-        if (!map.has(p.id)) map.set(p.id, p);
+        if (!excludedProducts.has(p.id) && !map.has(p.id)) map.set(p.id, p);
       }
     }
     const rank: Record<string, number> = { 'core-platform': 0, 'included-operator': 1, 'add-on-product': 2 };
     return [...map.values()].sort(
       (a, b) => (rank[a.tier ?? ''] ?? 9) - (rank[b.tier ?? ''] ?? 9) || a.short.localeCompare(b.short),
     );
-  }, [allEntries]);
+  }, [allEntries, excludedProducts]);
+
+  const effectiveProductFilter = productFilter && !excludedProducts.has(productFilter) ? productFilter : '';
+
+  const topicMap = useMemo(
+    () => new Map((catalog?.topics ?? []).map((t) => [t.id, t.name])),
+    [catalog],
+  );
 
   const filteredEntries = useMemo(() => {
     const kw = newsFilter.trim().toLowerCase();
@@ -87,18 +106,20 @@ export function AllNewsPage() {
       if (statusFilter === 'current' && archived) return false;
       if (statusFilter === 'archived' && !archived) return false;
       if (heatFilter && item.heat !== heatFilter) return false;
-      if (productFilter && !(item.products ?? []).some((p) => p.id === productFilter)) return false;
+      if (effectiveProductFilter && !(item.products ?? []).some((p) => p.id === effectiveProductFilter)) return false;
       if (!kw) return true;
       return (
         item.title.toLowerCase().includes(kw) ||
         item.what_happened.toLowerCase().includes(kw) ||
         item.talk_track_30s.toLowerCase().includes(kw) ||
         (item.cves ?? []).some((c) => c.toLowerCase().includes(kw)) ||
-        (item.products ?? []).some((p) => p.short.toLowerCase().includes(kw) || p.name.toLowerCase().includes(kw)) ||
-        (item.topics ?? []).some((t) => t.toLowerCase().includes(kw))
+        (item.products ?? []).some(
+          (p) => !excludedProducts.has(p.id) && (p.short.toLowerCase().includes(kw) || p.name.toLowerCase().includes(kw)),
+        ) ||
+        (item.topics ?? []).some((t) => t.toLowerCase().includes(kw) || (topicMap.get(t) ?? '').toLowerCase().includes(kw))
       );
     });
-  }, [allEntries, newsFilter, heatFilter, productFilter, statusFilter]);
+  }, [allEntries, newsFilter, heatFilter, effectiveProductFilter, statusFilter, topicMap, excludedProducts]);
 
   if (loading) {
     return (
@@ -109,16 +130,8 @@ export function AllNewsPage() {
   }
 
   if (error || !today || !catalog) {
-    return (
-      <PageSection>
-        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-          {error ?? strings.notFound}
-        </Alert>
-      </PageSection>
-    );
+    return <PageErrorState message={error} />;
   }
-
-  const topicMap = new Map(catalog.topics.map((t) => [t.id, t.name]));
 
   return (
     <>
@@ -210,7 +223,7 @@ export function AllNewsPage() {
                             <FormSelect
                               id="news-product-filter"
                               aria-label={strings.today.productsInvolved}
-                              value={productFilter}
+                              value={effectiveProductFilter}
                               onChange={(_e, val) => setProductFilter(val)}
                             >
                               <FormSelectOption value="" label={strings.today.allProductsFilter} />

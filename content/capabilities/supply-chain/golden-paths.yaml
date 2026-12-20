@@ -32,8 +32,8 @@ solution_layers:
     Red Hat Developer Hub enables platform teams to author self-service golden path templates wired into Red Hat
     Advanced Developer Suite — Software Supply Chain (RHADS-SSC) for SLSA Build L3 Tekton pipelines (SLSA Build
     L2 for external CI providers), CI scanning, SBOM attestations, Sigstore signing, and Conforma supply-chain
-    policy checks (see verified feature scope below for air-gap, FIPS, and CPU architecture limits; use standalone
+    policy checks (see verified feature scope in the Portfolio for air-gap, FIPS, and CPU architecture limits; use standalone
     Red Hat Trusted Artifact Signer, Red Hat Trusted Profile Analyzer, OpenShift Pipelines, and Red Hat Quay
     where those limits apply).
   partners: >-
-    Existing enterprise SAST/DAST AppSec scanners plug directly into Developer Hub templates and scorecards.
+    Existing enterprise SAST/DAST AppSec scanners plug directly into Developer Hub templates and plugins (see verified feature scope in the Portfolio for Scorecard plugin maturity).

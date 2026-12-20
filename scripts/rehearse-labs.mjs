@@ -11,7 +11,6 @@
  *                        automatically so `rehearsed:` dates are only stamped after human review).
  */
 import { execFileSync, spawnSync } from 'node:child_process';
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import fg from 'fast-glob';

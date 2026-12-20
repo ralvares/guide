@@ -218,6 +218,7 @@ export interface BuiltCapabilityPage {
     minutes?: number;
     lab_status: 'ready' | 'wip';
     summary?: string;
+    products?: string[];
   }[];
   demos: {
     id: string;
@@ -255,6 +256,7 @@ export interface BuiltCapabilityPage {
       minutes?: number;
       lab_status: 'ready' | 'wip';
       summary?: string;
+      products?: string[];
     };
     setup?: string[];
     if_it_fails?: string[];
@@ -300,6 +302,7 @@ export interface BuiltCapabilityPage {
           minutes?: number;
           lab_status: 'ready' | 'wip';
           summary?: string;
+          products?: string[];
         }
       | undefined;
   }[];
@@ -308,6 +311,7 @@ export interface BuiltCapabilityPage {
     slug: string;
     track: string;
     text: string;
+    products?: string[];
   }[];
   news: {
     id: string;
@@ -555,6 +559,7 @@ export interface BuiltCapabilityPage {
         minutes?: number;
         lab_status: 'ready' | 'wip';
         summary?: string;
+        products?: string[];
       }[]
     | {
         id: string;
@@ -592,6 +597,7 @@ export interface BuiltCapabilityPage {
           minutes?: number;
           lab_status: 'ready' | 'wip';
           summary?: string;
+          products?: string[];
         };
         setup?: string[];
         if_it_fails?: string[];
@@ -637,6 +643,7 @@ export interface BuiltCapabilityPage {
               minutes?: number;
               lab_status: 'ready' | 'wip';
               summary?: string;
+              products?: string[];
             }
           | undefined;
       }[]
@@ -645,6 +652,7 @@ export interface BuiltCapabilityPage {
         slug: string;
         track: string;
         text: string;
+        products?: string[];
       }[]
     | {
         id: string;
@@ -819,6 +827,7 @@ export interface BuiltCatalog {
     url: string;
     aliases: string[];
     scannable_by?: string[];
+    scannable_note?: string;
     control_count: number;
   }[];
   regulations: {
@@ -946,6 +955,7 @@ export interface BuiltCvePage {
       minutes?: number;
       lab_status: 'ready' | 'wip';
       summary?: string;
+      products?: string[];
     };
     setup?: string[];
     if_it_fails?: string[];
@@ -991,6 +1001,7 @@ export interface BuiltCvePage {
           minutes?: number;
           lab_status: 'ready' | 'wip';
           summary?: string;
+          products?: string[];
         }
       | undefined;
   }[];
@@ -1084,6 +1095,7 @@ export interface BuiltCvePage {
           minutes?: number;
           lab_status: 'ready' | 'wip';
           summary?: string;
+          products?: string[];
         };
         setup?: string[];
         if_it_fails?: string[];
@@ -1129,6 +1141,7 @@ export interface BuiltCvePage {
               minutes?: number;
               lab_status: 'ready' | 'wip';
               summary?: string;
+              products?: string[];
             }
           | undefined;
       }[]
@@ -1177,6 +1190,7 @@ export interface BuiltDemoPage {
     minutes?: number;
     lab_status: 'ready' | 'wip';
     summary?: string;
+    products?: string[];
   };
   setup?: string[];
   if_it_fails?: string[];
@@ -1222,6 +1236,7 @@ export interface BuiltDemoPage {
         minutes?: number;
         lab_status: 'ready' | 'wip';
         summary?: string;
+        products?: string[];
       }
     | undefined;
 }
@@ -1264,6 +1279,7 @@ export interface BuiltFrameworkPage {
   url: string;
   aliases: string[];
   scannable_by?: string[];
+  scannable_note?: string;
   license_note?: string;
   auditor_guidance?: {
     scope_and_isolation: string;
@@ -1391,6 +1407,7 @@ export interface BuiltFrameworkPage {
         slug: string;
         track: string;
         text: string;
+        products?: string[];
       }[];
       hub_summary?: string;
     };
@@ -1536,6 +1553,7 @@ export interface BuiltFrameworkPage {
       slug: string;
       track: string;
       text: string;
+      products?: string[];
     }[];
   }[];
   trust_tier?: 'tier1_source_verified' | 'tier2_external_reference';
@@ -1690,6 +1708,7 @@ export interface BuiltFrameworkPage {
             slug: string;
             track: string;
             text: string;
+            products?: string[];
           }[];
           hub_summary?: string;
         };
@@ -1835,6 +1854,7 @@ export interface BuiltFrameworkPage {
           slug: string;
           track: string;
           text: string;
+          products?: string[];
         }[];
       }[]
     | 'tier1_source_verified'
@@ -1950,6 +1970,7 @@ export interface BuiltLabs {
     minutes?: number;
     lab_status: 'ready' | 'wip';
     summary?: string;
+    products?: string[];
     goal?: string;
     analogy?: string;
     steps?: {
@@ -2264,6 +2285,7 @@ export interface BuiltNewsPage {
         minutes?: number;
         lab_status: 'ready' | 'wip';
         summary?: string;
+        products?: string[];
       };
       setup?: string[];
       if_it_fails?: string[];
@@ -2309,6 +2331,7 @@ export interface BuiltNewsPage {
             minutes?: number;
             lab_status: 'ready' | 'wip';
             summary?: string;
+            products?: string[];
           }
         | undefined;
     }[];
@@ -2607,6 +2630,7 @@ export interface BuiltNewsPage {
             minutes?: number;
             lab_status: 'ready' | 'wip';
             summary?: string;
+            products?: string[];
           };
           setup?: string[];
           if_it_fails?: string[];
@@ -2652,6 +2676,7 @@ export interface BuiltNewsPage {
                 minutes?: number;
                 lab_status: 'ready' | 'wip';
                 summary?: string;
+                products?: string[];
               }
             | undefined;
         }[]
@@ -2896,6 +2921,7 @@ export interface BuiltNewsPage {
         minutes?: number;
         lab_status: 'ready' | 'wip';
         summary?: string;
+        products?: string[];
       };
       setup?: string[];
       if_it_fails?: string[];
@@ -2941,6 +2967,7 @@ export interface BuiltNewsPage {
             minutes?: number;
             lab_status: 'ready' | 'wip';
             summary?: string;
+            products?: string[];
           }
         | undefined;
     }[];
@@ -3034,6 +3061,7 @@ export interface BuiltNewsPage {
             minutes?: number;
             lab_status: 'ready' | 'wip';
             summary?: string;
+            products?: string[];
           };
           setup?: string[];
           if_it_fails?: string[];
@@ -3079,6 +3107,7 @@ export interface BuiltNewsPage {
                 minutes?: number;
                 lab_status: 'ready' | 'wip';
                 summary?: string;
+                products?: string[];
               }
             | undefined;
         }[]
@@ -3125,6 +3154,7 @@ export interface BuiltNewsPage {
       minutes?: number;
       lab_status: 'ready' | 'wip';
       summary?: string;
+      products?: string[];
     };
     setup?: string[];
     if_it_fails?: string[];
@@ -3170,6 +3200,7 @@ export interface BuiltNewsPage {
           minutes?: number;
           lab_status: 'ready' | 'wip';
           summary?: string;
+          products?: string[];
         }
       | undefined;
   }[];
@@ -3254,6 +3285,9 @@ export interface BuiltNewsPage {
       | 'partner-ecosystem'
       | undefined;
   }[];
+  capability_products?: {
+    [k: string]: string[];
+  };
   /**
    * This interface was referenced by `BuiltNewsPage`'s JSON-Schema definition
    * via the `patternProperty` "^x-[a-z0-9][a-z0-9_-]*$".
@@ -3532,6 +3566,7 @@ export interface BuiltNewsPage {
             minutes?: number;
             lab_status: 'ready' | 'wip';
             summary?: string;
+            products?: string[];
           };
           setup?: string[];
           if_it_fails?: string[];
@@ -3577,6 +3612,7 @@ export interface BuiltNewsPage {
                 minutes?: number;
                 lab_status: 'ready' | 'wip';
                 summary?: string;
+                products?: string[];
               }
             | undefined;
         }[];
@@ -3875,6 +3911,7 @@ export interface BuiltNewsPage {
                 minutes?: number;
                 lab_status: 'ready' | 'wip';
                 summary?: string;
+                products?: string[];
               };
               setup?: string[];
               if_it_fails?: string[];
@@ -3920,6 +3957,7 @@ export interface BuiltNewsPage {
                     minutes?: number;
                     lab_status: 'ready' | 'wip';
                     summary?: string;
+                    products?: string[];
                   }
                 | undefined;
             }[]
@@ -4164,6 +4202,7 @@ export interface BuiltNewsPage {
             minutes?: number;
             lab_status: 'ready' | 'wip';
             summary?: string;
+            products?: string[];
           };
           setup?: string[];
           if_it_fails?: string[];
@@ -4209,6 +4248,7 @@ export interface BuiltNewsPage {
                 minutes?: number;
                 lab_status: 'ready' | 'wip';
                 summary?: string;
+                products?: string[];
               }
             | undefined;
         }[];
@@ -4302,6 +4342,7 @@ export interface BuiltNewsPage {
                 minutes?: number;
                 lab_status: 'ready' | 'wip';
                 summary?: string;
+                products?: string[];
               };
               setup?: string[];
               if_it_fails?: string[];
@@ -4347,6 +4388,7 @@ export interface BuiltNewsPage {
                     minutes?: number;
                     lab_status: 'ready' | 'wip';
                     summary?: string;
+                    products?: string[];
                   }
                 | undefined;
             }[]
@@ -4393,6 +4435,7 @@ export interface BuiltNewsPage {
           minutes?: number;
           lab_status: 'ready' | 'wip';
           summary?: string;
+          products?: string[];
         };
         setup?: string[];
         if_it_fails?: string[];
@@ -4438,6 +4481,7 @@ export interface BuiltNewsPage {
               minutes?: number;
               lab_status: 'ready' | 'wip';
               summary?: string;
+              products?: string[];
             }
           | undefined;
       }[]
@@ -4522,6 +4566,9 @@ export interface BuiltNewsPage {
           | 'partner-ecosystem'
           | undefined;
       }[]
+    | {
+        [k: string]: string[];
+      }
     | undefined;
 }
 
@@ -4690,12 +4737,21 @@ export interface BuiltProductPage {
       docs_url: string;
       since?: string;
       support?: string;
+      product?: string;
+      product_name?: string;
+      product_tier?: string;
     }[];
     companion_products?: {
       id: string;
       short: string;
       name: string;
       tier?: string;
+      non_ga_maturities?: string[];
+      non_ga_notes?: {
+        maturity: string;
+        mixed: boolean;
+        features: string[];
+      }[];
     }[];
   }[];
   included_operators?: {
@@ -4704,6 +4760,12 @@ export interface BuiltProductPage {
     short: string;
     summary: string;
     feature_count: number;
+    non_ga_maturities?: string[];
+    non_ga_notes?: {
+      maturity: string;
+      mixed: boolean;
+      features: string[];
+    }[];
   }[];
   releases?: {
     version: string;
@@ -4858,12 +4920,21 @@ export interface BuiltProductPage {
           docs_url: string;
           since?: string;
           support?: string;
+          product?: string;
+          product_name?: string;
+          product_tier?: string;
         }[];
         companion_products?: {
           id: string;
           short: string;
           name: string;
           tier?: string;
+          non_ga_maturities?: string[];
+          non_ga_notes?: {
+            maturity: string;
+            mixed: boolean;
+            features: string[];
+          }[];
         }[];
       }[]
     | {
@@ -4872,6 +4943,12 @@ export interface BuiltProductPage {
         short: string;
         summary: string;
         feature_count: number;
+        non_ga_maturities?: string[];
+        non_ga_notes?: {
+          maturity: string;
+          mixed: boolean;
+          features: string[];
+        }[];
       }[]
     | {
         version: string;
@@ -5154,6 +5231,8 @@ export interface BuiltResources {
     published?: string;
     topics?: string[];
     tracks?: string[];
+    products?: string[];
+    addon_only?: boolean;
     audiences?: string[];
     /**
      * This interface was referenced by `undefined`'s JSON-Schema definition
@@ -5265,6 +5344,7 @@ export interface BuiltToday {
         minutes?: number;
         lab_status: 'ready' | 'wip';
         summary?: string;
+        products?: string[];
       };
       setup?: string[];
       if_it_fails?: string[];
@@ -5310,6 +5390,7 @@ export interface BuiltToday {
             minutes?: number;
             lab_status: 'ready' | 'wip';
             summary?: string;
+            products?: string[];
           }
         | undefined;
     }[];
@@ -5403,6 +5484,7 @@ export interface BuiltToday {
             minutes?: number;
             lab_status: 'ready' | 'wip';
             summary?: string;
+            products?: string[];
           };
           setup?: string[];
           if_it_fails?: string[];
@@ -5448,6 +5530,7 @@ export interface BuiltToday {
                 minutes?: number;
                 lab_status: 'ready' | 'wip';
                 summary?: string;
+                products?: string[];
               }
             | undefined;
         }[]
@@ -5522,11 +5605,30 @@ export interface TodayNewsItem {
     minutes?: number;
     is_demo: boolean;
   };
+  demos?: {
+    id: string;
+    title: string;
+    minutes?: number;
+    is_demo: boolean;
+    capabilities: string[];
+    environment: {
+      needs: string;
+    };
+  }[];
+  capability_products?: {
+    [k: string]: string[];
+  };
   products?: {
     id: string;
     short: string;
     name: string;
     tier?: string;
+    non_ga_maturities?: string[];
+    non_ga_notes?: {
+      maturity: string;
+      mixed: boolean;
+      features: string[];
+    }[];
   }[];
   tracks?: {
     id: string;
@@ -5537,6 +5639,7 @@ export interface TodayNewsItem {
     track: string;
     slug: string;
     text: string;
+    products?: string[];
   }[];
   /**
    * This interface was referenced by `TodayNewsItem`'s JSON-Schema definition
@@ -5580,9 +5683,28 @@ export interface TodayNewsItem {
       }
     | {
         id: string;
+        title: string;
+        minutes?: number;
+        is_demo: boolean;
+        capabilities: string[];
+        environment: {
+          needs: string;
+        };
+      }[]
+    | {
+        [k: string]: string[];
+      }
+    | {
+        id: string;
         short: string;
         name: string;
         tier?: string;
+        non_ga_maturities?: string[];
+        non_ga_notes?: {
+          maturity: string;
+          mixed: boolean;
+          features: string[];
+        }[];
       }[]
     | {
         id: string;
@@ -5593,6 +5715,7 @@ export interface TodayNewsItem {
         track: string;
         slug: string;
         text: string;
+        products?: string[];
       }[]
     | undefined;
 }
@@ -5619,6 +5742,7 @@ export interface BuiltTopicPage {
     track: string;
     text: string;
     answer: string;
+    products?: string[];
   }[];
   capabilities: {
     id: string;
@@ -5725,6 +5849,17 @@ export interface BuiltTopicPage {
     date: string;
     heat: 'high' | 'medium' | 'low';
     talk_track_30s: string;
+    non_ga_maturities?: string[];
+    non_ga_notes?: {
+      maturity: string;
+      mixed: boolean;
+      features: string[];
+    }[];
+    features?: {
+      name: string;
+      product: string;
+      maturity: string;
+    }[];
   }[];
   resources: {
     id: string;
@@ -5746,6 +5881,8 @@ export interface BuiltTopicPage {
     published?: string;
     topics?: string[];
     tracks?: string[];
+    products?: string[];
+    addon_only?: boolean;
     audiences?: string[];
     /**
      * This interface was referenced by `undefined`'s JSON-Schema definition
@@ -5789,6 +5926,7 @@ export interface BuiltTopicPage {
         track: string;
         text: string;
         answer: string;
+        products?: string[];
       }[]
     | {
         id: string;
@@ -5895,6 +6033,17 @@ export interface BuiltTopicPage {
         date: string;
         heat: 'high' | 'medium' | 'low';
         talk_track_30s: string;
+        non_ga_maturities?: string[];
+        non_ga_notes?: {
+          maturity: string;
+          mixed: boolean;
+          features: string[];
+        }[];
+        features?: {
+          name: string;
+          product: string;
+          maturity: string;
+        }[];
       }[]
     | {
         id: string;
@@ -5916,6 +6065,8 @@ export interface BuiltTopicPage {
         published?: string;
         topics?: string[];
         tracks?: string[];
+        products?: string[];
+        addon_only?: boolean;
         audiences?: string[];
         /**
          * This interface was referenced by `undefined`'s JSON-Schema definition
@@ -6227,6 +6378,7 @@ export interface BuiltTrackPage {
         minutes?: number;
         lab_status: 'ready' | 'wip';
         summary?: string;
+        products?: string[];
       };
       setup?: string[];
       if_it_fails?: string[];
@@ -6272,6 +6424,7 @@ export interface BuiltTrackPage {
             minutes?: number;
             lab_status: 'ready' | 'wip';
             summary?: string;
+            products?: string[];
           }
         | undefined;
     }[];
@@ -6570,6 +6723,7 @@ export interface BuiltTrackPage {
             minutes?: number;
             lab_status: 'ready' | 'wip';
             summary?: string;
+            products?: string[];
           };
           setup?: string[];
           if_it_fails?: string[];
@@ -6615,6 +6769,7 @@ export interface BuiltTrackPage {
                 minutes?: number;
                 lab_status: 'ready' | 'wip';
                 summary?: string;
+                products?: string[];
               }
             | undefined;
         }[]
@@ -6755,6 +6910,8 @@ export interface BuiltTrackPage {
     published?: string;
     topics?: string[];
     tracks?: string[];
+    products?: string[];
+    addon_only?: boolean;
     audiences?: string[];
     /**
      * This interface was referenced by `undefined`'s JSON-Schema definition
@@ -7103,6 +7260,7 @@ export interface BuiltTrackPage {
             minutes?: number;
             lab_status: 'ready' | 'wip';
             summary?: string;
+            products?: string[];
           };
           setup?: string[];
           if_it_fails?: string[];
@@ -7148,6 +7306,7 @@ export interface BuiltTrackPage {
                 minutes?: number;
                 lab_status: 'ready' | 'wip';
                 summary?: string;
+                products?: string[];
               }
             | undefined;
         }[];
@@ -7446,6 +7605,7 @@ export interface BuiltTrackPage {
                 minutes?: number;
                 lab_status: 'ready' | 'wip';
                 summary?: string;
+                products?: string[];
               };
               setup?: string[];
               if_it_fails?: string[];
@@ -7491,6 +7651,7 @@ export interface BuiltTrackPage {
                     minutes?: number;
                     lab_status: 'ready' | 'wip';
                     summary?: string;
+                    products?: string[];
                   }
                 | undefined;
             }[]
@@ -7631,6 +7792,8 @@ export interface BuiltTrackPage {
         published?: string;
         topics?: string[];
         tracks?: string[];
+        products?: string[];
+        addon_only?: boolean;
         audiences?: string[];
         /**
          * This interface was referenced by `undefined`'s JSON-Schema definition

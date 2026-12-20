@@ -9,8 +9,8 @@ releases:
     summary: >
       Red Hat OpenShift Logging 6.7.0 (requiring OpenShift Container Platform 4.22 and later) adds
       strict cluster-wide TLS profile adherence (tlsAdherence: strict), ClusterLogForwarder
-      multi-endpoint Elasticsearch failover, Loki AWS S3 VPC endpoint validation with 35-day
-      certificate rotation, and unified ObservabilityInstaller deployment while removing legacy
+      multi-endpoint Elasticsearch failover, Loki AWS S3 VPC endpoint validation with certificate
+      rotation triggered when 35 days of validity remain, and unified ObservabilityInstaller deployment while removing legacy
       Loki BoltDB v11/v12 storage schemas.
     highlights:
       - title: "Strict Cluster TLS Adherence, Multi-Endpoint Failover & Loki S3 Hardening"
@@ -19,7 +19,8 @@ releases:
           Applies the central OpenShift TLS security profile automatically when tlsAdherence:
           strict is configured (auto-restarting pods on profile changes), adds multi-endpoint
           Elasticsearch failover in ClusterLogForwarder, adds Loki AWS S3 VPC endpoint validation
-          and 35-day internal certificate rotation, and supports unified deployment via Cluster
+          and Loki Operator certificate rotation when 35 days of validity remain (ahead of OpenShift's
+          <30-day expiry alerts), and supports unified deployment via Cluster
           Observability Operator ObservabilityInstaller. Note: omitting spec.collector.networkPolicy
           creates no collector NetworkPolicy at all, which can break log forwarding when restrictive
           AdminNetworkPolicy rules are active (set ruleSet: RestrictIngressEgress).

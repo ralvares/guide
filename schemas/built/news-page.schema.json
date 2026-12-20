@@ -1109,6 +1109,12 @@
                     },
                     "summary": {
                       "type": "string"
+                    },
+                    "products": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
                     }
                   }
                 },
@@ -2117,6 +2123,12 @@
                     },
                     "summary": {
                       "type": "string"
+                    },
+                    "products": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
                     }
                   }
                 },
@@ -2402,6 +2414,12 @@
               },
               "summary": {
                 "type": "string"
+              },
+              "products": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
               }
             }
           },
@@ -2698,6 +2716,15 @@
           "product_summary": {
             "type": "string"
           }
+        }
+      }
+    },
+    "capability_products": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
         }
       }
     }

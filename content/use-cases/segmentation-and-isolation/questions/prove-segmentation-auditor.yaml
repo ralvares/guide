@@ -7,7 +7,7 @@ answer: >-
   scheduled) runs CIS checks verifying that namespaces have a `NetworkPolicy`
   present, the included Network Observability Operator (once installed and
   configured with Loki flow retention or Kafka/IPFIX/OpenTelemetry flow exporters (alongside Prometheus metrics)
-  and dropped-packet tracking enabled with privileged eBPF agents — check the linked feature card below for exact
+  and dropped-packet tracking enabled with privileged eBPF agents — check the feature card in the Portfolio for exact
   toggles and policy-event tracking maturity) records kernel packet drops and flow telemetry, and
   optional Red Hat Advanced Cluster Security (RHACS)
   maps live observed-vs-allowed traffic across clusters. Honest limit:

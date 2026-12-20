@@ -6,9 +6,9 @@ primer: >-
   Think of a hardened container platform like a modern house built to hurricane
   code before you even move furniture in. Instead of handing you a bare Linux
   server and a 200-page hardening manual, the platform starts **secure by
-  default**: a read-only, immutable host OS, containers blocked from running as
-  root out of the box, strict mandatory access control separation, and managed
-  atomic updates.
+  default**: an immutable host OS with a read-only core filesystem (`/usr`),
+  containers blocked from running as root out of the box, strict mandatory
+  access control separation, and managed atomic updates.
 
 
   When developers ask "why did my laptop container fail on the hardened
@@ -92,15 +92,18 @@ objections:
       - platform-engineer
     reply: You can assemble upstream pieces yourself, but you own integrating,
       testing, and maintaining SELinux, non-root Security Context Constraints
-      (SCCs), immutable OS updates, FIPS validation, and over a dozen included
-      security and platform operators across every upgrade. OpenShift ships all
-      of it hardened, crash-tested, and supported as one platform.
+      (SCCs), immutable OS updates, install-time opt-in FIPS mode (using RHEL
+      cryptographic libraries submitted to NIST for FIPS validation on supported
+      architectures), and over a dozen opt-in included security and platform
+      operators across every upgrade. OpenShift ships secure-by-default core
+      controls — and gives you crash-tested, supported opt-in FIPS mode and
+      included operators — maintained as one platform across upgrades.
   - they_say: OpenShift non-root Security Context Constraints (SCCs) break third-party vendor containers that
       expect root.
     audiences:
       - developer
       - platform-engineer
-    reply: Blocking root by default is what stops container escapes — and when a
+    reply: Blocking root by default shrinks blast radius and helps prevent privilege-escalation container escapes — and when a
       legacy vendor app genuinely needs an exception, OpenShift lets you scope a
       narrow custom Security Context Constraint (SCC) to just that single
       workload service account instead of opening up the whole cluster.

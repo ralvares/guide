@@ -37,6 +37,10 @@
             "enum": ["ready", "wip"]
           },
           "summary": { "type": "string" },
+          "products": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
           "goal": { "type": "string" },
           "analogy": { "type": "string" },
           "steps": {

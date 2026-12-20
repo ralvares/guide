@@ -4,10 +4,9 @@ text: How do we prove least-privilege access and quarterly privilege reviews to
 answer: >-
   You can produce auditor proof cleanly by layer: built-in OpenShift API audit
   logs prove exact user attribution (forwarded off-cluster to your immutable
-  SIEM via the opt-in included OpenShift Logging Operator) and the included
-  Compliance Operator (once configured with a cluster-admin allow-list) checks
-  privileged role bindings automatically, while optional Red Hat Advanced
-  Cluster Security (RHACS) adds cross-cluster RBAC visibility (via Central API and
+  SIEM via the opt-in included OpenShift Logging Operator) and the opt-in included
+  Compliance Operator (once installed and scheduled via ScanSettingBindings with a cluster-admin allow-list) audits
+  privileged role bindings on schedule, while optional Red Hat Advanced Cluster Security (RHACS) adds cross-cluster RBAC visibility (via Central API and
   integrated risk/policy workflows; the standalone Configuration Management Dashboard is
   deprecated) and real-time secret/exec alerts. Quarterly human review sign-off and HR
   offboarding stay with your organization's governance process.
@@ -21,9 +20,10 @@ why_they_ask: >-
   reviewed on schedule, and tied to named individuals. Risk and IAM teams want automated technical evidence
   that reduces manual spreadsheet gathering every quarter.
 say_it_like_this: >-
-  OpenShift logs every admin action by named user and can check privileged roles against an approved
-  list automatically, giving auditors recurring evidence while quarterly review sign-off stays with
-  your governance team.
+  OpenShift logs every admin action by named user and, once the opt-in Compliance Operator is
+  installed and scheduled, checks privileged roles against an approved list on schedule — giving
+  auditors recurring technical evidence while quarterly review sign-off stays with your governance
+  team.
 variants:
   - dora article 9 access control evidence
   - nis2 iso 27001 quarterly privilege review openshift

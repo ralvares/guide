@@ -1,9 +1,10 @@
 # yaml-language-server: $schema=../../../../schemas/term.schema.json
 term: GitOps Security (Declarative Desired State)
-definition: Storing every cluster setting, firewall rule, and security policy in
-  version-controlled Git repositories with peer review, while OpenShift GitOps
-  (Argo CD) continuously ensures live clusters match Git and heals unauthorized
-  drift.
+definition: Storing cluster settings, network policies, and security manifests in
+  version-controlled Git repositories with peer review, while opt-in included
+  OpenShift GitOps (Argo CD) reconciles explicitly tracked manifests against Git
+  and reverts unauthorized drift when automated sync and self-heal are enabled
+  per Application.
 analogy: Keeping the master architectural blueprint in a locked safe where every
   change needs two signatures — and having an automated foreman immediately undo
   any unapproved wall change.

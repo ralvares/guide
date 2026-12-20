@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLocation, useNavigate, useNavigationType } from 'react-router';
-import type { BuiltCatalog, BuiltGlossary, BuiltMeta } from '../types/generated';
-import { loadCatalog, loadGlossary, loadMeta, SUPPORTED_SCHEMA_VERSION } from './data';
+import type { BuiltCatalog, BuiltGlossary, BuiltMeta, BuiltPortfolio } from '../types/generated';
+import { loadCatalog, loadGlossary, loadMeta, loadPortfolio, SUPPORTED_SCHEMA_VERSION } from './data';
 
 const STORAGE_KEY = 'security-prep-kit:filters:v1';
 
@@ -19,6 +19,7 @@ interface AppContextValue {
   meta: BuiltMeta | null;
   catalog: BuiltCatalog | null;
   glossary: BuiltGlossary | null;
+  portfolio: BuiltPortfolio | null;
   loading: boolean;
   error: string | null;
   schemaMismatch: boolean;
@@ -34,6 +35,10 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
+function parseUniqueList(raw: string | null): string[] {
+  return raw ? [...new Set(raw.split(',').filter(Boolean))] : [];
+}
+
 function readStoredFilters(): FilterState {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -42,10 +47,12 @@ function readStoredFilters(): FilterState {
     return {
       segment: typeof parsed.segment === 'string' ? parsed.segment : '',
       region: typeof parsed.region === 'string' ? parsed.region : '',
-      audiences: Array.isArray(parsed.audiences) ? parsed.audiences.filter((x) => typeof x === 'string') : [],
+      audiences: Array.isArray(parsed.audiences)
+        ? [...new Set(parsed.audiences.filter((x): x is string => typeof x === 'string' && x.length > 0))]
+        : [],
       stackMode: parsed.stackMode === 'included-only' ? 'included-only' : 'all',
       excludedProducts: Array.isArray(parsed.excludedProducts)
-        ? parsed.excludedProducts.filter((x) => typeof x === 'string')
+        ? [...new Set(parsed.excludedProducts.filter((x): x is string => typeof x === 'string' && x.length > 0))]
         : [],
     };
   } catch {
@@ -69,6 +76,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [meta, setMeta] = useState<BuiltMeta | null>(null);
   const [catalog, setCatalog] = useState<BuiltCatalog | null>(null);
   const [glossary, setGlossary] = useState<BuiltGlossary | null>(null);
+  const [portfolio, setPortfolio] = useState<BuiltPortfolio | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [schemaMismatch, setSchemaMismatch] = useState(false);
@@ -76,10 +84,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [filters, setFilters] = useState<FilterState>(() => {
     const stored = readStoredFilters();
     const qs = new URLSearchParams(location.search);
-    const segment = qs.get('segment') ?? stored.segment;
-    const region = qs.get('region') ?? stored.region;
+    const urlSegment = qs.get('segment');
+    const urlRegion = qs.get('region');
+    const segment = urlSegment ?? stored.segment;
+    const region = urlRegion ?? (urlSegment !== null && urlSegment !== stored.segment ? '' : stored.region);
     const audParam = qs.get('aud');
-    const audiences = audParam !== null ? audParam.split(',').filter(Boolean) : stored.audiences;
+    const audiences = audParam !== null ? parseUniqueList(audParam) : stored.audiences;
     const stackParam = qs.get('stack');
     const exParam = qs.get('exclude');
     let stackMode: StackMode = stored.stackMode;
@@ -87,13 +97,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (stackParam !== null || exParam !== null) {
       if (stackParam === 'included-only') {
         stackMode = 'included-only';
-        excludedProducts = exParam !== null ? exParam.split(',').filter(Boolean) : [];
+        excludedProducts = exParam !== null ? parseUniqueList(exParam) : [];
       } else if (stackParam === 'all') {
         stackMode = 'all';
-        excludedProducts = exParam !== null ? exParam.split(',').filter(Boolean) : [];
+        excludedProducts = exParam !== null ? parseUniqueList(exParam) : [];
       } else if (exParam !== null) {
         stackMode = 'all';
-        excludedProducts = exParam.split(',').filter(Boolean);
+        excludedProducts = parseUniqueList(exParam);
       }
     }
     return { segment, region, audiences, stackMode, excludedProducts };
@@ -116,10 +126,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
           setLoading(false);
           return;
         }
-        const [cat, glos] = await Promise.all([loadCatalog(), loadGlossary()]);
+        const [cat, glos, port] = await Promise.all([loadCatalog(), loadGlossary(), loadPortfolio()]);
         if (!active) return;
         setCatalog(cat);
         setGlossary(glos);
+        setPortfolio(port);
       } catch (err) {
         if (!active) return;
         setError(err instanceof Error ? err.message : String(err));
@@ -185,9 +196,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const next: FilterState = {
         segment: hasSeg ? (qs.get('segment') ?? '') : '',
         region: hasReg ? (qs.get('region') ?? '') : '',
-        audiences: hasAud ? (qs.get('aud') ?? '').split(',').filter(Boolean) : [],
+        audiences: hasAud ? parseUniqueList(qs.get('aud')) : [],
         stackMode: qs.get('stack') === 'included-only' ? 'included-only' : 'all',
-        excludedProducts: hasEx ? (qs.get('exclude') ?? '').split(',').filter(Boolean) : [],
+        excludedProducts: hasEx ? parseUniqueList(qs.get('exclude')) : [],
       };
       filtersRef.current = next;
       writeStoredFilters(next);
@@ -202,15 +213,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
       let nextExcluded = prev.excludedProducts;
       if (hasStack) {
         nextStackMode = qs.get('stack') === 'included-only' ? 'included-only' : 'all';
-        nextExcluded = hasEx ? (qs.get('exclude') ?? '').split(',').filter(Boolean) : [];
+        nextExcluded = hasEx ? parseUniqueList(qs.get('exclude')) : [];
       } else if (hasEx) {
         nextStackMode = 'all';
-        nextExcluded = (qs.get('exclude') ?? '').split(',').filter(Boolean);
+        nextExcluded = parseUniqueList(qs.get('exclude'));
       }
+      const nextSegment = hasSeg ? (qs.get('segment') ?? '') : prev.segment;
+      const nextRegion = hasReg
+        ? (qs.get('region') ?? '')
+        : hasSeg && nextSegment !== prev.segment
+          ? ''
+          : prev.region;
       const next: FilterState = {
-        segment: hasSeg ? (qs.get('segment') ?? '') : prev.segment,
-        region: hasReg ? (qs.get('region') ?? '') : prev.region,
-        audiences: hasAud ? (qs.get('aud') ?? '').split(',').filter(Boolean) : prev.audiences,
+        segment: nextSegment,
+        region: nextRegion,
+        audiences: hasAud ? parseUniqueList(qs.get('aud')) : prev.audiences,
         stackMode: nextStackMode,
         excludedProducts: nextExcluded,
       };
@@ -287,7 +304,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const toggleExcludedProduct = useCallback(
     (prodId: string, contextProducts?: { id: string; tier: string }[]) => {
       updateFilters((prev) => {
-        const target = contextProducts?.find((p) => p.id === prodId);
+        const allPortfolioProducts = portfolio?.products ?? [];
+        const target =
+          contextProducts?.find((p) => p.id === prodId) ??
+          allPortfolioProducts.find((p) => p.id === prodId);
         const targetIsAddon = target
           ? target.tier === 'add-on-product' || target.tier === 'partner-ecosystem'
           : false;
@@ -301,8 +321,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
             excludedProducts: [...nextSet],
           };
         }
-        if (prev.stackMode === 'included-only' && contextProducts) {
-          for (const p of contextProducts) {
+        if (prev.stackMode === 'included-only') {
+          const sourceProducts = allPortfolioProducts.length > 0 ? allPortfolioProducts : (contextProducts ?? []);
+          for (const p of sourceProducts) {
+            if (p.tier === 'add-on-product' || p.tier === 'partner-ecosystem') {
+              nextSet.add(p.id);
+            }
+          }
+          for (const p of contextProducts ?? []) {
             if (p.tier === 'add-on-product' || p.tier === 'partner-ecosystem') {
               nextSet.add(p.id);
             }
@@ -310,6 +336,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
         }
         if (nextSet.has(prodId)) nextSet.delete(prodId);
         else nextSet.add(prodId);
+        const allAddons = allPortfolioProducts.filter(
+          (p) => p.tier === 'add-on-product' || p.tier === 'partner-ecosystem',
+        );
+        if (allAddons.length > 0 && allAddons.every((p) => nextSet.has(p.id))) {
+          const addonIds = new Set(allAddons.map((p) => p.id));
+          return {
+            ...prev,
+            stackMode: 'included-only',
+            excludedProducts: [...nextSet].filter((id) => !addonIds.has(id)),
+          };
+        }
         return {
           ...prev,
           stackMode: 'all',
@@ -317,7 +354,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         };
       });
     },
-    [updateFilters],
+    [updateFilters, portfolio],
   );
 
   const buildHref = useCallback(
@@ -346,6 +383,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       meta,
       catalog,
       glossary,
+      portfolio,
       loading,
       error,
       schemaMismatch,
@@ -362,6 +400,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       meta,
       catalog,
       glossary,
+      portfolio,
       loading,
       error,
       schemaMismatch,

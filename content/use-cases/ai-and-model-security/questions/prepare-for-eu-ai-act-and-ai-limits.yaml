@@ -5,7 +5,7 @@ answer: >-
   workload tokens — no extra SKU) anchor model supply-chain
   integrity and least-privilege inference access, while optional Red Hat OpenShift AI (Model Registry and NVIDIA
   NeMo Guardrails managed via the TrustyAI Operator, including bidirectional MaaS gateway enforcement — check the
-  linked feature cards below for current operational caveats) and optional supply-chain add-ons
+  feature cards in the Portfolio for current operational caveats) and optional supply-chain add-ons
   such as Red Hat Trusted Artifact Signer (RHTAS) and Red Hat Quay
   add auditable model lineage, signed ModelCar provenance, and inline runtime safety guardrails. For
   cluster API audit logging and immutable SIEM retention, see the Compliance & Audit track. Platform tooling does

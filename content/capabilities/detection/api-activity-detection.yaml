@@ -46,4 +46,4 @@ solution_layers:
   products: >-
     Red Hat Advanced Cluster Security (RHACS) adds real-time runtime policies and alerting for Kubernetes pod
     exec, attach (including oc debug and oc debug node), and port-forward activity alongside the control-plane
-    secret-read and RBAC audit stream captured by the built-in platform layer above.
+    secret-read and RBAC audit stream captured by the built-in platform layer.

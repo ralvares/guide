@@ -32,8 +32,9 @@ import { Link } from 'react-router';
 import { CveCard } from '../components/CveCard';
 import { MarkdownText } from '../components/MarkdownText';
 import { NewsAccordionList } from '../components/NewsAccordionList';
+import { PageErrorState } from '../components/PageErrorState';
 import { useApp } from '../lib/context';
-import { loadToday } from '../lib/data';
+import { loadFlashcards, loadToday } from '../lib/data';
 import { useReadiness } from '../lib/readiness';
 import { strings } from '../strings';
 import type { BuiltToday } from '../types/generated';
@@ -68,6 +69,22 @@ export function TodayPage() {
   const [error, setError] = useState<string | null>(null);
   const [expandedNews, setExpandedNews] = useState<string>('');
   const [expandedCve, setExpandedCve] = useState<string>('');
+  const [validCardIds, setValidCardIds] = useState<Set<string> | null>(null);
+
+  useEffect(() => {
+    if (masteredCards.length === 0) return;
+    let active = true;
+    loadFlashcards()
+      .then((fc) => {
+        if (active) setValidCardIds(new Set((fc.cards ?? []).map((c) => c.id)));
+      })
+      .catch(() => {
+        if (active) setValidCardIds(new Set());
+      });
+    return () => {
+      active = false;
+    };
+  }, [masteredCards.length]);
 
   useEffect(() => {
     let active = true;
@@ -114,23 +131,19 @@ export function TodayPage() {
   }
 
   if (error || !today || !catalog) {
-    return (
-      <PageSection>
-        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-          {error ?? strings.notFound}
-        </Alert>
-      </PageSection>
-    );
+    return <PageErrorState message={error} />;
   }
 
   const topicMap = new Map(catalog.topics.map((t) => [t.id, t.name]));
   const sortedCves = [...today.cves].sort(compareCveNewestFirst);
   const allTopics = [...catalog.topics].sort((a, b) => a.name.localeCompare(b.name));
-  const learnedSet = new Set(learnedTracks);
+  const validTrackIds = new Set(catalog.tracks.map((t) => t.id));
+  const learnedSet = new Set(learnedTracks.filter((id) => validTrackIds.has(id)));
   const orderedTracks = [...catalog.tracks].sort((a, b) => a.order - b.order);
   const nextTrack = orderedTracks.find((t) => !learnedSet.has(t.id));
+  const validMasteredCount = validCardIds ? masteredCards.filter((id) => validCardIds.has(id)).length : 0;
   const trackPct =
-    catalog.tracks.length > 0 ? Math.round((learnedTracks.length / catalog.tracks.length) * 100) : 0;
+    catalog.tracks.length > 0 ? Math.min(100, Math.round((learnedSet.size / catalog.tracks.length) * 100)) : 0;
 
   return (
     <>
@@ -158,7 +171,7 @@ export function TodayPage() {
                   <FlexItem style={{ flex: '1 1 320px' }}>
                     <div className="spk-step-label">
                       {nextTrack
-                        ? `${strings.home.learnNextUpLabel} · ${learnedTracks.length} / ${catalog.tracks.length} ${strings.home.tracksReadyProgress}`
+                        ? `${strings.home.learnNextUpLabel} · ${learnedSet.size} / ${catalog.tracks.length} ${strings.home.tracksReadyProgress}`
                         : strings.home.learnAllDone}
                     </div>
                     <div style={{ fontSize: 'var(--pf-t--global--font--size--lg)', fontWeight: 'var(--pf-t--global--font--weight--heading--default)' }}>
@@ -183,7 +196,7 @@ export function TodayPage() {
                           )}
                         >
                           {nextTrack
-                            ? `${learnedTracks.length > 0 ? strings.home.learnContinuePrefix : strings.home.learnStartPrefix} ${nextTrack.name} →`
+                            ? `${learnedSet.size > 0 ? strings.home.learnContinuePrefix : strings.home.learnStartPrefix} ${nextTrack.name} →`
                             : `${strings.home.learnCardCta} →`}
                         </Button>
                       </FlexItem>
@@ -214,8 +227,8 @@ export function TodayPage() {
                 <Link to={buildHref('/practice')} className="spk-quick-path-link">
                   <strong>{strings.home.practiceCardTitle}</strong>
                   <div style={{ marginTop: '4px', fontSize: 'var(--pf-t--global--font--size--xs)', color: 'var(--pf-t--global--text--color--subtle)' }}>
-                    {masteredCards.length > 0
-                      ? `${masteredCards.length} ${strings.home.cardsMasteredProgress}`
+                    {validMasteredCount > 0
+                      ? `${validMasteredCount} ${strings.home.cardsMasteredProgress}`
                       : strings.home.practiceCardBody}
                   </div>
                 </Link>
@@ -253,27 +266,25 @@ export function TodayPage() {
                     <Alert component="div" isInline variant="info" title={strings.today.noCurrentNews} />
                   </StackItem>
                 ) : (
-                  <>
-                    <StackItem>
-                      <NewsAccordionList
-                        entries={hotNewsEntries}
-                        expandedNews={expandedNews}
-                        onToggle={setExpandedNews}
-                        topicMap={topicMap}
-                      />
-                    </StackItem>
-                    {totalNewsCount > hotNewsEntries.length && (
-                      <StackItem>
-                        <Button
-                          variant="link"
-                          isInline
-                          component={(props) => <Link {...props} to={buildHref('/news')} />}
-                        >
-                          {strings.today.moreNewsBtn} →
-                        </Button>
-                      </StackItem>
-                    )}
-                  </>
+                  <StackItem>
+                    <NewsAccordionList
+                      entries={hotNewsEntries}
+                      expandedNews={expandedNews}
+                      onToggle={setExpandedNews}
+                      topicMap={topicMap}
+                    />
+                  </StackItem>
+                )}
+                {totalNewsCount > hotNewsEntries.length && (
+                  <StackItem>
+                    <Button
+                      variant="link"
+                      isInline
+                      component={(props) => <Link {...props} to={buildHref('/news')} />}
+                    >
+                      {strings.today.moreNewsBtn} →
+                    </Button>
+                  </StackItem>
                 )}
 
                 {sortedCves.length > 0 && (

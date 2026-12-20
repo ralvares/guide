@@ -3,11 +3,11 @@ text: How does this help with DORA, NIS2 or our local regulator?
 answer: >-
   Regional regulations (DORA, NIS2, CRA, UAE IA, SAMA CSF) map into the same technical control hubs as PCI,
   NIST and ISO. Built-in OpenShift controls (API audit logs forwarded via opt-in included OpenShift Logging,
-  RBAC, TLS, segmentation) and the opt-in included Compliance Operator (no extra SKU) produce continuous
+  RBAC, TLS, segmentation) and the opt-in included Compliance Operator (no extra SKU, once installed and scheduled via ScanSettingBindings) produce repeatable scheduled
   platform evidence once, while optional Red Hat Advanced Cluster Security (RHACS) and Red Hat Advanced Cluster Management (RHACM)
   extend coverage to container workloads and multi-cluster fleets. Legal governance, third-party ICT contracts,
-  and mandatory regulator incident reporting timelines (such as NIS2 24h/72h and DORA Art. 19(4)/Art. 20 ESA
-  RTS deadlines) remain with your GRC and legal teams.
+  and mandatory regulator incident reporting timelines (such as NIS2 24h/72h and DORA RTS (EU) 2025/301 4h/24h
+  initial, 72h intermediate, and 1-month final deadlines) remain with your GRC and legal teams.
 capabilities:
   - benchmark-scanning
   - api-audit-policy
@@ -18,9 +18,9 @@ why_they_ask: >-
   frameworks dread building separate compliance tooling for each regulator. Risk and platform leaders want to
   map one technical control baseline across multiple laws while keeping legal boundaries clear.
 say_it_like_this: >-
-  Most regional rules map to the same technical foundations: continuous platform scans and
-  audit trails prove technical readiness once across frameworks, while your legal and risk
-  teams own contracts and incident deadlines.
+  Most regional rules map to overlapping technical foundations: scheduled platform scans and
+  audit trails produce repeatable cluster-tier technical evidence once across frameworks, while
+  your legal and risk teams own non-cluster controls, contracts, and incident deadlines.
 variants:
   - dora nis2 sama uae ia openshift compliance
   - regional regulator mapping

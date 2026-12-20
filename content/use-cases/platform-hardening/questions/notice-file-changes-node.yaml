@@ -4,7 +4,7 @@ answer: >-
   Once installed and configured, the File Integrity Operator (included with OpenShift at no extra SKU) runs
   periodic AIDE scans across every node (every 15 minutes by default, configurable) and raises alerts when
   protected host OS files change unexpectedly. Route those alerts via built-in Alertmanager or your cluster
-  log-forwarding pipeline (see the TLS and audit logging question for included OpenShift Logging SIEM forwarding)
+  log-forwarding pipeline (see the TLS and audit logging question in the Platform Hardening track for included OpenShift Logging SIEM forwarding)
   into your existing SIEM and incident-response process so security teams investigate tampering quickly.
 capabilities:
   - host-file-integrity

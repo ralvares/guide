@@ -6,8 +6,8 @@ statement: >-
 who_does_it: Customer AI red-teaming team and dedicated AI security partners.
 mitigation: >-
   Combine TrustyAI-managed NVIDIA NeMo Guardrails (including MaaS bidirectional gateway enforcement in OpenShift
-  AI) with micro-VM and gateway-mediated agent sandboxing (OpenShift Sandboxed Containers with Kata and Agent
-  Sandbox, plus OpenShell — verify current feature maturity in the portfolio), Red Hat Connectivity Link MCP
+  AI) with micro-VM and gateway-mediated agent sandboxing (opt-in included OpenShift Sandboxed Containers with Kata paired with the separate opt-in Red Hat build of Agent
+  Sandbox Operator — disabled by default until enabled — plus optional OpenShell; verify current feature maturity in the Portfolio), Red Hat Connectivity Link MCP
   Gateways, strict least-privilege RAG document access, bounded agent tool permissions, human-in-the-loop
   approvals for risky actions, and continuous AI red-teaming.
 owner: ralvares

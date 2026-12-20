@@ -93,8 +93,9 @@ objections:
     audiences:
       - network-engineer
       - developer
-    reply: Start cleanly with OpenShift built-in cluster-wide network guardrails and
-      Network Observability flow logs (both included with OpenShift) to see real
+    reply: Start cleanly with OpenShift built-in cluster-wide network guardrails
+      (configured as day-2 policies) and the opt-in included Network Observability
+      Operator (once installed and enabled with a FlowCollector) to see real
       traffic before blocking — and optional Red Hat Advanced Cluster Security (RHACS) Network Graph can
       automatically simulate and draft least-privilege policies for you.
   - they_say: We already use a third-party firewall/Container Network Interface (CNI) or scanner instead of Red Hat Advanced Cluster Security (RHACS) — can
@@ -103,12 +104,17 @@ objections:
       - network-engineer
       - security-architect
     reply: >-
-      Yes — OpenShift includes built-in cluster-wide network guardrails and
-      User-Defined Networks (configured as day-2 policies) plus the included
-      Network Observability Operator (kernel-level flow and packet-drop logs once
-      installed and enabled) and Compliance Operator (once installed and
-      scheduled) at no extra license, completely independent of Red Hat Advanced
-      Cluster Security (RHACS).
+      Yes — you can prove segmentation completely independently of Red Hat
+      Advanced Cluster Security (RHACS). On OpenShift's default OVN-Kubernetes
+      Container Network Interface (CNI), built-in cluster-wide network
+      guardrails and User-Defined Networks (configured as day-2 policies) work
+      alongside your existing perimeter firewalls and third-party scanners
+      (note: User-Defined Networks and OVN-Kubernetes tiered AdminNetworkPolicy
+      guardrails require OVN-Kubernetes and are not supported on third-party
+      CNIs — if you run a third-party CNI, that CNI enforces pod network policy
+      while OpenShift's included Network Observability Operator and Compliance
+      Operator still provide cluster flow telemetry and benchmark compliance at
+      no extra license).
   - they_say: Our auditors insist regulated PCI or sovereign tenants cannot share
       worker nodes with other apps.
     audiences:

@@ -2,10 +2,12 @@
 name: Sovereign AI & LLM Guardrails
 summary: >-
   Running private AI models and autonomous agents securely inside sovereign boundaries using signed OCI ModelCars,
-  NVIDIA NeMo Guardrails via TrustyAI Operator with bidirectional inference gateway enforcement, Kata micro-VM agent
-  sandboxing via OpenShift Sandboxed Containers and OpenShell, Red Hat Connectivity Link Model Context Protocol (MCP)
+  NVIDIA NeMo Guardrails via TrustyAI Operator with bidirectional inference gateway enforcement, Kata micro-VM
+  isolation via opt-in included OpenShift Sandboxed Containers paired with the separate opt-in Red Hat build of
+  Agent Sandbox Operator (disabled by default until enabled) and optional OpenShell gateway-mediated agent sandboxing
+  in OpenShift AI, Red Hat Connectivity Link Model Context Protocol (MCP)
   gateway controls, Confidential GPUs with Trustee attestation, and OpenShift defense-in-depth against SSRF and data
-  leaks. See linked portfolio feature cards for exact release versions, maturity status, and support boundaries.
+  leaks. Check each feature in the Portfolio for exact release versions, maturity status, and support boundaries.
 questions:
   - ai-and-model-security/how-to-keep-ai-data-sovereign
   - ai-and-model-security/protect-model-weights-and-prompts-in-gpu

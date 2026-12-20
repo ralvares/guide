@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
 name: FIPS-validated cryptography
 concept: >-
-  Operate clusters and supported operators exclusively on FIPS-validated cryptographic modules selected at
-  install time.
+  Configure clusters and supported platform operators at install time to use cryptographic libraries submitted
+  to NIST for FIPS 140-2/140-3 validation (verify supported CPU architectures and current TLS/etcd caveats on
+  the platform FIPS feature card in the Portfolio).
 features:
   - ocp/fips-mode
 hubs:
@@ -10,7 +11,7 @@ hubs:
     coverage: partial
     coverage_note: >-
       Covered: install-time opt-in FIPS mode configuring cluster control planes, Red Hat Enterprise Linux CoreOS (RHCOS) nodes, and supported Red Hat
-      operators to use FIPS-validated cryptographic modules. Still needed: FIPS-validated application workloads and
+      operators to use Red Hat cryptographic libraries submitted to NIST for FIPS 140-2/140-3 validation. Still needed: FIPS-validated application workloads and
       libraries, TLS cipher profiles, opt-in etcd encryption, external HSM/KMS governance, and formal auditor
       validation.
 outcomes:
@@ -38,5 +39,7 @@ solution_layers:
     Separate FIPS-regulated clusters from non-FIPS environments and align ingress and storage encryption with
     approved cryptographic algorithms.
   platform: >-
-    OpenShift enables FIPS-validated cryptographic modules across Red Hat Enterprise Linux CoreOS (RHCOS) nodes, Kubernetes control-plane
-    components, and supported Red Hat operators at install time.
+    OpenShift enables install-time FIPS mode using Red Hat cryptographic libraries submitted to NIST for FIPS
+    140-2/140-3 validation across Red Hat Enterprise Linux CoreOS (RHCOS) nodes, Kubernetes control-plane
+    components, and supported Red Hat operators (verify supported architectures and current TLS/etcd caveats on
+    the OpenShift FIPS feature card in the Portfolio).

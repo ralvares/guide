@@ -2,7 +2,7 @@
 text: How can we protect proprietary model weights and sensitive prompts while they are loaded in GPU memory?
 answer: >-
   Confidential AI combines included OpenShift Sandboxed Containers and Red Hat build of Trustee (no extra SKU)
-  with optional Red Hat OpenShift AI (check the linked feature card below for current maturity and supported
+  with optional Red Hat OpenShift AI (check the feature card in the Portfolio for current maturity and supported
   bare-metal/cloud CPU and GPU hardware matrix). Trustee must run inside your own trusted zone (optionally
   backed by an external Vault such as IBM Vault KV v1 instead of default LocalFs) so it verifies both CPU and GPU
   hardware attestation before releasing model decryption keys; plan for TEE hardware availability, throughput

@@ -32,7 +32,7 @@ segment_notes:
     Highlight the included Compliance Operator's DISA STIG V2R6, NIST 800-53 Moderate/High, and BSI
     IT-Grundschutz profiles.
   healthcare: >-
-    Map platform hardening, access audit logs, and continuous benchmark evidence to HIPAA Security Rule
+    Map platform hardening, access audit logs, and scheduled benchmark evidence (via the opt-in included Compliance Operator) to HIPAA Security Rule
     Technical Safeguards while keeping Business Associate Agreements (BAAs) and enterprise Security Risk
     Analyses explicitly customer-owned.
   energy-and-utilities: >-
@@ -47,7 +47,7 @@ story:
     hand.
   if_nothing_changes: Audit findings repeat every year because clusters drift between assessments.
   after: >-
-    The included OpenShift Compliance Operator checks platform and node benchmarks continuously with no extra SKU,
+    Once installed and scheduled via ScanSettingBindings, the opt-in included OpenShift Compliance Operator checks platform and node benchmarks on schedule with no extra SKU,
     while optional Red Hat Advanced Cluster Security (RHACS) adds centralized Compliance Operator scheduling,
     workload security policy checks, and CVE evidence and optional Red Hat Advanced Cluster Management (RHACM)
     rolls up fleet-wide policy status for on-demand audit exports.
@@ -78,16 +78,17 @@ objections:
       - risk-compliance
       - ciso
     reply: >-
-      No tool certifies an organization on its own — Compliance Operator automates technical platform checks
-      and continuous evidence while your Governance, Risk, and Compliance (GRC) team and auditor govern organizational policies and sign-off.
+      No tool certifies an organization on its own — once installed and scheduled via ScanSettingBindings, the opt-in
+      included Compliance Operator automates technical platform checks and repeatable scheduled evidence while your
+      Governance, Risk, and Compliance (GRC) team and auditor govern organizational policies and sign-off.
   - they_say: DORA and NIS2 aren't built-in CIS benchmarks — how does OpenShift help?
     audiences:
       - risk-compliance
       - security-architect
     reply: >-
       DORA, NIS2, and CRA map directly onto technical control hubs (vulnerability management, access control,
-      encryption, segmentation, and Information and Communication Technology (ICT) resilience). Start with built-in OpenShift audit logs and the included
-      Compliance Operator (no extra license) to produce continuous platform proof once, then optionally add Red Hat Advanced Cluster Security (RHACS) for
+      encryption, segmentation, and Information and Communication Technology (ICT) resilience). Start with built-in OpenShift audit logs and the opt-in included
+      Compliance Operator (no extra license, once installed and scheduled) to produce repeatable platform proof once, then optionally add Red Hat Advanced Cluster Security (RHACS) for
       workload/CVE evidence and Red Hat Advanced Cluster Management (RHACM) for multi-cluster governance while your GRC and legal teams handle
       contracts and regulator reporting.
   - they_say: Automated compliance remediation sounds risky — what if it breaks production apps?
@@ -95,10 +96,11 @@ objections:
       - platform-engineer
       - it-director
     reply: >-
-      Remediation is always opt-in and human-reviewed. Teams start in scan-only
+      Remediation is off by default and strictly opt-in (the default scan
+      setting runs scan-only without applying changes). Teams start in scan-only
       mode, document approved rule exceptions in a custom tailored profile, and
-      roll out only the fixes they approve through standard Git-reviewed change
-      control.
+      apply only the fixes they approve through standard Git-reviewed change
+      control rather than opting into auto-apply in production.
   - they_say: We already use another vulnerability scanner — can we still use Compliance Operator?
     audiences:
       - security-architect

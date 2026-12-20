@@ -41,7 +41,6 @@ export default defineConfig({
       : [
           VitePWA({
             registerType: 'autoUpdate',
-            includeAssets: ['data/**/*'],
             workbox: {
               clientsClaim: true,
               skipWaiting: true,

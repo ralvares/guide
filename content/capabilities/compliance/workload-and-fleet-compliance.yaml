@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../../schemas/capability.schema.json
-name: Workload and fleet-wide compliance
+name: Cross-cluster benchmark & fleet governance compliance
 concept: >-
-  Combine platform benchmark checks with workload-level compliance policies and central fleet aggregation so
-  one unified view covers every cluster and application.
+  Combine automated cluster and host benchmark scans with centralized multi-cluster scan scheduling,
+  CSV reporting, and declarative fleet policy aggregation so one unified view covers every cluster.
 features:
   - compliance-operator/benchmark-profiles
   - rhacs/workload-compliance-policies
@@ -11,19 +11,19 @@ hubs:
   - hub: platform-compliance
     coverage: partial
     coverage_note: >-
-      Covered: combining cluster/node benchmark scans with workload-level compliance checks into unified
-      multi-cluster audit reports. Still needed: custom organizational controls, automated remediation workflows,
-      and formal GRC/auditor certification.
+      Covered: combining included Compliance Operator cluster/node benchmark scans with centralized scheduling,
+      CSV compliance reports, and multi-cluster fleet governance aggregation. Still needed: custom organizational
+      controls, workload-level runtime security policies, and formal GRC/auditor certification.
   - hub: multi-cluster-governance
     coverage: partial
     coverage_note: >-
-      Covered: aggregating platform and workload compliance posture across the cluster fleet from a central
-      governance hub. Still needed: declarative policy distribution, fleet-wide admission enforcement, and
-      day-1 GitOps cluster onboarding.
+      Covered: aggregating platform benchmark and declarative policy compliance posture across the cluster fleet
+      from a central governance hub. Still needed: declarative policy distribution, fleet-wide admission
+      enforcement, and day-1 GitOps cluster onboarding.
 outcomes:
-  risk: Closes the gap between hardened nodes and non-compliant application deployments across dozens of clusters.
-  metric: Unified fleet compliance score across platform and workload controls.
-  effort: Centralized Red Hat Advanced Cluster Management (RHACM) governance and Red Hat Advanced Cluster Security (RHACS) multi-cluster compliance views.
+  risk: Closes compliance visibility gaps across dozens of clusters with consistent scheduled benchmark and policy checks.
+  metric: Unified fleet compliance score across cluster benchmark profiles and declarative fleet policies.
+  effort: Centralized Red Hat Advanced Cluster Management (RHACM) governance and Red Hat Advanced Cluster Security (RHACS) Compliance Operator orchestration views.
   money: One evidence source for multi-framework and multi-cluster audits.
 gaps:
   - grc-audit-certification
@@ -32,14 +32,16 @@ tags:
   - multi-cluster
 owner: ralvares
 status: reviewed
-reviewed: '2026-12-18'
+reviewed: '2026-12-19'
 delivery_mode: hybrid
 solution_layers:
   process: >-
     Remember that DORA, NIS2, PCI DSS and SAMA include non-technical obligations (regulator incident reporting
-    timelines such as NIS2 24h/72h and DORA Art. 19(4)/Art. 20 ESA RTS deadlines, third-party ICT contracts,
-    board oversight) that tools cannot automate alone.
-  platform: Compliance Operator continuously checks host OS and OpenShift cluster benchmarks (CIS, NIST, PCI, STIG).
+    timelines such as NIS2 24h/72h and DORA RTS (EU) 2025/301 4h/24h initial, 72h intermediate, and 1-month final
+    deadlines, third-party ICT contracts, board oversight) that tools cannot automate alone.
+  platform: Opt-in included Compliance Operator runs scheduled benchmark scans (CIS, NIST, PCI, STIG) across host OS and OpenShift cluster controls once installed and configured via ScanSettingBindings.
   products: >-
-    Red Hat Advanced Cluster Security (RHACS) evaluates workload-level compliance across clusters while Red Hat Advanced Cluster Management (RHACM) aggregates fleet-wide policy
+    Optional Red Hat Advanced Cluster Security (RHACS) orchestrates Compliance Operator scans and CSV compliance
+    reporting across clusters (while separate RHACS build/deploy/runtime security policies evaluate container
+    workloads), and optional Red Hat Advanced Cluster Management (RHACM) aggregates fleet-wide declarative policy
     compliance into one governance dashboard.

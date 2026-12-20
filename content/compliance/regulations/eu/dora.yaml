@@ -6,9 +6,9 @@ aliases:
 kind: binding-regulation
 summary: >-
   Directly applicable EU financial-sector regulation mandating ICT risk management, asset
-  inventories, resilience testing, third-party ICT oversight, and Art. 19(4) initial, intermediate,
-  and final major ICT incident reporting under ESA Art. 20 Regulatory Technical Standards (supersedes
-  NIS2 as lex specialis for covered FSI entities).
+  inventories, resilience testing, third-party ICT oversight, and Art. 19(4) major ICT incident reporting
+  under RTS (EU) 2025/301 (initial within 4h of classification / max 24h from awareness, intermediate within
+  72h, final within 1 month; supersedes NIS2 as lex specialis for covered FSI entities).
 enforcement_note: Applies from 2025-01-17 across all EU Member States (entered into force 2023-01-16)
 auditor_guidance:
   scope_and_isolation: >-
@@ -20,16 +20,16 @@ auditor_guidance:
     contracts, exit plans, and Threat-Led Penetration Testing (TLPT).
   what_auditors_ask:
     - Show me your complete DORA Register of Information (RoI) mapping all ICT third-party providers and sub-contractors supporting Critical or Important Functions, plus your documented exit strategies and rehearsed exit tests.
-    - Show me your major ICT incident classification and Art. 19(4) reporting runbooks proving initial, intermediate, and final reporting to your national Competent Authority within the ESA Art. 20 Regulatory Technical Standards (RTS) time limits.
+    - Show me your major ICT incident classification (RTS EU 2024/1772) and Art. 19(4) reporting runbooks proving initial notification within 4 hours of classification (no later than 24 hours from awareness), intermediate report within 72 hours of initial notification, and final report within 1 month under RTS (EU) 2025/301 to your national Competent Authority.
     - Show me your ICT business continuity and recovery tests (Art. 11/12) using physically and logically segregated backups, plus your annual resilience testing (Art. 24-25) and 3-year TLPT (e.g., TIBER-EU aligned) results if identified by your competent authority under Art. 26(8).
   dont_say_this:
     - Do not claim OpenShift makes a bank DORA-compliant or satisfies Art. 28-30 ICT third-party contractual clauses, audit rights, or exit-strategy testing.
-    - Do not confuse DORA major ICT incident reporting timelines (set under ESA Art. 20 RTS — verify exact deadlines with your national Competent Authority) with NIS2 (24h/72h) or GDPR (72h).
+    - Do not confuse DORA major ICT incident reporting timelines under RTS (EU) 2025/301 (initial within 4h of classification / max 24h from awareness, intermediate within 72h, final within 1 month) with NIS2 (24h/72h) or GDPR (72h).
     - Do not claim OpenShift multi-AZ scheduling alone satisfies Art. 12 backup and recovery (DORA Art. 12(3) requires backup restoration systems physically and logically segregated from source ICT systems, protected against unauthorized access or ICT corruption such as via immutable off-site copies, and periodically tested).
   evidence_artifacts:
     - Current DORA Register of Information (RoI) in ESA-mandated reporting format, Art. 30 contractual addenda, and dated exit-strategy test reports demonstrating portable cluster/workload rebuilds via GitOps.
     - Dated ICT recovery and failover drill reports proving RPO/RTO achievement from immutable off-site OpenShift API for Data Protection (OADP) and etcd backups, plus independent annual vulnerability/pen-test and TLPT reports (Art. 24-26).
-    - "Immutable SIEM logs and anomaly-detection alerts (Art. 10), major ICT incident classification and Art. 19(4) initial/intermediate/final notification timestamps per applicable ESA Art. 20 RTS deadlines, and continuous Compliance Operator, Red Hat Advanced Cluster Security (RHACS), and Red Hat Trusted Profile Analyzer (RHTPA) asset, posture, and vulnerability inventories (Art. 8-9, 25)."
+    - "Immutable SIEM logs and anomaly-detection alerts (Art. 10), major ICT incident classification and Art. 19(4) / RTS (EU) 2025/301 notification timestamps (4h/24h initial, 72h intermediate, 1-month final), scheduled Compliance Operator platform/node benchmark reports, and continuous Red Hat Advanced Cluster Security (RHACS) and Red Hat Trusted Profile Analyzer (RHTPA) asset, posture, and vulnerability inventories (Art. 8-9, 25)."
 segments:
   - fsi
 hubs:

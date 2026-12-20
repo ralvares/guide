@@ -5,7 +5,7 @@ answer: >-
   RBAC, network policies, and application manifests in Git reconciled via opt-in included **OpenShift GitOps** and
   optional **Red Hat Advanced Cluster Management (RHACM)** for multi-site placement; (2) **Automate scheduled
   snapshots and backups** — run scheduled `etcd` snapshots via external customer automation from a single
-  control-plane host (check the linked feature card below for native automated etcd backup maturity) plus opt-in
+  control-plane host (check the feature card in the Portfolio for native automated etcd backup maturity) plus opt-in
   included **OpenShift API for Data Protection (OADP)** backups (noting OADP immutability is supported only on
   versioned AWS S3 Object Lock buckets — generic S3-compatible WORM, Azure Blob, and GCS immutability are not
   supported by OADP); (3)

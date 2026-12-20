@@ -9,9 +9,9 @@ stages:
   - runtime
 maturity: ga
 support: >-
-  Production deployments require a customer-managed external relational database on a supported PostgreSQL
-  version (PostgreSQL 13 support ended in Red Hat build of Keycloak 26.6) plus HA/DR backups; the Keycloak
-  Operator does not manage production databases. The Operator is supported in single-namespace scope only,
+  Production deployments require a customer-managed external relational database on a supported database
+  version (for example, a supported PostgreSQL version — PostgreSQL 13 support ended in Red Hat build of
+  Keycloak 26.6) plus HA/DR backups; the Keycloak Operator does not manage production databases. The Operator
   manual OLM approval is strongly recommended because database migrations cannot be downgraded, the
   view-system admin role is removed in 26.6, HTTP is disabled by default, Kubernetes/OpenShift CA
   truststore auto-discovery is enabled by default, and the Operator automatically creates a NetworkPolicy

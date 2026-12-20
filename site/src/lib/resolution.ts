@@ -81,6 +81,16 @@ function docsProductSlug(url?: string): string {
   return m ? m[1].toLowerCase() : '';
 }
 
+export function isCapabilityAllowedForStack(
+  capId: string,
+  capProducts: Map<string, string[]>,
+  excluded: Set<string>,
+): boolean {
+  if (excluded.size === 0) return true;
+  const prodIds = capProducts.get(capId) ?? [];
+  return prodIds.length === 0 || prodIds.some((pid) => !excluded.has(pid));
+}
+
 export function isDemoAllowedForStack(
   demo: { title: string; capabilities: string[]; environment?: { needs?: string } },
   capProducts: Map<string, string[]>,
@@ -129,6 +139,30 @@ export function isLabAllowedForStack(
       if ((p.tier === 'core-platform' || isAddonTier(p.tier)) && docsProductSlug(p.docs) === labSlug) return false;
     }
   }
+  return true;
+}
+
+export function isResourceAllowedForStack(
+  resource: { title: string; url?: string; products?: string[]; addon_only?: boolean },
+  excluded: Set<string>,
+  products: StackProductMeta[],
+  stackMode: 'all' | 'included-only' = 'all',
+  explicitExcluded: string[] = [],
+): boolean {
+  if (stackMode === 'included-only' && resource.addon_only) return false;
+  const effectiveExcluded = explicitExcluded.length > 0 ? new Set([...excluded, ...explicitExcluded]) : excluded;
+  if (effectiveExcluded.size === 0) return true;
+  if (resource.products && resource.products.length > 0) {
+    return resource.products.some((pid) => !effectiveExcluded.has(pid));
+  }
+  const excludedMeta = products.filter((p) => effectiveExcluded.has(p.id));
+  const resSlug = docsProductSlug(resource.url);
+  if (resSlug) {
+    for (const p of excludedMeta) {
+      if ((p.tier === 'core-platform' || isAddonTier(p.tier)) && docsProductSlug(p.docs) === resSlug) return false;
+    }
+  }
+  if (mentionsRequiredExcludedProduct(resource.title, excludedMeta)) return false;
   return true;
 }
 
@@ -198,13 +232,36 @@ export function resolveAudienceBlocks(
   question: QuestionJoined,
   selectedAudienceIds: string[],
   audienceMap: Map<string, AudienceDef>,
+  isCapAllowed?: (capId: string) => boolean,
 ): AudienceBlock[] {
   const blocks: AudienceBlock[] = [];
+  let sharedOutcomesBlock: AudienceBlock | null = null;
+  let sharedDefaultBlock: AudienceBlock | null = null;
+
+  const mergeDefaultBlock = (aud: AudienceDef, mode: 'practitioner' | 'default', firstDemo?: BuiltDemoPage) => {
+    if (sharedDefaultBlock) {
+      sharedDefaultBlock.audience = {
+        ...sharedDefaultBlock.audience,
+        name: `${sharedDefaultBlock.audience.name} · ${aud.name}`,
+      };
+      if (mode === 'practitioner') sharedDefaultBlock.mode = 'practitioner';
+      if (!sharedDefaultBlock.firstDemo && firstDemo) sharedDefaultBlock.firstDemo = firstDemo;
+      return;
+    }
+    sharedDefaultBlock = {
+      audience: aud,
+      mode,
+      defaultAnswer: question.answer,
+      ...(firstDemo ? { firstDemo } : {}),
+    };
+    blocks.push(sharedDefaultBlock);
+  };
+
   for (const audId of selectedAudienceIds) {
     const aud = audienceMap.get(audId);
     if (!aud) continue;
 
-    // Rule 1: question.audiences.<id> override
+    // Rule 1: question.audiences.<id> override (always distinct per role)
     if (question.audiences && question.audiences[audId]) {
       blocks.push({
         audience: aud,
@@ -214,10 +271,10 @@ export function resolveAudienceBlocks(
       continue;
     }
 
-    // Rule 2: executive & manager -> capability outcomes
+    // Rule 2: executive & manager -> deduplicated shared capability outcomes
     if (aud.group === 'executive' || aud.group === 'manager') {
       const outcomes = question.capability_details
-        .filter((c) => Boolean(c.outcomes))
+        .filter((c) => Boolean(c.outcomes) && (!isCapAllowed || isCapAllowed(c.id)))
         .map((c) => ({
           capabilityName: c.name,
           risk: c.outcomes!.risk,
@@ -226,21 +283,24 @@ export function resolveAudienceBlocks(
           money: c.outcomes!.money,
         }));
       if (outcomes.length > 0) {
-        blocks.push({ audience: aud, mode: 'outcomes', outcomes });
+        if (sharedOutcomesBlock) {
+          sharedOutcomesBlock.audience = {
+            ...sharedOutcomesBlock.audience,
+            name: `${sharedOutcomesBlock.audience.name} · ${aud.name}`,
+          };
+        } else {
+          sharedOutcomesBlock = { audience: aud, mode: 'outcomes', outcomes };
+          blocks.push(sharedOutcomesBlock);
+        }
       } else {
-        blocks.push({ audience: aud, mode: 'default', defaultAnswer: question.answer });
+        mergeDefaultBlock(aud, 'default');
       }
       continue;
     }
 
-    // Rule 3: practitioner -> default answer + features + first offered demo
+    // Rule 3: practitioner -> deduplicated default answer + first offered demo
     const offered = filterDemosForAudiences(question.demos, [audId], audienceMap);
-    blocks.push({
-      audience: aud,
-      mode: 'practitioner',
-      defaultAnswer: question.answer,
-      firstDemo: offered[0],
-    });
+    mergeDefaultBlock(aud, 'practitioner', offered[0]);
   }
   return blocks;
 }

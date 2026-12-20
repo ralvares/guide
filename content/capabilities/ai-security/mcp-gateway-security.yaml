@@ -6,6 +6,7 @@ concept: >-
   controls.
 features:
   - ocp/scc-restricted
+  - ocp/admin-network-policy
   - ocp/egress-controls
   - connectivity-link/mcp-gateway-auth-and-rate-limiting
 delivery_mode: hybrid
@@ -21,7 +22,7 @@ solution_layers:
     and default-deny pod NetworkPolicies confine outbound egress once explicitly configured.
   products: >-
     Optional Red Hat Connectivity Link delivers the MCP Gateway with OIDC/OAuth 2.0 authentication, rate limiting,
-    NeMo Guardrails tool-call inspection, and audit trails (see verified feature scope below for current OpenShift
+    NeMo Guardrails tool-call inspection, and audit trails (see verified feature scope in the Portfolio for current OpenShift
     AI gateway and catalog integration maturity).
 hubs:
   - hub: ai-governance

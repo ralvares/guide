@@ -10,9 +10,11 @@ hubs:
   - hub: configuration-hardening
     coverage: partial
     coverage_note: >-
-      Covered: recorded, cluster-managed custom seccomp and SELinux workload profiles via Security Profiles
-      Operator alongside default restricted non-root SCCs. Still needed: host OS hardening, CEL admission guardrails,
-      and scheduled benchmark scans.
+      Covered: default built-in RuntimeDefault seccomp and automatic MCS SELinux isolation under restricted
+      non-root SCCs, plus opt-in Security Profiles Operator recording and cluster-wide distribution of custom
+      seccomp and SELinux workload profiles (recording or applying custom profiles requires scoped custom or
+      elevated SCC and Pod Security Admission permissions — see verified scope in the Portfolio). Still needed:
+      host OS hardening, CEL admission guardrails, and scheduled benchmark scans.
 outcomes:
   risk: Shrinks kernel attack surface for high-assurance or exposed workloads.
   metric: High-risk workloads running custom minimal seccomp and SELinux profiles.
@@ -34,5 +36,7 @@ solution_layers:
     Target internet-facing and regulated workloads first—record normal syscall and file-access behavior in
     staging, review generated profiles, and promote them into production via GitOps.
   platform: >-
-    OpenShift Security Profiles Operator (included operator) records, validates, and distributes custom
-    seccomp and SELinux profiles alongside default built-in restricted non-root SCCs.
+    Built-in OpenShift restricted non-root SCCs enforce RuntimeDefault seccomp and automatic MCS SELinux
+    isolation by default; for workloads that require custom syscall or SELinux rules, the opt-in included
+    Security Profiles Operator records, validates, and distributes custom seccomp and SELinux profiles using
+    scoped custom/elevated SCC and Pod Security Admission permissions (check verified scope in the Portfolio).

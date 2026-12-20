@@ -17,7 +17,7 @@ outcomes:
   risk: Defends long-lived sensitive data in transit against future quantum
     decryption immediately.
   metric: Cluster API and TLS 1.3 ingress endpoints negotiating hybrid X25519MLKEM768.
-  effort: Enabled by default on current OpenShift (Go-based platform TLS servers using predefined Old, Intermediate, or Modern TLS profiles; non-FIPS clusters only, ignored in FIPS mode — see verified feature scope below).
+  effort: Enabled by default on current OpenShift (Go-based platform TLS servers using predefined Old, Intermediate, or Modern TLS profiles; non-FIPS clusters only, ignored in FIPS mode — see verified feature scope in the Portfolio).
   money: Built into standard platform upgrades with no third-party TLS appliances.
 labs:
   - pqc-tls-and-fips-verification

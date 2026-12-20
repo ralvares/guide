@@ -2,7 +2,7 @@
 text: How do we plug the cluster into our corporate identity and MFA?
 answer: Built-in OpenShift External OIDC and OpenShift OAuth connect directly to corporate identity providers
   (Microsoft Entra ID, Active Directory via LDAP/OIDC, or Okta; SAML 2.0 is brokered via an OIDC identity broker
-  — see the OAuth vs External OIDC vs Keycloak question for sovereign brokering); once corporate IdP admin access
+  — see the OAuth vs External OIDC vs Keycloak question in the Identity & Access track for sovereign brokering); once corporate IdP admin access
   is verified, manually delete the bootstrap `kubeadmin` secret. Pair federation with short token lifetimes so MFA
   stays at your IdP and offboarded users lose cluster access promptly when their tokens expire.
 capabilities:

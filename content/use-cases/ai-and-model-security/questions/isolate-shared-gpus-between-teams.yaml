@@ -7,7 +7,7 @@ answer: >-
   separate clusters for hard regulatory boundaries — note that software GPU time-slicing does not provide hardware
   memory isolation between tenants. Where hardware-enforced in-memory GPU confidentiality is mandatory, evaluate
   Confidential GPUs in optional Red Hat OpenShift AI paired with included Sandboxed Containers and Trustee on
-  supported TEE CPUs and NVIDIA Confidential Computing GPUs (check the linked feature card below for current
+  supported TEE CPUs and NVIDIA Confidential Computing GPUs (check the feature card in the Portfolio for current
   maturity and exact GPU hardware scope).
   For general VLAN/UDN multi-tenant networking or container SCC hardening, see the Segmentation & Isolation and
   Platform Hardening tracks.

@@ -38,8 +38,8 @@ story:
   if_nothing_changes: Every new zero-day or regulator audit triggers days of
     manual war-room discovery.
   after: >-
-    Built-in OpenShift Web Console and the included Network Observability Operator give live per-cluster workload
-    and traffic visibility with no extra SKU, while optional add-ons add fleet-wide search with Red Hat Advanced
+    Built-in OpenShift Web Console plus the opt-in included Network Observability Operator (once installed and
+    configured via FlowCollector) give live per-cluster workload and traffic visibility with no extra SKU, while optional add-ons add fleet-wide search with Red Hat Advanced
     Cluster Management (RHACM), centralized security and risk inventory with Red Hat Advanced Cluster Security
     (RHACS), registry governance with Red Hat Quay, and company-wide SBOM indexing with Red Hat Trusted Profile
     Analyzer (RHTPA).
@@ -76,25 +76,26 @@ objections:
       - it-director
       - ciso
     reply: Traditional CMDBs track servers, not short-lived containers that spin up
-      and disappear in seconds. OpenShift Network Observability (included)
-      captures live pod flows, while optional Red Hat Advanced Cluster Security
-      (RHACS) and Red Hat Trusted Profile Analyzer (RHTPA) continuously index
-      every running image, library Software Bill of Materials (SBOM), and risk factor in real time.
+      and disappear in seconds. Once installed and configured via FlowCollector, opt-in included OpenShift Network
+      Observability captures live pod flows, while optional Red Hat Advanced Cluster Security (RHACS) continuously
+      tracks running images and live risk factors across clusters and optional Red Hat Trusted Profile Analyzer
+      (RHTPA) indexes ingested Software Bills of Materials (SBOMs) against CVE and VEX advisories.
   - they_say: We already use a third-party container scanner — do we have to buy
       Red Hat Advanced Cluster Security (RHACS) just to see traffic?
     audiences:
       - security-architect
       - platform-engineer
     reply: No. Network Observability Operator is included with OpenShift at no extra
-      cost and gives you live kernel-level pod flow visibility and policy drops even if
-      you keep your existing third-party scanner.
+      cost and gives you opt-in live kernel-level pod flow visibility and kernel
+      packet-drop telemetry once installed and configured (check the Network
+      Observability feature card in the Portfolio for OVN policy-drop maturity and scope) even
+      if you keep your existing third-party scanner.
   - they_say: Auditors will not trust AI-generated security summaries from Lightspeed.
     audiences:
       - risk-compliance
       - ciso
     reply: Nor should they — optional OpenShift Lightspeed (paired with Red Hat
-      Advanced Cluster Security AI security workflows — check linked feature
-      maturity below) is strictly a fast plain-English triage assistant for humans,
+      Advanced Cluster Security AI security workflows — check feature maturity in the Portfolio) is strictly a fast plain-English triage assistant for humans,
       while official audit exports always come from deterministic OpenShift,
       optional RHACS, or optional Red Hat Trusted Profile Analyzer (RHTPA)
       reports (and platform benchmark scans covered in the Compliance & Audit

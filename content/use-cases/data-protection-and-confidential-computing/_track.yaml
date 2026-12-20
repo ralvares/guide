@@ -106,8 +106,8 @@ objections:
       quantum computers mature ("harvest now, decrypt later"). OpenShift
       negotiates hybrid post-quantum key exchange by default across Go-based
       platform TLS 1.3 servers using predefined TLS profiles whenever peers
-      support it (not TLS 1.2, and ignored under FIPS mode — see linked TLS
-      feature card for exact algorithm scope), and optional Red Hat Trusted
+      support it (not TLS 1.2, and ignored under FIPS mode — check the OpenShift TLS
+      feature card in the Portfolio for exact algorithm scope), and optional Red Hat Trusted
       Profile Analyzer (RHTPA) assesses quantum-vulnerable cryptography across
       ingested CycloneDX Software Bills of Materials (SBOMs) containing
       Cryptographic Bills of Materials (CBOMs; see the Visibility & Inventory
@@ -137,11 +137,11 @@ objections:
       Key Management Service (KMS) / Hardware Security Module (HSM) hardware.
       OpenShift external-secret operators (External Secrets Operator and Secrets
       Store Container Storage Interface (CSI) Driver) integrate with external
-      vaults and cloud KMS, included Trustee supports an external IBM Vault
+      vaults and cloud secret managers, included Trustee supports an external IBM Vault
       secret backend (which can be HSM-backed), and external KMS encryption for
       cluster state (etcd) is subject to its current feature maturity and
-      provider scope (see the Secrets & Certificates track and linked feature
-      cards for vault and etcd encryption scope).
+      provider scope (see the Secrets & Certificates track and the Portfolio for
+      vault and etcd encryption scope).
 owner: ralvares
 status: reviewed
 reviewed: '2026-12-18'

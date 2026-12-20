@@ -47,7 +47,6 @@ answer_with:
     - crypto-agility
     - tls-policy
     - crypto-inventory
-    - sbom-management
     - signing-and-provenance
 audiences:
   ciso: RSA was not broken and NIST post-quantum standards stand. Non-FIPS OpenShift 5.0 clusters on predefined

@@ -15,7 +15,7 @@ why_they_ask: >-
   truth that scales cleanly as cluster counts grow.
 say_it_like_this: >-
   Start with one declarative baseline in Git for small fleets, and add optional Red Hat Advanced Cluster
-  Management (RHACM) when you need central policy rollups, placement rules, and governance across dozens of
+  Management (RHACM) when you need central policy rollups, label-based Placement bindings, and governance across dozens of
   clusters.
 variants:
   - acm governance policysets

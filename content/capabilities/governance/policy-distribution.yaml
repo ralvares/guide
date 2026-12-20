@@ -33,12 +33,12 @@ solution_layers:
     Manage security policy bundles in Git with peer review and roll out changes gradually from non-production
     inform mode to production enforce mode.
   architecture: >-
-    Organize clusters by environment, geography, and regulatory tier using label-based placement rules so
+    Organize clusters by environment, geography, and regulatory tier using label-based Placement bindings so
     strict controls target regulated clusters automatically.
   platform: >-
-    Included Red Hat OpenShift GitOps (Argo CD) can already reconcile declarative security manifests and
-    configurations from Git to one or several clusters with zero extra licensing before fleet-wide hub
-    governance is needed.
+    Opt-in included Red Hat OpenShift GitOps (Argo CD) reconciles explicitly tracked declarative security manifests and
+    configurations from Git to one or several clusters with zero extra licensing (when automated sync and self-heal
+    are enabled per Application) before fleet-wide hub governance is needed.
   products: >-
     Optional Red Hat Advanced Cluster Management (RHACM) adds centralized multi-cluster PolicySets from a single hub across large hybrid cloud and
     edge fleets, reporting compliance drift in inform mode by default and supporting opt-in enforce mode for automated remediation.

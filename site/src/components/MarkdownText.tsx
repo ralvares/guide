@@ -57,7 +57,7 @@ function GlossaryHighlight({ text, entries }: { text: string; entries: TermEntry
   const parts = useMemo(() => {
     if (!text || entries.length === 0) return [text];
     const pattern = entries.map((e) => escapeRegex(e.matchText)).join('|');
-    const re = new RegExp(`(?<![A-Za-z0-9_])(${pattern})(?![A-Za-z0-9_])`, 'gi');
+    const re = new RegExp(`(?<![A-Za-z0-9_]|[A-Za-z0-9]-)(${pattern})(?![A-Za-z0-9_]|-[A-Za-z0-9])`, 'gi');
     const out: ReactNode[] = [];
     let lastIndex = 0;
     let match: RegExpExecArray | null;
@@ -69,6 +69,15 @@ function GlossaryHighlight({ text, entries }: { text: string; entries: TermEntry
         e.caseSensitive ? e.matchText === matched : e.matchText.toLowerCase() === matched.toLowerCase(),
       );
       if (!entry) continue;
+      // Do not partially highlight bare ALL-CAPS acronyms immediately preceding a multi-digit standard number
+      // (e.g. a different numbered standard not matched by a longer explicit alias).
+      if (
+        entry.caseSensitive &&
+        /^[A-Z]{2,}$/.test(entry.matchText) &&
+        /^\s+\d{2,}/.test(text.slice(match.index + matched.length))
+      ) {
+        continue;
+      }
       if (match.index > lastIndex) {
         out.push(text.slice(lastIndex, match.index));
       }
@@ -133,7 +142,7 @@ export function MarkdownText({
           term: t.term,
           definition: t.definition,
           matchText: trimmed,
-          caseSensitive: trimmed.length < 4,
+          caseSensitive: trimmed.length < 4 || (/^[A-Z0-9-]{2,}$/.test(trimmed) && /[A-Z]/.test(trimmed)),
         });
       }
     }
@@ -142,7 +151,7 @@ export function MarkdownText({
   }, [glossary, highlightGlossary]);
 
   return (
-    <Content>
+    <Content className="spk-md-content">
       <ReactMarkdown
         skipHtml
         components={{
@@ -150,6 +159,11 @@ export function MarkdownText({
           li: ({ children }) => <li>{highlightChildren(children, entries)}</li>,
           strong: ({ children }) => <strong>{highlightChildren(children, entries)}</strong>,
           em: ({ children }) => <em>{highlightChildren(children, entries)}</em>,
+          pre: ({ children }) => (
+            <pre tabIndex={0} className="spk-md-pre">
+              {children}
+            </pre>
+          ),
           a: ({ href, children }) =>
             href && /^https?:\/\//i.test(href) ? (
               <a href={href} target="_blank" rel="noopener noreferrer">

@@ -14,7 +14,7 @@ segments:
 what_happened: >-
   OpenShell graduated from Developer Preview in
   3.5 to Technology Preview in Red Hat OpenShift AI 3.6 as a standalone Helm deployment requiring Red Hat build
-  of Agent Sandbox 1.0 GA (included in OpenShift Sandboxed Containers 1.14), customer-managed OIDC, and PostgreSQL
+  of Agent Sandbox 1.0 GA (a separate opt-in Operator under the OpenShift Sandboxed Containers umbrella, disabled by default until enabled via agentSandbox=true), customer-managed OIDC, and PostgreSQL
   (not managed by the OpenShift AI Operator). OpenShell wraps autonomous AI coding and tool-calling agents in
   gateway-mediated access controls, credential management, workspace-based access management, mTLS, and
   controlled network egress, layered with OpenShift Sandboxed Containers (Kata VM isolation) and Red Hat
@@ -34,8 +34,8 @@ they_will_ask:
       cannot talk its way around, paired with least-privilege tool scopes and human approvals.
   - ask: "How do OpenShell and OpenShift Sandboxed Containers (Kata) work together with minimal latency overhead?"
     answer: >-
-      OpenShift Sandboxed Containers 1.14 (an included operator delivering Kata VM isolation and Red Hat build of
-      Agent Sandbox 1.0 GA) runs each untrusted agent pod inside a lightweight micro-VM kernel. Inside that boundary, OpenShell (Technology Preview standalone Helm deployment in
+      Opt-in included OpenShift Sandboxed Containers 1.14 (delivering Kata VM isolation) paired with the separate opt-in
+      Red Hat build of Agent Sandbox 1.0 GA Operator (disabled by default until enabled via agentSandbox=true) runs each untrusted agent pod inside a lightweight micro-VM kernel. Inside that boundary, OpenShell (Technology Preview standalone Helm deployment in
       optional OpenShift AI 3.6 requiring Agent Sandbox 1.0 GA, customer-managed OIDC, and PostgreSQL, not managed by
       the OpenShift AI Operator) adds gateway-mediated access controls, credential management, workspace-based
       access management, and controlled network egress with no extra LLM round-trip - keeping runtime overhead
@@ -60,8 +60,8 @@ answer_with:
     - stronger-runtime-isolation
 talk_track_30s: >-
   An autonomous AI agent has the same capability profile as a developer terminal, so prompt filters alone are not
-  enough. Today, opt-in included OpenShift Sandboxed Containers 1.14 (Kata VM isolation and Red Hat build of Agent
-  Sandbox 1.0 GA, no extra SKU once installed and assigned via the kata RuntimeClass) isolate untrusted agent code
+  enough. Today, opt-in included OpenShift Sandboxed Containers 1.14 (Kata VM isolation, no extra SKU once installed
+  and assigned via the kata RuntimeClass) and the separate opt-in Red Hat build of Agent Sandbox 1.0 GA Operator (disabled by default until enabled via agentSandbox=true) isolate untrusted agent code
   in dedicated micro-VM kernels with minimal latency overhead. For tighter agent tool governance, OpenShell
   graduated to Technology Preview in optional Red Hat OpenShift AI 3.6 (standalone Helm deployment requiring Agent
   Sandbox 1.0 GA, customer-managed OIDC, and PostgreSQL) to wrap autonomous agents in gateway-mediated access
@@ -69,13 +69,13 @@ talk_track_30s: >-
 audiences:
   ciso: >-
     Emphasize honest defense-in-depth for agentic AI: built-in OpenShift Security Context Constraints (SCCs),
-    NetworkPolicies, opt-in included OpenShift Sandboxed Containers 1.14 (Kata + Agent Sandbox 1.0 GA), and
+    NetworkPolicies, opt-in included OpenShift Sandboxed Containers 1.14 (Kata) + the separate opt-in Agent Sandbox 1.0 GA Operator (disabled by default), and
     optional Red Hat Connectivity Link 1.5 Model Context Protocol (MCP) Gateway are GA today for blast-radius
     containment and tool-call governance, while OpenShell (Technology Preview standalone Helm deployment in
     optional Red Hat OpenShift AI 3.6) and OpenShift AI 3.6 MCP Catalog integration (Technology Preview) extend
     hard boundaries directly around AI tool calls.
   platform-engineer: >-
-    Pair opt-in included OpenShift Sandboxed Containers 1.14 (kata RuntimeClass and Agent Sandbox 1.0 GA) for
+    Pair opt-in included OpenShift Sandboxed Containers 1.14 (kata RuntimeClass) and the separate opt-in Red Hat build of Agent Sandbox 1.0 GA Operator (disabled by default until enabled via agentSandbox=true) for
     VM-level kernel separation with OpenShell (Technology Preview standalone Helm deployment in optional OpenShift
     AI 3.6 requiring customer-managed OIDC and PostgreSQL) gateway-mediated access controls and optional
     Connectivity Link 1.5 / Kuadrant MCP Gateway (GA) OIDC/OAuth 2.0 and NeMo Guardrails tool-call policies.

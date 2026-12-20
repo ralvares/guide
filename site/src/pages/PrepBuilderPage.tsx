@@ -26,13 +26,14 @@ import {
   Title,
   Tooltip,
 } from '@patternfly/react-core';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { BackNavBar } from '../components/BackNavBar';
 import { MarkdownText } from '../components/MarkdownText';
 import { MaturityLabel } from '../components/MaturityLabel';
 import { ProductBreakdown, type ModularFeature } from '../components/ProductBreakdown';
 import { SolutionLayersCard, type SolutionLayers } from '../components/SolutionLayersCard';
+import { copyTextToClipboard } from '../lib/clipboard';
 import { useApp } from '../lib/context';
 import { loadTrackPage } from '../lib/data';
 import {
@@ -43,6 +44,7 @@ import {
   filterRegulations,
   formatVersionLabel,
   isAddonTier,
+  isCapabilityAllowedForStack,
   isDemoAllowedForStack,
   isEffectiveSegment,
   isLabAllowedForStack,
@@ -54,6 +56,7 @@ import type { BuiltTrackPage } from '../types/generated';
 export function PrepBuilderPage() {
   const {
     catalog,
+    portfolio,
     filters,
     setSegment,
     setAudiences,
@@ -68,8 +71,20 @@ export function PrepBuilderPage() {
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+  const copyGenRef = useRef(0);
+
+  useEffect(
+    () => () => {
+      copyGenRef.current += 1;
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    },
+    [],
+  );
   const [setupExpanded, setSetupExpanded] = useState(true);
   const [showStackFilter, setShowStackFilter] = useState(false);
+  const [expandedOutcomes, setExpandedOutcomes] = useState<Record<string, boolean>>({});
+  const [expandedControls, setExpandedControls] = useState<Record<string, boolean>>({});
 
   const toggleTrack = (id: string) => {
     setSelectedTracks((prev) => {
@@ -147,12 +162,7 @@ export function PrepBuilderPage() {
     [stackProducts],
   );
   const isIncludedOnlyActive =
-    (filters.stackMode === 'included-only' &&
-      stackProducts.filter((p) => !isAddonTier(p.tier)).every((p) => !effectiveExcludedProducts.has(p.id))) ||
-    (effectiveExcludedProducts.size > 0 &&
-      stackProducts.some((p) => isAddonTier(p.tier)) &&
-      stackProducts.filter((p) => isAddonTier(p.tier)).every((p) => effectiveExcludedProducts.has(p.id)) &&
-      stackProducts.filter((p) => !isAddonTier(p.tier)).every((p) => !effectiveExcludedProducts.has(p.id)));
+    filters.stackMode === 'included-only' && filters.excludedProducts.length === 0;
 
   if (!catalog) return null;
 
@@ -197,6 +207,13 @@ export function PrepBuilderPage() {
       const addons = prods.filter((pid) => isAddonTier(stackProductById.get(pid)?.tier));
       return addons.length > 0 && addons.some((pid) => !effectiveExcludedProducts.has(pid));
     };
+    const capHasActivePlatform = (capId: string) => {
+      const prods = capProductsMap.get(capId) ?? [];
+      const plats = prods.filter((pid) => !isAddonTier(stackProductById.get(pid)?.tier));
+      if (plats.length > 0) return plats.some((pid) => !effectiveExcludedProducts.has(pid));
+      const coreProds = stackProducts.filter((p) => p.tier === 'core-platform');
+      return coreProds.length === 0 || coreProds.some((p) => !effectiveExcludedProducts.has(p.id));
+    };
 
     // Synthesize 4-layer solution breakdown strictly from stack-active questions
     const layers: SolutionLayers = {};
@@ -233,11 +250,13 @@ export function PrepBuilderPage() {
         }
       }
       for (const cap of q.capability_details) {
+        if (!isCapabilityAllowedForStack(cap.id, capProductsMap, effectiveExcludedProducts)) continue;
         capMap.set(cap.id, cap);
         const sl = (cap as { solution_layers?: SolutionLayers }).solution_layers;
         if (!sl) continue;
         for (const k of ['process', 'architecture', 'platform', 'products', 'partners'] as const) {
           if (k === 'products' && !capHasActiveAddon(cap.id)) continue;
+          if (k === 'platform' && !capHasActivePlatform(cap.id)) continue;
           if (sl[k] && collectors[k].size < 2) collectors[k].add(sl[k]!);
         }
       }
@@ -283,22 +302,38 @@ export function PrepBuilderPage() {
     };
   };
 
+  const portfolioNameById = new Map((portfolio?.products ?? []).map((p) => [p.id, p.name]));
+  const extraExcludedNames = filters.excludedProducts.map(
+    (id) => stackProductById.get(id)?.name ?? portfolioNameById.get(id) ?? id,
+  );
+  const excludedNames =
+    extraExcludedNames.length > 0
+      ? extraExcludedNames
+      : stackProducts.filter((p) => effectiveExcludedProducts.has(p.id)).map((p) => p.name);
+  const globalExcludedCount = Math.max(effectiveExcludedProducts.size, filters.excludedProducts.length);
+
   const buildMarkdown = () => {
     const audNames = filters.audiences.map((id) => audienceMap.get(id)?.name ?? id);
-    const excludedNames = stackProducts.filter((p) => effectiveExcludedProducts.has(p.id)).map((p) => p.name);
     const lines: string[] = [
       `# ${strings.prepBuilder.heading}${segObj ? ` — ${segObj.name}` : ''}`,
       ...(audNames.length > 0 ? [`**In the room:** ${audNames.join(', ')}`] : []),
       ...(isIncludedOnlyActive
         ? [`**${strings.trackPage.customerStack.label}:** ${strings.trackPage.customerStack.includedOnly}`]
-        : excludedNames.length > 0
-          ? [`**${strings.trackPage.customerStack.label} (excluded):** ${excludedNames.join(', ')}`]
-          : []),
+        : filters.stackMode === 'included-only' && extraExcludedNames.length > 0
+          ? [
+              `**${strings.trackPage.customerStack.label}:** ${strings.trackPage.customerStack.includedOnly} (also excluded: ${extraExcludedNames.join(', ')})`,
+            ]
+          : excludedNames.length > 0
+            ? [`**${strings.trackPage.customerStack.label} (excluded):** ${excludedNames.join(', ')}`]
+            : []),
       '',
     ];
     for (const t of loadedTracks) {
       const b = buildTrackBrief(t);
       lines.push(`## ${t.name}`, `> ${t.quote}`, '');
+      if (t.primer) {
+        lines.push(`### The Core Idea`, t.primer, '');
+      }
       if (effSeg && t.segment_notes?.[effSeg]) {
         lines.push(`**${segObj?.name ?? effSeg} focus:** ${t.segment_notes[effSeg]}`, '');
       }
@@ -316,7 +351,7 @@ export function PrepBuilderPage() {
         lines.push(`### 4-Layer Solution Breakdown`);
         if (b.layers.process) lines.push(`- **1. People & Process:** ${b.layers.process}`);
         if (b.layers.architecture) lines.push(`- **2. Architecture & Segmentation:** ${b.layers.architecture}`);
-        if (b.layers.platform) lines.push(`- **3. Built-in OpenShift & Included Operators:** ${b.layers.platform}`);
+        if (b.layers.platform) lines.push(`- **3. ${strings.solutionLayers.platform}:** ${b.layers.platform}`);
         if (b.layers.products) lines.push(`- **4. Add-on Products:** ${b.layers.products}`);
         if (b.layers.partners) lines.push(`- **Partners:** ${b.layers.partners}`);
         lines.push('');
@@ -345,6 +380,7 @@ export function PrepBuilderPage() {
         lines.push('### Customer Q&A Cheat Sheet');
         for (const q of activeQuestions) {
           lines.push(`- **${q.text}**`);
+          if (q.why_they_ask) lines.push(`  - *The pain:* ${q.why_they_ask}`);
           if (q.say_it_like_this) lines.push(`  - *Say it like this:* ${q.say_it_like_this}`);
           if (effSeg && q.segment_notes?.[effSeg]) {
             lines.push(`  - *${segObj?.name ?? effSeg} note:* ${q.segment_notes[effSeg]}`);
@@ -364,8 +400,23 @@ export function PrepBuilderPage() {
         for (const l of b.labs) lines.push(`- **Hands-on Lab:** ${l.title} (${strings.enums.level[l.level]})`);
         lines.push('');
       }
-      if (b.regulations.length) {
-        lines.push(`### Applicable Regulations`, b.regulations.map((r) => `${r.region.toUpperCase()} · ${r.aliases?.[0] ?? r.name}`).join(', '), '');
+      if (b.controls.length || b.regulations.length) {
+        lines.push(`### ${strings.prepSheet.frameworksHeading}`);
+        const resLabels = new Map((catalog?.vocab.resolution ?? []).map((r) => [r.key, r.label]));
+        const byFw = new Map<string, typeof b.controls>();
+        for (const c of b.controls) {
+          const list = byFw.get(c.framework_name) ?? [];
+          list.push(c);
+          byFw.set(c.framework_name, list);
+        }
+        for (const [fwName, items] of [...byFw.entries()].sort((x, y) => x[0].localeCompare(y[0]))) {
+          const list = items.map((c) => `${c.key} (${resLabels.get(c.resolution) ?? c.resolution})`).join(', ');
+          lines.push(`- **${fwName}** (${items.length}): ${list}`);
+        }
+        if (b.regulations.length) {
+          lines.push(`- **Applicable Regulations:** ${b.regulations.map((r) => `${r.region.toUpperCase()} · ${r.aliases?.[0] ?? r.name}`).join(', ')}`);
+        }
+        lines.push('');
       }
       if (b.gaps.length || b.nonGaFeatures.length) {
         lines.push('### Honest Boundaries');
@@ -383,9 +434,15 @@ export function PrepBuilderPage() {
   };
 
   const handleCopy = () => {
-    void navigator.clipboard?.writeText(buildMarkdown());
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+    const gen = ++copyGenRef.current;
+    void copyTextToClipboard(buildMarkdown()).then((ok) => {
+      if (!ok || gen !== copyGenRef.current) return;
+      setCopied(true);
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => {
+        if (gen === copyGenRef.current) setCopied(false);
+      }, 1500);
+    });
   };
 
   return (
@@ -410,6 +467,26 @@ export function PrepBuilderPage() {
               <Content>
                 <p>{strings.prepBuilder.subtitle}</p>
               </Content>
+              {(isIncludedOnlyActive ||
+                (filters.stackMode === 'included-only' && extraExcludedNames.length > 0) ||
+                excludedNames.length > 0) && (
+                <div className="spk-meta-line" style={{ marginTop: 'var(--pf-t--global--spacer--xs)' }}>
+                  {isIncludedOnlyActive ? (
+                    <span>
+                      {strings.trackPage.customerStack.label}: {strings.trackPage.customerStack.includedOnly}
+                    </span>
+                  ) : filters.stackMode === 'included-only' && extraExcludedNames.length > 0 ? (
+                    <span>
+                      {strings.trackPage.customerStack.label}: {strings.trackPage.customerStack.includedOnly} (also
+                      excluded: {extraExcludedNames.join(', ')})
+                    </span>
+                  ) : (
+                    <span>
+                      {strings.trackPage.customerStack.label} (excluded): {excludedNames.join(', ')}
+                    </span>
+                  )}
+                </div>
+              )}
             </FlexItem>
             {loadedTracks.length > 0 && (
               <FlexItem className="spk-no-print">
@@ -661,7 +738,15 @@ export function PrepBuilderPage() {
                 <Card isCompact>
                   <CardBody>
                     <ExpandableSection
-                      toggleText={`${strings.trackPage.customerStack.label}${effectiveExcludedProducts.size > 0 ? ` (${effectiveExcludedProducts.size} excluded)` : ''}`}
+                      toggleText={`${strings.trackPage.customerStack.label}${
+                        isIncludedOnlyActive
+                          ? ` (${strings.trackPage.customerStack.includedOnly})`
+                          : filters.stackMode === 'included-only' && filters.excludedProducts.length > 0
+                            ? ` (${strings.trackPage.customerStack.includedOnly}, +${filters.excludedProducts.length} excluded)`
+                            : globalExcludedCount > 0
+                              ? ` (${globalExcludedCount} excluded)`
+                              : ''
+                      }`}
                       isExpanded={showStackFilter}
                       onToggle={(_e, exp) => setShowStackFilter(exp)}
                     >
@@ -671,13 +756,19 @@ export function PrepBuilderPage() {
                             <FlexItem>
                               <Button
                                 size="sm"
-                                variant={effectiveExcludedProducts.size === 0 ? 'primary' : 'secondary'}
+                                variant={
+                                  filters.stackMode === 'all' &&
+                                  effectiveExcludedProducts.size === 0 &&
+                                  filters.excludedProducts.length === 0
+                                    ? 'primary'
+                                    : 'secondary'
+                                }
                                 onClick={setStackAll}
                               >
                                 {strings.trackPage.customerStack.allStack}
                               </Button>
                             </FlexItem>
-                            {stackProducts.some((p) => isAddonTier(p.tier)) && (
+                            {(stackProducts.some((p) => isAddonTier(p.tier)) || filters.stackMode === 'included-only') && (
                               <FlexItem>
                                 <Button
                                   size="sm"
@@ -857,17 +948,30 @@ export function PrepBuilderPage() {
                                 {brief.hasExecOrMgr && brief.outcomes.length > 0 && (
                                   <StackItem>
                                     <DescriptionList isCompact orientation={{ md: 'horizontal' }}>
-                                      {brief.outcomes.slice(0, 4).map((o) => (
+                                      {(expandedOutcomes[t.id] ? brief.outcomes : brief.outcomes.slice(0, 4)).map((o) => (
                                         <DescriptionListGroup key={o.capName}>
                                           <DescriptionListTerm>{o.capName}</DescriptionListTerm>
                                           <DescriptionListDescription>
                                             <strong>{strings.trackPage.outcomes.risk}:</strong> {o.risk} ·{' '}
                                             <strong>{strings.trackPage.outcomes.metric}:</strong> {o.metric} ·{' '}
+                                            <strong>{strings.trackPage.outcomes.effort}:</strong> {o.effort} ·{' '}
                                             <strong>{strings.trackPage.outcomes.money}:</strong> {o.money}
                                           </DescriptionListDescription>
                                         </DescriptionListGroup>
                                       ))}
                                     </DescriptionList>
+                                    {brief.outcomes.length > 4 && (
+                                      <Button
+                                        variant="link"
+                                        isInline
+                                        onClick={() => setExpandedOutcomes((prev) => ({ ...prev, [t.id]: !prev[t.id] }))}
+                                        style={{ marginTop: 'var(--pf-t--global--spacer--xs)' }}
+                                      >
+                                        {expandedOutcomes[t.id]
+                                          ? 'Show fewer outcomes'
+                                          : `Show all ${brief.outcomes.length} outcomes (+${brief.outcomes.length - 4} more)`}
+                                      </Button>
+                                    )}
                                   </StackItem>
                                 )}
                               </Stack>
@@ -1028,7 +1132,7 @@ export function PrepBuilderPage() {
                           <StackItem>
                             <div style={{ fontSize: 'var(--pf-t--global--font--size--sm)' }}>
                               <strong>{strings.prepSheet.frameworksHeading} ({brief.controls.length}):</strong>{' '}
-                              {brief.controls.slice(0, 12).map((c, idx) => (
+                              {(expandedControls[t.id] ? brief.controls : brief.controls.slice(0, 12)).map((c, idx) => (
                                 <span key={c.id}>
                                   {idx > 0 ? ' · ' : ''}
                                   <Link to={buildHref(`/control/${c.framework}/${encodeURIComponent(c.key)}`)}>
@@ -1037,9 +1141,18 @@ export function PrepBuilderPage() {
                                 </span>
                               ))}
                               {brief.controls.length > 12 && (
-                                <span style={{ color: 'var(--pf-t--global--text--color--subtle)' }}>
-                                  {' '}· +{brief.controls.length - 12} more
-                                </span>
+                                <>
+                                  {' · '}
+                                  <Button
+                                    variant="link"
+                                    isInline
+                                    onClick={() => setExpandedControls((prev) => ({ ...prev, [t.id]: !prev[t.id] }))}
+                                  >
+                                    {expandedControls[t.id]
+                                      ? 'Show fewer controls'
+                                      : `Show all ${brief.controls.length} controls (+${brief.controls.length - 12} more)`}
+                                  </Button>
+                                </>
                               )}
                             </div>
                           </StackItem>

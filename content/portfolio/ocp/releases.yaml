@@ -173,7 +173,7 @@ releases:
     headline: "24-month EUS baseline with native Sigstore ClusterImagePolicy GA, Linux User Namespaces GA, and Fleet Management superseding Selectable Cluster Inventory."
     summary: >
       OpenShift 4.20 is an even-numbered Extended Update Support (EUS) release (24-month lifecycle;
-      milestones below cross-referenced from OpenShift 4.21–5.0 release notes) delivering native
+      milestones cross-referenced from OpenShift 4.21–5.0 release notes) delivering native
       ClusterImagePolicy / ImagePolicy Sigstore support GA, Linux container User Namespaces GA, IBM
       Power/Z HCP node pools on x86_64/s390x control planes, and Fleet Management.
     highlights:

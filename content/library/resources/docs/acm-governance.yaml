@@ -5,6 +5,8 @@ read_this_if: Reference documentation for Red Hat Advanced Cluster Management (R
 tracks:
   - multi-cluster-governance
   - compliance-and-audit
+products:
+  - acm
 topics:
   - dora-nis2-cra-readiness
   - ransomware-and-cyber-resilience

@@ -6,7 +6,7 @@ definition: A step-by-step security checklist for proving software was built cle
   tampered with along the way.
 analogy: >-
   Like a food-safety certification grade for a commercial kitchen—Level 1 logs the recipe, while Level 3
-  proves the factory line was sealed and tamper-proof from raw ingredients to final package.
+  uses an isolated, hardened build line that generates tamper-evident, non-falsifiable build provenance.
 category: compliance
 see_also:
   - sbom

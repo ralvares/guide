@@ -9,10 +9,11 @@ hubs:
   - hub: network-segmentation
     coverage: partial
     coverage_note: >-
-      Covered: opt-in per-namespace L3/L4 CIDR and DNS-name outbound destination restrictions (EgressFirewall,
-      AdminNetworkPolicy egress — not L7/URL filtering) and deterministic tenant source IPs (EgressIP) for
-      perimeter firewall integration. Still needed: east-west pod/namespace default-deny policies, L2/L3 tenant
-      isolation, and external perimeter firewall/SWG L7/URL inspection.
+      Covered: opt-in per-namespace L3/L4 CIDR and DNS-name outbound destination restrictions
+      (EgressFirewall), cluster-scoped L3/L4 IP/CIDR/node/namespace egress rules (AdminNetworkPolicy
+      egress — no FQDN/DNS-name matching; neither provides L7/URL filtering), and deterministic tenant
+      source IPs (EgressIP) for perimeter firewall integration. Still needed: east-west pod/namespace
+      default-deny policies, L2/L3 tenant isolation, and external perimeter firewall/SWG L7/URL inspection.
 outcomes:
   risk: Blocks data exfiltration and command-and-control callbacks to unauthorized external hosts.
   metric: Percentage of namespaces with enforced egress policies and mapped static outbound IPs.
@@ -37,9 +38,10 @@ solution_layers:
     Assign dedicated EgressIP pools per security zone or regulated namespace so downstream perimeter firewalls
     can identify and filter cluster outbound traffic deterministically.
   platform: >-
-    OpenShift enforces opt-in day-2 L3/L4 CIDR and DNS-name outbound controls (EgressFirewall,
-    AdminNetworkPolicy egress — not L7/URL filtering) and deterministic EgressIP assignments through
-    OVN-Kubernetes.
+    OpenShift enforces opt-in day-2 outbound controls via per-namespace EgressFirewall (L3/L4 CIDR and
+    DNS-name rules), cluster-scoped AdminNetworkPolicy egress (L3/L4 IP/CIDR/node/namespace peers — no
+    FQDN/DNS-name matching; neither provides L7/URL filtering), and deterministic EgressIP assignments
+    through OVN-Kubernetes.
   partners: >-
     Enterprise perimeter firewalls and secure web gateways enforce north-south inspection and DNS filtering
     beyond the cluster egress boundary.

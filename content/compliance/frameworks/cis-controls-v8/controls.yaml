@@ -340,7 +340,7 @@
   hub: vulnerability-management
   relation: intersects
   resolution: process
-  resolution_note: "Enterprise internal authenticated vulnerability scanning across VMs, workstations, databases, and network devices requires dedicated scanners (such as Tenable or Qualys); optional Red Hat Advanced Cluster Security (RHACS) scans container images and Red Hat Enterprise Linux CoreOS (RHCOS) nodes, and optional Quay scans registry container images only."
+  resolution_note: "Enterprise internal authenticated vulnerability scanning across external/non-OpenShift VMs, workstations, databases, and network devices requires dedicated scanners (such as Tenable or Qualys); optional Red Hat Advanced Cluster Security (RHACS) scans container images, Red Hat Enterprise Linux CoreOS (RHCOS) nodes, and OpenShift Virtualization VMs (via an in-guest VM agent), and optional Quay scans registry container images only."
 - key: "7.6"
   title: Run scheduled vulnerability scans against internet-facing external perimeters
   hub: vulnerability-management
@@ -770,15 +770,15 @@
 - key: "16.4"
   title: Maintain SBOMs and inventories of third-party software dependencies
   hub: supply-chain-integrity
-  relation: subset
+  relation: intersects
   resolution: via-product
-  resolution_note: "Included opt-in OpenShift Pipelines can run customer-configured SBOM-generation tasks (such as Syft), optional Red Hat Advanced Developer Suite - Software Supply Chain (RHADS-SSC) generates build-time SBOMs, optional Conforma verifies build attestations and release policies, optional Red Hat Trusted Profile Analyzer (RHTPA) stores and tracks SBOMs, and optional Red Hat Advanced Cluster Security (RHACS) 5.0 adds Technology Preview SPDX 2.3 SBOM scanning via Scanner V4 APIs; SBOM inventories for non-containerized enterprise apps and commercial software remain customer-owned."
+  resolution_note: "Included opt-in OpenShift Pipelines can run customer-configured SBOM-generation tasks (such as Syft), optional Red Hat Advanced Developer Suite - Software Supply Chain (RHADS-SSC) generates build-time SBOMs, optional Conforma verifies build attestations and release policies, optional Red Hat Trusted Profile Analyzer (RHTPA) stores and tracks SBOMs, and optional Red Hat Advanced Cluster Security (RHACS) adds SPDX 2.3 SBOM scanning via Scanner V4 APIs (check Portfolio for verified maturity); SBOM inventories for non-containerized enterprise apps and commercial software remain customer-owned."
 - key: "16.5"
   title: Source maintained, verified third-party packages and base images
   hub: supply-chain-integrity
-  relation: subset
+  relation: intersects
   resolution: via-product
-  resolution_note: "Free Red Hat Universal Base Image (UBI) and optional Hardened Images, Quay, Trusted Libraries 1.0 (GA for Python 3.12.x), and Lightwell cover container base images and curated packages only; sourcing governance for non-container software and vendor binaries remains customer-owned."
+  resolution_note: "Free Red Hat Universal Base Image (UBI) and optional Hardened Images, Quay, Red Hat Trusted Libraries, and Lightwell cover container base images and curated packages only; sourcing governance for non-container software and vendor binaries remains customer-owned."
 - key: "16.6"
   title: Apply a standardized severity scoring model for application flaws
   hub: vulnerability-management
@@ -788,7 +788,7 @@
 - key: "16.7"
   title: Deploy application infrastructure from standardized hardened templates
   hub: configuration-hardening
-  relation: subset
+  relation: intersects
   resolution: via-product
   resolution_note: "Included opt-in OpenShift GitOps and optional Red Hat Advanced Cluster Management (RHACM) and Red Hat Developer Hub (RHDH) software templates standardize Kubernetes and OpenShift deployments only; hardened IaC templates for non-OpenShift cloud accounts, VMs, and networks remain customer-owned."
 - key: "16.8"
@@ -814,7 +814,7 @@
   hub: supply-chain-integrity
   relation: intersects
   resolution: process
-  resolution_note: "Application-developer reuse of vetted custom code modules is an engineering SDLC process complemented by optional Red Hat Trusted Libraries 1.0 (GA for Python 3.12.x) and Conforma."
+  resolution_note: "Application-developer reuse of vetted custom code modules is an engineering SDLC process complemented by optional Red Hat Trusted Libraries and Conforma."
 - key: "16.12"
   title: Run automated static and dynamic code security checks in CI/CD
   hub: supply-chain-integrity

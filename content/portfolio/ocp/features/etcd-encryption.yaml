@@ -3,8 +3,8 @@ name: etcd encryption at rest (built-in & external KMS)
 summary: >-
   Opt-in cluster configuration (disabled by default) that encrypts values of Kubernetes Secrets, ConfigMaps,
   Routes, and OAuth tokens at rest in etcd using AES-GCM or AES-CBC (keys rotate automatically every 7 days
-  with up to 10 historical keys preserved), with optional external KMS v2 integration (check verified scope
-  and maturity below).
+  with up to 10 historical keys preserved), with optional external KMS v2 integration (see verified scope
+  and maturity details).
 stages:
   - platform
 maturity: ga

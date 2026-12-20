@@ -49,7 +49,8 @@ story:
     responders cannot reconstruct what happened.
   after: >-
     Built-in OpenShift hardening (immutable Red Hat Enterprise Linux CoreOS (RHCOS), non-root Security Context
-    Constraints (SCCs), and API audit logs) plus included OpenShift Logging and Network Observability stream
+    Constraints (SCCs), and API audit logs) plus opt-in included OpenShift Logging (via ClusterLogForwarder) and
+    Network Observability (via FlowCollector exporters, once installed and configured) stream
     cluster audit and network telemetry off-cluster to your SIEM at no extra license — while optional Red Hat
     Advanced Cluster Security (RHACS) adds container process baselines, runtime containment, and MITRE ATT&CK-mapped
     alerts into your existing SIEM.
@@ -90,15 +91,16 @@ objections:
     reply: Host Endpoint Detection and Response (EDR) tools rarely understand Kubernetes namespaces, pod labels, image
       digests, or user Role-Based Access Control (RBAC) context. Built-in OpenShift already reduces
       post-exploit risk with immutable Red Hat Enterprise Linux CoreOS (RHCOS), non-root Security Context Constraints (SCCs), and API audit logs
-      plus included OpenShift Logging and kernel-level Network Observability flows — and
+      plus opt-in included OpenShift Logging and kernel-level Network Observability flows (once installed and configured) — and
       optional Red Hat Advanced Cluster Security (RHACS) adds Kubernetes-native container process baselines mapped to
       MITRE ATT&CK attack techniques.
   - they_say: Our SOC does not want yet another console to stare at.
     audiences:
       - security-engineer
       - it-director
-    reply: They do not have to — included OpenShift Logging and Network
-      Observability stream audit and flow logs natively, and optional Red Hat Advanced Cluster Security (RHACS)
+    reply: They do not have to — once installed and configured (ClusterLogForwarder and FlowCollector exporters),
+      opt-in included OpenShift Logging and Network Observability stream audit and flow logs off-cluster to your
+      SIEM, and optional Red Hat Advanced Cluster Security (RHACS)
       streams structured runtime alerts directly into Splunk or any webhook/syslog SIEM (including Microsoft
       Sentinel and QRadar).
   - they_say: Auto-killing pods on runtime alerts could cause a production outage
@@ -114,8 +116,9 @@ objections:
     audiences:
       - ciso
       - risk-compliance
-    reply: No — built-in OpenShift telemetry (API audit logs, included OpenShift
-      Logging, and Network Observability) and optional Red Hat Advanced Cluster Security (RHACS) runtime detection
+    reply: No — built-in OpenShift API audit logs, opt-in included OpenShift
+      Logging (via ClusterLogForwarder) and Network Observability (via FlowCollector
+      exporters, once installed and configured), and optional Red Hat Advanced Cluster Security (RHACS) runtime detection
       are high-signal Kubernetes feeds for your SIEM and SOC; long-term
       cross-enterprise log retention and 24/7 human incident response remain
       with your SOC/SIEM.

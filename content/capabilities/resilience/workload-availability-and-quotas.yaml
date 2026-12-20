@@ -2,9 +2,10 @@
 name: 'Availability protection: VPA right-sizing, ResourceQuotas & LimitRanges'
 concept: >-
   Security is not only about blocking hackers — Availability is one-third of the
-  CIA triad. Capping namespace resources with Quotas/LimitRanges and
-  right-sizing pods with Vertical Pod Autoscaler (VPA) stops runaway workloads
-  or denial-of-service spikes from knocking neighboring apps offline.
+  CIA triad. Capping namespace CPU/memory resources with opt-in Quotas/LimitRanges and
+  right-sizing pods with the opt-in Vertical Pod Autoscaler (VPA) Operator helps prevent
+  runaway workloads or CPU/memory spikes from starving neighboring apps (disk I/O, network
+  bandwidth, and API-server floods require separate controls).
 delivery_mode: platform
 solution_layers:
   process: >-
@@ -15,9 +16,9 @@ solution_layers:
     every tenant project so no single workload can exhaust node memory or starve
     critical services.
   platform: >-
-    OpenShift enforces ResourceQuotas and LimitRanges natively and includes the
-    Vertical Pod Autoscaler (VPA) Operator to continuously right-size pod CPU
-    and memory requests.
+    OpenShift enforces opt-in ResourceQuotas and LimitRanges natively once configured per namespace or project
+    template, and provides the opt-in included Vertical Pod Autoscaler (VPA) Operator (start in recommendation
+    Off mode) to help right-size pod CPU and memory requests.
 features:
   - ocp/vpa-and-resource-quotas
 hubs:
@@ -32,10 +33,10 @@ hubs:
       needed: non-root SCCs, read-only root filesystems, TLS profiles, and host
       OS compliance checks."
 outcomes:
-  risk: Prevents resource-exhaustion denial of service and noisy-neighbor outages
-    on shared multi-tenant clusters.
+  risk: Helps prevent CPU and memory resource-exhaustion denial of service and noisy-neighbor outages
+    on shared multi-tenant clusters (disk I/O, network bandwidth, and API-server floods require separate controls).
   metric: >-
-    100% of tenant namespaces protected by built-in CPU/memory quotas and pod
+    Share of tenant namespaces protected by built-in CPU/memory quotas and pod
     resource limits with automated right-sizing recommendations.
   effort: Automated via project templates and the included Vertical Pod Autoscaler Operator in minutes.
   money: Included with OpenShift and lowers wasted cloud/compute spend by

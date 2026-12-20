@@ -2,8 +2,10 @@
 text: Can I explore our security posture in plain language?
 answer: >-
   Optional Red Hat OpenShift Lightspeed 2.0 (GA for the interactive OpenShift console assistant) paired with
-  optional Red Hat Advanced Cluster Security (RHACS) AI security workflows is currently **Technology Preview** and self-managed only (not supported
-  on RHACS Cloud Service — evaluate today; do not commit for production SLAs until GA). It lets teams ask
+  optional Red Hat Advanced Cluster Security (RHACS) AI security workflows (the RHACS MCP server and RHACS
+  portal Lightspeed risk enrichment) is currently **Technology Preview** (evaluate today; do not commit for
+  production SLAs until GA), and RHACS portal Lightspeed risk enrichment is self-managed only on the same
+  cluster as Central (not supported on RHACS Cloud Service). It lets teams ask
   plain-language security and fleet CVE questions as a triage helper alongside deterministic OpenShift and RHACS dashboards.
   Lightspeed runs against your own bring-your-own LLM endpoint (`OLSConfig`, including self-hosted vLLM on
   OpenShift AI for data residency), supports explicit transcript and feedback opt-out (`spec.ols.userDataCollection`),

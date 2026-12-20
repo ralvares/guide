@@ -33,12 +33,16 @@ function main() {
     const walkthroughs = [];
 
     // Questions × Audiences
-    for (const [qid, q] of Object.entries(graph.questions)) {
+    for (const qid of Object.keys(graph.questions)) {
       const [trackId] = qid.split('/');
       const trackData = JSON.parse(fs.readFileSync(path.join(tmpData, 'tracks', `${trackId}.json`), 'utf8'));
       const fullQ = trackData.questions.find((item) => item.id === qid);
       if (!fullQ) continue;
       const sources = [...new Set(fullQ.features.map((f) => f.docs_url).filter(Boolean))];
+      const nonGaNotes = fullQ.features
+        .filter((f) => f.maturity && f.maturity !== 'ga')
+        .map((f) => `${f.product_name} — ${f.name} (${f.maturity}${f.support ? `: ${f.support}` : ''})`);
+      const maturitySuffix = nonGaNotes.length > 0 ? `\n\nMaturity & support notes: ${nonGaNotes.join(' ')}` : '';
 
       for (const [audId, aud] of Object.entries(graph.audiences)) {
         let framedAnswer = fullQ.answer;
@@ -55,9 +59,13 @@ function main() {
           id: `${qid}::${audId}`,
           question: fullQ.text,
           variants: fullQ.variants ?? [],
-          answer: framedAnswer,
+          answer: `${framedAnswer}${maturitySuffix}`,
           audience: audId,
           segments: fullQ.segments ?? [],
+          ...(fullQ.segment_notes && Object.keys(fullQ.segment_notes).length > 0
+            ? { segment_notes: fullQ.segment_notes }
+            : {}),
+          ...(nonGaNotes.length > 0 ? { non_ga_notes: nonGaNotes } : {}),
           difficulty: fullQ.difficulty ?? 'basic',
           track: fullQ.track,
           capabilities: fullQ.capabilities,
@@ -77,33 +85,48 @@ function main() {
         }
       }
 
-      chunks.push({
-        id: `question:${qid}`,
-        type: 'question',
-        title: fullQ.text,
-        text: fullQ.answer,
-        route: `/track/${fullQ.track}?q=${fullQ.slug}`,
-        sources,
-        status: fullQ.status,
-        provenance: { file: fullQ.file, commit, owner: fullQ.owner },
-      });
+      if (fullQ.status === 'reviewed') {
+        chunks.push({
+          id: `question:${qid}`,
+          type: 'question',
+          title: fullQ.text,
+          text: `${fullQ.answer}${maturitySuffix}`,
+          route: `/track/${fullQ.track}?q=${fullQ.slug}`,
+          ...(fullQ.segment_notes && Object.keys(fullQ.segment_notes).length > 0
+            ? { segment_notes: fullQ.segment_notes }
+            : {}),
+          ...(nonGaNotes.length > 0 ? { non_ga_notes: nonGaNotes } : {}),
+          sources,
+          status: fullQ.status,
+          provenance: { file: fullQ.file, commit, owner: fullQ.owner },
+        });
+      }
     }
 
-    // Capabilities & Demos
+    // Capabilities & Demos (only status: reviewed enter training exports)
     for (const [cid, cap] of Object.entries(graph.capabilities)) {
+      if (cap.status !== 'reviewed') continue;
+      const capFeats = (cap.features ?? []).map((fid) => graph.features[fid]).filter(Boolean);
+      const capSources = [...new Set(capFeats.map((f) => f.docs_url).filter(Boolean))];
+      const capNonGa = capFeats
+        .filter((f) => f.maturity && f.maturity !== 'ga')
+        .map((f) => `${f.product_name ?? f.product} — ${f.name} (${f.maturity}${f.support ? `: ${f.support}` : ''})`);
+      const capMaturitySuffix = capNonGa.length > 0 ? `\n\nMaturity & support notes: ${capNonGa.join(' ')}` : '';
       chunks.push({
         id: `capability:${cid}`,
         type: 'capability',
         title: cap.name,
-        text: cap.concept,
+        text: `${cap.concept}${capMaturitySuffix}`,
         route: `/capability/${cid}`,
-        sources: [],
+        ...(capNonGa.length > 0 ? { non_ga_notes: capNonGa } : {}),
+        sources: capSources,
         status: cap.status,
         provenance: { file: cap.file, commit, owner: cap.owner },
       });
     }
 
     for (const [did, demo] of Object.entries(graph.demos)) {
+      if (demo.status !== 'reviewed') continue;
       walkthroughs.push({
         id: did,
         title: demo.title,

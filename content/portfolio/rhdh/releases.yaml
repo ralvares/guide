@@ -32,8 +32,8 @@ releases:
         what_changed: >
           Rebases RHDH 2.1 container images on RHEL 10 with Backstage 1.54.9, renames Developer
           Lightspeed to Red Hat Developer Hub intelligent assistant with feature-based permissions,
-          and keeps Scorecard plugins in Technology Preview (with ARM64, DevHubPluginCatalog, and
-          MCP Registry entity provider in Developer Preview).
+          and moves the Scorecard plugin from Developer Preview to Technology Preview (with ARM64,
+          DevHubPluginCatalog, and MCP Registry entity provider in Developer Preview).
         why_it_matters: >
           Provides an enterprise-supported portal foundation with granular permissions over
           AI-assisted developer workflows.

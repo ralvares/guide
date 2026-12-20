@@ -16,10 +16,12 @@ import {
   StackItem,
   Title,
 } from '@patternfly/react-core';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { MarkdownText } from '../components/MarkdownText';
 import { MaturityLabel } from '../components/MaturityLabel';
+import { copyTextToClipboard } from '../lib/clipboard';
+import { PageErrorState } from '../components/PageErrorState';
 import { useApp } from '../lib/context';
 import { loadTrackPage } from '../lib/data';
 import {
@@ -30,9 +32,11 @@ import {
   filterRegulations,
   formatVersionLabel,
   isAddonTier,
+  isCapabilityAllowedForStack,
   isDemoAllowedForStack,
   isEffectiveSegment,
   isLabAllowedForStack,
+  isResourceAllowedForStack,
   type StackProductMeta,
 } from '../lib/resolution';
 import { strings } from '../strings';
@@ -40,16 +44,28 @@ import type { BuiltTrackPage } from '../types/generated';
 
 export function PrepSheetPage() {
   const { trackId = '' } = useParams();
-  const { meta, catalog, filters, setStackAll, buildHref } = useApp();
+  const { meta, catalog, portfolio, filters, setStackAll, buildHref } = useApp();
   const [track, setTrack] = useState<BuiltTrackPage | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+  const copyGenRef = useRef(0);
+  const [showAllDemos, setShowAllDemos] = useState(false);
+  const [expandedFrameworks, setExpandedFrameworks] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     let active = true;
     setLoading(true);
     setError(null);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
+    copyGenRef.current += 1;
+    setCopied(false);
+    setShowAllDemos(false);
+    setExpandedFrameworks({});
     loadTrackPage(trackId)
       .then((d) => {
         if (active) {
@@ -65,6 +81,11 @@ export function PrepSheetPage() {
       });
     return () => {
       active = false;
+      copyGenRef.current += 1;
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+        copyTimerRef.current = null;
+      }
     };
   }, [trackId]);
 
@@ -89,7 +110,7 @@ export function PrepSheetPage() {
     [catalog],
   );
 
-  if (loading) {
+  if (loading || (!error && track?.id !== trackId)) {
     return (
       <PageSection>
         <Spinner aria-label={strings.loading} />
@@ -97,13 +118,7 @@ export function PrepSheetPage() {
     );
   }
   if (error || !track || !catalog) {
-    return (
-      <PageSection>
-        <Alert component="div" isInline variant="danger" title={strings.errorTitle}>
-          {error ?? strings.notFound}
-        </Alert>
-      </PageSection>
-    );
+    return <PageErrorState message={error} />;
   }
 
   const effSeg = isEffectiveSegment(filters.segment) ? filters.segment : '';
@@ -141,13 +156,15 @@ export function PrepSheetPage() {
     filters.excludedProducts,
   );
   const isIncludedOnlyActive =
-    (filters.stackMode === 'included-only' &&
-      trackProducts.filter((p) => !isAddonTier(p.tier)).every((p) => !excludedProducts.has(p.id))) ||
-    (excludedProducts.size > 0 &&
-      trackProducts.some((p) => isAddonTier(p.tier)) &&
-      trackProducts.filter((p) => isAddonTier(p.tier)).every((p) => excludedProducts.has(p.id)) &&
-      trackProducts.filter((p) => !isAddonTier(p.tier)).every((p) => !excludedProducts.has(p.id)));
-  const excludedProductNames = trackProducts.filter((p) => excludedProducts.has(p.id)).map((p) => p.name);
+    filters.stackMode === 'included-only' && filters.excludedProducts.length === 0;
+  const portfolioNameById = new Map((portfolio?.products ?? []).map((p) => [p.id, p.name]));
+  const extraExcludedNames = filters.excludedProducts.map(
+    (id) => trackProductsMap.get(id)?.name ?? portfolioNameById.get(id) ?? id,
+  );
+  const excludedProductNames =
+    extraExcludedNames.length > 0
+      ? extraExcludedNames
+      : trackProducts.filter((p) => excludedProducts.has(p.id)).map((p) => p.name);
 
   const questions = segQuestions.filter(
     (q) => q.features.length === 0 || q.features.some((f) => !excludedProducts.has(f.product)),
@@ -162,7 +179,7 @@ export function PrepSheetPage() {
   ].filter((d): d is string => Boolean(d));
   const oldestReviewed = reviewedDates.sort()[0];
 
-  // Audience framing across all questions (never duplicate q.answer verbatim)
+  // Audience framing across all questions (never duplicate q.answer or shared executive outcomes verbatim)
   const audienceBlocks = filters.audiences
     .map((aid) => {
       const aud = audienceMap.get(aid);
@@ -170,24 +187,29 @@ export function PrepSheetPage() {
       const overrides = questions
         .filter((q) => Boolean(q.audiences?.[aid]))
         .map((q) => ({ questionId: q.id, questionText: q.text, text: q.audiences![aid] }));
-      const outcomeMap = new Map<
-        string,
-        { capabilityName: string; risk: string; metric: string; effort: string; money: string }
-      >();
-      if (aud.group === 'executive' || aud.group === 'manager') {
-        for (const q of questions) {
-          for (const cd of q.capability_details ?? []) {
-            if (cd.outcomes && !outcomeMap.has(cd.id)) {
-              outcomeMap.set(cd.id, { capabilityName: cd.name, ...cd.outcomes });
-            }
-          }
-        }
-      }
-      const outcomes = [...outcomeMap.values()];
-      if (overrides.length === 0 && outcomes.length === 0) return null;
-      return { audience: aud, overrides, outcomes };
+      if (overrides.length === 0) return null;
+      return { audience: aud, overrides };
     })
     .filter((b): b is NonNullable<typeof b> => b !== null);
+  const hasExecOrManager = filters.audiences.some((aid) => {
+    const g = audienceMap.get(aid)?.group;
+    return g === 'executive' || g === 'manager';
+  });
+  const sharedExecOutcomeMap = new Map<
+    string,
+    { capabilityName: string; risk: string; metric: string; effort: string; money: string }
+  >();
+  if (hasExecOrManager) {
+    for (const q of questions) {
+      for (const cd of q.capability_details ?? []) {
+        if (!isCapabilityAllowedForStack(cd.id, capProductsMap, excludedProducts)) continue;
+        if (cd.outcomes && !sharedExecOutcomeMap.has(cd.id)) {
+          sharedExecOutcomeMap.set(cd.id, { capabilityName: cd.name, ...cd.outcomes });
+        }
+      }
+    }
+  }
+  const sharedExecOutcomes = [...sharedExecOutcomeMap.values()];
   const trackSegmentNote = effSeg ? track.segment_notes?.[effSeg] : undefined;
 
   // What to show: de-duplicated demos ordered by earliest stage, max 3
@@ -199,9 +221,9 @@ export function PrepSheetPage() {
       }
     }
   }
-  const whatToShow = [...demoMap.values()]
-    .sort((a, b) => (stageOrder.get(a.earliest_stage ?? '') ?? 99) - (stageOrder.get(b.earliest_stage ?? '') ?? 99))
-    .slice(0, 3);
+  const allDemos = [...demoMap.values()]
+    .sort((a, b) => (stageOrder.get(a.earliest_stage ?? '') ?? 99) - (stageOrder.get(b.earliest_stage ?? '') ?? 99));
+  const whatToShow = showAllDemos ? allDemos : allDemos.slice(0, 3);
 
   // Controls de-duplicated and grouped by framework
   const controlMap = new Map<string, BuiltTrackPage['questions'][number]['controls'][number]>();
@@ -238,9 +260,21 @@ export function PrepSheetPage() {
   }
   const nonGaFeatures = [...nonGaMap.values()];
 
-  // Labs: ONLY curated track labs allowed for active customer stack
+  // Labs & resources: ONLY curated track items allowed for active customer stack
   const labs = filterLabsForAudiences(track.labs, filters.audiences).filter((l) =>
     isLabAllowedForStack(l, labProductsMap, excludedProducts, trackProducts),
+  );
+  const addonProductIds = trackProducts.filter((p) => isAddonTier(p.tier)).map((p) => p.id);
+  const allAddonsExcluded =
+    addonProductIds.length > 0 && addonProductIds.every((id) => excludedProducts.has(id));
+  const resources = track.resources.filter((r) =>
+    isResourceAllowedForStack(
+      r,
+      excludedProducts,
+      trackProducts,
+      filters.stackMode === 'included-only' || allAddonsExcluded ? 'included-only' : 'all',
+      filters.excludedProducts,
+    ),
   );
 
   const builtDate = meta?.built.slice(0, 10) ?? '';
@@ -253,9 +287,13 @@ export function PrepSheetPage() {
       ...(oldestReviewed ? [`- ${strings.prepSheet.oldestReview}: ${oldestReviewed}`] : []),
       ...(isIncludedOnlyActive
         ? [`- ${strings.trackPage.customerStack.label}: ${strings.trackPage.customerStack.includedOnly}`]
-        : excludedProductNames.length > 0
-          ? [`- ${strings.trackPage.customerStack.label} (excluded): ${excludedProductNames.join(', ')}`]
-          : []),
+        : filters.stackMode === 'included-only' && extraExcludedNames.length > 0
+          ? [
+              `- ${strings.trackPage.customerStack.label}: ${strings.trackPage.customerStack.includedOnly} (also excluded: ${extraExcludedNames.join(', ')})`,
+            ]
+          : excludedProductNames.length > 0
+            ? [`- ${strings.trackPage.customerStack.label} (excluded): ${excludedProductNames.join(', ')}`]
+            : []),
       '',
     ];
     if (trackSegmentNote) {
@@ -282,22 +320,26 @@ export function PrepSheetPage() {
         lines.push(q.answer, '');
       }
     }
-    if (audienceBlocks.length > 0) {
+    if (audienceBlocks.length > 0 || sharedExecOutcomes.length > 0) {
       lines.push(`## ${strings.prepSheet.audienceFramingHeading}`);
       for (const blk of audienceBlocks) {
         lines.push(`### ${blk.audience.name}`);
         for (const ov of blk.overrides) {
           lines.push(`- **${ov.questionText}** — ${ov.text}`);
         }
-        for (const o of blk.outcomes) {
+        lines.push('');
+      }
+      if (sharedExecOutcomes.length > 0) {
+        lines.push(`### ${strings.prepSheet.executiveOutcomesHeading}`);
+        for (const o of sharedExecOutcomes) {
           lines.push(`- **${o.capabilityName}**: ${o.risk} | ${o.metric} | ${o.effort} | ${o.money}`);
         }
         lines.push('');
       }
     }
-    if (whatToShow.length > 0) {
+    if (allDemos.length > 0) {
       lines.push(`## ${strings.prepSheet.whatToShowHeading}`);
-      for (const d of whatToShow) {
+      for (const d of allDemos) {
         const st = d.earliest_stage ? `[${stageLabels.get(d.earliest_stage) ?? d.earliest_stage}] ` : '';
         lines.push(`- ${st}**${d.title}**${d.minutes ? ` (${d.minutes} min)` : ''}: ${d.proof}`);
       }
@@ -306,12 +348,10 @@ export function PrepSheetPage() {
     if (controls.length > 0 || regulations.length > 0) {
       lines.push(`## ${strings.prepSheet.frameworksHeading}`);
       for (const grp of frameworkGroups) {
-        const sample = grp.items
-          .slice(0, 12)
+        const list = grp.items
           .map((c) => `${c.key} (${resLabels.get(c.resolution) ?? c.resolution})`)
           .join(', ');
-        const more = grp.items.length > 12 ? ` + ${grp.items.length - 12} more` : '';
-        lines.push(`- **${grp.name}**: ${sample}${more}`);
+        lines.push(`- **${grp.name}** (${grp.items.length}): ${list}`);
       }
       for (const r of regulations) {
         lines.push(`- **${r.name}** (${resLabels.get(r.resolution) ?? r.resolution})`);
@@ -329,19 +369,25 @@ export function PrepSheetPage() {
       }
       lines.push('');
     }
-    if (labs.length > 0 || track.resources.length > 0) {
+    if (labs.length > 0 || resources.length > 0) {
       lines.push(`## ${strings.prepSheet.beforeTheMeetingHeading}`);
       for (const l of labs) lines.push(`- Lab: ${l.title} (${l.url})`);
-      for (const r of track.resources) lines.push(`- Resource: ${r.title} (${r.url})`);
+      for (const r of resources) lines.push(`- Resource: ${r.title} (${r.url})`);
       lines.push('');
     }
     return lines.join('\n');
   };
 
   const handleCopyMarkdown = () => {
-    void navigator.clipboard?.writeText(buildMarkdown());
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+    const gen = ++copyGenRef.current;
+    void copyTextToClipboard(buildMarkdown()).then((ok) => {
+      if (!ok || gen !== copyGenRef.current) return;
+      setCopied(true);
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => {
+        if (gen === copyGenRef.current) setCopied(false);
+      }, 1500);
+    });
   };
 
   return (
@@ -371,6 +417,11 @@ export function PrepSheetPage() {
                 {isIncludedOnlyActive ? (
                   <span className="spk-meta-dot">
                     {strings.trackPage.customerStack.label}: {strings.trackPage.customerStack.includedOnly}
+                  </span>
+                ) : filters.stackMode === 'included-only' && extraExcludedNames.length > 0 ? (
+                  <span className="spk-meta-dot">
+                    {strings.trackPage.customerStack.label}: {strings.trackPage.customerStack.includedOnly} (also excluded:{' '}
+                    {extraExcludedNames.join(', ')})
                   </span>
                 ) : excludedProductNames.length > 0 ? (
                   <span className="spk-meta-dot">
@@ -492,7 +543,7 @@ export function PrepSheetPage() {
           )}
         </StackItem>
 
-        {audienceBlocks.length > 0 && (
+        {(audienceBlocks.length > 0 || sharedExecOutcomes.length > 0) && (
           <StackItem>
             <Title headingLevel="h2" size="xl">
               {strings.prepSheet.audienceFramingHeading}
@@ -503,29 +554,34 @@ export function PrepSheetPage() {
                   <Card isCompact>
                     <CardTitle>{blk.audience.name}</CardTitle>
                     <CardBody>
-                      {blk.overrides.length > 0 && (
-                        <List>
-                          {blk.overrides.map((ov) => (
-                            <ListItem key={ov.questionId}>
-                              <strong>{ov.questionText}:</strong>{' '}
-                              <MarkdownText text={ov.text} />
-                            </ListItem>
-                          ))}
-                        </List>
-                      )}
-                      {blk.outcomes.length > 0 && (
-                        <List>
-                          {blk.outcomes.map((o) => (
-                            <ListItem key={o.capabilityName}>
-                              <strong>{o.capabilityName}:</strong> {o.risk} {o.metric} {o.effort} {o.money}
-                            </ListItem>
-                          ))}
-                        </List>
-                      )}
+                      <List>
+                        {blk.overrides.map((ov) => (
+                          <ListItem key={ov.questionId}>
+                            <strong>{ov.questionText}:</strong>{' '}
+                            <MarkdownText text={ov.text} />
+                          </ListItem>
+                        ))}
+                      </List>
                     </CardBody>
                   </Card>
                 </StackItem>
               ))}
+              {sharedExecOutcomes.length > 0 && (
+                <StackItem>
+                  <Card isCompact>
+                    <CardTitle>{strings.prepSheet.executiveOutcomesHeading}</CardTitle>
+                    <CardBody>
+                      <List>
+                        {sharedExecOutcomes.map((o) => (
+                          <ListItem key={o.capabilityName}>
+                            <strong>{o.capabilityName}:</strong> {o.risk} {o.metric} {o.effort} {o.money}
+                          </ListItem>
+                        ))}
+                      </List>
+                    </CardBody>
+                  </Card>
+                </StackItem>
+              )}
             </Stack>
           </StackItem>
         )}
@@ -548,6 +604,18 @@ export function PrepSheetPage() {
                 </ListItem>
               ))}
             </List>
+            {allDemos.length > 3 && (
+              <Button
+                variant="link"
+                isInline
+                onClick={() => setShowAllDemos((prev) => !prev)}
+                style={{ marginTop: 'var(--pf-t--global--spacer--xs)' }}
+              >
+                {showAllDemos
+                  ? 'Show top 3 demos'
+                  : `Show all ${allDemos.length} demos (+${allDemos.length - 3} more)`}
+              </Button>
+            )}
           </StackItem>
         )}
 
@@ -570,7 +638,7 @@ export function PrepSheetPage() {
                         </span>
                       </div>
                       <div style={{ marginTop: '4px', fontSize: 'var(--pf-t--global--font--size--sm)' }}>
-                        {grp.items.slice(0, 10).map((c, idx) => (
+                        {(expandedFrameworks[grp.id] ? grp.items : grp.items.slice(0, 10)).map((c, idx) => (
                           <span key={c.id}>
                             {idx > 0 ? ' · ' : ''}
                             <Link to={buildHref(`/control/${c.framework}/${encodeURIComponent(c.key)}`)}>
@@ -582,10 +650,20 @@ export function PrepSheetPage() {
                           </span>
                         ))}
                         {grp.items.length > 10 && (
-                          <span style={{ color: 'var(--pf-t--global--text--color--subtle)' }}>
-                            {' '}· +{grp.items.length - 10} more —{' '}
-                            <Link to={buildHref(`/framework/${grp.id}`)}>{strings.common.openFullAnswer} →</Link>
-                          </span>
+                          <>
+                            {' · '}
+                            <Button
+                              variant="link"
+                              isInline
+                              onClick={() =>
+                                setExpandedFrameworks((prev) => ({ ...prev, [grp.id]: !prev[grp.id] }))
+                              }
+                            >
+                              {expandedFrameworks[grp.id]
+                                ? 'Show fewer controls'
+                                : `Show all ${grp.items.length} controls (+${grp.items.length - 10} more)`}
+                            </Button>
+                          </>
                         )}
                       </div>
                     </div>
@@ -650,7 +728,7 @@ export function PrepSheetPage() {
           </StackItem>
         )}
 
-        {(labs.length > 0 || track.resources.length > 0) && (
+        {(labs.length > 0 || resources.length > 0) && (
           <StackItem>
             <Title headingLevel="h2" size="xl">
               {strings.prepSheet.beforeTheMeetingHeading}
@@ -663,7 +741,7 @@ export function PrepSheetPage() {
                   </Link>
                 </ListItem>
               ))}
-              {track.resources.map((r) => (
+              {resources.map((r) => (
                 <ListItem key={r.id}>
                   <a href={r.url} target="_blank" rel="noopener noreferrer">
                     {r.title}

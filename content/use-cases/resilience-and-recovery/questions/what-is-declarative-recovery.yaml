@@ -4,8 +4,11 @@ answer: >-
   Instead of trying to manually scrub malware out of a compromised server or follow a stale 40-page rebuild wiki,
   declarative recovery stores every cluster setting, security guardrail, resource limit, and application manifest
   as version-controlled files in Git. When a cluster fails or is compromised, you provision a clean cluster and
-  let opt-in included **OpenShift GitOps** — plus optional **Red Hat Advanced Cluster Management (RHACM)** across
-  sites — recreate the exact approved state automatically — treating clusters like replaceable appliances rather than fragile pets.
+  let opt-in included **OpenShift GitOps** (with automated sync enabled per Application) — plus optional **Red Hat
+  Advanced Cluster Management (RHACM)** (with opt-in enforce mode where configured) across sites — reconcile
+  explicitly tracked Kubernetes configurations and manifests from Git (while persistent volumes, databases, and
+  external secrets are restored separately via OADP, backup tooling, and enterprise vaults) — treating clusters like
+  replaceable appliances rather than fragile pets.
 capabilities:
   - declarative-rebuild
 intent: what-is-it

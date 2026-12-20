@@ -15,6 +15,7 @@ scannable_by:
   - ocp4-high
   - ocp4-high-node
   - rhcos4-high
+scannable_note: "Note: these six shipped Compliance Operator Moderate/High profiles currently evaluate NIST SP 800-53 Revision 4 baselines (no native Rev 5 SR/PT rules), so Rev 5 assessments require documenting a Rev 4-to-Rev 5 crosswalk plus supplemental evidence (e.g., TailoredProfile/CustomRule)."
 co_annotation:
   name: NIST-800-53
 license_note: Public domain (U.S. Government / NIST); control keys and short titles follow NIST SP 800-53 Rev 5.
@@ -25,16 +26,22 @@ auditor_guidance:
     gateways, IdP, SIEM, databases, custom apps, and OpenShift. OpenShift is a system component inside
     that boundary, not an accredited boundary itself, and most controls contain customer or agency
     Organization-Defined Parameters (ODPs). This kit catalogues 180 cloud/platform-relevant controls
-    verified directly against the official NIST SP 800-53 Rev 5 publication (FedRAMP or agency baseline counts
-    and ODPs are external overlays defined by the authorizing body).
+    verified directly against the official NIST SP 800-53 Rev 5 publication (FedRAMP or agency baseline counts,
+    ODPs, and any subsequent NIST SP 800-53 minor release updates are external overlays defined by NIST and the
+    authorizing body). Note that the six shipped OpenShift
+    Compliance Operator Moderate/High profiles (ocp4-moderate, ocp4-moderate-node, rhcos4-moderate, ocp4-high,
+    ocp4-high-node, rhcos4-high) currently evaluate NIST SP 800-53 Revision 4 baselines (no native Rev 5 SR
+    Supply Chain or PT rules), so Rev 5 assessments require documenting the Rev 4-to-Rev 5 control crosswalk
+    and supplementing delta controls via TailoredProfile/CustomRule and external evidence.
   what_auditors_ask:
-    - Show me your System Security Plan (SSP) authorization boundary diagram, inherited vs customer-implemented control matrix, and exact Organization-Defined Parameters for your target baseline.
+    - Show me your System Security Plan (SSP) authorization boundary diagram, inherited vs customer-implemented control matrix, Rev 4-to-Rev 5 crosswalk for Compliance Operator scan profiles, and exact Organization-Defined Parameters for your target baseline.
     - Show me periodic authenticated vulnerability scans across OS, databases, web apps, and containers (RA-5), plus your flaw-remediation tracking proving organization-defined remediation timelines (SI-2).
     - Show me proof that audit logs are protected in an external WORM SIEM with separation of duties from cluster-admins (AU-9/AU-9(1)), FIPS 140-3 was enabled at install time (SC-13), and MFA is enforced via your IdP (IA-2(1)/IA-2(2)).
   dont_say_this:
     - Do not claim self-managed OpenShift gives a customer an authorization to operate (ATO) or inherits cloud authorization boundaries automatically.
     - Do not claim local OpenShift node logs satisfy AU-9, or that Red Hat Advanced Cluster Security (RHACS) and Quay replace authenticated OS, database, and web-application scanning under RA-5.
     - Do not claim FIPS mode can be toggled on after cluster installation, or that OpenShift FIPS mode validates third-party statically linked non-FIPS binaries inside customer container images.
+    - Do not claim shipped Compliance Operator ocp4-moderate/high or rhcos4-moderate/high profiles natively scan NIST SP 800-53 Rev 5 (they currently track Revision 4 and omit Rev 5-only SR/PT rules without a documented crosswalk and supplemental evidence).
   evidence_artifacts:
     - Signed System Security Plan (SSP), Authorization Boundary diagram, Customer Responsibility Matrix (CRM), and Plan of Action and Milestones (POA&M, CA-5).
     - Timestamped Compliance Operator ocp4-moderate/high and rhcos4-moderate/high ARF/XCCDF results, install-time FIPS verification output (update-crypto-policies --show and /proc/sys/crypto/fips_enabled), and immutable MachineConfig/GitOps baselines (CM-2/CM-6).

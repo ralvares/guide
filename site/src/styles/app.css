@@ -151,6 +151,34 @@
   line-height: 1.62;
 }
 
+.spk-md-content {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.spk-md-content pre.spk-md-pre {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.spk-md-content blockquote,
+.spk-md-content h1,
+.spk-md-content h2,
+.spk-md-content h3,
+.spk-md-content h4,
+.spk-md-content h5,
+.spk-md-content p,
+.spk-md-content li {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.pf-v6-c-card__body {
+  min-width: 0;
+}
+
 .spk-quiet-note {
   font-size: var(--pf-t--global--font--size--sm);
   color: var(--pf-t--global--text--color--subtle);
