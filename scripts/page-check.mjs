@@ -206,6 +206,11 @@ async function runPageChecks() {
 
     // 3. Print media check on prep sheet (masthead hidden & multi-page content not clipped to 1 viewport)
     await page.goto(`${url}/#/prep/vulnerability-management?segment=fsi&aud=ciso`, { waitUntil: 'networkidle' });
+    await page.waitForFunction(
+      () => document.body.innerText.includes('Vulnerability Management') && !document.querySelector('.pf-v6-c-spinner'),
+      null,
+      { timeout: 10000 },
+    );
     await page.emulateMedia({ media: 'print' });
     const printMetrics = await page.evaluate(() => {
       const m = document.querySelector('.pf-v6-c-masthead');
